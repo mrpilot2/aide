@@ -3,6 +3,7 @@
 
 #include <QKeySequence>
 #include <QList>
+#include <QModelIndex>
 #include <QStringList>
 
 #include <aide/helptopicid.hpp>

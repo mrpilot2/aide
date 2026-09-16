@@ -32,6 +32,7 @@
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
 #include <aide/hierarchicalid.hpp>
+#include <aide/mainwindowinterface.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
 #include "mockurllauncher.hpp"

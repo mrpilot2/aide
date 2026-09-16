@@ -18,7 +18,9 @@
 #include <aide/applicationconfig.hpp>
 #include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
+#include <aide/mainwindowinterface.hpp>
 #include <aide/settings/settingspage.hpp>
+#include <aide/settings/settingspageregistry.hpp>
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
