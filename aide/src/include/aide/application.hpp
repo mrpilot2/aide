@@ -1,4 +1,3 @@
-
 #ifndef AIDE_APPLICATION_HPP
 #define AIDE_APPLICATION_HPP
 
@@ -8,27 +7,31 @@
 #include <QApplication>
 
 #include <aide/actionregistryinterface.hpp>
-#include <aide/appearancemanager.hpp>
-#include <aide/applicationconfig.hpp>
 #include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/loggerinterface.hpp>
-#include <aide/mainwindowinterface.hpp>
-#include <aide/notificationmanagerinterface.hpp>
-#include <aide/settings/settingspageregistry.hpp>
-#include <aide/toolwindowmanagerinterface.hpp>
 
 namespace aide
 {
     class ApplicationBuilder;
     class ActionRegistry;
     class AideSettingsProvider;
+    class AppearanceManager;
+    class ApplicationConfig;
+    class NotificationManagerInterface;
+    class ToolWindowManagerInterface;
 
     namespace gui
     {
         class MainWindow;
         class TranslatorInterface;
     } // namespace gui
+
+    namespace core
+    {
+        class MainWindowInterface;
+        class SettingsPageRegistry;
+    } // namespace core
 
     /**
      * @brief The aide::Application class manages the GUI application

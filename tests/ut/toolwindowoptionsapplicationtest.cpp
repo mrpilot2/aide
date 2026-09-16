@@ -24,6 +24,7 @@
 #include <aide/applicationconfig.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/hierarchicalid.hpp>
+#include <aide/mainwindowinterface.hpp>
 #include <aide/menucontainerinterface.hpp>
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>

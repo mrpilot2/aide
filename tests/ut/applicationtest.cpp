@@ -23,7 +23,10 @@
 
 #include <aide/aideconstants.hpp>
 #include <aide/application.hpp>
+#include <aide/applicationconfig.hpp>
 #include <aide/helptopicid.hpp>
+#include <aide/mainwindowinterface.hpp>
+#include <aide/notificationtype.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 #include <aide/widgethelptopic.hpp>
 

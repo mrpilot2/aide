@@ -6,6 +6,7 @@
 #include <QPointer>
 
 #include <aide/gui/widgets/banner.hpp>
+#include <aide/mainwindowinterface.hpp>
 
 #include "toolwindowtestfixture.hpp"
 

@@ -26,6 +26,7 @@
 #include <aide/builtintoolwindows.hpp>
 #include <aide/gui/widgets/notificationview.hpp>
 #include <aide/helptopicid.hpp>
+#include <aide/mainwindowinterface.hpp>
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
