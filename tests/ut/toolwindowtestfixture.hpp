@@ -314,8 +314,11 @@ namespace aide::test
                 handle->orientation() != Qt::Horizontal) {
                 continue;
             }
-            const int left = handle->mapTo(&window, QPoint{0, 0}).x();
-            if (left >= contentRight && left <= contentRight + reach) {
+            // Qt widens the grab area of a 1 px handle, so it may start
+            // before the edge of the content.
+            const int left  = handle->mapTo(&window, QPoint{0, 0}).x();
+            const int right = left + handle->width();
+            if (right > contentRight && left <= contentRight + reach) {
                 return handle;
             }
         }

@@ -2,6 +2,7 @@
 
 #include <QColor>
 
+#include "designtokens.hpp"
 #include "hierarchicalid.hpp"
 #include "mocksettingspage.hpp"
 #include "settings/settingspagegrouptreemodel.hpp"
@@ -149,7 +150,8 @@ TEST_CASE("Any settings page group tree model")
 
         const QModelIndex index = treeModel.index(0, 0);
 
-        REQUIRE(treeModel.data(index, Qt::ForegroundRole) == QColor(Qt::blue));
+        REQUIRE(treeModel.data(index, Qt::ForegroundRole) ==
+                aide::design::modifiedMarkerColor());
     }
 
     SECTION("does not highlight unmodified settings page")

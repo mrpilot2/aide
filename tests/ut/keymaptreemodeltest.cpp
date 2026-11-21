@@ -5,6 +5,7 @@
 #include <QMenu>
 
 #include "actionregistry.hpp"
+#include "designtokens.hpp"
 #include "hierarchicalid.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"
@@ -249,7 +250,8 @@ TEST_CASE("Any keymap tree model")
                           QKeySequence::listToString({QKeySequence(Qt::Key_0)}),
                           Qt::DisplayRole);
 
-        REQUIRE(treeModel.data(elem, Qt::ForegroundRole) == QColor(Qt::blue));
+        REQUIRE(treeModel.data(elem, Qt::ForegroundRole) ==
+                aide::design::modifiedMarkerColor());
     }
 
     SECTION("recursively highlights parent items with modified key sequences")
@@ -261,7 +263,8 @@ TEST_CASE("Any keymap tree model")
                           QKeySequence::listToString({QKeySequence(Qt::Key_0)}),
                           Qt::DisplayRole);
 
-        REQUIRE(treeModel.data(root, Qt::ForegroundRole) == QColor(Qt::blue));
+        REQUIRE(treeModel.data(root, Qt::ForegroundRole) ==
+                aide::design::modifiedMarkerColor());
     }
 
     SECTION("setData returns false for roles other than DisplayRole")

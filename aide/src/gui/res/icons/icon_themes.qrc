@@ -21,4 +21,8 @@
     <file alias="aide-light/scalable/status/dialog-warning.svg">themes/aide-light/scalable/status/dialog-warning.svg</file>
     <file alias="aide-light/scalable/status/dialog-error.svg">themes/aide-light/scalable/status/dialog-error.svg</file>
   </qresource>
+  <qresource prefix="/aide/style">
+    <file alias="check-on-light.svg">../style/check-on-light.svg</file>
+    <file alias="check-on-dark.svg">../style/check-on-dark.svg</file>
+  </qresource>
 </RCC>

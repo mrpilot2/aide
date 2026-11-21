@@ -4,6 +4,7 @@
 
 #include <QColor>
 
+#include "designtokens.hpp"
 #include "hierarchicalid.hpp"
 #include "settings/settingspage.hpp"
 #include "settings/settingspageregistry.hpp"
@@ -77,8 +78,9 @@ QVariant SettingsPageGroupTreeModel::data(const QModelIndex& index,
     if (role == Qt::ForegroundRole) {
         const auto page = findCorrespondingSettingsPage(index);
 
-        return page != nullptr && page->isModified() ? QColor(Qt::blue)
-                                                     : QVariant();
+        return page != nullptr && page->isModified()
+                   ? aide::design::modifiedMarkerColor()
+                   : QVariant();
     }
 
     return {};
