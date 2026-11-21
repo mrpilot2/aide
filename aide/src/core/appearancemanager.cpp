@@ -12,7 +12,9 @@
 #include "aide/hierarchicalid.hpp"
 #include "aide/notificationtype.hpp"
 #include "aide/settingsinterface.hpp"
+#include "designtokens.hpp"
 #include "platformiconbaseline.hpp"
+#include "stylesheet.hpp"
 
 namespace
 {
@@ -58,36 +60,6 @@ namespace
         constexpr int ERROR_G   = 0x70;
         constexpr int ERROR_B   = 0x7a;
     } // namespace scDark
-
-    // Named constants for light palette colors
-    namespace lp
-    {
-        constexpr int WINDOW    = 240;
-        constexpr int ALT_R     = 233;
-        constexpr int ALT_G     = 231;
-        constexpr int ALT_B     = 227;
-        constexpr int TOOLTIP_R = 255;
-        constexpr int TOOLTIP_G = 255;
-        constexpr int TOOLTIP_B = 220;
-        constexpr int LINK_B    = 255;
-        constexpr int HILIT_R   = 48;
-        constexpr int HILIT_G   = 140;
-        constexpr int HILIT_B   = 198;
-        constexpr int DISABLED  = 120;
-        constexpr int DIS_HILIT = 145;
-    } // namespace lp
-
-    // Named constants for dark palette colors
-    namespace dp
-    {
-        constexpr int WINDOW    = 53;
-        constexpr int BASE      = 25;
-        constexpr int HILIT_R   = 42;
-        constexpr int HILIT_G   = 130;
-        constexpr int HILIT_B   = 218;
-        constexpr int DISABLED  = 127;
-        constexpr int DIS_HILIT = 80;
-    } // namespace dp
 
     struct SettingsKeys
     {
@@ -175,7 +147,9 @@ void AppearanceManager::honorPersistedThemeIfPending(const QString& themeName)
 
     const auto appFont = QApplication::font();
     const QString family =
-        m_settings->value(settingsKeys().fontFamily, appFont.family())
+        m_settings
+            ->value(settingsKeys().fontFamily,
+                    aide::design::preferredBodyFamily(appFont.family()))
             .toString();
     const int size =
         m_settings->value(settingsKeys().fontSize, appFont.pointSize()).toInt();
@@ -273,63 +247,13 @@ void AppearanceManager::applyAppearance(const QString& themeName,
 // static
 QPalette AppearanceManager::lightPalette()
 {
-    QPalette pal;
-    pal.setColor(QPalette::Window, QColor(lp::WINDOW, lp::WINDOW, lp::WINDOW));
-    pal.setColor(QPalette::WindowText, Qt::black);
-    pal.setColor(QPalette::Base, Qt::white);
-    pal.setColor(QPalette::AlternateBase,
-                 QColor(lp::ALT_R, lp::ALT_G, lp::ALT_B));
-    pal.setColor(QPalette::ToolTipBase,
-                 QColor(lp::TOOLTIP_R, lp::TOOLTIP_G, lp::TOOLTIP_B));
-    pal.setColor(QPalette::ToolTipText, Qt::black);
-    pal.setColor(QPalette::Text, Qt::black);
-    pal.setColor(QPalette::Button, QColor(lp::WINDOW, lp::WINDOW, lp::WINDOW));
-    pal.setColor(QPalette::ButtonText, Qt::black);
-    pal.setColor(QPalette::BrightText, Qt::red);
-    pal.setColor(QPalette::Link, QColor(0, 0, lp::LINK_B));
-    pal.setColor(QPalette::Highlight,
-                 QColor(lp::HILIT_R, lp::HILIT_G, lp::HILIT_B));
-    pal.setColor(QPalette::HighlightedText, Qt::white);
-    pal.setColor(QPalette::Disabled, QPalette::WindowText,
-                 QColor(lp::DISABLED, lp::DISABLED, lp::DISABLED));
-    pal.setColor(QPalette::Disabled, QPalette::Text,
-                 QColor(lp::DISABLED, lp::DISABLED, lp::DISABLED));
-    pal.setColor(QPalette::Disabled, QPalette::ButtonText,
-                 QColor(lp::DISABLED, lp::DISABLED, lp::DISABLED));
-    pal.setColor(QPalette::Disabled, QPalette::Highlight,
-                 QColor(lp::DIS_HILIT, lp::DIS_HILIT, lp::DIS_HILIT));
-    return pal;
+    return aide::design::paletteFor(aide::design::LIGHT);
 }
 
 // static
 QPalette AppearanceManager::darkPalette()
 {
-    QPalette pal;
-    pal.setColor(QPalette::Window, QColor(dp::WINDOW, dp::WINDOW, dp::WINDOW));
-    pal.setColor(QPalette::WindowText, Qt::white);
-    pal.setColor(QPalette::Base, QColor(dp::BASE, dp::BASE, dp::BASE));
-    pal.setColor(QPalette::AlternateBase,
-                 QColor(dp::WINDOW, dp::WINDOW, dp::WINDOW));
-    pal.setColor(QPalette::ToolTipBase,
-                 QColor(dp::WINDOW, dp::WINDOW, dp::WINDOW));
-    pal.setColor(QPalette::ToolTipText, Qt::white);
-    pal.setColor(QPalette::Text, Qt::white);
-    pal.setColor(QPalette::Button, QColor(dp::WINDOW, dp::WINDOW, dp::WINDOW));
-    pal.setColor(QPalette::ButtonText, Qt::white);
-    pal.setColor(QPalette::BrightText, Qt::red);
-    pal.setColor(QPalette::Link, QColor(dp::HILIT_R, dp::HILIT_G, dp::HILIT_B));
-    pal.setColor(QPalette::Highlight,
-                 QColor(dp::HILIT_R, dp::HILIT_G, dp::HILIT_B));
-    pal.setColor(QPalette::HighlightedText, Qt::black);
-    pal.setColor(QPalette::Disabled, QPalette::WindowText,
-                 QColor(dp::DISABLED, dp::DISABLED, dp::DISABLED));
-    pal.setColor(QPalette::Disabled, QPalette::Text,
-                 QColor(dp::DISABLED, dp::DISABLED, dp::DISABLED));
-    pal.setColor(QPalette::Disabled, QPalette::ButtonText,
-                 QColor(dp::DISABLED, dp::DISABLED, dp::DISABLED));
-    pal.setColor(QPalette::Disabled, QPalette::Highlight,
-                 QColor(dp::DIS_HILIT, dp::DIS_HILIT, dp::DIS_HILIT));
-    return pal;
+    return aide::design::paletteFor(aide::design::DARK);
 }
 
 // static
@@ -347,11 +271,26 @@ ColorScheme AppearanceManager::schemeFromPalette(const QPalette& palette)
 // static
 void AppearanceManager::applyTheme(const Theme& theme)
 {
+    QPalette palette = theme.palette;
     if (theme.name == SYSTEM_THEME_NAME) {
-        QApplication::setPalette(QPalette{});
-    } else {
-        QApplication::setPalette(theme.palette);
+        // "System" follows the OS light/dark preference but is rendered with
+        // the aIDE design-system palettes. When the platform does not report
+        // a preference, fall back to the untouched platform palette.
+        switch (QGuiApplication::styleHints()->colorScheme()) {
+        case Qt::ColorScheme::Dark:
+            palette = darkPalette();
+            break;
+        case Qt::ColorScheme::Light:
+            palette = lightPalette();
+            break;
+        case Qt::ColorScheme::Unknown:
+        default:
+            palette = QPalette{};
+            break;
+        }
     }
+    QApplication::setPalette(palette);
+    qApp->setStyleSheet(aide::design::applicationStyleSheet(palette));
 }
 
 // static
@@ -428,7 +367,9 @@ void AppearanceManager::restoreFromSettings()
         m_settings->value(settingsKeys().theme, QString{SYSTEM_THEME_NAME})
             .toString();
     const QString family =
-        m_settings->value(settingsKeys().fontFamily, appFont.family())
+        m_settings
+            ->value(settingsKeys().fontFamily,
+                    aide::design::preferredBodyFamily(appFont.family()))
             .toString();
     const int size =
         m_settings->value(settingsKeys().fontSize, appFont.pointSize()).toInt();

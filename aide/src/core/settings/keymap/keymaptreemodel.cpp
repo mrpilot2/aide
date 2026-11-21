@@ -6,10 +6,13 @@
 
 #include <QAction>
 #include <QColor>
+#include <QGuiApplication>
 #include <QMenu>
 
 #include <aide/aideconstants.hpp>
 #include <aide/hierarchicalid.hpp>
+
+#include "designtokens.hpp"
 
 using aide::Action;
 using aide::core::KeyMapTreeModel;
@@ -153,9 +156,14 @@ QVariant KeyMapTreeModel::data(const QModelIndex& index, const int role) const
         return item->data(static_cast<size_t>(index.column()));
     }
 
+    if (role == Qt::FontRole && index.column() == 1) {
+        return aide::design::dataFont(QGuiApplication::font());
+    }
+
     if (role == Qt::ForegroundRole) {
-        return isAnyUserSelectedKeySequencesInGroup(index) ? QColor(Qt::blue)
-                                                           : QVariant();
+        return isAnyUserSelectedKeySequencesInGroup(index)
+                   ? aide::design::modifiedMarkerColor()
+                   : QVariant();
     }
 
     return {};

@@ -37,6 +37,7 @@ target_sources(
     reportbugusecase.cpp
     settingsinterface.cpp
     showhelpusecase.cpp
+    stylesheet.cpp
     showloginfilemanagerusecase.cpp
     toolwindows/builtintoolwindows.cpp
     toolwindows/toolwindowappearance.cpp

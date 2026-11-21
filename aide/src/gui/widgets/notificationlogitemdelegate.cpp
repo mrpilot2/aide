@@ -18,6 +18,7 @@
 #include <aide/notificationtype.hpp>
 #include <aide/settingsinterface.hpp>
 
+#include "designtokens.hpp"
 #include "notifications/notificationlogmodel.hpp"
 #include "notificationtimestampformatter.hpp"
 #include "settings/notifications/notificationsettingskeys.hpp"
@@ -137,7 +138,8 @@ namespace
 
         layout.timeText = NotificationTimestampFormatter::format(
             notification.timestamp, QDateTime::currentDateTime());
-        const int timeWidth = metrics.horizontalAdvance(layout.timeText);
+        const int timeWidth = QFontMetrics(aide::design::dataFont(option.font))
+                                  .horizontalAdvance(layout.timeText);
         layout.timeRect =
             QRect(contentRight - timeWidth, topRowY, timeWidth, ICON_SIZE);
 
@@ -235,10 +237,11 @@ void NotificationLogItemDelegate::paint(QPainter* painter,
     painter->drawText(layout.titleRect, Qt::AlignVCenter | Qt::TextSingleLine,
                       notification.title);
 
-    painter->setFont(option.font);
+    painter->setFont(aide::design::dataFont(option.font));
     painter->setPen(option.palette.color(QPalette::PlaceholderText));
     painter->drawText(layout.timeRect, Qt::AlignVCenter | Qt::AlignRight,
                       layout.timeText);
+    painter->setFont(option.font);
     painter->drawText(layout.menuRect, Qt::AlignCenter, QStringLiteral("⋮"));
 
     painter->setPen(option.palette.color(QPalette::Text));
