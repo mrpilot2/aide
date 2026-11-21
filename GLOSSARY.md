@@ -4,6 +4,28 @@ A C++/Qt framework library that client applications build on to get IDE-style in
 
 ## Language
 
+### Appearance
+
+**Theme**:
+A named, selectable look for the whole application, defined by its Color Scheme, its Design Tokens and an icon theme; aIDE ships Light, Dark and System, and clients may register more.
+_Avoid_: Skin, style, palette (for the theme itself)
+
+**Color Scheme**:
+Whether a Theme is light or dark, declared by the Theme itself; decides the fallback values of Design Tokens the Theme does not set.
+_Avoid_: Mode, brightness
+
+**Design Token**:
+A named visual value a Theme defines (a colour such as `accent` or a severity colour, or a metric such as `radius-control`), from which everything the application renders is derived. Fonts are not Design Tokens.
+_Avoid_: Palette role, colour constant
+
+**Client Token**:
+A Design Token defined by a client application rather than by aIDE, given one value per Color Scheme and optionally overridden by a Theme.
+_Avoid_: Custom token, consumer token, extra colour
+
+**System Theme**:
+The built-in Theme that follows the operating system's light/dark preference, using the Light or Dark Design Tokens; Light when the OS reports no preference.
+_Avoid_: Native theme, platform theme
+
 ### Help
 
 **Help Topic**:

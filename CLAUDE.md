@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## Project Overview
 
-**aIDE** — C++20/Qt6 (min 6.5) framework library for Qt desktop apps. Provides action registry, settings management, key binding UI, logging infrastructure. Consumers embed as a CMake dependency and compose an `Application` via `ApplicationBuilder`.
+**aIDE** — C++20/Qt6 (min 6.5) framework library for Qt desktop apps. Provides action registry, settings management, key binding UI, logging infrastructure. Client applications embed it as a CMake dependency and compose an `Application` via `ApplicationBuilder`.
 
 ## Build System
 
@@ -64,7 +64,7 @@ clang-tidy/cppcheck run at build time in `dev`/`ci-static` presets. For fast cla
 ## Architecture
 
 ```
-ApplicationBuilder  ←  consumer entry point
+ApplicationBuilder  ←  client entry point
     └── Application  (lifecycle, owns logger + settings + main window)
          ├── core/   (business logic, no Qt GUI dependency)
          │    ├── UseCase classes  (ShowKeymap, ShowSettingsDialog, …)
