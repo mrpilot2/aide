@@ -1,6 +1,8 @@
 #ifndef AIDE_THEME_HPP
 #define AIDE_THEME_HPP
 
+#include <QColor>
+#include <QHash>
 #include <QString>
 #include <QStringList>
 
@@ -21,6 +23,11 @@ namespace aide
         ColorScheme colorScheme{ColorScheme::Light};
         /// Colour token overrides; unset tokens use the Color Scheme's values.
         ThemeColors colors{};
+        /// Client Token overrides by token name; Client Tokens not listed
+        /// use the value defined for colorScheme.
+        // The initializer lets designated initializers omit the member.
+        // NOLINTNEXTLINE(readability-redundant-member-init)
+        QHash<QString, QColor> clientColors{};
         /// Metric token overrides; unset tokens use the shared defaults.
         ThemeMetrics metrics{};
         /// Icon theme to activate. Empty selects aIDE's bundled icon set

@@ -181,8 +181,42 @@ QColor AppearanceManager::color(const QString& tokenName) const
     for (const auto& token : aide::design::colorTokenFields<QColor>()) {
         if (name == token.first) { return m_activeColors.*(token.second); }
     }
+    const auto client = m_activeClientColors.constFind(tokenName);
+    if (client != m_activeClientColors.cend()) { return *client; }
     warn("unknown colour token '{}'", name);
     return {};
+}
+
+void AppearanceManager::defineToken(const QString& name,
+                                    const QColor& lightValue,
+                                    const QColor& darkValue)
+{
+    const auto stdName     = name.toStdString();
+    const auto isAideToken = std::ranges::any_of(
+        aide::design::colorTokenFields<QColor>(),
+        [&stdName](const auto& token) { return token.first == stdName; });
+    const auto isMetricToken = std::ranges::any_of(
+        aide::design::metricTokenFields<int>(),
+        [&stdName](const auto& token) { return token.first == stdName; });
+    const auto isClientToken = std::ranges::any_of(
+        m_clientTokens,
+        [&name](const auto& token) { return token.name == name; });
+    if (isAideToken || isMetricToken) {
+        warn("Client Token '{}' collides with an aIDE token; ignored", stdName);
+        return;
+    }
+    if (isClientToken) {
+        warn("Client Token '{}' is already defined; ignored", stdName);
+        return;
+    }
+
+    m_clientTokens.push_back(
+        {.name = name, .light = lightValue, .dark = darkValue});
+
+    if (const auto* theme = findTheme(m_activeThemeName)) {
+        applyTheme(*theme);
+    }
+    emit appearanceChanged();
 }
 
 int AppearanceManager::metric(const QString& tokenName) const
@@ -239,6 +273,14 @@ void AppearanceManager::applyTheme(const Theme& theme)
     }
     m_activeColors  = aide::design::resolveColors(m_activeScheme, theme.colors);
     m_activeMetrics = aide::design::resolveMetrics(theme.metrics);
+
+    m_activeClientColors.clear();
+    for (const auto& token : m_clientTokens) {
+        const auto schemeValue =
+            (m_activeScheme == ColorScheme::Dark) ? token.dark : token.light;
+        m_activeClientColors.insert(
+            token.name, theme.clientColors.value(token.name, schemeValue));
+    }
 
     QApplication::setPalette(aide::design::paletteFor(m_activeColors));
     qApp->setStyleSheet(

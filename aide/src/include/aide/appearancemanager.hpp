@@ -6,6 +6,7 @@
 
 #include <QColor>
 #include <QFont>
+#include <QHash>
 #include <QObject>
 #include <QStringList>
 
@@ -63,6 +64,20 @@ namespace aide
         void applyAppearance(const QString& themeName,
                              const QString& fontFamily, int fontSizePoints);
 
+        /**
+         * @brief Defines the Client Token \p name with one value per Color
+         * Scheme.
+         *
+         * Every Theme resolves the token by its Color Scheme (the System
+         * Theme by the OS preference) unless it overrides it in
+         * Theme::clientColors; color() returns the active value. Re-applies
+         * the active Theme and emits appearanceChanged(). A name that is
+         * already an aIDE Design Token or a defined Client Token logs a
+         * warning and is ignored.
+         */
+        void defineToken(const QString& name, const QColor& lightValue,
+                         const QColor& darkValue);
+
     signals:
         void colorSchemeChanged(aide::ColorScheme scheme);
         void appearanceChanged();
@@ -97,6 +112,15 @@ namespace aide
         ColorScheme m_activeScheme{ColorScheme::Light};
         ColorTokenSet<QColor> m_activeColors;
         MetricTokenSet<int> m_activeMetrics;
+
+        struct ClientToken
+        {
+            QString name;
+            QColor light;
+            QColor dark;
+        };
+        std::vector<ClientToken> m_clientTokens;
+        QHash<QString, QColor> m_activeClientColors;
 
         void updateSystemThemeConnection();
 

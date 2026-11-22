@@ -95,6 +95,7 @@ target_sources(
     aidegroupboxtest.cpp
     aidetableviewtest.cpp
     aidetreeviewtest.cpp
+    appearancemanagerclienttokenstest.cpp
     appearancemanagertest.cpp
     appearancemanagerwarningstest.cpp
     applicationconfigtest.cpp
