@@ -3,10 +3,13 @@
 #include <algorithm>
 
 #include <QAbstractButton>
+#include <QCoreApplication>
+#include <QEvent>
 #include <QGraphicsOpacityEffect>
 #include <QGroupBox>
 #include <QLabel>
 #include <QString>
+#include <QStyle>
 #include <QWidget>
 
 #include "settings/searchpattern.hpp"
@@ -18,8 +21,10 @@ using aide::core::SettingsPage;
 
 namespace
 {
-    constexpr auto* highlightStyleSheet = "border: 2px solid #8B4513;";
-    constexpr auto dimmedOpacity        = 0.35;
+    // Dynamic property that aIDE's application style sheet draws the search
+    // highlight border for.
+    constexpr auto* SEARCH_MATCH_PROPERTY = "aideSearchMatch";
+    constexpr auto dimmedOpacity          = 0.35;
 
     void applyDimming(QWidget* widget, bool dim)
     {
@@ -32,6 +37,23 @@ namespace
         }
     }
 
+    void setSearchMatch(QWidget* widget, bool match)
+    {
+        if (widget->property(SEARCH_MATCH_PROPERTY).toBool() == match) {
+            return;
+        }
+        widget->setProperty(SEARCH_MATCH_PROPERTY, match);
+        // Style sheet rules are matched at polish time; re-polish so the
+        // changed property takes effect.
+        widget->style()->unpolish(widget);
+        widget->style()->polish(widget);
+        // Box-model properties (the border width) are only re-read on a style
+        // change.
+        QEvent styleChange(QEvent::StyleChange);
+        QCoreApplication::sendEvent(widget, &styleChange);
+        widget->update();
+    }
+
     template <typename WidgetType, typename TextAccessor>
     void highlightMatchingWidgets(QWidget* page, const QString& pattern,
                                   TextAccessor textOf)
@@ -42,7 +64,7 @@ namespace
         for (auto* child : widgets) {
             const bool match =
                 !clear && textOf(child).contains(pattern, Qt::CaseInsensitive);
-            child->setStyleSheet(match ? highlightStyleSheet : "");
+            setSearchMatch(child, match);
         }
     }
 

@@ -88,3 +88,36 @@ QScrollBar::handle { background: ${border}; border-radius: ${radius-control}; mi
 QScrollBar::handle:hover { background: ${text-disabled}; }
 QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
 QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
+
+/*
+ * Styling hooks on aIDE widgets. Client QSS can target the same selectors.
+ *   QToolButton[aideRole="link"]
+ *       Link-style button: Banner and NotificationBalloon actions, the
+ *       GotItTooltip link.
+ *   QProgressBar#aideNotificationCountdown[aideSeverity="..."]
+ *       NotificationBalloon countdown bar; aideSeverity is information,
+ *       success, warning or error. The chunk colours match the balloon's
+ *       severity stripe.
+ *   [aideSearchMatch="true"]
+ *       Label, button or group box on a settings page that matches the
+ *       settings search.
+ *   QTextBrowser#aideThirdPartyLicensesText
+ *       Text of the third-party licenses dialog.
+ */
+QToolButton[aideRole="link"], QToolButton[aideRole="link"]:hover,
+QToolButton[aideRole="link"]:pressed, QToolButton[aideRole="link"]:focus,
+QToolButton[aideRole="link"]:disabled {
+    border: none; text-decoration: underline; color: ${accent};
+}
+QProgressBar#aideNotificationCountdown { border: none; background: transparent; }
+QProgressBar#aideNotificationCountdown[aideSeverity="information"]::chunk { background-color: #1976d2; }
+QProgressBar#aideNotificationCountdown[aideSeverity="success"]::chunk { background-color: #388e3c; }
+QProgressBar#aideNotificationCountdown[aideSeverity="warning"]::chunk { background-color: #f57c00; }
+QProgressBar#aideNotificationCountdown[aideSeverity="error"]::chunk { background-color: #d32f2f; }
+QLabel[aideSearchMatch="true"], QAbstractButton[aideSearchMatch="true"],
+QGroupBox[aideSearchMatch="true"] {
+    border: 2px solid #8b4513;
+}
+QTextBrowser#aideThirdPartyLicensesText, QTextBrowser#aideThirdPartyLicensesText * {
+    background-color: ${window};
+}

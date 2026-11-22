@@ -208,7 +208,7 @@ TEST_CASE("Any show settings dialog use case")
 
         auto* label = page->widget()->findChild<QLabel*>();
         REQUIRE(label != nullptr);
-        REQUIRE(label->styleSheet().contains("#8B4513"));
+        REQUIRE(label->property("aideSearchMatch").toBool());
     }
 
     SECTION("highlights a newly selected page while a search is active")
@@ -227,7 +227,7 @@ TEST_CASE("Any show settings dialog use case")
 
         auto* label = page->widget()->findChild<QLabel*>();
         REQUIRE(label != nullptr);
-        REQUIRE(label->styleSheet().contains("#8B4513"));
+        REQUIRE(label->property("aideSearchMatch").toBool());
     }
 
     SECTION("clears the current page highlight when a GUI element is edited")
@@ -246,12 +246,12 @@ TEST_CASE("Any show settings dialog use case")
 
         auto* label = page->widget()->findChild<QLabel*>();
         REQUIRE(label != nullptr);
-        REQUIRE(label->styleSheet().contains("#8B4513"));
+        REQUIRE(label->property("aideSearchMatch").toBool());
 
         useCase.anyGuiElementHasChanged();
 
         // Editing a control clears the page's highlight/dimming ...
-        REQUIRE(label->styleSheet().isEmpty());
+        REQUIRE_FALSE(label->property("aideSearchMatch").toBool());
         // ... but leaves the search text (and thus the filtered tree) intact.
         REQUIRE(useCase.currentSearchPattern() == "dark");
     }

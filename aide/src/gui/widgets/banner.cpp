@@ -202,13 +202,9 @@ void Banner::addAction(const NotificationAction& action)
     button->setAutoRaise(true);
     button->setCursor(Qt::PointingHandCursor);
     button->setText(action.title);
-    // "Link-style": no button chrome, underlined text in the palette's link
-    // colour, matching how the platform theme renders hyperlinks.
-    button->setStyleSheet(
-        QStringLiteral(
-            "QToolButton { border: none; text-decoration: underline; "
-            "color: %1; }")
-            .arg(palette().color(QPalette::Link).name()));
+    // Link-style (no chrome, underlined accent text): drawn by aIDE's
+    // application style sheet for this aideRole, so client QSS can restyle it.
+    button->setProperty("aideRole", "link");
 
     const auto handler = action.handler;
     connect(button, &QToolButton::clicked, this, [handler]() {

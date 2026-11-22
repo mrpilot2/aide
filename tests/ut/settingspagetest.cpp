@@ -3,6 +3,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_floating_point.hpp>
 
+#include <QApplication>
 #include <QCheckBox>
 #include <QComboBox>
 #include <QDateEdit>
@@ -19,13 +20,17 @@
 #include <QVBoxLayout>
 #include <QWidget>
 
+#include <aide/appearancemanager.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/settings/settingspage.hpp>
 
+#include "mocksettings.hpp"
 #include "mocksettingspage.hpp"
 
+using aide::AppearanceManager;
 using aide::HierarchicalId;
 using aide::core::SettingsPage;
+using aide::test::MockSettings;
 using aide::test::MockSettingsPage;
 
 namespace
@@ -190,17 +195,28 @@ TEST_CASE("Scoring a settings page against search words")
     }
 }
 
+namespace
+{
+    // The highlight is drawn by aIDE's application style sheet for widgets
+    // flagged with the aideSearchMatch property; no local style sheet.
+    [[nodiscard]] bool isSearchMatch(const QWidget* widget)
+    {
+        return widget->property("aideSearchMatch").toBool() &&
+               widget->styleSheet().isEmpty();
+    }
+} // namespace
+
 TEST_CASE("Highlighting a settings page")
 {
     ContentSettingsPage page;
 
-    SECTION("gives a matching label a brownish-orange border")
+    SECTION("flags a matching label as a search match")
     {
         auto* label = new QLabel("Enable dark mode", page.widget());
 
         page.highlight("dark");
 
-        REQUIRE(label->styleSheet().contains("#8B4513"));
+        REQUIRE(isSearchMatch(label));
     }
 
     SECTION("does not highlight a label that does not match")
@@ -210,17 +226,17 @@ TEST_CASE("Highlighting a settings page")
 
         page.highlight("dark");
 
-        REQUIRE(matching->styleSheet().contains("#8B4513"));
-        REQUIRE_FALSE(nonMatching->styleSheet().contains("#8B4513"));
+        REQUIRE(isSearchMatch(matching));
+        REQUIRE_FALSE(isSearchMatch(nonMatching));
     }
 
-    SECTION("gives a matching check box a brownish-orange border")
+    SECTION("flags a matching check box as a search match")
     {
         auto* checkBox = new QCheckBox("Show line numbers", page.widget());
 
         page.highlight("line numbers");
 
-        REQUIRE(checkBox->styleSheet().contains("#8B4513"));
+        REQUIRE(isSearchMatch(checkBox));
     }
 
     SECTION("updates highlights when the search pattern changes")
@@ -231,8 +247,8 @@ TEST_CASE("Highlighting a settings page")
         page.highlight("dark");
         page.highlight("line numbers");
 
-        REQUIRE_FALSE(label->styleSheet().contains("#8B4513"));
-        REQUIRE(checkBox->styleSheet().contains("#8B4513"));
+        REQUIRE_FALSE(isSearchMatch(label));
+        REQUIRE(isSearchMatch(checkBox));
     }
 
     SECTION("removes all highlights when the search is cleared")
@@ -242,17 +258,57 @@ TEST_CASE("Highlighting a settings page")
         page.highlight("dark");
         page.highlight("");
 
-        REQUIRE_FALSE(label->styleSheet().contains("#8B4513"));
+        REQUIRE_FALSE(isSearchMatch(label));
     }
 
-    SECTION("gives a matching group box a brownish-orange border")
+    SECTION("flags a matching group box as a search match")
     {
         auto* groupBox = new QGroupBox("Editor settings", page.widget());
 
         page.highlight("editor");
 
-        REQUIRE(groupBox->styleSheet().contains("#8B4513"));
+        REQUIRE(isSearchMatch(groupBox));
     }
+}
+
+TEST_CASE("Highlighting a settings page sets no local style sheet")
+{
+    ContentSettingsPage page;
+    auto* label    = new QLabel("Enable dark mode", page.widget());
+    auto* checkBox = new QCheckBox("Dark icons", page.widget());
+    auto* groupBox = new QGroupBox("Dark corner", page.widget());
+
+    page.highlight("dark");
+    REQUIRE(label->styleSheet().isEmpty());
+    REQUIRE(checkBox->styleSheet().isEmpty());
+    REQUIRE(groupBox->styleSheet().isEmpty());
+
+    page.highlight("");
+    REQUIRE(label->styleSheet().isEmpty());
+    REQUIRE_FALSE(label->property("aideSearchMatch").toBool());
+}
+
+TEST_CASE(
+    "The settings page search highlight border comes from the "
+    "application style sheet")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.applyAppearance("Light", QApplication::font().family(),
+                            QApplication::font().pointSize());
+
+    ContentSettingsPage page;
+    auto* label = new QLabel("Enable dark mode", page.widget());
+    page.widget()->show();
+    QApplication::processEvents();
+    const auto unhighlighted = label->contentsRect();
+
+    page.highlight("dark");
+    QApplication::processEvents();
+    REQUIRE(label->contentsRect().width() < unhighlighted.width());
+
+    page.highlight("");
+    QApplication::processEvents();
+    REQUIRE(label->contentsRect() == unhighlighted);
 }
 
 namespace
@@ -285,7 +341,7 @@ TEST_CASE("Graying out non-matching content on a settings page")
         page.highlight("dark");
 
         REQUIRE_FALSE(isDimmed(matching));
-        REQUIRE(matching->styleSheet().contains("#8B4513"));
+        REQUIRE(isSearchMatch(matching));
     }
 
     SECTION("dims non-matching buttons and group boxes too")
@@ -384,7 +440,7 @@ TEST_CASE("Graying out non-matching content on a settings page")
         page.highlight("dark");
 
         REQUIRE_FALSE(isDimmed(match));
-        REQUIRE(match->styleSheet().contains("#8B4513"));
+        REQUIRE(isSearchMatch(match));
         REQUIRE_FALSE(isDimmed(container));
         REQUIRE(isDimmed(sibling));
     }

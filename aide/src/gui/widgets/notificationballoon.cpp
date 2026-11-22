@@ -57,6 +57,8 @@ namespace
     {
         QColor stripeColor;
         QString iconThemeName;
+        // Value of the aideSeverity styling hook (see aide.qss).
+        QString name;
     };
 
     // Placeholder icon-name table, duplicated from Banner's own placeholder:
@@ -70,21 +72,25 @@ namespace
         case NotificationType::Success:
             return {.stripeColor   = QColor(SUCCESS_STRIPE_R, SUCCESS_STRIPE_G,
                                             SUCCESS_STRIPE_B),
-                    .iconThemeName = "emblem-ok"};
+                    .iconThemeName = "emblem-ok",
+                    .name          = "success"};
         case NotificationType::Warning:
             return {.stripeColor   = QColor(WARNING_STRIPE_R, WARNING_STRIPE_G,
                                             WARNING_STRIPE_B),
-                    .iconThemeName = "dialog-warning"};
+                    .iconThemeName = "dialog-warning",
+                    .name          = "warning"};
         case NotificationType::Error:
             return {.stripeColor =
                         QColor(ERROR_STRIPE_R, ERROR_STRIPE_G, ERROR_STRIPE_B),
-                    .iconThemeName = "dialog-error"};
+                    .iconThemeName = "dialog-error",
+                    .name          = "error"};
         case NotificationType::Information:
         default:
             return {.stripeColor =
                         QColor(INFORMATION_STRIPE_R, INFORMATION_STRIPE_G,
                                INFORMATION_STRIPE_B),
-                    .iconThemeName = "dialog-information"};
+                    .iconThemeName = "dialog-information",
+                    .name          = "information"};
         }
     }
 
@@ -204,11 +210,10 @@ NotificationBalloon::NotificationBalloon(NotificationType type,
         m_countdownBar->setValue(DISMISS_MS);
         m_countdownBar->setTextVisible(false);
         m_countdownBar->setFixedHeight(STRIPE_WIDTH);
-        m_countdownBar->setStyleSheet(
-            QStringLiteral("QProgressBar { border: none; background: "
-                           "transparent; } QProgressBar::chunk { "
-                           "background-color: %1; }")
-                .arg(severityPalette.stripeColor.name()));
+        // Styled by aIDE's application style sheet via this object name; the
+        // chunk colour is chosen there by the aideSeverity property.
+        m_countdownBar->setObjectName("aideNotificationCountdown");
+        m_countdownBar->setProperty("aideSeverity", severityPalette.name);
         rootLayout->addWidget(m_countdownBar);
 
         m_remainingMs    = DISMISS_MS;
@@ -227,11 +232,8 @@ void NotificationBalloon::addAction(const NotificationAction& action)
         button->setAutoRaise(true);
         button->setCursor(Qt::PointingHandCursor);
         button->setText(action.title);
-        button->setStyleSheet(
-            QStringLiteral(
-                "QToolButton { border: none; text-decoration: underline; "
-                "color: %1; }")
-                .arg(palette().color(QPalette::Link).name()));
+        // Link-style, drawn by aIDE's application style sheet.
+        button->setProperty("aideRole", "link");
 
         const auto handler = action.handler;
         connect(button, &QToolButton::clicked, this, [handler]() {
