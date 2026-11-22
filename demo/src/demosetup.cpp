@@ -99,6 +99,28 @@ namespace
         return tree;
     }
 
+    // The demo's own Client Token: the accent of the workspace description,
+    // with one value per Color Scheme. Demo Blue overrides it.
+    const QString& demoAccentToken()
+    {
+        static const QString token{QStringLiteral("demo-accent")};
+        return token;
+    }
+
+    constexpr QRgb LIGHT_DEMO_ACCENT{0x8A4FBF};
+    constexpr QRgb DARK_DEMO_ACCENT{0xC39BEA};
+    constexpr QRgb DEMO_BLUE_DEMO_ACCENT{0x1A4F9C};
+
+    // Client QSS, applied in every Theme after aIDE's style sheet. It mixes
+    // the demo's Client Token with aIDE Design Tokens.
+    QString demoStyleSheet()
+    {
+        return QStringLiteral(
+            "QLabel#demoDescription {"
+            " border-left: ${space-xs} solid ${demo-accent};"
+            " padding: ${space-md}; color: ${text-muted}; }");
+    }
+
     // A client-defined Theme: a Light Color Scheme overriding only the
     // colour tokens that make it blue. Every other token falls back to
     // aIDE's Light set.
@@ -116,6 +138,8 @@ namespace
         return {.name            = "Demo Blue",
                 .colorScheme     = aide::ColorScheme::Light,
                 .colors          = blueColors,
+                .clientColors    = {{demoAccentToken(),
+                                     QColor(DEMO_BLUE_DEMO_ACCENT)}},
                 .iconThemeName   = "demo-blue",
                 .iconSearchPaths = {":/demo/icons"}};
     }
@@ -152,9 +176,10 @@ namespace demo
         // to GitHub Pages. Every widget topic set with aide::setHelpTopic() is
         // declared here, so the demo help test can check each one has a page.
         //
-        // Demo Blue is registered here rather than on the AppearanceManager
-        // after construction, so a persisted choice of it is applied once at
-        // startup, without first showing the System Theme.
+        // Demo Blue, the demo-accent Client Token and the demo's client QSS
+        // are registered here rather than on the AppearanceManager after
+        // construction, so a persisted choice of Demo Blue is applied once
+        // at startup, complete, without first showing the System Theme.
         aide::ApplicationConfig config;
         config
             .setEnabled(
@@ -166,6 +191,9 @@ namespace demo
             .setHelpBaseUrl(QUrl(
                 QStringLiteral("https://mrpilot2.github.io/aide/demo-help/")))
             .declareHelpTopic(workspaceHelpTopic())
+            .defineToken(demoAccentToken(), QColor(LIGHT_DEMO_ACCENT),
+                         QColor(DARK_DEMO_ACCENT))
+            .addStyleSheet(demoStyleSheet())
             .registerTheme(demoBlueTheme());
 
         // Tool Windows need aIDE's optional Tool Windows build component;
@@ -225,6 +253,8 @@ namespace demo
                 "This text uses the translation system of aIDE library "
                 "within the demo application"),
             mainWindow.get()));
+        // Styled by the demo's client QSS (see demoStyleSheet()).
+        description->setObjectName("demoDescription");
 
         // With Tool Windows the notification log is the built-in
         // Notifications Tool Window (see registerToolWindows()).

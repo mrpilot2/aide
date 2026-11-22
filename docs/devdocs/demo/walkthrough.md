@@ -141,6 +141,18 @@ It is the recommended reference for implementing your own settings pages. See [A
 
 ---
 
+## Appearance
+
+`demo::demoConfig()` registers the demo's appearance on the `ApplicationConfig`, so a persisted choice is applied once at startup:
+
+- the **Demo Blue** Theme (Light Color Scheme, blue `window` / `alt-base` / `surface` tokens, its own `demo-blue` icon theme),
+- the Client Token **`demo-accent`** with a Light and a Dark value, which Demo Blue overrides,
+- a client QSS rule that styles the workspace description (`QLabel#demoDescription`) with `demo-accent` and aIDE's `text-muted`, `space-xs` and `space-md` tokens.
+
+See [Themes and Styling](../core/themes.md) for the API. The `[Appearance]` tests in `ut.aide.demo.application` check the token per Theme and the resolved style sheet.
+
+---
+
 ## End-User Help
 
 `demo::demoConfig()` (in `demo/src/demosetup.cpp`) points help at the demo's

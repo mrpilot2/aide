@@ -47,7 +47,10 @@ catch_discover_tests(
 # no process-global QApplication (same split as ut.aide / ut.aide.application).
 add_executable(ut.aide.demo.application)
 
-target_sources(ut.aide.demo.application PRIVATE demohelptest.cpp)
+target_sources(
+  ut.aide.demo.application
+  PRIVATE demoappearancetest.cpp demohelptest.cpp
+)
 
 target_link_libraries(
   ut.aide.demo.application
