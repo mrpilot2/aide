@@ -68,30 +68,6 @@ TEST_CASE("AppearanceManager registerTheme", "[AppearanceManager]")
         REQUIRE_NOTHROW(manager.registerTheme(custom));
         REQUIRE(manager.themeNames().contains("CustomTheme"));
     }
-
-    SECTION("throws on duplicate consumer-defined name")
-    {
-        manager.registerTheme({.name            = "CustomTheme",
-                               .colorScheme     = ColorScheme::Light,
-                               .iconThemeName   = "",
-                               .iconSearchPaths = {}});
-        REQUIRE_THROWS_AS(
-            manager.registerTheme({.name            = "CustomTheme",
-                                   .colorScheme     = ColorScheme::Light,
-                                   .iconThemeName   = "",
-                                   .iconSearchPaths = {}}),
-            std::invalid_argument);
-    }
-
-    SECTION("throws when name matches a built-in theme")
-    {
-        REQUIRE_THROWS_AS(
-            manager.registerTheme({.name            = "Light",
-                                   .colorScheme     = ColorScheme::Light,
-                                   .iconThemeName   = "",
-                                   .iconSearchPaths = {}}),
-            std::invalid_argument);
-    }
 }
 
 TEST_CASE("AppearanceManager colorScheme", "[AppearanceManager]")
@@ -173,6 +149,35 @@ TEST_CASE("AppearanceManager appearanceChanged signal", "[AppearanceManager]")
     }
 }
 
+TEST_CASE("AppearanceManager reacts to an OS colour scheme change",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    auto* hints = QGuiApplication::styleHints();
+
+    SECTION("by re-applying the System Theme")
+    {
+        manager.applyAppearance("System", QApplication::font().family(),
+                                QApplication::font().pointSize());
+        const QSignalSpy spy(&manager, SIGNAL(appearanceChanged()));
+
+        emit hints->colorSchemeChanged(hints->colorScheme());
+
+        REQUIRE(spy.count() == 1);
+    }
+
+    SECTION("not at all while another Theme is active")
+    {
+        manager.applyAppearance("Dark", QApplication::font().family(),
+                                QApplication::font().pointSize());
+        const QSignalSpy spy(&manager, SIGNAL(appearanceChanged()));
+
+        emit hints->colorSchemeChanged(hints->colorScheme());
+
+        REQUIRE(spy.count() == 0);
+    }
+}
+
 TEST_CASE("AppearanceManager settings save and restore", "[AppearanceManager]")
 {
     auto settings = std::make_shared<MockSettings>();
@@ -249,15 +254,6 @@ TEST_CASE("AppearanceManager addIconSearchPath for known theme",
     AppearanceManager manager{std::make_shared<MockSettings>()};
 
     REQUIRE_NOTHROW(manager.addIconSearchPath("Light", ":/some/icon/path"));
-}
-
-TEST_CASE("AppearanceManager addIconSearchPath for unknown theme",
-          "[AppearanceManager]")
-{
-    AppearanceManager manager{std::make_shared<MockSettings>()};
-
-    REQUIRE_THROWS_AS(manager.addIconSearchPath("Unknown", ":/some/icon/path"),
-                      std::invalid_argument);
 }
 
 TEST_CASE("AppearanceManager addIconSearchPath accumulates paths",

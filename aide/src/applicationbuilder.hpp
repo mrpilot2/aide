@@ -72,7 +72,7 @@ namespace aide
         aide::core::SettingsPageRegistry m_settingsPageRegistry;
 
         aide::AppearanceManager m_appearanceManager{
-            AideSettingsProvider::versionableSettings()};
+            AideSettingsProvider::versionableSettings(), m_logger};
 
         aide::ApplicationConfig m_config;
 

@@ -5,6 +5,7 @@
 #include <vector>
 
 #include <aide/loggerinterface.hpp>
+#include <string_view>
 
 namespace aide::test
 {
@@ -23,6 +24,8 @@ namespace aide::test
         [[nodiscard]] const std::vector<Line>& lines() const;
 
         [[nodiscard]] bool hasWarning() const;
+
+        [[nodiscard]] bool hasWarningMentioning(std::string_view text) const;
 
         void flush() override;
 
