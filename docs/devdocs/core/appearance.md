@@ -2,6 +2,8 @@
 
 aIDE manages the application's **theme** (color palette), **font**, and **icon theme** through a single component, `aide::AppearanceManager`. It ships with three built-in themes — **System**, **Light**, and **Dark** — automatically follows the operating system's dark/light mode, persists the user's choice across runs, and exposes a ready-made **Appearance** settings page.
 
+Writing Themes, defining Client Tokens, adding client QSS and the styling hooks on aIDE widgets are covered in [Themes and Styling](themes.md).
+
 **Headers:**
 - `aide/appearancemanager.hpp`
 - `aide/theme.hpp`
@@ -37,12 +39,14 @@ struct Theme
     QString     name;            // unique, shown in the settings combo box
     ColorScheme colorScheme;     // declared Light or Dark
     ThemeColors colors;          // colour Design Token overrides
+    QHash<QString, QColor> clientColors; // Client Token overrides
+    ThemeMetrics metrics;        // metric Design Token overrides
     QString     iconThemeName;   // QIcon::setThemeName() value; empty = bundled set
     QStringList iconSearchPaths; // QIcon::setThemeSearchPaths() value
 };
 ```
 
-A Theme declares its Color Scheme and overrides only the colour Design Tokens it wants (`aide::ThemeColors`, one `std::optional<QColor>` per token, see `<aide/themetokens.hpp>`). Every token it leaves unset falls back to aIDE's built-in value for the declared Color Scheme. From the effective tokens aIDE generates both the application palette and the application style sheet. An empty `iconThemeName` selects the bundled icon set matching the Color Scheme.
+A Theme declares its Color Scheme and overrides only the colour Design Tokens it wants (`aide::ThemeColors`, one `std::optional<QColor>` per token, see `<aide/themetokens.hpp>`) and, through `aide::ThemeMetrics`, metric tokens. Every colour token it leaves unset falls back to aIDE's built-in value for the declared Color Scheme. From the effective tokens aIDE generates both the application palette and the application style sheet. An empty `iconThemeName` selects the bundled icon set matching the Color Scheme.
 
 ### Built-in themes
 
@@ -81,7 +85,7 @@ The same calls exist on `app.appearanceManager()` (`defineToken()`, `addStyleShe
 
 The active Theme's token values can be read with `color("accent")` (an invalid `QColor` for an unknown name) and `metric("radius-control")` (0 for an unknown name); `severityColor()` returns the `severity-*` tokens.
 
-Registered themes appear automatically in the Appearance settings page combo box. Registering a theme whose `name` already exists logs a warning and keeps the first one.
+Registered themes appear automatically in the Appearance settings page combo box. Registering a theme whose `name` already exists logs a warning and keeps the first one. See [Themes and Styling](themes.md) for the full set of Theme fields, Client Tokens, client QSS and styling hooks.
 
 !!! warning "Magic numbers"
     `dev` and `ci-static` builds treat `readability-magic-numbers` as an error. Extract every `QColor` component into a named `constexpr` before it appears in source. See *Common pitfalls* in `CLAUDE.md`.
@@ -120,7 +124,7 @@ QObject::connect(
 ```
 
 !!! tip "Use string-based connect across DLL boundaries"
-    aIDE connects to these signals with the string-based `SIGNAL()`/`SLOT()` syntax on purpose. The pointer-to-member form references the sender's and receiver's `staticMetaObject` data symbols, which `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` does **not** export across DLL boundaries on MSVC shared builds. The string form resolves the connection at runtime through the exported virtual `metaObject()`. Prefer it when connecting to `AppearanceManager` from consumer code that may be built as a shared library. See `demo/src/colorschemereactor.hpp` for a worked example.
+    aIDE connects to these signals with the string-based `SIGNAL()`/`SLOT()` syntax on purpose. The pointer-to-member form references the sender's and receiver's `staticMetaObject` data symbols, which `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` does **not** export across DLL boundaries on MSVC shared builds. The string form resolves the connection at runtime through the exported virtual `metaObject()`. Prefer it when connecting to `AppearanceManager` from client code that may be built as a shared library. See `demo/src/colorschemereactor.hpp` for a worked example.
 
 ---
 
@@ -139,8 +143,8 @@ void applyAppearance(const QString& themeName,
 
 `applyAppearance()` is the single entry point that changes the running appearance. It:
 
-1. Looks up the theme (throwing `std::invalid_argument` if unknown).
-2. Sets the application palette, icon theme, and font.
+1. Looks up the theme (an unknown name logs a warning and keeps the active theme).
+2. Sets the application palette, style sheet, icon theme, and font.
 3. Persists the theme, font family, and font size to settings.
 4. Emits `colorSchemeChanged` (only if the scheme flipped) and `appearanceChanged`.
 
@@ -197,4 +201,5 @@ Appearance state is stored under the `Appearance` group using `versionableSettin
 
 - [Adding Settings Pages](settings/adding-settings-pages.md) — how the Appearance page fits into the settings tree
 - [Main Window](../ui/main-window.md) — icon refresh on appearance changes
-- [Demo Application](../demo/walkthrough.md) — registers a *Demo Blue* theme and reacts to OS scheme changes
+- [Themes and Styling](themes.md) — writing Themes, Client Tokens, client QSS, styling hooks
+- [Demo Application](../demo/walkthrough.md) — registers a *Demo Blue* theme, a Client Token and client QSS, and reacts to OS scheme changes

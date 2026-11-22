@@ -1,6 +1,4 @@
 #include <algorithm>
-#include <array>
-#include <memory>
 #include <string>
 #include <vector>
 
@@ -14,7 +12,6 @@
 #include <QWidget>
 
 #include <aide/aideconstants.hpp>
-#include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
 #include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
@@ -24,12 +21,11 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
-#include "colorschemereactor.hpp"
-#include "demosetup.hpp"
-#include "mockurllauncher.hpp"
+#include "demoapplication.hpp"
 
 using aide::HelpTopicId;
 using aide::constants::CONSTANTS;
+using demo::test::DemoApplication;
 
 namespace
 {
@@ -37,30 +33,6 @@ namespace
     // The coverage test is skipped when it is unset, so plain ctest runs
     // do not need mkdocs.
     constexpr const char* SITE_DIR_VARIABLE{"AIDE_DEMO_HELP_SITE_DIR"};
-
-    // The demo application exactly as main() builds it, except that URLs
-    // go to a mock launcher instead of the system browser.
-    struct ApplicationNames
-    {
-        ApplicationNames()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setOrganizationName("aide_company");
-            aide::Application::setApplicationName("aide_test");
-        }
-    };
-
-    struct DemoApplication : ApplicationNames
-    {
-        std::shared_ptr<aide::test::MockUrlLauncher> browser{
-            std::make_shared<aide::test::MockUrlLauncher>()};
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE(cppcoreguidelines-pro-type-const-cast)
-        std::array<char*, 1> appName{{const_cast<char*>("aide_demo")}};
-        aide::Application app{numberOfArgs, appName.data(),
-                              demo::demoConfig(browser)};
-        std::unique_ptr<demo::ColorSchemeReactor> reactor{demo::setUpDemo(app)};
-    };
 
     bool contains(const std::vector<HelpTopicId>& topics, const char* id)
     {

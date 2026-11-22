@@ -96,6 +96,21 @@ The help calls on `ApplicationConfig` are `setHelpBaseUrl()` / `helpBaseUrl()`, 
 
 ---
 
+## Appearance
+
+Client Tokens, client QSS and Themes registered on the config are in place before aIDE applies the persisted Theme for the first time, so it is applied once, complete, at startup:
+
+```cpp
+aide::ApplicationConfig config;
+config.defineToken("dps-bar", QColor(lightDpsBar), QColor(darkDpsBar))
+      .addStyleSheet("QProgressBar#dpsBar::chunk { background: ${dps-bar}; }")
+      .registerTheme(myTheme());
+```
+
+`appearanceRegistrations()` returns everything registered, in order. Writing Themes, Client Tokens and client QSS is described in [Themes and Styling](../core/themes.md).
+
+---
+
 ## Value semantics
 
 `ApplicationConfig` is an ordinary copyable value with a private implementation (pImpl), so its binary layout stays stable as new toggles are added — extending it is an additive enum value plus a default-table entry, never a public layout change. Copies deep-copy their overrides, so a copy can be modified without affecting the original.
