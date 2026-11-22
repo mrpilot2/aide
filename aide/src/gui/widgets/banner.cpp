@@ -18,9 +18,6 @@ namespace
     constexpr int LAYOUT_SPACING{8};
     constexpr int ICON_SIZE{16};
 
-    constexpr int INFORMATION_STRIPE_R{25};
-    constexpr int INFORMATION_STRIPE_G{118};
-    constexpr int INFORMATION_STRIPE_B{210};
     constexpr int INFORMATION_BACKGROUND_R{227};
     constexpr int INFORMATION_BACKGROUND_G{242};
     constexpr int INFORMATION_BACKGROUND_B{253};
@@ -29,9 +26,6 @@ namespace
     constexpr int INFORMATION_DARK_BACKGROUND_G{0x31};
     constexpr int INFORMATION_DARK_BACKGROUND_B{0x41};
 
-    constexpr int SUCCESS_STRIPE_R{56};
-    constexpr int SUCCESS_STRIPE_G{142};
-    constexpr int SUCCESS_STRIPE_B{60};
     constexpr int SUCCESS_BACKGROUND_R{232};
     constexpr int SUCCESS_BACKGROUND_G{245};
     constexpr int SUCCESS_BACKGROUND_B{233};
@@ -40,9 +34,6 @@ namespace
     constexpr int SUCCESS_DARK_BACKGROUND_G{0x33};
     constexpr int SUCCESS_DARK_BACKGROUND_B{0x27};
 
-    constexpr int WARNING_STRIPE_R{245};
-    constexpr int WARNING_STRIPE_G{124};
-    constexpr int WARNING_STRIPE_B{0};
     constexpr int WARNING_BACKGROUND_R{255};
     constexpr int WARNING_BACKGROUND_G{243};
     constexpr int WARNING_BACKGROUND_B{224};
@@ -51,9 +42,6 @@ namespace
     constexpr int WARNING_DARK_BACKGROUND_G{0x33};
     constexpr int WARNING_DARK_BACKGROUND_B{0x20};
 
-    constexpr int ERROR_STRIPE_R{211};
-    constexpr int ERROR_STRIPE_G{47};
-    constexpr int ERROR_STRIPE_B{47};
     constexpr int ERROR_BACKGROUND_R{255};
     constexpr int ERROR_BACKGROUND_G{235};
     constexpr int ERROR_BACKGROUND_B{238};
@@ -64,13 +52,15 @@ namespace
 
     struct BannerPalette
     {
-        QColor stripeColor;
         QColor backgroundColor;
         QColor darkThemeBackgroundColor;
         QString iconThemeName;
+        // Value of the aideSeverity styling hook (see aide.qss).
+        QString name;
     };
 
-    // Placeholder palette/icon-name table: severity colours and icons draw
+    // Placeholder background/icon-name table (the stripe takes its severity
+    // Design Token from aIDE's style sheet): severity tints and icons draw
     // from the aIDE light/dark icon themes once #157 lands per-type assets;
     // until then these are freedesktop icon-naming-spec names resolved
     // against whatever platform theme is active, with a guarded empty
@@ -79,48 +69,43 @@ namespace
     {
         switch (type) {
         case NotificationType::Success:
-            return {.stripeColor = QColor(SUCCESS_STRIPE_R, SUCCESS_STRIPE_G,
-                                          SUCCESS_STRIPE_B),
-                    .backgroundColor =
+            return {.backgroundColor =
                         QColor(SUCCESS_BACKGROUND_R, SUCCESS_BACKGROUND_G,
                                SUCCESS_BACKGROUND_B),
                     .darkThemeBackgroundColor = QColor(
                         SUCCESS_DARK_BACKGROUND_R, SUCCESS_DARK_BACKGROUND_G,
                         SUCCESS_DARK_BACKGROUND_B),
-                    .iconThemeName = "emblem-ok"};
+                    .iconThemeName = "emblem-ok",
+                    .name          = "success"};
         case NotificationType::Warning:
-            return {.stripeColor = QColor(WARNING_STRIPE_R, WARNING_STRIPE_G,
-                                          WARNING_STRIPE_B),
-                    .backgroundColor =
+            return {.backgroundColor =
                         QColor(WARNING_BACKGROUND_R, WARNING_BACKGROUND_G,
                                WARNING_BACKGROUND_B),
                     .darkThemeBackgroundColor = QColor(
                         WARNING_DARK_BACKGROUND_R, WARNING_DARK_BACKGROUND_G,
                         WARNING_DARK_BACKGROUND_B),
-                    .iconThemeName = "dialog-warning"};
+                    .iconThemeName = "dialog-warning",
+                    .name          = "warning"};
         case NotificationType::Error:
             return {
-                .stripeColor =
-                    QColor(ERROR_STRIPE_R, ERROR_STRIPE_G, ERROR_STRIPE_B),
                 .backgroundColor = QColor(
                     ERROR_BACKGROUND_R, ERROR_BACKGROUND_G, ERROR_BACKGROUND_B),
                 .darkThemeBackgroundColor =
                     QColor(ERROR_DARK_BACKGROUND_R, ERROR_DARK_BACKGROUND_G,
                            ERROR_DARK_BACKGROUND_B),
-                .iconThemeName = "dialog-error"};
+                .iconThemeName = "dialog-error",
+                .name          = "error"};
         case NotificationType::Information:
         default:
-            return {.stripeColor =
-                        QColor(INFORMATION_STRIPE_R, INFORMATION_STRIPE_G,
-                               INFORMATION_STRIPE_B),
-                    .backgroundColor = QColor(INFORMATION_BACKGROUND_R,
+            return {.backgroundColor = QColor(INFORMATION_BACKGROUND_R,
                                               INFORMATION_BACKGROUND_G,
                                               INFORMATION_BACKGROUND_B),
                     .darkThemeBackgroundColor =
                         QColor(INFORMATION_DARK_BACKGROUND_R,
                                INFORMATION_DARK_BACKGROUND_G,
                                INFORMATION_DARK_BACKGROUND_B),
-                    .iconThemeName = "dialog-information"};
+                    .iconThemeName = "dialog-information",
+                    .name          = "information"};
         }
     }
 
@@ -159,12 +144,13 @@ Banner::Banner(NotificationType type, const QString& message, QWidget* parent)
 {
     const auto palette = paletteFor(type);
 
+    // Coloured by aIDE's application style sheet from the severity Design
+    // Token, chosen there by the aideSeverity property.
     auto* stripe = new QWidget(this);
     stripe->setFixedWidth(STRIPE_WIDTH);
-    stripe->setAutoFillBackground(true);
-    QPalette stripePalette = stripe->palette();
-    stripePalette.setColor(QPalette::Window, palette.stripeColor);
-    stripe->setPalette(stripePalette);
+    stripe->setObjectName("aideSeverityStripe");
+    stripe->setProperty("aideSeverity", palette.name);
+    stripe->setAttribute(Qt::WA_StyledBackground);
 
     setAutoFillBackground(true);
     QPalette framePalette = this->palette();
