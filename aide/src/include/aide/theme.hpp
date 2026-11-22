@@ -21,6 +21,8 @@ namespace aide
         ColorScheme colorScheme{ColorScheme::Light};
         /// Colour token overrides; unset tokens use the Color Scheme's values.
         ThemeColors colors{};
+        /// Metric token overrides; unset tokens use the shared defaults.
+        ThemeMetrics metrics{};
         /// Icon theme to activate. Empty selects aIDE's bundled icon set
         /// matching colorScheme.
         QString iconThemeName;

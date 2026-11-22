@@ -76,6 +76,7 @@ namespace aide
         QFont m_activeFont;
         ColorScheme m_activeScheme{ColorScheme::Light};
         ColorTokenSet<QColor> m_activeColors;
+        MetricTokenSet<int> m_activeMetrics;
 
         void updateSystemThemeConnection();
 

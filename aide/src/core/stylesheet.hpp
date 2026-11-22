@@ -24,9 +24,10 @@ namespace aide::design
      *
      * Loads aIDE's QSS resource (`:/aide/style/aide.qss`) and resolves its
      * `${token-name}` placeholders from the effective colour tokens \p colors
-     * and the shared metric tokens.
+     * and the effective metric tokens \p metrics.
      */
-    QString applicationStyleSheet(const ColorTokens& colors);
+    QString applicationStyleSheet(const ColorTokens& colors,
+                                  const Metrics& metrics);
 } // namespace aide::design
 
 #endif // AIDE_STYLESHEET_HPP

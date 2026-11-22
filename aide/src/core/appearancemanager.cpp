@@ -182,13 +182,11 @@ QColor AppearanceManager::color(const QString& tokenName) const
     return {};
 }
 
-// Per-instance on purpose: the metric tokens become per-Theme (#217).
-// NOLINTNEXTLINE(readability-convert-member-functions-to-static)
 int AppearanceManager::metric(const QString& tokenName) const
 {
     const auto name = tokenName.toStdString();
-    for (const auto& token : aide::design::METRIC_TOKENS) {
-        if (name == token.first) { return token.second; }
+    for (const auto& token : aide::design::metricTokenFields<int>()) {
+        if (name == token.first) { return m_activeMetrics.*(token.second); }
     }
     return 0;
 }
@@ -230,10 +228,12 @@ void AppearanceManager::applyTheme(const Theme& theme)
                              ? ColorScheme::Dark
                              : ColorScheme::Light;
     }
-    m_activeColors = aide::design::resolveColors(m_activeScheme, theme.colors);
+    m_activeColors  = aide::design::resolveColors(m_activeScheme, theme.colors);
+    m_activeMetrics = aide::design::resolveMetrics(theme.metrics);
 
     QApplication::setPalette(aide::design::paletteFor(m_activeColors));
-    qApp->setStyleSheet(aide::design::applicationStyleSheet(m_activeColors));
+    qApp->setStyleSheet(
+        aide::design::applicationStyleSheet(m_activeColors, m_activeMetrics));
     applyIconSettings(theme, m_activeScheme);
 }
 

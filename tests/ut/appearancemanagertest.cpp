@@ -743,3 +743,79 @@ TEST_CASE("AppearanceManager metric of an unknown token is zero",
     const AppearanceManager manager{std::make_shared<MockSettings>()};
     REQUIRE(manager.metric("no-such-token") == 0);
 }
+
+namespace
+{
+    constexpr int ROUND_RADIUS        = 10;
+    constexpr int TALL_CONTROL_HEIGHT = 36;
+
+    // Declared Light, overriding only the control radius metric token.
+    Theme roundTheme()
+    {
+        return {.name        = "Round",
+                .colorScheme = ColorScheme::Light,
+                .colors      = {},
+                .metrics = aide::ThemeMetrics{.radiusControl = ROUND_RADIUS},
+                .iconThemeName   = "",
+                .iconSearchPaths = {}};
+    }
+} // namespace
+
+TEST_CASE("AppearanceManager metric returns a Theme's metric overrides",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme(roundTheme());
+    applyTheme(manager, "Round");
+
+    REQUIRE(manager.metric("radius-control") == 10);
+    // Not overridden: the shared defaults.
+    REQUIRE(manager.metric("radius-popup") == 6);
+    REQUIRE(manager.metric("space-md") == 8);
+    REQUIRE(manager.metric("control-height") == 28);
+}
+
+TEST_CASE("AppearanceManager style sheet uses a Theme's metric overrides",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme(roundTheme());
+    const auto styleSheet = styleSheetAfterApplying(manager, "Round");
+
+    REQUIRE(styleSheet.contains("border-radius: 10px"));
+    REQUIRE_FALSE(styleSheet.contains("border-radius: 4px"));
+    REQUIRE(styleSheet.contains("border-radius: 6px")); // default popup radius
+    REQUIRE_FALSE(styleSheet.contains("${"));
+}
+
+TEST_CASE("AppearanceManager control height override resizes control content",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme({.name        = "Tall",
+                           .colorScheme = ColorScheme::Dark,
+                           .colors      = {},
+                           .metrics = {.controlHeight = TALL_CONTROL_HEIGHT},
+                           .iconThemeName   = "",
+                           .iconSearchPaths = {}});
+    const auto styleSheet = styleSheetAfterApplying(manager, "Tall");
+
+    // control height minus the vertical small padding: 36 - 2 * 4.
+    REQUIRE(styleSheet.contains("min-height: 28px"));
+    REQUIRE_FALSE(styleSheet.contains("min-height: 20px"));
+}
+
+TEST_CASE(
+    "AppearanceManager switching back to a built-in Theme restores the "
+    "default metrics",
+    "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme(roundTheme());
+    applyTheme(manager, "Round");
+    const auto styleSheet = styleSheetAfterApplying(manager, "Dark");
+
+    REQUIRE(manager.metric("radius-control") == 4);
+    REQUIRE(styleSheet.contains("border-radius: 4px"));
+    REQUIRE_FALSE(styleSheet.contains("border-radius: 10px"));
+}
