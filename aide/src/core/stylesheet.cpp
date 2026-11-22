@@ -46,15 +46,16 @@ namespace
     // Placeholder name → resolved value. Keyed by the full kebab-case name, so
     // names sharing a prefix (text / text-muted) cannot collide.
     QHash<QString, QString> placeholderValues(
-        const aide::design::ColorTokens& colors)
+        const aide::design::ColorTokens& colors,
+        const aide::design::Metrics& metrics)
     {
         QHash<QString, QString> values;
         for (const auto& token : aide::design::colorTokenFields<QColor>()) {
             values.insert(tokenName(token.first),
                           (colors.*(token.second)).name(QColor::HexRgb));
         }
-        for (const auto& token : aide::design::METRIC_TOKENS) {
-            values.insert(tokenName(token.first), px(token.second));
+        for (const auto& token : aide::design::metricTokenFields<int>()) {
+            values.insert(tokenName(token.first), px(metrics.*(token.second)));
         }
 
         // Values derived from tokens, internal to aIDE's QSS.
@@ -63,9 +64,8 @@ namespace
                       colors.accent.lightnessF() > CHECK_GLYPH_LIGHTNESS
                           ? ":/aide/style/check-on-dark.svg"
                           : ":/aide/style/check-on-light.svg");
-        values.insert(
-            "control-content-height",
-            px(aide::design::CONTROL_HEIGHT - (2 * aide::design::SPACE_SM)));
+        values.insert("control-content-height",
+                      px(metrics.controlHeight - (2 * metrics.spaceSm)));
         values.insert("data-font", dataFamilyList());
         return values;
     }
@@ -91,8 +91,9 @@ QString aide::design::resolvePlaceholders(const QString& qss,
     return resolved;
 }
 
-QString aide::design::applicationStyleSheet(const ColorTokens& colors)
+QString aide::design::applicationStyleSheet(const ColorTokens& colors,
+                                            const Metrics& metrics)
 {
     return resolvePlaceholders(readStyleSheetTemplate(),
-                               placeholderValues(colors));
+                               placeholderValues(colors, metrics));
 }

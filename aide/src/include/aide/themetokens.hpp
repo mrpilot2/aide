@@ -50,6 +50,40 @@ namespace aide
      * `ThemeColors{.accent = QColor("#ff8800")}`.
      */
     using ThemeColors = ColorTokenSet<std::optional<QColor>>;
+
+    /**
+     * @brief aIDE's metric Design Tokens (pixels), one field per token.
+     *
+     * In style sheets and in AppearanceManager::metric() each token is
+     * addressed by its kebab-case name (`spaceXs` is `space-xs`,
+     * `radiusControl` is `radius-control`, …).
+     *
+     * @tparam T The value type: `std::optional<int>` for the overrides a
+     *           Theme declares (see ThemeMetrics).
+     */
+    template <typename T>
+    struct MetricTokenSet
+    {
+        T spaceXs{};
+        T spaceSm{};
+        T spaceMd{};
+        T spaceLg{};
+        T spaceXl{};
+        T space2xl{};
+        T space3xl{};
+        T radiusControl{};
+        T radiusPopup{};
+        T controlHeight{};
+        T focusWidth{};
+    };
+
+    /**
+     * @brief The metric tokens a Theme overrides.
+     *
+     * Every token left unset falls back to aIDE's shared default metric set,
+     * which every Theme uses: `ThemeMetrics{.radiusControl = 8}`.
+     */
+    using ThemeMetrics = MetricTokenSet<std::optional<int>>;
 } // namespace aide
 
 #endif // AIDE_THEME_TOKENS_HPP

@@ -45,21 +45,60 @@ namespace aide::design
     constexpr auto DATA_FONT_FAMILY = "JetBrains Mono";
     constexpr int HEADING_WEIGHT    = QFont::DemiBold;
 
-    /// Metric tokens by kebab-case name; one shared set for every Theme.
-    constexpr auto METRIC_TOKENS =
-        std::to_array<std::pair<std::string_view, int>>({
-            {"space-xs", SPACE_XS},
-            {"space-sm", SPACE_SM},
-            {"space-md", SPACE_MD},
-            {"space-lg", SPACE_LG},
-            {"space-xl", SPACE_XL},
-            {"space-2xl", SPACE_2XL},
-            {"space-3xl", SPACE_3XL},
-            {"radius-control", RADIUS_CONTROL},
-            {"radius-popup", RADIUS_POPUP},
-            {"control-height", CONTROL_HEIGHT},
-            {"focus-width", FOCUS_WIDTH},
+    /// Metric token values in pixels.
+    using Metrics = MetricTokenSet<int>;
+
+    /// The shared default metric set, used by every Theme that does not
+    /// override a metric.
+    constexpr Metrics DEFAULT_METRICS{.spaceXs       = SPACE_XS,
+                                      .spaceSm       = SPACE_SM,
+                                      .spaceMd       = SPACE_MD,
+                                      .spaceLg       = SPACE_LG,
+                                      .spaceXl       = SPACE_XL,
+                                      .space2xl      = SPACE_2XL,
+                                      .space3xl      = SPACE_3XL,
+                                      .radiusControl = RADIUS_CONTROL,
+                                      .radiusPopup   = RADIUS_POPUP,
+                                      .controlHeight = CONTROL_HEIGHT,
+                                      .focusWidth    = FOCUS_WIDTH};
+
+    /// Kebab-case name and field of every metric token, in the order of
+    /// MetricTokenSet (see colorTokenFields()).
+    template <typename T>
+    constexpr auto metricTokenFields()
+    {
+        using Set = MetricTokenSet<T>;
+        return std::to_array<std::pair<std::string_view, T Set::*>>({
+            {"space-xs", &Set::spaceXs},
+            {"space-sm", &Set::spaceSm},
+            {"space-md", &Set::spaceMd},
+            {"space-lg", &Set::spaceLg},
+            {"space-xl", &Set::spaceXl},
+            {"space-2xl", &Set::space2xl},
+            {"space-3xl", &Set::space3xl},
+            {"radius-control", &Set::radiusControl},
+            {"radius-popup", &Set::radiusPopup},
+            {"control-height", &Set::controlHeight},
+            {"focus-width", &Set::focusWidth},
         });
+    }
+
+    /// Effective metric tokens of a Theme: its \p overrides on top of the
+    /// shared defaults.
+    inline Metrics resolveMetrics(const ThemeMetrics& overrides)
+    {
+        constexpr auto overrideFields = metricTokenFields<std::optional<int>>();
+        constexpr auto tokenFields    = metricTokenFields<int>();
+
+        Metrics metrics = DEFAULT_METRICS;
+        for (std::size_t i = 0; i < tokenFields.size(); ++i) {
+            const auto& themeValue = overrides.*(overrideFields.at(i).second);
+            if (themeValue) {
+                metrics.*(tokenFields.at(i).second) = *themeValue;
+            }
+        }
+        return metrics;
+    }
 
     /// Built-in colour token values of one Color Scheme (0xRRGGBB).
     using Colors = ColorTokenSet<QRgb>;
