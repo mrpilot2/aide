@@ -96,6 +96,7 @@ target_sources(
     aidetableviewtest.cpp
     aidetreeviewtest.cpp
     appearancemanagertest.cpp
+    appearancemanagerwarningstest.cpp
     applicationconfigtest.cpp
     bannertest.cpp
     buildinformationtest.cpp
@@ -105,6 +106,7 @@ target_sources(
     hierarchicalidtest.cpp
     notificationballoontest.cpp
     qtlogsinktest.cpp
+    recordinglogger.cpp
     searchfilterwidgettest.cpp
     settingspageregistrytest.cpp
     settingspagetest.cpp
@@ -167,7 +169,6 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       mocksettingsdialog.cpp
       nulllogger.cpp
       qtsettingstest.cpp
-      recordinglogger.cpp
       reportbugusecasetest.cpp
       searchfilterresultdelegatetest.cpp
       searchlineedittest.cpp

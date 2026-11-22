@@ -16,6 +16,14 @@ bool RecordingLogger::hasWarning() const
         m_lines, [](const Line& line) { return line.level == LogLevel::Warn; });
 }
 
+bool RecordingLogger::hasWarningMentioning(std::string_view text) const
+{
+    return std::ranges::any_of(m_lines, [text](const Line& line) {
+        return line.level == LogLevel::Warn &&
+               line.message.find(text) != std::string::npos;
+    });
+}
+
 void RecordingLogger::flush() {}
 
 void RecordingLogger::setLevel([[maybe_unused]] LogLevel level) {}

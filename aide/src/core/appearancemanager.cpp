@@ -1,7 +1,6 @@
 #include "aide/appearancemanager.hpp"
 
 #include <algorithm>
-#include <stdexcept>
 
 #include <QApplication>
 #include <QColor>
@@ -59,9 +58,11 @@ using aide::Theme;
 extern int qInitResources_icon_themes();
 
 AppearanceManager::AppearanceManager(
-    std::shared_ptr<SettingsInterface> settings, QObject* parent)
+    std::shared_ptr<SettingsInterface> settings, LoggerPtr logger,
+    QObject* parent)
     : QObject(parent)
     , m_settings(std::move(settings))
+    , m_logger(std::move(logger))
 {
     qInitResources_icon_themes();
 
@@ -89,14 +90,9 @@ AppearanceManager::AppearanceManager(
 
 void AppearanceManager::registerTheme(Theme theme)
 {
-    const auto isDuplicate =
-        std::ranges::any_of(m_themes, [&theme](const auto& existing) noexcept {
-            return existing.name == theme.name;
-        });
-    if (isDuplicate) {
-        throw std::invalid_argument(
-            "AppearanceManager: duplicate theme name '" +
-            theme.name.toStdString() + "'");
+    if (findTheme(theme.name) != nullptr) {
+        warn("ignoring duplicate Theme name '{}'", theme.name.toStdString());
+        return;
     }
     const auto themeName = theme.name;
     m_themes.push_back(std::move(theme));
@@ -130,7 +126,13 @@ void AppearanceManager::honorPersistedThemeIfPending(const QString& themeName)
 void AppearanceManager::addIconSearchPath(const QString& themeName,
                                           const QString& searchPath)
 {
-    findTheme(themeName).iconSearchPaths.append(searchPath);
+    auto* theme = findTheme(themeName);
+    if (theme == nullptr) {
+        warn("ignoring icon search path '{}' for unknown Theme '{}'",
+             searchPath.toStdString(), themeName.toStdString());
+        return;
+    }
+    theme->iconSearchPaths.append(searchPath);
 }
 
 QStringList AppearanceManager::themeNames() const
@@ -179,6 +181,7 @@ QColor AppearanceManager::color(const QString& tokenName) const
     for (const auto& token : aide::design::colorTokenFields<QColor>()) {
         if (name == token.first) { return m_activeColors.*(token.second); }
     }
+    warn("unknown colour token '{}'", name);
     return {};
 }
 
@@ -188,6 +191,7 @@ int AppearanceManager::metric(const QString& tokenName) const
     for (const auto& token : aide::design::metricTokenFields<int>()) {
         if (name == token.first) { return m_activeMetrics.*(token.second); }
     }
+    warn("unknown metric token '{}'", name);
     return 0;
 }
 
@@ -195,14 +199,19 @@ void AppearanceManager::applyAppearance(const QString& themeName,
                                         const QString& fontFamily,
                                         int fontSizePoints)
 {
-    const auto& theme = findTheme(themeName);
+    const auto* theme = findTheme(themeName);
+    if (theme == nullptr) {
+        warn("ignoring unknown Theme '{}'; keeping '{}'",
+             themeName.toStdString(), m_activeThemeName.toStdString());
+        return;
+    }
 
     const auto oldScheme = colorScheme();
 
     m_activeThemeName = themeName;
     m_activeFont      = QFont{fontFamily, fontSizePoints};
 
-    applyTheme(theme);
+    applyTheme(*theme);
     QApplication::setFont(m_activeFont);
 
     m_settings->setValue(settingsKeys().theme, themeName);
@@ -279,28 +288,12 @@ void AppearanceManager::applyIconSettings(const Theme& theme,
     QIcon::setThemeSearchPaths(searchPaths);
 }
 
-Theme& AppearanceManager::findTheme(const QString& name)
+Theme* AppearanceManager::findTheme(const QString& name)
 {
     const auto it = std::ranges::find_if(
         m_themes,
         [&name](const auto& thm) noexcept { return thm.name == name; });
-    if (it == m_themes.end()) {
-        throw std::invalid_argument("AppearanceManager: unknown theme '" +
-                                    name.toStdString() + "'");
-    }
-    return *it;
-}
-
-const Theme& AppearanceManager::findTheme(const QString& name) const
-{
-    const auto it = std::ranges::find_if(
-        m_themes,
-        [&name](const auto& thm) noexcept { return thm.name == name; });
-    if (it == m_themes.end()) {
-        throw std::invalid_argument("AppearanceManager: unknown theme '" +
-                                    name.toStdString() + "'");
-    }
-    return *it;
+    return (it != m_themes.end()) ? &*it : nullptr;
 }
 
 void AppearanceManager::restoreFromSettings()
@@ -335,8 +328,9 @@ void AppearanceManager::restoreFromSettings()
 void AppearanceManager::reapplySystemTheme()
 {
     const auto oldScheme    = colorScheme();
-    const auto& systemTheme = findTheme(SYSTEM_THEME_NAME);
-    applyTheme(systemTheme);
+    const auto* systemTheme = findTheme(SYSTEM_THEME_NAME);
+    if (systemTheme == nullptr) { return; }
+    applyTheme(*systemTheme);
     const auto newScheme = colorScheme();
     // cppcheck-suppress knownConditionTrueFalse
     if (newScheme != oldScheme) { emit colorSchemeChanged(newScheme); }

@@ -10,6 +10,7 @@
 #include <QStringList>
 
 #include <aide/colorscheme.hpp>
+#include <aide/loggerinterface.hpp>
 #include <aide/notificationtype.hpp>
 #include <aide/theme.hpp>
 #include <aide/themetokens.hpp>
@@ -23,8 +24,14 @@ namespace aide
         Q_OBJECT
 
     public:
+        /**
+         * Misuse of the API (duplicate or unknown Theme names, unknown token
+         * names) never throws: it logs a warning through \p logger and
+         * degrades gracefully. A null \p logger drops the warnings.
+         */
         explicit AppearanceManager(std::shared_ptr<SettingsInterface> settings,
-                                   QObject* parent = nullptr);
+                                   LoggerPtr logger = nullptr,
+                                   QObject* parent  = nullptr);
 
         void registerTheme(Theme theme);
         void addIconSearchPath(const QString& themeName,
@@ -40,7 +47,8 @@ namespace aide
          * @brief The active Theme's value of the colour Design Token
          * \p tokenName (kebab-case, e.g. `"accent"`, `"severity-error"`).
          *
-         * Returns an invalid QColor for an unknown token name.
+         * Logs a warning and returns an invalid QColor for an unknown
+         * token name.
          */
         [[nodiscard]] QColor color(const QString& tokenName) const;
 
@@ -48,7 +56,7 @@ namespace aide
          * @brief The active Theme's value, in pixels, of the metric Design
          * Token \p tokenName (e.g. `"radius-control"`, `"space-md"`).
          *
-         * Returns 0 for an unknown token name.
+         * Logs a warning and returns 0 for an unknown token name.
          */
         [[nodiscard]] int metric(const QString& tokenName) const;
 
@@ -64,13 +72,25 @@ namespace aide
 
         static void applyIconSettings(const Theme& theme, ColorScheme scheme);
 
-        Theme& findTheme(const QString& name);
-        [[nodiscard]] const Theme& findTheme(const QString& name) const;
+        // Logs a warning through the injected logger, prefixed with
+        // "AppearanceManager: "; a no-op without a logger.
+        template <typename... Args>
+        void warn(const std::format_string<Args...> fmt, Args&&... args) const
+        {
+            if (m_logger) {
+                m_logger->warn("AppearanceManager: {}",
+                               std::format(fmt, std::forward<Args>(args)...));
+            }
+        }
+
+        // nullptr for an unknown Theme name.
+        Theme* findTheme(const QString& name);
         void restoreFromSettings();
         void honorPersistedThemeIfPending(const QString& themeName);
         void reapplySystemTheme();
 
         std::shared_ptr<SettingsInterface> m_settings;
+        LoggerPtr m_logger;
         std::vector<Theme> m_themes;
         QString m_activeThemeName;
         QFont m_activeFont;
