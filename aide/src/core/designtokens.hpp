@@ -123,6 +123,37 @@ namespace aide::design
         return pal;
     }
 
+    /**
+     * @brief Colour tokens read back from a palette-defined Theme.
+     *
+     * Transitional adapter for Themes that still carry a QPalette (client
+     * Themes, System when the OS reports no colour scheme): it inverts the
+     * role mapping of paletteFor() so the style sheet can be resolved from
+     * tokens for them, too.
+     */
+    inline Colors colorsFromPalette(const QPalette& pal)
+    {
+        const auto rgb = [&pal](QPalette::ColorRole role) {
+            return pal.color(role).rgb();
+        };
+        return Colors{
+            .window        = rgb(QPalette::Window),
+            .base          = rgb(QPalette::Base),
+            .altBase       = rgb(QPalette::AlternateBase),
+            .surface       = rgb(QPalette::Button),
+            .surfaceHover  = rgb(QPalette::Midlight),
+            .border        = rgb(QPalette::Dark),
+            .controlBorder = rgb(QPalette::Mid),
+            .text          = rgb(QPalette::Text),
+            .textMuted     = rgb(QPalette::PlaceholderText),
+            .textDisabled = pal.color(QPalette::Disabled, QPalette::Text).rgb(),
+            .accent       = rgb(QPalette::Link),
+            .selection    = rgb(QPalette::Highlight),
+            .onSelection  = rgb(QPalette::HighlightedText),
+            .tooltip      = rgb(QPalette::ToolTipBase),
+            .onAccent     = rgb(QPalette::HighlightedText)};
+    }
+
     /// Colour marking "modified / user-changed" entries (accent, never pure
     /// blue, so it stays readable on dark surfaces).
     inline QColor modifiedMarkerColor()

@@ -271,26 +271,37 @@ ColorScheme AppearanceManager::schemeFromPalette(const QPalette& palette)
 // static
 void AppearanceManager::applyTheme(const Theme& theme)
 {
+    // Built-in Themes are defined by Design Tokens. Palette-defined Themes
+    // (client Themes, System without an OS preference) are read back into
+    // tokens so the style sheet is always resolved from tokens.
     QPalette palette = theme.palette;
-    if (theme.name == SYSTEM_THEME_NAME) {
+    auto colors      = aide::design::colorsFromPalette(theme.palette);
+    if (theme.name == LIGHT_THEME_NAME) {
+        colors = aide::design::LIGHT;
+    } else if (theme.name == DARK_THEME_NAME) {
+        colors = aide::design::DARK;
+    } else if (theme.name == SYSTEM_THEME_NAME) {
         // "System" follows the OS light/dark preference but is rendered with
-        // the aIDE design-system palettes. When the platform does not report
-        // a preference, fall back to the untouched platform palette.
+        // the aIDE Design Tokens. When the platform does not report a
+        // preference, fall back to the untouched platform palette.
         switch (QGuiApplication::styleHints()->colorScheme()) {
         case Qt::ColorScheme::Dark:
+            colors  = aide::design::DARK;
             palette = darkPalette();
             break;
         case Qt::ColorScheme::Light:
+            colors  = aide::design::LIGHT;
             palette = lightPalette();
             break;
         case Qt::ColorScheme::Unknown:
         default:
             palette = QPalette{};
+            colors  = aide::design::colorsFromPalette(palette);
             break;
         }
     }
     QApplication::setPalette(palette);
-    qApp->setStyleSheet(aide::design::applicationStyleSheet(palette));
+    qApp->setStyleSheet(aide::design::applicationStyleSheet(colors));
 }
 
 // static
