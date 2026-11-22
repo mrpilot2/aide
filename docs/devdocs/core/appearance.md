@@ -35,37 +35,44 @@ A theme is a plain aggregate, `aide::Theme`:
 struct Theme
 {
     QString     name;            // unique, shown in the settings combo box
-    QPalette    palette;         // applied via QApplication::setPalette()
-    QString     iconThemeName;   // QIcon::setThemeName() value
+    ColorScheme colorScheme;     // declared Light or Dark
+    ThemeColors colors;          // colour Design Token overrides
+    QString     iconThemeName;   // QIcon::setThemeName() value; empty = bundled set
     QStringList iconSearchPaths; // QIcon::setThemeSearchPaths() value
 };
 ```
 
+A Theme declares its Color Scheme and overrides only the colour Design Tokens it wants (`aide::ThemeColors`, one `std::optional<QColor>` per token, see `<aide/themetokens.hpp>`). Every token it leaves unset falls back to aIDE's built-in value for the declared Color Scheme. From the effective tokens aIDE generates both the application palette and the application style sheet. An empty `iconThemeName` selects the bundled icon set matching the Color Scheme.
+
 ### Built-in themes
 
-| Name | Palette | Icon theme | Behaviour |
+| Name | Design Tokens | Icon theme | Behaviour |
 |---|---|---|---|
-| **System** | Qt default (`QPalette{}`) | chosen automatically from the OS color scheme | Follows the OS and reacts to runtime dark/light switches |
-| **Light** | bundled light palette | `aide-dark` (dark icons on light background) | Fixed light appearance |
-| **Dark** | bundled dark palette | `aide-light` (light icons on dark background) | Fixed dark appearance |
+| **System** | Light or Dark tokens per OS preference (Light when the OS reports none) | follows the resolved Color Scheme | Follows the OS and reacts to runtime dark/light switches |
+| **Light** | Light tokens | `aide-dark` (dark icons on light background) | Fixed light appearance |
+| **Dark** | Dark tokens | `aide-light` (light icons on dark background) | Fixed dark appearance |
 
 !!! note
-    The icon theme is intentionally the *opposite* tone of the palette: a light UI needs dark icons for contrast, and vice versa. For the **System** theme aIDE measures the perceived luminance of the active window background and picks `aide-dark` or `aide-light` accordingly.
+    The icon theme is intentionally the *opposite* tone of the Color Scheme: a light UI needs dark icons for contrast, and vice versa. The Color Scheme is always declared (for **System**: the OS preference), never guessed from colours.
 
 ### Registering a custom theme
 
 Add your own theme before the user opens the settings dialog (typically right after constructing the `Application`):
 
 ```cpp
-QPalette bluePalette;
-bluePalette.setColor(QPalette::Window, QColor(200, 220, 255));
-bluePalette.setColor(QPalette::WindowText, Qt::black);
-bluePalette.setColor(QPalette::Base, Qt::white);
-// ... fill in the remaining roles ...
+constexpr QRgb blueWindow{0xDCEBFF};
+constexpr QRgb blueSurface{0xC8DCFF};
 
 app.appearanceManager().registerTheme(
-    {"Demo Blue", bluePalette, "aide-dark", {":/aide/icons"}});
+    {.name            = "Demo Blue",
+     .colorScheme     = aide::ColorScheme::Light,
+     .colors          = aide::ThemeColors{.window  = QColor(blueWindow),
+                                          .surface = QColor(blueSurface)},
+     .iconThemeName   = "",
+     .iconSearchPaths = {}});
 ```
+
+The active Theme's token values can be read with `color("accent")` (an invalid `QColor` for an unknown name) and `metric("radius-control")` (0 for an unknown name); `severityColor()` returns the `severity-*` tokens.
 
 Registered themes appear automatically in the Appearance settings page combo box. Registering a theme whose `name` already exists throws `std::invalid_argument`.
 

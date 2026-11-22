@@ -7,12 +7,12 @@
 #include <QColor>
 #include <QFont>
 #include <QObject>
-#include <QPalette>
 #include <QStringList>
 
 #include <aide/colorscheme.hpp>
 #include <aide/notificationtype.hpp>
 #include <aide/theme.hpp>
+#include <aide/themetokens.hpp>
 
 namespace aide
 {
@@ -36,6 +36,22 @@ namespace aide
         [[nodiscard]] ColorScheme colorScheme() const;
         [[nodiscard]] QColor severityColor(NotificationType type) const;
 
+        /**
+         * @brief The active Theme's value of the colour Design Token
+         * \p tokenName (kebab-case, e.g. `"accent"`, `"severity-error"`).
+         *
+         * Returns an invalid QColor for an unknown token name.
+         */
+        [[nodiscard]] QColor color(const QString& tokenName) const;
+
+        /**
+         * @brief The active Theme's value, in pixels, of the metric Design
+         * Token \p tokenName (e.g. `"radius-control"`, `"space-md"`).
+         *
+         * Returns 0 for an unknown token name.
+         */
+        [[nodiscard]] int metric(const QString& tokenName) const;
+
         void applyAppearance(const QString& themeName,
                              const QString& fontFamily, int fontSizePoints);
 
@@ -44,12 +60,9 @@ namespace aide
         void appearanceChanged();
 
     private:
-        static QPalette lightPalette();
-        static QPalette darkPalette();
-        static ColorScheme schemeFromPalette(const QPalette& palette);
-        static void applyTheme(const Theme& theme);
+        void applyTheme(const Theme& theme);
 
-        static void applyIconSettings(const Theme& theme);
+        static void applyIconSettings(const Theme& theme, ColorScheme scheme);
 
         Theme& findTheme(const QString& name);
         [[nodiscard]] const Theme& findTheme(const QString& name) const;
@@ -61,6 +74,8 @@ namespace aide
         std::vector<Theme> m_themes;
         QString m_activeThemeName;
         QFont m_activeFont;
+        ColorScheme m_activeScheme{ColorScheme::Light};
+        ColorTokenSet<QColor> m_activeColors;
 
         void updateSystemThemeConnection();
 
