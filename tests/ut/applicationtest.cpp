@@ -22,12 +22,15 @@
 #include <QtCore/QStandardPaths>
 
 #include <aide/aideconstants.hpp>
+#include <aide/appearancemanager.hpp>
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/colorscheme.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/mainwindowinterface.hpp>
 #include <aide/notificationtype.hpp>
 #include <aide/settings/settingspageregistry.hpp>
+#include <aide/theme.hpp>
 #include <aide/widgethelptopic.hpp>
 
 #include "mocksettingspage.hpp"
@@ -784,4 +787,92 @@ TEST_CASE("Settings dialog has no Context Help while help is inactive",
     });
 
     REQUIRE_FALSE(launcher->lastRequestedUrl.has_value());
+}
+
+namespace
+{
+    constexpr auto CLIENT_THEME = "Client Dark";
+
+    // Registers a Client Token, client QSS using it and a Dark client Theme
+    // overriding it, as a client does before building the Application.
+    aide::ApplicationConfig clientAppearanceConfig()
+    {
+        aide::Application::disableLoggingToConsole();
+        aide::Application::setApplicationName("aide_test");
+        aide::Application::setOrganizationName("aide_company");
+
+        return aide::ApplicationConfig{}
+            .defineToken("dps-bar", QColor("#112233"), QColor("#aabbcc"))
+            .addStyleSheet("QLabel#client { background: ${dps-bar}; }")
+            .registerTheme({.name            = CLIENT_THEME,
+                            .colorScheme     = aide::ColorScheme::Dark,
+                            .clientColors    = {{"dps-bar", QColor("#445566")}},
+                            .iconThemeName   = "",
+                            .iconSearchPaths = {}});
+    }
+
+    void applyThemeKeepingFont(aide::AppearanceManager& manager,
+                               const QString& themeName)
+    {
+        const auto font = manager.activeFont();
+        manager.applyAppearance(themeName, font.family(), font.pointSize());
+    }
+
+    // Persists @p themeName as the user's choice, through an Application
+    // that has the client Theme registered.
+    void persistTheme(const QString& themeName)
+    {
+        int numberOfArgs{1};
+        // NOLINTNEXTLINE
+        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
+        const aide::Application app(numberOfArgs, appName.data(),
+                                    clientAppearanceConfig());
+        applyThemeKeepingFont(app.appearanceManager(), themeName);
+    }
+} // namespace
+
+TEST_CASE("Application applies the appearance registered in its config",
+          "[Application]")
+{
+    const auto config = clientAppearanceConfig();
+    int numberOfArgs{1};
+    // NOLINTNEXTLINE
+    std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
+    const aide::Application app(numberOfArgs, appName.data(), config);
+
+    const auto& manager = app.appearanceManager();
+    const auto dpsBar   = manager.color("dps-bar");
+
+    REQUIRE(manager.themeNames().contains(CLIENT_THEME));
+    REQUIRE(dpsBar.isValid());
+    REQUIRE(qApp->styleSheet().contains(
+        "QLabel#client { background: " + dpsBar.name(QColor::HexRgb) + "; }"));
+    REQUIRE_FALSE(qApp->styleSheet().contains("${dps-bar}"));
+}
+
+TEST_CASE("Application restores a persisted client Theme at startup",
+          "[Application]")
+{
+    persistTheme(CLIENT_THEME);
+
+    int numberOfArgs{1};
+    // NOLINTNEXTLINE
+    std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
+    const aide::Application app(numberOfArgs, appName.data(),
+                                clientAppearanceConfig());
+
+    auto& manager         = app.appearanceManager();
+    const auto activeName = manager.activeThemeName();
+    const auto scheme     = manager.colorScheme();
+    const auto dpsBar     = manager.color("dps-bar");
+    const auto styleSheet = qApp->styleSheet();
+
+    // Back to the default, so the persisted Theme does not leak into later
+    // runs.
+    applyThemeKeepingFont(manager, "System");
+
+    REQUIRE(activeName == CLIENT_THEME);
+    REQUIRE(scheme == aide::ColorScheme::Dark);
+    REQUIRE(dpsBar == QColor("#445566"));
+    REQUIRE(styleSheet.contains("QLabel#client { background: #445566; }"));
 }

@@ -7,7 +7,9 @@
 
 #include <QUrl>
 
+#include <aide/appearanceregistrations.hpp>
 #include <aide/helptopicid.hpp>
+#include <aide/theme.hpp>
 #include <aide/urllauncherinterface.hpp>
 
 namespace aide
@@ -182,6 +184,44 @@ namespace aide
          * as declared: before any disable or remap.
          */
         [[nodiscard]] std::vector<HelpTopicId> declaredWidgetHelpTopics() const;
+
+        /**
+         * @brief Defines the Client Token @p name with one value per Color
+         * Scheme, in effect from the first apply at startup.
+         *
+         * Same rules as AppearanceManager::defineToken(); a colliding or
+         * duplicate name logs a warning when the Application is built.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& defineToken(const QString& name,
+                                       const QColor& lightValue,
+                                       const QColor& darkValue);
+
+        /**
+         * @brief Appends the client QSS @p qss after aIDE's style sheet, in
+         * effect from the first apply at startup.
+         *
+         * Same rules as AppearanceManager::addStyleSheet().
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& addStyleSheet(const QString& qss);
+
+        /**
+         * @brief Registers the Theme @p theme before the first apply, so a
+         * persisted choice of it is restored at startup without first
+         * applying another Theme.
+         *
+         * Same rules as AppearanceManager::registerTheme().
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& registerTheme(Theme theme);
+
+        /**
+         * @brief Everything passed to defineToken(), addStyleSheet() and
+         * registerTheme(), in registration order.
+         */
+        [[nodiscard]] const AppearanceRegistrations& appearanceRegistrations()
+            const;
 
     private:
         class Impl;

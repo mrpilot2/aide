@@ -10,6 +10,7 @@
 #include <QObject>
 #include <QStringList>
 
+#include <aide/appearanceregistrations.hpp>
 #include <aide/colorscheme.hpp>
 #include <aide/loggerinterface.hpp>
 #include <aide/notificationtype.hpp>
@@ -33,6 +34,20 @@ namespace aide
         explicit AppearanceManager(std::shared_ptr<SettingsInterface> settings,
                                    LoggerPtr logger = nullptr,
                                    QObject* parent  = nullptr);
+
+        /**
+         * @brief Registers \p startup (Client Tokens, client QSS, Themes)
+         * before applying anything, then applies the persisted Theme once,
+         * so a persisted client Theme is active without first applying a
+         * fallback Theme.
+         *
+         * Invalid registrations log warnings as the corresponding runtime
+         * calls do.
+         */
+        AppearanceManager(std::shared_ptr<SettingsInterface> settings,
+                          LoggerPtr logger,
+                          const AppearanceRegistrations& startup,
+                          QObject* parent = nullptr);
 
         void registerTheme(Theme theme);
         void addIconSearchPath(const QString& themeName,
@@ -97,6 +112,10 @@ namespace aide
     private:
         void applyTheme(const Theme& theme);
 
+        // Register without applying; false (after a warning) when rejected.
+        bool addTheme(Theme theme);
+        bool addClientToken(const ClientTokenDefinition& token);
+
         static void applyIconSettings(const Theme& theme, ColorScheme scheme);
 
         // Logs a warning through the injected logger, prefixed with
@@ -125,13 +144,7 @@ namespace aide
         ColorTokenSet<QColor> m_activeColors;
         MetricTokenSet<int> m_activeMetrics;
 
-        struct ClientToken
-        {
-            QString name;
-            QColor light;
-            QColor dark;
-        };
-        std::vector<ClientToken> m_clientTokens;
+        std::vector<ClientTokenDefinition> m_clientTokens;
         QHash<QString, QColor> m_activeClientColors;
         QStringList m_clientStyleSheets;
 

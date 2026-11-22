@@ -90,6 +90,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/aideconstants.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/aidesettingsprovider.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearancemanager.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearanceregistrations.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/applicationconfig.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/builtintoolwindows.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/colorscheme.hpp
