@@ -207,10 +207,8 @@ GotItTooltip::GotItTooltip(SettingsInterface& settings, const char* id,
 
     m_linkButton->setAutoRaise(true);
     m_linkButton->setCursor(Qt::PointingHandCursor);
-    m_linkButton->setStyleSheet(
-        QStringLiteral("QToolButton { border: none; text-decoration: "
-                       "underline; color: %1; }")
-            .arg(palette().color(QPalette::Link).name()));
+    // Link-style, drawn by aIDE's application style sheet.
+    m_linkButton->setProperty("aideRole", "link");
     m_linkButton->hide();
     connect(m_linkButton, &QToolButton::clicked, this, [this]() {
         if (m_linkHandler) { m_linkHandler(); }

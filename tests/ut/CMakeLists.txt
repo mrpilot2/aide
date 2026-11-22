@@ -186,6 +186,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       showsettingsdialogtest.cpp
       showsettingsdialoghelptest.cpp
       textmatchertest.cpp
+      thirdpartylicensesdialogtest.cpp
       systemmemorytest.cpp
       treeitemtest.cpp
       treemodeltest.cpp

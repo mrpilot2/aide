@@ -1,18 +1,24 @@
 #include <algorithm>
+#include <memory>
 
 #include <catch2/catch_test_macros.hpp>
 
 #include <QApplication>
 #include <QSignalSpy>
 #include <QToolButton>
+#include <QWidget>
 
+#include <aide/appearancemanager.hpp>
 #include <aide/notificationaction.hpp>
 #include <aide/notificationtype.hpp>
 
 #include "aide/gui/widgets/banner.hpp"
+#include "mocksettings.hpp"
 
+using aide::AppearanceManager;
 using aide::NotificationAction;
 using aide::NotificationType;
+using aide::test::MockSettings;
 using aide::widgets::Banner;
 
 namespace
@@ -88,4 +94,67 @@ TEST_CASE("A Banner's action", "[Banner]")
     (*actionButtonIt)->click();
 
     REQUIRE(handlerCalled);
+}
+
+namespace
+{
+    [[nodiscard]] bool hasNoLocalStyleSheet(const QWidget& widget)
+    {
+        const auto children = widget.findChildren<QWidget*>();
+        return widget.styleSheet().isEmpty() &&
+               std::ranges::all_of(children, [](const QWidget* child) {
+                   return child->styleSheet().isEmpty();
+               });
+    }
+
+    [[nodiscard]] QToolButton* findButton(const QWidget& parent,
+                                          const QString& text)
+    {
+        const auto buttons = parent.findChildren<QToolButton*>();
+        const auto it =
+            std::ranges::find_if(buttons, [&text](const QToolButton* button) {
+                return button->text() == text;
+            });
+        return it != buttons.cend() ? *it : nullptr;
+    }
+} // namespace
+
+TEST_CASE("A Banner sets no local style sheet", "[Banner]")
+{
+    for (auto type : {NotificationType::Information, NotificationType::Success,
+                      NotificationType::Warning, NotificationType::Error}) {
+        Banner banner(type, "Message");
+        banner.addAction(NotificationAction{.title = "Undo", .handler = {}});
+
+        REQUIRE(hasNoLocalStyleSheet(banner));
+    }
+}
+
+TEST_CASE("A Banner's action is a link-style button", "[Banner]")
+{
+    Banner banner(NotificationType::Information, "Message");
+    banner.addAction(NotificationAction{.title = "Undo", .handler = {}});
+
+    const auto* actionButton = findButton(banner, "Undo");
+    REQUIRE(actionButton != nullptr);
+    REQUIRE(actionButton->property("aideRole").toString() == "link");
+}
+
+TEST_CASE(
+    "A Banner's action link takes the accent colour from the "
+    "application style sheet",
+    "[Banner]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.applyAppearance("Light", QApplication::font().family(),
+                            QApplication::font().pointSize());
+
+    Banner banner(NotificationType::Information, "Message");
+    banner.addAction(NotificationAction{.title = "Undo", .handler = {}});
+    auto* actionButton = findButton(banner, "Undo");
+    REQUIRE(actionButton != nullptr);
+    actionButton->ensurePolished();
+
+    REQUIRE(actionButton->palette().color(QPalette::ButtonText) ==
+            QApplication::palette().color(QPalette::Link));
 }

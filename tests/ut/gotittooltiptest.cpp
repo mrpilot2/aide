@@ -294,3 +294,23 @@ TEST_CASE("GotItTooltip::isFirstRunAfterUpgrade", "[GotItTooltip]")
         QCoreApplication::setApplicationVersion(originalVersion);
     }
 }
+
+TEST_CASE(
+    "A GotItTooltip's link is a link-style button without a local "
+    "style sheet",
+    "[GotItTooltip]")
+{
+    MockSettings settings;
+    GotItTooltip tooltip(settings, "test.gotit.linkstyle", "Body");
+    tooltip.withLink("Learn more", []() {});
+
+    auto* linkButton = tooltip.findChild<QToolButton*>();
+    REQUIRE(linkButton != nullptr);
+    REQUIRE(linkButton->property("aideRole").toString() == "link");
+
+    REQUIRE(tooltip.styleSheet().isEmpty());
+    const auto children = tooltip.findChildren<QWidget*>();
+    for (const auto* child : children) {
+        REQUIRE(child->styleSheet().isEmpty());
+    }
+}

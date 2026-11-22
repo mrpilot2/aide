@@ -12,10 +12,9 @@ ThirdPartyLicensesDialog::ThirdPartyLicensesDialog(QWidget* parent)
 {
     m_ui->setupUi(this);
     m_ui->textBrowser->setOpenExternalLinks(true);
-    const QPalette palette;
-    m_ui->textBrowser->setStyleSheet(
-        QString("background-color: %1")
-            .arg(palette.color(QPalette::Disabled, QPalette::Window).name()));
+    // Its window-coloured background comes from aIDE's application style
+    // sheet, which targets this object name.
+    m_ui->textBrowser->setObjectName("aideThirdPartyLicensesText");
 }
 
 ThirdPartyLicensesDialog::~ThirdPartyLicensesDialog() = default;
