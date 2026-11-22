@@ -94,10 +94,12 @@ QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }
  *   QToolButton[aideRole="link"]
  *       Link-style button: Banner and NotificationBalloon actions, the
  *       GotItTooltip link.
+ *   QWidget#aideSeverityStripe[aideSeverity="..."]
+ *       Coloured left stripe of a Banner or NotificationBalloon; aideSeverity
+ *       is information, success, warning or error.
  *   QProgressBar#aideNotificationCountdown[aideSeverity="..."]
- *       NotificationBalloon countdown bar; aideSeverity is information,
- *       success, warning or error. The chunk colours match the balloon's
- *       severity stripe.
+ *       NotificationBalloon countdown bar; aideSeverity as for the stripe.
+ *       Stripe and countdown chunk take the severity Design Tokens.
  *   [aideSearchMatch="true"]
  *       Label, button or group box on a settings page that matches the
  *       settings search.
@@ -110,10 +112,14 @@ QToolButton[aideRole="link"]:disabled {
     border: none; text-decoration: underline; color: ${accent};
 }
 QProgressBar#aideNotificationCountdown { border: none; background: transparent; }
-QProgressBar#aideNotificationCountdown[aideSeverity="information"]::chunk { background-color: #1976d2; }
-QProgressBar#aideNotificationCountdown[aideSeverity="success"]::chunk { background-color: #388e3c; }
-QProgressBar#aideNotificationCountdown[aideSeverity="warning"]::chunk { background-color: #f57c00; }
-QProgressBar#aideNotificationCountdown[aideSeverity="error"]::chunk { background-color: #d32f2f; }
+QWidget#aideSeverityStripe[aideSeverity="information"] { background-color: ${severity-info}; }
+QWidget#aideSeverityStripe[aideSeverity="success"] { background-color: ${severity-success}; }
+QWidget#aideSeverityStripe[aideSeverity="warning"] { background-color: ${severity-warning}; }
+QWidget#aideSeverityStripe[aideSeverity="error"] { background-color: ${severity-error}; }
+QProgressBar#aideNotificationCountdown[aideSeverity="information"]::chunk { background-color: ${severity-info}; }
+QProgressBar#aideNotificationCountdown[aideSeverity="success"]::chunk { background-color: ${severity-success}; }
+QProgressBar#aideNotificationCountdown[aideSeverity="warning"]::chunk { background-color: ${severity-warning}; }
+QProgressBar#aideNotificationCountdown[aideSeverity="error"]::chunk { background-color: ${severity-error}; }
 QLabel[aideSearchMatch="true"], QAbstractButton[aideSearchMatch="true"],
 QGroupBox[aideSearchMatch="true"] {
     border: 2px solid #8b4513;

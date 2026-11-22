@@ -158,3 +158,37 @@ TEST_CASE(
     REQUIRE(actionButton->palette().color(QPalette::ButtonText) ==
             QApplication::palette().color(QPalette::Link));
 }
+
+namespace
+{
+    // Colour of the Banner's severity stripe as Qt paints it.
+    [[nodiscard]] QColor stripeColor(NotificationType type)
+    {
+        Banner banner(type, "Message");
+        banner.resize(BANNER_WIDTH, BANNER_HEIGHT);
+        banner.show();
+        QApplication::processEvents();
+
+        auto* stripe = banner.findChild<QWidget*>("aideSeverityStripe");
+        REQUIRE(stripe != nullptr);
+        const auto image = stripe->grab().toImage();
+        return image.pixelColor(image.width() / 2, image.height() / 2);
+    }
+} // namespace
+
+TEST_CASE(
+    "A Banner's stripe is painted in the active Theme's severity Design Token",
+    "[Banner]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    for (const auto* themeName : {"Light", "Dark"}) {
+        manager.applyAppearance(themeName, QApplication::font().family(),
+                                QApplication::font().pointSize());
+
+        for (auto type :
+             {NotificationType::Information, NotificationType::Success,
+              NotificationType::Warning, NotificationType::Error}) {
+            REQUIRE(stripeColor(type) == manager.severityColor(type));
+        }
+    }
+}

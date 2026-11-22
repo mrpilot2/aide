@@ -29,22 +29,6 @@ namespace
     constexpr int COUNTDOWN_TICK_MS{100};
     constexpr int SLIDE_ANIMATION_MS{200};
 
-    constexpr int INFORMATION_STRIPE_R{25};
-    constexpr int INFORMATION_STRIPE_G{118};
-    constexpr int INFORMATION_STRIPE_B{210};
-
-    constexpr int SUCCESS_STRIPE_R{56};
-    constexpr int SUCCESS_STRIPE_G{142};
-    constexpr int SUCCESS_STRIPE_B{60};
-
-    constexpr int WARNING_STRIPE_R{245};
-    constexpr int WARNING_STRIPE_G{124};
-    constexpr int WARNING_STRIPE_B{0};
-
-    constexpr int ERROR_STRIPE_R{211};
-    constexpr int ERROR_STRIPE_G{47};
-    constexpr int ERROR_STRIPE_B{47};
-
     // Below this QPalette::Window lightness (0-255), the active palette
     // counts as a dark theme.
     constexpr int DARK_THEME_LIGHTNESS_THRESHOLD{128};
@@ -55,41 +39,28 @@ namespace
 
     struct BalloonPalette
     {
-        QColor stripeColor;
         QString iconThemeName;
         // Value of the aideSeverity styling hook (see aide.qss).
         QString name;
     };
 
-    // Placeholder icon-name table, duplicated from Banner's own placeholder:
-    // both surfaces switch to AppearanceManager::severityColor() once #157
-    // lands per-type assets. The panel background is themed, not
-    // severity-tinted (see balloonSurfaceColor()), so only the stripe color
-    // carries severity here.
+    // Placeholder icon-name table, duplicated from Banner's own placeholder
+    // until #157 lands per-type assets. Stripe and countdown bar take their
+    // severity Design Token from aIDE's style sheet via the aideSeverity
+    // hook; the panel background is themed, not severity-tinted (see
+    // balloonSurfaceColor()).
     BalloonPalette paletteFor(NotificationType type)
     {
         switch (type) {
         case NotificationType::Success:
-            return {.stripeColor   = QColor(SUCCESS_STRIPE_R, SUCCESS_STRIPE_G,
-                                            SUCCESS_STRIPE_B),
-                    .iconThemeName = "emblem-ok",
-                    .name          = "success"};
+            return {.iconThemeName = "emblem-ok", .name = "success"};
         case NotificationType::Warning:
-            return {.stripeColor   = QColor(WARNING_STRIPE_R, WARNING_STRIPE_G,
-                                            WARNING_STRIPE_B),
-                    .iconThemeName = "dialog-warning",
-                    .name          = "warning"};
+            return {.iconThemeName = "dialog-warning", .name = "warning"};
         case NotificationType::Error:
-            return {.stripeColor =
-                        QColor(ERROR_STRIPE_R, ERROR_STRIPE_G, ERROR_STRIPE_B),
-                    .iconThemeName = "dialog-error",
-                    .name          = "error"};
+            return {.iconThemeName = "dialog-error", .name = "error"};
         case NotificationType::Information:
         default:
-            return {.stripeColor =
-                        QColor(INFORMATION_STRIPE_R, INFORMATION_STRIPE_G,
-                               INFORMATION_STRIPE_B),
-                    .iconThemeName = "dialog-information",
+            return {.iconThemeName = "dialog-information",
                     .name          = "information"};
         }
     }
@@ -145,12 +116,13 @@ NotificationBalloon::NotificationBalloon(NotificationType type,
 
     const auto severityPalette = paletteFor(type);
 
+    // Coloured by aIDE's application style sheet from the severity Design
+    // Token, chosen there by the aideSeverity property.
     auto* stripe = new QWidget(this);
     stripe->setFixedWidth(STRIPE_WIDTH);
-    stripe->setAutoFillBackground(true);
-    QPalette stripePalette = stripe->palette();
-    stripePalette.setColor(QPalette::Window, severityPalette.stripeColor);
-    stripe->setPalette(stripePalette);
+    stripe->setObjectName("aideSeverityStripe");
+    stripe->setProperty("aideSeverity", severityPalette.name);
+    stripe->setAttribute(Qt::WA_StyledBackground);
 
     auto* panel = new QWidget(this);
     panel->setAutoFillBackground(true);

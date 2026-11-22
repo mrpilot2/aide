@@ -228,3 +228,39 @@ TEST_CASE(
     REQUIRE(information != error);
     REQUIRE(information != QApplication::palette().color(QPalette::Highlight));
 }
+
+namespace
+{
+    // Colour of the balloon's severity stripe as Qt paints it.
+    [[nodiscard]] QColor stripeColor(NotificationType type)
+    {
+        NotificationBalloon balloon(type, "Title", "Message", true);
+        balloon.resize(balloon.width(), BALLOON_HEIGHT);
+        balloon.show();
+        QApplication::processEvents();
+
+        auto* stripe = balloon.findChild<QWidget*>("aideSeverityStripe");
+        REQUIRE(stripe != nullptr);
+        const auto image = stripe->grab().toImage();
+        return image.pixelColor(image.width() / 2, image.height() / 2);
+    }
+} // namespace
+
+TEST_CASE(
+    "A NotificationBalloon's stripe and countdown bar are painted in the "
+    "active Theme's severity Design Token",
+    "[NotificationBalloon]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    for (const auto* themeName : {"Light", "Dark"}) {
+        manager.applyAppearance(themeName, QApplication::font().family(),
+                                QApplication::font().pointSize());
+
+        for (auto type :
+             {NotificationType::Information, NotificationType::Success,
+              NotificationType::Warning, NotificationType::Error}) {
+            REQUIRE(stripeColor(type) == manager.severityColor(type));
+            REQUIRE(countdownChunkColor(type) == manager.severityColor(type));
+        }
+    }
+}
