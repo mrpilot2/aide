@@ -78,6 +78,18 @@ namespace aide
         void defineToken(const QString& name, const QColor& lightValue,
                          const QColor& darkValue);
 
+        /**
+         * @brief Appends the client QSS \p qss after aIDE's style sheet, for
+         * every Theme, so client rules win at equal specificity.
+         *
+         * `${token-name}` placeholders resolve against the active Theme's
+         * aIDE Design Tokens and Client Tokens and re-resolve on every Theme
+         * switch. An unknown placeholder logs a warning and is left as it
+         * is. Style sheets apply in registration order. Re-applies the
+         * active Theme and emits appearanceChanged().
+         */
+        void addStyleSheet(const QString& qss);
+
     signals:
         void colorSchemeChanged(aide::ColorScheme scheme);
         void appearanceChanged();
@@ -121,6 +133,7 @@ namespace aide
         };
         std::vector<ClientToken> m_clientTokens;
         QHash<QString, QColor> m_activeClientColors;
+        QStringList m_clientStyleSheets;
 
         void updateSystemThemeConnection();
 

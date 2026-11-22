@@ -72,7 +72,8 @@ namespace
 } // namespace
 
 QString aide::design::resolvePlaceholders(const QString& qss,
-                                          const QHash<QString, QString>& values)
+                                          const QHash<QString, QString>& values,
+                                          QStringList* unknownNames)
 {
     static const QRegularExpression placeholder(R"(\$\{([A-Za-z0-9_-]+)\})");
 
@@ -84,16 +85,37 @@ QString aide::design::resolvePlaceholders(const QString& qss,
         const auto match = matches.next();
         resolved += qss.mid(last, match.capturedStart() - last);
         const auto it = values.constFind(match.captured(1));
-        resolved += (it != values.cend()) ? *it : match.captured(0);
+        if (it != values.cend()) {
+            resolved += *it;
+        } else {
+            resolved += match.captured(0);
+            if (unknownNames != nullptr) {
+                unknownNames->append(match.captured(1));
+            }
+        }
         last = match.capturedEnd();
     }
     resolved += qss.mid(last);
     return resolved;
 }
 
-QString aide::design::applicationStyleSheet(const ColorTokens& colors,
-                                            const Metrics& metrics)
+aide::design::StyleSheet aide::design::applicationStyleSheet(
+    const ColorTokens& colors, const Metrics& metrics,
+    const QHash<QString, QColor>& clientColors,
+    const QStringList& clientStyleSheets)
 {
-    return resolvePlaceholders(readStyleSheetTemplate(),
-                               placeholderValues(colors, metrics));
+    StyleSheet sheet;
+    auto values = placeholderValues(colors, metrics);
+    sheet.text  = resolvePlaceholders(readStyleSheetTemplate(), values,
+                                      &sheet.unknownPlaceholders);
+
+    for (auto it = clientColors.cbegin(); it != clientColors.cend(); ++it) {
+        values.insert(it.key(), it.value().name(QColor::HexRgb));
+    }
+    for (const auto& clientSheet : clientStyleSheets) {
+        sheet.text += '\n';
+        sheet.text += resolvePlaceholders(clientSheet, values,
+                                          &sheet.unknownPlaceholders);
+    }
+    return sheet;
 }

@@ -219,6 +219,16 @@ void AppearanceManager::defineToken(const QString& name,
     emit appearanceChanged();
 }
 
+void AppearanceManager::addStyleSheet(const QString& qss)
+{
+    m_clientStyleSheets.append(qss);
+
+    if (const auto* theme = findTheme(m_activeThemeName)) {
+        applyTheme(*theme);
+    }
+    emit appearanceChanged();
+}
+
 int AppearanceManager::metric(const QString& tokenName) const
 {
     const auto name = tokenName.toStdString();
@@ -283,8 +293,14 @@ void AppearanceManager::applyTheme(const Theme& theme)
     }
 
     QApplication::setPalette(aide::design::paletteFor(m_activeColors));
-    qApp->setStyleSheet(
-        aide::design::applicationStyleSheet(m_activeColors, m_activeMetrics));
+    const auto styleSheet = aide::design::applicationStyleSheet(
+        m_activeColors, m_activeMetrics, m_activeClientColors,
+        m_clientStyleSheets);
+    for (const auto& name : styleSheet.unknownPlaceholders) {
+        warn("unknown placeholder '${{{}}}' in style sheet; left unresolved",
+             name.toStdString());
+    }
+    qApp->setStyleSheet(styleSheet.text);
     applyIconSettings(theme, m_activeScheme);
 }
 
