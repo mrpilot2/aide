@@ -405,3 +405,131 @@ TEST_CASE("Bundled aide status icons are registered at runtime",
         }
     }
 }
+
+namespace
+{
+    QString styleSheetAfterApplying(AppearanceManager& manager,
+                                    const QString& themeName)
+    {
+        manager.applyAppearance(themeName, QApplication::font().family(),
+                                QApplication::font().pointSize());
+        return qApp->styleSheet();
+    }
+} // namespace
+
+TEST_CASE("AppearanceManager style sheet has no unresolved placeholders",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+
+    for (const auto* themeName : {"Light", "Dark", "System"}) {
+        const auto styleSheet = styleSheetAfterApplying(manager, themeName);
+        INFO(themeName);
+        REQUIRE_FALSE(styleSheet.isEmpty());
+        REQUIRE_FALSE(styleSheet.contains("${"));
+    }
+}
+
+TEST_CASE("AppearanceManager Light style sheet uses the Light colour tokens",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    const auto styleSheet = styleSheetAfterApplying(manager, "Light");
+
+    REQUIRE(styleSheet.contains("#2a62a6")); // accent
+    REQUIRE(styleSheet.contains("#cbd1db")); // border
+    REQUIRE(styleSheet.contains("#8791a1")); // control-border
+    REQUIRE(styleSheet.contains("#1f2430")); // text
+    REQUIRE(styleSheet.contains("#7b8494")); // text-disabled
+    REQUIRE(styleSheet.contains("#fffbe6")); // tooltip
+    REQUIRE(styleSheet.contains("#dde2ea")); // surface-hover
+}
+
+TEST_CASE("AppearanceManager Dark style sheet uses the Dark colour tokens",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    const auto styleSheet = styleSheetAfterApplying(manager, "Dark");
+
+    REQUIRE(styleSheet.contains("#7fb0e8"));       // accent
+    REQUIRE(styleSheet.contains("#343b49"));       // border
+    REQUIRE(styleSheet.contains("#5b6577"));       // control-border
+    REQUIRE(styleSheet.contains("#e6e9ef"));       // text
+    REQUIRE(styleSheet.contains("#6f7a8c"));       // text-disabled
+    REQUIRE(styleSheet.contains("#2c3442"));       // tooltip, surface-hover
+    REQUIRE_FALSE(styleSheet.contains("#2a62a6")); // no Light accent
+}
+
+TEST_CASE("AppearanceManager style sheet resolves metric tokens to pixels",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    const auto styleSheet = styleSheetAfterApplying(manager, "Light");
+
+    REQUIRE(styleSheet.contains("border-radius: 4px")); // radius-control
+    REQUIRE(styleSheet.contains("border-radius: 6px")); // radius-popup
+    REQUIRE(styleSheet.contains("2px solid #2a62a6"));  // focus ring
+    REQUIRE(styleSheet.contains("min-height: 20px"));   // control content
+}
+
+TEST_CASE("AppearanceManager style sheet picks the check mark by accent",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+
+    const auto light = styleSheetAfterApplying(manager, "Light");
+    REQUIRE(light.contains(":/aide/style/check-on-light.svg"));
+    REQUIRE_FALSE(light.contains(":/aide/style/check-on-dark.svg"));
+
+    const auto dark = styleSheetAfterApplying(manager, "Dark");
+    REQUIRE(dark.contains(":/aide/style/check-on-dark.svg"));
+    REQUIRE_FALSE(dark.contains(":/aide/style/check-on-light.svg"));
+}
+
+TEST_CASE("AppearanceManager Light palette roles come from the Light tokens",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.applyAppearance("Light", QApplication::font().family(),
+                            QApplication::font().pointSize());
+    const auto pal = QApplication::palette();
+
+    REQUIRE(pal.color(QPalette::Window) == QColor("#f3f4f7"));
+    REQUIRE(pal.color(QPalette::Base) == QColor("#ffffff"));
+    REQUIRE(pal.color(QPalette::AlternateBase) == QColor("#f6f7fa"));
+    REQUIRE(pal.color(QPalette::Button) == QColor("#e9ecf1"));
+    REQUIRE(pal.color(QPalette::Text) == QColor("#1f2430"));
+    REQUIRE(pal.color(QPalette::PlaceholderText) == QColor("#566073"));
+    REQUIRE(pal.color(QPalette::Link) == QColor("#2a62a6"));
+    REQUIRE(pal.color(QPalette::Highlight) == QColor("#2a62a6"));
+    REQUIRE(pal.color(QPalette::HighlightedText) == QColor("#ffffff"));
+    REQUIRE(pal.color(QPalette::ToolTipBase) == QColor("#fffbe6"));
+    REQUIRE(pal.color(QPalette::Midlight) == QColor("#dde2ea"));
+    REQUIRE(pal.color(QPalette::Mid) == QColor("#8791a1"));
+    REQUIRE(pal.color(QPalette::Dark) == QColor("#cbd1db"));
+    REQUIRE(pal.color(QPalette::Disabled, QPalette::Text) == QColor("#7b8494"));
+}
+
+TEST_CASE("AppearanceManager Dark palette roles come from the Dark tokens",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.applyAppearance("Dark", QApplication::font().family(),
+                            QApplication::font().pointSize());
+    const auto pal = QApplication::palette();
+
+    REQUIRE(pal.color(QPalette::Window) == QColor("#1b1f27"));
+    REQUIRE(pal.color(QPalette::Base) == QColor("#14171d"));
+    REQUIRE(pal.color(QPalette::AlternateBase) == QColor("#1f242d"));
+    REQUIRE(pal.color(QPalette::Button) == QColor("#232833"));
+    REQUIRE(pal.color(QPalette::Text) == QColor("#e6e9ef"));
+    REQUIRE(pal.color(QPalette::PlaceholderText) == QColor("#a3adbd"));
+    REQUIRE(pal.color(QPalette::Link) == QColor("#7fb0e8"));
+    REQUIRE(pal.color(QPalette::Highlight) == QColor("#3a6ea5"));
+    REQUIRE(pal.color(QPalette::HighlightedText) == QColor("#f4f7fb"));
+    REQUIRE(pal.color(QPalette::ToolTipBase) == QColor("#2c3442"));
+    REQUIRE(pal.color(QPalette::Midlight) == QColor("#2c3442"));
+    REQUIRE(pal.color(QPalette::Mid) == QColor("#5b6577"));
+    REQUIRE(pal.color(QPalette::Dark) == QColor("#343b49"));
+    REQUIRE(pal.color(QPalette::Disabled, QPalette::Text) == QColor("#6f7a8c"));
+}

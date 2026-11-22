@@ -1,0 +1,90 @@
+/*
+ * aIDE application style sheet (see docs/design-system.md).
+ *
+ * Placeholders of the form $ { token-name } (written without the spaces) are
+ * resolved from the active Theme's Design Tokens: colour tokens become
+ * #rrggbb, metric tokens become Npx. Values derived from tokens, used only by
+ * aIDE's own QSS:
+ *   control-content-height  control-height minus vertical padding
+ *   check-image             check-mark glyph matching the accent lightness
+ *   data-font               quoted font-family list of the data font
+ */
+QToolTip {
+    background-color: ${tooltip}; color: ${text};
+    border: 1px solid ${border}; border-radius: ${radius-popup};
+    padding: ${space-sm} ${space-md};
+}
+QPushButton, QToolButton {
+    background-color: ${surface}; color: ${text};
+    border: 1px solid ${border}; border-radius: ${radius-control};
+    padding: ${space-sm} ${space-lg}; min-height: ${control-content-height};
+}
+QToolButton { padding: ${space-sm} ${space-md}; }
+QPushButton:hover, QToolButton:hover { background-color: ${surface-hover}; }
+QPushButton:pressed, QToolButton:pressed { background-color: ${border}; }
+QPushButton:default { border-color: ${accent}; }
+QPushButton:focus, QToolButton:focus { border: ${focus-width} solid ${accent}; }
+QPushButton:disabled, QToolButton:disabled {
+    color: ${text-disabled}; background-color: ${window};
+}
+QLineEdit, QComboBox, QKeySequenceEdit, QPlainTextEdit, QTextEdit {
+    background-color: ${base}; color: ${text};
+    border: 1px solid ${border}; border-radius: ${radius-control};
+    padding: ${space-xs} ${space-sm}; min-height: ${control-content-height};
+    selection-background-color: ${selection}; selection-color: ${on-selection};
+}
+QLineEdit:focus, QComboBox:focus, QKeySequenceEdit:focus,
+QPlainTextEdit:focus, QTextEdit:focus {
+    border: ${focus-width} solid ${accent};
+}
+QAbstractSpinBox, QKeySequenceEdit { font-family: ${data-font}; }
+QComboBox QAbstractItemView {
+    background-color: ${base}; border: 1px solid ${border};
+    selection-background-color: ${selection}; selection-color: ${on-selection};
+}
+QAbstractItemView {
+    background-color: ${base}; border: 1px solid ${border};
+    selection-background-color: ${selection}; selection-color: ${on-selection};
+}
+QAbstractItemView:focus { border: 1px solid ${accent}; }
+QHeaderView::section {
+    background-color: ${surface}; color: ${text};
+    border: none; border-right: 1px solid ${border};
+    border-bottom: 1px solid ${border}; padding: ${space-sm} ${space-md};
+}
+QMenuBar { background-color: ${window}; }
+QMenuBar::item { padding: ${space-sm} ${space-md}; background: transparent; border-radius: ${radius-control}; }
+QMenuBar::item:selected { background-color: ${surface-hover}; }
+QMenu {
+    background-color: ${window}; border: 1px solid ${border};
+    padding: ${space-sm};
+}
+QMenu::item { padding: ${space-sm} ${space-xl} ${space-sm} ${space-lg}; border-radius: ${radius-control}; }
+QMenu::item:selected { background-color: ${selection}; color: ${on-selection}; }
+QMenu::item:disabled { color: ${text-disabled}; }
+QMenu::separator { height: 1px; background: ${border}; margin: ${space-sm} ${space-md}; }
+QCheckBox::indicator, QRadioButton::indicator {
+    width: 14px; height: 14px; background-color: ${base};
+    border: 1px solid ${control-border}; border-radius: ${radius-control};
+}
+QRadioButton::indicator { border-radius: 8px; }
+QCheckBox::indicator:checked {
+    background-color: ${accent}; border-color: ${accent};
+    image: url(${check-image});
+}
+QRadioButton::indicator:checked {
+    background-color: qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5,
+        stop:0 ${accent}, stop:0.45 ${accent}, stop:0.55 ${base}, stop:1 ${base});
+    border-color: ${accent};
+}
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled { border-color: ${border}; }
+QCheckBox::indicator:focus, QRadioButton::indicator:focus { border: ${focus-width} solid ${accent}; }
+QSplitter::handle { background-color: ${border}; }
+QSplitter::handle:horizontal { width: 1px; }
+QSplitter::handle:vertical { height: 1px; }
+QScrollBar:vertical { background: transparent; width: ${space-lg}; margin: 0; }
+QScrollBar:horizontal { background: transparent; height: ${space-lg}; margin: 0; }
+QScrollBar::handle { background: ${border}; border-radius: ${radius-control}; min-height: ${space-xl}; min-width: ${space-xl}; }
+QScrollBar::handle:hover { background: ${text-disabled}; }
+QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
+QScrollBar::add-page, QScrollBar::sub-page { background: transparent; }

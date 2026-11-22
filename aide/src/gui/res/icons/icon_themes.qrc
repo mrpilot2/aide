@@ -24,5 +24,6 @@
   <qresource prefix="/aide/style">
     <file alias="check-on-light.svg">../style/check-on-light.svg</file>
     <file alias="check-on-dark.svg">../style/check-on-dark.svg</file>
+    <file alias="aide.qss">../style/aide.qss</file>
   </qresource>
 </RCC>
