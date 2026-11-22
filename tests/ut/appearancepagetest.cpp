@@ -118,7 +118,7 @@ TEST_CASE("AppearancePage picks up themes registered after construction",
     // A consumer registers a theme after ApplicationBuilder (and thus the
     // page) has already been constructed.
     manager.registerTheme({.name            = "Demo Blue",
-                           .palette         = QPalette{},
+                           .colorScheme     = aide::ColorScheme::Light,
                            .iconThemeName   = "",
                            .iconSearchPaths = {}});
 

@@ -6,12 +6,15 @@
 #include <QApplication>
 #include <QFile>
 #include <QIcon>
+#include <QPalette>
 #include <QSignalSpy>
+#include <QStyleHints>
 
 #include <aide/appearancemanager.hpp>
 #include <aide/colorscheme.hpp>
 #include <aide/notificationtype.hpp>
 #include <aide/theme.hpp>
+#include <aide/themetokens.hpp>
 
 #include "mocksettings.hpp"
 
@@ -19,6 +22,7 @@ using aide::AppearanceManager;
 using aide::ColorScheme;
 using aide::NotificationType;
 using aide::Theme;
+using aide::ThemeColors;
 using aide::test::MockSettings;
 
 TEST_CASE("AppearanceManager has three built-in themes", "[AppearanceManager]")
@@ -58,7 +62,7 @@ TEST_CASE("AppearanceManager registerTheme", "[AppearanceManager]")
     SECTION("succeeds for a new unique theme name")
     {
         const Theme custom{.name            = "CustomTheme",
-                           .palette         = QPalette{},
+                           .colorScheme     = ColorScheme::Light,
                            .iconThemeName   = "",
                            .iconSearchPaths = {}};
         REQUIRE_NOTHROW(manager.registerTheme(custom));
@@ -68,23 +72,25 @@ TEST_CASE("AppearanceManager registerTheme", "[AppearanceManager]")
     SECTION("throws on duplicate consumer-defined name")
     {
         manager.registerTheme({.name            = "CustomTheme",
-                               .palette         = QPalette{},
+                               .colorScheme     = ColorScheme::Light,
                                .iconThemeName   = "",
                                .iconSearchPaths = {}});
-        REQUIRE_THROWS_AS(manager.registerTheme({.name          = "CustomTheme",
-                                                 .palette       = QPalette{},
-                                                 .iconThemeName = "",
-                                                 .iconSearchPaths = {}}),
-                          std::invalid_argument);
+        REQUIRE_THROWS_AS(
+            manager.registerTheme({.name            = "CustomTheme",
+                                   .colorScheme     = ColorScheme::Light,
+                                   .iconThemeName   = "",
+                                   .iconSearchPaths = {}}),
+            std::invalid_argument);
     }
 
     SECTION("throws when name matches a built-in theme")
     {
-        REQUIRE_THROWS_AS(manager.registerTheme({.name            = "Light",
-                                                 .palette         = QPalette{},
-                                                 .iconThemeName   = "",
-                                                 .iconSearchPaths = {}}),
-                          std::invalid_argument);
+        REQUIRE_THROWS_AS(
+            manager.registerTheme({.name            = "Light",
+                                   .colorScheme     = ColorScheme::Light,
+                                   .iconThemeName   = "",
+                                   .iconSearchPaths = {}}),
+            std::invalid_argument);
     }
 }
 
@@ -197,7 +203,7 @@ TEST_CASE("AppearanceManager settings save and restore", "[AppearanceManager]")
         {
             AppearanceManager writer{settings};
             writer.registerTheme({.name            = "Demo Blue",
-                                  .palette         = QPalette{},
+                                  .colorScheme     = ColorScheme::Light,
                                   .iconThemeName   = "",
                                   .iconSearchPaths = {}});
             writer.applyAppearance("Demo Blue", "Courier", testFontSize);
@@ -210,7 +216,7 @@ TEST_CASE("AppearanceManager settings save and restore", "[AppearanceManager]")
 
         // ... but registering it later must apply the persisted choice.
         reader.registerTheme({.name            = "Demo Blue",
-                              .palette         = QPalette{},
+                              .colorScheme     = ColorScheme::Light,
                               .iconThemeName   = "",
                               .iconSearchPaths = {}});
         REQUIRE(reader.activeThemeName() == "Demo Blue");
@@ -230,7 +236,7 @@ TEST_CASE("AppearanceManager settings save and restore", "[AppearanceManager]")
         REQUIRE(reader.activeThemeName() == "Dark");
 
         reader.registerTheme({.name            = "Demo Blue",
-                              .palette         = QPalette{},
+                              .colorScheme     = ColorScheme::Light,
                               .iconThemeName   = "",
                               .iconSearchPaths = {}});
         REQUIRE(reader.activeThemeName() == "Dark");
@@ -319,7 +325,7 @@ TEST_CASE(
     // search paths of its own must still resolve them from :/aide/icons.
     AppearanceManager manager{std::make_shared<MockSettings>()};
     manager.registerTheme({.name            = "Consumer",
-                           .palette         = QPalette{},
+                           .colorScheme     = ColorScheme::Light,
                            .iconThemeName   = "aide-dark",
                            .iconSearchPaths = {}});
 
@@ -532,4 +538,208 @@ TEST_CASE("AppearanceManager Dark palette roles come from the Dark tokens",
     REQUIRE(pal.color(QPalette::Mid) == QColor("#5b6577"));
     REQUIRE(pal.color(QPalette::Dark) == QColor("#343b49"));
     REQUIRE(pal.color(QPalette::Disabled, QPalette::Text) == QColor("#6f7a8c"));
+}
+
+namespace
+{
+    void applyTheme(AppearanceManager& manager, const QString& themeName)
+    {
+        manager.applyAppearance(themeName, QApplication::font().family(),
+                                QApplication::font().pointSize());
+    }
+
+    // Declared Dark, overriding only the accent colour token.
+    Theme accentOnlyDarkTheme()
+    {
+        return {.name            = "Accent Only",
+                .colorScheme     = ColorScheme::Dark,
+                .colors          = ThemeColors{.accent = QColor("#ff8800")},
+                .iconThemeName   = "",
+                .iconSearchPaths = {}};
+    }
+} // namespace
+
+TEST_CASE(
+    "AppearanceManager Theme overriding only accent falls back to its "
+    "Color Scheme's tokens in the palette",
+    "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme(accentOnlyDarkTheme());
+    applyTheme(manager, "Accent Only");
+    const auto pal = QApplication::palette();
+
+    REQUIRE(pal.color(QPalette::Link) == QColor("#ff8800"));
+    REQUIRE(pal.color(QPalette::Window) == QColor("#1b1f27"));
+    REQUIRE(pal.color(QPalette::Base) == QColor("#14171d"));
+    REQUIRE(pal.color(QPalette::Text) == QColor("#e6e9ef"));
+    REQUIRE(pal.color(QPalette::Highlight) == QColor("#3a6ea5"));
+}
+
+TEST_CASE(
+    "AppearanceManager Theme overriding only accent falls back to its "
+    "Color Scheme's tokens in the style sheet",
+    "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme(accentOnlyDarkTheme());
+    const auto styleSheet = styleSheetAfterApplying(manager, "Accent Only");
+
+    REQUIRE(styleSheet.contains("2px solid #ff8800")); // overridden accent
+    REQUIRE(styleSheet.contains("#343b49"));           // Dark border
+    REQUIRE(styleSheet.contains("#e6e9ef"));           // Dark text
+    REQUIRE_FALSE(styleSheet.contains("#7fb0e8"));     // no Dark accent
+    REQUIRE_FALSE(styleSheet.contains("${"));
+}
+
+TEST_CASE("AppearanceManager colorScheme is the Theme's declared scheme",
+          "[AppearanceManager]")
+{
+    // Window colours that would read as light are declared Dark: no
+    // luminance heuristic may override the declaration.
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme({.name        = "Bright but Dark",
+                           .colorScheme = ColorScheme::Dark,
+                           .colors = ThemeColors{.window = QColor("#ffffff"),
+                                                 .base   = QColor("#ffffff")},
+                           .iconThemeName   = "",
+                           .iconSearchPaths = {}});
+    applyTheme(manager, "Bright but Dark");
+
+    REQUIRE(manager.colorScheme() == ColorScheme::Dark);
+    REQUIRE(QApplication::palette().color(QPalette::Window) ==
+            QColor("#ffffff"));
+}
+
+TEST_CASE(
+    "AppearanceManager icon set follows a client Theme's declared "
+    "Color Scheme",
+    "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme({.name        = "Client Dark",
+                           .colorScheme = ColorScheme::Dark,
+                           .colors = ThemeColors{.window = QColor("#ffffff")},
+                           .iconThemeName   = "",
+                           .iconSearchPaths = {}});
+    manager.registerTheme({.name            = "Client Light",
+                           .colorScheme     = ColorScheme::Light,
+                           .colors          = {},
+                           .iconThemeName   = "",
+                           .iconSearchPaths = {}});
+
+    applyTheme(manager, "Client Dark");
+    REQUIRE(QIcon::themeName() == "aide-light");
+
+    applyTheme(manager, "Client Light");
+    REQUIRE(QIcon::themeName() == "aide-dark");
+}
+
+TEST_CASE(
+    "AppearanceManager System Theme without an OS preference applies "
+    "the Light tokens",
+    "[AppearanceManager]")
+{
+    if (QGuiApplication::styleHints()->colorScheme() !=
+        Qt::ColorScheme::Unknown) {
+        SKIP("the platform reports a colour scheme");
+    }
+
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    applyTheme(manager, "Dark");
+    applyTheme(manager, "System");
+
+    REQUIRE(manager.colorScheme() == ColorScheme::Light);
+    REQUIRE(QApplication::palette().color(QPalette::Window) ==
+            QColor("#f3f4f7"));
+    REQUIRE(qApp->styleSheet().contains("#2a62a6")); // Light accent
+    REQUIRE(QIcon::themeName() == "aide-dark");
+}
+
+TEST_CASE(
+    "AppearanceManager severityColor returns a Theme's severity "
+    "overrides",
+    "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme(
+        {.name            = "Loud Errors",
+         .colorScheme     = ColorScheme::Dark,
+         .colors          = ThemeColors{.severityError = QColor("#ff0000")},
+         .iconThemeName   = "",
+         .iconSearchPaths = {}});
+    applyTheme(manager, "Loud Errors");
+
+    REQUIRE(manager.severityColor(NotificationType::Error) ==
+            QColor("#ff0000"));
+    // Not overridden: the Dark default.
+    REQUIRE(manager.severityColor(NotificationType::Warning) ==
+            QColor("#cba64d"));
+}
+
+TEST_CASE("AppearanceManager color returns the active Theme's colour tokens",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+
+    applyTheme(manager, "Light");
+    REQUIRE(manager.color("accent") == QColor("#2a62a6"));
+    REQUIRE(manager.color("text-muted") == QColor("#566073"));
+    REQUIRE(manager.color("on-accent") == QColor("#ffffff"));
+    REQUIRE(manager.color("severity-info") == QColor("#3574f0"));
+
+    applyTheme(manager, "Dark");
+    REQUIRE(manager.color("accent") == QColor("#7fb0e8"));
+    REQUIRE(manager.color("surface-hover") == QColor("#2c3442"));
+    REQUIRE(manager.color("severity-error") == QColor("#e0707a"));
+}
+
+TEST_CASE("AppearanceManager color returns a Theme's overrides",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    manager.registerTheme(accentOnlyDarkTheme());
+    applyTheme(manager, "Accent Only");
+
+    REQUIRE(manager.color("accent") == QColor("#ff8800"));
+    REQUIRE(manager.color("window") == QColor("#1b1f27"));
+}
+
+TEST_CASE("AppearanceManager color of an unknown token is invalid",
+          "[AppearanceManager]")
+{
+    const AppearanceManager manager{std::make_shared<MockSettings>()};
+    REQUIRE_FALSE(manager.color("no-such-token").isValid());
+}
+
+TEST_CASE("AppearanceManager metric returns the shared metric tokens",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    applyTheme(manager, "Light");
+
+    REQUIRE(manager.metric("space-xs") == 2);
+    REQUIRE(manager.metric("space-md") == 8);
+    REQUIRE(manager.metric("space-3xl") == 32);
+    REQUIRE(manager.metric("radius-control") == 4);
+    REQUIRE(manager.metric("radius-popup") == 6);
+    REQUIRE(manager.metric("control-height") == 28);
+    REQUIRE(manager.metric("focus-width") == 2);
+}
+
+TEST_CASE("AppearanceManager metric tokens are shared by every Theme",
+          "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    applyTheme(manager, "Dark");
+
+    REQUIRE(manager.metric("radius-control") == 4);
+    REQUIRE(manager.metric("control-height") == 28);
+}
+
+TEST_CASE("AppearanceManager metric of an unknown token is zero",
+          "[AppearanceManager]")
+{
+    const AppearanceManager manager{std::make_shared<MockSettings>()};
+    REQUIRE(manager.metric("no-such-token") == 0);
 }

@@ -3,13 +3,13 @@
 #include <memory>
 #include <utility>
 
+#include <QColor>
 #include <QDir>
 #include <QIcon>
 #include <QLabel>
 #include <QMenu>
 #include <QMenuBar>
 #include <QMessageBox>
-#include <QPalette>
 #include <QSplitter>
 #include <QStandardItemModel>
 #include <QString>
@@ -32,6 +32,7 @@
 #include <aide/settings/settingspageregistry.hpp>
 #include <aide/settingsinterface.hpp>
 #include <aide/theme.hpp>
+#include <aide/themetokens.hpp>
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 #include <aide/widgethelptopic.hpp>
@@ -169,38 +170,22 @@ namespace demo
 
     void registerDemoTheme(const aide::Application& app)
     {
-        // Register a consumer-defined theme
-        constexpr int blueWindowR{220};
-        constexpr int blueWindowG{235};
-        constexpr int blueWindowB{255};
-        constexpr int blueButtonR{200};
-        constexpr int blueButtonG{220};
-        constexpr int blueButtonB{255};
-        QPalette bluePalette;
-        bluePalette.setColor(QPalette::Window,
-                             QColor(blueWindowR, blueWindowG, blueWindowB));
-        bluePalette.setColor(QPalette::WindowText, Qt::black);
-        bluePalette.setColor(QPalette::Base, Qt::white);
-        // Text roles must be set explicitly: unset roles fall back to the
-        // system default palette, which is light on a dark-default desktop
-        // and leaves line edits and item views (tree/table) unreadable on
-        // the white Base.
-        bluePalette.setColor(QPalette::Text, Qt::black);
-        bluePalette.setColor(QPalette::AlternateBase,
-                             QColor(blueWindowR, blueWindowG, blueWindowB));
-        bluePalette.setColor(QPalette::ToolTipBase, Qt::white);
-        bluePalette.setColor(QPalette::ToolTipText, Qt::black);
-        bluePalette.setColor(QPalette::HighlightedText, Qt::white);
-        bluePalette.setColor(QPalette::Button,
-                             QColor(blueButtonR, blueButtonG, blueButtonB));
-        bluePalette.setColor(QPalette::ButtonText, Qt::black);
+        // Register a client-defined Theme: a Light Color Scheme overriding
+        // only the colour tokens that make it blue. Every other token falls
+        // back to aIDE's Light set.
+        constexpr QRgb blueWindow{0xDCEBFF};
+        constexpr QRgb blueSurface{0xC8DCFF};
+        const aide::ThemeColors blueColors{.window  = QColor(blueWindow),
+                                           .altBase = QColor(blueWindow),
+                                           .surface = QColor(blueSurface)};
         // Demo Blue ships its own icon set (white glyphs on a blue badge) so
         // it is easily told apart from aIDE's built-in aide-dark / aide-light
         // icons. The theme name must match the directory under the search
         // path (see demo_icons.qrc: :/demo/icons/demo-blue/index.theme).
         app.appearanceManager().registerTheme(
             {.name            = "Demo Blue",
-             .palette         = bluePalette,
+             .colorScheme     = aide::ColorScheme::Light,
+             .colors          = blueColors,
              .iconThemeName   = "demo-blue",
              .iconSearchPaths = {":/demo/icons"}});
 

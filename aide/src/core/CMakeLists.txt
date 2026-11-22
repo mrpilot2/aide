@@ -109,6 +109,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationtype.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/theme.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/themetokens.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowdescriptor.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowmanagerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/urllauncherinterface.hpp

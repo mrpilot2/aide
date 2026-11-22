@@ -1,12 +1,21 @@
 #ifndef AIDE_DESIGNTOKENS_HPP
 #define AIDE_DESIGNTOKENS_HPP
 
+#include <array>
+#include <cstddef>
+#include <optional>
+#include <utility>
+
 #include <QColor>
 #include <QFont>
 #include <QFontDatabase>
 #include <QGuiApplication>
 #include <QPalette>
 #include <QStringList>
+
+#include <aide/colorscheme.hpp>
+#include <aide/themetokens.hpp>
+#include <string_view>
 
 /**
  * @file designtokens.hpp
@@ -36,64 +45,130 @@ namespace aide::design
     constexpr auto DATA_FONT_FAMILY = "JetBrains Mono";
     constexpr int HEADING_WEIGHT    = QFont::DemiBold;
 
-    /// Colour tokens of one scheme. Order and names match the design doc.
-    struct Colors
+    /// Metric tokens by kebab-case name; one shared set for every Theme.
+    constexpr auto METRIC_TOKENS =
+        std::to_array<std::pair<std::string_view, int>>({
+            {"space-xs", SPACE_XS},
+            {"space-sm", SPACE_SM},
+            {"space-md", SPACE_MD},
+            {"space-lg", SPACE_LG},
+            {"space-xl", SPACE_XL},
+            {"space-2xl", SPACE_2XL},
+            {"space-3xl", SPACE_3XL},
+            {"radius-control", RADIUS_CONTROL},
+            {"radius-popup", RADIUS_POPUP},
+            {"control-height", CONTROL_HEIGHT},
+            {"focus-width", FOCUS_WIDTH},
+        });
+
+    /// Built-in colour token values of one Color Scheme (0xRRGGBB).
+    using Colors = ColorTokenSet<QRgb>;
+
+    /// Effective colour tokens of the active Theme.
+    using ColorTokens = ColorTokenSet<QColor>;
+
+    /**
+     * @brief Kebab-case name and field of every colour token, in the order
+     * of ColorTokenSet.
+     *
+     * One table for every value type, so the built-in sets, a Theme's
+     * overrides and the effective tokens are always walked in step.
+     */
+    template <typename T>
+    constexpr auto colorTokenFields()
     {
-        QRgb window;
-        QRgb base;
-        QRgb altBase;
-        QRgb surface;
-        QRgb surfaceHover;
-        QRgb border;
-        QRgb controlBorder;
-        QRgb text;
-        QRgb textMuted;
-        QRgb textDisabled;
-        QRgb accent;
-        QRgb selection;
-        QRgb onSelection;
-        QRgb tooltip;
-        QRgb onAccent;
-    };
+        using Set = ColorTokenSet<T>;
+        return std::to_array<std::pair<std::string_view, T Set::*>>({
+            {"window", &Set::window},
+            {"base", &Set::base},
+            {"alt-base", &Set::altBase},
+            {"surface", &Set::surface},
+            {"surface-hover", &Set::surfaceHover},
+            {"border", &Set::border},
+            {"control-border", &Set::controlBorder},
+            {"text", &Set::text},
+            {"text-muted", &Set::textMuted},
+            {"text-disabled", &Set::textDisabled},
+            {"accent", &Set::accent},
+            {"selection", &Set::selection},
+            {"on-selection", &Set::onSelection},
+            {"tooltip", &Set::tooltip},
+            {"on-accent", &Set::onAccent},
+            {"severity-info", &Set::severityInfo},
+            {"severity-success", &Set::severitySuccess},
+            {"severity-warning", &Set::severityWarning},
+            {"severity-error", &Set::severityError},
+        });
+    }
 
-    constexpr Colors DARK{.window        = 0x1B1F27,
-                          .base          = 0x14171D,
-                          .altBase       = 0x1F242D,
-                          .surface       = 0x232833,
-                          .surfaceHover  = 0x2C3442,
-                          .border        = 0x343B49,
-                          .controlBorder = 0x5B6577,
-                          .text          = 0xE6E9EF,
-                          .textMuted     = 0xA3ADBD,
-                          .textDisabled  = 0x6F7A8C,
-                          .accent        = 0x7FB0E8,
-                          .selection     = 0x3A6EA5,
-                          .onSelection   = 0xF4F7FB,
-                          .tooltip       = 0x2C3442,
-                          .onAccent      = 0x0F1420};
+    constexpr Colors DARK{.window          = 0x1B1F27,
+                          .base            = 0x14171D,
+                          .altBase         = 0x1F242D,
+                          .surface         = 0x232833,
+                          .surfaceHover    = 0x2C3442,
+                          .border          = 0x343B49,
+                          .controlBorder   = 0x5B6577,
+                          .text            = 0xE6E9EF,
+                          .textMuted       = 0xA3ADBD,
+                          .textDisabled    = 0x6F7A8C,
+                          .accent          = 0x7FB0E8,
+                          .selection       = 0x3A6EA5,
+                          .onSelection     = 0xF4F7FB,
+                          .tooltip         = 0x2C3442,
+                          .onAccent        = 0x0F1420,
+                          .severityInfo    = 0x548AF7,
+                          .severitySuccess = 0x5FAD65,
+                          .severityWarning = 0xCBA64D,
+                          .severityError   = 0xE0707A};
 
-    constexpr Colors LIGHT{.window        = 0xF3F4F7,
-                           .base          = 0xFFFFFF,
-                           .altBase       = 0xF6F7FA,
-                           .surface       = 0xE9ECF1,
-                           .surfaceHover  = 0xDDE2EA,
-                           .border        = 0xCBD1DB,
-                           .controlBorder = 0x8791A1,
-                           .text          = 0x1F2430,
-                           .textMuted     = 0x566073,
-                           .textDisabled  = 0x7B8494,
-                           .accent        = 0x2A62A6,
-                           .selection     = 0x2A62A6,
-                           .onSelection   = 0xFFFFFF,
-                           .tooltip       = 0xFFFBE6,
-                           .onAccent      = 0xFFFFFF};
+    constexpr Colors LIGHT{.window          = 0xF3F4F7,
+                           .base            = 0xFFFFFF,
+                           .altBase         = 0xF6F7FA,
+                           .surface         = 0xE9ECF1,
+                           .surfaceHover    = 0xDDE2EA,
+                           .border          = 0xCBD1DB,
+                           .controlBorder   = 0x8791A1,
+                           .text            = 0x1F2430,
+                           .textMuted       = 0x566073,
+                           .textDisabled    = 0x7B8494,
+                           .accent          = 0x2A62A6,
+                           .selection       = 0x2A62A6,
+                           .onSelection     = 0xFFFFFF,
+                           .tooltip         = 0xFFFBE6,
+                           .onAccent        = 0xFFFFFF,
+                           .severityInfo    = 0x3574F0,
+                           .severitySuccess = 0x369650,
+                           .severityWarning = 0xB88400,
+                           .severityError   = 0xDB5860};
 
-    /// Builds the application palette for one scheme.
-    inline QPalette paletteFor(const Colors& tokens)
+    /**
+     * @brief Effective colour tokens of a Theme: its \p overrides on top of
+     * the built-in set for \p scheme.
+     */
+    inline ColorTokens resolveColors(ColorScheme scheme,
+                                     const ThemeColors& overrides)
+    {
+        const Colors& defaults = (scheme == ColorScheme::Dark) ? DARK : LIGHT;
+        constexpr auto defaultFields = colorTokenFields<QRgb>();
+        constexpr auto overrideFields =
+            colorTokenFields<std::optional<QColor>>();
+        constexpr auto tokenFields = colorTokenFields<QColor>();
+
+        ColorTokens tokens;
+        for (std::size_t i = 0; i < tokenFields.size(); ++i) {
+            const auto& themeValue = overrides.*(overrideFields.at(i).second);
+            tokens.*(tokenFields.at(i).second) = themeValue.value_or(
+                QColor(defaults.*(defaultFields.at(i).second)));
+        }
+        return tokens;
+    }
+
+    /// Builds the application palette from the effective colour tokens.
+    inline QPalette paletteFor(const ColorTokens& tokens)
     {
         QPalette pal;
-        const auto set = [&pal](QPalette::ColorRole role, QRgb rgb) {
-            pal.setColor(role, QColor(rgb));
+        const auto set = [&pal](QPalette::ColorRole role, const QColor& color) {
+            pal.setColor(role, color);
         };
         set(QPalette::Window, tokens.window);
         set(QPalette::WindowText, tokens.text);
@@ -117,42 +192,10 @@ namespace aide::design
         set(QPalette::Shadow, tokens.border);
         for (auto role : {QPalette::WindowText, QPalette::Text,
                           QPalette::ButtonText, QPalette::PlaceholderText}) {
-            pal.setColor(QPalette::Disabled, role, QColor(tokens.textDisabled));
+            pal.setColor(QPalette::Disabled, role, tokens.textDisabled);
         }
-        pal.setColor(QPalette::Disabled, QPalette::Highlight,
-                     QColor(tokens.border));
+        pal.setColor(QPalette::Disabled, QPalette::Highlight, tokens.border);
         return pal;
-    }
-
-    /**
-     * @brief Colour tokens read back from a palette-defined Theme.
-     *
-     * Transitional adapter for Themes that still carry a QPalette (client
-     * Themes, System when the OS reports no colour scheme): it inverts the
-     * role mapping of paletteFor() so the style sheet can be resolved from
-     * tokens for them, too.
-     */
-    inline Colors colorsFromPalette(const QPalette& pal)
-    {
-        const auto rgb = [&pal](QPalette::ColorRole role) {
-            return pal.color(role).rgb();
-        };
-        return Colors{
-            .window        = rgb(QPalette::Window),
-            .base          = rgb(QPalette::Base),
-            .altBase       = rgb(QPalette::AlternateBase),
-            .surface       = rgb(QPalette::Button),
-            .surfaceHover  = rgb(QPalette::Midlight),
-            .border        = rgb(QPalette::Dark),
-            .controlBorder = rgb(QPalette::Mid),
-            .text          = rgb(QPalette::Text),
-            .textMuted     = rgb(QPalette::PlaceholderText),
-            .textDisabled = pal.color(QPalette::Disabled, QPalette::Text).rgb(),
-            .accent       = rgb(QPalette::Link),
-            .selection    = rgb(QPalette::Highlight),
-            .onSelection  = rgb(QPalette::HighlightedText),
-            .tooltip      = rgb(QPalette::ToolTipBase),
-            .onAccent     = rgb(QPalette::HighlightedText)};
     }
 
     /// Colour marking "modified / user-changed" entries (accent, never pure

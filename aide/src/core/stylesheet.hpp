@@ -23,10 +23,10 @@ namespace aide::design
      * (flat surfaces, hairline borders, visible focus, data font for numbers).
      *
      * Loads aIDE's QSS resource (`:/aide/style/aide.qss`) and resolves its
-     * `${token-name}` placeholders from the Design Tokens \p colors and the
-     * shared metric tokens.
+     * `${token-name}` placeholders from the effective colour tokens \p colors
+     * and the shared metric tokens.
      */
-    QString applicationStyleSheet(const Colors& colors);
+    QString applicationStyleSheet(const ColorTokens& colors);
 } // namespace aide::design
 
 #endif // AIDE_STYLESHEET_HPP
