@@ -98,6 +98,27 @@ namespace
         tree->expandAll();
         return tree;
     }
+
+    // A client-defined Theme: a Light Color Scheme overriding only the
+    // colour tokens that make it blue. Every other token falls back to
+    // aIDE's Light set.
+    aide::Theme demoBlueTheme()
+    {
+        constexpr QRgb blueWindow{0xDCEBFF};
+        constexpr QRgb blueSurface{0xC8DCFF};
+        const aide::ThemeColors blueColors{.window  = QColor(blueWindow),
+                                           .altBase = QColor(blueWindow),
+                                           .surface = QColor(blueSurface)};
+        // Demo Blue ships its own icon set (white glyphs on a blue badge) so
+        // it is easily told apart from aIDE's built-in aide-dark / aide-light
+        // icons. The theme name must match the directory under the search
+        // path (see demo_icons.qrc: :/demo/icons/demo-blue/index.theme).
+        return {.name            = "Demo Blue",
+                .colorScheme     = aide::ColorScheme::Light,
+                .colors          = blueColors,
+                .iconThemeName   = "demo-blue",
+                .iconSearchPaths = {":/demo/icons"}};
+    }
 } // namespace
 
 namespace demo
@@ -130,6 +151,10 @@ namespace demo
         // Help points at the demo's End-User Help site (demo/help), published
         // to GitHub Pages. Every widget topic set with aide::setHelpTopic() is
         // declared here, so the demo help test can check each one has a page.
+        //
+        // Demo Blue is registered here rather than on the AppearanceManager
+        // after construction, so a persisted choice of it is applied once at
+        // startup, without first showing the System Theme.
         aide::ApplicationConfig config;
         config
             .setEnabled(
@@ -140,7 +165,8 @@ namespace demo
                 std::make_shared<ReportBugPreviewLauncher>(std::move(browser)))
             .setHelpBaseUrl(QUrl(
                 QStringLiteral("https://mrpilot2.github.io/aide/demo-help/")))
-            .declareHelpTopic(workspaceHelpTopic());
+            .declareHelpTopic(workspaceHelpTopic())
+            .registerTheme(demoBlueTheme());
 
         // Tool Windows need aIDE's optional Tool Windows build component;
         // without it the demo runs with a plain main window.
@@ -154,7 +180,7 @@ namespace demo
 
     std::unique_ptr<ColorSchemeReactor> setUpDemo(const aide::Application& app)
     {
-        registerDemoTheme(app);
+        addSystemIconSearchPath(app);
         auto colorSchemeReactor = watchColorScheme(app);
 
         buildCentralWidget(app);
@@ -168,29 +194,8 @@ namespace demo
         return colorSchemeReactor;
     }
 
-    void registerDemoTheme(const aide::Application& app)
+    void addSystemIconSearchPath(const aide::Application& app)
     {
-        // Register a client-defined Theme: a Light Color Scheme overriding
-        // only the colour tokens that make it blue. Every other token falls
-        // back to aIDE's Light set.
-        constexpr QRgb blueWindow{0xDCEBFF};
-        constexpr QRgb blueSurface{0xC8DCFF};
-        const aide::ThemeColors blueColors{.window  = QColor(blueWindow),
-                                           .altBase = QColor(blueWindow),
-                                           .surface = QColor(blueSurface)};
-        // Demo Blue ships its own icon set (white glyphs on a blue badge) so
-        // it is easily told apart from aIDE's built-in aide-dark / aide-light
-        // icons. The theme name must match the directory under the search
-        // path (see demo_icons.qrc: :/demo/icons/demo-blue/index.theme).
-        app.appearanceManager().registerTheme(
-            {.name            = "Demo Blue",
-             .colorScheme     = aide::ColorScheme::Light,
-             .colors          = blueColors,
-             .iconThemeName   = "demo-blue",
-             .iconSearchPaths = {":/demo/icons"}});
-
-        // Add icon search path for the System theme based on current color
-        // scheme
         app.appearanceManager().addIconSearchPath(
             "System", iconPathForScheme(app.appearanceManager().colorScheme()));
     }

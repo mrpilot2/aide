@@ -31,9 +31,10 @@ namespace demo
     [[nodiscard]] std::unique_ptr<ColorSchemeReactor> setUpDemo(
         const aide::Application& app);
 
-    /// Registers the "Demo Blue" theme and points the "System" theme's icon
-    /// search path at the icon set matching the current OS color scheme.
-    void registerDemoTheme(const aide::Application& app);
+    /// Points the "System" theme's icon search path at the icon set matching
+    /// the current OS color scheme. ("Demo Blue" is registered through
+    /// demoConfig().)
+    void addSystemIconSearchPath(const aide::Application& app);
 
     /// Keeps the "System" theme's icon search path in sync with the OS color
     /// scheme. The returned reactor must outlive the application event loop.

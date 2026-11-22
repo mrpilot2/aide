@@ -71,10 +71,13 @@ namespace aide
 
         aide::core::SettingsPageRegistry m_settingsPageRegistry;
 
-        aide::AppearanceManager m_appearanceManager{
-            AideSettingsProvider::versionableSettings(), m_logger};
-
         aide::ApplicationConfig m_config;
+
+        // After m_config: the client's appearance registrations are in
+        // effect at the manager's first apply.
+        aide::AppearanceManager m_appearanceManager{
+            AideSettingsProvider::versionableSettings(), m_logger,
+            m_config.appearanceRegistrations()};
 
         aide::UrlLauncherPtr m_urlLauncher;
 

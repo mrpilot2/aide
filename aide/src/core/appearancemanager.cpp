@@ -60,6 +60,13 @@ extern int qInitResources_icon_themes();
 AppearanceManager::AppearanceManager(
     std::shared_ptr<SettingsInterface> settings, LoggerPtr logger,
     QObject* parent)
+    : AppearanceManager(std::move(settings), std::move(logger),
+                        AppearanceRegistrations{}, parent)
+{}
+
+AppearanceManager::AppearanceManager(
+    std::shared_ptr<SettingsInterface> settings, LoggerPtr logger,
+    const AppearanceRegistrations& startup, QObject* parent)
     : QObject(parent)
     , m_settings(std::move(settings))
     , m_logger(std::move(logger))
@@ -85,19 +92,34 @@ AppearanceManager::AppearanceManager(
                         .iconThemeName   = "",
                         .iconSearchPaths = {BUILTIN_ICON_SEARCH_PATH}});
 
+    // Everything the client registered up front is in place before the one
+    // apply below, so the persisted Theme (a client Theme too) is applied
+    // once, completely.
+    for (const auto& token : startup.clientTokens) {
+        addClientToken(token);
+    }
+    m_clientStyleSheets.append(startup.styleSheets);
+    for (const auto& theme : startup.themes) {
+        addTheme(theme);
+    }
+
     restoreFromSettings();
 }
 
 void AppearanceManager::registerTheme(Theme theme)
 {
+    const auto themeName = theme.name;
+    if (addTheme(std::move(theme))) { honorPersistedThemeIfPending(themeName); }
+}
+
+bool AppearanceManager::addTheme(Theme theme)
+{
     if (findTheme(theme.name) != nullptr) {
         warn("ignoring duplicate Theme name '{}'", theme.name.toStdString());
-        return;
+        return false;
     }
-    const auto themeName = theme.name;
     m_themes.push_back(std::move(theme));
-
-    honorPersistedThemeIfPending(themeName);
+    return true;
 }
 
 void AppearanceManager::honorPersistedThemeIfPending(const QString& themeName)
@@ -191,6 +213,20 @@ void AppearanceManager::defineToken(const QString& name,
                                     const QColor& lightValue,
                                     const QColor& darkValue)
 {
+    if (!addClientToken(
+            {.name = name, .light = lightValue, .dark = darkValue})) {
+        return;
+    }
+
+    if (const auto* theme = findTheme(m_activeThemeName)) {
+        applyTheme(*theme);
+    }
+    emit appearanceChanged();
+}
+
+bool AppearanceManager::addClientToken(const ClientTokenDefinition& token)
+{
+    const auto& name       = token.name;
     const auto stdName     = name.toStdString();
     const auto isAideToken = std::ranges::any_of(
         aide::design::colorTokenFields<QColor>(),
@@ -200,23 +236,18 @@ void AppearanceManager::defineToken(const QString& name,
         [&stdName](const auto& token) { return token.first == stdName; });
     const auto isClientToken = std::ranges::any_of(
         m_clientTokens,
-        [&name](const auto& token) { return token.name == name; });
+        [&name](const auto& existing) { return existing.name == name; });
     if (isAideToken || isMetricToken) {
         warn("Client Token '{}' collides with an aIDE token; ignored", stdName);
-        return;
+        return false;
     }
     if (isClientToken) {
         warn("Client Token '{}' is already defined; ignored", stdName);
-        return;
+        return false;
     }
 
-    m_clientTokens.push_back(
-        {.name = name, .light = lightValue, .dark = darkValue});
-
-    if (const auto* theme = findTheme(m_activeThemeName)) {
-        applyTheme(*theme);
-    }
-    emit appearanceChanged();
+    m_clientTokens.push_back(token);
+    return true;
 }
 
 void AppearanceManager::addStyleSheet(const QString& qss)

@@ -112,6 +112,13 @@ public:
         return {m_declaredHelpTopics.begin(), m_declaredHelpTopics.end()};
     }
 
+    AppearanceRegistrations& appearance() { return m_appearance; }
+
+    [[nodiscard]] const AppearanceRegistrations& appearance() const
+    {
+        return m_appearance;
+    }
+
 private:
     // Single source of truth for per-feature defaults; a default-off entry
     // makes a feature opt-in without changing the public semantics.
@@ -135,6 +142,7 @@ private:
     std::map<HelpTopicId, HelpTopicId> m_helpTopicRemaps;
     std::set<HelpTopicId> m_disabledHelpTopics;
     std::set<HelpTopicId> m_declaredHelpTopics;
+    AppearanceRegistrations m_appearance;
 };
 
 ApplicationConfig::ApplicationConfig()
@@ -231,4 +239,31 @@ std::vector<aide::HelpTopicId> ApplicationConfig::declaredWidgetHelpTopics()
     const
 {
     return m_impl->declaredWidgetHelpTopics();
+}
+
+ApplicationConfig& ApplicationConfig::defineToken(const QString& name,
+                                                  const QColor& lightValue,
+                                                  const QColor& darkValue)
+{
+    m_impl->appearance().clientTokens.push_back(
+        {.name = name, .light = lightValue, .dark = darkValue});
+    return *this;
+}
+
+ApplicationConfig& ApplicationConfig::addStyleSheet(const QString& qss)
+{
+    m_impl->appearance().styleSheets.append(qss);
+    return *this;
+}
+
+ApplicationConfig& ApplicationConfig::registerTheme(Theme theme)
+{
+    m_impl->appearance().themes.push_back(std::move(theme));
+    return *this;
+}
+
+const aide::AppearanceRegistrations&
+ApplicationConfig::appearanceRegistrations() const
+{
+    return m_impl->appearance();
 }
