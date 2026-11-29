@@ -397,6 +397,27 @@ TEST_CASE("moveTo() moves a hidden Tool Window without showing it",
     REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
 }
 
+TEST_CASE("Moving a hidden Tool Window moves its Tool Window Bar button",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const HelpToolWindowApplication fixture;
+    fixture.manager().registerToolWindow(project(), new QLabel("project"));
+
+    fixture.manager().moveTo(PROJECT, ToolWindowAnchor::Right,
+                             ToolWindowSplit::Primary);
+
+    const auto* const rightBar =
+        fixture.mainWindow().findChild<QWidget*>("aide_toolWindowBar/Right");
+    const auto* const button = fixture.mainWindow().findChild<QWidget*>(
+        QString("aide_toolWindowBarButton/%1").arg(PROJECT.name().c_str()));
+    REQUIRE(rightBar != nullptr);
+    REQUIRE(button != nullptr);
+    REQUIRE(rightBar->isAncestorOf(button));
+}
+
 TEST_CASE("Help in the options menu opens the Tool Window's Help Topic",
           "[Application]")
 {
