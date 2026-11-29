@@ -91,7 +91,7 @@ The Tool Window Manager owns the content: the widget a factory returns, or the o
 
 ## The title bar
 
-Each Tool Window has a title bar with, from left to right: its title, your **title actions**, the "⋮" **options button** and the "—" hide button. The hide button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap.
+Each Tool Window has a title bar with, from left to right: its title, your **title actions**, the "⋮" **options button** and the "—" hide button. The hide button's tooltip names the current shortcut of Hide Active Tool Window ("Hide (Shift+Escape)", see [The Window menu](#the-window-menu)) and follows changes in the Keymap.
 
 The options button and a right-click on the title bar open the same **options menu**: your entries first, then a separator, then aIDE's entries, **Move To** (the other five places) and **Help** (only when the Tool Window has a Help Topic and help is available, see [Help](#help)).
 
@@ -146,9 +146,25 @@ The action calls `activate()`, which does what a user most likely wants next:
 - visible but without focus: move the focus into it;
 - focused: hide it.
 
-The focus goes to the content if it accepts focus, otherwise to its first child that does.
+The focus goes to the content if it accepts focus, otherwise to its first child that does. Hiding a Tool Window that has the focus, in any way, moves the focus to the central widget (or its first child that accepts focus), so it doesn't land in another Tool Window.
 
 From code you can also call `show()` (show without focusing) and `hide()`. Every function taking a Tool Window ID ignores IDs that are not registered.
+
+### The Window menu
+
+With the feature on, aIDE adds a **Window** menu between View and Help. Its entries are registered actions, so they appear in the Keymap, and each one is disabled while it doesn't apply:
+
+| Entry | Action ID | Default shortcut | Does |
+|---|---|---|---|
+| Active Tool Window ▸ Hide Active Tool Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE` | Shift+Escape | hides `activeToolWindow()` |
+| Active Tool Window ▸ Hide Side Tool Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_SIDE` | none | hides the visible Left and Right Tool Windows |
+| Active Tool Window ▸ Hide Bottom Tool Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_BOTTOM` | none | hides the visible Bottom Tool Windows |
+| Active Tool Window ▸ Hide All Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_ALL` | Ctrl+Shift+F12 | hides every visible Tool Window |
+| Active Tool Window ▸ Jump to Last Tool Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_JUMP_TO_LAST` | F12 | activates the last Active Tool Window, even after it was hidden; leaves a focused one as it is |
+| Active Tool Window ▸ Move To ▸ Left Top … Bottom Right | `CONSTANTS().ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP` … `_BOTTOM_RIGHT` | none | `moveTo()` for the Active Tool Window; its current place is disabled |
+| Tool Windows ▸ *title* | the Tool Window's activate action | the descriptor's | `activate()`; lists every registered Tool Window, in registration order |
+
+The hide button's tooltip in every title bar shows the shortcut of Hide Active Tool Window, which hides the Tool Window the user is working in. The Window menu is not created with the feature off, so it leaves no trace in the menu bar or the Keymap.
 
 ### Queries and signals
 
