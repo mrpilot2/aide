@@ -249,6 +249,7 @@ target_sources(
   PRIVATE
     applicationtest.cpp
     toolwindowbarsapplicationtest.cpp
+    toolwindowdragapplicationtest.cpp
     toolwindowmanagerapplicationtest.cpp
     toolwindowsapplicationtest.cpp
 )

@@ -2,6 +2,7 @@
 #define AIDE_DOCKING_TOOL_WINDOW_VIEW_HPP
 
 #include <map>
+#include <memory>
 #include <optional>
 #include <string>
 
@@ -24,6 +25,8 @@ namespace ads
 
 namespace aide::gui
 {
+    class ToolWindowDragController;
+
     /**
      * @brief Presents Tool Windows as ADS dock widgets around the central
      * area (ADR 0002, 0003).
@@ -33,7 +36,9 @@ namespace aide::gui
      * created next to the central area (Left, Right) or below everything
      * (Bottom), or next to the dock area of the same Anchor's other Split.
      * Dock widgets can't be dragged, floated or closed through ADS; the
-     * title bar's hide button reports to the listener instead.
+     * title bar's hide button reports to the listener instead, and a
+     * ToolWindowDragController drags them by their title bars onto the six
+     * places only.
      *
      * Every Tool Window also has a button on the Tool Window Bar of its
      * Anchor, checked while the Tool Window is visible; clicking it reports
@@ -88,6 +93,8 @@ namespace aide::gui
         [[nodiscard]] ads::CDockAreaWidget* areaAt(core::ToolWindowPlace place,
                                                    const Entry& except) const;
         static void applyPendingSize(Entry& entry);
+        [[nodiscard]] std::optional<HierarchicalId> toolWindowOfHandle(
+            const QObject* handle) const;
         void onFocusChanged(QWidget* now);
         static void updateHideToolTip(const Entry& entry);
         static void updateBarButtonToolTip(const Entry& entry);
@@ -103,6 +110,7 @@ namespace aide::gui
         ToolWindowBars m_bars;
         core::ToolWindowViewListener* m_listener{nullptr};
         std::map<std::string, Entry> m_entries;
+        std::unique_ptr<ToolWindowDragController> m_dragController;
     };
 } // namespace aide::gui
 
