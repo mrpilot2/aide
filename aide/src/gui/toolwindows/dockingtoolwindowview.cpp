@@ -213,7 +213,6 @@ void DockingToolWindowView::addToolWindow(
     // Keeps the tooltip in step with Keymap changes to the shortcut.
     connect(activateAction, &QAction::changed, this, [this, name = id.name()] {
         if (const auto found = m_entries.find(name); found != m_entries.end()) {
-            updateHideToolTip(found->second);
             updateBarButtonToolTip(found->second);
         }
     });
@@ -282,11 +281,32 @@ void DockingToolWindowView::updateBarButtonToolTip(const Entry& entry)
                   title, shortcut.toString(QKeySequence::NativeText)));
 }
 
-void DockingToolWindowView::updateHideToolTip(const Entry& entry)
+void DockingToolWindowView::setHideActiveToolWindowAction(QAction* action)
+{
+    if (m_hideActiveAction != nullptr) {
+        disconnect(m_hideActiveAction, nullptr, this, nullptr);
+    }
+    m_hideActiveAction = action;
+    // Keeps the tooltips in step with Keymap changes to the shortcut.
+    if (action != nullptr) {
+        connect(action, &QAction::changed, this, [this] {
+            for (const auto& [name, entry] : m_entries) {
+                updateHideToolTip(entry);
+            }
+        });
+    }
+    for (const auto& [name, entry] : m_entries) {
+        updateHideToolTip(entry);
+    }
+}
+
+void DockingToolWindowView::updateHideToolTip(const Entry& entry) const
 {
     if (entry.hideAction == nullptr) { return; }
-    const auto shortcut = entry.activateAction != nullptr
-                              ? entry.activateAction->shortcut()
+    // The hide button hides this Tool Window, which Hide Active Tool Window
+    // does while the user works in it.
+    const auto shortcut = m_hideActiveAction != nullptr
+                              ? m_hideActiveAction->shortcut()
                               : QKeySequence{};
     entry.hideAction->setToolTip(
         shortcut.isEmpty()
@@ -502,6 +522,12 @@ void DockingToolWindowView::hideToolWindow(const HierarchicalId& id)
         toolWindow != nullptr && toolWindow->dockWidget != nullptr) {
         if (const auto size = shownSize(*toolWindow); size.has_value()) {
             toolWindow->lastSize = size;
+        }
+        // The focus goes back to the central area, before Qt would pass it
+        // on to the next widget, which may be in another Tool Window.
+        if (auto* central = m_dockManager.centralWidget();
+            central != nullptr && hasFocus(id)) {
+            focusTarget(*central)->setFocus(Qt::OtherFocusReason);
         }
         toolWindow->dockWidget->toggleView(false);
         setVisibleState(*toolWindow, false);

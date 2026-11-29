@@ -83,6 +83,7 @@ namespace aide::gui
         [[nodiscard]] MenuContainerInterface* optionsMenu(
             const HierarchicalId& id) override;
         void enableHelp(const HierarchicalId& id) override;
+        void setHideActiveToolWindowAction(QAction* action) override;
         [[nodiscard]] std::optional<int> toolWindowSize(
             const HierarchicalId& id) const override;
 
@@ -121,7 +122,7 @@ namespace aide::gui
         static void forgetSizeIfTurned(Entry& entry,
                                        core::ToolWindowPlace place);
         void onFocusChanged(QWidget* now);
-        static void updateHideToolTip(const Entry& entry);
+        void updateHideToolTip(const Entry& entry) const;
         void createOptionsMenu(Entry& entry);
         void fillOptionsMenu(const std::string& name);
         void fillMoveToMenu(const Entry& entry);
@@ -143,6 +144,8 @@ namespace aide::gui
         core::ToolWindowViewListener* m_listener{nullptr};
         std::map<std::string, Entry> m_entries;
         std::unique_ptr<ToolWindowDragController> m_dragController;
+        // Its shortcut is in every hide button's tooltip.
+        QPointer<QAction> m_hideActiveAction;
     };
 } // namespace aide::gui
 

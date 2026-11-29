@@ -38,6 +38,7 @@ target_sources(
     showhelpusecase.cpp
     showloginfilemanagerusecase.cpp
     toolwindows/toolwindowarrangement.cpp
+    toolwindows/toolwindowcommands.cpp
     toolwindows/toolwindowdescriptor.cpp
     toolwindows/toolwindowmanager.cpp
     toolwindows/toolwindowmanagerinterface.cpp
