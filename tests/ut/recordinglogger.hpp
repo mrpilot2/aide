@@ -16,7 +16,7 @@ namespace aide::test
     public:
         struct Line
         {
-            LogLevel level;
+            LogLevel level{};
             std::string message;
         };
 
