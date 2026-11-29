@@ -109,7 +109,7 @@ You never construct `NotificationBalloon` directly — it's created and owned ex
 
 ## Notification log view
 
-`aide::widgets::NotificationView` is a plain embeddable `QWidget` showing the notification log — a flat, newest-first timeline (JetBrains Notifications-style), **not** a docked tool window. It is in-memory and session-only: nothing is persisted, and the timeline starts empty on every launch.
+`aide::widgets::NotificationView` is a plain embeddable `QWidget` showing the notification log — a flat, newest-first timeline (JetBrains Notifications-style). It is in-memory and session-only: nothing is persisted, and the timeline starts empty on every launch.
 
 ```cpp
 auto* view = new aide::widgets::NotificationView(
@@ -120,6 +120,11 @@ connect(view, &aide::widgets::NotificationView::groupSettingsRequested, ...); //
 ```
 
 Bind an unread indicator on whatever opener button toggles this view to `NotificationManagerInterface::hasUnread()`; cards render uniform, with no per-entry read/unread styling.
+
+You don't have to create one yourself. aIDE creates a hidden view, already wired so its settings links open the Notifications settings page, and returns it from `app.mainWindow()->notificationLogView()`:
+
+- With Tool Windows on, `app.enableNotificationsToolWindow()` shows it as the built-in Notifications Tool Window; see [Tool Windows](../ui/tool-windows.md#built-in-tool-windows).
+- Without Tool Windows, add the view to a layout of your own and show it.
 
 ---
 

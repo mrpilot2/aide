@@ -496,6 +496,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationLogItemDelegate</name>
     <message>
         <source>More ▾</source>
