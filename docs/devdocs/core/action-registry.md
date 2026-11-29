@@ -43,6 +43,10 @@ actionRegistry->registerAction(
 !!! note
     The `QAction` is stored as a `weak_ptr`. You are responsible for keeping the `shared_ptr` alive for as long as the action should be active. Attaching the action as a child of a menu or widget (via `setParent`) is a common pattern.
 
+### Unregistering actions
+
+`unregisterAction(id)` removes an action from the registry (and so from the Keymap), for example when a plugin is turned off. It leaves the `QAction` alone. A shortcut the user assigned stays stored, so registering the same ID again restores it. Registering an ID that is still registered is ignored with a warning, so unregister first.
+
 ---
 
 ## Looking up actions

@@ -36,6 +36,8 @@ namespace aide
             std::string description,
             const std::vector<QKeySequence>& defaultKeySequences) override;
 
+        void unregisterAction(const HierarchicalId& uniqueId) override;
+
         void modifyShortcutsForAction(
             HierarchicalId id, const QList<QKeySequence>& shortcuts) override;
 
