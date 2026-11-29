@@ -282,8 +282,12 @@ void ToolWindowManager::move(const HierarchicalId& id, ToolWindowPlace place)
     if (!state || state->place == place) { return; }
 
     m_model.setPlace(name, place);
-    // A hidden Tool Window goes to its new place when it is shown next.
-    if (!state->visible) { return; }
+    // A hidden Tool Window goes to its new place when it is shown next; only
+    // its Tool Window Bar button moves now.
+    if (!state->visible) {
+        m_view->setToolWindowPlace(id, place);
+        return;
+    }
 
     // Visible at its new place, it replaces the one shown there.
     const bool hadActive = m_model.active().has_value();
