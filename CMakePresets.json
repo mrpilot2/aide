@@ -151,6 +151,10 @@
       "cacheVariables": { "AIDE_UNIT_TESTS_RUN_ON_CI": "ON" }
     },
 
+    { "name": "tool-windows", "hidden": true,
+      "cacheVariables": { "AIDE_ENABLE_TOOL_WINDOWS": "ON" }
+    },
+
     { "name": "role-client", "hidden": true },
 
     { "name": "role-dev", "hidden": true,
@@ -165,27 +169,27 @@
       "inherits": ["werror", "static-analysis", "test-on-ci"]
     },
 
-    { "name": "dev-unix-static-debug",   "inherits": ["clang","static","debug","role-dev", "platform-unix"] },
-    { "name": "dev-unix-static-release", "inherits": ["clang","static","release","role-dev", "platform-unix"] },
-    { "name": "dev-unix-shared-debug",   "inherits": ["clang","shared","debug","role-dev", "platform-unix"] },
-    { "name": "dev-unix-shared-release", "inherits": ["clang","shared","release","role-dev", "platform-unix"] },
+    { "name": "dev-unix-static-debug",   "inherits": ["clang","static","debug","role-dev", "platform-unix", "tool-windows"] },
+    { "name": "dev-unix-static-release", "inherits": ["clang","static","release","role-dev", "platform-unix", "tool-windows"] },
+    { "name": "dev-unix-shared-debug",   "inherits": ["clang","shared","debug","role-dev", "platform-unix", "tool-windows"] },
+    { "name": "dev-unix-shared-release", "inherits": ["clang","shared","release","role-dev", "platform-unix", "tool-windows"] },
 
     { "name": "client-unix-static-debug",   "inherits": ["clang","static","debug","role-client", "platform-unix"] },
     { "name": "client-unix-static-release", "inherits": ["clang","static","release","role-client", "platform-unix"] },
     { "name": "client-unix-shared-debug",   "inherits": ["clang","shared","debug","role-client", "platform-unix"] },
     { "name": "client-unix-shared-release", "inherits": ["clang","shared","release","role-client", "platform-unix"] },
 
-    { "name": "ci-strict-unix-static-debug",   "inherits": ["clang","static","debug","role-ci-strict", "platform-unix"], "cacheVariables": { "CMAKE_DEBUG_POSTFIX": "_d_static", "CMAKE_VERIFY_INTERFACE_HEADER_SETS": "ON" } },
-    { "name": "ci-strict-unix-static-release", "inherits": ["clang","static","release","role-ci-strict", "platform-unix"], "cacheVariables": { "CMAKE_RELEASE_POSTFIX": "_static" } },
-    { "name": "ci-strict-unix-shared-debug",   "inherits": ["clang","shared","debug","role-ci-strict", "platform-unix"], "cacheVariables": { "CMAKE_DEBUG_POSTFIX": "_d" } },
-    { "name": "ci-strict-unix-shared-release", "inherits": ["clang","shared","release","role-ci-strict", "platform-unix"] },
+    { "name": "ci-strict-unix-static-debug",   "inherits": ["clang","static","debug","role-ci-strict", "platform-unix", "tool-windows"], "cacheVariables": { "CMAKE_DEBUG_POSTFIX": "_d_static", "CMAKE_VERIFY_INTERFACE_HEADER_SETS": "ON" } },
+    { "name": "ci-strict-unix-static-release", "inherits": ["clang","static","release","role-ci-strict", "platform-unix", "tool-windows"], "cacheVariables": { "CMAKE_RELEASE_POSTFIX": "_static" } },
+    { "name": "ci-strict-unix-shared-debug",   "inherits": ["clang","shared","debug","role-ci-strict", "platform-unix", "tool-windows"], "cacheVariables": { "CMAKE_DEBUG_POSTFIX": "_d" } },
+    { "name": "ci-strict-unix-shared-release", "inherits": ["clang","shared","release","role-ci-strict", "platform-unix", "tool-windows"] },
 
-    { "name": "ci-coverage-unix", "inherits": ["static","debug","coverage", "platform-unix"] },
+    { "name": "ci-coverage-unix", "inherits": ["static","debug","coverage", "platform-unix", "tool-windows"] },
 
-    { "name": "ci-static-unix-static-debug",   "inherits": ["clang","static","debug","role-ci-static", "platform-unix"] },
-    { "name": "ci-static-unix-static-release", "inherits": ["clang","static","release","role-ci-static", "platform-unix"] },
-    { "name": "ci-static-unix-shared-debug",   "inherits": ["clang","shared","debug","role-ci-static", "platform-unix"] },
-    { "name": "ci-static-unix-shared-release", "inherits": ["clang","shared","release","role-ci-static", "platform-unix"] },
+    { "name": "ci-static-unix-static-debug",   "inherits": ["clang","static","debug","role-ci-static", "platform-unix", "tool-windows"] },
+    { "name": "ci-static-unix-static-release", "inherits": ["clang","static","release","role-ci-static", "platform-unix", "tool-windows"] },
+    { "name": "ci-static-unix-shared-debug",   "inherits": ["clang","shared","debug","role-ci-static", "platform-unix", "tool-windows"] },
+    { "name": "ci-static-unix-shared-release", "inherits": ["clang","shared","release","role-ci-static", "platform-unix", "tool-windows"] },
 
     { "name": "ci-abi-check-unix-shared-debug",   "inherits": ["shared","debug","abi-check", "platform-unix"], "cacheVariables": { "CMAKE_DEBUG_POSTFIX": "_d" } },
 
