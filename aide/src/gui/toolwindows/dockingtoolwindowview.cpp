@@ -457,7 +457,20 @@ void DockingToolWindowView::setToolWindowPlace(const HierarchicalId& id,
 {
     if (auto* toolWindow = entry(id);
         toolWindow != nullptr && toolWindow->barPlace != place) {
+        forgetSizeIfTurned(*toolWindow, place);
         moveBarButton(*toolWindow, place);
+    }
+}
+
+void DockingToolWindowView::forgetSizeIfTurned(Entry& entry,
+                                               ToolWindowPlace place)
+{
+    // A width doesn't make a good height: a Tool Window moved between a side
+    // and Bottom gets the size ADS gives it at its new place.
+    if (sizeOrientation(entry.barPlace.anchor) !=
+        sizeOrientation(place.anchor)) {
+        entry.pendingSize.reset();
+        entry.lastSize.reset();
     }
 }
 
@@ -467,6 +480,7 @@ void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
     auto* toolWindow = entry(id);
     if (toolWindow == nullptr || toolWindow->dockWidget == nullptr) { return; }
 
+    forgetSizeIfTurned(*toolWindow, place);
     if (toolWindow->place != place) {
         placeDockWidget(*toolWindow, place);
         watchTitleBar(*toolWindow);

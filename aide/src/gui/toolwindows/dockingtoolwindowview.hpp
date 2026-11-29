@@ -118,6 +118,8 @@ namespace aide::gui
         [[nodiscard]] std::optional<HierarchicalId> toolWindowOfHandle(
             const QObject* handle) const;
         [[nodiscard]] static std::optional<int> shownSize(const Entry& entry);
+        static void forgetSizeIfTurned(Entry& entry,
+                                       core::ToolWindowPlace place);
         void onFocusChanged(QWidget* now);
         static void updateHideToolTip(const Entry& entry);
         void createOptionsMenu(Entry& entry);
