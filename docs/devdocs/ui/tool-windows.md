@@ -91,9 +91,11 @@ The Tool Window Manager owns the content: the widget a factory returns, or the o
 
 ## The title bar
 
-Each Tool Window has a title bar with, from left to right: its title, your **title actions**, the "⋮" **options button** and the "—" hide button. The hide button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap. Dragging the title bar does nothing yet.
+Each Tool Window has a title bar with, from left to right: its title, your **title actions**, the "⋮" **options button** and the "—" hide button. The hide button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap.
 
 The options button and a right-click on the title bar open the same **options menu**: your entries first, then a separator, then aIDE's entries, **Move To** (the other five places) and **Help** (only when the Tool Window has a Help Topic and help is available, see [Help](#help)).
+
+The user can drag a Tool Window by its title bar, but only onto the six places (ADR 0002). ADS's own dragging, floating and docking stay off, so a Tool Window can never end up in the central area or in a free-form split. A drop near the left, right or bottom edge of the docking area moves the Tool Window to that Anchor; which half of the edge decides the Split. A drop anywhere else does nothing. After a drop, `anchor()` and `split()` report the new place, the Tool Window stays visible and becomes the Active Tool Window, and the one that was visible at the target place is hidden (`toolWindowHidden`).
 
 ### Extending the title bar
 
@@ -120,7 +122,7 @@ options->menu()->addAction(tr("Collapse All"), projectTree,
 
 ### Moving from code
 
-`moveTo(id, anchor, split)` does what Move To does. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits `toolWindowMoved(aide::HierarchicalId)`, whether the user or your code moved it.
+`moveTo(id, anchor, split)` moves a Tool Window like a drop or Move To does, except that it doesn't move the keyboard focus. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits `toolWindowMoved(aide::HierarchicalId)`, whether the user or your code moved it.
 
 ---
 

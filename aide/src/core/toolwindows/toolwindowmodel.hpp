@@ -47,6 +47,9 @@ namespace aide::core
 
         [[nodiscard]] std::optional<State> state(const std::string& id) const;
 
+        /// Moves @p id to @p place, leaving its visibility as it is.
+        void setPlace(const std::string& id, ToolWindowPlace place);
+
         /**
          * @brief Marks @p id visible.
          * @return the visible Tool Windows at the same place, which are now
@@ -59,14 +62,6 @@ namespace aide::core
          * @return false if it was not visible.
          */
         bool hide(const std::string& id);
-
-        /**
-         * @brief Moves @p id to @p place. If it is visible, the visible Tool
-         * Windows at @p place are hidden.
-         * @return those hidden Tool Windows.
-         */
-        std::vector<std::string> move(const std::string& id,
-                                      ToolWindowPlace place);
 
         [[nodiscard]] const std::optional<std::string>& active() const;
 

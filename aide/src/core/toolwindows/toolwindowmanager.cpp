@@ -258,30 +258,7 @@ std::optional<ToolWindowSplit> ToolWindowManager::split(
 void ToolWindowManager::moveTo(const HierarchicalId& id,
                                ToolWindowAnchor anchor, ToolWindowSplit split)
 {
-    if (entry(id) == nullptr) { return; }
-    const auto name  = id.name();
-    const auto place = ToolWindowPlace{.anchor = anchor, .split = split};
-    const auto state = m_model.state(name);
-    if (!state || state->place == place) { return; }
-
-    const bool hadActive = m_model.active().has_value();
-    const bool focused   = state->visible && m_view->hasFocus(id);
-    const auto replaced  = m_model.move(name, place);
-    for (const auto& other : replaced) {
-        m_view->hideToolWindow(m_entries.at(other).descriptor.id());
-    }
-    if (state->visible) {
-        m_view->showToolWindow(id, place);
-        if (focused) { m_view->focusToolWindow(id); }
-    }
-
-    for (const auto& other : replaced) {
-        emit toolWindowHidden(m_entries.at(other).descriptor.id());
-    }
-    if (hadActive && !m_model.active().has_value()) {
-        emit activeToolWindowChanged();
-    }
-    emit toolWindowMoved(id);
+    move(id, ToolWindowPlace{.anchor = anchor, .split = split});
 }
 
 bool ToolWindowManager::addTitleAction(const HierarchicalId& id,
@@ -333,15 +310,54 @@ void ToolWindowManager::onUserTogglesToolWindow(const HierarchicalId& id)
     }
 }
 
-void ToolWindowManager::onToolWindowFocused(const HierarchicalId& id)
-{
-    setActive(id.name());
-}
-
 void ToolWindowManager::onUserMovesToolWindow(const HierarchicalId& id,
                                               ToolWindowPlace place)
 {
-    moveTo(id, place.anchor, place.split);
+    move(id, place);
+    if (isVisible(id)) {
+        m_view->focusToolWindow(id);
+        setActive(id.name());
+    }
+}
+
+void ToolWindowManager::move(const HierarchicalId& id, ToolWindowPlace place)
+{
+    if (entry(id) == nullptr) { return; }
+    const auto name  = id.name();
+    const auto state = m_model.state(name);
+    if (!state || state->place == place) { return; }
+
+    m_model.setPlace(name, place);
+    // A hidden Tool Window goes to its new place when it is shown next;
+    // only its Tool Window Bar button moves now.
+    if (!state->visible) {
+        m_view->setToolWindowPlace(id, place);
+        emit toolWindowMoved(id);
+        return;
+    }
+
+    // Visible at its new place, it replaces the one shown there.
+    const bool hadActive = m_model.active().has_value();
+    const bool focused   = m_view->hasFocus(id);
+    const auto replaced  = m_model.show(name);
+    for (const auto& other : replaced) {
+        m_view->hideToolWindow(m_entries.at(other).descriptor.id());
+    }
+    m_view->showToolWindow(id, place);
+    if (focused) { m_view->focusToolWindow(id); }
+
+    for (const auto& other : replaced) {
+        emit toolWindowHidden(m_entries.at(other).descriptor.id());
+    }
+    if (hadActive && !m_model.active().has_value()) {
+        emit activeToolWindowChanged();
+    }
+    emit toolWindowMoved(id);
+}
+
+void ToolWindowManager::onToolWindowFocused(const HierarchicalId& id)
+{
+    setActive(id.name());
 }
 
 void ToolWindowManager::onUserWantsHelp(const HierarchicalId& id)

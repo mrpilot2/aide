@@ -63,12 +63,27 @@ Below the separator you find:
 
 ## Move a tool window
 
-In the options menu, choose **Move To** and then one of the other five
+You can move a tool window in two ways.
+
+**With the options menu:** choose **Move To** and then one of the other five
 places: **Left Top**, **Left Bottom**, **Right Top**, **Right Bottom**,
 **Bottom Left** or **Bottom Right**.
 
-An open tool window stays open at its new place. If another tool window was
-open there, it is hidden, because each half shows one tool window at a time.
+**By dragging:** drag a tool window by its title bar to put it in another
+half of an edge. While you drag, the half that the tool window would go to is
+highlighted. Each edge accepts a drop near it, within about a quarter of the
+window's width or height:
+
+- near the left or right edge, the upper half or the lower half;
+- near the bottom edge, the left half or the right half.
+
+Release the mouse button to move the tool window there. Tool windows can't go
+anywhere else. Releasing the mouse button over the middle of the window or
+near the top edge leaves the tool window where it was.
+
+Either way, the tool window stays open at its new place and gets the keyboard
+focus. If another tool window was open in that half, it is hidden, because a
+half shows one tool window at a time.
 
 ## Hide a tool window
 
