@@ -3,6 +3,7 @@
 #include "logger/loggerfactory.hpp"
 
 #include <iostream>
+#include <vector>
 
 #include <QApplication>
 #include <QDir>
@@ -10,6 +11,7 @@
 #include <QString>
 
 #include "logger.hpp"
+#include "logger/qtlogsink.hpp"
 
 using aide::LoggerPtr;
 using aide::core::LoggerFactory;
@@ -39,7 +41,9 @@ LoggerPtr LoggerFactory::setupLogger(const std::string& loggerName)
     if (resolvedLogFilePath) {
         const FileName logPath(*resolvedLogFilePath);
 
-        auto logger = std::make_shared<Logger>(logPath, LoggerName(loggerName));
+        auto logger =
+            std::make_shared<Logger>(logPath, LoggerName(loggerName),
+                                     std::vector{logSink().spdlogSink()});
 
         if (loggerName == "aide") {
             logger->info("Configured logger to log to file {}", logPath());
@@ -47,7 +51,14 @@ LoggerPtr LoggerFactory::setupLogger(const std::string& loggerName)
         }
         return logger;
     }
-    return std::make_shared<Logger>();
+    return std::make_shared<Logger>(FileName("aide.log"), LoggerName("aide"),
+                                    std::vector{logSink().spdlogSink()});
+}
+
+aide::QtLogSink& LoggerFactory::logSink()
+{
+    static QtLogSink sink;
+    return sink;
 }
 
 std::optional<std::string> LoggerFactory::logFilePath()
