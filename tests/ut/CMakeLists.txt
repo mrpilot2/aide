@@ -6,6 +6,17 @@ option(
   "Specify if unit tests are executed on CI - changes reporter"
 )
 
+# Catch2's INTERNAL_CATCH_UNIQUE_NAME uses __COUNTER__, which clang >= 22
+# reports as a C2y extension under -Wpedantic. Silence that one diagnostic for
+# test code only. Link it after aide_warnings: a later -Wpedantic would turn it
+# back on.
+add_library(aide_catch2_warnings INTERFACE)
+include(CheckCXXCompilerFlag)
+check_cxx_compiler_flag(-Wc2y-extensions AIDE_HAS_WC2Y_EXTENSIONS)
+if(AIDE_HAS_WC2Y_EXTENSIONS)
+  target_compile_options(aide_catch2_warnings INTERFACE -Wno-c2y-extensions)
+endif()
+
 add_library(
   aide_catch_main
   OBJECT
@@ -20,6 +31,7 @@ target_link_libraries(
     Qt::Widgets
     aide_options
     aide_warnings
+    aide_catch2_warnings
     aide_coverage
 )
 
@@ -35,7 +47,12 @@ add_library(
 target_link_libraries(
   aide_catch_main_application
   PUBLIC Catch2::Catch2
-  PRIVATE Aide::AideApplication aide_options aide_warnings aide_coverage
+  PRIVATE
+    Aide::AideApplication
+    aide_options
+    aide_warnings
+    aide_catch2_warnings
+    aide_coverage
 )
 
 # Test doubles shared by ut.aide, ut.aide.application and the demo tests
@@ -178,6 +195,7 @@ target_link_libraries(
     aide_coverage
     aide_options
     aide_warnings
+    aide_catch2_warnings
     Aide::AideBuildInformation
     Aide::AideApplication
     Aide::AideCore
@@ -239,6 +257,7 @@ target_link_libraries(
     aide_coverage
     aide_options
     aide_warnings
+    aide_catch2_warnings
     Aide::AideBuildInformation
     Aide::AideApplication
     Aide::AideCore

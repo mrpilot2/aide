@@ -29,6 +29,7 @@ target_link_libraries(
     aide_coverage
     aide_options
     aide_warnings
+    aide_catch2_warnings
     Aide::AideApplication
     Aide::AideCore
     Aide::AideWidgets
@@ -60,6 +61,7 @@ target_link_libraries(
     aide_coverage
     aide_options
     aide_warnings
+    aide_catch2_warnings
     Aide::AideApplication
     Aide::AideCore
     Aide::AideWidgets
