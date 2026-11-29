@@ -57,6 +57,8 @@ namespace aide::gui
         void hideToolWindow(const HierarchicalId& id) override;
         void focusToolWindow(const HierarchicalId& id) override;
         [[nodiscard]] bool hasFocus(const HierarchicalId& id) const override;
+        [[nodiscard]] std::optional<int> toolWindowSize(
+            const HierarchicalId& id) const override;
 
     protected:
         bool eventFilter(QObject* watched, QEvent* event) override;
@@ -70,12 +72,14 @@ namespace aide::gui
             QPointer<QAction> hideAction;
             std::optional<core::ToolWindowPlace> place;
             std::optional<int> pendingSize;
+            std::optional<int> lastSize;
         };
 
         void placeDockWidget(Entry& entry, core::ToolWindowPlace place);
         [[nodiscard]] ads::CDockAreaWidget* areaAt(core::ToolWindowPlace place,
                                                    const Entry& except) const;
         static void applyPendingSize(Entry& entry);
+        [[nodiscard]] static std::optional<int> shownSize(const Entry& entry);
         void onFocusChanged(QWidget* now);
         static void updateHideToolTip(const Entry& entry);
 

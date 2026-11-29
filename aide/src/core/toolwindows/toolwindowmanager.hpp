@@ -13,6 +13,11 @@
 
 class QAction;
 
+namespace aide
+{
+    class SettingsInterface;
+} // namespace aide
+
 namespace aide::core
 {
     /**
@@ -21,6 +26,11 @@ namespace aide::core
      * Keeps the rules in a ToolWindowModel, the content factories and the
      * activate actions, and mirrors every change to a ToolWindowView. Without
      * a view (Tool Windows off) every registration is refused.
+     *
+     * The working arrangement is read from @p settings on construction and
+     * written by saveArrangement(). A Tool Window ID's stored state is
+     * applied when that ID is registered, whenever that is, and states of
+     * IDs not registered in a session are kept.
      */
     class ToolWindowManager
         : public ToolWindowManagerInterface
@@ -29,7 +39,8 @@ namespace aide::core
         Q_OBJECT
     public:
         ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
-                          LoggerPtr logger, ToolWindowView* view);
+                          LoggerPtr logger, ToolWindowView* view,
+                          SettingsInterface& settings);
         ~ToolWindowManager() override;
         ToolWindowManager(const ToolWindowManager&)            = delete;
         ToolWindowManager& operator=(const ToolWindowManager&) = delete;
@@ -38,6 +49,9 @@ namespace aide::core
 
         /// The ActionRegistry ID of the activate action of Tool Window @p id.
         static HierarchicalId activateActionId(const HierarchicalId& id);
+
+        /// Writes the working arrangement to the settings (on exit).
+        void saveArrangement();
 
         bool registerToolWindow(const ToolWindowDescriptor& descriptor,
                                 ToolWindowFactory factory) override;
@@ -80,6 +94,7 @@ namespace aide::core
         QAction* createActivateAction(const ToolWindowDescriptor& descriptor);
         void createContentIfNeeded(Entry& entry);
         void setActive(const std::string& name);
+        void restoreArrangement();
 
         [[nodiscard]] Entry* entry(const HierarchicalId& id);
         [[nodiscard]] const Entry* entry(const HierarchicalId& id) const;
@@ -87,6 +102,7 @@ namespace aide::core
         ActionRegistryInterfacePtr m_actionRegistry;
         LoggerPtr m_logger;
         ToolWindowView* m_view{nullptr};
+        SettingsInterface& m_settings;
         ToolWindowModel m_model;
         std::map<std::string, Entry> m_entries;
     };

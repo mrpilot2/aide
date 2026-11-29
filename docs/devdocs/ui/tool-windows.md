@@ -138,7 +138,17 @@ app.toolWindowManager().unregisterToolWindow(aide::HierarchicalId("Project"));
 
 Unregistering hides the Tool Window (emitting `toolWindowHidden` if it was visible), destroys its content and removes its activate action. A shortcut the user assigned stays in the Keymap settings.
 
-The manager remembers the Tool Window's Anchor, Split and visibility for the rest of the session. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults.
+The manager remembers the Tool Window's Anchor, Split, visibility and size. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults, in this session or a later one (see below).
+
+---
+
+## Saving the arrangement
+
+aIDE saves the working Tool Window arrangement on exit, when the main window closes, and restores it on the next start. No code is required. For each Tool Window ID it stores the Anchor, Split, visibility and size (width at Left and Right, height at Bottom). The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.
+
+- IDs that aren't registered in a session keep their stored state, so a Tool Window of a disabled plugin returns to its place when the plugin comes back. Keep Tool Window IDs stable across releases for this.
+- The data is versioned. Unreadable or incompatible data is ignored with a warning in the log, and every Tool Window starts with its descriptor's defaults (the Default arrangement).
+- It lives in the unversionable settings store under `State/ToolWindows`, next to the main window's geometry. ADS's own `saveState()` is not used.
 
 ---
 

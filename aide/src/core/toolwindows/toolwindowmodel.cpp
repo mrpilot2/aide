@@ -14,7 +14,8 @@ ToolWindowModel::State ToolWindowModel::add(const std::string& id,
     }
 
     m_order.push_back(id);
-    m_states[id] = State{.place = initial.place, .visible = false};
+    m_states[id] =
+        State{.place = initial.place, .visible = false, .size = initial.size};
     return initial;
 }
 
@@ -32,6 +33,29 @@ void ToolWindowModel::remove(const std::string& id)
 bool ToolWindowModel::contains(const std::string& id) const
 {
     return m_states.contains(id);
+}
+
+void ToolWindowModel::remember(const std::string& id, State state)
+{
+    if (contains(id)) { return; }
+    m_remembered[id] = state;
+}
+
+std::map<std::string, ToolWindowModel::State> ToolWindowModel::knownStates()
+    const
+{
+    auto known = m_remembered;
+    for (const auto& [id, state] : m_states) {
+        known[id] = state;
+    }
+    return known;
+}
+
+void ToolWindowModel::setSize(const std::string& id, std::optional<int> size)
+{
+    if (const auto it = m_states.find(id); it != m_states.end()) {
+        it->second.size = size;
+    }
 }
 
 const std::vector<std::string>& ToolWindowModel::ids() const

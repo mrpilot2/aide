@@ -22,11 +22,14 @@ namespace aide::core
     class ToolWindowModel
     {
     public:
-        /// Where a Tool Window is and whether it is shown.
+        /// Where a Tool Window is, whether it is shown, and its size.
         struct State
         {
             ToolWindowPlace place;
             bool visible{false};
+            /// The last known size (width at Left and Right, height at
+            /// Bottom); the manager refreshes it from the view.
+            std::optional<int> size;
         };
 
         /**
@@ -41,6 +44,17 @@ namespace aide::core
         void remove(const std::string& id);
 
         [[nodiscard]] bool contains(const std::string& id) const;
+
+        /**
+         * @brief Remembers @p state for a later add() of @p id, as if @p id
+         * had been removed with it. Ignored while @p id is registered.
+         */
+        void remember(const std::string& id, State state);
+
+        /// The state of every known ID: registered and remembered ones.
+        [[nodiscard]] std::map<std::string, State> knownStates() const;
+
+        void setSize(const std::string& id, std::optional<int> size);
 
         /// Registered IDs in the order they were added.
         [[nodiscard]] const std::vector<std::string>& ids() const;
