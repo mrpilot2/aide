@@ -13,6 +13,7 @@ namespace aide::constants
         const HierarchicalId MAIN_MENU{HierarchicalId("Main Menu")};
         const HierarchicalId MENU_FILE{MAIN_MENU.addLevel("File")};
         const HierarchicalId MENU_VIEW{MAIN_MENU.addLevel("View")};
+        const HierarchicalId MENU_WINDOW{MAIN_MENU.addLevel("Window")};
         const HierarchicalId MENU_HELP{MAIN_MENU.addLevel("Help")};
 
         // actions
@@ -20,6 +21,11 @@ namespace aide::constants
         const HierarchicalId FILE_QUIT{MENU_FILE.addLevel("Quit")};
 
         const HierarchicalId VIEW_FULLSCREEN{MENU_VIEW.addLevel("Full Screen")};
+
+        // Parent of every Tool Window's activate action: the action of Tool
+        // Window ID `a/b` is `Main Menu/Window/Tool Windows/a/b`.
+        const HierarchicalId WINDOW_TOOL_WINDOWS{
+            MENU_WINDOW.addLevel("Tool Windows")};
 
         const HierarchicalId HELP_CONTENTS{MENU_HELP.addLevel("Help Contents")};
         const HierarchicalId HELP_CONTEXT_HELP{

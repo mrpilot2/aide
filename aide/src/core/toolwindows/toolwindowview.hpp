@@ -1,0 +1,93 @@
+#ifndef AIDE_TOOL_WINDOW_VIEW_HPP
+#define AIDE_TOOL_WINDOW_VIEW_HPP
+
+#include <aide/hierarchicalid.hpp>
+#include <aide/toolwindowdescriptor.hpp>
+
+class QAction;
+class QWidget;
+
+namespace aide::core
+{
+    /// One of the six places a Tool Window can live.
+    struct ToolWindowPlace
+    {
+        ToolWindowAnchor anchor{ToolWindowAnchor::Left};
+        ToolWindowSplit split{ToolWindowSplit::Primary};
+
+        bool operator==(const ToolWindowPlace& rhs) const = default;
+    };
+
+    /**
+     * @brief What the Tool Window view reports back to the Tool Window
+     * Manager: things the user did.
+     */
+    class ToolWindowViewListener
+    {
+    public:
+        ToolWindowViewListener()                              = default;
+        virtual ~ToolWindowViewListener()                     = default;
+        ToolWindowViewListener(const ToolWindowViewListener&) = delete;
+        ToolWindowViewListener& operator=(const ToolWindowViewListener&) =
+            delete;
+        ToolWindowViewListener(ToolWindowViewListener&&)            = delete;
+        ToolWindowViewListener& operator=(ToolWindowViewListener&&) = delete;
+
+        /// The user asked to hide @p id (its title bar's hide button).
+        virtual void onUserHidesToolWindow(const HierarchicalId& id) = 0;
+
+        /// Keyboard focus moved into @p id.
+        virtual void onToolWindowFocused(const HierarchicalId& id) = 0;
+    };
+
+    /**
+     * @brief How the Tool Window Manager presents Tool Windows; implemented
+     * by the docking adapter in gui/toolwindows/, the only code that talks to
+     * ADS (ADR 0003).
+     *
+     * The view only renders: the manager decides which Tool Window is shown
+     * where, and the view reports user actions through the listener.
+     */
+    class ToolWindowView
+    {
+    public:
+        ToolWindowView()                                 = default;
+        virtual ~ToolWindowView()                        = default;
+        ToolWindowView(const ToolWindowView&)            = delete;
+        ToolWindowView& operator=(const ToolWindowView&) = delete;
+        ToolWindowView(ToolWindowView&&)                 = delete;
+        ToolWindowView& operator=(ToolWindowView&&)      = delete;
+
+        /// @p listener may be null, which disconnects the current one.
+        virtual void setListener(ToolWindowViewListener* listener) = 0;
+
+        /**
+         * @brief Adds a hidden Tool Window without content.
+         *
+         * @p activateAction is the window's activate action. The view makes
+         * its shortcut work in the main window and shows it in tooltips; it
+         * doesn't take ownership.
+         */
+        virtual void addToolWindow(const ToolWindowDescriptor& descriptor,
+                                   QAction* activateAction) = 0;
+
+        /// Puts @p content into the Tool Window, taking ownership of it.
+        virtual void setContent(const HierarchicalId& id, QWidget* content) = 0;
+
+        /// Removes the Tool Window and destroys its content.
+        virtual void removeToolWindow(const HierarchicalId& id) = 0;
+
+        /// Shows the Tool Window at @p place, moving it there if needed.
+        virtual void showToolWindow(const HierarchicalId& id,
+                                    ToolWindowPlace place) = 0;
+
+        virtual void hideToolWindow(const HierarchicalId& id) = 0;
+
+        /// Moves keyboard focus into a shown Tool Window.
+        virtual void focusToolWindow(const HierarchicalId& id) = 0;
+
+        [[nodiscard]] virtual bool hasFocus(const HierarchicalId& id) const = 0;
+    };
+} // namespace aide::core
+
+#endif // AIDE_TOOL_WINDOW_VIEW_HPP

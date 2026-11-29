@@ -111,6 +111,11 @@ const aide::ApplicationConfig& Application::config() const
     return m_appBuilder->config();
 }
 
+aide::ToolWindowManagerInterface& Application::toolWindowManager() const
+{
+    return m_appBuilder->toolWindowManager();
+}
+
 bool Application::showHelp(const HelpTopicId& id)
 {
     return m_appBuilder->showHelpUseCase().showHelp(id);

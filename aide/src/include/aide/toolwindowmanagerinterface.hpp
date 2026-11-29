@@ -1,0 +1,128 @@
+#ifndef AIDE_TOOL_WINDOW_MANAGER_INTERFACE_HPP
+#define AIDE_TOOL_WINDOW_MANAGER_INTERFACE_HPP
+
+#include <functional>
+#include <optional>
+#include <vector>
+
+#include <QObject>
+
+#include <aide/hierarchicalid.hpp>
+#include <aide/toolwindowdescriptor.hpp>
+
+class QWidget;
+
+namespace aide
+{
+    /**
+     * @brief Creates a Tool Window's content. Called once, the first time
+     * the Tool Window is shown; the Tool Window Manager owns the result.
+     */
+    using ToolWindowFactory = std::function<QWidget*()>;
+
+    /**
+     * @brief The Tool Window Manager: registers Tool Windows and knows where
+     * each one is placed and whether it is shown.
+     *
+     * Reached through Application::toolWindowManager(). Tool Windows need
+     * ApplicationConfig::Feature::ToolWindows; without it every registration
+     * is refused.
+     *
+     * Each Tool Window lives at one of six places, an Anchor combined with a
+     * Split, and only one Tool Window per place is visible at a time:
+     * showing another one hides the current one.
+     *
+     * Every function taking a Tool Window ID ignores IDs that are not
+     * registered (queries then return false or an empty optional).
+     */
+    class ToolWindowManagerInterface : public QObject
+    {
+        Q_OBJECT
+    public:
+        ~ToolWindowManagerInterface() override;
+
+        /**
+         * @brief Registers a Tool Window whose content @p factory creates
+         * the first time the window is shown.
+         *
+         * Also registers the window's activate action (see activate()) in
+         * the ActionRegistry, with the descriptor's default shortcut, so it
+         * appears in the Keymap. If the ID was registered before in this
+         * session, its last Anchor, Split and visibility are restored
+         * instead of the descriptor's defaults.
+         *
+         * @return false, registering nothing, when Tool Windows are off, the
+         *         ID is already registered or @p factory is empty.
+         */
+        virtual bool registerToolWindow(const ToolWindowDescriptor& descriptor,
+                                        ToolWindowFactory factory) = 0;
+
+        /**
+         * @brief Registers a Tool Window with finished @p content, taking
+         * ownership of it; see the factory overload.
+         *
+         * @return false when the registration is refused; @p content is then
+         *         deleted.
+         */
+        virtual bool registerToolWindow(const ToolWindowDescriptor& descriptor,
+                                        QWidget* content) = 0;
+
+        /**
+         * @brief Removes a Tool Window and its activate action, and destroys
+         * its content.
+         *
+         * Its Anchor, Split and visibility are remembered for the rest of
+         * the session, so registering the same ID again restores them.
+         * @return false when @p id is not registered.
+         */
+        virtual bool unregisterToolWindow(const HierarchicalId& id) = 0;
+
+        [[nodiscard]] virtual bool isRegistered(
+            const HierarchicalId& id) const = 0;
+
+        /// The registered Tool Window IDs, in registration order.
+        [[nodiscard]] virtual std::vector<HierarchicalId> toolWindows()
+            const = 0;
+
+        /**
+         * @brief What the activate action and its shortcut do: shows and
+         * focuses a hidden Tool Window, focuses a visible one without focus,
+         * and hides a focused one.
+         */
+        virtual void activate(const HierarchicalId& id) = 0;
+
+        /// Shows a Tool Window without focusing it.
+        virtual void show(const HierarchicalId& id) = 0;
+
+        virtual void hide(const HierarchicalId& id) = 0;
+
+        [[nodiscard]] virtual bool isVisible(
+            const HierarchicalId& id) const = 0;
+
+        /**
+         * @brief The Active Tool Window: the visible Tool Window that has
+         * keyboard focus, or last had it. Empty when there is none, which
+         * includes after the Active Tool Window was hidden.
+         */
+        [[nodiscard]] virtual std::optional<HierarchicalId> activeToolWindow()
+            const = 0;
+
+        [[nodiscard]] virtual std::optional<ToolWindowAnchor> anchor(
+            const HierarchicalId& id) const = 0;
+
+        [[nodiscard]] virtual std::optional<ToolWindowSplit> split(
+            const HierarchicalId& id) const = 0;
+
+    signals:
+        /// A Tool Window became visible, by the user or from code.
+        void toolWindowShown(const aide::HierarchicalId& id);
+
+        /// A Tool Window was hidden, by the user or from code.
+        void toolWindowHidden(const aide::HierarchicalId& id);
+
+        /// activeToolWindow() changed.
+        void activeToolWindowChanged();
+    };
+} // namespace aide
+
+#endif // AIDE_TOOL_WINDOW_MANAGER_INTERFACE_HPP
