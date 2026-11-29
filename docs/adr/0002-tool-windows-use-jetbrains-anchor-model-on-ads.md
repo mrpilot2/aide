@@ -1,0 +1,3 @@
+# Tool windows follow the JetBrains anchor model on top of ADS
+
+Tool Windows are rendered by Qt-Advanced-Docking-System (ADS), but aIDE does not expose ADS's free-form docking. Each Tool Window lives at one of six places (an Anchor of Left, Right or Bottom, combined with a primary or secondary Split), and drag-and-drop is limited to those targets. Tool windows can never be docked into the central area. We chose this because the JetBrains-style features (Tool Window Bars, "Move To", "Remove from Sidebar", widescreen and side-by-side layout settings) only make sense with fixed anchors. Free-form ADS docking would have been less code, but it leaves those features with nothing well-defined to act on.
