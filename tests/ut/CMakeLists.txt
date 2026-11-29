@@ -248,6 +248,7 @@ target_sources(
   ut.aide.application
   PRIVATE
     applicationtest.cpp
+    toolwindowbarremovalapplicationtest.cpp
     toolwindowbarsapplicationtest.cpp
     toolwindowdragapplicationtest.cpp
     toolwindowmanagerapplicationtest.cpp

@@ -30,6 +30,8 @@ namespace aide::core
             /// The last known size (width at Left and Right, height at
             /// Bottom); the manager refreshes it from the view.
             std::optional<int> size;
+            /// Removed from its Tool Window Bar by the user.
+            bool removedFromBar{false};
         };
 
         /**
@@ -55,6 +57,8 @@ namespace aide::core
         [[nodiscard]] std::map<std::string, State> knownStates() const;
 
         void setSize(const std::string& id, std::optional<int> size);
+
+        void setRemovedFromBar(const std::string& id, bool removed);
 
         /// Registered IDs in the order they were added.
         [[nodiscard]] const std::vector<std::string>& ids() const;

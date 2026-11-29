@@ -149,8 +149,9 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
         name, ToolWindowModel::State{
                   .place = ToolWindowPlace{.anchor = descriptor.defaultAnchor(),
                                            .split  = descriptor.defaultSplit()},
-                  .visible = descriptor.isInitiallyVisible(),
-                  .size    = descriptor.initialSize()});
+                  .visible        = descriptor.isInitiallyVisible(),
+                  .size           = descriptor.initialSize(),
+                  .removedFromBar = false});
 
     // A remembered place and size replace the defaults, so the view knows
     // which place the size was measured at.
@@ -163,6 +164,9 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
         m_view->enableHelp(descriptor.id());
     }
     m_view->setToolWindowPlace(descriptor.id(), initial.place);
+    if (initial.removedFromBar) {
+        m_view->setToolWindowOnBar(descriptor.id(), false);
+    }
     if (initial.visible) { show(entry.descriptor.id()); }
     return true;
 }
@@ -226,6 +230,8 @@ void ToolWindowManager::activate(const HierarchicalId& id)
     const auto name = id.name();
     if (!m_model.contains(name)) { return; }
 
+    // Its state kept its place, so the button goes back where it was.
+    setRemovedFromBar(id, false);
     if (!isVisible(id)) {
         show(id);
     } else if (m_view->hasFocus(id)) {
@@ -304,6 +310,12 @@ std::optional<ToolWindowSplit> ToolWindowManager::split(
     const auto state = m_model.state(id.name());
     if (!state) { return {}; }
     return state->place.split;
+}
+
+bool ToolWindowManager::isRemovedFromBar(const HierarchicalId& id) const
+{
+    const auto state = m_model.state(id.name());
+    return state.has_value() && state->removedFromBar;
 }
 
 void ToolWindowManager::moveTo(const HierarchicalId& id,
@@ -416,6 +428,21 @@ void ToolWindowManager::onUserWantsHelp(const HierarchicalId& id)
     if (const auto* toolWindow = entry(id); toolWindow != nullptr) {
         m_help.showHelp(toolWindow->descriptor.helpTopic());
     }
+}
+
+void ToolWindowManager::onUserRemovesFromBar(const HierarchicalId& id)
+{
+    if (entry(id) == nullptr) { return; }
+    hide(id);
+    setRemovedFromBar(id, true);
+}
+
+void ToolWindowManager::setRemovedFromBar(const HierarchicalId& id,
+                                          bool removed)
+{
+    if (isRemovedFromBar(id) == removed) { return; }
+    m_model.setRemovedFromBar(id.name(), removed);
+    m_view->setToolWindowOnBar(id, !removed);
 }
 
 void ToolWindowManager::createContentIfNeeded(Entry& entry)

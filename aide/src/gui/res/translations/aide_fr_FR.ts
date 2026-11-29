@@ -297,6 +297,18 @@
         <translation>Déplacer vers</translation>
     </message>
     <message>
+        <source>Remove from Sidebar</source>
+        <translation>Retirer de la barre latérale</translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>Plus de fenêtres d’outils</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>Aucune fenêtre d’outils masquée</translation>
+    </message>
+    <message>
         <source>Help</source>
         <translation>Aide</translation>
     </message>

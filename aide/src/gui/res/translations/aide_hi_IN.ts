@@ -297,6 +297,18 @@
         <translation>यहाँ ले जाएँ</translation>
     </message>
     <message>
+        <source>Remove from Sidebar</source>
+        <translation>साइडबार से हटाएँ</translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>और टूल विंडो</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>कोई छिपी हुई टूल विंडो नहीं</translation>
+    </message>
+    <message>
         <source>Help</source>
         <translation>सहायता</translation>
     </message>
