@@ -1,6 +1,8 @@
 #ifndef AIDE_TOOL_WINDOW_VIEW_HPP
 #define AIDE_TOOL_WINDOW_VIEW_HPP
 
+#include <optional>
+
 #include <aide/hierarchicalid.hpp>
 #include <aide/menucontainerinterface.hpp>
 #include <aide/toolwindowdescriptor.hpp>
@@ -122,6 +124,14 @@ namespace aide::core
 
         /// Offers Help in the Tool Window's options menu.
         virtual void enableHelp(const HierarchicalId& id) = 0;
+
+        /**
+         * @brief The size of the Tool Window's place (width at Left and
+         * Right, height at Bottom): its current one while shown, otherwise
+         * the last one it had or the one it is to get. Nothing if unknown.
+         */
+        [[nodiscard]] virtual std::optional<int> toolWindowSize(
+            const HierarchicalId& id) const = 0;
     };
 } // namespace aide::core
 

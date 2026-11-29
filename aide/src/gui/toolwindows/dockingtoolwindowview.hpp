@@ -83,6 +83,8 @@ namespace aide::gui
         [[nodiscard]] MenuContainerInterface* optionsMenu(
             const HierarchicalId& id) override;
         void enableHelp(const HierarchicalId& id) override;
+        [[nodiscard]] std::optional<int> toolWindowSize(
+            const HierarchicalId& id) const override;
 
     protected:
         bool eventFilter(QObject* watched, QEvent* event) override;
@@ -99,6 +101,7 @@ namespace aide::gui
             bool visible{false};
             std::optional<core::ToolWindowPlace> place;
             std::optional<int> pendingSize;
+            std::optional<int> lastSize;
             std::vector<QPointer<QAction>> titleActions;
             QPointer<QAction> optionsAction;
             QPointer<QAction> helpAction;
@@ -114,6 +117,7 @@ namespace aide::gui
         static void applyPendingSize(Entry& entry);
         [[nodiscard]] std::optional<HierarchicalId> toolWindowOfHandle(
             const QObject* handle) const;
+        [[nodiscard]] static std::optional<int> shownSize(const Entry& entry);
         void onFocusChanged(QWidget* now);
         static void updateHideToolTip(const Entry& entry);
         void createOptionsMenu(Entry& entry);

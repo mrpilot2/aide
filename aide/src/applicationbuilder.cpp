@@ -36,8 +36,12 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     , m_settingsDialog(std::make_shared<SettingsDialog>(m_mainWindow.get()))
     , m_applicationClose(m_mainWindow,
                          *(AideSettingsProvider::versionableSettings()))
+    , m_toolWindowManager(
+          m_actionRegistry, m_logger, m_mainWindow->toolWindowView(),
+          *(AideSettingsProvider::unversionableSettings()), m_showHelpUseCase)
     , m_mainWindowGeometryAndState(
-          m_mainWindow, *(AideSettingsProvider::unversionableSettings()))
+          m_mainWindow, *(AideSettingsProvider::unversionableSettings()),
+          &m_toolWindowManager)
     , m_showSettingsDialog(m_settingsDialog, m_settingsPageRegistry,
                            *(AideSettingsProvider::unversionableSettings()),
                            m_logger, &m_showHelpUseCase, m_actionRegistry)
@@ -46,8 +50,6 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     , m_mainController(std::make_shared<MainWindowController>(
           m_mainWindow, m_applicationClose, m_mainWindowGeometryAndState,
           m_showSettingsDialog, m_urlLauncher, m_showHelpUseCase))
-    , m_toolWindowManager(m_actionRegistry, m_logger,
-                          m_mainWindow->toolWindowView(), m_showHelpUseCase)
     , m_keyMapPageWidget{std::make_unique<KeymapPageWidget>(
           m_settingsDialog.get())}
     , m_keyMapPage(std::make_shared<KeymapPage>(m_actionRegistry,
