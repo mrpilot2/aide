@@ -2,20 +2,25 @@
 #define AIDE_DOCKING_TOOL_WINDOW_VIEW_HPP
 
 #include <map>
+#include <memory>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include <QObject>
 #include <QPointer>
 
+#include "menucontainer.hpp"
 #include "toolwindows/toolwindowview.hpp"
 
 class QAction;
 class QMainWindow;
+class QMenu;
 
 namespace ads
 {
     class CDockAreaWidget;
+    class CDockAreaTitleBar;
     class CDockManager;
     class CDockWidget;
 } // namespace ads
@@ -32,6 +37,11 @@ namespace aide::gui
      * (Bottom), or next to the dock area of the same Anchor's other Split.
      * Dock widgets can't be dragged, floated or closed through ADS; the
      * title bar's hide button reports to the listener instead.
+     *
+     * The title bar shows the client's title actions, the options button
+     * and the hide button. The options button and a right-click on the
+     * title bar open the same options menu, which is filled each time it
+     * opens: the client's entries, a separator, Move To and Help.
      */
     class DockingToolWindowView
         : public QObject
@@ -57,6 +67,10 @@ namespace aide::gui
         void hideToolWindow(const HierarchicalId& id) override;
         void focusToolWindow(const HierarchicalId& id) override;
         [[nodiscard]] bool hasFocus(const HierarchicalId& id) const override;
+        void addTitleAction(const HierarchicalId& id, QAction* action) override;
+        [[nodiscard]] MenuContainerInterface* optionsMenu(
+            const HierarchicalId& id) override;
+        void enableHelp(const HierarchicalId& id) override;
 
     protected:
         bool eventFilter(QObject* watched, QEvent* event) override;
@@ -70,6 +84,13 @@ namespace aide::gui
             QPointer<QAction> hideAction;
             std::optional<core::ToolWindowPlace> place;
             std::optional<int> pendingSize;
+            std::vector<QPointer<QAction>> titleActions;
+            QPointer<QAction> optionsAction;
+            QPointer<QAction> helpAction;
+            QPointer<QMenu> moveToMenu;
+            // The client's part of the options menu.
+            std::unique_ptr<MenuContainer> clientMenu;
+            bool helpEnabled{false};
         };
 
         void placeDockWidget(Entry& entry, core::ToolWindowPlace place);
@@ -78,6 +99,13 @@ namespace aide::gui
         static void applyPendingSize(Entry& entry);
         void onFocusChanged(QWidget* now);
         static void updateHideToolTip(const Entry& entry);
+        void createOptionsMenu(Entry& entry);
+        void fillOptionsMenu(const std::string& name);
+        void fillMoveToMenu(const Entry& entry);
+        static void updateTitleBarActions(const Entry& entry);
+        [[nodiscard]] static QString placeName(core::ToolWindowPlace place);
+        [[nodiscard]] const Entry* entryForContextMenu(QObject* watched) const;
+        void watchTitleBar(const Entry& entry);
 
         [[nodiscard]] Entry* entry(const HierarchicalId& id);
         [[nodiscard]] const Entry* entry(const HierarchicalId& id) const;

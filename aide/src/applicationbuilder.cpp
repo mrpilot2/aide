@@ -47,7 +47,7 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
           m_mainWindow, m_applicationClose, m_mainWindowGeometryAndState,
           m_showSettingsDialog, m_urlLauncher, m_showHelpUseCase))
     , m_toolWindowManager(m_actionRegistry, m_logger,
-                          m_mainWindow->toolWindowView())
+                          m_mainWindow->toolWindowView(), m_showHelpUseCase)
     , m_keyMapPageWidget{std::make_unique<KeymapPageWidget>(
           m_settingsDialog.get())}
     , m_keyMapPage(std::make_shared<KeymapPage>(m_actionRegistry,
@@ -59,6 +59,8 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     m_mainWindow->createNotificationLogView(
         *m_notificationManager, *(AideSettingsProvider::versionableSettings()));
     m_settingsDialog->setController(m_settingsDialogController);
+    m_showHelpUseCase.addHelpTopicSource(
+        [this] { return m_toolWindowManager.helpTopics(); });
 
     m_mainWindowGeometryAndState.restoreGeometryAndState();
 

@@ -60,6 +60,14 @@ namespace aide::core
          */
         bool hide(const std::string& id);
 
+        /**
+         * @brief Moves @p id to @p place. If it is visible, the visible Tool
+         * Windows at @p place are hidden.
+         * @return those hidden Tool Windows.
+         */
+        std::vector<std::string> move(const std::string& id,
+                                      ToolWindowPlace place);
+
         [[nodiscard]] const std::optional<std::string>& active() const;
 
         /**

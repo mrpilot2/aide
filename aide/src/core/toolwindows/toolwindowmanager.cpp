@@ -14,10 +14,12 @@ using aide::constants::CONSTANTS;
 using aide::core::ToolWindowManager;
 
 ToolWindowManager::ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
-                                     LoggerPtr logger, ToolWindowView* view)
+                                     LoggerPtr logger, ToolWindowView* view,
+                                     const ShowHelpUseCase& help)
     : m_actionRegistry{std::move(actionRegistry)}
     , m_logger{std::move(logger)}
     , m_view{view}
+    , m_help{help}
 {
     if (m_view != nullptr) { m_view->setListener(this); }
 }
@@ -101,6 +103,9 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
 
     m_view->addToolWindow(descriptor, action);
     if (content != nullptr) { m_view->setContent(descriptor.id(), content); }
+    if (m_help.isHelpAvailable(descriptor.helpTopic())) {
+        m_view->enableHelp(descriptor.id());
+    }
 
     const auto initial = m_model.add(
         name, ToolWindowModel::State{
@@ -249,6 +254,70 @@ std::optional<ToolWindowSplit> ToolWindowManager::split(
     return state->place.split;
 }
 
+void ToolWindowManager::moveTo(const HierarchicalId& id,
+                               ToolWindowAnchor anchor, ToolWindowSplit split)
+{
+    if (entry(id) == nullptr) { return; }
+    const auto name  = id.name();
+    const auto place = ToolWindowPlace{.anchor = anchor, .split = split};
+    const auto state = m_model.state(name);
+    if (!state || state->place == place) { return; }
+
+    const bool hadActive = m_model.active().has_value();
+    const bool focused   = state->visible && m_view->hasFocus(id);
+    const auto replaced  = m_model.move(name, place);
+    for (const auto& other : replaced) {
+        m_view->hideToolWindow(m_entries.at(other).descriptor.id());
+    }
+    if (state->visible) {
+        m_view->showToolWindow(id, place);
+        if (focused) { m_view->focusToolWindow(id); }
+    }
+
+    for (const auto& other : replaced) {
+        emit toolWindowHidden(m_entries.at(other).descriptor.id());
+    }
+    if (hadActive && !m_model.active().has_value()) {
+        emit activeToolWindowChanged();
+    }
+    emit toolWindowMoved(id);
+}
+
+bool ToolWindowManager::addTitleAction(const HierarchicalId& id,
+                                       QAction* action)
+{
+    if (action == nullptr) { return false; }
+    if (entry(id) == nullptr) {
+        m_logger->warn(
+            R"(Ignoring a title action for Tool Window "{}": it is not )"
+            R"(registered)",
+            id.name());
+        delete action;
+        return false;
+    }
+    m_view->addTitleAction(id, action);
+    return true;
+}
+
+aide::MenuContainerInterface* ToolWindowManager::optionsMenu(
+    const HierarchicalId& id)
+{
+    if (entry(id) == nullptr) { return nullptr; }
+    return m_view->optionsMenu(id);
+}
+
+std::vector<aide::HelpTopicId> ToolWindowManager::helpTopics() const
+{
+    std::vector<HelpTopicId> topics;
+    for (const auto& name : m_model.ids()) {
+        if (const auto& topic = m_entries.at(name).descriptor.helpTopic();
+            !topic.isEmpty()) {
+            topics.push_back(topic);
+        }
+    }
+    return topics;
+}
+
 void ToolWindowManager::onUserHidesToolWindow(const HierarchicalId& id)
 {
     hide(id);
@@ -257,6 +326,19 @@ void ToolWindowManager::onUserHidesToolWindow(const HierarchicalId& id)
 void ToolWindowManager::onToolWindowFocused(const HierarchicalId& id)
 {
     setActive(id.name());
+}
+
+void ToolWindowManager::onUserMovesToolWindow(const HierarchicalId& id,
+                                              ToolWindowPlace place)
+{
+    moveTo(id, place.anchor, place.split);
+}
+
+void ToolWindowManager::onUserWantsHelp(const HierarchicalId& id)
+{
+    if (const auto* toolWindow = entry(id); toolWindow != nullptr) {
+        m_help.showHelp(toolWindow->descriptor.helpTopic());
+    }
 }
 
 void ToolWindowManager::createContentIfNeeded(Entry& entry)

@@ -8,6 +8,7 @@
 #include <aide/loggerinterface.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "showhelpusecase.hpp"
 #include "toolwindowmodel.hpp"
 #include "toolwindowview.hpp"
 
@@ -28,8 +29,11 @@ namespace aide::core
     {
         Q_OBJECT
     public:
+        /// @p help opens Tool Window Help Topics; it must outlive the
+        /// manager.
         ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
-                          LoggerPtr logger, ToolWindowView* view);
+                          LoggerPtr logger, ToolWindowView* view,
+                          const ShowHelpUseCase& help);
         ~ToolWindowManager() override;
         ToolWindowManager(const ToolWindowManager&)            = delete;
         ToolWindowManager& operator=(const ToolWindowManager&) = delete;
@@ -61,8 +65,20 @@ namespace aide::core
         [[nodiscard]] std::optional<ToolWindowSplit> split(
             const HierarchicalId& id) const override;
 
+        void moveTo(const HierarchicalId& id, ToolWindowAnchor anchor,
+                    ToolWindowSplit split) override;
+        bool addTitleAction(const HierarchicalId& id, QAction* action) override;
+        [[nodiscard]] MenuContainerInterface* optionsMenu(
+            const HierarchicalId& id) override;
+
+        /// The Help Topics of the registered Tool Windows that have one.
+        [[nodiscard]] std::vector<HelpTopicId> helpTopics() const;
+
         void onUserHidesToolWindow(const HierarchicalId& id) override;
         void onToolWindowFocused(const HierarchicalId& id) override;
+        void onUserMovesToolWindow(const HierarchicalId& id,
+                                   ToolWindowPlace place) override;
+        void onUserWantsHelp(const HierarchicalId& id) override;
 
     private:
         struct Entry
@@ -87,6 +103,7 @@ namespace aide::core
         ActionRegistryInterfacePtr m_actionRegistry;
         LoggerPtr m_logger;
         ToolWindowView* m_view{nullptr};
+        const ShowHelpUseCase& m_help;
         ToolWindowModel m_model;
         std::map<std::string, Entry> m_entries;
     };
