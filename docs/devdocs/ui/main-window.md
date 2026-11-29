@@ -54,4 +54,4 @@ After inserting menus or actions programmatically, call `mainWindow->menuBar()->
 
 ## Window geometry persistence
 
-aIDE automatically saves and restores the main window's size, position, and state (docked widgets, toolbars) to the versionable settings store. This happens transparently — no code is required.
+aIDE automatically saves and restores the main window's size, position, and state (docked widgets, toolbars) to the unversionable settings store. This happens transparently — no code is required. With Tool Windows on, their arrangement is saved and restored alongside; see [Tool Windows](tool-windows.md#saving-the-arrangement).
