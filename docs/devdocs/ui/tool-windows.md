@@ -91,7 +91,36 @@ The Tool Window Manager owns the content: the widget a factory returns, or the o
 
 ## The title bar
 
-Each Tool Window has a title bar with its title and a "—" hide button. The button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap. Dragging the title bar does nothing yet.
+Each Tool Window has a title bar with, from left to right: its title, your **title actions**, the "⋮" **options button** and the "—" hide button. The hide button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap. Dragging the title bar does nothing yet.
+
+The options button and a right-click on the title bar open the same **options menu**: your entries first, then a separator, then aIDE's entries, **Move To** (the other five places) and **Help** (only when the Tool Window has a Help Topic and help is available, see [Help](#help)).
+
+### Extending the title bar
+
+Both extension points take a registered Tool Window ID; register the Tool Window first.
+
+```cpp
+auto& manager = app.toolWindowManager();
+const aide::HierarchicalId project{"Project"};
+
+// A button before the options button. The Tool Window takes ownership.
+auto* refresh = new QAction(QIcon::fromTheme("view-refresh"), tr("Refresh"));
+QObject::connect(refresh, &QAction::triggered, projectTree,
+                 &ProjectTree::reload);
+manager.addTitleAction(project, refresh);
+
+// Entries at the top of the options menu.
+auto* options = manager.optionsMenu(project);
+options->menu()->addAction(tr("Collapse All"), projectTree,
+                           &ProjectTree::collapseAll);
+```
+
+- `addTitleAction(id, action)` adds a button that shows the action's icon (its text without one) and its tooltip, which is the text unless you set one. Title actions appear in the order you add them. The Tool Window owns the action and destroys it when it is unregistered. For an unregistered ID it returns `false` and deletes the action.
+- `optionsMenu(id)` returns a `MenuContainerInterface*`, like the ActionRegistry's menus. Add actions or submenus to its `menu()`; they show above aIDE's entries every time the options menu opens. The container belongs to the Tool Window and is gone after unregistering. For an unregistered ID it returns `nullptr`.
+
+### Moving from code
+
+`moveTo(id, anchor, split)` does what Move To does. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits `toolWindowMoved(aide::HierarchicalId)`, whether the user or your code moved it.
 
 ---
 
@@ -118,7 +147,7 @@ From code you can also call `show()` (show without focusing) and `hide()`. Every
 | `activeToolWindow()` | the **Active Tool Window**: the visible Tool Window that has the keyboard focus or last had it; empty after it was hidden |
 | `anchor(id)`, `split(id)` | its current place |
 
-The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)` and `activeToolWindowChanged()` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:
+The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)`, `activeToolWindowChanged()` and `toolWindowMoved(aide::HierarchicalId)` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:
 
 ```cpp
 QObject::connect(&app.toolWindowManager(),
@@ -143,5 +172,11 @@ The manager remembers the Tool Window's Anchor, Split and visibility for the res
 ---
 
 ## Help
+
+A Tool Window's Help Topic (`setHelpTopic()`) is used in three places:
+
+- **Help** in its options menu opens the topic's page. The entry appears only when help is active and the topic is not disabled.
+- **Context Help** with the focus anywhere in the Tool Window opens the topic, unless a widget inside the content has a topic of its own (`aide::setHelpTopic()` on a child wins, as everywhere).
+- `Application::declaredHelpTopics()` lists the topics of all registered Tool Windows, so your [help coverage test](../help/coverage-test.md) catches a missing page. Register your Tool Windows before you collect the list.
 
 The End-User Help page `tool-windows.md` explains opening and hiding Tool Windows to your users. Add a stub for it to your help site like for the other aIDE pages; see [Building the Help Site](../help/help-site.md).

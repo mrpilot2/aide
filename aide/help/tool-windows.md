@@ -2,7 +2,7 @@
 
 Tool windows are the panels around the main area of the window, for example a
 project view on the left or a log at the bottom. Each tool window has a title
-bar with its name and a hide button.
+bar with its name, an options button (**⋮**) and a hide button.
 
 ## Where tool windows live
 
@@ -26,6 +26,32 @@ The action of a tool window does what you most likely want next:
 - If you are working in it, it is hidden again.
 
 So the same shortcut takes you into a tool window and back out of it.
+
+## The options menu
+
+Click the options button (**⋮**) in a tool window's title bar, or right-click
+the title bar, to open the tool window's options menu. Both open the same
+menu.
+
+The tool window can put its own entries at the top of the menu, above a
+separator. Some tool windows also put buttons for their most common commands
+into the title bar, left of the options button; hover over a button to see
+what it does.
+
+Below the separator you find:
+
+- **Move To**: moves the tool window to another place (see below).
+- **Help**: opens the help page of the tool window. It appears only when the
+  tool window has one.
+
+## Move a tool window
+
+In the options menu, choose **Move To** and then one of the other five
+places: **Left Top**, **Left Bottom**, **Right Top**, **Right Bottom**,
+**Bottom Left** or **Bottom Right**.
+
+An open tool window stays open at its new place. If another tool window was
+open there, it is hidden, because each half shows one tool window at a time.
 
 ## Hide a tool window
 
