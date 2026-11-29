@@ -75,6 +75,7 @@ namespace aide::core
         [[nodiscard]] std::vector<HelpTopicId> helpTopics() const;
 
         void onUserHidesToolWindow(const HierarchicalId& id) override;
+        void onUserTogglesToolWindow(const HierarchicalId& id) override;
         void onToolWindowFocused(const HierarchicalId& id) override;
         void onUserMovesToolWindow(const HierarchicalId& id,
                                    ToolWindowPlace place) override;
