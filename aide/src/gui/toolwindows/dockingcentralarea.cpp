@@ -3,6 +3,7 @@
 #include <DockManager.h>
 #include <DockWidget.h>
 
+#include <QGridLayout>
 #include <QMainWindow>
 #include <QPalette>
 #include <QVBoxLayout>
@@ -10,11 +11,23 @@
 
 #include "dockingtoolwindowview.hpp"
 
+using aide::ToolWindowAnchor;
 using aide::gui::DockingCentralArea;
+using aide::gui::ToolWindowBar;
 
 namespace
 {
-    ads::CDockManager* createDockManager(QMainWindow& mainWindow)
+    // The main window's central widget: the dock manager with the Tool
+    // Window Bars around it.
+    QWidget* createFrame(QMainWindow& mainWindow)
+    {
+        auto* frame = new QWidget(&mainWindow);
+        frame->setObjectName("aide_toolWindowFrame");
+        mainWindow.QMainWindow::setCentralWidget(frame);
+        return frame;
+    }
+
+    ads::CDockManager* createDockManager(QWidget& frame)
     {
         // ADS configuration is process-wide and must be set before a dock
         // manager is created; set it every time, not once per process.
@@ -30,7 +43,7 @@ namespace
         ads::CDockManager::setConfigFlags(flags);
         ads::CDockManager::setAutoHideConfigFlags({});
 
-        auto* dockManager = new ads::CDockManager(&mainWindow);
+        auto* dockManager = new ads::CDockManager(&frame);
         dockManager->setObjectName("aide_dockManager");
         return dockManager;
     }
@@ -63,12 +76,27 @@ DockingCentralArea::DockingCentralArea(QMainWindow& mainWindow)
 
 DockingCentralArea::DockingCentralArea(QMainWindow& mainWindow,
                                        QWidget* initialContent)
-    : m_dockManager{createDockManager(mainWindow)}
+    : m_frame{createFrame(mainWindow)}
+    , m_dockManager{createDockManager(*m_frame)}
+    , m_bars{.left   = new ToolWindowBar(ToolWindowAnchor::Left, m_frame),
+             .right  = new ToolWindowBar(ToolWindowAnchor::Right, m_frame),
+             .bottom = new ToolWindowBar(ToolWindowAnchor::Bottom, m_frame)}
     , m_host{createContentHost(*m_dockManager)}
     , m_hostLayout{new QVBoxLayout(m_host)}
-    , m_toolWindowView{
-          std::make_unique<DockingToolWindowView>(mainWindow, *m_dockManager)}
+    , m_toolWindowView{std::make_unique<DockingToolWindowView>(
+          mainWindow, *m_dockManager, m_bars)}
 {
+    // The bottom bar runs below the side bars, along the full width.
+    auto* frameLayout = new QGridLayout(m_frame);
+    frameLayout->setContentsMargins(0, 0, 0, 0);
+    frameLayout->setSpacing(0);
+    frameLayout->addWidget(m_bars.left, 0, 0);
+    frameLayout->addWidget(m_dockManager, 0, 1);
+    frameLayout->addWidget(m_bars.right, 0, 2);
+    frameLayout->addWidget(m_bars.bottom, 1, 0, 1, 3);
+    frameLayout->setColumnStretch(1, 1);
+    frameLayout->setRowStretch(0, 1);
+
     m_hostLayout->setContentsMargins(0, 0, 0, 0);
     m_hostLayout->setSpacing(0);
     replaceContent(initialContent);

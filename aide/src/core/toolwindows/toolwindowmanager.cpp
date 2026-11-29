@@ -107,6 +107,7 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
                   .place = ToolWindowPlace{.anchor = descriptor.defaultAnchor(),
                                            .split  = descriptor.defaultSplit()},
                   .visible = descriptor.isInitiallyVisible()});
+    m_view->setToolWindowPlace(descriptor.id(), initial.place);
     if (initial.visible) { show(entry.descriptor.id()); }
     return true;
 }
@@ -252,6 +253,15 @@ std::optional<ToolWindowSplit> ToolWindowManager::split(
 void ToolWindowManager::onUserHidesToolWindow(const HierarchicalId& id)
 {
     hide(id);
+}
+
+void ToolWindowManager::onUserTogglesToolWindow(const HierarchicalId& id)
+{
+    if (isVisible(id)) {
+        hide(id);
+    } else {
+        activate(id);
+    }
 }
 
 void ToolWindowManager::onToolWindowFocused(const HierarchicalId& id)

@@ -248,6 +248,7 @@ target_sources(
   ut.aide.application
   PRIVATE
     applicationtest.cpp
+    toolwindowbarsapplicationtest.cpp
     toolwindowmanagerapplicationtest.cpp
     toolwindowsapplicationtest.cpp
 )
