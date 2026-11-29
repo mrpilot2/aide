@@ -23,6 +23,7 @@ target_sources(
     helptopicid.cpp
     hierarchicalid.cpp
     loggerfactory.cpp
+    qtlogsink.cpp
     mainwindowgeometryandstate.cpp
     mainwindowinterface.cpp
     menucontainer.cpp
@@ -81,6 +82,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/githubrepository.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/helptopicid.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/hierarchicalid.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/qtlogsink.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/mainwindowinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menucontainerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notification.hpp

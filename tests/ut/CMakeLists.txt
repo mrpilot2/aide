@@ -86,6 +86,7 @@ target_sources(
     helptopicidtest.cpp
     hierarchicalidtest.cpp
     notificationballoontest.cpp
+    qtlogsinktest.cpp
     searchfilterwidgettest.cpp
     settingspageregistrytest.cpp
     settingspagetest.cpp
