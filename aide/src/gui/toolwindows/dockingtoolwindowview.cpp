@@ -10,6 +10,7 @@
 #include <QMainWindow>
 #include <QSplitter>
 #include <QTimer>
+#include <QToolButton>
 
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
@@ -21,6 +22,12 @@ using aide::gui::DockingToolWindowView;
 namespace
 {
     constexpr char16_t emDash{u'—'};
+
+    QString barButtonName(const HierarchicalId& id)
+    {
+        return QStringLiteral("aide_toolWindowBarButton/%1")
+            .arg(QString::fromStdString(id.name()));
+    }
 
     QString hideActionName(const HierarchicalId& id)
     {
@@ -78,9 +85,11 @@ namespace
 } // namespace
 
 DockingToolWindowView::DockingToolWindowView(QMainWindow& mainWindow,
-                                             ads::CDockManager& dockManager)
+                                             ads::CDockManager& dockManager,
+                                             ToolWindowBars bars)
     : m_mainWindow{mainWindow}
     , m_dockManager{dockManager}
+    , m_bars{bars}
 {
     connect(qApp, &QApplication::focusChanged, this,
             [this](QWidget* /*old*/, QWidget* now) { onFocusChanged(now); });
@@ -129,15 +138,86 @@ void DockingToolWindowView::addToolWindow(
                          .dockWidget     = dockWidget,
                          .activateAction = activateAction,
                          .hideAction     = hideAction,
+                         .barButton      = createBarButton(descriptor),
+                         .barPlace       = {},
+                         .visible        = false,
                          .place          = std::nullopt,
                          .pendingSize    = descriptor.initialSize()});
+    moveBarButton(it->second,
+                  ToolWindowPlace{.anchor = descriptor.defaultAnchor(),
+                                  .split  = descriptor.defaultSplit()});
     updateHideToolTip(it->second);
+    updateBarButtonToolTip(it->second);
     // Keeps the tooltip in step with Keymap changes to the shortcut.
     connect(activateAction, &QAction::changed, this, [this, name = id.name()] {
         if (const auto found = m_entries.find(name); found != m_entries.end()) {
             updateHideToolTip(found->second);
+            updateBarButtonToolTip(found->second);
         }
     });
+}
+
+QToolButton* DockingToolWindowView::createBarButton(
+    const ToolWindowDescriptor& descriptor)
+{
+    auto* button = new QToolButton;
+    button->setObjectName(barButtonName(descriptor.id()));
+    button->setAutoRaise(true);
+    button->setCheckable(true);
+    // Clicking a bar button leaves the focus where it is, so a click on the
+    // button of a focused Tool Window hides it.
+    button->setFocusPolicy(Qt::NoFocus);
+    if (descriptor.icon().isNull()) {
+        button->setText(descriptor.title().left(1));
+        button->setToolButtonStyle(Qt::ToolButtonTextOnly);
+    } else {
+        button->setIcon(descriptor.icon());
+        button->setToolButtonStyle(Qt::ToolButtonIconOnly);
+    }
+
+    connect(button, &QToolButton::clicked, this,
+            [this, name = descriptor.id().name()] {
+                const auto found = m_entries.find(name);
+                if (found == m_entries.end()) { return; }
+                const auto id = found->second.id;
+                if (m_listener != nullptr) {
+                    m_listener->onUserTogglesToolWindow(id);
+                }
+                // The listener may have refused, or unregistered the window.
+                if (auto* toolWindow = entry(id); toolWindow != nullptr) {
+                    setVisibleState(*toolWindow, toolWindow->visible);
+                }
+            });
+    return button;
+}
+
+void DockingToolWindowView::moveBarButton(Entry& entry,
+                                          ToolWindowPlace place) const
+{
+    if (entry.barButton == nullptr) { return; }
+    m_bars.at(entry.barPlace.anchor)->removeButton(entry.barButton);
+    entry.barPlace = place;
+    m_bars.at(place.anchor)->addButton(entry.barButton, place.split);
+}
+
+void DockingToolWindowView::setVisibleState(Entry& entry, bool visible)
+{
+    entry.visible = visible;
+    if (entry.barButton != nullptr) { entry.barButton->setChecked(visible); }
+}
+
+void DockingToolWindowView::updateBarButtonToolTip(const Entry& entry)
+{
+    if (entry.barButton == nullptr || entry.activateAction == nullptr) {
+        return;
+    }
+    const auto& title   = entry.activateAction->text();
+    const auto shortcut = entry.activateAction->shortcut();
+    entry.barButton->setToolTip(
+        shortcut.isEmpty()
+            ? title
+            : QStringLiteral("%1 (%2)").arg(
+                  title, shortcut.toString(QKeySequence::NativeText)));
 }
 
 void DockingToolWindowView::updateHideToolTip(const Entry& entry)
@@ -178,7 +258,22 @@ void DockingToolWindowView::removeToolWindow(const HierarchicalId& id)
     if (it->second.activateAction != nullptr) {
         m_mainWindow.removeAction(it->second.activateAction);
     }
+    if (auto* button = it->second.barButton.data(); button != nullptr) {
+        m_bars.at(it->second.barPlace.anchor)->removeButton(button);
+        button->hide();
+        // Later, as a click on this very button may have led here.
+        button->deleteLater();
+    }
     m_entries.erase(it);
+}
+
+void DockingToolWindowView::setToolWindowPlace(const HierarchicalId& id,
+                                               ToolWindowPlace place)
+{
+    if (auto* toolWindow = entry(id);
+        toolWindow != nullptr && toolWindow->barPlace != place) {
+        moveBarButton(*toolWindow, place);
+    }
 }
 
 void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
@@ -188,8 +283,10 @@ void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
     if (toolWindow == nullptr || toolWindow->dockWidget == nullptr) { return; }
 
     if (toolWindow->place != place) { placeDockWidget(*toolWindow, place); }
+    if (toolWindow->barPlace != place) { moveBarButton(*toolWindow, place); }
     toolWindow->dockWidget->toggleView(true);
     toolWindow->dockWidget->setAsCurrentTab();
+    setVisibleState(*toolWindow, true);
 }
 
 void DockingToolWindowView::hideToolWindow(const HierarchicalId& id)
@@ -197,6 +294,7 @@ void DockingToolWindowView::hideToolWindow(const HierarchicalId& id)
     if (auto* toolWindow = entry(id);
         toolWindow != nullptr && toolWindow->dockWidget != nullptr) {
         toolWindow->dockWidget->toggleView(false);
+        setVisibleState(*toolWindow, false);
     }
 }
 
