@@ -1,0 +1,95 @@
+#ifndef AIDE_TOOL_WINDOW_MANAGER_HPP
+#define AIDE_TOOL_WINDOW_MANAGER_HPP
+
+#include <map>
+#include <string>
+
+#include <aide/actionregistryinterface.hpp>
+#include <aide/loggerinterface.hpp>
+#include <aide/toolwindowmanagerinterface.hpp>
+
+#include "toolwindowmodel.hpp"
+#include "toolwindowview.hpp"
+
+class QAction;
+
+namespace aide::core
+{
+    /**
+     * @brief The Tool Window Manager behind Application::toolWindowManager().
+     *
+     * Keeps the rules in a ToolWindowModel, the content factories and the
+     * activate actions, and mirrors every change to a ToolWindowView. Without
+     * a view (Tool Windows off) every registration is refused.
+     */
+    class ToolWindowManager
+        : public ToolWindowManagerInterface
+        , public ToolWindowViewListener
+    {
+        Q_OBJECT
+    public:
+        ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
+                          LoggerPtr logger, ToolWindowView* view);
+        ~ToolWindowManager() override;
+        ToolWindowManager(const ToolWindowManager&)            = delete;
+        ToolWindowManager& operator=(const ToolWindowManager&) = delete;
+        ToolWindowManager(ToolWindowManager&&)                 = delete;
+        ToolWindowManager& operator=(ToolWindowManager&&)      = delete;
+
+        /// The ActionRegistry ID of the activate action of Tool Window @p id.
+        static HierarchicalId activateActionId(const HierarchicalId& id);
+
+        bool registerToolWindow(const ToolWindowDescriptor& descriptor,
+                                ToolWindowFactory factory) override;
+        bool registerToolWindow(const ToolWindowDescriptor& descriptor,
+                                QWidget* content) override;
+        bool unregisterToolWindow(const HierarchicalId& id) override;
+
+        [[nodiscard]] bool isRegistered(
+            const HierarchicalId& id) const override;
+        [[nodiscard]] std::vector<HierarchicalId> toolWindows() const override;
+
+        void activate(const HierarchicalId& id) override;
+        void show(const HierarchicalId& id) override;
+        void hide(const HierarchicalId& id) override;
+
+        [[nodiscard]] bool isVisible(const HierarchicalId& id) const override;
+        [[nodiscard]] std::optional<HierarchicalId> activeToolWindow()
+            const override;
+        [[nodiscard]] std::optional<ToolWindowAnchor> anchor(
+            const HierarchicalId& id) const override;
+        [[nodiscard]] std::optional<ToolWindowSplit> split(
+            const HierarchicalId& id) const override;
+
+        void onUserHidesToolWindow(const HierarchicalId& id) override;
+        void onToolWindowFocused(const HierarchicalId& id) override;
+
+    private:
+        struct Entry
+        {
+            ToolWindowDescriptor descriptor;
+            ToolWindowFactory factory;
+            QAction* activateAction{nullptr};
+            bool hasContent{false};
+        };
+
+        bool add(const ToolWindowDescriptor& descriptor,
+                 ToolWindowFactory factory, QWidget* content);
+        [[nodiscard]] bool canRegister(
+            const ToolWindowDescriptor& descriptor) const;
+        QAction* createActivateAction(const ToolWindowDescriptor& descriptor);
+        void createContentIfNeeded(Entry& entry);
+        void setActive(const std::string& name);
+
+        [[nodiscard]] Entry* entry(const HierarchicalId& id);
+        [[nodiscard]] const Entry* entry(const HierarchicalId& id) const;
+
+        ActionRegistryInterfacePtr m_actionRegistry;
+        LoggerPtr m_logger;
+        ToolWindowView* m_view{nullptr};
+        ToolWindowModel m_model;
+        std::map<std::string, Entry> m_entries;
+    };
+} // namespace aide::core
+
+#endif // AIDE_TOOL_WINDOW_MANAGER_HPP

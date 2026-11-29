@@ -6,6 +6,11 @@
 class QMainWindow;
 class QWidget;
 
+namespace aide::core
+{
+    class ToolWindowView;
+} // namespace aide::core
+
 namespace aide::gui
 {
     /**
@@ -29,6 +34,12 @@ namespace aide::gui
         [[nodiscard]] virtual QWidget* content() const = 0;
         virtual void setContent(QWidget* widget)       = 0;
         virtual QWidget* takeContent()                 = 0;
+
+        /// Where Tool Windows are shown; null without Tool Windows.
+        [[nodiscard]] virtual core::ToolWindowView* toolWindowView() const
+        {
+            return nullptr;
+        }
     };
 
     /**
