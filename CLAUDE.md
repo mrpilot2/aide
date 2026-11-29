@@ -8,7 +8,7 @@ Guidance for Claude Code in this repository.
 
 ## Build System
 
-CMake 3.26+ with presets (`CMakePresets.json`) + Conan 2 (`conanfile.txt`), invoked automatically via `conan_provider.cmake`.
+CMake 3.26+ with presets (`CMakePresets.json`) + Conan 2 (`conanfile.py`), invoked automatically via `conan_provider.cmake`.
 
 Preset naming: `{role}-{platform}-{linkage}-{build-type}`
 
