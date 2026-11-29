@@ -131,6 +131,41 @@ MyComponent comp(aide::Application::logger("my_component"));
 
 ---
 
+## Showing log records in Qt widgets
+
+`aide::QtLogSink` (`aide/logger/qtlogsink.hpp`) is a thread-safe spdlog sink that makes log records available to Qt code. Each record is a `LogRecord` with `level` (a `LogLevel`), `timestamp`, `loggerName`, `message` (the unformatted text, without the file log's pattern) and `sequence`, which increases by one with every record the sink receives.
+
+The sink keeps the last `QtLogSink::Capacity` (10,000) records in a ring buffer and drops the oldest first. `records()` returns a snapshot of the buffer, oldest first. Every new record is also delivered through the `recordLogged(aide::LogRecord)` signal. The signal is always queued and emitted on the thread the sink lives in, normally the GUI thread, whichever thread logged the record. A record is in `records()` as soon as it is logged, but its signal arrives only when the GUI thread's event loop runs.
+
+### aIDE's own sink
+
+aIDE attaches one process-wide sink to every logger `LoggerFactory` creates: the application logger, the loggers from `Application::logger(name)` and `LoggerFactory::createLogger(name)`, and their macro counterparts. It is attached when the logger is created, so it holds records from startup on. Read the buffered history first, then follow new records:
+
+```cpp
+#include <aide/logger/loggerfactory.hpp>
+#include <aide/logger/qtlogsink.hpp>
+
+auto& sink = aide::core::LoggerFactory::logSink();
+
+QObject::connect(&sink, SIGNAL(recordLogged(aide::LogRecord)),
+                 myLogView, SLOT(append(aide::LogRecord)));
+
+for (const auto& record : sink.records()) { myLogView->append(record); }
+```
+
+The string-based `connect` keeps this working in shared Windows builds; see `CODING_STANDARDS.md`. Because the signal is queued, a record can be in the `records()` snapshot while its signal is still on the way. Have `append()` skip any record whose `sequence` is not greater than the last one it showed, so such a record is shown once.
+
+### Your own sink
+
+To capture a logger that aIDE doesn't create, attach a sink of your own. `spdlogSink()` can be attached to any number of spdlog loggers, and outlives the `QtLogSink` safely: once the `QtLogSink` is destroyed, records are no longer delivered.
+
+```cpp
+auto* sink = new aide::QtLogSink(myWidget);
+auto logger = std::make_shared<spdlog::logger>("my_backend", sink->spdlogSink());
+```
+
+---
+
 ## Log file location
 
 Log files are written to the platform's standard application data directory:
