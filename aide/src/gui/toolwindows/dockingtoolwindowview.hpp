@@ -8,10 +8,12 @@
 #include <QObject>
 #include <QPointer>
 
+#include "toolwindowbar.hpp"
 #include "toolwindows/toolwindowview.hpp"
 
 class QAction;
 class QMainWindow;
+class QToolButton;
 
 namespace ads
 {
@@ -32,6 +34,10 @@ namespace aide::gui
      * (Bottom), or next to the dock area of the same Anchor's other Split.
      * Dock widgets can't be dragged, floated or closed through ADS; the
      * title bar's hide button reports to the listener instead.
+     *
+     * Every Tool Window also has a button on the Tool Window Bar of its
+     * Anchor, checked while the Tool Window is visible; clicking it reports
+     * a toggle to the listener.
      */
     class DockingToolWindowView
         : public QObject
@@ -40,7 +46,8 @@ namespace aide::gui
         Q_OBJECT
     public:
         DockingToolWindowView(QMainWindow& mainWindow,
-                              ads::CDockManager& dockManager);
+                              ads::CDockManager& dockManager,
+                              ToolWindowBars bars);
         ~DockingToolWindowView() override;
         DockingToolWindowView(const DockingToolWindowView&)            = delete;
         DockingToolWindowView& operator=(const DockingToolWindowView&) = delete;
@@ -52,6 +59,8 @@ namespace aide::gui
                            QAction* activateAction) override;
         void setContent(const HierarchicalId& id, QWidget* content) override;
         void removeToolWindow(const HierarchicalId& id) override;
+        void setToolWindowPlace(const HierarchicalId& id,
+                                core::ToolWindowPlace place) override;
         void showToolWindow(const HierarchicalId& id,
                             core::ToolWindowPlace place) override;
         void hideToolWindow(const HierarchicalId& id) override;
@@ -70,6 +79,9 @@ namespace aide::gui
             QPointer<ads::CDockWidget> dockWidget;
             QPointer<QAction> activateAction;
             QPointer<QAction> hideAction;
+            QPointer<QToolButton> barButton;
+            core::ToolWindowPlace barPlace;
+            bool visible{false};
             std::optional<core::ToolWindowPlace> place;
             std::optional<int> pendingSize;
             std::optional<int> lastSize;
@@ -82,12 +94,17 @@ namespace aide::gui
         [[nodiscard]] static std::optional<int> shownSize(const Entry& entry);
         void onFocusChanged(QWidget* now);
         static void updateHideToolTip(const Entry& entry);
+        static void updateBarButtonToolTip(const Entry& entry);
+        QToolButton* createBarButton(const ToolWindowDescriptor& descriptor);
+        void moveBarButton(Entry& entry, core::ToolWindowPlace place) const;
+        static void setVisibleState(Entry& entry, bool visible);
 
         [[nodiscard]] Entry* entry(const HierarchicalId& id);
         [[nodiscard]] const Entry* entry(const HierarchicalId& id) const;
 
         QMainWindow& m_mainWindow;
         ads::CDockManager& m_dockManager;
+        ToolWindowBars m_bars;
         core::ToolWindowViewListener* m_listener{nullptr};
         std::map<std::string, Entry> m_entries;
     };

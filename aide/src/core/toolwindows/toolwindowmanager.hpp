@@ -76,6 +76,7 @@ namespace aide::core
             const HierarchicalId& id) const override;
 
         void onUserHidesToolWindow(const HierarchicalId& id) override;
+        void onUserTogglesToolWindow(const HierarchicalId& id) override;
         void onToolWindowFocused(const HierarchicalId& id) override;
 
     private:

@@ -38,6 +38,9 @@ namespace aide::core
         /// The user asked to hide @p id (its title bar's hide button).
         virtual void onUserHidesToolWindow(const HierarchicalId& id) = 0;
 
+        /// The user clicked the Tool Window Bar button of @p id.
+        virtual void onUserTogglesToolWindow(const HierarchicalId& id) = 0;
+
         /// Keyboard focus moved into @p id.
         virtual void onToolWindowFocused(const HierarchicalId& id) = 0;
     };
@@ -78,6 +81,15 @@ namespace aide::core
 
         /// Removes the Tool Window and destroys its content.
         virtual void removeToolWindow(const HierarchicalId& id) = 0;
+
+        /**
+         * @brief Tells the view where a Tool Window lives while it is
+         * hidden, so its Tool Window Bar button sits at @p place.
+         *
+         * A newly added Tool Window lives at its descriptor's default place.
+         */
+        virtual void setToolWindowPlace(const HierarchicalId& id,
+                                        ToolWindowPlace place) = 0;
 
         /// Shows the Tool Window at @p place, moving it there if needed.
         virtual void showToolWindow(const HierarchicalId& id,
