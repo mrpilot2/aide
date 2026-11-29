@@ -118,6 +118,10 @@ target_link_libraries(
     $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_warnings>:aide_warnings>>
 )
 
+if(AIDE_ENABLE_TOOL_WINDOWS)
+  target_compile_definitions(AideCore PRIVATE AIDE_HAS_TOOL_WINDOWS)
+endif()
+
 if(WIN32)
   target_compile_definitions(
     AideCore

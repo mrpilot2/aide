@@ -19,12 +19,14 @@ namespace aide
      * the aide::Application at construction time to declare which built-in
      * features the application uses. Every feature defaults to enabled, so a
      * zero-configuration application behaves exactly like today's aIDE - with
-     * two documented exceptions, ShowLogInFileManagerAction and
-     * ReportBugAction, which default to disabled since they are only
-     * appropriate for developer-facing consumer applications and would
-     * otherwise expose concepts (the log file, aIDE's own issue tracker)
-     * that end users of most aIDE-based applications have no reason to know
-     * about.
+     * three documented exceptions. ShowLogInFileManagerAction and
+     * ReportBugAction default to disabled since they are only appropriate
+     * for developer-facing consumer applications and would otherwise expose
+     * concepts (the log file, aIDE's own issue tracker) that end users of
+     * most aIDE-based applications have no reason to know about. ToolWindows
+     * defaults to disabled so existing applications keep their main window
+     * unchanged, and it can only be enabled when aIDE was built with the
+     * Tool Windows component (see isAvailable()).
      *
      * The type is an ordinary copyable value with a private implementation
      * (pImpl) so its binary layout stays stable as new toggles are added:
@@ -57,7 +59,22 @@ namespace aide
             /// The web-based help system. Help is only active when this is
             /// enabled *and* a Help Base URL is set (see setHelpBaseUrl()).
             Help,
+
+            /// Tool Windows: the main window hosts a docking area around the
+            /// central widget. Defaults to disabled, and stays disabled unless
+            /// aIDE was built with the Tool Windows component
+            /// (AIDE_ENABLE_TOOL_WINDOWS, see isAvailable()).
+            ToolWindows,
         };
+
+        /**
+         * @brief Whether this aIDE build provides @p feature at all.
+         *
+         * Only Feature::ToolWindows depends on the build: it is available
+         * when aIDE was built with the Tool Windows component. Enabling an
+         * unavailable feature logs a warning and leaves it disabled.
+         */
+        [[nodiscard]] static bool isAvailable(Feature feature);
 
         ApplicationConfig();
         ~ApplicationConfig();
@@ -69,14 +86,18 @@ namespace aide
 
         /**
          * @brief Enables or disables a feature.
+         *
+         * Enabling a feature this build does not provide (see isAvailable())
+         * logs a warning and has no effect.
          * @return *this, so calls can be chained fluently.
          */
         ApplicationConfig& setEnabled(Feature feature, bool enabled);
 
         /**
          * @brief Whether a feature is enabled.
-         * @return the consumer's override if one was set, otherwise the
-         *         feature's built-in default.
+         * @return false if this build does not provide the feature,
+         *         otherwise the consumer's override if one was set, otherwise
+         *         the feature's built-in default.
          */
         [[nodiscard]] bool isEnabled(Feature feature) const;
 

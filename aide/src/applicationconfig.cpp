@@ -8,11 +8,38 @@
 
 using aide::ApplicationConfig;
 
+namespace
+{
+    // Only Tool Windows depend on an optional build component:
+    // AIDE_ENABLE_TOOL_WINDOWS defines AIDE_HAS_TOOL_WINDOWS for AideCore.
+#ifdef AIDE_HAS_TOOL_WINDOWS
+    constexpr bool toolWindowsBuilt{true};
+#else
+    constexpr bool toolWindowsBuilt{false};
+#endif
+
+    bool isFeatureAvailable(ApplicationConfig::Feature feature)
+    {
+        using Feature = ApplicationConfig::Feature;
+        switch (feature) {
+        case Feature::ViewFullscreenAction:
+        case Feature::ShowLogInFileManagerAction:
+        case Feature::ReportBugAction:
+        case Feature::Help:
+            return true;
+        case Feature::ToolWindows:
+            return toolWindowsBuilt;
+        }
+        return true;
+    }
+} // namespace
+
 class ApplicationConfig::Impl
 {
 public:
     [[nodiscard]] bool isEnabled(Feature feature) const
     {
+        if (!isFeatureAvailable(feature)) { return false; }
         if (const auto it = m_overrides.find(feature);
             it != m_overrides.end()) {
             return it->second;
@@ -22,6 +49,13 @@ public:
 
     void setEnabled(Feature feature, bool enabled)
     {
+        if (enabled && !isFeatureAvailable(feature)) {
+            AIDE_LOG_WARN(
+                "Ignoring request to enable the Tool Windows feature: aIDE "
+                "was built without the Tool Windows component "
+                "(AIDE_ENABLE_TOOL_WINDOWS)")
+            return;
+        }
         m_overrides[feature] = enabled;
     }
 
@@ -79,9 +113,8 @@ public:
     }
 
 private:
-    // Single source of truth for per-feature defaults. Every feature ships
-    // enabled today; flip an entry here to make a future feature opt-in
-    // (default-off) without changing the public semantics.
+    // Single source of truth for per-feature defaults; a default-off entry
+    // makes a feature opt-in without changing the public semantics.
     static bool defaultFor(Feature feature)
     {
         switch (feature) {
@@ -90,6 +123,7 @@ private:
             return true;
         case Feature::ShowLogInFileManagerAction:
         case Feature::ReportBugAction:
+        case Feature::ToolWindows:
             return false;
         }
         return true;
@@ -134,6 +168,11 @@ ApplicationConfig& ApplicationConfig::setEnabled(Feature feature, bool enabled)
 bool ApplicationConfig::isEnabled(Feature feature) const
 {
     return m_impl->isEnabled(feature);
+}
+
+bool ApplicationConfig::isAvailable(Feature feature)
+{
+    return isFeatureAvailable(feature);
 }
 
 ApplicationConfig& ApplicationConfig::setUrlLauncher(UrlLauncherPtr launcher)
