@@ -86,6 +86,11 @@ bool ShowHelpUseCase::open(const QUrl& url) const
     return false;
 }
 
+void ShowHelpUseCase::addHelpTopicSource(HelpTopicSource source)
+{
+    if (source) { m_helpTopicSources.push_back(std::move(source)); }
+}
+
 std::vector<HelpTopicId> ShowHelpUseCase::declaredHelpTopics() const
 {
     std::set<HelpTopicId> topics;
@@ -103,6 +108,11 @@ std::vector<HelpTopicId> ShowHelpUseCase::unresolvedDeclaredHelpTopics() const
     for (const auto& page : m_registry.settingsPages()) {
         if (auto topic = page->helpTopicId(); !topic.isEmpty()) {
             topics.push_back(std::move(topic));
+        }
+    }
+    for (const auto& source : m_helpTopicSources) {
+        for (auto topic : source()) {
+            if (!topic.isEmpty()) { topics.push_back(std::move(topic)); }
         }
     }
     return topics;

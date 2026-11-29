@@ -251,6 +251,7 @@ target_sources(
     toolwindowbarsapplicationtest.cpp
     toolwindowdragapplicationtest.cpp
     toolwindowmanagerapplicationtest.cpp
+    toolwindowoptionsapplicationtest.cpp
     toolwindowpersistenceapplicationtest.cpp
     toolwindowsapplicationtest.cpp
 )
