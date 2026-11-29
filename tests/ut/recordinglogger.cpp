@@ -52,5 +52,5 @@ void RecordingLogger::doLogCritical(std::string_view message) const
 
 void RecordingLogger::record(LogLevel level, std::string_view message) const
 {
-    m_lines.push_back({level, std::string(message)});
+    m_lines.push_back({.level = level, .message = std::string(message)});
 }

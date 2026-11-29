@@ -23,9 +23,10 @@ void KeymapContextMenuProvider::createAndShowContextMenu(
 
     ContextMenuEntries entries;
     entries.push_back(
-        {ContextMenuItemType::ADD_KEYBOARD_SHORTCUT,
-         KeymapContextMenuProvider::tr("Add keyboard shortcut").toStdString(),
-         QKeySequence()});
+        {.type        = ContextMenuItemType::ADD_KEYBOARD_SHORTCUT,
+         .displayText = KeymapContextMenuProvider::tr("Add keyboard shortcut")
+                            .toStdString(),
+         .sequence = QKeySequence()});
 
     const auto action = treeModel->findCorrespondingAction(index);
 
@@ -38,26 +39,32 @@ void KeymapContextMenuProvider::createAndShowContextMenu(
     const bool keySequencesAreAllEmpty{std::ranges::all_of(
         keySequenceInModel, [](const auto& elem) { return elem.isEmpty(); })};
     if (!keySequencesAreAllEmpty) {
-        entries.push_back({ContextMenuItemType::SEPARATOR, "", QKeySequence()});
+        entries.push_back({.type        = ContextMenuItemType::SEPARATOR,
+                           .displayText = "",
+                           .sequence    = QKeySequence()});
 
         for (const auto& seq : keySequenceInModel) {
             if (seq.isEmpty()) { continue; }
-            entries.push_back({ContextMenuItemType::REMOVE_SHORTCUT,
-                               KeymapContextMenuProvider::tr("Remove %1")
-                                   .arg(seq.toString())
-                                   .toStdString(),
-                               seq});
+            entries.push_back(
+                {.type        = ContextMenuItemType::REMOVE_SHORTCUT,
+                 .displayText = KeymapContextMenuProvider::tr("Remove %1")
+                                    .arg(seq.toString())
+                                    .toStdString(),
+                 .sequence = seq});
         }
     }
 
     if (!Action::areKeySequencesTheSame(keySequenceInModel,
                                         action->defaultKeySequences)) {
-        entries.push_back({ContextMenuItemType::SEPARATOR, "", QKeySequence()});
+        entries.push_back({.type        = ContextMenuItemType::SEPARATOR,
+                           .displayText = "",
+                           .sequence    = QKeySequence()});
 
         entries.push_back(
-            {ContextMenuItemType::RESET_TO_DEFAULTS,
-             KeymapContextMenuProvider::tr("Reset to default").toStdString(),
-             QKeySequence()});
+            {.type        = ContextMenuItemType::RESET_TO_DEFAULTS,
+             .displayText = KeymapContextMenuProvider::tr("Reset to default")
+                                .toStdString(),
+             .sequence = QKeySequence()});
     }
     keymapView->showContextMenu(entries);
 }
