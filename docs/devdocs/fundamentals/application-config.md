@@ -37,6 +37,7 @@ The active config is readable back via `app.config()`.
 | `ShowLogInFileManagerAction` | **disabled** | Help → "Show Log in \<File Manager\>" action |
 | `ReportBugAction` | **disabled** | Help → "Report Bug in aIDE" action |
 | `Help` | enabled | Web-based End-User Help; only active once a Help Base URL is set (see [Help API](../help/index.md)) |
+| `ToolWindows` | **disabled** | The main window hosts a docking layout for Tool Windows around the central widget; needs the Tool Windows build component |
 
 `ShowLogInFileManagerAction` and `ReportBugAction` default to disabled because they expose concepts (the log file location, aIDE's own issue tracker) that end users of most aIDE-based applications have no reason to know about. Enable them for developer-facing tools.
 
@@ -45,6 +46,14 @@ The active config is readable back via `app.config()`.
 ```
 
 `isEnabled()` returns the consumer's override if one was set via `setEnabled()`, otherwise the feature's built-in default.
+
+`ToolWindows` defaults to disabled so existing applications keep their main window unchanged. It is only available when aIDE was built with the Tool Windows component (`AIDE_ENABLE_TOOL_WINDOWS`, see [Installation](../getting-started/installation.md#tool-windows-component)). In a build without it, `setEnabled(Feature::ToolWindows, true)` logs a warning and `isEnabled()` stays `false`:
+
+```cpp
+[[nodiscard]] static bool isAvailable(Feature feature);
+```
+
+`isAvailable()` tells whether the build provides a feature at all; only `ToolWindows` depends on the build. With `ToolWindows` on, `setCentralWidget()` and Banners work as before: call `setCentralWidget()` through `MainWindowInterface` (as `Application::mainWindow()` returns it), which puts your widget into the central area of the docking layout. Calling `QMainWindow::setCentralWidget()` through a `QMainWindow` pointer would replace the docking layout itself.
 
 ---
 
