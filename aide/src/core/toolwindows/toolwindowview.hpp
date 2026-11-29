@@ -36,6 +36,10 @@ namespace aide::core
         /// The user asked to hide @p id (its title bar's hide button).
         virtual void onUserHidesToolWindow(const HierarchicalId& id) = 0;
 
+        /// The user dropped @p id at @p place (dragging its title bar).
+        virtual void onUserMovesToolWindow(const HierarchicalId& id,
+                                           ToolWindowPlace place) = 0;
+
         /// Keyboard focus moved into @p id.
         virtual void onToolWindowFocused(const HierarchicalId& id) = 0;
     };

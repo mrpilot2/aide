@@ -91,7 +91,9 @@ The Tool Window Manager owns the content: the widget a factory returns, or the o
 
 ## The title bar
 
-Each Tool Window has a title bar with its title and a "—" hide button. The button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap. Dragging the title bar does nothing yet.
+Each Tool Window has a title bar with its title and a "—" hide button. The button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap.
+
+The user can drag a Tool Window by its title bar, but only onto the six places (ADR 0002). ADS's own dragging, floating and docking stay off, so a Tool Window can never end up in the central area or in a free-form split. A drop near the left, right or bottom edge of the docking area moves the Tool Window to that Anchor; which half of the edge decides the Split. A drop anywhere else does nothing. After a drop, `anchor()` and `split()` report the new place, the Tool Window stays visible and becomes the Active Tool Window, and the one that was visible at the target place is hidden (`toolWindowHidden`).
 
 ---
 

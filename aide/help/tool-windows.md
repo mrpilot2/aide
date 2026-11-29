@@ -27,6 +27,24 @@ The action of a tool window does what you most likely want next:
 
 So the same shortcut takes you into a tool window and back out of it.
 
+## Move a tool window
+
+Drag a tool window by its title bar to put it in another half of an edge.
+While you drag, the half that the tool window would go to is highlighted.
+Each edge accepts a drop near it, within about a quarter of the window's
+width or height:
+
+- near the left or right edge, the upper half or the lower half;
+- near the bottom edge, the left half or the right half.
+
+Release the mouse button to move the tool window there. It stays open and
+gets the keyboard focus. If another tool window was open in that half, it is
+hidden, because a half shows one tool window at a time.
+
+Tool windows can't go anywhere else. Releasing the mouse button over the
+middle of the window or near the top edge leaves the tool window where it
+was.
+
 ## Hide a tool window
 
 Click the hide button at the right end of the tool window's title bar. Its

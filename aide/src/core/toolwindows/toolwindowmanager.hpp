@@ -62,6 +62,8 @@ namespace aide::core
             const HierarchicalId& id) const override;
 
         void onUserHidesToolWindow(const HierarchicalId& id) override;
+        void onUserMovesToolWindow(const HierarchicalId& id,
+                                   ToolWindowPlace place) override;
         void onToolWindowFocused(const HierarchicalId& id) override;
 
     private:
@@ -78,6 +80,7 @@ namespace aide::core
         [[nodiscard]] bool canRegister(
             const ToolWindowDescriptor& descriptor) const;
         QAction* createActivateAction(const ToolWindowDescriptor& descriptor);
+        void move(const HierarchicalId& id, ToolWindowPlace place);
         void createContentIfNeeded(Entry& entry);
         void setActive(const std::string& name);
 

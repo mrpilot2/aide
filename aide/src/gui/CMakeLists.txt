@@ -95,6 +95,7 @@ if(AIDE_ENABLE_TOOL_WINDOWS)
     PRIVATE
       toolwindows/dockingcentralarea.cpp
       toolwindows/dockingtoolwindowview.cpp
+      toolwindows/toolwindowdragcontroller.cpp
   )
   target_compile_definitions(AideGui PRIVATE AIDE_HAS_TOOL_WINDOWS)
   target_link_libraries(AideGui PRIVATE ads::qtadvanceddocking-qt6)
