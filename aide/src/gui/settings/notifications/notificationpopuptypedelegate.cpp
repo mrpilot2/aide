@@ -27,8 +27,8 @@ NotificationPopupTypeDelegate::NotificationPopupTypeDelegate(QObject* parent)
 {}
 
 QWidget* NotificationPopupTypeDelegate::createEditor(
-    QWidget* parent, const QStyleOptionViewItem& /*option*/,
-    const QModelIndex& /*index*/) const
+    QWidget* parent, [[maybe_unused]] const QStyleOptionViewItem& option,
+    [[maybe_unused]] const QModelIndex& index) const
 {
     auto* combo = new QComboBox(parent);
     for (const auto type : DISPLAY_TYPES) {
@@ -62,7 +62,7 @@ void NotificationPopupTypeDelegate::setModelData(QWidget* editor,
 
 void NotificationPopupTypeDelegate::updateEditorGeometry(
     QWidget* editor, const QStyleOptionViewItem& option,
-    const QModelIndex& /*index*/) const
+    [[maybe_unused]] const QModelIndex& index) const
 {
     editor->setGeometry(option.rect);
 }

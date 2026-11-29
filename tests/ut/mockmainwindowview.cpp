@@ -9,8 +9,9 @@ void MockMainWindowView::restoreGeometryAndState(const QByteArray geometry,
     currentState    = state;
 }
 
-aide::widgets::Banner* MockMainWindowView::addBanner(NotificationType /*type*/,
-                                                     const QString& /*message*/)
+aide::widgets::Banner* MockMainWindowView::addBanner(
+    [[maybe_unused]] NotificationType type,
+    [[maybe_unused]] const QString& message)
 {
     return nullptr;
 }
