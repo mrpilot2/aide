@@ -444,6 +444,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificaciones</translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationBalloon</name>
     <message>
         <source>Close</source>

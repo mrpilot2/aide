@@ -18,6 +18,7 @@
 #include <aide/aideconstants.hpp>
 #include <aide/aidesettingsprovider.hpp>
 #include <aide/application.hpp>
+#include <aide/builtintoolwindows.hpp>
 #include <aide/colorscheme.hpp>
 #include <aide/gui/widgets/notificationview.hpp>
 #include <aide/helptopicid.hpp>
@@ -48,6 +49,12 @@ namespace
     {
         static const aide::HelpTopicId topic{QStringLiteral("demo-workspace")};
         return topic;
+    }
+
+    bool toolWindowsEnabled(const aide::Application& app)
+    {
+        return app.config().isEnabled(
+            aide::ApplicationConfig::Feature::ToolWindows);
     }
 
     // A static, fake file tree: the demo only shows where a project view
@@ -218,9 +225,17 @@ namespace demo
                 "within the demo application"),
             mainWindow.get()));
 
-        // Notification log view on the right: aIDE-owned (#155) and already
-        // wired so its "Notification Settings..." entries open Settings on
-        // the Notifications page. The demo only decides where to put it.
+        // With Tool Windows the notification log is the built-in
+        // Notifications Tool Window (see registerToolWindows()).
+        if (toolWindowsEnabled(app)) {
+            mainWindow->setCentralWidget(description);
+            aide::setHelpTopic(description, workspaceHelpTopic());
+            return;
+        }
+
+        // Without them the demo places the Notification view itself, on the
+        // right: aIDE-owned (#155) and already wired so its "Notification
+        // Settings..." entries open Settings on the Notifications page.
         auto demoSettings = aide::AideSettingsProvider::unversionableSettings();
         auto* notificationView = mainWindow->notificationLogView();
 
@@ -242,10 +257,7 @@ namespace demo
 
     void registerToolWindows(const aide::Application& app)
     {
-        if (!app.config().isEnabled(
-                aide::ApplicationConfig::Feature::ToolWindows)) {
-            return;
-        }
+        if (!toolWindowsEnabled(app)) { return; }
 
         // The factory runs the first time the Project Tool Window is shown.
         constexpr int projectWidth{260};
@@ -258,6 +270,15 @@ namespace demo
                 .setInitialSize(projectWidth)
                 .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_1)),
             createProjectTree);
+
+        // aIDE's built-in Notifications Tool Window comes without a
+        // shortcut; the demo picks one.
+        app.enableNotificationsToolWindow(
+            aide::BuiltInToolWindowOptions{}
+                .setDefaultPlace(aide::ToolWindowAnchor::Right,
+                                 aide::ToolWindowSplit::Primary)
+                .setInitiallyVisible(false)
+                .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_2)));
     }
 
     void registerDemoSettingsPages(const aide::Application& app)
@@ -307,6 +328,10 @@ namespace demo
 
     QAction* addNotificationLogToggle(const aide::Application& app)
     {
+        // With Tool Windows the Notifications Tool Window has its own
+        // toggle: its activate action under Window > Tool Windows.
+        if (toolWindowsEnabled(app)) { return nullptr; }
+
         auto mainWindow     = app.mainWindow();
         auto actionRegistry = app.actionRegistry();
 
