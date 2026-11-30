@@ -162,6 +162,9 @@ With the feature on, aIDE adds a **Window** menu between View and Help. Its entr
 
 | Entry | Action ID | Default shortcut | Does |
 |---|---|---|---|
+| Layouts ▸ Default | `CONSTANTS().LAYOUTS_DEFAULT` | none | `applyDefaultLayout()`; checked when it was applied last |
+| Layouts ▸ Custom ▸ *name*, Rename ▸ *name*, Delete ▸ *name* | none (menu `CONSTANTS().LAYOUTS_CUSTOM`) | none | `applyLayout()`, `renameLayout()` (asks for the new name), `deleteLayout()`; the applied layout is checked |
+| Layouts ▸ Save Current Layout as New… | `CONSTANTS().LAYOUTS_SAVE_AS_NEW` | none | asks for a name, then `saveLayoutAs()` |
 | Active Tool Window ▸ Hide Active Tool Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE` | Shift+Escape | hides `activeToolWindow()` |
 | Active Tool Window ▸ Hide Side Tool Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_SIDE` | none | hides the visible Left and Right Tool Windows |
 | Active Tool Window ▸ Hide Bottom Tool Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_BOTTOM` | none | hides the visible Bottom Tool Windows |
@@ -215,6 +218,27 @@ aIDE saves the working Tool Window arrangement on exit, when the main window clo
 - IDs that aren't registered in a session keep their stored state, so a Tool Window of a disabled plugin returns to its place when the plugin comes back. Keep Tool Window IDs stable across releases for this.
 - The data is versioned. Unreadable or incompatible data is ignored with a warning in the log, and every Tool Window starts with its descriptor's defaults (the Default arrangement).
 - It lives in the unversionable settings store under `State/ToolWindows`, next to the main window's geometry. ADS's own `saveState()` is not used.
+
+### Tool Window Layouts
+
+The user saves and applies named Tool Window Layouts in Window ▸ Layouts. The same operations are on the manager:
+
+```cpp
+auto& toolWindows = app.toolWindowManager();
+toolWindows.saveLayoutAs("Debugging");   // false for an empty or taken name
+toolWindows.applyLayout("Debugging");    // false if there is no such layout
+toolWindows.applyDefaultLayout();        // every Tool Window's descriptor defaults
+toolWindows.renameLayout("Debugging", "Debug");
+toolWindows.deleteLayout("Debug");
+toolWindows.layouts();                   // names, in the order they were saved
+toolWindows.appliedLayout();             // the saved layout applied last, if any
+toolWindows.isDefaultLayoutApplied();
+```
+
+- A layout stores the same per-ID state as the working arrangement, including the entries of IDs that aren't registered. Applying it gives every Tool Window the layout's state, and its descriptor's defaults when the layout doesn't know it; unregistered IDs get the layout's state when they are registered.
+- Applying a layout doesn't bind later changes to it; only `saveLayoutAs()` stores an arrangement.
+- Names are trimmed and must be unique. The Custom menu entries are not registered actions, since their IDs would depend on the user's names.
+- Layouts are saved right away, as versioned JSON, in the unversionable settings store under `State/ToolWindowLayouts`. Unreadable data is ignored with a warning, which starts without saved layouts.
 
 ---
 

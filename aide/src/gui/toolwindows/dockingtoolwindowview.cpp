@@ -760,6 +760,25 @@ std::optional<int> DockingToolWindowView::toolWindowSize(
     return toolWindow->lastSize;
 }
 
+void DockingToolWindowView::setToolWindowSize(const HierarchicalId& id,
+                                              std::optional<int> size)
+{
+    auto* toolWindow = entry(id);
+    if (toolWindow == nullptr) { return; }
+    toolWindow->pendingSize = size;
+    toolWindow->lastSize    = size;
+    if (!m_appearance.sizePerToolWindow) {
+        m_splitSizes.at(placeIndex(toolWindow->barPlace)) = size;
+    }
+    if (size.has_value() && shownSize(*toolWindow).has_value()) {
+        QTimer::singleShot(0, this, [this, name = id.name()] {
+            if (const auto it = m_entries.find(name); it != m_entries.end()) {
+                applyPendingSize(it->second);
+            }
+        });
+    }
+}
+
 std::optional<int> DockingToolWindowView::shownSize(const Entry& entry)
 {
     if (!entry.place.has_value() || entry.dockWidget == nullptr ||

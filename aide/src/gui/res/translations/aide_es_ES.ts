@@ -533,6 +533,10 @@
 <context>
     <name>aide::gui::MainWindow</name>
     <message>
+        <source>Layouts</source>
+        <translation>Diseños</translation>
+    </message>
+    <message>
         <source>Settings</source>
         <translation>Configuración</translation>
     </message>
@@ -678,6 +682,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>Ayer %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>Predeterminado</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizados</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>Guardar el diseño actual como nuevo…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>Guardar el diseño actual como nuevo</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>Cambiar nombre del diseño</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>Introduzca un nombre para el diseño.</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>Ya existe un diseño con este nombre.</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>No hay diseños guardados</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Cambiar nombre</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>Nombre del diseño:</translation>
     </message>
 </context>
 </TS>

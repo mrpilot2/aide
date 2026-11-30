@@ -94,6 +94,8 @@ namespace aide::gui
         void setHideActiveToolWindowAction(QAction* action) override;
         [[nodiscard]] std::optional<int> toolWindowSize(
             const HierarchicalId& id) const override;
+        void setToolWindowSize(const HierarchicalId& id,
+                               std::optional<int> size) override;
         void setAppearance(
             const core::ToolWindowAppearance& appearance) override;
         void stretchToolWindow(const HierarchicalId& id,
