@@ -5,7 +5,6 @@
 #include <utility>
 
 #include <QAction>
-#include <QActionGroup>
 #include <QMenu>
 
 #include <aide/aideconstants.hpp>
@@ -213,7 +212,8 @@ void ToolWindowCommands::createViewModeCommands(QMenu* menu)
     viewMode->setTitle(tr("View Mode"));
     menu->addMenu(viewMode);
 
-    auto* group = new QActionGroup(this);
+    // Only the Active Tool Window's mode is checked: updateEnabledState()
+    // checks it, also after a click that would uncheck it.
     for (const auto& entry : toolwindowlabels::VIEW_MODES) {
         const ToolWindowViewMode chosen{entry.mode};
         auto* action = addCommand(
@@ -222,13 +222,11 @@ void ToolWindowCommands::createViewModeCommands(QMenu* menu)
                 if (const auto active = m_manager.activeToolWindow()) {
                     m_manager.setViewMode(*active, chosen);
                 }
+                updateEnabledState();
             });
         action->setCheckable(true);
-        action->setActionGroup(group);
         m_viewMode.push_back(ViewModeCommand{.mode = chosen, .action = action});
     }
-    // Without an Active Tool Window no mode is checked.
-    group->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
 }
 
 void ToolWindowCommands::createMoveToCommands(QMenu* menu)
