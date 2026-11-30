@@ -258,6 +258,7 @@ target_sources(
     toolwindowmanagerapplicationtest.cpp
     toolwindowoptionsapplicationtest.cpp
     toolwindowpersistenceapplicationtest.cpp
+    toolwindowresizeapplicationtest.cpp
     toolwindowsettingsapplicationtest.cpp
     toolwindowsapplicationtest.cpp
     toolwindowwindowmenuapplicationtest.cpp
