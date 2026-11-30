@@ -87,7 +87,13 @@ void ToolWindowBar::updateVisibility()
     const bool hasPrimary   = m_primary->count() > 0;
     const bool hasSecondary = m_secondary->count() > 0;
     m_separator->setVisible(hasPrimary && hasSecondary);
-    setVisible(hasPrimary || hasSecondary);
+    setVisible(m_shown && (hasPrimary || hasSecondary));
+}
+
+void ToolWindowBar::setShown(bool shown)
+{
+    m_shown = shown;
+    updateVisibility();
 }
 
 QBoxLayout* ToolWindowBar::group(ToolWindowSplit split) const

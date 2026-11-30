@@ -277,6 +277,34 @@
         <source>Appearance</source>
         <translation>Apparence</translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>Fenêtres d&apos;outils</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>Afficher les barres des fenêtres d&apos;outils</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>Afficher les noms des fenêtres d&apos;outils</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>Disposition côte à côte à gauche</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>Disposition côte à côte à droite</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>Disposition grand écran des fenêtres d&apos;outils</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>Mémoriser la taille de chaque fenêtre d&apos;outils</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::DockingToolWindowView</name>

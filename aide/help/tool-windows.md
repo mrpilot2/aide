@@ -101,3 +101,13 @@ after a restart.
 
 If the saved arrangement can't be read, for example after an update that
 changed its format, the application starts with its original arrangement.
+
+## Settings
+
+The Tool Windows section of the Appearance page in the Settings dialog
+hides or shows the tool window bars and the names on their buttons. It also
+sets whether the two halves of the left or right edge sit side by side,
+whether the side tool windows run the full height of the window (the
+widescreen layout), and whether each tool window keeps its own size or
+shares one with the other tool windows in its half. See the Appearance page
+for details.
