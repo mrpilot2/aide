@@ -11,6 +11,7 @@
 #include <QCoreApplication>
 #include <QIcon>
 #include <QLabel>
+#include <QLineEdit>
 #include <QPixmap>
 #include <QPoint>
 #include <QRect>
@@ -384,6 +385,138 @@ TEST_CASE("Without a size for each Tool Window a Split shares one size",
     // The size Project left behind, not Structure's own.
     REQUIRE(QTest::qWaitFor(
         [&] { return hasWidth(*contents.structure, PROJECT_WIDTH); }));
+}
+
+namespace
+{
+    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
+    const HierarchicalId PROJECT{HierarchicalId("Project")};
+    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
+    const HierarchicalId STRUCTURE{HierarchicalId("Structure")};
+
+    // Shared Split sizes: Project (focusable, visible, PROJECT_WIDTH) and
+    // Structure (hidden, STRUCTURE_WIDTH), both at Left/Primary.
+    struct SharedSizes : Run
+    {
+        SharedSizes()
+        {
+            setOption(SIZE_PER_TOOL_WINDOW, false);
+            mainWindow().resize(WINDOW_WIDTH, WINDOW_HEIGHT);
+            showMainWindow();
+            REQUIRE(manager().registerToolWindow(
+                ToolWindowDescriptor{PROJECT, "Project"}
+                    .setInitialSize(PROJECT_WIDTH)
+                    .setInitiallyVisible(true),
+                project));
+            REQUIRE(manager().registerToolWindow(
+                ToolWindowDescriptor{STRUCTURE, "Structure"}.setInitialSize(
+                    STRUCTURE_WIDTH),
+                structure));
+            REQUIRE(QTest::qWaitFor(
+                [this] { return hasWidth(*project, PROJECT_WIDTH); }));
+            manager().activate(PROJECT);
+            REQUIRE(manager().activeToolWindow() == PROJECT);
+        }
+
+        // Shows Structure in Project's place and lets the layout settle.
+        void showStructure() const
+        {
+            manager().show(STRUCTURE);
+            settle();
+        }
+
+        QLineEdit* project{new QLineEdit("project")};
+        QLineEdit* structure{new QLineEdit("structure")};
+    };
+} // namespace
+
+TEST_CASE("With shared sizes a Split keeps the size Stretch gave it",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const StoredSettingsGuard guard;
+    const SharedSizes fixture;
+    const int before = fixture.project->width();
+
+    fixture.action(CONSTANTS().ACTIVE_TOOL_WINDOW_STRETCH_RIGHT)->trigger();
+    settle();
+    const int stretched = fixture.project->width();
+    REQUIRE(stretched > before);
+    fixture.showStructure();
+
+    REQUIRE(QTest::qWaitFor(
+        [&] { return hasWidth(*fixture.structure, stretched); }));
+}
+
+TEST_CASE("With shared sizes a Split keeps the size it had before Maximize",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const StoredSettingsGuard guard;
+    const SharedSizes fixture;
+    auto* const maximize =
+        fixture.action(CONSTANTS().ACTIVE_TOOL_WINDOW_MAXIMIZE);
+
+    maximize->trigger();
+    settle();
+    REQUIRE(fixture.project->width() > WINDOW_WIDTH / 2);
+    // Hiding it while maximized ends Maximize; the Split keeps the size from
+    // before, not the maximized one.
+    fixture.showStructure();
+
+    REQUIRE(QTest::qWaitFor(
+        [&] { return hasWidth(*fixture.structure, PROJECT_WIDTH); }));
+}
+
+TEST_CASE("With shared sizes a layout of hidden Tool Windows keeps the size",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const StoredSettingsGuard guard;
+    const SharedSizes fixture;
+    // Both hidden: the Split's size is the one Project left behind, not the
+    // initial size Structure was registered with.
+    fixture.manager().hide(PROJECT);
+    settle();
+    REQUIRE(fixture.manager().saveLayoutAs("Hidden"));
+    fixture.manager().applyDefaultLayout();
+    settle();
+
+    REQUIRE(fixture.manager().applyLayout("Hidden"));
+    settle();
+    fixture.manager().show(PROJECT);
+    settle();
+
+    REQUIRE(QTest::qWaitFor(
+        [&] { return hasWidth(*fixture.project, PROJECT_WIDTH); }));
+}
+
+TEST_CASE("With shared sizes an applied layout sizes its Splits",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    constexpr int stretches{3};
+    const StoredSettingsGuard guard;
+    const SharedSizes fixture;
+    REQUIRE(fixture.manager().saveLayoutAs("Saved"));
+    // Another size for the Split, then Structure in Project's place.
+    for (int i = 0; i < stretches; ++i) {
+        fixture.action(CONSTANTS().ACTIVE_TOOL_WINDOW_STRETCH_RIGHT)->trigger();
+    }
+    settle();
+    REQUIRE(fixture.project->width() > PROJECT_WIDTH + stretches);
+    fixture.showStructure();
+
+    REQUIRE(fixture.manager().applyLayout("Saved"));
+    settle();
+
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+    REQUIRE(QTest::qWaitFor(
+        [&] { return hasWidth(*fixture.project, PROJECT_WIDTH); }));
+    // Structure, hidden in the layout, shares the Split's size.
+    fixture.showStructure();
+    REQUIRE(QTest::qWaitFor(
+        [&] { return hasWidth(*fixture.structure, PROJECT_WIDTH); }));
 }
 
 namespace

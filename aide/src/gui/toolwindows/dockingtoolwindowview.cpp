@@ -816,6 +816,15 @@ std::optional<int> DockingToolWindowView::toolWindowSize(
 {
     const auto* toolWindow = entry(id);
     if (toolWindow == nullptr) { return {}; }
+    // Sharing its Split's size, a hidden Tool Window will show at that size,
+    // not at a size of its own it was given earlier.
+    if (!m_appearance.sizePerToolWindow && !shownSize(*toolWindow)) {
+        if (const auto& size =
+                m_splitSizes.at(placeIndex(toolWindow->barPlace));
+            size.has_value()) {
+            return size;
+        }
+    }
     // A size not applied yet is the one the user will see.
     if (toolWindow->pendingSize.has_value()) { return toolWindow->pendingSize; }
     if (m_maximized.has_value() && m_maximized->name == id.name()) {
@@ -823,13 +832,6 @@ std::optional<int> DockingToolWindowView::toolWindowSize(
     }
     if (const auto size = shownSize(*toolWindow); size.has_value()) {
         return size;
-    }
-    if (!m_appearance.sizePerToolWindow) {
-        if (const auto& size =
-                m_splitSizes.at(placeIndex(toolWindow->barPlace));
-            size.has_value()) {
-            return size;
-        }
     }
     return toolWindow->lastSize;
 }
