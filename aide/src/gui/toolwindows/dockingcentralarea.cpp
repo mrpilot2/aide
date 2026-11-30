@@ -3,6 +3,8 @@
 #include <DockManager.h>
 #include <DockWidget.h>
 
+#include <QEvent>
+#include <QFile>
 #include <QGridLayout>
 #include <QMainWindow>
 #include <QPalette>
@@ -27,6 +29,65 @@ namespace
         return frame;
     }
 
+    // ADS's stylesheet without focus highlighting, the one it loads with
+    // FocusHighlighting off: for Linux, macOS or Windows, light or dark.
+    QString plainStyleSheet(ads::CDockManager& dockManager)
+    {
+        QString fileName{QStringLiteral(":ads/stylesheets/default")};
+#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+        fileName += QStringLiteral("_linux");
+#endif
+        if (dockManager.isDesiredStylesheetDark()) {
+            fileName += QStringLiteral("_dark");
+        }
+        fileName += QStringLiteral(".css");
+        QFile file{fileName};
+        if (!file.open(QIODevice::ReadOnly)) { return {}; }
+        return QString::fromUtf8(file.readAll());
+    }
+
+    // ADS needs FocusHighlighting for a focus controller, which its
+    // auto-hide overlays (Dock Unpinned) call unconditionally. aIDE doesn't
+    // highlight the focused Tool Window, so whenever ADS (re)loads its
+    // focus highlighting stylesheet, this puts the plain one back.
+    class PlainStyleSheetKeeper : public QObject
+    {
+    public:
+        explicit PlainStyleSheetKeeper(ads::CDockManager& dockManager)
+            : QObject(&dockManager)
+            , m_dockManager{dockManager}
+        {
+            keepPlain();
+            dockManager.installEventFilter(this);
+        }
+
+        bool eventFilter(QObject* watched, QEvent* event) override
+        {
+            if (watched == &m_dockManager &&
+                event->type() == QEvent::StyleChange) {
+                keepPlain();
+            }
+            return QObject::eventFilter(watched, event);
+        }
+
+    private:
+        void keepPlain()
+        {
+            if (m_dockManager.styleSheet().startsWith(marker())) { return; }
+            const auto plain = plainStyleSheet(m_dockManager);
+            if (plain.isEmpty()) { return; }
+            // Setting it sends another StyleChange, which finds the marker.
+            m_dockManager.setStyleSheet(marker() + plain);
+        }
+
+        static QString marker()
+        {
+            return QStringLiteral("/* aIDE: without focus highlighting */\n");
+        }
+
+        ads::CDockManager& m_dockManager;
+    };
+
     ads::CDockManager* createDockManager(QWidget& frame)
     {
         // ADS configuration is process-wide and must be set before a dock
@@ -43,6 +104,10 @@ namespace
         // Floating Tool Windows (Float and Window View Modes) are moved by
         // their native title bar, never by ADS's own one.
         flags |= ads::CDockManager::FloatingContainerForceNativeTitleBar;
+        // Without it ADS creates no focus controller, and placing a Dock
+        // Unpinned Tool Window calls one through a null pointer. Its
+        // highlighting stylesheet is undone by PlainStyleSheetKeeper.
+        flags |= ads::CDockManager::FocusHighlighting;
         ads::CDockManager::setConfigFlags(flags);
         // Dock Unpinned Tool Windows are ADS auto-hide overlays, opened and
         // closed only by aIDE: no ADS buttons, no closing on outside clicks.
@@ -51,6 +116,7 @@ namespace
 
         auto* dockManager = new ads::CDockManager(&frame);
         dockManager->setObjectName("aide_dockManager");
+        new PlainStyleSheetKeeper(*dockManager);
         return dockManager;
     }
 
