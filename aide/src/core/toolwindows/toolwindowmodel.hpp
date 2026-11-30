@@ -54,6 +54,9 @@ namespace aide::core
          */
         void remember(const std::string& id, State state);
 
+        /// Forgets the state remembered for unregistered @p id.
+        void forget(const std::string& id);
+
         /// The state of every known ID: registered and remembered ones.
         [[nodiscard]] std::map<std::string, State> knownStates() const;
 

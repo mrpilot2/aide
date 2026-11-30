@@ -6,6 +6,8 @@
 #include <vector>
 
 #include <QObject>
+#include <QString>
+#include <QStringList>
 
 #include <aide/hierarchicalid.hpp>
 #include <aide/menucontainerinterface.hpp>
@@ -183,6 +185,62 @@ namespace aide
          */
         [[nodiscard]] virtual MenuContainerInterface* optionsMenu(
             const HierarchicalId& id) = 0;
+
+        /**
+         * @name Tool Window Layouts
+         *
+         * A Tool Window Layout is a named, saved arrangement of all Tool
+         * Windows: their Anchors, Splits, visibility, removed state and
+         * sizes, including those of Tool Window IDs that are not registered
+         * right now. Layouts are saved in the settings right away and
+         * survive a restart. The Window menu's Layouts submenu offers the
+         * same operations.
+         *
+         * Layout names are trimmed; an empty name or one that another
+         * layout already has is refused.
+         */
+        ///@{
+
+        /// The names of the saved layouts, in the order they were saved.
+        [[nodiscard]] virtual QStringList layouts() const = 0;
+
+        /**
+         * @brief Saves the current arrangement as a new layout ("Save
+         * Current Layout as New…").
+         *
+         * Later changes to the arrangement don't change the layout.
+         * @return false when the name is refused.
+         */
+        virtual bool saveLayoutAs(const QString& name) = 0;
+
+        /**
+         * @brief Arranges every Tool Window as layout @p name says; Tool
+         * Windows the layout doesn't know get their registration defaults.
+         * @return false when there is no layout @p name.
+         */
+        virtual bool applyLayout(const QString& name) = 0;
+
+        /// Arranges every Tool Window as its registration defaults say.
+        virtual void applyDefaultLayout() = 0;
+
+        /**
+         * @brief The name of the layout applied last, if that was a saved
+         * one; empty after applyDefaultLayout() and before any layout was
+         * applied.
+         */
+        [[nodiscard]] virtual std::optional<QString> appliedLayout() const = 0;
+
+        /// Whether the layout applied last was the Default one.
+        [[nodiscard]] virtual bool isDefaultLayoutApplied() const = 0;
+
+        /// @return false when there is no layout @p name or @p newName is
+        ///         refused.
+        virtual bool renameLayout(const QString& name,
+                                  const QString& newName) = 0;
+
+        /// @return false when there is no layout @p name.
+        virtual bool deleteLayout(const QString& name) = 0;
+        ///@}
 
     signals:
         /// A Tool Window became visible, by the user or from code.

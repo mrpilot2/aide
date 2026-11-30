@@ -93,7 +93,7 @@ The Tool Window Manager owns the content: the widget a factory returns, or the o
 
 Each Tool Window has a title bar with, from left to right: its title, your **title actions**, the "⋮" **options button** and the "—" hide button. The hide button's tooltip names the current shortcut of Hide Active Tool Window ("Hide (Shift+Escape)", see [The Window menu](#the-window-menu)) and follows changes in the Keymap.
 
-The options button and a right-click on the title bar open the same **options menu**: your entries first, then a separator, then aIDE's entries, **Move To** (the other five places), **Remove from Sidebar** (see [Removing from the bar](#removing-from-the-bar)) and **Help** (only when the Tool Window has a Help Topic and help is available, see [Help](#help)).
+The options button and a right-click on the title bar open the same **options menu**: your entries first, then a separator, then aIDE's entries, **Move To** (the other five places), **Resize** (the four Stretch commands, acting on this Tool Window and showing the Window menu's shortcuts), **Remove from Sidebar** (see [Removing from the bar](#removing-from-the-bar)) and **Help** (only when the Tool Window has a Help Topic and help is available, see [Help](#help)).
 
 The user can drag a Tool Window by its title bar, but only onto the six places (ADR 0002). ADS's own dragging, floating and docking stay off, so a Tool Window can never end up in the central area or in a free-form split. A drop near the left, right or bottom edge of the docking area moves the Tool Window to that Anchor; which half of the edge decides the Split. A drop anywhere else does nothing. After a drop, `anchor()` and `split()` report the new place, the Tool Window stays visible and becomes the Active Tool Window, and the one that was visible at the target place is hidden (`toolWindowHidden`).
 
@@ -177,13 +177,18 @@ With the feature on, aIDE adds a **Window** menu between View and Help. Its entr
 
 | Entry | Action ID | Default shortcut | Does |
 |---|---|---|---|
+| Layouts ▸ Default | `CONSTANTS().LAYOUTS_DEFAULT` | none | `applyDefaultLayout()`; checked when it was applied last |
+| Layouts ▸ Custom ▸ *name*, Rename ▸ *name*, Delete ▸ *name* | none (menu `CONSTANTS().LAYOUTS_CUSTOM`) | none | `applyLayout()`, `renameLayout()` (asks for the new name), `deleteLayout()`; the applied layout is checked |
+| Layouts ▸ Save Current Layout as New… | `CONSTANTS().LAYOUTS_SAVE_AS_NEW` | none | asks for a name, then `saveLayoutAs()` |
 | Active Tool Window ▸ Hide Active Tool Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE` | Shift+Escape | hides `activeToolWindow()` |
 | Active Tool Window ▸ Hide Side Tool Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_SIDE` | none | hides the visible Left and Right Tool Windows |
 | Active Tool Window ▸ Hide Bottom Tool Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_BOTTOM` | none | hides the visible Bottom Tool Windows |
 | Active Tool Window ▸ Hide All Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_ALL` | Ctrl+Shift+F12 | hides every visible Tool Window |
 | Active Tool Window ▸ Jump to Last Tool Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_JUMP_TO_LAST` | F12 | activates the last Active Tool Window, even after it was hidden; leaves a focused one as it is |
+| Active Tool Window ▸ Maximize Tool Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_MAXIMIZE` | Ctrl+Shift+' | gives the Active Tool Window most of the main window; again, or hiding it, restores its previous size |
 | Active Tool Window ▸ View Mode ▸ Dock Pinned … Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_PINNED`, `_DOCK_UNPINNED`, `_FLOAT`, `_WINDOW` | none | `setViewMode()` for the Active Tool Window; its current mode is checked |
 | Active Tool Window ▸ Move To ▸ Left Top … Bottom Right | `CONSTANTS().ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP` … `_BOTTOM_RIGHT` | none | `moveTo()` for the Active Tool Window; its current place is disabled |
+| Active Tool Window ▸ Resize ▸ Stretch to Left, Right, Top, Bottom | `CONSTANTS().ACTIVE_TOOL_WINDOW_STRETCH_LEFT`, `_RIGHT`, `_TOP`, `_BOTTOM` | Ctrl+Shift+Left, Right, Up, Down | moves an edge of the Active Tool Window in that direction: across its Anchor, the edge facing the central area; along it, the edge to the other Split |
 | Tool Windows ▸ *title* | the Tool Window's activate action | the descriptor's | `activate()`; lists every registered Tool Window, in registration order |
 
 The hide button's tooltip in every title bar shows the shortcut of Hide Active Tool Window, which hides the Tool Window the user is working in. The Window menu is not created with the feature off, so it leaves no trace in the menu bar or the Keymap.
@@ -225,11 +230,32 @@ The manager remembers the Tool Window's Anchor, Split, visibility and size. Regi
 
 ## Saving the arrangement
 
-aIDE saves the working Tool Window arrangement on exit, when the main window closes, and restores it on the next start. No code is required. For each Tool Window ID it stores the Anchor, Split, visibility and size (width at Left and Right, height at Bottom). The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.
+aIDE saves the working Tool Window arrangement on exit, when the main window closes, and restores it on the next start. No code is required. For each Tool Window ID it stores the Anchor, Split, visibility and size (width at Left and Right, height at Bottom). The size includes the user's Resize commands; a maximized Tool Window is stored with its size from before Maximize. The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.
 
 - IDs that aren't registered in a session keep their stored state, so a Tool Window of a disabled plugin returns to its place when the plugin comes back. Keep Tool Window IDs stable across releases for this.
 - The data is versioned. Unreadable or incompatible data is ignored with a warning in the log, and every Tool Window starts with its descriptor's defaults (the Default arrangement).
 - It lives in the unversionable settings store under `State/ToolWindows`, next to the main window's geometry. ADS's own `saveState()` is not used.
+
+### Tool Window Layouts
+
+The user saves and applies named Tool Window Layouts in Window ▸ Layouts. The same operations are on the manager:
+
+```cpp
+auto& toolWindows = app.toolWindowManager();
+toolWindows.saveLayoutAs("Debugging");   // false for an empty or taken name
+toolWindows.applyLayout("Debugging");    // false if there is no such layout
+toolWindows.applyDefaultLayout();        // every Tool Window's descriptor defaults
+toolWindows.renameLayout("Debugging", "Debug");
+toolWindows.deleteLayout("Debug");
+toolWindows.layouts();                   // names, in the order they were saved
+toolWindows.appliedLayout();             // the saved layout applied last, if any
+toolWindows.isDefaultLayoutApplied();
+```
+
+- A layout stores the same per-ID state as the working arrangement, including the entries of IDs that aren't registered. Applying it gives every Tool Window the layout's state, and its descriptor's defaults when the layout doesn't know it; unregistered IDs get the layout's state when they are registered.
+- Applying a layout doesn't bind later changes to it; only `saveLayoutAs()` stores an arrangement.
+- Names are trimmed and must be unique. The Custom menu entries are not registered actions, since their IDs would depend on the user's names.
+- Layouts are saved right away, as versioned JSON, in the unversionable settings store under `State/ToolWindowLayouts`. Unreadable data is ignored with a warning, which starts without saved layouts.
 
 ---
 

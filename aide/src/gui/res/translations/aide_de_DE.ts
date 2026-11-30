@@ -420,6 +420,30 @@
         <source>Bottom Right</source>
         <translation>Unten rechts</translation>
     </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>Werkzeugfenster maximieren</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Größe ändern</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>Nach links strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>Nach rechts strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>Nach oben strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>Nach unten strecken</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::DockingToolWindowView</name>
@@ -499,6 +523,26 @@
         <source>Bottom Right</source>
         <translation>Unten rechts</translation>
     </message>
+    <message>
+        <source>Resize</source>
+        <translation>Größe ändern</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>Nach links strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>Nach rechts strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>Nach oben strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>Nach unten strecken</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::LogRecordModel</name>
@@ -567,6 +611,10 @@
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
+    <message>
+        <source>Layouts</source>
+        <translation>التخطيطات</translation>
+    </message>
     <message>
         <source>Quit</source>
         <translation>Beenden</translation>
@@ -713,6 +761,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>Gestern %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>افتراضي</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>حفظ التخطيط الحالي كتخطيط جديد…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>حفظ التخطيط الحالي كتخطيط جديد</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>إعادة تسمية التخطيط</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>أدخل اسمًا للتخطيط.</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>يوجد تخطيط بهذا الاسم بالفعل.</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>لا توجد تخطيطات محفوظة</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>إعادة تسمية</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>اسم التخطيط:</translation>
     </message>
 </context>
 </TS>

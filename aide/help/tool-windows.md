@@ -78,6 +78,8 @@ Below the separator you find:
 
 - **View Mode**: changes how the tool window is shown (see below).
 - **Move To**: moves the tool window to another place (see below).
+- **Resize**: makes the tool window wider, narrower, higher or lower (see
+  below).
 - **Remove from Sidebar**: hides the tool window and removes its button from
   the bar (see above).
 - **Help**: opens the help page of the tool window. It appears only when the
@@ -108,6 +110,10 @@ Hiding a floating tool window or closing its window hides the tool window;
 the next time you open it, it appears where it was. The view mode is kept
 after a restart.
 
+**Resize** and **Maximize Tool Window** act on a tool window in **Dock
+Pinned** mode. Resize a floating tool window like any other window, by
+dragging its border.
+
 ## Move a tool window
 
 You can move a tool window in two ways.
@@ -132,6 +138,32 @@ Either way, the tool window stays open at its new place and gets the keyboard
 focus. If another tool window was open in that half, it is hidden, because a
 half shows one tool window at a time.
 
+## Resize a tool window
+
+Drag the edge between a tool window and the main area to change its size. To
+resize it from the keyboard, use the **Resize** submenu, either in the tool
+window's options menu or in **Window**, **Active Tool Window**. Each command
+moves an edge of the tool window a little in the direction it names:
+
+- **Stretch to Left** and **Stretch to Right** move the edge of a tool window
+  at the left or right edge that faces the main area. A tool window at the
+  left edge gets wider with **Stretch to Right**, one at the right edge with
+  **Stretch to Left**. At the bottom edge, they move the edge between the left
+  and the right half.
+- **Stretch to Top** and **Stretch to Bottom** move the upper edge of a tool
+  window at the bottom edge, so **Stretch to Top** makes it higher. At the
+  left and right edges, they move the edge between the upper and the lower
+  half.
+
+A command does nothing when there is no such edge to move, for example
+**Stretch to Top** for a tool window at the left edge whose other half is
+empty.
+
+**Maximize Tool Window** in **Window**, **Active Tool Window** gives the
+active tool window most of the main window. Choose it again to give the tool
+window back the size it had before. Hiding the tool window gives it back that
+size, too.
+
 ## Hide a tool window
 
 Click the hide button at the right end of the tool window's title bar. Its
@@ -142,6 +174,7 @@ working in, either way, moves the keyboard focus back to the main area.
 ## The Window menu
 
 The **Window** menu lets you work with tool windows from the keyboard. Its
+**Layouts** submenu saves and restores whole arrangements (see below). Its
 **Active Tool Window** submenu acts on the active tool window: the one you are
 working in, or the one you worked in last.
 
@@ -154,10 +187,14 @@ working in, or the one you worked in last.
 - **Jump to Last Tool Window**: takes you back into the tool window you worked
   in last, opening it again if it was hidden. Use it to return to a tool
   window after you worked in the main area.
+- **Maximize Tool Window**: gives the active tool window most of the main
+  window, or its previous size back (see above).
 - **View Mode**: changes the view mode of the active tool window, like
   **View Mode** in its options menu.
 - **Move To**: moves the active tool window to one of the six places, like
   **Move To** in its options menu.
+- **Resize**: resizes the active tool window, like **Resize** in its options
+  menu (see above).
 
 A command is greyed out when it can't do anything, for example **Hide Active
 Tool Window** when no tool window is active, or the current place of the
@@ -174,13 +211,41 @@ which one, and you can assign your own there.
 
 When you exit, the application saves where each tool window is, whether it
 is open, its view mode, whether you removed it from its bar and how wide or
-high it is. The next start restores this
+high it is, including a size you gave it with **Resize**. A maximized tool
+window keeps the size it had before you maximized it. The next start restores this
 arrangement. A tool window that disappears and comes back, for example
 because a feature was turned off and on again, returns to its place, even
 after a restart.
 
 If the saved arrangement can't be read, for example after an update that
 changed its format, the application starts with its original arrangement.
+
+## Layouts
+
+A layout is a saved arrangement of all tool windows: where each one is,
+whether it is open, whether you removed it from its bar and how wide or high
+it is. Keep one layout per task, for example one for writing and one for
+debugging, and switch between them in **Window**, **Layouts**:
+
+- **Default** puts every tool window back where the application placed it
+  originally.
+- **Save Current Layout as New…** saves the current arrangement under a name
+  you enter. The name can't be empty or the name of another layout.
+- **Custom** lists your layouts. Choose one to arrange the tool windows as
+  it says. Its **Rename** and **Delete** submenus rename or delete a layout.
+  If you haven't saved a layout yet, it shows **No saved layouts**.
+
+The layout you applied last is checked. Arranging the tool windows
+afterwards doesn't change that layout: it stays as you saved it, and
+choosing it again brings it back. To keep a changed arrangement, save it as
+a new layout.
+
+A layout also remembers tool windows that aren't there right now, for
+example because a feature is turned off. When they come back, they go to the
+place the layout gave them. Tool windows the layout doesn't know get their
+original place.
+
+Your layouts and the one you applied last are kept after a restart.
 
 ## Settings
 

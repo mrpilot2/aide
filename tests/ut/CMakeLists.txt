@@ -253,9 +253,12 @@ target_sources(
     toolwindowbarremovalapplicationtest.cpp
     toolwindowbarsapplicationtest.cpp
     toolwindowdragapplicationtest.cpp
+    toolwindowlayoutsapplicationtest.cpp
+    toolwindowlayoutsmenuapplicationtest.cpp
     toolwindowmanagerapplicationtest.cpp
     toolwindowoptionsapplicationtest.cpp
     toolwindowpersistenceapplicationtest.cpp
+    toolwindowresizeapplicationtest.cpp
     toolwindowsettingsapplicationtest.cpp
     toolwindowsapplicationtest.cpp
     toolwindowviewmodeapplicationtest.cpp

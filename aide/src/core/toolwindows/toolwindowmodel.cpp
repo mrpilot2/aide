@@ -44,6 +44,11 @@ void ToolWindowModel::remember(const std::string& id, State state)
     m_remembered[id] = state;
 }
 
+void ToolWindowModel::forget(const std::string& id)
+{
+    m_remembered.erase(id);
+}
+
 std::map<std::string, ToolWindowModel::State> ToolWindowModel::knownStates()
     const
 {

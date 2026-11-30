@@ -21,6 +21,7 @@ using aide::ToolWindowViewMode;
 using aide::constants::CONSTANTS;
 using aide::core::ToolWindowCommands;
 using aide::core::ToolWindowPlace;
+using aide::core::ToolWindowStretch;
 
 namespace
 {
@@ -74,6 +75,9 @@ ToolWindowCommands::ToolWindowCommands(
             this, &ToolWindowCommands::updateEnabledState);
 
     m_view.setHideActiveToolWindowAction(m_hideActive);
+    for (const auto& command : m_stretch) {
+        m_view.setStretchAction(command.direction, command.action);
+    }
     updateEnabledState();
 }
 
@@ -81,6 +85,9 @@ ToolWindowCommands::~ToolWindowCommands()
 {
     // The view belongs to the main window, which can outlive the commands.
     m_view.setHideActiveToolWindowAction(nullptr);
+    for (const auto& command : m_stretch) {
+        m_view.setStretchAction(command.direction, nullptr);
+    }
 }
 
 QAction* ToolWindowCommands::addCommand(
@@ -119,8 +126,16 @@ void ToolWindowCommands::createActiveToolWindowCommands(QMenu* menu)
                               ids.ACTIVE_TOOL_WINDOW_JUMP_TO_LAST,
                               {QKeySequence(Qt::Key_F12)},
                               [this] { jumpToLastToolWindow(); });
+    m_maximize   = addCommand(
+        menu, tr("Maximize Tool Window"), ids.ACTIVE_TOOL_WINDOW_MAXIMIZE,
+        {QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Apostrophe)}, [this] {
+            if (const auto active = m_manager.activeToolWindow()) {
+                m_view.toggleMaximized(*active);
+            }
+        });
     createViewModeCommands(menu);
     createMoveToCommands(menu);
+    createResizeCommands(menu);
 }
 
 void ToolWindowCommands::createViewModeCommands(QMenu* menu)
@@ -196,6 +211,51 @@ void ToolWindowCommands::createMoveToCommands(QMenu* menu)
     }
 }
 
+void ToolWindowCommands::createResizeCommands(QMenu* menu)
+{
+    const auto& ids = CONSTANTS();
+    auto* resize =
+        m_actionRegistry->createMenu(ids.ACTIVE_TOOL_WINDOW_RESIZE, menu)
+            ->menu();
+    resize->setTitle(tr("Resize"));
+    menu->addMenu(resize);
+
+    struct Stretch
+    {
+        ToolWindowStretch direction;
+        QString text;
+        const HierarchicalId* id;
+        Qt::Key key;
+    };
+    const std::array stretches{
+        Stretch{.direction = ToolWindowStretch::Left,
+                .text      = tr("Stretch to Left"),
+                .id        = &ids.ACTIVE_TOOL_WINDOW_STRETCH_LEFT,
+                .key       = Qt::Key_Left},
+        Stretch{.direction = ToolWindowStretch::Right,
+                .text      = tr("Stretch to Right"),
+                .id        = &ids.ACTIVE_TOOL_WINDOW_STRETCH_RIGHT,
+                .key       = Qt::Key_Right},
+        Stretch{.direction = ToolWindowStretch::Top,
+                .text      = tr("Stretch to Top"),
+                .id        = &ids.ACTIVE_TOOL_WINDOW_STRETCH_TOP,
+                .key       = Qt::Key_Up},
+        Stretch{.direction = ToolWindowStretch::Bottom,
+                .text      = tr("Stretch to Bottom"),
+                .id        = &ids.ACTIVE_TOOL_WINDOW_STRETCH_BOTTOM,
+                .key       = Qt::Key_Down},
+    };
+    for (const auto& stretch : stretches) {
+        const auto direction = stretch.direction;
+        auto* action         = addCommand(
+            resize, stretch.text, *stretch.id,
+            {QKeySequence(Qt::CTRL | Qt::SHIFT | stretch.key)},
+            [this, direction] { stretchActiveToolWindow(direction); });
+        m_stretch.push_back(
+            StretchCommand{.direction = direction, .action = action});
+    }
+}
+
 void ToolWindowCommands::hideVisible(
     const std::function<bool(ToolWindowAnchor)>& where)
 {
@@ -235,6 +295,13 @@ void ToolWindowCommands::moveActiveToolWindow(ToolWindowPlace place)
     }
 }
 
+void ToolWindowCommands::stretchActiveToolWindow(ToolWindowStretch direction)
+{
+    if (const auto active = m_manager.activeToolWindow()) {
+        m_view.stretchToolWindow(*active, direction);
+    }
+}
+
 std::optional<HierarchicalId> ToolWindowCommands::lastToolWindow() const
 {
     if (!m_lastToolWindow) { return {}; }
@@ -270,6 +337,7 @@ void ToolWindowCommands::updateEnabledState()
     m_hideBottom->setEnabled(anyVisible(isBottom));
     m_hideAll->setEnabled(anyVisible(isAny));
     m_jumpToLast->setEnabled(lastToolWindow().has_value());
+    m_maximize->setEnabled(place.has_value());
     for (const auto& command : m_moveTo) {
         command.action->setEnabled(place.has_value() &&
                                    *place != command.place);
@@ -280,6 +348,9 @@ void ToolWindowCommands::updateEnabledState()
     for (const auto& command : m_viewMode) {
         command.action->setEnabled(mode.has_value());
         command.action->setChecked(mode == command.mode);
+    }
+    for (const auto& command : m_stretch) {
+        command.action->setEnabled(place.has_value());
     }
 }
 

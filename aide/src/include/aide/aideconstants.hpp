@@ -22,6 +22,14 @@ namespace aide::constants
 
         const HierarchicalId VIEW_FULLSCREEN{MENU_VIEW.addLevel("Full Screen")};
 
+        // The Window menu's Layouts submenu and its commands.
+        const HierarchicalId WINDOW_LAYOUTS{MENU_WINDOW.addLevel("Layouts")};
+        const HierarchicalId LAYOUTS_DEFAULT{
+            WINDOW_LAYOUTS.addLevel("Default")};
+        const HierarchicalId LAYOUTS_CUSTOM{WINDOW_LAYOUTS.addLevel("Custom")};
+        const HierarchicalId LAYOUTS_SAVE_AS_NEW{
+            WINDOW_LAYOUTS.addLevel("Save Current Layout as New")};
+
         // Parent of every Tool Window's activate action: the action of Tool
         // Window ID `a/b` is `Main Menu/Window/Tool Windows/a/b`.
         const HierarchicalId WINDOW_TOOL_WINDOWS{
@@ -40,6 +48,8 @@ namespace aide::constants
             WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Hide All Windows")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_JUMP_TO_LAST{
             WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Jump to Last Tool Window")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_MAXIMIZE{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Maximize Tool Window")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_VIEW_MODE{
             WINDOW_ACTIVE_TOOL_WINDOW.addLevel("View Mode")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_PINNED{
@@ -64,6 +74,16 @@ namespace aide::constants
             ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Bottom Left")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_BOTTOM_RIGHT{
             ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Bottom Right")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_RESIZE{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Resize")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_STRETCH_LEFT{
+            ACTIVE_TOOL_WINDOW_RESIZE.addLevel("Stretch to Left")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_STRETCH_RIGHT{
+            ACTIVE_TOOL_WINDOW_RESIZE.addLevel("Stretch to Right")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_STRETCH_TOP{
+            ACTIVE_TOOL_WINDOW_RESIZE.addLevel("Stretch to Top")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_STRETCH_BOTTOM{
+            ACTIVE_TOOL_WINDOW_RESIZE.addLevel("Stretch to Bottom")};
 
         const HierarchicalId HELP_CONTENTS{MENU_HELP.addLevel("Help Contents")};
         const HierarchicalId HELP_CONTEXT_HELP{

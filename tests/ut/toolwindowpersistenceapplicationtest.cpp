@@ -382,6 +382,95 @@ TEST_CASE("A Tool Window's size survives a restart", "[Application]")
     REQUIRE(QTest::qWaitFor([&] { return content->width() == resizedWidth; }));
 }
 
+namespace
+{
+    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
+    const HierarchicalId ACTIVE_TOOL_WINDOW{
+        HierarchicalId("Main Menu")("Window")("Active Tool Window")};
+
+    void trigger(const Run& run, const HierarchicalId& id)
+    {
+        auto* const action =
+            run.app.actionRegistry()->action(id).value_or(nullptr);
+        REQUIRE(action != nullptr);
+        action->trigger();
+        QCoreApplication::processEvents();
+    }
+
+    // Shows the main window with a visible, focused Project Tool Window of
+    // @p width, and returns its content.
+    QLineEdit* showFocusedProject(const Run& run, int width)
+    {
+        run.showMainWindow();
+        auto* const content = new QLineEdit("project");
+        run.manager().registerToolWindow(
+            project().setInitiallyVisible(true).setInitialSize(width), content);
+        REQUIRE(QTest::qWaitFor([&] { return hasWidth(*content, width); }));
+        content->setFocus();
+        return content;
+    }
+} // namespace
+
+TEST_CASE("A size given with Resize survives a restart", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    constexpr int initialWidth{200};
+    const StoredSettingsGuard guard;
+    int resizedWidth{0};
+    {
+        const Run first;
+        auto* const content = showFocusedProject(first, initialWidth);
+
+        trigger(first, ACTIVE_TOOL_WINDOW.addLevel("Resize").addLevel(
+                           "Stretch to Right"));
+
+        REQUIRE(content->width() > initialWidth);
+        resizedWidth = content->width();
+        first.exit();
+    }
+
+    const Run second;
+    second.showMainWindow();
+    auto* const content = new QLineEdit("project");
+    second.manager().registerToolWindow(
+        project().setInitiallyVisible(true).setInitialSize(initialWidth),
+        content);
+
+    REQUIRE(QTest::qWaitFor([&] { return content->width() == resizedWidth; }));
+}
+
+TEST_CASE("A maximized Tool Window keeps its previous size after a restart",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    constexpr int initialWidth{200};
+    const StoredSettingsGuard guard;
+    int previousWidth{0};
+    {
+        const Run first;
+        auto* const content = showFocusedProject(first, initialWidth);
+        previousWidth       = content->width();
+
+        trigger(first, ACTIVE_TOOL_WINDOW.addLevel("Maximize Tool Window"));
+
+        REQUIRE(content->width() > 2 * initialWidth);
+        first.exit();
+    }
+
+    const Run second;
+    second.showMainWindow();
+    auto* const content = new QLineEdit("project");
+    second.manager().registerToolWindow(
+        project().setInitiallyVisible(true).setInitialSize(initialWidth),
+        content);
+
+    REQUIRE(QTest::qWaitFor([&] { return content->width() == previousWidth; }));
+}
+
 TEST_CASE("A Tool Window dragged to another place keeps it after a restart",
           "[Application]")
 {

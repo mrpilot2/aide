@@ -61,6 +61,12 @@ namespace aide::core
             QAction* action{nullptr};
         };
 
+        struct StretchCommand
+        {
+            ToolWindowStretch direction;
+            QAction* action{nullptr};
+        };
+
         QAction* addCommand(QMenu* menu, const QString& text,
                             const HierarchicalId& id,
                             const std::vector<QKeySequence>& shortcuts,
@@ -68,11 +74,13 @@ namespace aide::core
         void createActiveToolWindowCommands(QMenu* menu);
         void createViewModeCommands(QMenu* menu);
         void createMoveToCommands(QMenu* menu);
+        void createResizeCommands(QMenu* menu);
         void hideVisible(const std::function<bool(ToolWindowAnchor)>& where);
         [[nodiscard]] bool anyVisible(
             const std::function<bool(ToolWindowAnchor)>& where) const;
         void jumpToLastToolWindow();
         void moveActiveToolWindow(ToolWindowPlace place);
+        void stretchActiveToolWindow(ToolWindowStretch direction);
         [[nodiscard]] std::optional<HierarchicalId> lastToolWindow() const;
         [[nodiscard]] std::optional<ToolWindowPlace> activePlace() const;
         void onActiveToolWindowChanged();
@@ -91,8 +99,10 @@ namespace aide::core
         QAction* m_hideBottom{nullptr};
         QAction* m_hideAll{nullptr};
         QAction* m_jumpToLast{nullptr};
+        QAction* m_maximize{nullptr};
         std::vector<ViewModeCommand> m_viewMode;
         std::vector<MoveToCommand> m_moveTo;
+        std::vector<StretchCommand> m_stretch;
     };
 } // namespace aide::core
 

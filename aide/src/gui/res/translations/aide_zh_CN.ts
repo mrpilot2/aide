@@ -381,6 +381,30 @@
         <source>Bottom Right</source>
         <translation>底部右侧</translation>
     </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>最大化工具窗口</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>调整大小</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>向左拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>向右拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>向上拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>向下拉伸</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::DockingToolWindowView</name>
@@ -460,6 +484,26 @@
         <source>Bottom Right</source>
         <translation>底部右侧</translation>
     </message>
+    <message>
+        <source>Resize</source>
+        <translation>调整大小</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>向左拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>向右拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>向上拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>向下拉伸</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::LogRecordModel</name>
@@ -528,6 +572,10 @@
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
+    <message>
+        <source>Layouts</source>
+        <translation>布局</translation>
+    </message>
     <message>
         <source>Settings</source>
         <translation>设置</translation>
@@ -674,6 +722,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>昨天 %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>将当前布局另存为新布局…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>将当前布局另存为新布局</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>重命名布局</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>请输入布局名称。</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>已存在同名布局。</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>没有已保存的布局</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>布局名称：</translation>
     </message>
 </context>
 </TS>

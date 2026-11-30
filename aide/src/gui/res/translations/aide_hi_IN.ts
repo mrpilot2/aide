@@ -381,6 +381,30 @@
         <source>Bottom Right</source>
         <translation>नीचे दाएँ</translation>
     </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>टूल विंडो को अधिकतम करें</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>आकार बदलें</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>बाईं ओर फैलाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>दाईं ओर फैलाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>ऊपर की ओर फैलाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>नीचे की ओर फैलाएँ</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::DockingToolWindowView</name>
@@ -460,6 +484,26 @@
         <source>Bottom Right</source>
         <translation>नीचे दाएँ</translation>
     </message>
+    <message>
+        <source>Resize</source>
+        <translation>आकार बदलें</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>बाईं ओर फैलाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>दाईं ओर फैलाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>ऊपर की ओर फैलाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>नीचे की ओर फैलाएँ</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::LogRecordModel</name>
@@ -528,6 +572,10 @@
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
+    <message>
+        <source>Layouts</source>
+        <translation>लेआउट</translation>
+    </message>
     <message>
         <source>Settings</source>
         <translation>सेटिंग्स</translation>
@@ -674,6 +722,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>कल %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>कस्टम</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>वर्तमान लेआउट को नए के रूप में सहेजें…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>वर्तमान लेआउट को नए के रूप में सहेजें</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>लेआउट का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>लेआउट के लिए एक नाम दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>इस नाम का लेआउट पहले से मौजूद है।</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>कोई सहेजा गया लेआउट नहीं</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>हटाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>लेआउट का नाम:</translation>
     </message>
 </context>
 </TS>
