@@ -216,6 +216,23 @@ aIDE saves the working Tool Window arrangement on exit, when the main window clo
 
 ---
 
+## Appearance settings
+
+With the feature on, the built-in Appearance settings page gets a **Tool Windows** section. The end user tunes the bars and the docking layout there; no client code is involved. The options take effect when the page is applied, also on the Tool Windows shown at that moment, and are stored in the versionable settings store under `Appearance/ToolWindows/`:
+
+| Option | Key | Default | Effect |
+|---|---|---|---|
+| Show tool window bars | `ShowBars` | on | Off hides all three Tool Window Bars. Activate actions, their shortcuts and the Window menu keep working. |
+| Show tool window names | `ShowNames` | off | Bar buttons show the title under the icon (the full title instead of the first letter without an icon). |
+| Side-by-side layout on the left | `SideBySideLeft` | off | Left's Splits sit next to each other, Primary at the window edge, instead of stacked. |
+| Side-by-side layout on the right | `SideBySideRight` | off | The same for Right. |
+| Widescreen tool window layout | `Widescreen` | off | Left and Right span the full height and Bottom sits between them, instead of Bottom spanning the full width. |
+| Remember size for each tool window | `RememberSizePerToolWindow` | on | Off makes the Tool Windows of a place share one size: a Tool Window shows at the size the last one shown there had. |
+
+Anchors and Splits don't change with these options: a Tool Window at Left/Secondary stays there, only where that place is drawn changes.
+
+---
+
 ## Help
 
 A Tool Window's Help Topic (`setHelpTopic()`) is used in three places:
