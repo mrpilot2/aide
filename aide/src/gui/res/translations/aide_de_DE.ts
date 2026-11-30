@@ -336,6 +336,18 @@
         <translation>Verschieben nach</translation>
     </message>
     <message>
+        <source>Remove from Sidebar</source>
+        <translation>Aus der Seitenleiste entfernen</translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>Weitere Werkzeugfenster</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>Keine ausgeblendeten Werkzeugfenster</translation>
+    </message>
+    <message>
         <source>Help</source>
         <translation>Hilfe</translation>
     </message>
