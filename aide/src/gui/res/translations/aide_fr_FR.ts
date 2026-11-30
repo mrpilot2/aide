@@ -334,6 +334,26 @@
         <translation>Aller à la dernière fenêtre d’outils</translation>
     </message>
     <message>
+        <source>View Mode</source>
+        <translation>Mode d’affichage</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>Ancrée épinglée</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>Ancrée désépinglée</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>Flottante</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Fenêtre</translation>
+    </message>
+    <message>
         <source>Move To</source>
         <translation>Déplacer vers</translation>
     </message>
@@ -399,6 +419,26 @@
     <message>
         <source>Options</source>
         <translation>Options</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>Mode d’affichage</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>Ancrée épinglée</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>Ancrée désépinglée</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>Flottante</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Fenêtre</translation>
     </message>
     <message>
         <source>Move To</source>

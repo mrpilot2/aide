@@ -34,6 +34,26 @@ namespace aide
     };
 
     /**
+     * @brief How a Tool Window is presented relative to the central area.
+     *
+     * In every View Mode the Tool Window keeps its Anchor and Split: its
+     * Tool Window Bar button stays there, and it counts as the visible Tool
+     * Window of its place.
+     */
+    enum class ToolWindowViewMode
+    {
+        /// Docked at its place; stays open while the user works elsewhere.
+        DockPinned,
+        /// Slides over the central area from its Anchor's edge and hides
+        /// itself when the keyboard focus leaves it.
+        DockUnpinned,
+        /// A separate window that stays above the main window.
+        Float,
+        /// An ordinary top-level window.
+        Window,
+    };
+
+    /**
      * @brief Everything the Tool Window Manager needs to know about a Tool
      * Window before its content exists: its Tool Window ID, title and
      * defaults.

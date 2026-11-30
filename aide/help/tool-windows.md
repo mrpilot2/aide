@@ -76,6 +76,7 @@ what it does.
 
 Below the separator you find:
 
+- **View Mode**: changes how the tool window is shown (see below).
 - **Move To**: moves the tool window to another place (see below).
 - **Resize**: makes the tool window wider, narrower, higher or lower (see
   below).
@@ -83,6 +84,35 @@ Below the separator you find:
   the bar (see above).
 - **Help**: opens the help page of the tool window. It appears only when the
   tool window has one.
+
+## View modes
+
+A tool window's view mode decides how it appears. Choose one in the **View
+Mode** submenu of its options menu, or in **Window**, **Active Tool Window**,
+**View Mode** for the tool window you are working in. The current view mode
+is checked.
+
+- **Dock Pinned**: the tool window sits in its half of the edge and stays
+  open while you work elsewhere. This is how tool windows start.
+- **Dock Unpinned**: the tool window slides out over the main area when you
+  open it and hides itself as soon as you click or work somewhere else. Its
+  button stays on the bar, so you open it again from there.
+- **Float**: the tool window is a separate window that stays above the main
+  window. Move it wherever you like, for example next to the main window.
+- **Window**: the tool window is an ordinary window of its own. Put it on
+  another monitor, or behind the main window, like any other window.
+
+In every view mode the tool window keeps its place, so its button stays on
+the bar of its edge, and a half still shows one tool window at a time:
+opening another tool window of the same half hides it, even when it floats.
+Its action and its button open, focus and hide it as described above.
+Hiding a floating tool window or closing its window hides the tool window;
+the next time you open it, it appears where it was. The view mode is kept
+after a restart.
+
+**Resize** and **Maximize Tool Window** act on a tool window in **Dock
+Pinned** mode. Resize a floating tool window like any other window, by
+dragging its border.
 
 ## Move a tool window
 
@@ -159,6 +189,8 @@ working in, or the one you worked in last.
   window after you worked in the main area.
 - **Maximize Tool Window**: gives the active tool window most of the main
   window, or its previous size back (see above).
+- **View Mode**: changes the view mode of the active tool window, like
+  **View Mode** in its options menu.
 - **Move To**: moves the active tool window to one of the six places, like
   **Move To** in its options menu.
 - **Resize**: resizes the active tool window, like **Resize** in its options
@@ -178,9 +210,9 @@ which one, and you can assign your own there.
 ## Your arrangement is kept
 
 When you exit, the application saves where each tool window is, whether it
-is open, whether you removed it from its bar and how wide or high it is,
-including a size you gave it with **Resize**. A maximized tool window keeps
-the size it had before you maximized it. The next start restores this
+is open, its view mode, whether you removed it from its bar and how wide or
+high it is, including a size you gave it with **Resize**. A maximized tool
+window keeps the size it had before you maximized it. The next start restores this
 arrangement. A tool window that disappears and comes back, for example
 because a feature was turned off and on again, returns to its place, even
 after a restart.
