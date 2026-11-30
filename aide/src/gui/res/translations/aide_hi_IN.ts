@@ -282,6 +282,34 @@
         <source>Appearance</source>
         <translation>रूप</translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>टूल विंडो</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>टूल विंडो बार दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>टूल विंडो के नाम दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>बाईं ओर साथ-साथ लेआउट</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>दाईं ओर साथ-साथ लेआउट</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>वाइडस्क्रीन टूल विंडो लेआउट</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>हर टूल विंडो का आकार याद रखें</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::ToolWindowCommands</name>

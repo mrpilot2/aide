@@ -321,6 +321,34 @@
         <source>Appearance</source>
         <translation>Erscheinungsbild</translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>Werkzeugfenster</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>Werkzeugfensterleisten anzeigen</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>Namen der Werkzeugfenster anzeigen</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>Links nebeneinander anordnen</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>Rechts nebeneinander anordnen</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>Breitbild-Anordnung der Werkzeugfenster</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>Größe für jedes Werkzeugfenster merken</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::ToolWindowCommands</name>

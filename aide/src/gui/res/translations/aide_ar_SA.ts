@@ -282,6 +282,34 @@
         <source>Appearance</source>
         <translation>المظهر</translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>نوافذ الأدوات</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>إظهار أشرطة نوافذ الأدوات</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>إظهار أسماء نوافذ الأدوات</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>تخطيط جنبًا إلى جنب على اليسار</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>تخطيط جنبًا إلى جنب على اليمين</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>تخطيط نوافذ الأدوات للشاشة العريضة</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>تذكر حجم كل نافذة أدوات</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::ToolWindowCommands</name>

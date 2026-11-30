@@ -1,6 +1,7 @@
 #ifndef AIDE_DOCKING_TOOL_WINDOW_VIEW_HPP
 #define AIDE_DOCKING_TOOL_WINDOW_VIEW_HPP
 
+#include <array>
 #include <map>
 #include <memory>
 #include <optional>
@@ -92,6 +93,8 @@ namespace aide::gui
         void setHideActiveToolWindowAction(QAction* action) override;
         [[nodiscard]] std::optional<int> toolWindowSize(
             const HierarchicalId& id) const override;
+        void setAppearance(
+            const core::ToolWindowAppearance& appearance) override;
 
     protected:
         bool eventFilter(QObject* watched, QEvent* event) override;
@@ -123,6 +126,11 @@ namespace aide::gui
         };
 
         void placeDockWidget(Entry& entry, core::ToolWindowPlace place);
+        void placeAndWatch(Entry& entry, core::ToolWindowPlace place);
+        void placeAllAgain();
+        void takeSizeToShow(Entry& entry, core::ToolWindowPlace place);
+        static void styleBarButton(QToolButton& button, const QString& title,
+                                   bool showName);
         [[nodiscard]] ads::CDockAreaWidget* areaAt(core::ToolWindowPlace place,
                                                    const Entry& except) const;
         static void applyPendingSize(Entry& entry);
@@ -158,6 +166,11 @@ namespace aide::gui
         core::ToolWindowViewListener* m_listener{nullptr};
         std::map<std::string, Entry> m_entries;
         std::unique_ptr<ToolWindowDragController> m_dragController;
+        core::ToolWindowAppearance m_appearance;
+        // The last size of each of the six places, shared by its Tool
+        // Windows unless each keeps its own.
+        static constexpr std::size_t PLACE_COUNT{6};
+        std::array<std::optional<int>, PLACE_COUNT> m_splitSizes;
         QPointer<QMenu> m_moreMenu;
         // Its shortcut is in every hide button's tooltip.
         QPointer<QAction> m_hideActiveAction;
