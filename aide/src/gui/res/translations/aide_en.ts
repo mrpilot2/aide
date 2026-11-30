@@ -361,6 +361,30 @@
         <source>Bottom Right</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::DockingToolWindowView</name>
@@ -418,6 +442,26 @@
     </message>
     <message>
         <source>Bottom Right</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
         <translation></translation>
     </message>
 </context>

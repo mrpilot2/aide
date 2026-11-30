@@ -361,6 +361,30 @@
         <source>Bottom Right</source>
         <translation>الأسفل يمين</translation>
     </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>تكبير نافذة الأدوات</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>تغيير الحجم</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>تمديد إلى اليسار</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>تمديد إلى اليمين</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>تمديد إلى الأعلى</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>تمديد إلى الأسفل</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::DockingToolWindowView</name>
@@ -419,6 +443,26 @@
     <message>
         <source>Bottom Right</source>
         <translation>الأسفل يمين</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>تغيير الحجم</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>تمديد إلى اليسار</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>تمديد إلى اليمين</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>تمديد إلى الأعلى</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>تمديد إلى الأسفل</translation>
     </message>
 </context>
 <context>

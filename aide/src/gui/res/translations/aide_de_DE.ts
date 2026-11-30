@@ -400,6 +400,30 @@
         <source>Bottom Right</source>
         <translation>Unten rechts</translation>
     </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>Werkzeugfenster maximieren</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Größe ändern</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>Nach links strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>Nach rechts strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>Nach oben strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>Nach unten strecken</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::DockingToolWindowView</name>
@@ -458,6 +482,26 @@
     <message>
         <source>Bottom Right</source>
         <translation>Unten rechts</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Größe ändern</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>Nach links strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>Nach rechts strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>Nach oben strecken</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>Nach unten strecken</translation>
     </message>
 </context>
 <context>

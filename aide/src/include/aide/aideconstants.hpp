@@ -40,6 +40,8 @@ namespace aide::constants
             WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Hide All Windows")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_JUMP_TO_LAST{
             WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Jump to Last Tool Window")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_MAXIMIZE{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Maximize Tool Window")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO{
             WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Move To")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP{
@@ -54,6 +56,16 @@ namespace aide::constants
             ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Bottom Left")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_BOTTOM_RIGHT{
             ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Bottom Right")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_RESIZE{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Resize")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_STRETCH_LEFT{
+            ACTIVE_TOOL_WINDOW_RESIZE.addLevel("Stretch to Left")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_STRETCH_RIGHT{
+            ACTIVE_TOOL_WINDOW_RESIZE.addLevel("Stretch to Right")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_STRETCH_TOP{
+            ACTIVE_TOOL_WINDOW_RESIZE.addLevel("Stretch to Top")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_STRETCH_BOTTOM{
+            ACTIVE_TOOL_WINDOW_RESIZE.addLevel("Stretch to Bottom")};
 
         const HierarchicalId HELP_CONTENTS{MENU_HELP.addLevel("Help Contents")};
         const HierarchicalId HELP_CONTEXT_HELP{
