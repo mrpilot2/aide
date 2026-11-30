@@ -23,6 +23,8 @@ mainWindow->setCentralWidget(myWidget);
 
 The central widget is the primary content area. It is `nullptr` by default, so calling `setCentralWidget` is required to show any content.
 
+`MainWindowInterface::setCentralWidget()`, `centralWidget()` and `takeCentralWidget()` hide the `QMainWindow` functions of the same names and behave like them. With `ApplicationConfig::Feature::ToolWindows` on, they act on the central area of the Tool Windows docking layout instead of `QMainWindow`'s own central slot, so call them through `MainWindowInterface` (the type `app.mainWindow()` returns), not through a `QMainWindow` pointer. Tool Windows are an optional build component under the LGPL-2.1 Qt-Advanced-Docking-System; see [Installation](../getting-started/installation.md#tool-windows-component) for the component and the static-linking option, and [Tool Windows](tool-windows.md) for registering them.
+
 ---
 
 ## Pre-built menu bar
@@ -52,4 +54,4 @@ After inserting menus or actions programmatically, call `mainWindow->menuBar()->
 
 ## Window geometry persistence
 
-aIDE automatically saves and restores the main window's size, position, and state (docked widgets, toolbars) to the versionable settings store. This happens transparently — no code is required.
+aIDE automatically saves and restores the main window's size, position, and state (docked widgets, toolbars) to the unversionable settings store. This happens transparently — no code is required. With Tool Windows on, their arrangement is saved and restored alongside; see [Tool Windows](tool-windows.md#saving-the-arrangement).

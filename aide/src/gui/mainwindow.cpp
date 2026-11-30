@@ -25,6 +25,7 @@
 #include "aide/gui/widgets/banner.hpp"
 #include "aideconstants.hpp"
 #include "applicationtranslator.hpp"
+#include "centralarea.hpp"
 #include "mainwindowcontroller.hpp"
 #include "menucontainerinterface.hpp"
 #include "osfilemanagerlauncher.hpp"
@@ -55,6 +56,9 @@ MainWindow::MainWindow(LoggerPtr loggerInterface, ApplicationConfig config,
     qInitResources_icons();
 
     m_ui->setupUi(this);
+
+    m_centralArea = createCentralArea(
+        *this, m_config.isEnabled(ApplicationConfig::Feature::ToolWindows));
 }
 
 MainWindow::~MainWindow() = default;
@@ -107,6 +111,7 @@ void MainWindow::registerActions(
     m_ui->menubar->addMenu(menuFile);
 
     registerViewMenu(actionRegistry);
+    registerWindowMenu(actionRegistry);
 
     const auto* menuHelpContainer{
         actionRegistry->createMenu(CONSTANTS().MENU_HELP, m_ui->menubar)};
@@ -168,6 +173,41 @@ void MainWindow::registerViewMenu(
                                    {QKeySequence(Qt::Key_F11)});
 
     m_ui->menubar->addMenu(menuView);
+}
+
+void MainWindow::registerWindowMenu(
+    const ActionRegistryInterfacePtr& actionRegistry)
+{
+    // Only with Tool Windows on. The main window adds the menu and its
+    // submenus to the menu bar; core::ToolWindowCommands fills them.
+    if (toolWindowView() == nullptr) { return; }
+
+    auto* menuWindow{
+        actionRegistry->createMenu(CONSTANTS().MENU_WINDOW, m_ui->menubar)
+            ->menu()};
+    menuWindow->setTitle(QApplication::tr("&Window", "MainWindow"));
+
+    // core::ToolWindowLayoutCommands fills it.
+    auto* layouts{
+        actionRegistry->createMenu(CONSTANTS().WINDOW_LAYOUTS, menuWindow)
+            ->menu()};
+    layouts->setTitle(tr("Layouts"));
+    menuWindow->addMenu(layouts);
+
+    auto* activeToolWindow{
+        actionRegistry
+            ->createMenu(CONSTANTS().WINDOW_ACTIVE_TOOL_WINDOW, menuWindow)
+            ->menu()};
+    activeToolWindow->setTitle(tr("Active Tool Window"));
+    menuWindow->addMenu(activeToolWindow);
+
+    auto* toolWindows{
+        actionRegistry->createMenu(CONSTANTS().WINDOW_TOOL_WINDOWS, menuWindow)
+            ->menu()};
+    toolWindows->setTitle(tr("Tool Windows"));
+    menuWindow->addMenu(toolWindows);
+
+    m_ui->menubar->addMenu(menuWindow);
 }
 
 void MainWindow::registerHelpContentsAction(
@@ -350,19 +390,37 @@ aide::widgets::NotificationView* MainWindow::notificationLogView() const
     return m_notificationLogView;
 }
 
+aide::core::ToolWindowView* MainWindow::toolWindowView() const
+{
+    return m_centralArea->toolWindowView();
+}
+
+void MainWindow::setCentralContent(QWidget* widget)
+{
+    m_centralArea->setContent(widget);
+}
+
+QWidget* MainWindow::centralContent() const
+{
+    return m_centralArea->content();
+}
+
+QWidget* MainWindow::takeCentralContent()
+{
+    return m_centralArea->takeContent();
+}
+
 void MainWindow::ensureBannerHost()
 {
     // The banner host wraps whatever is currently the central widget the
     // first time a banner is requested, so it works whether the consumer
-    // set a central widget before or never at all. QMainWindow's own
-    // setCentralWidget() is not virtual and cannot be intercepted, so a
-    // consumer replacing the central widget again after banners exist would
-    // discard this wrapper along with any active banners - an inherent
-    // QMainWindow single-owner constraint, not something addBanner() can
-    // guard against.
+    // set a central widget before or never at all. A consumer replacing the
+    // central widget again after banners exist discards this wrapper along
+    // with any active banners, as QMainWindow::setCentralWidget() deletes
+    // the previous central widget.
     if (m_bannerWrapper != nullptr) { return; }
 
-    auto* previousCentralWidget = centralWidget();
+    auto* previousCentralWidget = m_centralArea->takeContent();
 
     m_bannerWrapper     = new QWidget(this);
     auto* wrapperLayout = new QVBoxLayout(m_bannerWrapper);
@@ -379,7 +437,7 @@ void MainWindow::ensureBannerHost()
         wrapperLayout->addWidget(previousCentralWidget, 1);
     }
 
-    setCentralWidget(m_bannerWrapper);
+    m_centralArea->setContent(m_bannerWrapper);
 }
 
 void MainWindow::rebuildBannerHostLayout()

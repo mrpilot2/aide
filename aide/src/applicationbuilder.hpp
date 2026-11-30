@@ -3,6 +3,7 @@
 
 #include <aide/appearancemanager.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/builtintoolwindows.hpp>
 #include <aide/notificationmanager.hpp>
 #include <settings/keymap/keymappage.hpp>
 #include <settings/settingspageregistry.hpp>
@@ -11,11 +12,16 @@
 #include "aidesettingsprovider.hpp"
 #include "applicationclose.hpp"
 #include "core/showhelpusecase.hpp"
+#include "core/toolwindows/toolwindowappearance.hpp"
+#include "core/toolwindows/toolwindowcommands.hpp"
+#include "core/toolwindows/toolwindowlayoutcommands.hpp"
+#include "core/toolwindows/toolwindowmanager.hpp"
 #include "gui/mainwindow.hpp"
 #include "gui/mainwindowcontroller.hpp"
 #include "gui/notificationballoonhost.hpp"
 #include "gui/settings/keymap/keymappagewidget.hpp"
 #include "gui/settings/settingsdialog.hpp"
+#include "gui/toolwindowlayoutnamedialog.hpp"
 #include "loggerinterface.hpp"
 #include "mainwindowgeometryandstate.hpp"
 #include "settings/keymap/keymappagewidgetcontroller.hpp"
@@ -47,6 +53,13 @@ namespace aide
 
         [[nodiscard]] const aide::core::ShowHelpUseCase& showHelpUseCase()
             const;
+
+        [[nodiscard]] aide::ToolWindowManagerInterface& toolWindowManager();
+
+        bool enableNotificationsToolWindow(
+            const BuiltInToolWindowOptions& options);
+
+        bool enableLogToolWindow(const BuiltInToolWindowOptions& options);
 
         static LoggerPtr setupLogger(const std::string& loggerName);
 
@@ -82,7 +95,24 @@ namespace aide
 
         aide::core::ApplicationClose m_applicationClose;
 
+        // Before m_mainWindowGeometryAndState, which saves its arrangement.
+        aide::core::ToolWindowManager m_toolWindowManager;
+
+        // The Window menu's commands; only with Tool Windows on.
+        std::unique_ptr<aide::core::ToolWindowCommands> m_toolWindowCommands;
+
+        // The Window menu's Layouts submenu and its name dialog; only with
+        // Tool Windows on.
+        std::unique_ptr<aide::gui::ToolWindowLayoutNameDialog>
+            m_layoutNameDialog;
+        std::unique_ptr<aide::core::ToolWindowLayoutCommands>
+            m_toolWindowLayoutCommands;
+
         aide::core::MainWindowGeometryAndState m_mainWindowGeometryAndState;
+
+        // Only with Tool Windows on.
+        std::unique_ptr<aide::core::ToolWindowAppearanceSettings>
+            m_toolWindowAppearance;
 
         aide::core::ShowSettingsDialog m_showSettingsDialog;
 

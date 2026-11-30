@@ -119,6 +119,11 @@
         <comment>MainWindow</comment>
         <translation>&amp;Vista</translation>
     </message>
+    <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation>Ve&amp;ntana</translation>
+    </message>
 </context>
 <context>
     <name>SearchFilterWidget</name>
@@ -277,9 +282,253 @@
         <source>Appearance</source>
         <translation>Apariencia</translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>Ventanas de herramientas</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>Mostrar las barras de ventanas de herramientas</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>Mostrar los nombres de las ventanas de herramientas</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>Disposición lado a lado a la izquierda</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>Disposición lado a lado a la derecha</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>Disposición panorámica de las ventanas de herramientas</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>Recordar el tamaño de cada ventana de herramientas</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation>Ocultar la ventana de herramientas activa</translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation>Ocultar las ventanas de herramientas laterales</translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation>Ocultar las ventanas de herramientas inferiores</translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation>Ocultar todas las ventanas</translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation>Ir a la última ventana de herramientas</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>Modo de vista</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>Mover a</translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>Maximizar la ventana de herramientas</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Cambiar tamaño</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>Acoplada fijada</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>Acoplada sin fijar</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>Flotante</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Ventana</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>Izquierda arriba</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>Izquierda abajo</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>Derecha arriba</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>Derecha abajo</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>Abajo a la izquierda</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>Abajo a la derecha</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>Estirar hacia la izquierda</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>Estirar hacia la derecha</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>Estirar hacia arriba</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>Estirar hacia abajo</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::DockingToolWindowView</name>
+    <message>
+        <source>Hide</source>
+        <translation>Ocultar</translation>
+    </message>
+    <message>
+        <source>Hide (%1)</source>
+        <translation>Ocultar (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>Más ventanas de herramientas</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>No hay ventanas de herramientas ocultas</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
+    <message>
+        <source>Options</source>
+        <translation>Opciones</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>Modo de vista</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>Mover a</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Cambiar tamaño</translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation>Quitar de la barra lateral</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ayuda</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogRecordModel</name>
+    <message>
+        <source>Time</source>
+        <translation>Hora</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Nivel</translation>
+    </message>
+    <message>
+        <source>Logger</source>
+        <translation>Registrador</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>Mensaje</translation>
+    </message>
+    <message>
+        <source>Trace</source>
+        <translation>Traza</translation>
+    </message>
+    <message>
+        <source>Debug</source>
+        <translation>Depuración</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Información</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>Advertencia</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation>Crítico</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogToolWindow</name>
+    <message>
+        <source>Log</source>
+        <translation>Registro</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogView</name>
+    <message>
+        <source>&amp;Level:</source>
+        <translation>&amp;Nivel:</translation>
+    </message>
+    <message>
+        <source>&amp;Auto-scroll</source>
+        <translation>Desplazamiento &amp;automático</translation>
+    </message>
+    <message>
+        <source>Scroll to each new record as it arrives</source>
+        <translation>Desplazarse a cada registro nuevo cuando llega</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
+    <message>
+        <source>Layouts</source>
+        <translation>Diseños</translation>
+    </message>
     <message>
         <source>Settings</source>
         <translation>Configuración</translation>
@@ -348,6 +597,14 @@
         <source>Report Bug in aIDE</source>
         <translation>Informar de un error en aIDE</translation>
     </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation>Ventana de herramientas activa</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>Ventanas de herramientas</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::NotificationsSettingsPage</name>
@@ -385,6 +642,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificaciones</translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationBalloon</name>
     <message>
         <source>Close</source>
@@ -411,6 +675,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>Ayer %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>Predeterminado</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personalizados</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>Guardar el diseño actual como nuevo…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>Guardar el diseño actual como nuevo</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>Cambiar nombre del diseño</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>Introduzca un nombre para el diseño.</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>Ya existe un diseño con este nombre.</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>No hay diseños guardados</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Cambiar nombre</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>Nombre del diseño:</translation>
     </message>
 </context>
 </TS>

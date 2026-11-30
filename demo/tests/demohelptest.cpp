@@ -15,9 +15,12 @@
 
 #include <aide/aideconstants.hpp>
 #include <aide/application.hpp>
-#include <aide/gui/widgets/notificationview.hpp>
+#include <aide/applicationconfig.hpp>
+#include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/settings/settingspage.hpp>
+#include <aide/toolwindowdescriptor.hpp>
+#include <aide/toolwindowmanagerinterface.hpp>
 
 #include "colorschemereactor.hpp"
 #include "demosetup.hpp"
@@ -61,6 +64,12 @@ namespace
     {
         return std::ranges::find(topics, HelpTopicId{id}) != topics.end();
     }
+
+    bool toolWindowsBuilt()
+    {
+        return aide::ApplicationConfig::isAvailable(
+            aide::ApplicationConfig::Feature::ToolWindows);
+    }
 } // namespace
 
 TEST_CASE("Demo declares its own and the built-in Help Topics",
@@ -76,6 +85,81 @@ TEST_CASE("Demo declares its own and the built-in Help Topics",
     REQUIRE(contains(topics, "appearance"));
     REQUIRE(contains(topics, "keymap"));
     REQUIRE(contains(topics, "notifications"));
+}
+
+TEST_CASE("Demo gives the Project Tool Window its own Help Topic",
+          "[Application][Help]")
+{
+    if (!toolWindowsBuilt()) {
+        SKIP("aIDE is built without the Tool Windows component");
+    }
+    const DemoApplication demo;
+
+    REQUIRE(contains(demo.app.declaredHelpTopics(), "demo-project"));
+}
+
+TEST_CASE("Demo shows the Notifications Tool Window on the right, hidden",
+          "[Application][Help]")
+{
+    if (!toolWindowsBuilt()) {
+        SKIP("aIDE is built without the Tool Windows component");
+    }
+    const DemoApplication demo;
+    const auto& manager = demo.app.toolWindowManager();
+    const auto& id      = aide::notificationsToolWindowId();
+
+    REQUIRE(manager.anchor(id) == aide::ToolWindowAnchor::Right);
+    REQUIRE(manager.split(id) == aide::ToolWindowSplit::Primary);
+    REQUIRE_FALSE(manager.isVisible(id));
+    REQUIRE(
+        contains(demo.app.declaredHelpTopics(), "notifications-tool-window"));
+}
+
+TEST_CASE("Demo toggles the Notifications Tool Window with Alt+2",
+          "[Application][Help]")
+{
+    if (!toolWindowsBuilt()) {
+        SKIP("aIDE is built without the Tool Windows component");
+    }
+    const DemoApplication demo;
+
+    const auto& actions = demo.app.actionRegistry()->actions();
+    const auto activate =
+        actions.find(CONSTANTS().WINDOW_TOOL_WINDOWS.addLevel("Notifications"));
+    REQUIRE(activate != actions.end());
+    REQUIRE(activate->second.defaultKeySequences ==
+            QList<QKeySequence>{QKeySequence(Qt::ALT | Qt::Key_2)});
+}
+
+TEST_CASE("Demo shows the Log Tool Window at the bottom, visible",
+          "[Application][Help]")
+{
+    if (!toolWindowsBuilt()) {
+        SKIP("aIDE is built without the Tool Windows component");
+    }
+    const DemoApplication demo;
+    const auto& manager = demo.app.toolWindowManager();
+    const auto& id      = aide::logToolWindowId();
+
+    REQUIRE(manager.anchor(id) == aide::ToolWindowAnchor::Bottom);
+    REQUIRE(manager.split(id) == aide::ToolWindowSplit::Primary);
+    REQUIRE(manager.isVisible(id));
+    REQUIRE(contains(demo.app.declaredHelpTopics(), "log-tool-window"));
+}
+
+TEST_CASE("Demo toggles the Log Tool Window with Alt+3", "[Application][Help]")
+{
+    if (!toolWindowsBuilt()) {
+        SKIP("aIDE is built without the Tool Windows component");
+    }
+    const DemoApplication demo;
+
+    const auto& actions = demo.app.actionRegistry()->actions();
+    const auto activate =
+        actions.find(CONSTANTS().WINDOW_TOOL_WINDOWS.addLevel("Log"));
+    REQUIRE(activate != actions.end());
+    REQUIRE(activate->second.defaultKeySequences ==
+            QList<QKeySequence>{QKeySequence(Qt::ALT | Qt::Key_3)});
 }
 
 TEST_CASE("Every demo Help Topic has a page in the demo help site",
@@ -151,8 +235,8 @@ TEST_CASE("Demo Context Help in the workspace opens the demo-workspace page",
     mainWindow->activateWindow();
     REQUIRE(QTest::qWaitForWindowActive(mainWindow));
 
-    // Any widget inside the central splitter inherits its topic.
-    mainWindow->notificationLogView()->setFocus();
+    // The central widget carries the topic, with or without Tool Windows.
+    mainWindow->centralWidget()->setFocus();
 
     QTest::keySequence(mainWindow, QKeySequence(QKeySequence::HelpContents));
 

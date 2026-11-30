@@ -111,6 +111,11 @@ const aide::ApplicationConfig& Application::config() const
     return m_appBuilder->config();
 }
 
+aide::ToolWindowManagerInterface& Application::toolWindowManager() const
+{
+    return m_appBuilder->toolWindowManager();
+}
+
 bool Application::showHelp(const HelpTopicId& id)
 {
     return m_appBuilder->showHelpUseCase().showHelp(id);
@@ -129,4 +134,16 @@ bool Application::showHelpContents()
 std::vector<HelpTopicId> Application::declaredHelpTopics() const
 {
     return m_appBuilder->showHelpUseCase().declaredHelpTopics();
+}
+
+bool Application::enableNotificationsToolWindow(
+    const BuiltInToolWindowOptions& options) const
+{
+    return m_appBuilder->enableNotificationsToolWindow(options);
+}
+
+bool Application::enableLogToolWindow(
+    const BuiltInToolWindowOptions& options) const
+{
+    return m_appBuilder->enableLogToolWindow(options);
 }

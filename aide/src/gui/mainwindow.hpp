@@ -5,6 +5,8 @@
 #include <memory>
 #include <vector>
 
+#include <QPointer>
+
 #include <aide/actionregistryinterface.hpp>
 #include <aide/applicationconfig.hpp>
 #include <aide/mainwindowinterface.hpp>
@@ -31,6 +33,11 @@ namespace aide
     class SettingsInterface;
 } // namespace aide
 
+namespace aide::core
+{
+    class ToolWindowView;
+} // namespace aide::core
+
 class QAction;
 class QIcon;
 class QMenu;
@@ -40,6 +47,7 @@ class QWidget;
 
 namespace aide::gui
 {
+    class CentralArea;
     class TranslatorInterface;
 
     class MainWindow
@@ -97,11 +105,18 @@ namespace aide::gui
         [[nodiscard]] aide::widgets::NotificationView* notificationLogView()
             const override;
 
+        /// Where Tool Windows are shown; null with Tool Windows off.
+        [[nodiscard]] core::ToolWindowView* toolWindowView() const;
+
     public slots:
         void refreshIcons();
 
     protected:
         void changeEvent(QEvent* event) override;
+
+        void setCentralContent(QWidget* widget) override;
+        [[nodiscard]] QWidget* centralContent() const override;
+        QWidget* takeCentralContent() override;
 
     private:
         void closeEvent(QCloseEvent* event) override;
@@ -109,6 +124,8 @@ namespace aide::gui
         void registerActions(const ActionRegistryInterfacePtr& actionRegistry);
 
         void registerViewMenu(const ActionRegistryInterfacePtr& actionRegistry);
+        void registerWindowMenu(
+            const ActionRegistryInterfacePtr& actionRegistry);
 
         void registerHelpContentsAction(
             QMenu* menuHelp, const ActionRegistryInterfacePtr& actionRegistry);
@@ -135,6 +152,7 @@ namespace aide::gui
 
         std::shared_ptr<TranslatorInterface> m_translator;
         std::unique_ptr<Ui::MainWindow> m_ui;
+        std::unique_ptr<CentralArea> m_centralArea;
         QAction* m_actionSettings{nullptr};
         QAction* m_actionQuit{nullptr};
         QAction* m_actionFullScreen{nullptr};
@@ -150,7 +168,7 @@ namespace aide::gui
         QVBoxLayout* m_bannerHostLayout{nullptr};
         std::vector<aide::widgets::Banner*> m_banners;
 
-        aide::widgets::NotificationView* m_notificationLogView{nullptr};
+        QPointer<aide::widgets::NotificationView> m_notificationLogView;
     };
 
 } // namespace aide::gui

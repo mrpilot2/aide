@@ -28,8 +28,13 @@ Logger::Logger(const LoggerName& loggerName)
 {}
 
 Logger::Logger(const FileName& logFileName, const LoggerName& loggerName)
+    : Logger(logFileName, loggerName, {})
+{}
+
+Logger::Logger(const FileName& logFileName, const LoggerName& loggerName,
+               const std::vector<spdlog::sink_ptr>& additionalSinks)
 {
-    auto logSinks = createSinks(logFileName());
+    auto logSinks = createSinks(logFileName(), additionalSinks);
 
     const std::string commonLogPattern =
         "%b %d %H:%M:%S.%e [%8t] - %^%8l%$ - %20n - %v";
@@ -39,7 +44,7 @@ Logger::Logger(const FileName& logFileName, const LoggerName& loggerName)
         static_cast<spdlog::level::level_enum>(SPDLOG_ACTIVE_LEVEL));
     m_logger->set_pattern(commonLogPattern);
 
-    auto macroLogSinks = createSinks(logFileName());
+    auto macroLogSinks = createSinks(logFileName(), additionalSinks);
     m_macroLogger      = std::make_shared<spdlog::logger>(
         loggerName() + std::string("_macro"), begin(macroLogSinks),
         end(macroLogSinks));
@@ -73,7 +78,9 @@ void Logger::registerLogger(const std::shared_ptr<spdlog::logger>& logger)
                      ex.what());
     }
 }
-std::vector<spdlog::sink_ptr> Logger::createSinks(std::string logFileName)
+std::vector<spdlog::sink_ptr> Logger::createSinks(
+    std::string logFileName,
+    const std::vector<spdlog::sink_ptr>& additionalSinks)
 {
     std::vector<spdlog::sink_ptr> sinks;
 #ifndef NDEBUG
@@ -85,6 +92,8 @@ std::vector<spdlog::sink_ptr> Logger::createSinks(std::string logFileName)
 
     sinks.push_back(std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
         std::move(logFileName), maxFileSizeInMB, maxNumberOfFiles));
+
+    sinks.insert(sinks.end(), additionalSinks.begin(), additionalSinks.end());
 
     return sinks;
 }

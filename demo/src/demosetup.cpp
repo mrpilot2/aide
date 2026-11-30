@@ -10,12 +10,15 @@
 #include <QMessageBox>
 #include <QPalette>
 #include <QSplitter>
+#include <QStandardItemModel>
 #include <QString>
+#include <QTreeView>
 #include <QUrl>
 
 #include <aide/aideconstants.hpp>
 #include <aide/aidesettingsprovider.hpp>
 #include <aide/application.hpp>
+#include <aide/builtintoolwindows.hpp>
 #include <aide/colorscheme.hpp>
 #include <aide/gui/widgets/notificationview.hpp>
 #include <aide/helptopicid.hpp>
@@ -25,6 +28,8 @@
 #include <aide/notificationgroup.hpp>
 #include <aide/settingsinterface.hpp>
 #include <aide/theme.hpp>
+#include <aide/toolwindowdescriptor.hpp>
+#include <aide/toolwindowmanagerinterface.hpp>
 #include <aide/widgethelptopic.hpp>
 
 #include "colorschemereactor.hpp"
@@ -44,6 +49,49 @@ namespace
     {
         static const aide::HelpTopicId topic{QStringLiteral("demo-workspace")};
         return topic;
+    }
+
+    // Help Topic of the demo's Project Tool Window.
+    const aide::HelpTopicId& projectHelpTopic()
+    {
+        static const aide::HelpTopicId topic{QStringLiteral("demo-project")};
+        return topic;
+    }
+
+    bool toolWindowsEnabled(const aide::Application& app)
+    {
+        return app.config().isEnabled(
+            aide::ApplicationConfig::Feature::ToolWindows);
+    }
+
+    // A static, fake file tree: the demo only shows where a project view
+    // would live, it doesn't read the disk.
+    QWidget* createProjectTree()
+    {
+        auto* model = new QStandardItemModel;
+        auto* root  = new QStandardItem(QStringLiteral("demo-project"));
+        model->appendRow(root);
+
+        auto* src = new QStandardItem(QStringLiteral("src"));
+        src->appendRow(new QStandardItem(QStringLiteral("main.cpp")));
+        src->appendRow(new QStandardItem(QStringLiteral("demosetup.cpp")));
+        src->appendRow(new QStandardItem(QStringLiteral("demosetup.hpp")));
+        root->appendRow(src);
+
+        auto* help = new QStandardItem(QStringLiteral("help"));
+        help->appendRow(new QStandardItem(QStringLiteral("index.md")));
+        root->appendRow(help);
+
+        root->appendRow(new QStandardItem(QStringLiteral("CMakeLists.txt")));
+        root->appendRow(new QStandardItem(QStringLiteral("README.md")));
+
+        auto* tree = new QTreeView;
+        model->setParent(tree);
+        tree->setModel(model);
+        tree->setHeaderHidden(true);
+        tree->setEditTriggers(QAbstractItemView::NoEditTriggers);
+        tree->expandAll();
+        return tree;
     }
 } // namespace
 
@@ -88,6 +136,14 @@ namespace demo
             .setHelpBaseUrl(QUrl(
                 QStringLiteral("https://mrpilot2.github.io/aide/demo-help/")))
             .declareHelpTopic(workspaceHelpTopic());
+
+        // Tool Windows need aIDE's optional Tool Windows build component;
+        // without it the demo runs with a plain main window.
+        if (aide::ApplicationConfig::isAvailable(
+                aide::ApplicationConfig::Feature::ToolWindows)) {
+            config.setEnabled(aide::ApplicationConfig::Feature::ToolWindows,
+                              true);
+        }
         return config;
     }
 
@@ -97,6 +153,7 @@ namespace demo
         auto colorSchemeReactor = watchColorScheme(app);
 
         buildCentralWidget(app);
+        registerToolWindows(app);
         registerDemoSettingsPages(app);
 
         extendFileMenu(app);
@@ -175,9 +232,17 @@ namespace demo
                 "within the demo application"),
             mainWindow.get()));
 
-        // Notification log view on the right: aIDE-owned (#155) and already
-        // wired so its "Notification Settings..." entries open Settings on
-        // the Notifications page. The demo only decides where to put it.
+        // With Tool Windows the notification log is the built-in
+        // Notifications Tool Window (see registerToolWindows()).
+        if (toolWindowsEnabled(app)) {
+            mainWindow->setCentralWidget(description);
+            aide::setHelpTopic(description, workspaceHelpTopic());
+            return;
+        }
+
+        // Without them the demo places the Notification view itself, on the
+        // right: aIDE-owned (#155) and already wired so its "Notification
+        // Settings..." entries open Settings on the Notifications page.
         auto demoSettings = aide::AideSettingsProvider::unversionableSettings();
         auto* notificationView = mainWindow->notificationLogView();
 
@@ -195,6 +260,42 @@ namespace demo
             !splitterState.isEmpty()) {
             centralSplitter->restoreState(splitterState);
         }
+    }
+
+    void registerToolWindows(const aide::Application& app)
+    {
+        if (!toolWindowsEnabled(app)) { return; }
+
+        // The factory runs the first time the Project Tool Window is shown.
+        constexpr int projectWidth{260};
+        app.toolWindowManager().registerToolWindow(
+            aide::ToolWindowDescriptor{aide::HierarchicalId("Project"),
+                                       QApplication::tr("Project")}
+                .setDefaultPlace(aide::ToolWindowAnchor::Left,
+                                 aide::ToolWindowSplit::Primary)
+                .setInitiallyVisible(true)
+                .setInitialSize(projectWidth)
+                .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_1))
+                .setHelpTopic(projectHelpTopic()),
+            createProjectTree);
+
+        // aIDE's built-in Notifications Tool Window comes without a
+        // shortcut; the demo picks one.
+        app.enableNotificationsToolWindow(
+            aide::BuiltInToolWindowOptions{}
+                .setDefaultPlace(aide::ToolWindowAnchor::Right,
+                                 aide::ToolWindowSplit::Primary)
+                .setInitiallyVisible(false)
+                .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_2)));
+
+        // The built-in Log Tool Window shows the demo's log live; like the
+        // Notifications one it has no shortcut of its own.
+        app.enableLogToolWindow(
+            aide::BuiltInToolWindowOptions{}
+                .setDefaultPlace(aide::ToolWindowAnchor::Bottom,
+                                 aide::ToolWindowSplit::Primary)
+                .setInitiallyVisible(true)
+                .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_3)));
     }
 
     void registerDemoSettingsPages(const aide::Application& app)
@@ -244,6 +345,10 @@ namespace demo
 
     QAction* addNotificationLogToggle(const aide::Application& app)
     {
+        // With Tool Windows the Notifications Tool Window has its own
+        // toggle: its activate action under Window > Tool Windows.
+        if (toolWindowsEnabled(app)) { return nullptr; }
+
         auto mainWindow     = app.mainWindow();
         auto actionRegistry = app.actionRegistry();
 

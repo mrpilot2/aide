@@ -173,7 +173,9 @@ namespace
                     notification.actions[static_cast<std::size_t>(i)];
                 const int width = metrics.horizontalAdvance(action.title);
                 const QRect actionRect(cursorX, cursorY, width, actionsHeight);
-                layout.actionSlots.push_back({actionRect, i, action.title});
+                layout.actionSlots.push_back({.rect        = actionRect,
+                                              .actionIndex = i,
+                                              .text        = action.title});
                 cursorX += width + ACTIONS_GAP;
             }
 
@@ -182,8 +184,9 @@ namespace
                     NotificationLogItemDelegate::tr("More ▾");
                 const int width = metrics.horizontalAdvance(moreText);
                 layout.actionSlots.push_back(
-                    {QRect(cursorX, cursorY, width, actionsHeight),
-                     MORE_ACTION_INDEX, moreText});
+                    {.rect = QRect(cursorX, cursorY, width, actionsHeight),
+                     .actionIndex = MORE_ACTION_INDEX,
+                     .text        = moreText});
             }
 
             cursorY += actionsHeight;

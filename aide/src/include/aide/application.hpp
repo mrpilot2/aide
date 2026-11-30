@@ -10,11 +10,13 @@
 #include <aide/actionregistryinterface.hpp>
 #include <aide/appearancemanager.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/loggerinterface.hpp>
 #include <aide/mainwindowinterface.hpp>
 #include <aide/notificationmanagerinterface.hpp>
 #include <aide/settings/settingspageregistry.hpp>
+#include <aide/toolwindowmanagerinterface.hpp>
 
 namespace aide
 {
@@ -72,6 +74,49 @@ namespace aide
         [[nodiscard]] AppearanceManager& appearanceManager() const;
 
         [[nodiscard]] const ApplicationConfig& config() const;
+
+        /**
+         * @brief The Tool Window Manager, through which Tool Windows are
+         * registered. Refuses every registration unless
+         * ApplicationConfig::Feature::ToolWindows is on.
+         */
+        [[nodiscard]] ToolWindowManagerInterface& toolWindowManager() const;
+
+        /**
+         * @brief Registers aIDE's built-in Notifications Tool Window, which
+         * shows the notification log: the Notification view that
+         * mainWindow()->notificationLogView() returns.
+         *
+         * Its Tool Window ID is notificationsToolWindowId() and its Help
+         * Topic notificationsToolWindowHelpTopic(). Unless @p options say
+         * otherwise it lives at Right, Primary, is initially hidden and has
+         * no shortcut. Its content is destroyed when it is unregistered;
+         * enabling it again then creates a new Notification view, which
+         * notificationLogView() returns from then on.
+         *
+         * @return false, registering nothing, when Tool Windows are off
+         *         (ApplicationConfig::Feature::ToolWindows) or it is already
+         *         registered.
+         */
+        bool enableNotificationsToolWindow(
+            const BuiltInToolWindowOptions& options = {}) const;
+
+        /**
+         * @brief Registers aIDE's built-in Log Tool Window, which shows the
+         * records of core::LoggerFactory::logSink(): those buffered since
+         * startup, then new ones as they are logged, with a level filter and
+         * auto-scroll.
+         *
+         * Its Tool Window ID is logToolWindowId() and its Help Topic
+         * logToolWindowHelpTopic(). Unless @p options say otherwise it lives
+         * at Bottom, Primary, is initially hidden and has no shortcut.
+         *
+         * @return false, registering nothing, when Tool Windows are off
+         *         (ApplicationConfig::Feature::ToolWindows) or it is already
+         *         registered.
+         */
+        bool enableLogToolWindow(
+            const BuiltInToolWindowOptions& options = {}) const;
 
         /**
          * @brief Opens the Help Page of a Help Topic in the browser.

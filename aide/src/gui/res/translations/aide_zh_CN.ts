@@ -119,6 +119,11 @@
         <comment>MainWindow</comment>
         <translation>视图(&amp;V)</translation>
     </message>
+    <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation>窗口(&amp;W)</translation>
+    </message>
 </context>
 <context>
     <name>SearchFilterWidget</name>
@@ -277,9 +282,253 @@
         <source>Appearance</source>
         <translation>外观</translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>工具窗口</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>显示工具窗口栏</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>显示工具窗口名称</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>左侧并排布局</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>右侧并排布局</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>宽屏工具窗口布局</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>记住每个工具窗口的大小</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation>隐藏活动工具窗口</translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation>隐藏侧边工具窗口</translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation>隐藏底部工具窗口</translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation>隐藏所有窗口</translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation>跳转到上一个工具窗口</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>视图模式</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>移动到</translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>最大化工具窗口</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>调整大小</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>停靠固定</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>停靠取消固定</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>浮动</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>左侧顶部</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>左侧底部</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>右侧顶部</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>右侧底部</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>底部左侧</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>底部右侧</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>向左拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>向右拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>向上拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>向下拉伸</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::DockingToolWindowView</name>
+    <message>
+        <source>Hide</source>
+        <translation>隐藏</translation>
+    </message>
+    <message>
+        <source>Hide (%1)</source>
+        <translation>隐藏 (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>更多工具窗口</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>没有隐藏的工具窗口</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
+    <message>
+        <source>Options</source>
+        <translation>选项</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>视图模式</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>移动到</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>调整大小</translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation>从侧边栏移除</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogRecordModel</name>
+    <message>
+        <source>Time</source>
+        <translation>时间</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>级别</translation>
+    </message>
+    <message>
+        <source>Logger</source>
+        <translation>记录器</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>消息</translation>
+    </message>
+    <message>
+        <source>Trace</source>
+        <translation>跟踪</translation>
+    </message>
+    <message>
+        <source>Debug</source>
+        <translation>调试</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>信息</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>警告</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation>严重</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogToolWindow</name>
+    <message>
+        <source>Log</source>
+        <translation>日志</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogView</name>
+    <message>
+        <source>&amp;Level:</source>
+        <translation>级别(&amp;L):</translation>
+    </message>
+    <message>
+        <source>&amp;Auto-scroll</source>
+        <translation>自动滚动(&amp;A)</translation>
+    </message>
+    <message>
+        <source>Scroll to each new record as it arrives</source>
+        <translation>新记录到达时滚动到该记录</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
+    <message>
+        <source>Layouts</source>
+        <translation>布局</translation>
+    </message>
     <message>
         <source>Settings</source>
         <translation>设置</translation>
@@ -348,6 +597,14 @@
         <source>Report Bug in aIDE</source>
         <translation>在 aIDE 中报告错误</translation>
     </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation>活动工具窗口</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>工具窗口</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::NotificationsSettingsPage</name>
@@ -385,6 +642,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationBalloon</name>
     <message>
         <source>Close</source>
@@ -411,6 +675,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>昨天 %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>将当前布局另存为新布局…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>将当前布局另存为新布局</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>重命名布局</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>请输入布局名称。</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>已存在同名布局。</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>没有已保存的布局</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>布局名称：</translation>
     </message>
 </context>
 </TS>

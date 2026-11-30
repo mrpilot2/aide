@@ -2,6 +2,7 @@
 #define AIDE_LOGGER_HPP
 
 #include <memory>
+#include <vector>
 
 #include <aide/logger/log_helper_macros.hpp>
 #include <aide/loggerinterface.hpp>
@@ -51,6 +52,10 @@ namespace aide
         explicit Logger(const LoggerName& loggerName);
         explicit Logger(const FileName& logFileName,
                         const LoggerName& loggerName);
+        // additionalSinks are attached to both spdlog loggers (the
+        // interface one and the macro one) next to the console/file sinks.
+        Logger(const FileName& logFileName, const LoggerName& loggerName,
+               const std::vector<spdlog::sink_ptr>& additionalSinks);
 
         void flush() override;
 
@@ -73,7 +78,8 @@ namespace aide
             const std::shared_ptr<spdlog::logger>& logger);
 
         static std::vector<spdlog::sink_ptr> createSinks(
-            std::string logFileName);
+            std::string logFileName,
+            const std::vector<spdlog::sink_ptr>& additionalSinks);
 
         std::shared_ptr<spdlog::logger> m_logger;
         std::shared_ptr<spdlog::logger> m_macroLogger;

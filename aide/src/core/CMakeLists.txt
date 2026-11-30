@@ -23,6 +23,7 @@ target_sources(
     helptopicid.cpp
     hierarchicalid.cpp
     loggerfactory.cpp
+    qtlogsink.cpp
     mainwindowgeometryandstate.cpp
     mainwindowinterface.cpp
     menucontainer.cpp
@@ -36,6 +37,17 @@ target_sources(
     settingsinterface.cpp
     showhelpusecase.cpp
     showloginfilemanagerusecase.cpp
+    toolwindows/builtintoolwindows.cpp
+    toolwindows/toolwindowappearance.cpp
+    toolwindows/toolwindowarrangement.cpp
+    toolwindows/toolwindowcommands.cpp
+    toolwindows/toolwindowdescriptor.cpp
+    toolwindows/toolwindowlabels.cpp
+    toolwindows/toolwindowlayoutcommands.cpp
+    toolwindows/toolwindowlayouts.cpp
+    toolwindows/toolwindowmanager.cpp
+    toolwindows/toolwindowmanagerinterface.cpp
+    toolwindows/toolwindowmodel.cpp
     widgethelptopic.cpp
     settings/settingsdialogchangepagecontroller.cpp
     settings/settingsdialoggeometryandstate.cpp
@@ -77,10 +89,12 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/aidesettingsprovider.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearancemanager.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/applicationconfig.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/builtintoolwindows.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/colorscheme.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/githubrepository.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/helptopicid.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/hierarchicalid.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/qtlogsink.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/mainwindowinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menucontainerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notification.hpp
@@ -93,6 +107,8 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationtype.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/theme.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowdescriptor.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowmanagerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/urllauncherinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/widgethelptopic.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settings/settingspage.hpp
@@ -115,6 +131,10 @@ target_link_libraries(
     $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_options>:aide_options>>
     $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_warnings>:aide_warnings>>
 )
+
+if(AIDE_ENABLE_TOOL_WINDOWS)
+  target_compile_definitions(AideCore PRIVATE AIDE_HAS_TOOL_WINDOWS)
+endif()
 
 if(WIN32)
   target_compile_definitions(

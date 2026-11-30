@@ -67,6 +67,15 @@ namespace aide
             std::string description,
             const std::vector<QKeySequence>& defaultKeySequences) = 0;
 
+        /**
+         * @brief Removes the action registered under @p uniqueId; does
+         * nothing if there is none.
+         *
+         * The QAction itself is left alone. A shortcut the user set in the
+         * Keymap stays stored, so registering the ID again restores it.
+         */
+        virtual void unregisterAction(const HierarchicalId& uniqueId) = 0;
+
         virtual void modifyShortcutsForAction(
             HierarchicalId id, const QList<QKeySequence>& shortcuts) = 0;
 

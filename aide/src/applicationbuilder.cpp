@@ -5,6 +5,8 @@
 #include <settings/keymap/keymappage.hpp>
 
 #include "core/urllauncherresolver.hpp"
+#include "gui/logtoolwindow.hpp"
+#include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"
 #include "gui/settings/notifications/notificationssettingspage.hpp"
 #include "logger/loggerfactory.hpp"
@@ -36,8 +38,19 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     , m_settingsDialog(std::make_shared<SettingsDialog>(m_mainWindow.get()))
     , m_applicationClose(m_mainWindow,
                          *(AideSettingsProvider::versionableSettings()))
+    , m_toolWindowManager(
+          m_actionRegistry, m_logger, m_mainWindow->toolWindowView(),
+          *(AideSettingsProvider::unversionableSettings()), m_showHelpUseCase)
     , m_mainWindowGeometryAndState(
-          m_mainWindow, *(AideSettingsProvider::unversionableSettings()))
+          m_mainWindow, *(AideSettingsProvider::unversionableSettings()),
+          &m_toolWindowManager)
+    , m_toolWindowAppearance{m_mainWindow->toolWindowView() == nullptr
+                                 ? nullptr
+                                 : std::make_unique<
+                                       core::ToolWindowAppearanceSettings>(
+                                       *m_mainWindow->toolWindowView(),
+                                       *(AideSettingsProvider::
+                                             versionableSettings()))}
     , m_showSettingsDialog(m_settingsDialog, m_settingsPageRegistry,
                            *(AideSettingsProvider::unversionableSettings()),
                            m_logger, &m_showHelpUseCase, m_actionRegistry)
@@ -54,9 +67,21 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
           m_keyMapPage->getTreeModel(), m_keyMapPage->keyMapWidget()))
 {
     m_mainWindow->setMainWindowController(m_mainController, m_actionRegistry);
+    // After setMainWindowController(), which creates the Window menu.
+    if (auto* view = m_mainWindow->toolWindowView(); view != nullptr) {
+        m_toolWindowCommands = std::make_unique<core::ToolWindowCommands>(
+            m_actionRegistry, m_toolWindowManager, *view);
+        m_layoutNameDialog = std::make_unique<gui::ToolWindowLayoutNameDialog>(
+            m_mainWindow.get());
+        m_toolWindowLayoutCommands =
+            std::make_unique<core::ToolWindowLayoutCommands>(
+                m_actionRegistry, m_toolWindowManager, *m_layoutNameDialog);
+    }
     m_mainWindow->createNotificationLogView(
         *m_notificationManager, *(AideSettingsProvider::versionableSettings()));
     m_settingsDialog->setController(m_settingsDialogController);
+    m_showHelpUseCase.addHelpTopicSource(
+        [this] { return m_toolWindowManager.helpTopics(); });
 
     m_mainWindowGeometryAndState.restoreGeometryAndState();
 
@@ -66,8 +91,8 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
         widget->setController(m_keymapPageController);
     }
 
-    m_settingsPageRegistry.addPage(
-        std::make_shared<gui::AppearancePage>(m_appearanceManager));
+    m_settingsPageRegistry.addPage(std::make_shared<gui::AppearancePage>(
+        m_appearanceManager, m_toolWindowAppearance.get()));
     m_settingsPageRegistry.addPage(m_keyMapPage);
     m_settingsPageRegistry.addPage(
         std::make_shared<gui::NotificationsSettingsPage>(
@@ -99,6 +124,25 @@ aide::AppearanceManager& ApplicationBuilder::appearanceManager()
 const aide::core::ShowHelpUseCase& ApplicationBuilder::showHelpUseCase() const
 {
     return m_showHelpUseCase;
+}
+
+aide::ToolWindowManagerInterface& ApplicationBuilder::toolWindowManager()
+{
+    return m_toolWindowManager;
+}
+
+bool ApplicationBuilder::enableNotificationsToolWindow(
+    const BuiltInToolWindowOptions& options)
+{
+    return gui::enableNotificationsToolWindow(
+        m_toolWindowManager, *m_mainWindow, *m_notificationManager,
+        *(AideSettingsProvider::versionableSettings()), options);
+}
+
+bool ApplicationBuilder::enableLogToolWindow(
+    const BuiltInToolWindowOptions& options)
+{
+    return gui::enableLogToolWindow(m_toolWindowManager, options);
 }
 
 const aide::ApplicationConfig& ApplicationBuilder::config() const

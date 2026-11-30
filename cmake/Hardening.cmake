@@ -17,11 +17,14 @@ macro(aide_enable_hardening target global ubsan_minimal_runtime)
     set(NEW_CXX_DEFINITIONS "${NEW_CXX_DEFINITIONS} -D_GLIBCXX_ASSERTIONS")
     message(STATUS "*** GLIBC++ Assertions (vector[], string[], ...) enabled")
 
-    set(
-      NEW_COMPILE_OPTIONS
-      "${NEW_COMPILE_OPTIONS} -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3"
+    # _FORTIFY_SOURCE needs optimization: at -O0 glibc's features.h emits a
+    # #warning, which -Werror and clang-tidy turn into an error. Applied below
+    # for optimized configurations only.
+    set(NEW_FORTIFY_OPTIONS -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3)
+    message(
+      STATUS
+      "*** g++/clang _FORTIFY_SOURCE=3 enabled (optimized configurations only)"
     )
-    message(STATUS "*** g++/clang _FORTIFY_SOURCE=3 enabled")
 
     # check_cxx_compiler_flag(-fpie PIE) if(PIE) set(NEW_COMPILE_OPTIONS
     # ${NEW_COMPILE_OPTIONS} -fpie) set(NEW_LINK_OPTIONS ${NEW_LINK_OPTIONS}
@@ -123,8 +126,24 @@ macro(aide_enable_hardening target global ubsan_minimal_runtime)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${NEW_COMPILE_OPTIONS}")
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${NEW_LINK_OPTIONS}")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${NEW_CXX_DEFINITIONS}")
+    if(NEW_FORTIFY_OPTIONS)
+      list(JOIN NEW_FORTIFY_OPTIONS " " _aide_fortify_flags)
+      foreach(_aide_config RELEASE RELWITHDEBINFO MINSIZEREL)
+        set(
+          CMAKE_CXX_FLAGS_${_aide_config}
+          "${CMAKE_CXX_FLAGS_${_aide_config}} ${_aide_fortify_flags}"
+        )
+      endforeach()
+    endif()
   else()
     target_compile_options(${target} INTERFACE ${NEW_COMPILE_OPTIONS})
+    foreach(_aide_fortify_flag IN LISTS NEW_FORTIFY_OPTIONS)
+      target_compile_options(
+        ${target}
+        INTERFACE
+          $<$<CONFIG:Release,RelWithDebInfo,MinSizeRel>:${_aide_fortify_flag}>
+      )
+    endforeach()
     target_link_options(${target} INTERFACE ${NEW_LINK_OPTIONS})
     target_compile_definitions(${target} INTERFACE ${NEW_CXX_DEFINITIONS})
   endif()

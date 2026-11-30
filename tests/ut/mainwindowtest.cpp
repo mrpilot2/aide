@@ -376,9 +376,8 @@ TEST_CASE(
     const auto* menuHelp = menuHelpContainer.value()->menu();
     const auto actions   = menuHelp->actions();
 
-    const auto separatorCount =
-        std::count_if(actions.cbegin(), actions.cend(),
-                      [](const auto* action) { return action->isSeparator(); });
+    const auto separatorCount = std::ranges::count_if(
+        actions, [](const auto* action) { return action->isSeparator(); });
 
     REQUIRE(separatorCount == 1);
 }

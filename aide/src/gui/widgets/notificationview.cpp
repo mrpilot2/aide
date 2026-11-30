@@ -28,8 +28,9 @@ NotificationView::NotificationView(NotificationManagerInterface& manager,
                                    SettingsInterface& settings, QWidget* parent)
     : QWidget(parent)
     , m_manager(manager)
+    , m_header(new QWidget(this))
     , m_body(new QWidget(this))
-    , m_collapseButton(new QToolButton(this))
+    , m_collapseButton(new QToolButton(m_header))
     , m_listView(new QListView(m_body))
     , m_emptyLabel(new QLabel(tr("No notifications yet"), m_body))
     , m_model(new NotificationLogModel(manager, this))
@@ -39,19 +40,22 @@ NotificationView::NotificationView(NotificationManagerInterface& manager,
     rootLayout->setContentsMargins(0, 0, 0, 0);
     rootLayout->setSpacing(0);
 
-    auto* headerLayout = new QHBoxLayout;
-    auto* titleLabel   = new QLabel(tr("Notifications"), this);
-    QFont titleFont    = titleLabel->font();
+    m_header->setObjectName(QStringLiteral("aide_notificationViewHeader"));
+    auto* headerLayout = new QHBoxLayout(m_header);
+    headerLayout->setContentsMargins(0, 0, 0, 0);
+    auto* titleLabel = new QLabel(tr("Notifications"), m_header);
+    QFont titleFont  = titleLabel->font();
     titleFont.setBold(true);
     titleLabel->setFont(titleFont);
 
-    auto* overflowButton = new QToolButton(this);
+    auto* overflowButton = new QToolButton(m_header);
     overflowButton->setText(QStringLiteral("⋮"));
     overflowButton->setAutoRaise(true);
     overflowButton->setPopupMode(QToolButton::InstantPopup);
     auto* overflowMenu = new QMenu(overflowButton);
-    connect(overflowMenu->addAction(tr("Notification Settings…")),
-            &QAction::triggered, this, &NotificationView::settingsRequested);
+    m_settingsAction   = overflowMenu->addAction(tr("Notification Settings…"));
+    connect(m_settingsAction, &QAction::triggered, this,
+            &NotificationView::settingsRequested);
     overflowButton->setMenu(overflowMenu);
 
     m_collapseButton->setText(QStringLiteral("—"));
@@ -63,7 +67,7 @@ NotificationView::NotificationView(NotificationManagerInterface& manager,
     headerLayout->addStretch(1);
     headerLayout->addWidget(overflowButton);
     headerLayout->addWidget(m_collapseButton);
-    rootLayout->addLayout(headerLayout);
+    rootLayout->addWidget(m_header);
     rootLayout->addWidget(m_body);
 
     auto* bodyLayout = new QVBoxLayout(m_body);
@@ -120,6 +124,18 @@ void NotificationView::updateEmptyState()
     const bool empty = m_model->rowCount() == 0;
     m_listView->setVisible(!empty);
     m_emptyLabel->setVisible(empty);
+}
+
+void NotificationView::setHeaderVisible(bool visible)
+{
+    m_header->setVisible(visible);
+    // Without the header nothing can expand a collapsed body again.
+    if (!visible) { m_body->setVisible(true); }
+}
+
+QAction* NotificationView::settingsAction() const
+{
+    return m_settingsAction;
 }
 
 void NotificationView::toggleCollapsed()

@@ -119,6 +119,11 @@
         <comment>MainWindow</comment>
         <translation>&amp;दृश्य</translation>
     </message>
+    <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation>&amp;विंडो</translation>
+    </message>
 </context>
 <context>
     <name>SearchFilterWidget</name>
@@ -277,9 +282,253 @@
         <source>Appearance</source>
         <translation>रूप</translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>टूल विंडो</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>टूल विंडो बार दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>टूल विंडो के नाम दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>बाईं ओर साथ-साथ लेआउट</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>दाईं ओर साथ-साथ लेआउट</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>वाइडस्क्रीन टूल विंडो लेआउट</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>हर टूल विंडो का आकार याद रखें</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation>सक्रिय टूल विंडो छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation>किनारे की टूल विंडो छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation>नीचे की टूल विंडो छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation>सभी विंडो छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation>पिछली टूल विंडो पर जाएँ</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>व्यू मोड</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>यहाँ ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>टूल विंडो को अधिकतम करें</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>आकार बदलें</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>डॉक पिन किया हुआ</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>डॉक अनपिन किया हुआ</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>फ़्लोट</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>विंडो</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>बाएँ ऊपर</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>बाएँ नीचे</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>दाएँ ऊपर</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>दाएँ नीचे</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>नीचे बाएँ</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>नीचे दाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>बाईं ओर फैलाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>दाईं ओर फैलाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>ऊपर की ओर फैलाएँ</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>नीचे की ओर फैलाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::DockingToolWindowView</name>
+    <message>
+        <source>Hide</source>
+        <translation>छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hide (%1)</source>
+        <translation>छिपाएँ (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>और टूल विंडो</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>कोई छिपी हुई टूल विंडो नहीं</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
+    <message>
+        <source>Options</source>
+        <translation>विकल्प</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>व्यू मोड</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>यहाँ ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>आकार बदलें</translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation>साइडबार से हटाएँ</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>सहायता</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogRecordModel</name>
+    <message>
+        <source>Time</source>
+        <translation>समय</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>स्तर</translation>
+    </message>
+    <message>
+        <source>Logger</source>
+        <translation>लॉगर</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>संदेश</translation>
+    </message>
+    <message>
+        <source>Trace</source>
+        <translation>ट्रेस</translation>
+    </message>
+    <message>
+        <source>Debug</source>
+        <translation>डीबग</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>जानकारी</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>चेतावनी</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>त्रुटि</translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation>गंभीर</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogToolWindow</name>
+    <message>
+        <source>Log</source>
+        <translation>लॉग</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogView</name>
+    <message>
+        <source>&amp;Level:</source>
+        <translation>&amp;स्तर:</translation>
+    </message>
+    <message>
+        <source>&amp;Auto-scroll</source>
+        <translation>&amp;स्वतः स्क्रॉल</translation>
+    </message>
+    <message>
+        <source>Scroll to each new record as it arrives</source>
+        <translation>हर नए रिकॉर्ड के आने पर उस तक स्क्रॉल करें</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
+    <message>
+        <source>Layouts</source>
+        <translation>लेआउट</translation>
+    </message>
     <message>
         <source>Settings</source>
         <translation>सेटिंग्स</translation>
@@ -348,6 +597,14 @@
         <source>Report Bug in aIDE</source>
         <translation>aIDE में बग की रिपोर्ट करें</translation>
     </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation>सक्रिय टूल विंडो</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>टूल विंडो</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::NotificationsSettingsPage</name>
@@ -385,6 +642,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation>सूचनाएं</translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationBalloon</name>
     <message>
         <source>Close</source>
@@ -411,6 +675,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>कल %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>कस्टम</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>वर्तमान लेआउट को नए के रूप में सहेजें…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>वर्तमान लेआउट को नए के रूप में सहेजें</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>लेआउट का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>लेआउट के लिए एक नाम दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>इस नाम का लेआउट पहले से मौजूद है।</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>कोई सहेजा गया लेआउट नहीं</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>हटाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>लेआउट का नाम:</translation>
     </message>
 </context>
 </TS>

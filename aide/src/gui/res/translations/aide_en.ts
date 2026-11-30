@@ -115,6 +115,11 @@
         <translation></translation>
     </message>
     <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation></translation>
+    </message>
+    <message>
         <source>Keymap</source>
         <comment>KeymapPage</comment>
         <translation></translation>
@@ -277,9 +282,253 @@
         <source>Appearance</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
+        <source>Dock Pinned</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::DockingToolWindowView</name>
+    <message>
+        <source>Hide</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Hide (%1)</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
+    <message>
+        <source>Options</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogRecordModel</name>
+    <message>
+        <source>Time</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Logger</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Trace</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Debug</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogToolWindow</name>
+    <message>
+        <source>Log</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogView</name>
+    <message>
+        <source>&amp;Level:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>&amp;Auto-scroll</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Scroll to each new record as it arrives</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
+    <message>
+        <source>Layouts</source>
+        <translation></translation>
+    </message>
     <message>
         <source>Quit</source>
         <translation></translation>
@@ -348,6 +597,14 @@
         <source>Report Bug in aIDE</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::NotificationsSettingsPage</name>
@@ -385,6 +642,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationLogItemDelegate</name>
     <message>
         <source>More ▾</source>
@@ -403,6 +667,56 @@
     <name>aide::widgets::NotificationTimestampFormatter</name>
     <message>
         <source>Yesterday %1</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
         <translation></translation>
     </message>
 </context>

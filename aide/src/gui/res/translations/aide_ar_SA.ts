@@ -119,6 +119,11 @@
         <comment>MainWindow</comment>
         <translation>&amp;عرض</translation>
     </message>
+    <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation>&amp;نافذة</translation>
+    </message>
 </context>
 <context>
     <name>SearchFilterWidget</name>
@@ -277,9 +282,253 @@
         <source>Appearance</source>
         <translation>المظهر</translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>نوافذ الأدوات</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>إظهار أشرطة نوافذ الأدوات</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>إظهار أسماء نوافذ الأدوات</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>تخطيط جنبًا إلى جنب على اليسار</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>تخطيط جنبًا إلى جنب على اليمين</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>تخطيط نوافذ الأدوات للشاشة العريضة</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>تذكر حجم كل نافذة أدوات</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation>إخفاء نافذة الأدوات النشطة</translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation>إخفاء نوافذ الأدوات الجانبية</translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation>إخفاء نوافذ الأدوات السفلية</translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation>إخفاء كل النوافذ</translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation>الانتقال إلى آخر نافذة أدوات</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>وضع العرض</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>نقل إلى</translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>تكبير نافذة الأدوات</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>تغيير الحجم</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>مثبتة في الرصيف</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>غير مثبتة في الرصيف</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>عائمة</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>نافذة</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>اليسار أعلى</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>اليسار أسفل</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>اليمين أعلى</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>اليمين أسفل</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>الأسفل يسار</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>الأسفل يمين</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>تمديد إلى اليسار</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>تمديد إلى اليمين</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>تمديد إلى الأعلى</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>تمديد إلى الأسفل</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::DockingToolWindowView</name>
+    <message>
+        <source>Hide</source>
+        <translation>إخفاء</translation>
+    </message>
+    <message>
+        <source>Hide (%1)</source>
+        <translation>إخفاء (%1)</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>المزيد من نوافذ الأدوات</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>لا توجد نوافذ أدوات مخفية</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
+    <message>
+        <source>Options</source>
+        <translation>خيارات</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>وضع العرض</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>نقل إلى</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>تغيير الحجم</translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation>إزالة من الشريط الجانبي</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>مساعدة</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogRecordModel</name>
+    <message>
+        <source>Time</source>
+        <translation>الوقت</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>المستوى</translation>
+    </message>
+    <message>
+        <source>Logger</source>
+        <translation>المسجِّل</translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation>الرسالة</translation>
+    </message>
+    <message>
+        <source>Trace</source>
+        <translation>تتبع</translation>
+    </message>
+    <message>
+        <source>Debug</source>
+        <translation>تصحيح</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>معلومات</translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation>تحذير</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>خطأ</translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation>حرج</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogToolWindow</name>
+    <message>
+        <source>Log</source>
+        <translation>السجل</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogView</name>
+    <message>
+        <source>&amp;Level:</source>
+        <translation>&amp;المستوى:</translation>
+    </message>
+    <message>
+        <source>&amp;Auto-scroll</source>
+        <translation>تمرير &amp;تلقائي</translation>
+    </message>
+    <message>
+        <source>Scroll to each new record as it arrives</source>
+        <translation>التمرير إلى كل سجل جديد عند وصوله</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
+    <message>
+        <source>Layouts</source>
+        <translation>التخطيطات</translation>
+    </message>
     <message>
         <source>Settings</source>
         <translation>الإعدادات</translation>
@@ -348,6 +597,14 @@
         <source>Report Bug in aIDE</source>
         <translation>الإبلاغ عن خلل في aIDE</translation>
     </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation>نافذة الأدوات النشطة</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>نوافذ الأدوات</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::NotificationsSettingsPage</name>
@@ -385,6 +642,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation>الإشعارات</translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationBalloon</name>
     <message>
         <source>Close</source>
@@ -411,6 +675,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>أمس %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>افتراضي</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>حفظ التخطيط الحالي كتخطيط جديد…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>حفظ التخطيط الحالي كتخطيط جديد</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>إعادة تسمية التخطيط</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>أدخل اسمًا للتخطيط.</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>يوجد تخطيط بهذا الاسم بالفعل.</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>لا توجد تخطيطات محفوظة</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>إعادة تسمية</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>اسم التخطيط:</translation>
     </message>
 </context>
 </TS>
