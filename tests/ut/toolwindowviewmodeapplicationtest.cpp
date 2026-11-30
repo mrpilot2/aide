@@ -25,9 +25,7 @@
 #include <aide/toolwindowmanagerinterface.hpp>
 
 using aide::HierarchicalId;
-using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
-using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
 using ViewMode = aide::ToolWindowViewMode;
 using Feature  = aide::ApplicationConfig::Feature;

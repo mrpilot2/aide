@@ -160,14 +160,15 @@ void ToolWindowCommands::createViewModeCommands(QMenu* menu)
     };
     auto* group = new QActionGroup(this);
     for (const auto& [mode, text, id] : modes) {
-        auto* action = addCommand(viewMode, text, *id, {}, [this, mode] {
+        const ToolWindowViewMode chosen{mode};
+        auto* action = addCommand(viewMode, text, *id, {}, [this, chosen] {
             if (const auto active = m_manager.activeToolWindow()) {
-                m_manager.setViewMode(*active, mode);
+                m_manager.setViewMode(*active, chosen);
             }
         });
         action->setCheckable(true);
         action->setActionGroup(group);
-        m_viewMode.push_back(ViewModeCommand{.mode = mode, .action = action});
+        m_viewMode.push_back(ViewModeCommand{.mode = chosen, .action = action});
     }
     // Without an Active Tool Window no mode is checked.
     group->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
