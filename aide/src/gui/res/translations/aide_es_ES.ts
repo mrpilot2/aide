@@ -119,6 +119,11 @@
         <comment>MainWindow</comment>
         <translation>&amp;Vista</translation>
     </message>
+    <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation>Ve&amp;ntana</translation>
+    </message>
 </context>
 <context>
     <name>SearchFilterWidget</name>
@@ -307,6 +312,57 @@
     </message>
 </context>
 <context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation>Ocultar la ventana de herramientas activa</translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation>Ocultar las ventanas de herramientas laterales</translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation>Ocultar las ventanas de herramientas inferiores</translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation>Ocultar todas las ventanas</translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation>Ir a la última ventana de herramientas</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>Mover a</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>Izquierda arriba</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>Izquierda abajo</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>Derecha arriba</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>Derecha abajo</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>Abajo a la izquierda</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>Abajo a la derecha</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -434,6 +490,14 @@
     <message>
         <source>Report Bug in aIDE</source>
         <translation>Informar de un error en aIDE</translation>
+    </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation>Ventana de herramientas activa</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>Ventanas de herramientas</translation>
     </message>
 </context>
 <context>

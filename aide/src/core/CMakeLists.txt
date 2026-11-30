@@ -40,6 +40,7 @@ target_sources(
     toolwindows/builtintoolwindows.cpp
     toolwindows/toolwindowappearance.cpp
     toolwindows/toolwindowarrangement.cpp
+    toolwindows/toolwindowcommands.cpp
     toolwindows/toolwindowdescriptor.cpp
     toolwindows/toolwindowmanager.cpp
     toolwindows/toolwindowmanagerinterface.cpp

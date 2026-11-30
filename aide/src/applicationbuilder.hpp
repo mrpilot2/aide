@@ -13,6 +13,7 @@
 #include "applicationclose.hpp"
 #include "core/showhelpusecase.hpp"
 #include "core/toolwindows/toolwindowappearance.hpp"
+#include "core/toolwindows/toolwindowcommands.hpp"
 #include "core/toolwindows/toolwindowmanager.hpp"
 #include "gui/mainwindow.hpp"
 #include "gui/mainwindowcontroller.hpp"
@@ -92,6 +93,9 @@ namespace aide
 
         // Before m_mainWindowGeometryAndState, which saves its arrangement.
         aide::core::ToolWindowManager m_toolWindowManager;
+
+        // The Window menu's commands; only with Tool Windows on.
+        std::unique_ptr<aide::core::ToolWindowCommands> m_toolWindowCommands;
 
         aide::core::MainWindowGeometryAndState m_mainWindowGeometryAndState;
 
