@@ -461,6 +461,35 @@ TEST_CASE("A Tool Window removed from its bar stays removed after a restart",
             ->isVisible());
 }
 
+TEST_CASE("A Tool Window's View Mode survives a restart", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    using ViewMode = aide::ToolWindowViewMode;
+    const auto mode =
+        GENERATE(ViewMode::DockUnpinned, ViewMode::Float, ViewMode::Window);
+    const StoredSettingsGuard guard;
+    {
+        const Run first;
+        first.manager().registerToolWindow(project().setInitiallyVisible(true),
+                                           new QLabel("project"));
+        first.manager().registerToolWindow(structure(),
+                                           new QLabel("structure"));
+        first.showMainWindow();
+        first.manager().setViewMode(PROJECT, mode);
+        first.exit();
+    }
+
+    const Run second;
+    second.showMainWindow();
+    second.manager().registerToolWindow(project(), new QLabel("project"));
+    second.manager().registerToolWindow(structure(), new QLabel("structure"));
+
+    REQUIRE(second.manager().viewMode(PROJECT) == mode);
+    REQUIRE(second.manager().viewMode(STRUCTURE) == ViewMode::DockPinned);
+}
+
 TEST_CASE("Unusable stored data starts with the Default arrangement",
           "[Application]")
 {
