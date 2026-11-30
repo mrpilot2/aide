@@ -306,6 +306,26 @@
         <translation>Ir a la última ventana de herramientas</translation>
     </message>
     <message>
+        <source>View Mode</source>
+        <translation>Modo de vista</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>Acoplada fijada</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>Acoplada sin fijar</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>Flotante</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Ventana</translation>
+    </message>
+    <message>
         <source>Move To</source>
         <translation>Mover a</translation>
     </message>
@@ -347,6 +367,26 @@
     <message>
         <source>Options</source>
         <translation>Opciones</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>Modo de vista</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>Acoplada fijada</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>Acoplada sin fijar</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>Flotante</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Ventana</translation>
     </message>
     <message>
         <source>Move To</source>

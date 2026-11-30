@@ -306,6 +306,26 @@
         <translation>跳转到上一个工具窗口</translation>
     </message>
     <message>
+        <source>View Mode</source>
+        <translation>视图模式</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>停靠固定</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>停靠取消固定</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>浮动</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>窗口</translation>
+    </message>
+    <message>
         <source>Move To</source>
         <translation>移动到</translation>
     </message>
@@ -347,6 +367,26 @@
     <message>
         <source>Options</source>
         <translation>选项</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>视图模式</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>停靠固定</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>停靠取消固定</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>浮动</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>窗口</translation>
     </message>
     <message>
         <source>Move To</source>

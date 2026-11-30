@@ -40,6 +40,16 @@ namespace aide::constants
             WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Hide All Windows")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_JUMP_TO_LAST{
             WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Jump to Last Tool Window")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_VIEW_MODE{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("View Mode")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_PINNED{
+            ACTIVE_TOOL_WINDOW_VIEW_MODE.addLevel("Dock Pinned")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_UNPINNED{
+            ACTIVE_TOOL_WINDOW_VIEW_MODE.addLevel("Dock Unpinned")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_VIEW_MODE_FLOAT{
+            ACTIVE_TOOL_WINDOW_VIEW_MODE.addLevel("Float")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_VIEW_MODE_WINDOW{
+            ACTIVE_TOOL_WINDOW_VIEW_MODE.addLevel("Window")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO{
             WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Move To")};
         const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP{

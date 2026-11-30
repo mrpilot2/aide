@@ -258,7 +258,7 @@ TEST_CASE("The Window menu offers Active Tool Window and Tool Windows",
     REQUIRE(entries(*active) ==
             QStringList{"Hide Active Tool Window", "Hide Side Tool Windows",
                         "Hide Bottom Tool Windows", "Hide All Windows",
-                        "Jump to Last Tool Window", "Move To"});
+                        "Jump to Last Tool Window", "View Mode", "Move To"});
     REQUIRE(entries(*moveTo) == QStringList{"Left Top", "Left Bottom",
                                             "Right Top", "Right Bottom",
                                             "Bottom Left", "Bottom Right"});

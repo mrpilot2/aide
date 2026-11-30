@@ -6,6 +6,7 @@
 #include <utility>
 
 #include <QAction>
+#include <QActionGroup>
 #include <QMenu>
 
 #include <aide/aideconstants.hpp>
@@ -16,6 +17,7 @@
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowSplit;
+using aide::ToolWindowViewMode;
 using aide::constants::CONSTANTS;
 using aide::core::ToolWindowCommands;
 using aide::core::ToolWindowPlace;
@@ -68,6 +70,8 @@ ToolWindowCommands::ToolWindowCommands(
             &ToolWindowCommands::updateEnabledState);
     connect(&m_manager, &ToolWindowManagerInterface::toolWindowMoved, this,
             &ToolWindowCommands::updateEnabledState);
+    connect(&m_manager, &ToolWindowManagerInterface::toolWindowViewModeChanged,
+            this, &ToolWindowCommands::updateEnabledState);
 
     m_view.setHideActiveToolWindowAction(m_hideActive);
     updateEnabledState();
@@ -115,7 +119,43 @@ void ToolWindowCommands::createActiveToolWindowCommands(QMenu* menu)
                               ids.ACTIVE_TOOL_WINDOW_JUMP_TO_LAST,
                               {QKeySequence(Qt::Key_F12)},
                               [this] { jumpToLastToolWindow(); });
+    createViewModeCommands(menu);
     createMoveToCommands(menu);
+}
+
+void ToolWindowCommands::createViewModeCommands(QMenu* menu)
+{
+    const auto& ids = CONSTANTS();
+    auto* viewMode =
+        m_actionRegistry->createMenu(ids.ACTIVE_TOOL_WINDOW_VIEW_MODE, menu)
+            ->menu();
+    viewMode->setTitle(tr("View Mode"));
+    menu->addMenu(viewMode);
+
+    // The order of the options menu's View Mode.
+    const std::array modes{
+        std::tuple{ToolWindowViewMode::DockPinned, tr("Dock Pinned"),
+                   &ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_PINNED},
+        std::tuple{ToolWindowViewMode::DockUnpinned, tr("Dock Unpinned"),
+                   &ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_UNPINNED},
+        std::tuple{ToolWindowViewMode::Float, tr("Float"),
+                   &ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_FLOAT},
+        std::tuple{ToolWindowViewMode::Window, tr("Window"),
+                   &ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_WINDOW},
+    };
+    auto* group = new QActionGroup(this);
+    for (const auto& [mode, text, id] : modes) {
+        auto* action = addCommand(viewMode, text, *id, {}, [this, mode] {
+            if (const auto active = m_manager.activeToolWindow()) {
+                m_manager.setViewMode(*active, mode);
+            }
+        });
+        action->setCheckable(true);
+        action->setActionGroup(group);
+        m_viewMode.push_back(ViewModeCommand{.mode = mode, .action = action});
+    }
+    // Without an Active Tool Window no mode is checked.
+    group->setExclusionPolicy(QActionGroup::ExclusionPolicy::ExclusiveOptional);
 }
 
 void ToolWindowCommands::createMoveToCommands(QMenu* menu)
@@ -233,6 +273,13 @@ void ToolWindowCommands::updateEnabledState()
     for (const auto& command : m_moveTo) {
         command.action->setEnabled(place.has_value() &&
                                    *place != command.place);
+    }
+    const auto active = m_manager.activeToolWindow();
+    const auto mode   = active ? m_manager.viewMode(*active)
+                               : std::optional<ToolWindowViewMode>{};
+    for (const auto& command : m_viewMode) {
+        command.action->setEnabled(mode.has_value());
+        command.action->setChecked(mode == command.mode);
     }
 }
 

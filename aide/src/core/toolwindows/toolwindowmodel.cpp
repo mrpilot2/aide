@@ -17,7 +17,8 @@ ToolWindowModel::State ToolWindowModel::add(const std::string& id,
     m_states[id] = State{.place          = initial.place,
                          .visible        = false,
                          .size           = initial.size,
-                         .removedFromBar = initial.removedFromBar};
+                         .removedFromBar = initial.removedFromBar,
+                         .viewMode       = initial.viewMode};
     return initial;
 }
 
@@ -64,6 +65,14 @@ void ToolWindowModel::setRemovedFromBar(const std::string& id, bool removed)
 {
     if (const auto it = m_states.find(id); it != m_states.end()) {
         it->second.removedFromBar = removed;
+    }
+}
+
+void ToolWindowModel::setViewMode(const std::string& id,
+                                  ToolWindowViewMode mode)
+{
+    if (const auto it = m_states.find(id); it != m_states.end()) {
+        it->second.viewMode = mode;
     }
 }
 

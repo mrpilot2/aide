@@ -257,6 +257,7 @@ target_sources(
     toolwindowoptionsapplicationtest.cpp
     toolwindowpersistenceapplicationtest.cpp
     toolwindowsapplicationtest.cpp
+    toolwindowviewmodeapplicationtest.cpp
     toolwindowwindowmenuapplicationtest.cpp
 )
 

@@ -10,6 +10,7 @@
 #include <vector>
 
 #include <QAction>
+#include <QActionGroup>
 #include <QApplication>
 #include <QContextMenuEvent>
 #include <QEvent>
@@ -27,6 +28,7 @@ using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
+using aide::ToolWindowViewMode;
 using aide::core::ToolWindowPlace;
 using aide::gui::DockingToolWindowView;
 
@@ -35,6 +37,14 @@ namespace
     constexpr char16_t emDash{u'—'};
     constexpr char16_t verticalEllipsis{u'⋮'};
     constexpr char16_t midlineEllipsis{u'⋯'};
+
+    // View Mode lists the modes in this order.
+    constexpr std::array allViewModes{
+        ToolWindowViewMode::DockPinned,
+        ToolWindowViewMode::DockUnpinned,
+        ToolWindowViewMode::Float,
+        ToolWindowViewMode::Window,
+    };
 
     // Move To lists the places in this order.
     constexpr std::array allPlaces{
@@ -244,10 +254,12 @@ void DockingToolWindowView::addToolWindow(
                 .titleActions        = {},
                 .optionsAction       = {},
                 .helpAction          = {},
+                .viewModeMenu        = {},
                 .moveToMenu          = {},
                 .removeFromBarAction = {},
                 .clientMenu          = {},
-                .helpEnabled         = false};
+                .helpEnabled         = false,
+                .viewMode            = ToolWindowViewMode::DockPinned};
     const auto [it, inserted] =
         m_entries.insert_or_assign(id.name(), std::move(added));
     moveBarButton(it->second,
@@ -321,6 +333,14 @@ void DockingToolWindowView::setToolWindowOnBar(const HierarchicalId& id,
     moveBarButton(*toolWindow, toolWindow->barPlace);
 }
 
+void DockingToolWindowView::setViewMode(const HierarchicalId& id,
+                                        ToolWindowViewMode mode)
+{
+    auto* toolWindow = entry(id);
+    if (toolWindow == nullptr || toolWindow->viewMode == mode) { return; }
+    toolWindow->viewMode = mode;
+}
+
 void DockingToolWindowView::setVisibleState(Entry& entry, bool visible)
 {
     entry.visible = visible;
@@ -390,7 +410,8 @@ void DockingToolWindowView::createOptionsMenu(Entry& entry)
     options->setMenu(menu);
     entry.optionsAction = options;
 
-    entry.moveToMenu = new QMenu(tr("Move To"), dockWidget);
+    entry.viewModeMenu = new QMenu(tr("View Mode"), dockWidget);
+    entry.moveToMenu   = new QMenu(tr("Move To"), dockWidget);
 
     auto* removeFromBar = new QAction(tr("Remove from Sidebar"), dockWidget);
     connect(removeFromBar, &QAction::triggered, this, [this, id = entry.id] {
@@ -422,10 +443,46 @@ void DockingToolWindowView::fillOptionsMenu(const std::string& name)
         menu->addActions(clientActions);
         menu->addSeparator();
     }
+    fillViewModeMenu(entry);
+    menu->addMenu(entry.viewModeMenu);
     fillMoveToMenu(entry);
     menu->addMenu(entry.moveToMenu);
     menu->addAction(entry.removeFromBarAction);
     if (entry.helpEnabled) { menu->addAction(entry.helpAction); }
+}
+
+void DockingToolWindowView::fillViewModeMenu(const Entry& entry)
+{
+    auto* menu = entry.viewModeMenu.data();
+    // clear() deletes the actions and with them their group.
+    menu->clear();
+    auto* group = new QActionGroup(menu);
+    for (const auto mode : allViewModes) {
+        auto* action = menu->addAction(viewModeName(mode));
+        action->setCheckable(true);
+        action->setChecked(entry.viewMode == mode);
+        action->setActionGroup(group);
+        connect(action, &QAction::triggered, this, [this, id = entry.id, mode] {
+            if (m_listener != nullptr) {
+                m_listener->onUserChangesViewMode(id, mode);
+            }
+        });
+    }
+}
+
+QString DockingToolWindowView::viewModeName(ToolWindowViewMode mode)
+{
+    switch (mode) {
+    case ToolWindowViewMode::DockPinned:
+        return tr("Dock Pinned");
+    case ToolWindowViewMode::DockUnpinned:
+        return tr("Dock Unpinned");
+    case ToolWindowViewMode::Float:
+        return tr("Float");
+    case ToolWindowViewMode::Window:
+        return tr("Window");
+    }
+    return {};
 }
 
 void DockingToolWindowView::fillMoveToMenu(const Entry& entry)

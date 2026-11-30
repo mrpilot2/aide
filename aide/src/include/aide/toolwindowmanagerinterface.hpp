@@ -128,6 +128,25 @@ namespace aide
             const HierarchicalId& id) const = 0;
 
         /**
+         * @brief The View Mode of Tool Window @p id; DockPinned unless the
+         * user or setViewMode() changed it. The View Mode is saved with the
+         * arrangement.
+         */
+        [[nodiscard]] virtual std::optional<ToolWindowViewMode> viewMode(
+            const HierarchicalId& id) const = 0;
+
+        /**
+         * @brief Changes the View Mode of Tool Window @p id, as the View Mode
+         * submenus of its options menu and of Window ▸ Active Tool Window do.
+         *
+         * A visible Tool Window is presented the new way at once and keeps
+         * the keyboard focus if it had it; a hidden one stays hidden and
+         * gets the new View Mode the next time it is shown.
+         */
+        virtual void setViewMode(const HierarchicalId& id,
+                                 ToolWindowViewMode mode) = 0;
+
+        /**
          * @brief Moves a Tool Window to the place @p anchor and @p split.
          *
          * A visible Tool Window stays visible and hides the one visible at
@@ -177,6 +196,9 @@ namespace aide
 
         /// A Tool Window's Anchor or Split changed, by the user or from code.
         void toolWindowMoved(const aide::HierarchicalId& id);
+
+        /// A Tool Window's View Mode changed, by the user or from code.
+        void toolWindowViewModeChanged(const aide::HierarchicalId& id);
     };
 } // namespace aide
 
