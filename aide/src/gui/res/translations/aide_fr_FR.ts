@@ -489,6 +489,10 @@
 <context>
     <name>aide::gui::MainWindow</name>
     <message>
+        <source>Layouts</source>
+        <translation>Dispositions</translation>
+    </message>
+    <message>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
@@ -634,6 +638,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>Hier %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>Par défaut</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personnalisées</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>Enregistrer la disposition actuelle comme nouvelle…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>Enregistrer la disposition actuelle comme nouvelle</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>Renommer la disposition</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>Saisissez un nom pour la disposition.</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>Une disposition portant ce nom existe déjà.</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>Aucune disposition enregistrée</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Renommer</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Supprimer</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>Nom de la disposition :</translation>
     </message>
 </context>
 </TS>

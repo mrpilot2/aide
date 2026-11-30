@@ -489,6 +489,10 @@
 <context>
     <name>aide::gui::MainWindow</name>
     <message>
+        <source>Layouts</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Quit</source>
         <translation></translation>
     </message>
@@ -626,6 +630,56 @@
     <name>aide::widgets::NotificationTimestampFormatter</name>
     <message>
         <source>Yesterday %1</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
         <translation></translation>
     </message>
 </context>

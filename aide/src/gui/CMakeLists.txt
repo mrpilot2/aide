@@ -47,6 +47,7 @@ target_sources(
     logview.cpp
     notificationstoolwindow.cpp
     thirdpartylicensesdialog.cpp
+    toolwindowlayoutnamedialog.cpp
     settings/appearancepage.cpp
     settings/changedetector.cpp
     settings/settingsdialog.cpp

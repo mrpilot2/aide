@@ -9,6 +9,8 @@
 #include <aide/toolwindowmanagerinterface.hpp>
 
 #include "showhelpusecase.hpp"
+#include "toolwindowarrangement.hpp"
+#include "toolwindowlayouts.hpp"
 #include "toolwindowmodel.hpp"
 #include "toolwindowview.hpp"
 
@@ -31,7 +33,8 @@ namespace aide::core
      * The working arrangement is read from @p settings on construction and
      * written by saveArrangement(). A Tool Window ID's stored state is
      * applied when that ID is registered, whenever that is, and states of
-     * IDs not registered in a session are kept.
+     * IDs not registered in a session are kept. The saved Tool Window Layouts
+     * are read from and written to @p settings in the same way.
      */
     class ToolWindowManager
         : public ToolWindowManagerInterface
@@ -87,6 +90,15 @@ namespace aide::core
         [[nodiscard]] MenuContainerInterface* optionsMenu(
             const HierarchicalId& id) override;
 
+        [[nodiscard]] QStringList layouts() const override;
+        bool saveLayoutAs(const QString& name) override;
+        bool applyLayout(const QString& name) override;
+        void applyDefaultLayout() override;
+        [[nodiscard]] std::optional<QString> appliedLayout() const override;
+        [[nodiscard]] bool isDefaultLayoutApplied() const override;
+        bool renameLayout(const QString& name, const QString& newName) override;
+        bool deleteLayout(const QString& name) override;
+
         /// The Help Topics of the registered Tool Windows that have one.
         [[nodiscard]] std::vector<HelpTopicId> helpTopics() const;
 
@@ -117,6 +129,18 @@ namespace aide::core
         void setActive(const std::string& name);
         void setRemovedFromBar(const HierarchicalId& id, bool removed);
         void restoreArrangement();
+        void restoreLayouts();
+        void storeLayouts();
+        /// The working arrangement, with the sizes the view has now.
+        [[nodiscard]] ToolWindowArrangement currentArrangement();
+        /// Gives every known Tool Window its state in @p target, or its
+        /// defaults if @p target doesn't know it.
+        void applyArrangement(
+            const std::map<std::string, ToolWindowModel::State>& target);
+        void applyPlacement(const HierarchicalId& id,
+                            const ToolWindowModel::State& state);
+        [[nodiscard]] static ToolWindowModel::State defaultState(
+            const ToolWindowDescriptor& descriptor);
 
         [[nodiscard]] Entry* entry(const HierarchicalId& id);
         [[nodiscard]] const Entry* entry(const HierarchicalId& id) const;
@@ -127,6 +151,7 @@ namespace aide::core
         SettingsInterface& m_settings;
         const ShowHelpUseCase& m_help;
         ToolWindowModel m_model;
+        ToolWindowLayouts m_layouts;
         std::map<std::string, Entry> m_entries;
     };
 } // namespace aide::core
