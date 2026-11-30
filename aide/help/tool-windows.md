@@ -77,6 +77,8 @@ what it does.
 Below the separator you find:
 
 - **Move To**: moves the tool window to another place (see below).
+- **Resize**: makes the tool window wider, narrower, higher or lower (see
+  below).
 - **Remove from Sidebar**: hides the tool window and removes its button from
   the bar (see above).
 - **Help**: opens the help page of the tool window. It appears only when the
@@ -106,6 +108,32 @@ Either way, the tool window stays open at its new place and gets the keyboard
 focus. If another tool window was open in that half, it is hidden, because a
 half shows one tool window at a time.
 
+## Resize a tool window
+
+Drag the edge between a tool window and the main area to change its size. To
+resize it from the keyboard, use the **Resize** submenu, either in the tool
+window's options menu or in **Window**, **Active Tool Window**. Each command
+moves an edge of the tool window a little in the direction it names:
+
+- **Stretch to Left** and **Stretch to Right** move the edge of a tool window
+  at the left or right edge that faces the main area. A tool window at the
+  left edge gets wider with **Stretch to Right**, one at the right edge with
+  **Stretch to Left**. At the bottom edge, they move the edge between the left
+  and the right half.
+- **Stretch to Top** and **Stretch to Bottom** move the upper edge of a tool
+  window at the bottom edge, so **Stretch to Top** makes it higher. At the
+  left and right edges, they move the edge between the upper and the lower
+  half.
+
+A command does nothing when there is no such edge to move, for example
+**Stretch to Top** for a tool window at the left edge whose other half is
+empty.
+
+**Maximize Tool Window** in **Window**, **Active Tool Window** gives the
+active tool window most of the main window. Choose it again to give the tool
+window back the size it had before. Hiding the tool window gives it back that
+size, too.
+
 ## Hide a tool window
 
 Click the hide button at the right end of the tool window's title bar. Its
@@ -128,8 +156,12 @@ working in, or the one you worked in last.
 - **Jump to Last Tool Window**: takes you back into the tool window you worked
   in last, opening it again if it was hidden. Use it to return to a tool
   window after you worked in the main area.
+- **Maximize Tool Window**: gives the active tool window most of the main
+  window, or its previous size back (see above).
 - **Move To**: moves the active tool window to one of the six places, like
   **Move To** in its options menu.
+- **Resize**: resizes the active tool window, like **Resize** in its options
+  menu (see above).
 
 A command is greyed out when it can't do anything, for example **Hide Active
 Tool Window** when no tool window is active, or the current place of the
@@ -145,7 +177,9 @@ which one, and you can assign your own there.
 ## Your arrangement is kept
 
 When you exit, the application saves where each tool window is, whether it
-is open, whether you removed it from its bar and how wide or high it is. The next start restores this
+is open, whether you removed it from its bar and how wide or high it is,
+including a size you gave it with **Resize**. A maximized tool window keeps
+the size it had before you maximized it. The next start restores this
 arrangement. A tool window that disappears and comes back, for example
 because a feature was turned off and on again, returns to its place, even
 after a restart.
