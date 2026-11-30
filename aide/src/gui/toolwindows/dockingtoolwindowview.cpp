@@ -5,7 +5,9 @@
 #include <DockManager.h>
 #include <DockWidget.h>
 #include <DockWidgetTab.h>
+#include <algorithm>
 #include <array>
+#include <vector>
 
 #include <QAction>
 #include <QApplication>
@@ -32,6 +34,7 @@ namespace
 {
     constexpr char16_t emDash{u'—'};
     constexpr char16_t verticalEllipsis{u'⋮'};
+    constexpr char16_t midlineEllipsis{u'⋯'};
 
     // Move To lists the places in this order.
     constexpr std::array allPlaces{
@@ -139,6 +142,48 @@ DockingToolWindowView::DockingToolWindowView(QMainWindow& mainWindow,
 {
     connect(qApp, &QApplication::focusChanged, this,
             [this](QWidget* /*old*/, QWidget* now) { onFocusChanged(now); });
+    createMoreButton();
+}
+
+void DockingToolWindowView::createMoreButton()
+{
+    auto* button = new QToolButton;
+    button->setObjectName("aide_moreToolWindows");
+    button->setAutoRaise(true);
+    button->setFocusPolicy(Qt::NoFocus);
+    button->setText(QString{midlineEllipsis});
+    button->setToolTip(tr("More Tool Windows"));
+    button->setPopupMode(QToolButton::InstantPopup);
+    // No menu indicator: the button is as small as the Tool Window buttons.
+    button->setStyleSheet(
+        QStringLiteral("QToolButton::menu-indicator { image: none; }"));
+
+    m_moreMenu = new QMenu(button);
+    connect(m_moreMenu, &QMenu::aboutToShow, this,
+            &DockingToolWindowView::fillMoreMenu);
+    button->setMenu(m_moreMenu);
+    if (m_bars.left != nullptr) { m_bars.left->setMoreButton(button); }
+}
+
+void DockingToolWindowView::fillMoreMenu()
+{
+    // Keeps the activate actions: clear() deletes only what the menu owns.
+    m_moreMenu->clear();
+    std::vector<QAction*> removed;
+    for (const auto& [name, toolWindow] : m_entries) {
+        if (!toolWindow.onBar && toolWindow.activateAction != nullptr) {
+            removed.push_back(toolWindow.activateAction);
+        }
+    }
+    std::ranges::sort(removed, [](const QAction* lhs, const QAction* rhs) {
+        return lhs->text().localeAwareCompare(rhs->text()) < 0;
+    });
+    for (auto* action : removed) {
+        m_moreMenu->addAction(action);
+    }
+    if (removed.empty()) {
+        m_moreMenu->addAction(tr("No hidden tool windows"))->setEnabled(false);
+    }
 }
 
 DockingToolWindowView::~DockingToolWindowView()
@@ -185,22 +230,24 @@ void DockingToolWindowView::addToolWindow(
 
     m_mainWindow.addAction(activateAction);
 
-    Entry added{.id             = id,
-                .dockWidget     = dockWidget,
-                .activateAction = activateAction,
-                .hideAction     = hideAction,
-                .barButton      = createBarButton(descriptor),
-                .barPlace       = {},
-                .visible        = false,
-                .place          = std::nullopt,
-                .pendingSize    = descriptor.initialSize(),
-                .lastSize       = std::nullopt,
-                .titleActions   = {},
-                .optionsAction  = {},
-                .helpAction     = {},
-                .moveToMenu     = {},
-                .clientMenu     = {},
-                .helpEnabled    = false};
+    Entry added{.id                  = id,
+                .dockWidget          = dockWidget,
+                .activateAction      = activateAction,
+                .hideAction          = hideAction,
+                .barButton           = createBarButton(descriptor),
+                .barPlace            = {},
+                .onBar               = true,
+                .visible             = false,
+                .place               = std::nullopt,
+                .pendingSize         = descriptor.initialSize(),
+                .lastSize            = std::nullopt,
+                .titleActions        = {},
+                .optionsAction       = {},
+                .helpAction          = {},
+                .moveToMenu          = {},
+                .removeFromBarAction = {},
+                .clientMenu          = {},
+                .helpEnabled         = false};
     const auto [it, inserted] =
         m_entries.insert_or_assign(id.name(), std::move(added));
     moveBarButton(it->second,
@@ -213,7 +260,6 @@ void DockingToolWindowView::addToolWindow(
     // Keeps the tooltip in step with Keymap changes to the shortcut.
     connect(activateAction, &QAction::changed, this, [this, name = id.name()] {
         if (const auto found = m_entries.find(name); found != m_entries.end()) {
-            updateHideToolTip(found->second);
             updateBarButtonToolTip(found->second);
         }
     });
@@ -259,7 +305,20 @@ void DockingToolWindowView::moveBarButton(Entry& entry,
     if (entry.barButton == nullptr) { return; }
     m_bars.at(entry.barPlace.anchor)->removeButton(entry.barButton);
     entry.barPlace = place;
-    m_bars.at(place.anchor)->addButton(entry.barButton, place.split);
+    if (entry.onBar) {
+        m_bars.at(place.anchor)->addButton(entry.barButton, place.split);
+    } else {
+        entry.barButton->hide();
+    }
+}
+
+void DockingToolWindowView::setToolWindowOnBar(const HierarchicalId& id,
+                                               bool onBar)
+{
+    auto* toolWindow = entry(id);
+    if (toolWindow == nullptr || toolWindow->onBar == onBar) { return; }
+    toolWindow->onBar = onBar;
+    moveBarButton(*toolWindow, toolWindow->barPlace);
 }
 
 void DockingToolWindowView::setVisibleState(Entry& entry, bool visible)
@@ -282,11 +341,32 @@ void DockingToolWindowView::updateBarButtonToolTip(const Entry& entry)
                   title, shortcut.toString(QKeySequence::NativeText)));
 }
 
-void DockingToolWindowView::updateHideToolTip(const Entry& entry)
+void DockingToolWindowView::setHideActiveToolWindowAction(QAction* action)
+{
+    if (m_hideActiveAction != nullptr) {
+        disconnect(m_hideActiveAction, nullptr, this, nullptr);
+    }
+    m_hideActiveAction = action;
+    // Keeps the tooltips in step with Keymap changes to the shortcut.
+    if (action != nullptr) {
+        connect(action, &QAction::changed, this, [this] {
+            for (const auto& [name, entry] : m_entries) {
+                updateHideToolTip(entry);
+            }
+        });
+    }
+    for (const auto& [name, entry] : m_entries) {
+        updateHideToolTip(entry);
+    }
+}
+
+void DockingToolWindowView::updateHideToolTip(const Entry& entry) const
 {
     if (entry.hideAction == nullptr) { return; }
-    const auto shortcut = entry.activateAction != nullptr
-                              ? entry.activateAction->shortcut()
+    // The hide button hides this Tool Window, which Hide Active Tool Window
+    // does while the user works in it.
+    const auto shortcut = m_hideActiveAction != nullptr
+                              ? m_hideActiveAction->shortcut()
                               : QKeySequence{};
     entry.hideAction->setToolTip(
         shortcut.isEmpty()
@@ -311,6 +391,12 @@ void DockingToolWindowView::createOptionsMenu(Entry& entry)
     entry.optionsAction = options;
 
     entry.moveToMenu = new QMenu(tr("Move To"), dockWidget);
+
+    auto* removeFromBar = new QAction(tr("Remove from Sidebar"), dockWidget);
+    connect(removeFromBar, &QAction::triggered, this, [this, id = entry.id] {
+        if (m_listener != nullptr) { m_listener->onUserRemovesFromBar(id); }
+    });
+    entry.removeFromBarAction = removeFromBar;
 
     auto* help = new QAction(tr("Help"), dockWidget);
     connect(help, &QAction::triggered, this, [this, id = entry.id] {
@@ -338,6 +424,7 @@ void DockingToolWindowView::fillOptionsMenu(const std::string& name)
     }
     fillMoveToMenu(entry);
     menu->addMenu(entry.moveToMenu);
+    menu->addAction(entry.removeFromBarAction);
     if (entry.helpEnabled) { menu->addAction(entry.helpAction); }
 }
 
@@ -502,6 +589,12 @@ void DockingToolWindowView::hideToolWindow(const HierarchicalId& id)
         toolWindow != nullptr && toolWindow->dockWidget != nullptr) {
         if (const auto size = shownSize(*toolWindow); size.has_value()) {
             toolWindow->lastSize = size;
+        }
+        // The focus goes back to the central area, before Qt would pass it
+        // on to the next widget, which may be in another Tool Window.
+        if (auto* central = m_dockManager.centralWidget();
+            central != nullptr && hasFocus(id)) {
+            focusTarget(*central)->setFocus(Qt::OtherFocusReason);
         }
         toolWindow->dockWidget->toggleView(false);
         setVisibleState(*toolWindow, false);

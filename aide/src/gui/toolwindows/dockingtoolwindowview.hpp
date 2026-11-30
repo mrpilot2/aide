@@ -47,10 +47,13 @@ namespace aide::gui
      * The title bar shows the client's title actions, the options button
      * and the hide button. The options button and a right-click on the
      * title bar open the same options menu, which is filled each time it
-     * opens: the client's entries, a separator, Move To and Help.
+     * opens: the client's entries, a separator, Move To, Remove from Sidebar
+     * and Help.
      * Every Tool Window also has a button on the Tool Window Bar of its
      * Anchor, checked while the Tool Window is visible; clicking it reports
-     * a toggle to the listener.
+     * a toggle to the listener. A Tool Window removed from its bar has no
+     * button; the More Tool Windows button ("⋯") on the Left bar lists it
+     * with its activate action instead.
      */
     class DockingToolWindowView
         : public QObject
@@ -74,6 +77,7 @@ namespace aide::gui
         void removeToolWindow(const HierarchicalId& id) override;
         void setToolWindowPlace(const HierarchicalId& id,
                                 core::ToolWindowPlace place) override;
+        void setToolWindowOnBar(const HierarchicalId& id, bool onBar) override;
         void showToolWindow(const HierarchicalId& id,
                             core::ToolWindowPlace place) override;
         void hideToolWindow(const HierarchicalId& id) override;
@@ -83,6 +87,7 @@ namespace aide::gui
         [[nodiscard]] MenuContainerInterface* optionsMenu(
             const HierarchicalId& id) override;
         void enableHelp(const HierarchicalId& id) override;
+        void setHideActiveToolWindowAction(QAction* action) override;
         [[nodiscard]] std::optional<int> toolWindowSize(
             const HierarchicalId& id) const override;
 
@@ -98,6 +103,7 @@ namespace aide::gui
             QPointer<QAction> hideAction;
             QPointer<QToolButton> barButton;
             core::ToolWindowPlace barPlace;
+            bool onBar{true};
             bool visible{false};
             std::optional<core::ToolWindowPlace> place;
             std::optional<int> pendingSize;
@@ -106,6 +112,7 @@ namespace aide::gui
             QPointer<QAction> optionsAction;
             QPointer<QAction> helpAction;
             QPointer<QMenu> moveToMenu;
+            QPointer<QAction> removeFromBarAction;
             // The client's part of the options menu.
             std::unique_ptr<MenuContainer> clientMenu;
             bool helpEnabled{false};
@@ -121,7 +128,7 @@ namespace aide::gui
         static void forgetSizeIfTurned(Entry& entry,
                                        core::ToolWindowPlace place);
         void onFocusChanged(QWidget* now);
-        static void updateHideToolTip(const Entry& entry);
+        void updateHideToolTip(const Entry& entry) const;
         void createOptionsMenu(Entry& entry);
         void fillOptionsMenu(const std::string& name);
         void fillMoveToMenu(const Entry& entry);
@@ -133,6 +140,8 @@ namespace aide::gui
         QToolButton* createBarButton(const ToolWindowDescriptor& descriptor);
         void moveBarButton(Entry& entry, core::ToolWindowPlace place) const;
         static void setVisibleState(Entry& entry, bool visible);
+        void createMoreButton();
+        void fillMoreMenu();
 
         [[nodiscard]] Entry* entry(const HierarchicalId& id);
         [[nodiscard]] const Entry* entry(const HierarchicalId& id) const;
@@ -143,6 +152,9 @@ namespace aide::gui
         core::ToolWindowViewListener* m_listener{nullptr};
         std::map<std::string, Entry> m_entries;
         std::unique_ptr<ToolWindowDragController> m_dragController;
+        QPointer<QMenu> m_moreMenu;
+        // Its shortcut is in every hide button's tooltip.
+        QPointer<QAction> m_hideActiveAction;
     };
 } // namespace aide::gui
 

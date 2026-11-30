@@ -27,6 +27,34 @@ namespace aide::constants
         const HierarchicalId WINDOW_TOOL_WINDOWS{
             MENU_WINDOW.addLevel("Tool Windows")};
 
+        // The Window menu's Active Tool Window submenu and its commands.
+        const HierarchicalId WINDOW_ACTIVE_TOOL_WINDOW{
+            MENU_WINDOW.addLevel("Active Tool Window")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_HIDE{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Hide Active Tool Window")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_HIDE_SIDE{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Hide Side Tool Windows")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_HIDE_BOTTOM{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Hide Bottom Tool Windows")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_HIDE_ALL{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Hide All Windows")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_JUMP_TO_LAST{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Jump to Last Tool Window")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO{
+            WINDOW_ACTIVE_TOOL_WINDOW.addLevel("Move To")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP{
+            ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Left Top")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_BOTTOM{
+            ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Left Bottom")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_RIGHT_TOP{
+            ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Right Top")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_RIGHT_BOTTOM{
+            ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Right Bottom")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_BOTTOM_LEFT{
+            ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Bottom Left")};
+        const HierarchicalId ACTIVE_TOOL_WINDOW_MOVE_TO_BOTTOM_RIGHT{
+            ACTIVE_TOOL_WINDOW_MOVE_TO.addLevel("Bottom Right")};
+
         const HierarchicalId HELP_CONTENTS{MENU_HELP.addLevel("Help Contents")};
         const HierarchicalId HELP_CONTEXT_HELP{
             MENU_HELP.addLevel("Context Help")};

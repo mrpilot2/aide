@@ -119,6 +119,11 @@
         <comment>MainWindow</comment>
         <translation>视图(&amp;V)</translation>
     </message>
+    <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation>窗口(&amp;W)</translation>
+    </message>
 </context>
 <context>
     <name>SearchFilterWidget</name>
@@ -279,6 +284,57 @@
     </message>
 </context>
 <context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation>隐藏活动工具窗口</translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation>隐藏侧边工具窗口</translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation>隐藏底部工具窗口</translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation>隐藏所有窗口</translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation>跳转到上一个工具窗口</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>移动到</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>左侧顶部</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>左侧底部</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>右侧顶部</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>右侧底部</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>底部左侧</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>底部右侧</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -295,6 +351,18 @@
     <message>
         <source>Move To</source>
         <translation>移动到</translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation>从侧边栏移除</translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>更多工具窗口</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>没有隐藏的工具窗口</translation>
     </message>
     <message>
         <source>Help</source>
@@ -459,6 +527,14 @@
     <message>
         <source>Report Bug in aIDE</source>
         <translation>在 aIDE 中报告错误</translation>
+    </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation>活动工具窗口</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>工具窗口</translation>
     </message>
 </context>
 <context>

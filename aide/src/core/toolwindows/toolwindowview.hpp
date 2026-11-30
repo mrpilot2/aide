@@ -52,6 +52,9 @@ namespace aide::core
 
         /// The user picked Help in the options menu.
         virtual void onUserWantsHelp(const HierarchicalId& id) = 0;
+
+        /// The user picked Remove from Sidebar in the options menu.
+        virtual void onUserRemovesFromBar(const HierarchicalId& id) = 0;
     };
 
     /**
@@ -100,6 +103,14 @@ namespace aide::core
         virtual void setToolWindowPlace(const HierarchicalId& id,
                                         ToolWindowPlace place) = 0;
 
+        /**
+         * @brief Puts the Tool Window Bar button of @p id on its bar, or
+         * takes it off and lists the Tool Window in the More Tool Windows
+         * button instead. A newly added Tool Window is on its bar.
+         */
+        virtual void setToolWindowOnBar(const HierarchicalId& id,
+                                        bool onBar) = 0;
+
         /// Shows the Tool Window at @p place, moving it there if needed.
         virtual void showToolWindow(const HierarchicalId& id,
                                     ToolWindowPlace place) = 0;
@@ -124,6 +135,14 @@ namespace aide::core
 
         /// Offers Help in the Tool Window's options menu.
         virtual void enableHelp(const HierarchicalId& id) = 0;
+
+        /**
+         * @brief The Window menu's Hide Active Tool Window action: every
+         * title bar's hide button names its current shortcut in its tooltip.
+         *
+         * @p action may be null. The view doesn't take ownership.
+         */
+        virtual void setHideActiveToolWindowAction(QAction* action) = 0;
 
         /**
          * @brief The size of the Tool Window's place (width at Left and

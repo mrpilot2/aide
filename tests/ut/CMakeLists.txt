@@ -250,12 +250,14 @@ target_sources(
     applicationtest.cpp
     logtoolwindowapplicationtest.cpp
     notificationstoolwindowapplicationtest.cpp
+    toolwindowbarremovalapplicationtest.cpp
     toolwindowbarsapplicationtest.cpp
     toolwindowdragapplicationtest.cpp
     toolwindowmanagerapplicationtest.cpp
     toolwindowoptionsapplicationtest.cpp
     toolwindowpersistenceapplicationtest.cpp
     toolwindowsapplicationtest.cpp
+    toolwindowwindowmenuapplicationtest.cpp
 )
 
 target_link_libraries(

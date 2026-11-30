@@ -115,6 +115,11 @@
         <translation></translation>
     </message>
     <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation></translation>
+    </message>
+    <message>
         <source>Keymap</source>
         <comment>KeymapPage</comment>
         <translation></translation>
@@ -279,6 +284,57 @@
     </message>
 </context>
 <context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -294,6 +350,18 @@
     </message>
     <message>
         <source>Move To</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
         <translation></translation>
     </message>
     <message>
@@ -458,6 +526,14 @@
     </message>
     <message>
         <source>Report Bug in aIDE</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
         <translation></translation>
     </message>
 </context>
