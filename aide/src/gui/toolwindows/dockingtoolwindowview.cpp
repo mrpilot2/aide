@@ -765,6 +765,8 @@ void DockingToolWindowView::setToolWindowSize(const HierarchicalId& id,
 {
     auto* toolWindow = entry(id);
     if (toolWindow == nullptr) { return; }
+    // A size set from outside ends Maximize.
+    restoreMaximized(id.name());
     toolWindow->pendingSize = size;
     toolWindow->lastSize    = size;
     if (!m_appearance.sizePerToolWindow) {
