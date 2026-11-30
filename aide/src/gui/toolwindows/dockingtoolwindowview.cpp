@@ -1,10 +1,13 @@
 #include "dockingtoolwindowview.hpp"
 
+#include <AutoHideDockContainer.h>
+#include <AutoHideSideBar.h>
 #include <DockAreaTitleBar.h>
 #include <DockAreaWidget.h>
 #include <DockManager.h>
 #include <DockWidget.h>
 #include <DockWidgetTab.h>
+#include <FloatingDockContainer.h>
 #include <algorithm>
 #include <array>
 #include <vector>
@@ -16,6 +19,8 @@
 #include <QEvent>
 #include <QMainWindow>
 #include <QMenu>
+#include <QMenuBar>
+#include <QScopedValueRollback>
 #include <QSplitter>
 #include <QTimer>
 #include <QToolButton>
@@ -37,6 +42,44 @@ namespace
     constexpr char16_t emDash{u'—'};
     constexpr char16_t verticalEllipsis{u'⋮'};
     constexpr char16_t midlineEllipsis{u'⋯'};
+
+    // The width or height of a Dock Unpinned Tool Window without a size.
+    constexpr int defaultUnpinnedSize{300};
+    // The smallest size a floating Tool Window opens with.
+    constexpr QSize minimumFloatingSize{400, 300};
+
+    bool isFloating(ToolWindowViewMode mode)
+    {
+        return mode == ToolWindowViewMode::Float ||
+               mode == ToolWindowViewMode::Window;
+    }
+
+    ads::SideBarLocation sideBarOf(ToolWindowAnchor anchor)
+    {
+        switch (anchor) {
+        case ToolWindowAnchor::Left:
+            return ads::SideBarLeft;
+        case ToolWindowAnchor::Right:
+            return ads::SideBarRight;
+        case ToolWindowAnchor::Bottom:
+            return ads::SideBarBottom;
+        }
+        return ads::SideBarLeft;
+    }
+
+    // Adds the shortcut-carrying actions in @p actions, and in their menus,
+    // to @p collected.
+    void collectShortcutActions(const QList<QAction*>& actions,
+                                QList<QAction*>& collected)
+    {
+        for (auto* action : actions) {
+            if (action->menu() != nullptr) {
+                collectShortcutActions(action->menu()->actions(), collected);
+            } else if (!action->shortcuts().isEmpty()) {
+                collected.append(action);
+            }
+        }
+    }
 
     // View Mode lists the modes in this order.
     constexpr std::array allViewModes{
@@ -180,8 +223,9 @@ DockingToolWindowView::DockingToolWindowView(QMainWindow& mainWindow,
           })}
 {
     connect(qApp, &QApplication::focusChanged, this,
-            [this](QWidget* /*old*/, QWidget* now) { onFocusChanged(now); });
+            [this](QWidget* old, QWidget* now) { onFocusChanged(old, now); });
     createMoreButton();
+    hideAutoHideSideBars();
 }
 
 void DockingToolWindowView::createMoreButton()
@@ -265,6 +309,8 @@ void DockingToolWindowView::addToolWindow(
     // A right-click on the title opens the options menu.
     dockWidget->tabWidget()->installEventFilter(this);
     dockWidget->tabWidget()->setObjectName(titleBarName(id));
+    // The title stays readable: the dock area is at least as wide as it.
+    dockWidget->tabWidget()->setElideMode(Qt::ElideNone);
     m_dragController->addHandle(dockWidget->tabWidget());
 
     m_mainWindow.addAction(activateAction);
@@ -377,6 +423,14 @@ void DockingToolWindowView::setViewMode(const HierarchicalId& id,
     auto* toolWindow = entry(id);
     if (toolWindow == nullptr || toolWindow->viewMode == mode) { return; }
     toolWindow->viewMode = mode;
+    if (!toolWindow->visible || !toolWindow->place.has_value()) { return; }
+
+    // Present a shown Tool Window the new way right away.
+    if (const auto size = shownSize(*toolWindow); size.has_value()) {
+        toolWindow->lastSize = size;
+    }
+    const QScopedValueRollback movingFocus{m_movingFocus, true};
+    showToolWindow(id, *toolWindow->place);
 }
 
 void DockingToolWindowView::setVisibleState(Entry& entry, bool visible)
@@ -616,9 +670,7 @@ void DockingToolWindowView::removeToolWindow(const HierarchicalId& id)
 
     if (auto* dockWidget = it->second.dockWidget.data();
         dockWidget != nullptr) {
-        if (it->second.place.has_value()) {
-            m_dockManager.removeDockWidget(dockWidget);
-        }
+        detach(it->second);
         dockWidget->hide();
         dockWidget->deleteLater();
     }
@@ -664,12 +716,19 @@ void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
 
     forgetSizeIfTurned(*toolWindow, place);
     takeSizeToShow(*toolWindow, place);
-    if (toolWindow->place != place) { placeAndWatch(*toolWindow, place); }
+    if (toolWindow->place != place ||
+        toolWindow->placedMode != toolWindow->viewMode) {
+        placeAndWatch(*toolWindow, place);
+    }
     if (toolWindow->barPlace != place) { moveBarButton(*toolWindow, place); }
     toolWindow->dockWidget->toggleView(true);
     toolWindow->dockWidget->setAsCurrentTab();
     setVisibleState(*toolWindow, true);
-    if (toolWindow->pendingSize.has_value()) {
+    if (isFloating(toolWindow->placedMode)) {
+        showFloatingWindow(*toolWindow);
+    } else if (toolWindow->placedMode == ToolWindowViewMode::DockUnpinned) {
+        hideAutoHideSideBars();
+    } else if (toolWindow->pendingSize.has_value()) {
         // An area shown again at its old size gets no resize event.
         QTimer::singleShot(0, this, [this, name = id.name()] {
             if (const auto it = m_entries.find(name); it != m_entries.end()) {
@@ -706,7 +765,11 @@ void DockingToolWindowView::hideToolWindow(const HierarchicalId& id)
         // on to the next widget, which may be in another Tool Window.
         if (auto* central = m_dockManager.centralWidget();
             central != nullptr && hasFocus(id)) {
+            const QScopedValueRollback movingFocus{m_movingFocus, true};
             focusTarget(*central)->setFocus(Qt::OtherFocusReason);
+            if (isFloating(toolWindow->placedMode)) {
+                m_mainWindow.activateWindow();
+            }
         }
         toolWindow->dockWidget->toggleView(false);
         setVisibleState(*toolWindow, false);
@@ -717,6 +780,12 @@ void DockingToolWindowView::focusToolWindow(const HierarchicalId& id)
 {
     if (auto* toolWindow = entry(id);
         toolWindow != nullptr && toolWindow->dockWidget != nullptr) {
+        if (toolWindow->place.has_value() &&
+            isFloating(toolWindow->placedMode)) {
+            auto* window = toolWindow->dockWidget->window();
+            window->raise();
+            window->activateWindow();
+        }
         focusTarget(*toolWindow->dockWidget)->setFocus(Qt::OtherFocusReason);
     }
 }
@@ -756,7 +825,7 @@ std::optional<int> DockingToolWindowView::toolWindowSize(
 std::optional<int> DockingToolWindowView::shownSize(const Entry& entry)
 {
     if (!entry.place.has_value() || entry.dockWidget == nullptr ||
-        !entry.dockWidget->isVisible()) {
+        !entry.dockWidget->isVisible() || isFloating(entry.placedMode)) {
         return {};
     }
     // The dock area is what applyPendingSize() sizes in its splitter.
@@ -798,7 +867,9 @@ void DockingToolWindowView::placeAllAgain()
     std::vector<Entry*> shown;
     for (auto& [name, toolWindow] : m_entries) {
         auto* dockWidget = toolWindow.dockWidget.data();
-        if (!toolWindow.place.has_value() || dockWidget == nullptr) {
+        // The layout doesn't concern overlays and floating windows.
+        if (!toolWindow.place.has_value() || dockWidget == nullptr ||
+            toolWindow.placedMode != ToolWindowViewMode::DockPinned) {
             continue;
         }
         if (toolWindow.visible) {
@@ -813,7 +884,10 @@ void DockingToolWindowView::placeAllAgain()
         dockWidget->setParent(nullptr);
     }
     for (auto& [name, toolWindow] : m_entries) {
-        if (!toolWindow.visible) { toolWindow.place.reset(); }
+        if (!toolWindow.visible &&
+            toolWindow.placedMode == ToolWindowViewMode::DockPinned) {
+            toolWindow.place.reset();
+        }
     }
     for (auto* toolWindow : shown) {
         const auto place = toolWindow->place;
@@ -829,14 +903,32 @@ void DockingToolWindowView::placeAndWatch(Entry& entry, ToolWindowPlace place)
 {
     placeDockWidget(entry, place);
     watchTitleBar(entry);
-    // The title bar's free space drags the Tool Window too.
-    if (auto* area = entry.dockWidget->dockAreaWidget(); area != nullptr) {
+    // The title bar's free space drags a docked Tool Window too.
+    if (auto* area = entry.dockWidget->dockAreaWidget();
+        area != nullptr && !isFloating(entry.placedMode)) {
         m_dragController->addHandle(area->titleBar());
     }
 }
 
 bool DockingToolWindowView::eventFilter(QObject* watched, QEvent* event)
 {
+    if (const auto* floating = entryOfFloatingWindow(watched);
+        floating != nullptr) {
+        if (event->type() == QEvent::Close) {
+            // Closing the window hides the Tool Window.
+            event->ignore();
+            if (m_listener != nullptr) {
+                m_listener->onUserHidesToolWindow(floating->id);
+            }
+            return true;
+        }
+        // ADS docks a floating window the user moves over the dock manager;
+        // only the six places are allowed (ADR 0002), so moving it does
+        // nothing but move it.
+        if (event->type() == QEvent::Move && event->spontaneous()) {
+            return true;
+        }
+    }
     if (event->type() == QEvent::ContextMenu) {
         const auto* contextEvent = dynamic_cast<QContextMenuEvent*>(event);
         if (const auto* toolWindow = entryForContextMenu(watched);
@@ -895,8 +987,17 @@ void DockingToolWindowView::watchTitleBar(const Entry& entry)
 void DockingToolWindowView::placeDockWidget(Entry& entry, ToolWindowPlace place)
 {
     auto* dockWidget = entry.dockWidget.data();
-    if (entry.place.has_value()) { m_dockManager.removeDockWidget(dockWidget); }
-    entry.place = place;
+    detach(entry);
+    entry.place      = place;
+    entry.placedMode = entry.viewMode;
+    if (entry.viewMode == ToolWindowViewMode::DockUnpinned) {
+        placeUnpinned(entry, place);
+        return;
+    }
+    if (isFloating(entry.viewMode)) {
+        placeFloating(entry);
+        return;
+    }
 
     if (auto* area = areaAt(place, entry); area != nullptr) {
         m_dockManager.addDockWidgetTabToArea(dockWidget, area);
@@ -945,6 +1046,7 @@ ads::CDockAreaWidget* DockingToolWindowView::areaAt(ToolWindowPlace place,
 {
     for (const auto& [name, other] : m_entries) {
         if (&other == &except || other.place != place ||
+            other.placedMode != ToolWindowViewMode::DockPinned ||
             other.dockWidget == nullptr) {
             continue;
         }
@@ -958,7 +1060,8 @@ ads::CDockAreaWidget* DockingToolWindowView::areaAt(ToolWindowPlace place,
 void DockingToolWindowView::applyPendingSize(Entry& entry)
 {
     if (!entry.pendingSize.has_value() || !entry.place.has_value() ||
-        entry.dockWidget == nullptr) {
+        entry.dockWidget == nullptr ||
+        entry.placedMode != ToolWindowViewMode::DockPinned) {
         return;
     }
     const auto anchor      = entry.place->anchor;
@@ -990,15 +1093,148 @@ void DockingToolWindowView::applyPendingSize(Entry& entry)
     }
 }
 
-void DockingToolWindowView::onFocusChanged(QWidget* now)
+void DockingToolWindowView::onFocusChanged(QWidget* old, QWidget* now)
 {
-    if (now == nullptr || m_listener == nullptr) { return; }
+    if (now == nullptr || m_listener == nullptr || m_movingFocus) { return; }
     for (const auto& [name, toolWindow] : m_entries) {
         if (toolWindow.dockWidget != nullptr &&
             (toolWindow.dockWidget == now ||
              toolWindow.dockWidget->isAncestorOf(now))) {
             m_listener->onToolWindowFocused(toolWindow.id);
-            return;
+            break;
+        }
+    }
+    hideUnpinnedLeftBy(old, now);
+}
+
+void DockingToolWindowView::hideUnpinnedLeftBy(QWidget* old, QWidget* now)
+{
+    if (old == nullptr) { return; }
+    std::vector<HierarchicalId> left;
+    for (const auto& [name, toolWindow] : m_entries) {
+        auto* dockWidget = toolWindow.dockWidget.data();
+        if (!toolWindow.visible || !toolWindow.place.has_value() ||
+            toolWindow.placedMode != ToolWindowViewMode::DockUnpinned ||
+            dockWidget == nullptr) {
+            continue;
+        }
+        // The overlay holds the title bar as well as the content.
+        QWidget* overlay = dockWidget->autoHideDockContainer();
+        if (overlay == nullptr) { overlay = dockWidget; }
+        const auto inside = [overlay](const QWidget* widget) {
+            return widget == overlay || overlay->isAncestorOf(widget);
+        };
+        if (inside(old) && !inside(now)) { left.push_back(toolWindow.id); }
+    }
+    // Hiding changes the entries, so not while iterating them.
+    for (const auto& id : left) {
+        if (m_listener != nullptr) { m_listener->onUserHidesToolWindow(id); }
+    }
+}
+
+void DockingToolWindowView::detach(Entry& entry)
+{
+    auto* dockWidget = entry.dockWidget.data();
+    if (!entry.place.has_value() || dockWidget == nullptr) {
+        entry.place.reset();
+        return;
+    }
+    const QScopedValueRollback movingFocus{m_movingFocus, true};
+    // ADS lets go of an auto-hide dock widget only after docking it again.
+    if (dockWidget->isAutoHide()) { dockWidget->setAutoHide(false); }
+    m_dockManager.removeDockWidget(dockWidget);
+    // Its dock area, overlay or floating window may be deleted; the view
+    // deletes a parentless dock widget that is never placed again.
+    dockWidget->setParent(nullptr);
+    entry.place.reset();
+}
+
+void DockingToolWindowView::placeUnpinned(Entry& entry, ToolWindowPlace place)
+{
+    auto* container = m_dockManager.addAutoHideDockWidget(
+        sideBarOf(place.anchor), entry.dockWidget);
+    if (container != nullptr) {
+        container->setSize(entry.pendingSize.value_or(
+            entry.lastSize.value_or(defaultUnpinnedSize)));
+        // ADS gives every overlay its pin button, which would dock the
+        // Tool Window behind the Tool Window Manager's back.
+        if (auto* area = container->dockAreaWidget(); area != nullptr) {
+            area->titleBar()
+                ->button(ads::TitleBarButtonAutoHide)
+                ->setShowInTitleBar(false);
+        }
+    }
+    entry.pendingSize.reset();
+    hideAutoHideSideBars();
+}
+
+void DockingToolWindowView::placeFloating(Entry& entry)
+{
+    auto* floating = m_dockManager.addDockWidgetFloating(entry.dockWidget);
+    if (floating == nullptr) { return; }
+    // A Window is an ordinary top-level window; a floating window parented
+    // to the dock manager stays above the main window.
+    if (entry.viewMode == ToolWindowViewMode::Window) {
+        floating->setParent(nullptr, floating->windowFlags());
+    }
+    // Closing the main window quits, whatever Tool Window floats.
+    floating->setAttribute(Qt::WA_QuitOnClose, false);
+    floating->installEventFilter(this);
+
+    const auto size =
+        entry.dockWidget->sizeHint().expandedTo(minimumFloatingSize);
+    floating->resize(size);
+    floating->move(m_mainWindow.geometry().center() -
+                   QPoint{size.width() / 2, size.height() / 2});
+    entry.pendingSize.reset();
+}
+
+void DockingToolWindowView::showFloatingWindow(const Entry& entry) const
+{
+    auto* floating = entry.dockWidget->floatingDockContainer();
+    if (floating == nullptr) { return; }
+    // The main window's shortcuts, Context Help among them, work in the
+    // floating window too; the Keymap may have added some since.
+    floating->addActions(shortcutActions());
+    floating->show();
+    floating->raise();
+}
+
+QList<QAction*> DockingToolWindowView::shortcutActions() const
+{
+    QList<QAction*> actions;
+    collectShortcutActions(m_mainWindow.actions(), actions);
+    if (const auto* menuBar =
+            qobject_cast<QMenuBar*>(m_mainWindow.menuWidget());
+        menuBar != nullptr) {
+        collectShortcutActions(menuBar->actions(), actions);
+    }
+    return actions;
+}
+
+const DockingToolWindowView::Entry*
+DockingToolWindowView::entryOfFloatingWindow(const QObject* window) const
+{
+    for (const auto& [name, toolWindow] : m_entries) {
+        if (toolWindow.dockWidget != nullptr && toolWindow.place.has_value() &&
+            isFloating(toolWindow.placedMode) &&
+            toolWindow.dockWidget->floatingDockContainer() == window) {
+            return &toolWindow;
+        }
+    }
+    return nullptr;
+}
+
+void DockingToolWindowView::hideAutoHideSideBars() const
+{
+    // The Tool Window Bars show the buttons. ADS's side bars show
+    // themselves with every tab, so they never get any room.
+    for (const auto location : {ads::SideBarLeft, ads::SideBarRight,
+                                ads::SideBarBottom, ads::SideBarTop}) {
+        if (auto* bar = m_dockManager.autoHideSideBar(location);
+            bar != nullptr) {
+            bar->setMaximumSize(0, 0);
+            bar->hide();
         }
     }
 }
@@ -1018,6 +1254,11 @@ std::optional<HierarchicalId> DockingToolWindowView::toolWindowOfHandle(
         if (toolWindow.dockWidget == nullptr) { continue; }
         if (toolWindow.dockWidget == dragged ||
             toolWindow.dockWidget->tabWidget() == handle) {
+            // A floating window is moved as a window, not dragged.
+            if (toolWindow.place.has_value() &&
+                isFloating(toolWindow.placedMode)) {
+                return {};
+            }
             return toolWindow.id;
         }
     }
