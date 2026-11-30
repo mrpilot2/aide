@@ -338,6 +338,21 @@
         <translation>व्यू मोड</translation>
     </message>
     <message>
+        <source>Move To</source>
+        <translation>यहाँ ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>टूल विंडो को अधिकतम करें</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>आकार बदलें</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
         <source>Dock Pinned</source>
         <translation>डॉक पिन किया हुआ</translation>
     </message>
@@ -352,10 +367,6 @@
     <message>
         <source>Window</source>
         <translation>विंडो</translation>
-    </message>
-    <message>
-        <source>Move To</source>
-        <translation>यहाँ ले जाएँ</translation>
     </message>
     <message>
         <source>Left Top</source>
@@ -380,14 +391,6 @@
     <message>
         <source>Bottom Right</source>
         <translation>नीचे दाएँ</translation>
-    </message>
-    <message>
-        <source>Maximize Tool Window</source>
-        <translation>टूल विंडो को अधिकतम करें</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>आकार बदलें</translation>
     </message>
     <message>
         <source>Stretch to Left</source>
@@ -425,22 +428,6 @@
         <translation>व्यू मोड</translation>
     </message>
     <message>
-        <source>Dock Pinned</source>
-        <translation>डॉक पिन किया हुआ</translation>
-    </message>
-    <message>
-        <source>Dock Unpinned</source>
-        <translation>डॉक अनपिन किया हुआ</translation>
-    </message>
-    <message>
-        <source>Float</source>
-        <translation>फ़्लोट</translation>
-    </message>
-    <message>
-        <source>Window</source>
-        <translation>विंडो</translation>
-    </message>
-    <message>
         <source>Move To</source>
         <translation>यहाँ ले जाएँ</translation>
     </message>
@@ -461,48 +448,8 @@
         <translation>सहायता</translation>
     </message>
     <message>
-        <source>Left Top</source>
-        <translation>बाएँ ऊपर</translation>
-    </message>
-    <message>
-        <source>Left Bottom</source>
-        <translation>बाएँ नीचे</translation>
-    </message>
-    <message>
-        <source>Right Top</source>
-        <translation>दाएँ ऊपर</translation>
-    </message>
-    <message>
-        <source>Right Bottom</source>
-        <translation>दाएँ नीचे</translation>
-    </message>
-    <message>
-        <source>Bottom Left</source>
-        <translation>नीचे बाएँ</translation>
-    </message>
-    <message>
-        <source>Bottom Right</source>
-        <translation>नीचे दाएँ</translation>
-    </message>
-    <message>
         <source>Resize</source>
         <translation>आकार बदलें</translation>
-    </message>
-    <message>
-        <source>Stretch to Left</source>
-        <translation>बाईं ओर फैलाएँ</translation>
-    </message>
-    <message>
-        <source>Stretch to Right</source>
-        <translation>दाईं ओर फैलाएँ</translation>
-    </message>
-    <message>
-        <source>Stretch to Top</source>
-        <translation>ऊपर की ओर फैलाएँ</translation>
-    </message>
-    <message>
-        <source>Stretch to Bottom</source>
-        <translation>नीचे की ओर फैलाएँ</translation>
     </message>
 </context>
 <context>
