@@ -311,6 +311,10 @@ TEST_CASE("Hidden Tool Window Bars leave the Tool Windows reachable",
     run.setOption(SHOW_BARS, false);
 
     REQUIRE_FALSE(run.bar("Left")->isVisible());
+    // The More Tool Windows button goes with its bar.
+    REQUIRE_FALSE(run.mainWindow()
+                      .findChild<QWidget*>("aide_moreToolWindows")
+                      ->isVisible());
     run.activateAction("Project")->trigger();
     REQUIRE(run.manager().isVisible(HierarchicalId("Project")));
     // Tool Windows added while the bars are hidden don't bring them back.
