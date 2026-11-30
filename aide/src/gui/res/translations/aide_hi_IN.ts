@@ -325,6 +325,18 @@
         <translation>यहाँ ले जाएँ</translation>
     </message>
     <message>
+        <source>Remove from Sidebar</source>
+        <translation>साइडबार से हटाएँ</translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>और टूल विंडो</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>कोई छिपी हुई टूल विंडो नहीं</translation>
+    </message>
+    <message>
         <source>Help</source>
         <translation>सहायता</translation>
     </message>
@@ -457,6 +469,13 @@
     <message>
         <source>Appearance &amp; Behavior</source>
         <translation>रूप और व्यवहार</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation>सूचनाएं</translation>
     </message>
 </context>
 <context>

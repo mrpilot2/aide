@@ -325,6 +325,18 @@
         <translation>移动到</translation>
     </message>
     <message>
+        <source>Remove from Sidebar</source>
+        <translation>从侧边栏移除</translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>更多工具窗口</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>没有隐藏的工具窗口</translation>
+    </message>
+    <message>
         <source>Help</source>
         <translation>帮助</translation>
     </message>
@@ -457,6 +469,13 @@
     <message>
         <source>Appearance &amp; Behavior</source>
         <translation>外观和行为</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation>通知</translation>
     </message>
 </context>
 <context>

@@ -93,7 +93,7 @@ The Tool Window Manager owns the content: the widget a factory returns, or the o
 
 Each Tool Window has a title bar with, from left to right: its title, your **title actions**, the "⋮" **options button** and the "—" hide button. The hide button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap.
 
-The options button and a right-click on the title bar open the same **options menu**: your entries first, then a separator, then aIDE's entries, **Move To** (the other five places) and **Help** (only when the Tool Window has a Help Topic and help is available, see [Help](#help)).
+The options button and a right-click on the title bar open the same **options menu**: your entries first, then a separator, then aIDE's entries, **Move To** (the other five places), **Remove from Sidebar** (see [Removing from the bar](#removing-from-the-bar)) and **Help** (only when the Tool Window has a Help Topic and help is available, see [Help](#help)).
 
 The user can drag a Tool Window by its title bar, but only onto the six places (ADR 0002). ADS's own dragging, floating and docking stay off, so a Tool Window can never end up in the central area or in a free-form split. A drop near the left, right or bottom edge of the docking area moves the Tool Window to that Anchor; which half of the edge decides the Split. A drop anywhere else does nothing. After a drop, `anchor()` and `split()` report the new place, the Tool Window stays visible and becomes the Active Tool Window, and the one that was visible at the target place is hidden (`toolWindowHidden`).
 
@@ -134,6 +134,12 @@ A button shows the descriptor's icon, or the title's first letter. Its tooltip i
 
 A left click toggles the Tool Window: a hidden one is activated (shown and focused), a visible one is hidden. Bar buttons never take the keyboard focus. A right click does nothing; bars have no context menu.
 
+### Removing from the bar
+
+**Remove from Sidebar** in the options menu hides the Tool Window and takes its button off the bar; `isRemovedFromBar(id)` then returns `true`. The Left bar always ends with the **More Tool Windows** button ("⋯"), so it stays visible even without Tool Window buttons. Its menu lists the removed Tool Windows by their activate actions, with icon and shortcut, sorted by title, or a disabled "No hidden tool windows" entry.
+
+Activating a removed Tool Window, from that menu, its shortcut or `activate()`, puts its button back on the bar of its Anchor and Split, which removal doesn't change. `show()`, `hide()` and `moveTo()` leave the removed state alone. The removed state is saved with the arrangement and remembered across unregistering.
+
 ---
 
 ## Activating, showing and hiding
@@ -158,6 +164,7 @@ From code you can also call `show()` (show without focusing) and `hide()`. Every
 | `isVisible(id)` | whether it is shown |
 | `activeToolWindow()` | the **Active Tool Window**: the visible Tool Window that has the keyboard focus or last had it; empty after it was hidden |
 | `anchor(id)`, `split(id)` | its current place |
+| `isRemovedFromBar(id)` | whether the user removed it from its Tool Window Bar |
 
 The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)`, `activeToolWindowChanged()` and `toolWindowMoved(aide::HierarchicalId)` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:
 
@@ -219,3 +226,34 @@ A Tool Window's Help Topic (`setHelpTopic()`) is used in three places:
 - `Application::declaredHelpTopics()` lists the topics of all registered Tool Windows, so your [help coverage test](../help/coverage-test.md) catches a missing page. Register your Tool Windows before you collect the list.
 
 The End-User Help page `tool-windows.md` explains opening and hiding Tool Windows to your users. Add a stub for it to your help site like for the other aIDE pages; see [Building the Help Site](../help/help-site.md).
+
+---
+
+## Built-in Tool Windows
+
+aIDE ships ready-made Tool Windows. Each is turned on with one call on `Application`, which returns `false` (registering nothing) when Tool Windows are off or the window is already registered. Built-in Tool Windows have **no default shortcut**, so you pick one that doesn't clash with your own; pass it, and any other placement, as `aide::BuiltInToolWindowOptions` (`<aide/builtintoolwindows.hpp>`). Options you leave unset keep the built-in's defaults:
+
+```cpp
+#include <aide/builtintoolwindows.hpp>
+
+app.enableNotificationsToolWindow(
+    aide::BuiltInToolWindowOptions{}
+        .setDefaultPlace(aide::ToolWindowAnchor::Right,
+                         aide::ToolWindowSplit::Primary)
+        .setInitiallyVisible(false)
+        .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_2)));
+```
+
+`BuiltInToolWindowOptions` offers `setDefaultPlace()`, `setInitiallyVisible()`, `setInitialSize()` and `setDefaultShortcut()`, with the same meaning as on `ToolWindowDescriptor`. The title, icon, Tool Window ID and Help Topic are aIDE's. The IDs and Help Topics are stable public API, so don't register a Tool Window of your own under them:
+
+| Built-in | Enable with | Tool Window ID | Help Topic | Defaults |
+|---|---|---|---|---|
+| Notifications | `enableNotificationsToolWindow()` | `aide::notificationsToolWindowId()` (`Notifications`) | `aide::notificationsToolWindowHelpTopic()` (`notifications-tool-window`) | Right, Primary, hidden |
+
+Like any Tool Window, a built-in one is moved, shown, hidden and unregistered through `app.toolWindowManager()` with its ID, and its Help Topic appears in `declaredHelpTopics()`. Add a stub for its End-User Help page (`notifications-tool-window.md`) to your help site.
+
+### Notifications
+
+The Notifications Tool Window shows the notification log. Its content is the Notification view that `mainWindow()->notificationLogView()` returns, so the view's settings links still open the built-in Notifications settings page. Without Tool Windows the accessor works as before: the view stays hidden until you place it yourself (see [Notifications](../core/notifications.md#notification-log-view)).
+
+The view moves into the Tool Window the first time the window is shown. Unregistering the Tool Window destroys it, and `notificationLogView()` returns `nullptr` until the Notifications Tool Window is enabled and shown again, which creates a new view.

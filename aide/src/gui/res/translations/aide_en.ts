@@ -325,6 +325,18 @@
         <translation></translation>
     </message>
     <message>
+        <source>Remove from Sidebar</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Help</source>
         <translation></translation>
     </message>
@@ -456,6 +468,13 @@
     </message>
     <message>
         <source>Appearance &amp; Behavior</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
         <translation></translation>
     </message>
 </context>

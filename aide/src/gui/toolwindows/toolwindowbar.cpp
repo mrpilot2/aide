@@ -43,6 +43,7 @@ ToolWindowBar::ToolWindowBar(ToolWindowAnchor anchor, QWidget* parent)
     , m_primary{createGroup(anchor)}
     , m_separator{new QFrame(this)}
     , m_secondary{createGroup(anchor)}
+    , m_more{createGroup(anchor)}
 {
     setObjectName(barName(anchor));
     // Right-clicking a bar or its buttons opens nothing, not even a parent's
@@ -60,6 +61,7 @@ ToolWindowBar::ToolWindowBar(ToolWindowAnchor anchor, QWidget* parent)
     layout->addLayout(m_primary);
     layout->addWidget(m_separator);
     layout->addLayout(m_secondary);
+    layout->addLayout(m_more);
     layout->addStretch();
 
     updateVisibility();
@@ -82,12 +84,22 @@ void ToolWindowBar::removeButton(QAbstractButton* button)
     updateVisibility();
 }
 
+void ToolWindowBar::setMoreButton(QAbstractButton* button)
+{
+    button->setParent(this);
+    button->setContextMenuPolicy(Qt::PreventContextMenu);
+    m_more->addWidget(button);
+    button->show();
+    updateVisibility();
+}
+
 void ToolWindowBar::updateVisibility()
 {
     const bool hasPrimary   = m_primary->count() > 0;
     const bool hasSecondary = m_secondary->count() > 0;
+    const bool hasMore      = m_more->count() > 0;
     m_separator->setVisible(hasPrimary && hasSecondary);
-    setVisible(m_shown && (hasPrimary || hasSecondary));
+    setVisible(m_shown && (hasPrimary || hasSecondary || hasMore));
 }
 
 void ToolWindowBar::setShown(bool shown)

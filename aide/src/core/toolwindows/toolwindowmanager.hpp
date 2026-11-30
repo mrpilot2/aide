@@ -78,6 +78,8 @@ namespace aide::core
             const HierarchicalId& id) const override;
         [[nodiscard]] std::optional<ToolWindowSplit> split(
             const HierarchicalId& id) const override;
+        [[nodiscard]] bool isRemovedFromBar(
+            const HierarchicalId& id) const override;
 
         void moveTo(const HierarchicalId& id, ToolWindowAnchor anchor,
                     ToolWindowSplit split) override;
@@ -94,6 +96,7 @@ namespace aide::core
                                    ToolWindowPlace place) override;
         void onToolWindowFocused(const HierarchicalId& id) override;
         void onUserWantsHelp(const HierarchicalId& id) override;
+        void onUserRemovesFromBar(const HierarchicalId& id) override;
 
     private:
         struct Entry
@@ -112,6 +115,7 @@ namespace aide::core
         void move(const HierarchicalId& id, ToolWindowPlace place);
         void createContentIfNeeded(Entry& entry);
         void setActive(const std::string& name);
+        void setRemovedFromBar(const HierarchicalId& id, bool removed);
         void restoreArrangement();
 
         [[nodiscard]] Entry* entry(const HierarchicalId& id);

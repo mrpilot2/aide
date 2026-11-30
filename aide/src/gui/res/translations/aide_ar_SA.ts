@@ -325,6 +325,18 @@
         <translation>نقل إلى</translation>
     </message>
     <message>
+        <source>Remove from Sidebar</source>
+        <translation>إزالة من الشريط الجانبي</translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>المزيد من نوافذ الأدوات</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>لا توجد نوافذ أدوات مخفية</translation>
+    </message>
+    <message>
         <source>Help</source>
         <translation>مساعدة</translation>
     </message>
@@ -457,6 +469,13 @@
     <message>
         <source>Appearance &amp; Behavior</source>
         <translation>المظهر والسلوك</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation>الإشعارات</translation>
     </message>
 </context>
 <context>

@@ -325,6 +325,18 @@
         <translation>Mover a</translation>
     </message>
     <message>
+        <source>Remove from Sidebar</source>
+        <translation>Quitar de la barra lateral</translation>
+    </message>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>Más ventanas de herramientas</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>No hay ventanas de herramientas ocultas</translation>
+    </message>
+    <message>
         <source>Help</source>
         <translation>Ayuda</translation>
     </message>
@@ -457,6 +469,13 @@
     <message>
         <source>Appearance &amp; Behavior</source>
         <translation>Apariencia y comportamiento</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::NotificationsToolWindow</name>
+    <message>
+        <source>Notifications</source>
+        <translation>Notificaciones</translation>
     </message>
 </context>
 <context>

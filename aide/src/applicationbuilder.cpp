@@ -5,6 +5,7 @@
 #include <settings/keymap/keymappage.hpp>
 
 #include "core/urllauncherresolver.hpp"
+#include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"
 #include "gui/settings/notifications/notificationssettingspage.hpp"
 #include "logger/loggerfactory.hpp"
@@ -117,6 +118,14 @@ const aide::core::ShowHelpUseCase& ApplicationBuilder::showHelpUseCase() const
 aide::ToolWindowManagerInterface& ApplicationBuilder::toolWindowManager()
 {
     return m_toolWindowManager;
+}
+
+bool ApplicationBuilder::enableNotificationsToolWindow(
+    const BuiltInToolWindowOptions& options)
+{
+    return gui::enableNotificationsToolWindow(
+        m_toolWindowManager, *m_mainWindow, *m_notificationManager,
+        *(AideSettingsProvider::versionableSettings()), options);
 }
 
 const aide::ApplicationConfig& ApplicationBuilder::config() const
