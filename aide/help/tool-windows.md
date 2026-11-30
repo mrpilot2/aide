@@ -247,6 +247,11 @@ original place.
 
 Your layouts and the one you applied last are kept after a restart.
 
+Each layout's entries in **Custom**, **Rename** and **Delete** are also on
+the **Keymap** page of the Settings dialog, under **Main Menu**, **Window**,
+**Layouts**, **Custom**. Give a layout a shortcut there to apply it from the
+keyboard; the shortcut stays with the layout when you rename it.
+
 ## Settings
 
 The Tool Windows section of the Appearance page in the Settings dialog
