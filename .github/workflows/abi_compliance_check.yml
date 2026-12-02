@@ -44,7 +44,9 @@ jobs:
         if: github.event_name == 'pull_request'
         id: base_sha
         run: |
-          echo "SHA=-Daide_ABI_BASE_HASH=${{ github.event.pull_request.base.sha }}" >> $GITHUB_OUTPUT
+          # Compare with main, also for a stacked pull request: API that only
+          # exists in the stack was never released and may still change.
+          echo "SHA=-Daide_ABI_BASE_HASH=$(git merge-base origin/main HEAD)" >> "$GITHUB_OUTPUT"
 
       # Shared Debug with ABI compliance check
       - name: "ABI Compliance Check: Configure"
