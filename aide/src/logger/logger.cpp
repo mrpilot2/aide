@@ -28,7 +28,7 @@ Logger::Logger(const LoggerName& loggerName)
 {}
 
 Logger::Logger(const FileName& logFileName, const LoggerName& loggerName)
-    : Logger(logFileName, loggerName, {})
+    : Logger(logFileName, loggerName, std::vector<spdlog::sink_ptr>())
 {}
 
 Logger::Logger(const FileName& logFileName, const LoggerName& loggerName,
