@@ -54,8 +54,9 @@ namespace aide
                         const LoggerName& loggerName);
         // additionalSinks are attached to both spdlog loggers (the
         // interface one and the macro one) next to the console/file sinks.
-        Logger(const FileName& logFileName, const LoggerName& loggerName,
-               const std::vector<spdlog::sink_ptr>& additionalSinks);
+        explicit Logger(const FileName& logFileName,
+                        const LoggerName& loggerName,
+                        const std::vector<spdlog::sink_ptr>& additionalSinks);
 
         void flush() override;
 
