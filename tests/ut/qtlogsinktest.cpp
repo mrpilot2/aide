@@ -3,6 +3,8 @@
 #include <memory>
 #include <string>
 #include <thread>
+#include <utility>
+#include <vector>
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -13,6 +15,7 @@
 #include <aide/logger/loggerfactory.hpp>
 #include <aide/logger/qtlogsink.hpp>
 #include <spdlog/logger.h>
+#include <spdlog/sinks/sink.h>
 
 using aide::LogLevel;
 using aide::LogRecord;
@@ -49,6 +52,70 @@ TEST_CASE("QtLogSink buffers records written through an spdlog logger",
     CHECK(record.message == QString("disk C: is almost full"));
     CHECK(record.timestamp >= before);
     CHECK(record.timestamp <= after);
+}
+
+TEST_CASE("QtLogSink maps every spdlog level to its LogLevel", "[QtLogSink]")
+{
+    const std::vector<std::pair<spdlog::level::level_enum, LogLevel>> levels{
+        {spdlog::level::trace, LogLevel::Trace},
+        {spdlog::level::debug, LogLevel::Debug},
+        {spdlog::level::info, LogLevel::Info},
+        {spdlog::level::warn, LogLevel::Warn},
+        {spdlog::level::err, LogLevel::Error},
+        {spdlog::level::critical, LogLevel::Critical},
+        {spdlog::level::off, LogLevel::Off}};
+
+    const QtLogSink sink;
+    const auto logger = loggerWithSink("qt_sink_level_test", sink);
+
+    for (const auto& [spdlogLevel, logLevel] : levels) {
+        logger->log(spdlogLevel, "message");
+        CHECK(sink.records().back().level == logLevel);
+    }
+    CHECK(sink.records().size() == levels.size());
+}
+
+TEST_CASE("QtLogSink buffers the plain message whatever pattern is set",
+          "[QtLogSink]")
+{
+    const QtLogSink sink;
+    const auto logger = loggerWithSink("qt_sink_pattern_test", sink);
+
+    // The logger hands its sinks a formatter, the sink takes a pattern.
+    logger->set_pattern("[logger] %v");
+    logger->info("first");
+    sink.spdlogSink()->set_pattern("[sink] %v");
+    logger->info("second");
+
+    const auto records = sink.records();
+    REQUIRE(records.size() == 2);
+    CHECK(records.front().message == QString("first"));
+    CHECK(records.back().message == QString("second"));
+}
+
+TEST_CASE("QtLogSink keeps its records when the logger is flushed",
+          "[QtLogSink]")
+{
+    const QtLogSink sink;
+    const auto logger = loggerWithSink("qt_sink_flush_test", sink);
+
+    logger->info("kept");
+    logger->flush();
+
+    const auto records = sink.records();
+    REQUIRE(records.size() == 1);
+    CHECK(records.front().message == QString("kept"));
+}
+
+TEST_CASE("QtLogSink's spdlog side outlives it and still accepts records",
+          "[QtLogSink]")
+{
+    auto sink         = std::make_unique<QtLogSink>();
+    const auto logger = loggerWithSink("qt_sink_lifetime_test", *sink);
+
+    sink.reset();
+
+    CHECK_NOTHROW(logger->info("after the QtLogSink is gone"));
 }
 
 TEST_CASE("QtLogSink keeps only the last 10,000 records, dropping the oldest",
