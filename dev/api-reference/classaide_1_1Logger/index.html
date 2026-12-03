@@ -1695,6 +1695,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-logger_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function Logger
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-flush" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1801,6 +1812,10 @@
 <td><strong><a href="./#function-logger">Logger</a></strong>(const <a href="../structaide_1_1FileName/">FileName</a> &amp; logFileName, const <a href="../structaide_1_1LoggerName/">LoggerName</a> &amp; loggerName)</td>
 </tr>
 <tr>
+<td></td>
+<td><strong><a href="./#function-logger">Logger</a></strong>(const <a href="../structaide_1_1FileName/">FileName</a> &amp; logFileName, const <a href="../structaide_1_1LoggerName/">LoggerName</a> &amp; loggerName, const std::vector&lt; spdlog::sink_ptr &gt; &amp; additionalSinks)</td>
+</tr>
+<tr>
 <td>virtual void</td>
 <td><strong><a href="./#function-flush">flush</a></strong>() override</td>
 </tr>
@@ -1883,24 +1898,31 @@
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">LoggerName</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">loggerName</span>
 <a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span>
 </code></pre></div>
+<h3 id="function-logger_4">function Logger<a class="headerlink" href="#function-logger_4" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">Logger</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">FileName</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">logFileName</span><span class="p">,</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">LoggerName</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">loggerName</span><span class="p">,</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">spdlog</span><span class="o">::</span><span class="n">sink_ptr</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">additionalSinks</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span>
+</code></pre></div>
 <h3 id="function-flush">function flush<a class="headerlink" href="#function-flush" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">flush</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">flush</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1LoggerInterface/#function-flush">aide::LoggerInterface::flush</a></p>
 <h3 id="function-setlevel">function setLevel<a class="headerlink" href="#function-setlevel" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setLevel</span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">LogLevel</span><span class="w"> </span><span class="n">level</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setLevel</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">LogLevel</span><span class="w"> </span><span class="n">level</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1LoggerInterface/#function-setlevel">aide::LoggerInterface::setLevel</a></p>
 <h3 id="function-disableloggingtoconsole">function disableLoggingToConsole<a class="headerlink" href="#function-disableloggingtoconsole" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">disableLoggingToConsole</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">disableLoggingToConsole</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="function-enableloggingtoconsole">function enableLoggingToConsole<a class="headerlink" href="#function-enableloggingtoconsole" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">enableLoggingToConsole</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">enableLoggingToConsole</span><span class="p">()</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-03 at 09:52:16 +0000</p>
+<p>Updated on 2026-12-03 at 17:02:15 +0000</p>
 
 
 

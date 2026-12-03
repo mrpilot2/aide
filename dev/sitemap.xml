@@ -85,6 +85,10 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1QtLogSink/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1QtSettings/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -421,6 +425,14 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/namespacespdlog/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/namespacespdlog_1_1sinks/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structSystem/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -434,6 +446,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1FileName/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1LogRecord/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>

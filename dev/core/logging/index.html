@@ -983,6 +983,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#showing-log-records-in-qt-widgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Showing log records in Qt widgets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Showing log records in Qt widgets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aides-own-sink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aIDE's own sink
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-own-sink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own sink
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#log-file-location" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1834,6 +1873,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#showing-log-records-in-qt-widgets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Showing log records in Qt widgets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Showing log records in Qt widgets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aides-own-sink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        aIDE's own sink
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#your-own-sink" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own sink
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#log-file-location" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1999,6 +2077,28 @@
 <a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>
 <a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a><span class="c1">// At the call site:</span>
 <a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a><span class="n">MyComponent</span><span class="w"> </span><span class="n">comp</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">logger</span><span class="p">(</span><span class="s">"my_component"</span><span class="p">));</span>
+</code></pre></div>
+<hr />
+<h2 id="showing-log-records-in-qt-widgets">Showing log records in Qt widgets<a class="headerlink" href="#showing-log-records-in-qt-widgets" title="Permanent link">&para;</a></h2>
+<p><code>aide::QtLogSink</code> (<code>aide/logger/qtlogsink.hpp</code>) is a thread-safe spdlog sink that makes log records available to Qt code. Each record is a <code>LogRecord</code> with <code>level</code> (a <code>LogLevel</code>), <code>timestamp</code>, <code>loggerName</code>, <code>message</code> (the unformatted text, without the file log's pattern) and <code>sequence</code>, which increases by one with every record the sink receives.</p>
+<p>The sink keeps the last <code>QtLogSink::Capacity</code> (10,000) records in a ring buffer and drops the oldest first. <code>records()</code> returns a snapshot of the buffer, oldest first. Every new record is also delivered through the <code>recordLogged(aide::LogRecord)</code> signal. The signal is always queued and emitted on the thread the sink lives in, normally the GUI thread, whichever thread logged the record. A record is in <code>records()</code> as soon as it is logged, but its signal arrives only when the GUI thread's event loop runs.</p>
+<h3 id="aides-own-sink">aIDE's own sink<a class="headerlink" href="#aides-own-sink" title="Permanent link">&para;</a></h3>
+<p>aIDE attaches one process-wide sink to every logger <code>LoggerFactory</code> creates: the application logger, the loggers from <code>Application::logger(name)</code> and <code>LoggerFactory::createLogger(name)</code>, and their macro counterparts. It is attached when the logger is created, so it holds records from startup on. Read the buffered history first, then follow new records:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/logger/loggerfactory.hpp&gt;</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/logger/qtlogsink.hpp&gt;</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">sink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">LoggerFactory</span><span class="o">::</span><span class="n">logSink</span><span class="p">();</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sink</span><span class="p">,</span><span class="w"> </span><span class="n">SIGNAL</span><span class="p">(</span><span class="n">recordLogged</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">LogRecord</span><span class="p">)),</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">                 </span><span class="n">myLogView</span><span class="p">,</span><span class="w"> </span><span class="n">SLOT</span><span class="p">(</span><span class="n">append</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">LogRecord</span><span class="p">)));</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">record</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">sink</span><span class="p">.</span><span class="n">records</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">myLogView</span><span class="o">-&gt;</span><span class="n">append</span><span class="p">(</span><span class="n">record</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>The string-based <code>connect</code> keeps this working in shared Windows builds; see <code>CODING_STANDARDS.md</code>. Because the signal is queued, a record can be in the <code>records()</code> snapshot while its signal is still on the way. Have <code>append()</code> skip any record whose <code>sequence</code> is not greater than the last one it showed, so such a record is shown once.</p>
+<h3 id="your-own-sink">Your own sink<a class="headerlink" href="#your-own-sink" title="Permanent link">&para;</a></h3>
+<p>To capture a logger that aIDE doesn't create, attach a sink of your own. <code>spdlogSink()</code> can be attached to any number of spdlog loggers, and outlives the <code>QtLogSink</code> safely: once the <code>QtLogSink</code> is destroyed, records are no longer delivered.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">sink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">QtLogSink</span><span class="p">(</span><span class="n">myWidget</span><span class="p">);</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">logger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">spdlog</span><span class="o">::</span><span class="n">logger</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"my_backend"</span><span class="p">,</span><span class="w"> </span><span class="n">sink</span><span class="o">-&gt;</span><span class="n">spdlogSink</span><span class="p">());</span>
 </code></pre></div>
 <hr />
 <h2 id="log-file-location">Log file location<a class="headerlink" href="#log-file-location" title="Permanent link">&para;</a></h2>
