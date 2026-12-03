@@ -149,6 +149,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       menucontainertest.cpp
       multicolumnsortfilterproxymodeltest.cpp
       notificationballoonhosttest.cpp
+      notificationlogitemdelegatetest.cpp
       notificationlogmodeltest.cpp
       notificationmanagertest.cpp
       notificationtimestampformattertest.cpp
