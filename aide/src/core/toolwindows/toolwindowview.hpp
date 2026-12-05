@@ -155,6 +155,14 @@ namespace aide::core
             const HierarchicalId& id) const = 0;
 
         /**
+         * @brief Gives the Tool Window the size @p size at its place (see
+         * toolWindowSize()): now if it is shown, otherwise when it is shown
+         * next. Without a size it gets the one ADS gives it.
+         */
+        virtual void setToolWindowSize(const HierarchicalId& id,
+                                       std::optional<int> size) = 0;
+
+        /**
          * @brief Applies the look of the Tool Window Bars and the layout of
          * the six places, also to the Tool Windows shown right now.
          */

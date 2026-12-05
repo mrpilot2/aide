@@ -254,7 +254,7 @@ TEST_CASE("The Window menu offers Active Tool Window and Tool Windows",
     REQUIRE(moveTo != nullptr);
 
     REQUIRE(entries(*window) ==
-            QStringList{"Active Tool Window", "Tool Windows"});
+            QStringList{"Layouts", "Active Tool Window", "Tool Windows"});
     REQUIRE(entries(*active) ==
             QStringList{"Hide Active Tool Window", "Hide Side Tool Windows",
                         "Hide Bottom Tool Windows", "Hide All Windows",
