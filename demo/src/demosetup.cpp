@@ -10,7 +10,9 @@
 #include <QMessageBox>
 #include <QPalette>
 #include <QSplitter>
+#include <QStandardItemModel>
 #include <QString>
+#include <QTreeView>
 #include <QUrl>
 
 #include <aide/aideconstants.hpp>
@@ -25,6 +27,8 @@
 #include <aide/notificationgroup.hpp>
 #include <aide/settingsinterface.hpp>
 #include <aide/theme.hpp>
+#include <aide/toolwindowdescriptor.hpp>
+#include <aide/toolwindowmanagerinterface.hpp>
 #include <aide/widgethelptopic.hpp>
 
 #include "colorschemereactor.hpp"
@@ -44,6 +48,36 @@ namespace
     {
         static const aide::HelpTopicId topic{QStringLiteral("demo-workspace")};
         return topic;
+    }
+
+    // A static, fake file tree: the demo only shows where a project view
+    // would live, it doesn't read the disk.
+    QWidget* createProjectTree()
+    {
+        auto* model = new QStandardItemModel;
+        auto* root  = new QStandardItem(QStringLiteral("demo-project"));
+        model->appendRow(root);
+
+        auto* src = new QStandardItem(QStringLiteral("src"));
+        src->appendRow(new QStandardItem(QStringLiteral("main.cpp")));
+        src->appendRow(new QStandardItem(QStringLiteral("demosetup.cpp")));
+        src->appendRow(new QStandardItem(QStringLiteral("demosetup.hpp")));
+        root->appendRow(src);
+
+        auto* help = new QStandardItem(QStringLiteral("help"));
+        help->appendRow(new QStandardItem(QStringLiteral("index.md")));
+        root->appendRow(help);
+
+        root->appendRow(new QStandardItem(QStringLiteral("CMakeLists.txt")));
+        root->appendRow(new QStandardItem(QStringLiteral("README.md")));
+
+        auto* tree = new QTreeView;
+        model->setParent(tree);
+        tree->setModel(model);
+        tree->setHeaderHidden(true);
+        tree->setEditTriggers(QAbstractItemView::NoEditTriggers);
+        tree->expandAll();
+        return tree;
     }
 } // namespace
 
@@ -88,6 +122,14 @@ namespace demo
             .setHelpBaseUrl(QUrl(
                 QStringLiteral("https://mrpilot2.github.io/aide/demo-help/")))
             .declareHelpTopic(workspaceHelpTopic());
+
+        // Tool Windows need aIDE's optional Tool Windows build component;
+        // without it the demo runs with a plain main window.
+        if (aide::ApplicationConfig::isAvailable(
+                aide::ApplicationConfig::Feature::ToolWindows)) {
+            config.setEnabled(aide::ApplicationConfig::Feature::ToolWindows,
+                              true);
+        }
         return config;
     }
 
@@ -97,6 +139,7 @@ namespace demo
         auto colorSchemeReactor = watchColorScheme(app);
 
         buildCentralWidget(app);
+        registerToolWindows(app);
         registerDemoSettingsPages(app);
 
         extendFileMenu(app);
@@ -195,6 +238,26 @@ namespace demo
             !splitterState.isEmpty()) {
             centralSplitter->restoreState(splitterState);
         }
+    }
+
+    void registerToolWindows(const aide::Application& app)
+    {
+        if (!app.config().isEnabled(
+                aide::ApplicationConfig::Feature::ToolWindows)) {
+            return;
+        }
+
+        // The factory runs the first time the Project Tool Window is shown.
+        constexpr int projectWidth{260};
+        app.toolWindowManager().registerToolWindow(
+            aide::ToolWindowDescriptor{aide::HierarchicalId("Project"),
+                                       QApplication::tr("Project")}
+                .setDefaultPlace(aide::ToolWindowAnchor::Left,
+                                 aide::ToolWindowSplit::Primary)
+                .setInitiallyVisible(true)
+                .setInitialSize(projectWidth)
+                .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_1)),
+            createProjectTree);
     }
 
     void registerDemoSettingsPages(const aide::Application& app)
