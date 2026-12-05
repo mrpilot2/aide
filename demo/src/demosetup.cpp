@@ -51,6 +51,13 @@ namespace
         return topic;
     }
 
+    // Help Topic of the demo's Project Tool Window.
+    const aide::HelpTopicId& projectHelpTopic()
+    {
+        static const aide::HelpTopicId topic{QStringLiteral("demo-project")};
+        return topic;
+    }
+
     bool toolWindowsEnabled(const aide::Application& app)
     {
         return app.config().isEnabled(
@@ -268,7 +275,8 @@ namespace demo
                                  aide::ToolWindowSplit::Primary)
                 .setInitiallyVisible(true)
                 .setInitialSize(projectWidth)
-                .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_1)),
+                .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_1))
+                .setHelpTopic(projectHelpTopic()),
             createProjectTree);
 
         // aIDE's built-in Notifications Tool Window comes without a
