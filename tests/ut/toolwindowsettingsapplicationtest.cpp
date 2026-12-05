@@ -52,46 +52,71 @@ namespace
     constexpr int WINDOW_WIDTH{1200};
     constexpr int WINDOW_HEIGHT{900};
 
-    // The Tool Windows settings as aIDE stores them, in the versionable
-    // settings.
+    // The settings this file's tests change, as aIDE stores them: the Tool
+    // Windows settings in the versionable store, and what an exit writes to
+    // the unversionable one.
+    struct StoredKey
+    {
+        bool versionable;
+        const char* key;
+    };
     constexpr std::array STORED_KEYS{
-        "Appearance/ToolWindows/ShowBars",
-        "Appearance/ToolWindows/ShowNames",
-        "Appearance/ToolWindows/SideBySideLeft",
-        "Appearance/ToolWindows/SideBySideRight",
-        "Appearance/ToolWindows/Widescreen",
-        "Appearance/ToolWindows/RememberSizePerToolWindow",
-        "System/Behavior/AskExitConfirmation",
+        StoredKey{.versionable = true,
+                  .key         = "Appearance/ToolWindows/ShowBars"},
+        StoredKey{.versionable = true,
+                  .key         = "Appearance/ToolWindows/ShowNames"},
+        StoredKey{.versionable = true,
+                  .key         = "Appearance/ToolWindows/SideBySideLeft"},
+        StoredKey{.versionable = true,
+                  .key         = "Appearance/ToolWindows/SideBySideRight"},
+        StoredKey{.versionable = true,
+                  .key         = "Appearance/ToolWindows/Widescreen"},
+        StoredKey{.versionable = true,
+                  .key = "Appearance/ToolWindows/RememberSizePerToolWindow"},
+        StoredKey{.versionable = true,
+                  .key         = "System/Behavior/AskExitConfirmation"},
+        StoredKey{.versionable = false, .key = "Geometry/MainWindow"},
+        StoredKey{.versionable = false, .key = "State/MainWindow"},
+        StoredKey{.versionable = false, .key = "State/ToolWindows"},
     };
 
-    // Starts every test from the default Tool Windows settings and puts the
-    // stored ones back afterwards, so no other test sees this test's
-    // settings. Also lets the main window close without the exit
-    // confirmation.
+    std::unique_ptr<QSettings> openSettings(bool versionable)
+    {
+        return std::make_unique<QSettings>(
+            ORGANIZATION, versionable
+                              ? QString(APPLICATION)
+                              : QString(APPLICATION) + "_unversionable");
+    }
+
+    // Starts every test from the default Tool Windows settings and an empty
+    // arrangement and puts the stored ones back afterwards, so no other test
+    // sees this test's settings. Also lets the main window close without the
+    // exit confirmation.
     class StoredSettingsGuard
     {
     public:
         StoredSettingsGuard()
         {
-            QSettings settings{ORGANIZATION, APPLICATION};
-            for (const auto* key : STORED_KEYS) {
-                if (settings.contains(key)) {
-                    m_previous[key] = settings.value(key);
+            for (const auto& stored : STORED_KEYS) {
+                const auto settings = openSettings(stored.versionable);
+                if (settings->contains(stored.key)) {
+                    m_previous[stored.key] = settings->value(stored.key);
                 }
-                settings.remove(key);
+                settings->remove(stored.key);
             }
-            settings.setValue("System/Behavior/AskExitConfirmation", false);
+            openSettings(true)->setValue("System/Behavior/AskExitConfirmation",
+                                         false);
         }
 
         ~StoredSettingsGuard()
         {
-            QSettings settings{ORGANIZATION, APPLICATION};
-            for (const auto* key : STORED_KEYS) {
-                if (const auto it = m_previous.find(key);
+            for (const auto& stored : STORED_KEYS) {
+                const auto settings = openSettings(stored.versionable);
+                if (const auto it = m_previous.find(stored.key);
                     it != m_previous.end()) {
-                    settings.setValue(key, it->second);
+                    settings->setValue(stored.key, it->second);
                 } else {
-                    settings.remove(key);
+                    settings->remove(stored.key);
                 }
             }
         }
