@@ -334,6 +334,21 @@
         <translation>视图模式</translation>
     </message>
     <message>
+        <source>Move To</source>
+        <translation>移动到</translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>最大化工具窗口</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>调整大小</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
         <source>Dock Pinned</source>
         <translation>停靠固定</translation>
     </message>
@@ -348,10 +363,6 @@
     <message>
         <source>Window</source>
         <translation>窗口</translation>
-    </message>
-    <message>
-        <source>Move To</source>
-        <translation>移动到</translation>
     </message>
     <message>
         <source>Left Top</source>
@@ -376,14 +387,6 @@
     <message>
         <source>Bottom Right</source>
         <translation>底部右侧</translation>
-    </message>
-    <message>
-        <source>Maximize Tool Window</source>
-        <translation>最大化工具窗口</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>调整大小</translation>
     </message>
     <message>
         <source>Stretch to Left</source>
@@ -421,22 +424,6 @@
         <translation>视图模式</translation>
     </message>
     <message>
-        <source>Dock Pinned</source>
-        <translation>停靠固定</translation>
-    </message>
-    <message>
-        <source>Dock Unpinned</source>
-        <translation>停靠取消固定</translation>
-    </message>
-    <message>
-        <source>Float</source>
-        <translation>浮动</translation>
-    </message>
-    <message>
-        <source>Window</source>
-        <translation>窗口</translation>
-    </message>
-    <message>
         <source>Move To</source>
         <translation>移动到</translation>
     </message>
@@ -457,48 +444,8 @@
         <translation>帮助</translation>
     </message>
     <message>
-        <source>Left Top</source>
-        <translation>左侧顶部</translation>
-    </message>
-    <message>
-        <source>Left Bottom</source>
-        <translation>左侧底部</translation>
-    </message>
-    <message>
-        <source>Right Top</source>
-        <translation>右侧顶部</translation>
-    </message>
-    <message>
-        <source>Right Bottom</source>
-        <translation>右侧底部</translation>
-    </message>
-    <message>
-        <source>Bottom Left</source>
-        <translation>底部左侧</translation>
-    </message>
-    <message>
-        <source>Bottom Right</source>
-        <translation>底部右侧</translation>
-    </message>
-    <message>
         <source>Resize</source>
         <translation>调整大小</translation>
-    </message>
-    <message>
-        <source>Stretch to Left</source>
-        <translation>向左拉伸</translation>
-    </message>
-    <message>
-        <source>Stretch to Right</source>
-        <translation>向右拉伸</translation>
-    </message>
-    <message>
-        <source>Stretch to Top</source>
-        <translation>向上拉伸</translation>
-    </message>
-    <message>
-        <source>Stretch to Bottom</source>
-        <translation>向下拉伸</translation>
     </message>
 </context>
 <context>
