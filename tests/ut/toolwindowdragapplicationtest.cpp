@@ -16,11 +16,12 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
@@ -40,17 +41,8 @@ namespace
 
     // A shown main window of a fixed size with Tool Windows on, a central
     // widget and a visible Project Tool Window at Left/Primary.
-    struct DraggableProject
+    struct DraggableProject : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
-
         DraggableProject()
         {
             mainWindow().setCentralWidget(central);
@@ -61,38 +53,11 @@ namespace
                 projectContent);
         }
 
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
-        }
-
-        [[nodiscard]] QWidget* titleBar(const HierarchicalId& id) const
-        {
-            const auto name =
-                QString("aide_toolWindowTitleBar/%1").arg(id.name().c_str());
-            for (auto* widget : mainWindow().findChildren<QWidget*>(name)) {
-                if (widget->isVisible()) { return widget; }
-            }
-            return nullptr;
-        }
-
         // Drags the title bar of @p id with the left mouse button and drops
         // it at @p target, in main window coordinates.
         void dragTitleBar(const HierarchicalId& id, QPoint target) const
         {
-            auto* const title = titleBar(id);
+            auto* const title = aide::test::titleBar(mainWindow(), id);
             REQUIRE(title != nullptr);
             drag(*title, target);
         }
@@ -202,10 +167,6 @@ namespace
             return {widget.mapTo(&mainWindow(), QPoint{0, 0}), widget.size()};
         }
 
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app{numberOfArgs, appName.data(), prepare()};
         QLineEdit* central{new QLineEdit("central content")};
         QLineEdit* projectContent{new QLineEdit("project")};
     };
@@ -214,9 +175,7 @@ namespace
 TEST_CASE("Dragging a Tool Window's title bar moves it to another place",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const DraggableProject fixture;
     fixture.showMainWindow();
 
@@ -234,9 +193,7 @@ TEST_CASE("Dragging a Tool Window's title bar moves it to another place",
 TEST_CASE("Dropping a Tool Window hides the one visible at that place",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const DraggableProject fixture;
     auto* const logContent = new QLabel("log");
     fixture.manager().registerToolWindow(
@@ -264,9 +221,7 @@ TEST_CASE("Dropping a Tool Window hides the one visible at that place",
 TEST_CASE("A Tool Window dropped outside the six places stays where it was",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const DraggableProject fixture;
     fixture.showMainWindow();
     const QSignalSpy hidden(&fixture.manager(),
@@ -288,9 +243,7 @@ TEST_CASE("A Tool Window dropped outside the six places stays where it was",
 TEST_CASE("A dropped Tool Window's bar button moves to its new place",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const DraggableProject fixture;
     const HierarchicalId notifications{"Test Notifications"};
     fixture.manager().registerToolWindow(
@@ -328,7 +281,7 @@ TEST_CASE("While a Tool Window is dragged, the place it aims at is highlighted",
 #endif
     const DraggableProject fixture;
     fixture.showMainWindow();
-    auto* const title = fixture.titleBar(PROJECT);
+    auto* const title = aide::test::titleBar(fixture.mainWindow(), PROJECT);
     REQUIRE(title != nullptr);
     const auto area = fixture.dockingArea();
     // The bottom right corner is nearer the bottom edge than the right one.
@@ -359,7 +312,7 @@ TEST_CASE("Over the central area a drag highlights nothing", "[Application]")
 #endif
     const DraggableProject fixture;
     fixture.showMainWindow();
-    auto* const title = fixture.titleBar(PROJECT);
+    auto* const title = aide::test::titleBar(fixture.mainWindow(), PROJECT);
     REQUIRE(title != nullptr);
     const auto centralCenter = fixture.rect(*fixture.central).center();
     const auto end = title->mapFrom(&fixture.mainWindow(), centralCenter);
@@ -383,7 +336,7 @@ TEST_CASE("Only the left mouse button drags a Tool Window", "[Application]")
 #endif
     const DraggableProject fixture;
     fixture.showMainWindow();
-    auto* const title = fixture.titleBar(PROJECT);
+    auto* const title = aide::test::titleBar(fixture.mainWindow(), PROJECT);
     REQUIRE(title != nullptr);
 
     fixture.drag(*title, fixture.onRightEdge(LOWER_HALF), Qt::RightButton);
@@ -401,7 +354,7 @@ TEST_CASE("Double-clicking a Tool Window's title bar keeps it docked",
 #endif
     const DraggableProject fixture;
     fixture.showMainWindow();
-    auto* const title = fixture.titleBar(PROJECT);
+    auto* const title = aide::test::titleBar(fixture.mainWindow(), PROJECT);
     REQUIRE(title != nullptr);
 
     QTest::mouseDClick(title, Qt::LeftButton, {}, title->rect().center());
@@ -420,7 +373,7 @@ TEST_CASE("Dragging the free space of a title bar moves its Tool Window",
 #endif
     const DraggableProject fixture;
     fixture.showMainWindow();
-    QWidget* areaTitleBar = fixture.titleBar(PROJECT);
+    QWidget* areaTitleBar = aide::test::titleBar(fixture.mainWindow(), PROJECT);
     while (areaTitleBar != nullptr &&
            !areaTitleBar->inherits("ads::CDockAreaTitleBar")) {
         areaTitleBar = areaTitleBar->parentWidget();

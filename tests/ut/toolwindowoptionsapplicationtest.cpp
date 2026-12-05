@@ -28,63 +28,41 @@
 #include <aide/toolwindowmanagerinterface.hpp>
 
 #include "mockurllauncher.hpp"
+#include "toolwindowtestfixture.hpp"
 
 using aide::HelpTopicId;
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
+    using aide::test::entry;
+    using aide::test::OpenedMenu;
+    using aide::test::openMenu;
+    using aide::test::openOptionsMenu;
+    using aide::test::optionsButton;
+    using aide::test::visibleButton;
+
     // An Application with Tool Windows on, opening URLs through a mock
     // launcher; help is active unless the constructor is told otherwise.
-    struct HelpToolWindowApplication
+    struct HelpToolWindowApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare(
-            const std::shared_ptr<aide::test::MockUrlLauncher>& launcher,
-            bool helpActive)
+        static aide::ApplicationConfig prepareHelp(bool helpActive)
         {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            auto config = aide::ApplicationConfig{}
-                              .setEnabled(Feature::ToolWindows, true)
-                              .setUrlLauncher(launcher);
+            auto config = prepare();
             if (helpActive) { config.setHelpBaseUrl(QUrl("https://x/help")); }
             return config;
         }
 
         explicit HelpToolWindowApplication(bool helpActive = true)
-            : app{numberOfArgs, appName.data(), prepare(launcher, helpActive)}
+            : ToolWindowTestApplication{prepareHelp(helpActive),
+                                        {.mockLauncher = true}}
         {
             app.mainWindow()->setCentralWidget(central);
         }
 
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
-        }
-
-        std::shared_ptr<aide::test::MockUrlLauncher> launcher{
-            std::make_shared<aide::test::MockUrlLauncher>()};
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app;
         QLineEdit* central{new QLineEdit("central content")};
     };
 
@@ -96,22 +74,6 @@ namespace
     ToolWindowDescriptor project()
     {
         return ToolWindowDescriptor{PROJECT, "Project"};
-    }
-
-    QAbstractButton* visibleButton(const QWidget& window, const QString& name)
-    {
-        for (auto* button : window.findChildren<QAbstractButton*>(name)) {
-            if (button->isVisible()) { return button; }
-        }
-        return nullptr;
-    }
-
-    QAbstractButton* optionsButton(const QWidget& window,
-                                   const HierarchicalId& id)
-    {
-        return visibleButton(
-            window,
-            QString("aide_toolWindowOptions/%1").arg(id.name().c_str()));
     }
 
     // ADS elides a tab title that does not fit (e.g. "Proj…", depending on
@@ -127,49 +89,6 @@ namespace
         return nullptr;
     }
 
-    // What a popup menu showed when it was opened: the menu itself and its
-    // entries' texts (an empty string for a separator).
-    struct OpenedMenu
-    {
-        QPointer<QMenu> menu;
-        QStringList entries;
-    };
-
-    // Records and closes the popup menu @p open opens. Works for menus that
-    // block in exec() as well as for popup().
-    OpenedMenu openMenu(const std::function<void()>& open)
-    {
-        OpenedMenu opened;
-        bool seen{false};
-        QTimer timer;
-        timer.setInterval(0);
-        QObject::connect(&timer, &QTimer::timeout, &timer, [&] {
-            auto* menu =
-                qobject_cast<QMenu*>(QApplication::activePopupWidget());
-            if (menu == nullptr) { return; }
-            opened.menu = menu;
-            for (const auto* action : menu->actions()) {
-                opened.entries
-                    << (action->isSeparator() ? QString{} : action->text());
-            }
-            seen = true;
-            timer.stop();
-            menu->close();
-        });
-        timer.start();
-        open();
-        REQUIRE(QTest::qWaitFor([&] { return seen; }));
-        return opened;
-    }
-
-    // Opens the options menu through the "⋮" button.
-    OpenedMenu openOptionsMenu(const QWidget& window, const HierarchicalId& id)
-    {
-        auto* const button = optionsButton(window, id);
-        REQUIRE(button != nullptr);
-        return openMenu([button] { button->click(); });
-    }
-
     // Opens the menu a right-click on the title in the title bar opens.
     OpenedMenu openTitleContextMenu(const QWidget& window, const QString& title)
     {
@@ -183,14 +102,6 @@ namespace
         });
     }
 
-    QAction* actionWithText(const QMenu& menu, const QString& text)
-    {
-        for (auto* action : menu.actions()) {
-            if (action->text() == text) { return action; }
-        }
-        return nullptr;
-    }
-
     // Triggers the options-menu entry @p text of @p id, inside the submenu
     // @p submenu if that is not empty.
     void triggerOptionsEntry(const QWidget& window, const HierarchicalId& id,
@@ -200,12 +111,12 @@ namespace
         REQUIRE(opened.menu != nullptr);
         const QMenu* menu = opened.menu;
         if (!submenu.isEmpty()) {
-            const auto* const parent = actionWithText(*menu, submenu);
+            const auto* const parent = entry(*menu, submenu);
             REQUIRE(parent != nullptr);
             menu = parent->menu();
             REQUIRE(menu != nullptr);
         }
-        auto* const action = actionWithText(*menu, text);
+        auto* const action = entry(*menu, text);
         REQUIRE(action != nullptr);
         action->trigger();
     }
@@ -214,9 +125,7 @@ namespace
 TEST_CASE("Declared Help Topics include the Tool Windows' topics",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project().setHelpTopic(PROJECT_TOPIC),
                                          new QLabel("project"));
@@ -229,9 +138,7 @@ TEST_CASE("Declared Help Topics include the Tool Windows' topics",
 TEST_CASE("Context Help inside a Tool Window opens its Help Topic",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     auto* const content = new QLineEdit;
     fixture.manager().registerToolWindow(
@@ -249,9 +156,7 @@ TEST_CASE("Context Help inside a Tool Window opens its Help Topic",
 TEST_CASE("The options button and a title right-click open the same menu",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project().setInitiallyVisible(true),
                                          new QLabel("project"));
@@ -274,9 +179,7 @@ TEST_CASE("The options button and a title right-click open the same menu",
 TEST_CASE("Client title actions are buttons before the options button",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project().setInitiallyVisible(true),
                                          new QLabel("project"));
@@ -311,9 +214,7 @@ TEST_CASE("A title action for an unregistered Tool Window is deleted",
 TEST_CASE("Client options-menu entries come first, above a separator",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project().setInitiallyVisible(true),
                                          new QLabel("project"));
@@ -332,16 +233,14 @@ TEST_CASE("Client options-menu entries come first, above a separator",
 
 TEST_CASE("Move To offers the other five places", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project().setInitiallyVisible(true),
                                          new QLabel("project"));
     fixture.showMainWindow();
     const auto opened = openOptionsMenu(fixture.mainWindow(), PROJECT);
     REQUIRE(opened.menu != nullptr);
-    const auto* const moveTo = actionWithText(*opened.menu, "Move To");
+    const auto* const moveTo = entry(*opened.menu, "Move To");
     REQUIRE(moveTo != nullptr);
     REQUIRE(moveTo->menu() != nullptr);
 
@@ -357,9 +256,7 @@ TEST_CASE("Move To offers the other five places", "[Application]")
 TEST_CASE("Move To moves the Tool Window and hides the one already there",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     const HierarchicalId structure{"Test Structure"};
     auto* const content = new QLabel("project");
@@ -388,9 +285,7 @@ TEST_CASE("Move To moves the Tool Window and hides the one already there",
 TEST_CASE("moveTo() moves a hidden Tool Window without showing it",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project(), new QLabel("project"));
 
@@ -405,9 +300,7 @@ TEST_CASE("moveTo() moves a hidden Tool Window without showing it",
 TEST_CASE("Moving a hidden Tool Window moves its Tool Window Bar button",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project(), new QLabel("project"));
 
@@ -426,9 +319,7 @@ TEST_CASE("Moving a hidden Tool Window moves its Tool Window Bar button",
 TEST_CASE("Help in the options menu opens the Tool Window's Help Topic",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(
         project().setHelpTopic(PROJECT_TOPIC).setInitiallyVisible(true),
@@ -444,9 +335,7 @@ TEST_CASE("Help in the options menu opens the Tool Window's Help Topic",
 TEST_CASE("The options menu offers no Help without a Help Topic",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project().setInitiallyVisible(true),
                                          new QLabel("project"));
@@ -461,9 +350,7 @@ TEST_CASE("The options menu offers no Help without a Help Topic",
 TEST_CASE("The options menu offers no Help while help is inactive",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const HelpToolWindowApplication fixture{false};
     fixture.manager().registerToolWindow(
         project().setHelpTopic(PROJECT_TOPIC).setInitiallyVisible(true),

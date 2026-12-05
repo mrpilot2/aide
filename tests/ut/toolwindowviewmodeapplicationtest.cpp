@@ -24,56 +24,31 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowDescriptor;
 using aide::constants::CONSTANTS;
 using ViewMode = aide::ToolWindowViewMode;
-using Feature  = aide::ApplicationConfig::Feature;
 
 namespace
 {
+    using aide::test::barButton;
+    using aide::test::checkedEntries;
+    using aide::test::entries;
+    using aide::test::entry;
+    using aide::test::openMenu;
+    using aide::test::optionsButton;
+    using aide::test::submenu;
+    using aide::test::visibleButton;
+
     // An Application with Tool Windows on and a focusable central widget.
-    struct ViewModeApplication
+    struct ViewModeApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
+        ViewModeApplication() { app.mainWindow()->setCentralWidget(central); }
 
-        ViewModeApplication()
-            : app{numberOfArgs, appName.data(), prepare()}
-        {
-            app.mainWindow()->setCentralWidget(central);
-        }
-
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
-        }
-
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app;
         QLineEdit* central{new QLineEdit("central content")};
     };
-
     // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
     const HierarchicalId PROJECT{HierarchicalId("Test Project")};
     // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
@@ -95,41 +70,6 @@ namespace
         QLineEdit* project{new QLineEdit("project content")};
     };
 
-    QAbstractButton* visibleButton(const QWidget& window, const QString& name)
-    {
-        for (auto* button : window.findChildren<QAbstractButton*>(name)) {
-            if (button->isVisible()) { return button; }
-        }
-        return nullptr;
-    }
-
-    QAction* actionWithText(const QMenu& menu, const QString& text)
-    {
-        for (auto* action : menu.actions()) {
-            if (action->text() == text) { return action; }
-        }
-        return nullptr;
-    }
-
-    QStringList entries(const QMenu& menu)
-    {
-        QStringList texts;
-        for (const auto* action : menu.actions()) {
-            texts << (action->isSeparator() ? QString{} : action->text());
-        }
-        return texts;
-    }
-
-    // The texts of the checked entries of @p menu.
-    QStringList checkedEntries(const QMenu& menu)
-    {
-        QStringList texts;
-        for (const auto* action : menu.actions()) {
-            if (action->isChecked()) { texts << action->text(); }
-        }
-        return texts;
-    }
-
     // What a popup menu showed: its entries (an empty string for a
     // separator), and those of its View Mode submenu with the checked ones.
     struct ShownMenu
@@ -140,36 +80,21 @@ namespace
     };
 
     // Records the popup menu @p open opens, triggers the entry @p choose of
-    // its View Mode submenu if that is not empty, and closes it. Works for
-    // menus that block in exec() as well as for popup().
+    // its View Mode submenu if that is not empty, and closes it.
     ShownMenu showMenu(const std::function<void()>& open,
                        const QString& choose = {})
     {
         ShownMenu shown;
         QPointer<QAction> chosen;
-        bool seen{false};
-        QTimer timer;
-        timer.setInterval(0);
-        QObject::connect(&timer, &QTimer::timeout, &timer, [&] {
-            auto* menu =
-                qobject_cast<QMenu*>(QApplication::activePopupWidget());
-            if (menu == nullptr) { return; }
-            seen = true;
-            timer.stop();
-            shown.entries = entries(*menu);
-            if (const auto* viewMode = actionWithText(*menu, "View Mode");
-                viewMode != nullptr && viewMode->menu() != nullptr) {
-                shown.viewModes        = entries(*viewMode->menu());
-                shown.checkedViewModes = checkedEntries(*viewMode->menu());
-                if (!choose.isEmpty()) {
-                    chosen = actionWithText(*viewMode->menu(), choose);
-                }
-            }
-            menu->close();
-        });
-        timer.start();
-        open();
-        REQUIRE(QTest::qWaitFor([&] { return seen; }));
+        shown.entries = openMenu(open, [&](QMenu& menu) {
+                            const auto* viewMode = submenu(menu, "View Mode");
+                            if (viewMode == nullptr) { return; }
+                            shown.viewModes        = entries(*viewMode);
+                            shown.checkedViewModes = checkedEntries(*viewMode);
+                            if (!choose.isEmpty()) {
+                                chosen = entry(*viewMode, choose);
+                            }
+                        }).entries;
         if (!choose.isEmpty()) {
             REQUIRE(chosen != nullptr);
             chosen->trigger();
@@ -181,24 +106,21 @@ namespace
     ShownMenu showOptionsMenu(const QWidget& window, const HierarchicalId& id,
                               const QString& choose = {})
     {
-        const auto name =
-            QString("aide_toolWindowOptions/%1").arg(id.name().c_str());
         // A title bar that was just created shows its buttons a moment
         // later.
         QAbstractButton* button{nullptr};
         REQUIRE(QTest::qWaitFor([&] {
-            button = visibleButton(window, name);
+            button = optionsButton(window, id);
             return button != nullptr;
         }));
         return showMenu([button] { button->click(); }, choose);
     }
+
 } // namespace
 
 TEST_CASE("The options menu offers the four View Modes first", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ProjectToolWindow fixture;
 
     const auto shown = showOptionsMenu(fixture.mainWindow(), PROJECT);
@@ -213,9 +135,7 @@ TEST_CASE("The options menu offers the four View Modes first", "[Application]")
 TEST_CASE("Choosing a View Mode in the options menu changes and checks it",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const auto [text, mode] =
         GENERATE(std::pair{"Dock Unpinned", ViewMode::DockUnpinned},
                  std::pair{"Float", ViewMode::Float},
@@ -239,12 +159,6 @@ namespace
     // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
     const HierarchicalId VIEW_MODE{
         CONSTANTS().WINDOW_ACTIVE_TOOL_WINDOW.addLevel("View Mode")};
-
-    QMenu* submenu(const QMenu& menu, const QString& text)
-    {
-        const auto* const action = actionWithText(menu, text);
-        return action == nullptr ? nullptr : action->menu();
-    }
 
     // Window ▸ Active Tool Window.
     QMenu* activeToolWindowMenu(const aide::core::MainWindowInterface& window)
@@ -270,9 +184,7 @@ namespace
 TEST_CASE("Active Tool Window offers View Mode between Maximize and Move To",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ProjectToolWindow fixture;
     const auto* const active = activeToolWindowMenu(fixture.mainWindow());
     REQUIRE(active != nullptr);
@@ -290,9 +202,7 @@ TEST_CASE("Active Tool Window offers View Mode between Maximize and Move To",
 TEST_CASE("Active Tool Window View Mode changes the Active Tool Window's mode",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const auto [level, mode] =
         GENERATE(std::pair{"Dock Unpinned", ViewMode::DockUnpinned},
                  std::pair{"Float", ViewMode::Float},
@@ -317,9 +227,7 @@ TEST_CASE("Active Tool Window View Mode changes the Active Tool Window's mode",
 TEST_CASE("Active Tool Window View Mode is disabled without one",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ProjectToolWindow fixture;
     REQUIRE_FALSE(fixture.manager().activeToolWindow().has_value());
 
@@ -338,13 +246,6 @@ namespace
             [widget] { return QApplication::focusWidget() == widget; });
     }
 
-    QAbstractButton* barButton(const QWidget& window, const HierarchicalId& id)
-    {
-        return visibleButton(
-            window,
-            QString("aide_toolWindowBarButton/%1").arg(id.name().c_str()));
-    }
-
     int leftIn(const QWidget& window, const QWidget& widget)
     {
         return widget.mapTo(&window, QPoint{0, 0}).x();
@@ -354,9 +255,7 @@ namespace
 TEST_CASE("Dock Unpinned hides when the focus leaves the Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ProjectToolWindow fixture;
     fixture.manager().setViewMode(PROJECT, ViewMode::DockUnpinned);
     fixture.manager().activate(PROJECT);
@@ -372,9 +271,7 @@ TEST_CASE("Dock Unpinned hides when the focus leaves the Tool Window",
 
 TEST_CASE("The bar button toggles a Dock Unpinned Tool Window", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ProjectToolWindow fixture;
     fixture.manager().setViewMode(PROJECT, ViewMode::DockUnpinned);
     fixture.manager().hide(PROJECT);
@@ -395,9 +292,7 @@ TEST_CASE("The bar button toggles a Dock Unpinned Tool Window", "[Application]")
 
 TEST_CASE("A Dock Unpinned title bar has only aIDE's buttons", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ProjectToolWindow fixture;
     fixture.manager().setViewMode(PROJECT, ViewMode::DockUnpinned);
     const auto& window = fixture.mainWindow();
@@ -419,9 +314,7 @@ TEST_CASE("A Dock Unpinned title bar has only aIDE's buttons", "[Application]")
 TEST_CASE("A Dock Unpinned Tool Window slides over the central area",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ProjectToolWindow fixture;
     const auto& window   = fixture.mainWindow();
     const int pinnedLeft = leftIn(window, *fixture.central);
@@ -441,9 +334,7 @@ TEST_CASE("A Dock Unpinned Tool Window slides over the central area",
 TEST_CASE("Float shows the Tool Window in a window kept above the main window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ProjectToolWindow fixture;
 
     fixture.manager().setViewMode(PROJECT, ViewMode::Float);
@@ -461,9 +352,7 @@ TEST_CASE("Float shows the Tool Window in a window kept above the main window",
 TEST_CASE("Window shows the Tool Window in an ordinary top-level window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ProjectToolWindow fixture;
 
     fixture.manager().setViewMode(PROJECT, ViewMode::Window);
@@ -478,9 +367,7 @@ TEST_CASE("Window shows the Tool Window in an ordinary top-level window",
 TEST_CASE("Dock Pinned puts a floating Tool Window back into the main window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const auto mode =
         GENERATE(ViewMode::Float, ViewMode::Window, ViewMode::DockUnpinned);
     const ProjectToolWindow fixture;
@@ -496,9 +383,7 @@ TEST_CASE("Dock Pinned puts a floating Tool Window back into the main window",
 TEST_CASE("Closing a floating Tool Window's window hides the Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const auto mode = GENERATE(ViewMode::Float, ViewMode::Window);
     const ProjectToolWindow fixture;
     fixture.manager().setViewMode(PROJECT, mode);
@@ -539,9 +424,7 @@ namespace
 
 TEST_CASE("Activation works the same in every View Mode", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const auto mode = GENERATE(ViewMode::DockPinned, ViewMode::DockUnpinned,
                                ViewMode::Float, ViewMode::Window);
     const TwoToolWindowsAtOnePlace fixture{mode};
@@ -563,9 +446,7 @@ TEST_CASE("Activation works the same in every View Mode", "[Application]")
 
 TEST_CASE("One Tool Window per Split holds in every View Mode", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const auto mode = GENERATE(ViewMode::DockPinned, ViewMode::DockUnpinned,
                                ViewMode::Float, ViewMode::Window);
     const TwoToolWindowsAtOnePlace fixture{mode};
@@ -587,9 +468,7 @@ TEST_CASE("One Tool Window per Split holds in every View Mode", "[Application]")
 TEST_CASE("The main window's shortcuts work in a floating Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const auto mode = GENERATE(ViewMode::Float, ViewMode::Window);
     const ViewModeApplication fixture;
     auto* const project = new QLineEdit;

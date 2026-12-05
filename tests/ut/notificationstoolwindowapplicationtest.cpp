@@ -29,6 +29,7 @@
 #include <aide/toolwindowmanagerinterface.hpp>
 
 #include "mockurllauncher.hpp"
+#include "toolwindowtestfixture.hpp"
 
 using aide::BuiltInToolWindowOptions;
 using aide::HelpTopicId;
@@ -37,48 +38,25 @@ using aide::ToolWindowAnchor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
 using aide::widgets::NotificationView;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
     // An Application with help active through a mock launcher and Tool
     // Windows on unless the constructor is told otherwise.
-    struct NotificationsApplication
+    struct NotificationsApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare(
-            const std::shared_ptr<aide::test::MockUrlLauncher>& launcher,
-            bool toolWindows)
+        static aide::ApplicationConfig prepareHelp(bool toolWindows)
         {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}
-                .setEnabled(Feature::ToolWindows, toolWindows)
-                .setUrlLauncher(launcher)
-                .setHelpBaseUrl(QUrl("https://x/help"));
+            auto config = prepare(toolWindows);
+            config.setHelpBaseUrl(QUrl("https://x/help"));
+            return config;
         }
 
         explicit NotificationsApplication(bool toolWindows = true)
-            : app{numberOfArgs, appName.data(), prepare(launcher, toolWindows)}
+            : ToolWindowTestApplication{prepareHelp(toolWindows),
+                                        {.mockLauncher = true}}
         {
             app.mainWindow()->setCentralWidget(central);
-        }
-
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
         }
 
         // The shown Notification view, once the Tool Window shows it.
@@ -90,12 +68,6 @@ namespace
             return view;
         }
 
-        std::shared_ptr<aide::test::MockUrlLauncher> launcher{
-            std::make_shared<aide::test::MockUrlLauncher>()};
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app;
         QLineEdit* central{new QLineEdit("central content")};
     };
 
@@ -115,27 +87,6 @@ namespace
         const auto it       = actions.find(
             CONSTANTS().WINDOW_TOOL_WINDOWS.addLevel("Notifications"));
         return it == actions.end() ? nullptr : &it->second;
-    }
-
-    // Records the first popup menu @p open opens, then closes it. Works for
-    // menus that block in exec() as well as for popup().
-    QPointer<QMenu> openMenu(const std::function<void()>& open)
-    {
-        QPointer<QMenu> opened;
-        QTimer timer;
-        timer.setInterval(0);
-        QObject::connect(&timer, &QTimer::timeout, &timer, [&] {
-            auto* menu =
-                qobject_cast<QMenu*>(QApplication::activePopupWidget());
-            if (menu == nullptr) { return; }
-            opened = menu;
-            timer.stop();
-            menu->close();
-        });
-        timer.start();
-        open();
-        REQUIRE(QTest::qWaitFor([&] { return !opened.isNull(); }));
-        return opened;
     }
 
     QAction* findAction(const QList<QAction*>& actions, const QString& text)
@@ -173,9 +124,7 @@ TEST_CASE(
     "notification log",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     const QPointer<NotificationView> before{
         fixture.mainWindow().notificationLogView()};
@@ -193,9 +142,7 @@ TEST_CASE(
     "and has no shortcut",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
 
     REQUIRE(fixture.app.enableNotificationsToolWindow());
@@ -216,9 +163,7 @@ TEST_CASE(
     "shortcut",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     const QKeySequence alt2{Qt::ALT | Qt::Key_2};
 
@@ -241,9 +186,7 @@ TEST_CASE(
 
 TEST_CASE("The Notifications Tool Window is enabled only once", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
 
     REQUIRE(fixture.app.enableNotificationsToolWindow());
@@ -255,9 +198,7 @@ TEST_CASE(
     "Notifications settings page",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
@@ -272,9 +213,7 @@ TEST_CASE(
 TEST_CASE("The Notifications Tool Window declares its Help Topic",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow());
 
@@ -290,9 +229,7 @@ TEST_CASE(
     "Help Topic",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
@@ -303,7 +240,8 @@ TEST_CASE(
     }
     REQUIRE(options != nullptr);
 
-    const auto menu = openMenu([options] { options->click(); });
+    const auto menu =
+        aide::test::openMenu([options] { options->click(); }).menu;
     REQUIRE(menu != nullptr);
     auto* const help = findAction(menu->actions(), "Help");
     REQUIRE(help != nullptr);
@@ -316,9 +254,7 @@ TEST_CASE(
 TEST_CASE("Context Help in the Notifications Tool Window opens its Help Topic",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
@@ -350,9 +286,7 @@ TEST_CASE(
     "it shows a new Notification view",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
