@@ -76,6 +76,13 @@ namespace
     // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
     const HierarchicalId PROJECT_ACTIVATE{
         CONSTANTS().WINDOW_TOOL_WINDOWS.addLevel(PROJECT_LEVEL)};
+    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
+    const QKeySequence SHIFT_ESCAPE{Qt::SHIFT | Qt::Key_Escape};
+    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
+    const HierarchicalId HIDE_ACTIVE{
+        CONSTANTS()
+            .MENU_WINDOW.addLevel("Active Tool Window")
+            .addLevel("Hide Active Tool Window")};
 
     QLabel* visibleLabelWithText(const QWidget& window, const QString& text)
     {
@@ -179,7 +186,8 @@ TEST_CASE("The hide button of a Tool Window hides it", "[Application]")
     auto* const button = hideButton(fixture.mainWindow(), PROJECT);
     REQUIRE(button != nullptr);
     REQUIRE(button->toolTip() ==
-            QString("Hide (%1)").arg(ALT_1.toString(QKeySequence::NativeText)));
+            QString("Hide (%1)")
+                .arg(SHIFT_ESCAPE.toString(QKeySequence::NativeText)));
     button->click();
 
     REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
@@ -510,7 +518,10 @@ TEST_CASE("Without the Tool Windows feature no Tool Window is registered",
     REQUIRE_FALSE(app.actionRegistry()->actions().contains(PROJECT_ACTIVATE));
 }
 
-TEST_CASE("The hide button's tooltip follows the Keymap", "[Application]")
+TEST_CASE(
+    "The hide button's tooltip follows Hide Active Tool Window's "
+    "shortcut in the Keymap",
+    "[Application]")
 {
 #ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
     SKIP("aIDE is built without the Tool Windows component");
@@ -522,17 +533,16 @@ TEST_CASE("The hide button's tooltip follows the Keymap", "[Application]")
     fixture.showMainWindow();
     const QKeySequence userShortcut{Qt::CTRL | Qt::SHIFT | Qt::Key_P};
 
-    fixture.app.actionRegistry()->modifyShortcutsForAction(PROJECT_ACTIVATE,
+    fixture.app.actionRegistry()->modifyShortcutsForAction(HIDE_ACTIVE,
                                                            {userShortcut});
     const auto changedToolTip =
         hideButton(fixture.mainWindow(), PROJECT)->toolTip();
-    fixture.app.actionRegistry()->modifyShortcutsForAction(PROJECT_ACTIVATE,
-                                                           {});
+    fixture.app.actionRegistry()->modifyShortcutsForAction(HIDE_ACTIVE, {});
     const auto removedToolTip =
         hideButton(fixture.mainWindow(), PROJECT)->toolTip();
     // Back to the default, so the persisted Keymap entry doesn't leak.
-    fixture.app.actionRegistry()->modifyShortcutsForAction(PROJECT_ACTIVATE,
-                                                           {ALT_1});
+    fixture.app.actionRegistry()->modifyShortcutsForAction(HIDE_ACTIVE,
+                                                           {SHIFT_ESCAPE});
 
     REQUIRE(changedToolTip ==
             QString("Hide (%1)")
