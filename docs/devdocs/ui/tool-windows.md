@@ -1,0 +1,147 @@
+# Tool Windows
+
+Tool Windows are the dockable panels around your central widget, in the style of JetBrains IDEs: a project tree on the left, a log at the bottom, and so on. You register them with the **Tool Window Manager**; aIDE places them, gives each a title bar and an activate action with an optional shortcut, and keeps at most one visible per place.
+
+Tool Windows are rendered with Qt-Advanced-Docking-System (ADS), but no ADS type appears in aIDE's public headers ([ADR 0003](https://github.com/mrpilot2/aide/blob/main/docs/adr/0003-ads-optional-and-linked-dynamically.md)). ADS is LGPL-2.1, so Tool Windows are an optional build component and ADS is linked dynamically; see [Installation](../getting-started/installation.md#tool-windows-component) for `AIDE_ENABLE_TOOL_WINDOWS` and `AIDE_ALLOW_STATIC_ADS`.
+
+---
+
+## Turning Tool Windows on
+
+Tool Windows need the build component **and** the runtime feature, which is off by default:
+
+```cpp
+aide::ApplicationConfig config;
+if (aide::ApplicationConfig::isAvailable(
+        aide::ApplicationConfig::Feature::ToolWindows)) {
+    config.setEnabled(aide::ApplicationConfig::Feature::ToolWindows, true);
+}
+const aide::Application app(argc, argv, config);
+```
+
+With the feature off, `app.toolWindowManager()` still exists, but it refuses every registration (it returns `false` and logs a warning), so code that registers Tool Windows needs no extra checks.
+
+---
+
+## Anchors and Splits
+
+Every Tool Window lives at one of six places: an **Anchor** (`ToolWindowAnchor::Left`, `Right` or `Bottom`) combined with a **Split** (`ToolWindowSplit::Primary` or `Secondary`).
+
+| Anchor | Primary | Secondary |
+|---|---|---|
+| Left | top half | bottom half |
+| Right | top half | bottom half |
+| Bottom | left half | right half |
+
+Only one Tool Window per place is visible. Showing another Tool Window at the same place hides the current one (which emits `toolWindowHidden` for it). Tool Windows can never be docked into the central area ([ADR 0002](https://github.com/mrpilot2/aide/blob/main/docs/adr/0002-tool-windows-use-jetbrains-anchor-model-on-ads.md)).
+
+---
+
+## Registering a Tool Window
+
+Describe the Tool Window with a `ToolWindowDescriptor` (`<aide/toolwindowdescriptor.hpp>`) and register it with the manager (`<aide/toolwindowmanagerinterface.hpp>`):
+
+```cpp
+#include <aide/toolwindowdescriptor.hpp>
+#include <aide/toolwindowmanagerinterface.hpp>
+
+app.toolWindowManager().registerToolWindow(
+    aide::ToolWindowDescriptor{aide::HierarchicalId("Project"),
+                               QObject::tr("Project")}
+        .setIcon(QIcon::fromTheme("folder"))
+        .setDefaultPlace(aide::ToolWindowAnchor::Left,
+                         aide::ToolWindowSplit::Primary)
+        .setInitiallyVisible(true)
+        .setInitialSize(260)
+        .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_1))
+        .setHelpTopic(aide::HelpTopicId{"project-view"}),
+    [] { return new ProjectTree; });
+```
+
+Only the **Tool Window ID** and the title are required:
+
+| Option | Default | Meaning |
+|---|---|---|
+| ID (constructor) | — | A `HierarchicalId`, stable across releases: it names the activate action in the Keymap and the remembered placement. |
+| title (constructor) | — | The translated title shown in the title bar and as the activate action's name. |
+| `setIcon()` | none | Icon of the activate action (and, in later versions, of the Tool Window Bar button). |
+| `setDefaultPlace()` | Left, Primary | Anchor and Split the first time the ID is registered. |
+| `setInitiallyVisible()` | `false` | Whether the Tool Window is shown when it is registered. |
+| `setInitialSize()` | none | Pixels across the Anchor: the width at Left and Right, the height at Bottom. |
+| `setDefaultShortcut()` | none | Default shortcut of the activate action; users can change it in the Keymap. |
+| `setHelpTopic()` | none | The Tool Window's Help Topic. |
+
+`registerToolWindow()` returns `false`, registering nothing, when Tool Windows are off, the ID is already registered, or the factory or widget is null.
+
+### Factories and finished widgets
+
+The factory overload takes a `ToolWindowFactory` (`std::function<QWidget*()>`). aIDE calls it **once, the first time the Tool Window is shown**, so a Tool Window that is never opened costs nothing at startup. If the Tool Window is initially visible, the factory runs during registration.
+
+For simple cases, pass a finished widget instead:
+
+```cpp
+app.toolWindowManager().registerToolWindow(descriptor, new QLabel("Hello"));
+```
+
+### Ownership
+
+The Tool Window Manager owns the content: the widget a factory returns, or the one you pass in. Don't give it a parent and don't delete it. It is destroyed when the Tool Window is unregistered or the main window goes away. If a registration is refused, a passed-in widget is deleted right away.
+
+---
+
+## The title bar
+
+Each Tool Window has a title bar with its title and a "—" hide button. The button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap. Dragging the title bar does nothing yet.
+
+---
+
+## Activating, showing and hiding
+
+Every registered Tool Window gets an **activate action** in the ActionRegistry, so it appears in the Keymap. Its ID is the Tool Window ID under `CONSTANTS().WINDOW_TOOL_WINDOWS`: Tool Window ID `Project` gets `Main Menu/Window/Tool Windows/Project`. The Keymap shows the ID's levels, so choose levels that read well there. The action's shortcut works anywhere in the main window.
+
+The action calls `activate()`, which does what a user most likely wants next:
+
+- hidden: show it and move the keyboard focus into it;
+- visible but without focus: move the focus into it;
+- focused: hide it.
+
+The focus goes to the content if it accepts focus, otherwise to its first child that does.
+
+From code you can also call `show()` (show without focusing) and `hide()`. Every function taking a Tool Window ID ignores IDs that are not registered.
+
+### Queries and signals
+
+| Query | Returns |
+|---|---|
+| `isRegistered(id)`, `toolWindows()` | registration state, the IDs in registration order |
+| `isVisible(id)` | whether it is shown |
+| `activeToolWindow()` | the **Active Tool Window**: the visible Tool Window that has the keyboard focus or last had it; empty after it was hidden |
+| `anchor(id)`, `split(id)` | its current place |
+
+The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)` and `activeToolWindowChanged()` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:
+
+```cpp
+QObject::connect(&app.toolWindowManager(),
+                 SIGNAL(toolWindowShown(aide::HierarchicalId)),
+                 myReceiver, SLOT(onToolWindowShown(aide::HierarchicalId)));
+```
+
+`HierarchicalId` has no default constructor, so `QVariant::value<aide::HierarchicalId>()` does not compile; in a `QSignalSpy`, read the argument through `QVariant::constData()`.
+
+---
+
+## Unregistering
+
+```cpp
+app.toolWindowManager().unregisterToolWindow(aide::HierarchicalId("Project"));
+```
+
+Unregistering hides the Tool Window (emitting `toolWindowHidden` if it was visible), destroys its content and removes its activate action. A shortcut the user assigned stays in the Keymap settings.
+
+The manager remembers the Tool Window's Anchor, Split and visibility for the rest of the session. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults.
+
+---
+
+## Help
+
+The End-User Help page `tool-windows.md` explains opening and hiding Tool Windows to your users. Add a stub for it to your help site like for the other aIDE pages; see [Building the Help Site](../help/help-site.md).

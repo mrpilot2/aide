@@ -91,6 +91,7 @@ nav:
     - Versioned Help: help/versioning.md
   - UI Components:
     - Main Window: ui/main-window.md
+    - Tool Windows: ui/tool-windows.md
     - Widgets:
       - AideTreeView: ui/widgets/aidetreeview.md
       - AideTableView: ui/widgets/aidetableview.md
