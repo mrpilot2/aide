@@ -44,6 +44,10 @@ namespace demo
     /// installs it as the main window's central widget.
     void buildCentralWidget(const aide::Application& app);
 
+    /// Registers the demo's Tool Windows (a dummy Project view on the left)
+    /// when Tool Windows are on.
+    void registerToolWindows(const aide::Application& app);
+
     /// Registers the demo's example settings pages.
     void registerDemoSettingsPages(const aide::Application& app);
 

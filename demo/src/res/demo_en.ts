@@ -74,6 +74,10 @@
 <context>
     <name>QApplication</name>
     <message>
+        <source>Project</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>New project ...</source>
         <translation></translation>
     </message>
