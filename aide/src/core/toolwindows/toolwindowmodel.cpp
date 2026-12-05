@@ -110,19 +110,6 @@ bool ToolWindowModel::hide(const std::string& id)
     return true;
 }
 
-std::vector<std::string> ToolWindowModel::move(const std::string& id,
-                                               ToolWindowPlace place)
-{
-    const auto it = m_states.find(id);
-    if (it == m_states.end()) { return {}; }
-
-    it->second.place = place;
-    if (!it->second.visible) { return {}; }
-    // Showing it again at the new place hides whoever is visible there.
-    it->second.visible = false;
-    return show(id);
-}
-
 const std::optional<std::string>& ToolWindowModel::active() const
 {
     return m_active;
