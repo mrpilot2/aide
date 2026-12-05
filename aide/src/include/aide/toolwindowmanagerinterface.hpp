@@ -8,8 +8,10 @@
 #include <QObject>
 
 #include <aide/hierarchicalid.hpp>
+#include <aide/menucontainerinterface.hpp>
 #include <aide/toolwindowdescriptor.hpp>
 
+class QAction;
 class QWidget;
 
 namespace aide
@@ -113,6 +115,44 @@ namespace aide
         [[nodiscard]] virtual std::optional<ToolWindowSplit> split(
             const HierarchicalId& id) const = 0;
 
+        /**
+         * @brief Moves a Tool Window to the place @p anchor and @p split.
+         *
+         * A visible Tool Window stays visible and hides the one visible at
+         * its new place; a hidden one stays hidden and shows there next
+         * time. This is what the options menu's Move To does.
+         */
+        virtual void moveTo(const HierarchicalId& id, ToolWindowAnchor anchor,
+                            ToolWindowSplit split) = 0;
+
+        /**
+         * @brief Adds @p action as a button to the title bar of Tool Window
+         * @p id, after the title actions added before and before the
+         * options button ("⋮").
+         *
+         * The button shows the action's icon (its text when it has none)
+         * and its tooltip. The Tool Window takes ownership of @p action and
+         * destroys it when it is unregistered.
+         *
+         * @return false when @p id is not registered; @p action is then
+         *         deleted.
+         */
+        virtual bool addTitleAction(const HierarchicalId& id,
+                                    QAction* action) = 0;
+
+        /**
+         * @brief The client's part of the options menu of Tool Window @p id:
+         * the menu the "⋮" button and a right-click on the title bar open.
+         *
+         * Entries added to its menu() come first in the options menu, above
+         * a separator and aIDE's own entries. The container belongs to the
+         * Tool Window and lives until it is unregistered.
+         *
+         * @return nullptr when @p id is not registered.
+         */
+        [[nodiscard]] virtual MenuContainerInterface* optionsMenu(
+            const HierarchicalId& id) = 0;
+
     signals:
         /// A Tool Window became visible, by the user or from code.
         void toolWindowShown(const aide::HierarchicalId& id);
@@ -122,6 +162,9 @@ namespace aide
 
         /// activeToolWindow() changed.
         void activeToolWindowChanged();
+
+        /// A Tool Window's Anchor or Split changed, by the user or from code.
+        void toolWindowMoved(const aide::HierarchicalId& id);
     };
 } // namespace aide
 
