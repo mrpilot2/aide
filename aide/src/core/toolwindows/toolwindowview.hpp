@@ -39,6 +39,10 @@ namespace aide::core
         /// The user clicked the Tool Window Bar button of @p id.
         virtual void onUserTogglesToolWindow(const HierarchicalId& id) = 0;
 
+        /// The user dropped @p id at @p place (dragging its title bar).
+        virtual void onUserMovesToolWindow(const HierarchicalId& id,
+                                           ToolWindowPlace place) = 0;
+
         /// Keyboard focus moved into @p id.
         virtual void onToolWindowFocused(const HierarchicalId& id) = 0;
     };
