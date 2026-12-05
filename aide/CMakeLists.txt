@@ -29,7 +29,26 @@ set(
   "Directory holding aIDE's End-User Help pages"
 )
 
+include(FeatureSummary)
+
+# Tool Windows build component (ADR 0003). Defined before the first
+# find_package(), which runs `conan install`: conan_provider.cmake reads it to
+# require Qt-Advanced-Docking-System.
+option(
+  AIDE_ENABLE_TOOL_WINDOWS
+  "Build the Tool Windows component (requires Qt-Advanced-Docking-System, LGPL-2.1)"
+  OFF
+)
+add_feature_info(
+  ToolWindows
+  AIDE_ENABLE_TOOL_WINDOWS
+  "Dockable Tool Windows based on Qt-Advanced-Docking-System."
+)
+
 include(dependencies/Qt.cmake)
+if(AIDE_ENABLE_TOOL_WINDOWS)
+  include(dependencies/AdvancedDockingSystem.cmake)
+endif()
 add_subdirectory(dependencies)
 
 add_subdirectory(doc)

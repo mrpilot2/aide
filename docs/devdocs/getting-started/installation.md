@@ -104,5 +104,15 @@ The following options can be passed to CMake when consuming aIDE via `FetchConte
 | `AIDE_ENABLE_DEMO` | `ON` | Build the demo application |
 | `AIDE_ENABLE_HARDENING` | `ON` | Enable compiler hardening flags |
 | `AIDE_ENABLE_IPO` | `OFF` | Enable link-time optimization |
+| `AIDE_ENABLE_TOOL_WINDOWS` | `OFF` | Build the Tool Windows component (see below) |
+| `AIDE_ALLOW_STATIC_ADS` | `OFF` | Allow a static Qt-Advanced-Docking-System (see below) |
 
 Set them with `-DAIDE_ENABLE_DEMO=OFF` on the CMake command line or via `FetchContent_Declare`'s `CMAKE_ARGS`.
+
+### Tool Windows component
+
+Tool Windows (`ApplicationConfig::Feature::ToolWindows`) are an optional build component, because they need [Qt-Advanced-Docking-System](https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System) (ADS, LGPL-2.1). Without `AIDE_ENABLE_TOOL_WINDOWS=ON`, ADS is neither fetched nor linked, and enabling the feature at runtime has no effect (`ApplicationConfig::isAvailable()` tells which build you have).
+
+With the component on, aIDE looks for the CMake package `qtadvanceddocking-qt6` (target `ads::qtadvanceddocking-qt6`). aIDE's own Conan integration (`conan_provider.cmake`) provides it: it exports the local recipe in `conan/recipes/qt-advanced-docking-system` as `qt-advanced-docking-system/5.1.1@aide/system-qt` and sets the `tool_windows` option of `conanfile.py`. That recipe builds ADS from source against the **system Qt** you build aIDE with, so no second Qt is downloaded or built. It finds that Qt through `CMAKE_PREFIX_PATH`, `Qt6_DIR`, or Qt on `PATH`. On Linux, ADS needs the Qt private GUI headers (for example Ubuntu's `qt6-base-private-dev` or Fedora's `qt6-qtbase-private-devel`; the Qt online installer and aqt include them) and the libxcb headers (`libxcb1-dev`, `libxcb-devel`). Other build setups provide `qtadvanceddocking-qt6` themselves.
+
+ADS is LGPL-2.1, so aIDE links it **dynamically**, as it does Qt. Configuring against a static ADS fails unless you set `AIDE_ALLOW_STATIC_ADS=ON`, which you should do only if you meet the LGPL relinking requirements. An installed aIDE built with the component requires `qtadvanceddocking-qt6` from its package config, and sets `AIDE_ENABLE_TOOL_WINDOWS` for you.
