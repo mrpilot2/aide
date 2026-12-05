@@ -3,6 +3,7 @@
 
 #include <aide/appearancemanager.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/builtintoolwindows.hpp>
 #include <aide/notificationmanager.hpp>
 #include <settings/keymap/keymappage.hpp>
 #include <settings/settingspageregistry.hpp>
@@ -50,6 +51,9 @@ namespace aide
             const;
 
         [[nodiscard]] aide::ToolWindowManagerInterface& toolWindowManager();
+
+        bool enableNotificationsToolWindow(
+            const BuiltInToolWindowOptions& options);
 
         static LoggerPtr setupLogger(const std::string& loggerName);
 
