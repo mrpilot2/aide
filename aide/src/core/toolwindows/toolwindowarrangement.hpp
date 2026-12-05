@@ -6,6 +6,7 @@
 #include <string>
 
 #include <QByteArray>
+#include <QJsonObject>
 
 #include "toolwindowmodel.hpp"
 
@@ -30,6 +31,9 @@ namespace aide::core
 
         [[nodiscard]] QByteArray toJson() const;
 
+        /// The JSON object toJson() writes, for embedding in other JSON.
+        [[nodiscard]] QJsonObject toJsonObject() const;
+
         /**
          * @brief Reads an arrangement written by toJson().
          * @return nothing if @p json is unreadable or of another version;
@@ -37,6 +41,10 @@ namespace aide::core
          */
         static std::optional<ToolWindowArrangement> fromJson(
             const QByteArray& json, std::string& error);
+
+        /// Reads an object written by toJsonObject(); see fromJson().
+        static std::optional<ToolWindowArrangement> fromJsonObject(
+            const QJsonObject& root, std::string& error);
     };
 } // namespace aide::core
 

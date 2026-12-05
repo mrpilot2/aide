@@ -22,6 +22,14 @@ namespace aide::constants
 
         const HierarchicalId VIEW_FULLSCREEN{MENU_VIEW.addLevel("Full Screen")};
 
+        // The Window menu's Layouts submenu and its commands.
+        const HierarchicalId WINDOW_LAYOUTS{MENU_WINDOW.addLevel("Layouts")};
+        const HierarchicalId LAYOUTS_DEFAULT{
+            WINDOW_LAYOUTS.addLevel("Default")};
+        const HierarchicalId LAYOUTS_CUSTOM{WINDOW_LAYOUTS.addLevel("Custom")};
+        const HierarchicalId LAYOUTS_SAVE_AS_NEW{
+            WINDOW_LAYOUTS.addLevel("Save Current Layout as New")};
+
         // Parent of every Tool Window's activate action: the action of Tool
         // Window ID `a/b` is `Main Menu/Window/Tool Windows/a/b`.
         const HierarchicalId WINDOW_TOOL_WINDOWS{

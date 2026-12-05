@@ -14,12 +14,14 @@
 #include "core/showhelpusecase.hpp"
 #include "core/toolwindows/toolwindowappearance.hpp"
 #include "core/toolwindows/toolwindowcommands.hpp"
+#include "core/toolwindows/toolwindowlayoutcommands.hpp"
 #include "core/toolwindows/toolwindowmanager.hpp"
 #include "gui/mainwindow.hpp"
 #include "gui/mainwindowcontroller.hpp"
 #include "gui/notificationballoonhost.hpp"
 #include "gui/settings/keymap/keymappagewidget.hpp"
 #include "gui/settings/settingsdialog.hpp"
+#include "gui/toolwindowlayoutnamedialog.hpp"
 #include "loggerinterface.hpp"
 #include "mainwindowgeometryandstate.hpp"
 #include "settings/keymap/keymappagewidgetcontroller.hpp"
@@ -99,6 +101,13 @@ namespace aide
 
         // The Window menu's commands; only with Tool Windows on.
         std::unique_ptr<aide::core::ToolWindowCommands> m_toolWindowCommands;
+
+        // The Window menu's Layouts submenu and its name dialog; only with
+        // Tool Windows on.
+        std::unique_ptr<aide::gui::ToolWindowLayoutNameDialog>
+            m_layoutNameDialog;
+        std::unique_ptr<aide::core::ToolWindowLayoutCommands>
+            m_toolWindowLayoutCommands;
 
         aide::core::MainWindowGeometryAndState m_mainWindowGeometryAndState;
 
