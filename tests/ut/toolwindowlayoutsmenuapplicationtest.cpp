@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <array>
 #include <functional>
 #include <map>
@@ -9,6 +10,7 @@
 #include <QApplication>
 #include <QDialog>
 #include <QDialogButtonBox>
+#include <QKeySequence>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
@@ -303,4 +305,123 @@ TEST_CASE("Delete in Custom deletes the chosen layout", "[Application]")
     entry(*remove, "First")->trigger();
 
     REQUIRE(fixture.manager().layouts() == QStringList{"Second"});
+}
+
+namespace
+{
+    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
+    const HierarchicalId CUSTOM{LAYOUTS.addLevel("Custom")};
+
+    // The IDs of a layout's entries in Custom, Custom ▸ Rename and Custom ▸
+    // Delete. @p name must outlive the IDs.
+    struct LayoutIds
+    {
+        HierarchicalId apply;
+        HierarchicalId rename;
+        HierarchicalId remove;
+    };
+
+    LayoutIds layoutIds(const char* name)
+    {
+        return {.apply  = CUSTOM.addLevel(name),
+                .rename = CUSTOM.addLevel("Rename").addLevel(name),
+                .remove = CUSTOM.addLevel("Delete").addLevel(name)};
+    }
+
+    bool isRegistered(const aide::Application& app, const HierarchicalId& id)
+    {
+        return app.actionRegistry()->actions().contains(id);
+    }
+} // namespace
+
+TEST_CASE("Each saved layout's Custom entries are in the Keymap",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const LayoutsApplication fixture;
+    const auto debugging = layoutIds("Debugging");
+    REQUIRE_FALSE(isRegistered(fixture.app, debugging.apply));
+
+    REQUIRE(fixture.manager().saveLayoutAs("Debugging"));
+
+    REQUIRE(isRegistered(fixture.app, debugging.apply));
+    REQUIRE(isRegistered(fixture.app, debugging.rename));
+    REQUIRE(isRegistered(fixture.app, debugging.remove));
+    REQUIRE(fixture.action(debugging.apply)->text() == "Debugging");
+    // The Keymap shows them in the Custom menu and its submenus.
+    REQUIRE(fixture.app.actionRegistry()->getMenuContainer(CUSTOM));
+    REQUIRE(fixture.app.actionRegistry()->getMenuContainer(
+        CUSTOM.addLevel("Rename")));
+    REQUIRE(fixture.app.actionRegistry()->getMenuContainer(
+        CUSTOM.addLevel("Delete")));
+
+    fixture.manager().hide(PROJECT);
+    fixture.action(debugging.apply)->trigger();
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+}
+
+TEST_CASE("Renaming or deleting a layout updates its Keymap entries",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const LayoutsApplication fixture;
+    REQUIRE(fixture.manager().saveLayoutAs("First"));
+    const auto first   = layoutIds("First");
+    const auto renamed = layoutIds("Renamed");
+
+    REQUIRE(fixture.manager().renameLayout("First", "Renamed"));
+
+    REQUIRE_FALSE(isRegistered(fixture.app, first.apply));
+    REQUIRE_FALSE(isRegistered(fixture.app, first.rename));
+    REQUIRE_FALSE(isRegistered(fixture.app, first.remove));
+    REQUIRE(isRegistered(fixture.app, renamed.apply));
+
+    REQUIRE(fixture.manager().deleteLayout("Renamed"));
+
+    REQUIRE_FALSE(isRegistered(fixture.app, renamed.apply));
+    REQUIRE_FALSE(isRegistered(fixture.app, renamed.rename));
+    REQUIRE_FALSE(isRegistered(fixture.app, renamed.remove));
+}
+
+TEST_CASE("A layout's ID stays one level when its name has a slash",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const LayoutsApplication fixture;
+
+    REQUIRE(fixture.manager().saveLayoutAs("Debug/Release"));
+
+    const auto& actions = fixture.app.actionRegistry()->actions();
+    const auto it = std::ranges::find_if(actions, [](const auto& registered) {
+        return registered.second.action != nullptr &&
+               registered.second.action->text() == "Debug/Release" &&
+               registered.first.name().starts_with(CUSTOM.name() + "/") &&
+               std::ranges::distance(registered.first) ==
+                   std::ranges::distance(CUSTOM) + 1;
+    });
+    REQUIRE(it != actions.end());
+}
+
+TEST_CASE("A shortcut on a layout survives a restart and a rename",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const aide::test::StoredSettingsGuard guard;
+    const QKeySequence shortcut{Qt::CTRL | Qt::ALT | Qt::Key_L};
+    const auto debugging = layoutIds("Debugging");
+    {
+        const aide::test::ToolWindowTestApplication first;
+        REQUIRE(first.manager().saveLayoutAs("Debugging"));
+        first.app.actionRegistry()->modifyShortcutsForAction(debugging.apply,
+                                                             {shortcut});
+        first.exit();
+    }
+    const aide::test::ToolWindowTestApplication second;
+
+    REQUIRE(second.action(debugging.apply)->shortcut() == shortcut);
+
+    REQUIRE(second.manager().renameLayout("Debugging", "Reviewing"));
+
+    REQUIRE(second.action(layoutIds("Reviewing").apply)->shortcut() ==
+            shortcut);
 }
