@@ -48,6 +48,13 @@ std::optional<ToolWindowModel::State> ToolWindowModel::state(
     return {};
 }
 
+void ToolWindowModel::setPlace(const std::string& id, ToolWindowPlace place)
+{
+    if (const auto it = m_states.find(id); it != m_states.end()) {
+        it->second.place = place;
+    }
+}
+
 std::vector<std::string> ToolWindowModel::show(const std::string& id)
 {
     const auto it = m_states.find(id);

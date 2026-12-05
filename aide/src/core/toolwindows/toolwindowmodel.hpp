@@ -47,6 +47,9 @@ namespace aide::core
 
         [[nodiscard]] std::optional<State> state(const std::string& id) const;
 
+        /// Moves @p id to @p place, leaving its visibility as it is.
+        void setPlace(const std::string& id, ToolWindowPlace place);
+
         /**
          * @brief Marks @p id visible.
          * @return the visible Tool Windows at the same place, which are now
