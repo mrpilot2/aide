@@ -15,11 +15,12 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
@@ -39,17 +40,8 @@ namespace
 
     // A shown main window of a fixed size with Tool Windows on, a central
     // widget and a visible Project Tool Window at Left/Primary.
-    struct DraggableProject
+    struct DraggableProject : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
-
         DraggableProject()
         {
             mainWindow().setCentralWidget(central);
@@ -60,46 +52,14 @@ namespace
                 projectContent);
         }
 
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
-        }
-
-        [[nodiscard]] QWidget* titleBar(const HierarchicalId& id) const
-        {
-            const auto name =
-                QString("aide_toolWindowTitleBar/%1").arg(id.name().c_str());
-            for (auto* widget : mainWindow().findChildren<QWidget*>(name)) {
-                if (widget->isVisible()) { return widget; }
-            }
-            return nullptr;
-        }
-
         // Drags the title bar of @p id with the left mouse button and drops
         // it at @p target, in main window coordinates.
         void dragTitleBar(const HierarchicalId& id, QPoint target) const
         {
-            auto* const title = titleBar(id);
+            auto* const title = aide::test::titleBar(mainWindow(), id);
             REQUIRE(title != nullptr);
-            const auto end = title->mapFrom(&mainWindow(), target);
-
-            QTest::mousePress(title, Qt::LeftButton, {},
-                              title->rect().center());
-            QTest::mouseMove(title, end);
-            QTest::mouseRelease(title, Qt::LeftButton, {}, end);
-            QCoreApplication::processEvents();
+            aide::test::dragTitleBar(*title,
+                                     title->mapFrom(&mainWindow(), target));
         }
 
         // The docking area inside the Tool Window Bars, in main window
@@ -155,10 +115,6 @@ namespace
             return {widget.mapTo(&mainWindow(), QPoint{0, 0}), widget.size()};
         }
 
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app{numberOfArgs, appName.data(), prepare()};
         QLineEdit* central{new QLineEdit("central content")};
         QLineEdit* projectContent{new QLineEdit("project")};
     };
@@ -167,9 +123,7 @@ namespace
 TEST_CASE("Dragging a Tool Window's title bar moves it to another place",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const DraggableProject fixture;
     fixture.showMainWindow();
 
@@ -187,9 +141,7 @@ TEST_CASE("Dragging a Tool Window's title bar moves it to another place",
 TEST_CASE("Dropping a Tool Window hides the one visible at that place",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const DraggableProject fixture;
     auto* const logContent = new QLabel("log");
     fixture.manager().registerToolWindow(
@@ -217,9 +169,7 @@ TEST_CASE("Dropping a Tool Window hides the one visible at that place",
 TEST_CASE("A Tool Window dropped outside the six places stays where it was",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const DraggableProject fixture;
     fixture.showMainWindow();
     const QSignalSpy hidden(&fixture.manager(),
@@ -241,9 +191,7 @@ TEST_CASE("A Tool Window dropped outside the six places stays where it was",
 TEST_CASE("A dropped Tool Window's bar button moves to its new place",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const DraggableProject fixture;
     const HierarchicalId notifications{"Test Notifications"};
     fixture.manager().registerToolWindow(

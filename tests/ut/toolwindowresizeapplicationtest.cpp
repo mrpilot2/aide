@@ -24,16 +24,21 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
-using Feature   = aide::ApplicationConfig::Feature;
 using Shortcuts = QList<QKeySequence>;
 
 namespace
 {
+    using aide::test::entries;
+    using aide::test::entry;
+    using aide::test::openOptionsMenu;
+
     constexpr int WINDOW_WIDTH{1000};
     constexpr int WINDOW_HEIGHT{800};
     constexpr int INITIAL_SIZE{200};
@@ -62,19 +67,9 @@ namespace
     // An Application with Tool Windows on and three visible Tool Windows:
     // Project (Left Top), Notes (Right Top) and Log (Bottom Left), each
     // holding a text edit that fills it and starting at INITIAL_SIZE.
-    struct ResizeApplication
+    struct ResizeApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
-
         ResizeApplication()
-            : app{numberOfArgs, appName.data(), prepare()}
         {
             app.mainWindow()->setCentralWidget(central);
             app.mainWindow()->resize(WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -103,19 +98,6 @@ namespace
                 content);
         }
 
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] QAction* action(const HierarchicalId& id) const
-        {
-            auto* const found =
-                app.actionRegistry()->action(id).value_or(nullptr);
-            REQUIRE(found != nullptr);
-            return found;
-        }
-
         // Triggers @p id and lets the layout settle.
         void trigger(const HierarchicalId& id) const
         {
@@ -123,10 +105,6 @@ namespace
             QCoreApplication::processEvents();
         }
 
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app;
         QLineEdit* central{new QLineEdit("central content")};
         QPlainTextEdit* project{new QPlainTextEdit};
         QPlainTextEdit* notes{new QPlainTextEdit};
@@ -137,9 +115,7 @@ namespace
 TEST_CASE("Stretch to Right widens the active left Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.project->setFocus();
     const int before = fixture.project->width();
@@ -152,9 +128,7 @@ TEST_CASE("Stretch to Right widens the active left Tool Window",
 TEST_CASE("Stretch to Left narrows the active left Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.project->setFocus();
     const int before = fixture.project->width();
@@ -167,9 +141,7 @@ TEST_CASE("Stretch to Left narrows the active left Tool Window",
 TEST_CASE("Stretch to Left widens the active right Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.notes->setFocus();
     const int before = fixture.notes->width();
@@ -182,9 +154,7 @@ TEST_CASE("Stretch to Left widens the active right Tool Window",
 TEST_CASE("Stretch to Top and Bottom resize the active bottom Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.log->setFocus();
     const int before = fixture.log->height();
@@ -200,9 +170,7 @@ TEST_CASE("Stretch to Top and Bottom resize the active bottom Tool Window",
 TEST_CASE("Stretching along the Anchor leaves a lone side Tool Window as it is",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.project->setFocus();
     const int width  = fixture.project->width();
@@ -226,9 +194,7 @@ namespace
 TEST_CASE("Resize commands are disabled without an Active Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.central->setFocus();
     for (const auto& id : STRETCHES) {
@@ -258,9 +224,7 @@ namespace
 TEST_CASE("Resize commands are in the Keymap with Ctrl+Shift+arrow shortcuts",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
 
     REQUIRE(defaultShortcuts(fixture, STRETCH_LEFT) ==
@@ -292,9 +256,7 @@ TEST_CASE(
     "Maximize Tool Window gives the active Tool Window most of the window",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.project->setFocus();
 
@@ -309,9 +271,7 @@ TEST_CASE(
 TEST_CASE("Maximize Tool Window again restores the previous size",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.log->setFocus();
     const int width   = fixture.log->width();
@@ -331,9 +291,7 @@ TEST_CASE("Maximize Tool Window again restores the previous size",
 TEST_CASE("Hiding a maximized Tool Window restores its previous size",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.project->setFocus();
     const int width = fixture.project->width();
@@ -347,9 +305,7 @@ TEST_CASE("Hiding a maximized Tool Window restores its previous size",
 
 TEST_CASE("Applying a layout ends Maximize", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const QString layout{"Resize test layout"};
     const ResizeApplication fixture;
     REQUIRE(fixture.manager().saveLayoutAs(layout));
@@ -373,9 +329,7 @@ TEST_CASE("Applying a layout ends Maximize", "[Application]")
 TEST_CASE("Maximize Tool Window is disabled without an Active Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.central->setFocus();
     REQUIRE_FALSE(fixture.action(MAXIMIZE)->isEnabled());
@@ -388,9 +342,7 @@ TEST_CASE("Maximize Tool Window is disabled without an Active Tool Window",
 TEST_CASE("Maximize Tool Window is in the Keymap with Ctrl+Shift+'",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
 
     REQUIRE(defaultShortcuts(fixture, MAXIMIZE) ==
@@ -399,58 +351,12 @@ TEST_CASE("Maximize Tool Window is in the Keymap with Ctrl+Shift+'",
 
 namespace
 {
-    // The options menu of the visible Tool Window @p id as the "⋮" button
-    // opened it, closed again so its entries can be checked.
-    QPointer<QMenu> openOptionsMenu(const QWidget& window,
-                                    const HierarchicalId& id)
-    {
-        QAbstractButton* options{nullptr};
-        for (auto* button : window.findChildren<QAbstractButton*>(
-                 QString("aide_toolWindowOptions/%1").arg(id.name().c_str()))) {
-            if (button->isVisible()) { options = button; }
-        }
-        REQUIRE(options != nullptr);
-
-        QPointer<QMenu> opened;
-        QTimer timer;
-        timer.setInterval(0);
-        QObject::connect(&timer, &QTimer::timeout, &timer, [&] {
-            auto* menu =
-                qobject_cast<QMenu*>(QApplication::activePopupWidget());
-            if (menu == nullptr) { return; }
-            opened = menu;
-            timer.stop();
-            menu->close();
-        });
-        timer.start();
-        options->click();
-        REQUIRE(QTest::qWaitFor([&] { return opened != nullptr; }));
-        return opened;
-    }
-
-    QStringList entries(const QMenu& menu)
-    {
-        QStringList texts;
-        for (const auto* action : menu.actions()) {
-            texts << (action->isSeparator() ? QString{} : action->text());
-        }
-        return texts;
-    }
-
-    QAction* actionWithText(const QMenu& menu, const QString& text)
-    {
-        for (auto* action : menu.actions()) {
-            if (action->text() == text) { return action; }
-        }
-        return nullptr;
-    }
-
     QMenu* optionsResizeMenu(const ResizeApplication& fixture,
                              const HierarchicalId& id)
     {
-        const auto options = openOptionsMenu(*fixture.app.mainWindow(), id);
+        const auto options = openOptionsMenu(fixture.mainWindow(), id).menu;
         REQUIRE(options != nullptr);
-        const auto* const resize = actionWithText(*options, "Resize");
+        const auto* const resize = entry(*options, "Resize");
         REQUIRE(resize != nullptr);
         return resize->menu();
     }
@@ -458,11 +364,9 @@ namespace
 
 TEST_CASE("The options menu offers Resize after Move To", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
-    const auto options = openOptionsMenu(*fixture.app.mainWindow(), PROJECT);
+    const auto options = openOptionsMenu(fixture.mainWindow(), PROJECT).menu;
     REQUIRE(options != nullptr);
 
     const auto texts  = entries(*options);
@@ -476,9 +380,7 @@ TEST_CASE("The options menu offers Resize after Move To", "[Application]")
 TEST_CASE("The options menu's Resize shows the Window menu's shortcuts",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     const QKeySequence custom{Qt::ALT | Qt::Key_Right};
     fixture.app.actionRegistry()->modifyShortcutsForAction(STRETCH_RIGHT,
@@ -487,10 +389,10 @@ TEST_CASE("The options menu's Resize shows the Window menu's shortcuts",
     const auto* const resize = optionsResizeMenu(fixture, PROJECT);
     REQUIRE(resize != nullptr);
     const auto texts        = entries(*resize);
-    const auto* const right = actionWithText(*resize, "Stretch to Right");
+    const auto* const right = entry(*resize, "Stretch to Right");
     const auto rightShortcut =
         right != nullptr ? right->shortcut() : QKeySequence{};
-    const auto* const left = actionWithText(*resize, "Stretch to Left");
+    const auto* const left = entry(*resize, "Stretch to Left");
     const auto leftShortcut =
         left != nullptr ? left->shortcut() : QKeySequence{};
     // Puts the default back, so it doesn't stay in the stored Keymap.
@@ -506,16 +408,14 @@ TEST_CASE("The options menu's Resize shows the Window menu's shortcuts",
 TEST_CASE("The options menu's Resize acts on its own Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ResizeApplication fixture;
     fixture.log->setFocus();
     const int project  = fixture.project->width();
     const int log      = fixture.log->height();
     auto* const resize = optionsResizeMenu(fixture, PROJECT);
     REQUIRE(resize != nullptr);
-    auto* const right = actionWithText(*resize, "Stretch to Right");
+    auto* const right = entry(*resize, "Stretch to Right");
     REQUIRE(right != nullptr);
 
     right->trigger();

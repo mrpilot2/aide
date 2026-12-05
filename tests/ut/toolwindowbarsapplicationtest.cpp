@@ -21,48 +21,23 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
     // An Application with Tool Windows on, a central widget, and Tool
     // Windows named and titled alike.
-    struct ToolWindowBarsApplication
+    struct ToolWindowBarsApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
-
         ToolWindowBarsApplication()
         {
             app.mainWindow()->setCentralWidget(new QLabel("central"));
-        }
-
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
         }
 
         // Tool Window names must be string literals: IDs keep the pointer.
@@ -88,11 +63,6 @@ namespace
             REQUIRE(action != nullptr);
             return action;
         }
-
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app{numberOfArgs, appName.data(), prepare()};
     };
 
     // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
@@ -174,9 +144,7 @@ namespace
 TEST_CASE("Each Tool Window Bar shows a button per Tool Window on its Anchor",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.add("Project", ToolWindowAnchor::Left);
     fixture.add("Structure", ToolWindowAnchor::Left,
@@ -196,9 +164,7 @@ TEST_CASE("Each Tool Window Bar shows a button per Tool Window on its Anchor",
 TEST_CASE("The Tool Window Bars sit on the main window's edges",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.add("Project", ToolWindowAnchor::Left);
     fixture.add("Notifications", ToolWindowAnchor::Right);
@@ -217,9 +183,7 @@ TEST_CASE("The Tool Window Bars sit on the main window's edges",
 TEST_CASE("A separator on a Tool Window Bar divides its Splits",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.add("Structure", ToolWindowAnchor::Left,
                 ToolWindowSplit::Secondary);
@@ -252,9 +216,7 @@ TEST_CASE("A separator on a Tool Window Bar divides its Splits",
 TEST_CASE("Clicking a Tool Window Bar button toggles its Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.add("Project", ToolWindowAnchor::Left);
     fixture.showMainWindow();
@@ -277,9 +239,7 @@ TEST_CASE("Clicking a Tool Window Bar button toggles its Tool Window",
 TEST_CASE("A bar button is highlighted however its Tool Window is shown",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.add("Project", ToolWindowAnchor::Left);
     fixture.add("Structure", ToolWindowAnchor::Left);
@@ -308,9 +268,7 @@ TEST_CASE("A bar button is highlighted however its Tool Window is shown",
 TEST_CASE("Right-clicking a Tool Window Bar button does nothing",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.add("Project", ToolWindowAnchor::Left);
     fixture.showMainWindow();
@@ -330,9 +288,7 @@ TEST_CASE("Right-clicking a Tool Window Bar button does nothing",
 TEST_CASE("A bar button's tooltip shows the title and shortcut",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.add(
         ToolWindowDescriptor{PROJECT, "Project"}.setDefaultShortcut(ALT_1));
@@ -347,9 +303,7 @@ TEST_CASE("A bar button's tooltip shows the title and shortcut",
 
 TEST_CASE("A bar button's tooltip follows the Keymap", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.add(
         ToolWindowDescriptor{PROJECT, "Project"}.setDefaultShortcut(ALT_1));
@@ -374,9 +328,7 @@ TEST_CASE("A bar button's tooltip follows the Keymap", "[Application]")
 TEST_CASE("A bar button shows the icon, else the title's first letter",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     constexpr int iconSize{16};
     QPixmap pixmap{iconSize, iconSize};
@@ -400,9 +352,7 @@ TEST_CASE(
     "bar button",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.showMainWindow();
     const auto& window = fixture.mainWindow();
@@ -421,9 +371,7 @@ TEST_CASE(
 TEST_CASE("A re-registered Tool Window's button is on its remembered bar",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowBarsApplication fixture;
     fixture.showMainWindow();
     fixture.add("Project", ToolWindowAnchor::Right);
