@@ -26,6 +26,8 @@ namespace aide::core::settings
                 HierarchicalId("Geometry")("MainWindow")};
             const HierarchicalId MAIN_WINDOW_STATE_KEY{
                 HierarchicalId("State")("MainWindow")};
+            const HierarchicalId TOOL_WINDOWS_STATE_KEY{
+                HierarchicalId("State")("ToolWindows")};
             const HierarchicalId SETTINGS_DIALOG_GEOMETRY_KEY{
                 HierarchicalId("Geometry")("SettingsDialog")};
             const HierarchicalId SETTINGS_DIALOG_SPLITTER_GEOMETRY_KEY{

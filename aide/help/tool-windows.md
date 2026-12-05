@@ -68,6 +68,13 @@ Click the hide button at the right end of the tool window's title bar. Its
 tooltip shows the shortcut that hides the tool window while you are working
 in it.
 
-The application remembers where a tool window was while it runs. If a tool
-window disappears and comes back, for example because a feature was turned
-off and on again, it returns to its place.
+## Your arrangement is kept
+
+When you exit, the application saves where each tool window is, whether it
+is open and how wide or high it is. The next start restores this
+arrangement. A tool window that disappears and comes back, for example
+because a feature was turned off and on again, returns to its place, even
+after a restart.
+
+If the saved arrangement can't be read, for example after an update that
+changed its format, the application starts with its original arrangement.
