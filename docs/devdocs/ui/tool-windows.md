@@ -124,6 +124,21 @@ options->menu()->addAction(tr("Collapse All"), projectTree,
 
 `moveTo(id, anchor, split)` moves a Tool Window like a drop or Move To does, except that it doesn't move the keyboard focus. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits `toolWindowMoved(aide::HierarchicalId)`, whether the user or your code moved it.
 
+### View Modes
+
+A Tool Window's **View Mode** (`aide::ToolWindowViewMode` in `<aide/toolwindowdescriptor.hpp>`) decides how it is presented. Users pick it in the options menu's View Mode submenu or in Window ▸ Active Tool Window ▸ View Mode; code calls `setViewMode(id, mode)` and reads `viewMode(id)`.
+
+| Mode | Presentation |
+|---|---|
+| `DockPinned` | docked at its place, the default |
+| `DockUnpinned` | slides over the central area from its edge and hides itself when the keyboard focus leaves it; its bar button stays and toggles it |
+| `Float` | a separate window that stays above the main window |
+| `Window` | an ordinary top-level window, which can go behind the main window |
+
+A Tool Window keeps its Anchor and Split in every mode, so its bar button, Move To and the one-visible-per-Split rule work as for a docked one: showing another Tool Window of the same Split hides a floating one. Changing the mode of a visible Tool Window presents it the new way at once and keeps its focus; a hidden one gets the new mode the next time it is shown. The manager emits `toolWindowViewModeChanged(aide::HierarchicalId)`. The mode is saved with the arrangement and remembered across unregistering.
+
+Floating windows (`Float`, `Window`) can't be docked by dragging them; closing one hides the Tool Window. They carry the main window's shortcuts, including Context Help and the activate actions.
+
 ---
 
 ## Tool Window Bars
@@ -171,6 +186,7 @@ With the feature on, aIDE adds a **Window** menu between View and Help. Its entr
 | Active Tool Window ▸ Hide All Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_ALL` | Ctrl+Shift+F12 | hides every visible Tool Window |
 | Active Tool Window ▸ Jump to Last Tool Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_JUMP_TO_LAST` | F12 | activates the last Active Tool Window, even after it was hidden; leaves a focused one as it is |
 | Active Tool Window ▸ Maximize Tool Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_MAXIMIZE` | Ctrl+Shift+' | gives the Active Tool Window most of the main window; again, or hiding it, restores its previous size |
+| Active Tool Window ▸ View Mode ▸ Dock Pinned … Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_PINNED`, `_DOCK_UNPINNED`, `_FLOAT`, `_WINDOW` | none | `setViewMode()` for the Active Tool Window; its current mode is checked |
 | Active Tool Window ▸ Move To ▸ Left Top … Bottom Right | `CONSTANTS().ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP` … `_BOTTOM_RIGHT` | none | `moveTo()` for the Active Tool Window; its current place is disabled |
 | Active Tool Window ▸ Resize ▸ Stretch to Left, Right, Top, Bottom | `CONSTANTS().ACTIVE_TOOL_WINDOW_STRETCH_LEFT`, `_RIGHT`, `_TOP`, `_BOTTOM` | Ctrl+Shift+Left, Right, Up, Down | moves an edge of the Active Tool Window in that direction: across its Anchor, the edge facing the central area; along it, the edge to the other Split |
 | Tool Windows ▸ *title* | the Tool Window's activate action | the descriptor's | `activate()`; lists every registered Tool Window, in registration order |
@@ -185,9 +201,10 @@ The hide button's tooltip in every title bar shows the shortcut of Hide Active T
 | `isVisible(id)` | whether it is shown |
 | `activeToolWindow()` | the **Active Tool Window**: the visible Tool Window that has the keyboard focus or last had it; empty after it was hidden |
 | `anchor(id)`, `split(id)` | its current place |
+| `viewMode(id)` | its View Mode |
 | `isRemovedFromBar(id)` | whether the user removed it from its Tool Window Bar |
 
-The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)`, `activeToolWindowChanged()` and `toolWindowMoved(aide::HierarchicalId)` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:
+The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)`, `activeToolWindowChanged()`, `toolWindowMoved(aide::HierarchicalId)` and `toolWindowViewModeChanged(aide::HierarchicalId)` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:
 
 ```cpp
 QObject::connect(&app.toolWindowManager(),
