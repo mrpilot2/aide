@@ -5,6 +5,9 @@
 
 #include <aide/settings/settingspage.hpp>
 
+#include "toolwindows/toolwindowappearance.hpp"
+
+class QCheckBox;
 class QComboBox;
 class QFontComboBox;
 class QSpinBox;
@@ -22,8 +25,14 @@ namespace aide
             Q_OBJECT
 
         public:
-            explicit AppearancePage(aide::AppearanceManager& manager,
-                                    QWidget* parent = nullptr);
+            /**
+             * @p toolWindows adds the Tool Windows section; pass it only
+             * with Tool Windows on. It must outlive the page.
+             */
+            explicit AppearancePage(
+                aide::AppearanceManager& manager,
+                core::ToolWindowAppearanceSettings* toolWindows = nullptr,
+                QWidget* parent                                 = nullptr);
 
             QWidget* widget() override;
             [[nodiscard]] bool isModified() const override;
@@ -33,12 +42,29 @@ namespace aide
             void apply() override;
 
         private:
+            struct ToolWindowControls
+            {
+                QCheckBox* showBars{nullptr};
+                QCheckBox* showNames{nullptr};
+                QCheckBox* sideBySideLeft{nullptr};
+                QCheckBox* sideBySideRight{nullptr};
+                QCheckBox* widescreen{nullptr};
+                QCheckBox* sizePerToolWindow{nullptr};
+            };
+
             void syncControlsToManager();
+            void addToolWindowsSection();
+            void syncToolWindowControls();
+            [[nodiscard]] core::ToolWindowAppearance shownToolWindowAppearance()
+                const;
+            [[nodiscard]] bool isToolWindowsSectionModified() const;
 
             aide::AppearanceManager& m_manager;
             QComboBox* m_themeCombo{nullptr};
             QFontComboBox* m_fontCombo{nullptr};
             QSpinBox* m_fontSizeSpinBox{nullptr};
+            core::ToolWindowAppearanceSettings* m_toolWindows{nullptr};
+            ToolWindowControls m_toolWindowControls;
 
             QString m_appliedTheme;
             QString m_appliedFontFamily;
