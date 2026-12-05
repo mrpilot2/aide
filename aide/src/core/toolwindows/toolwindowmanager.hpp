@@ -152,6 +152,16 @@ namespace aide::core
 
         [[nodiscard]] Entry* entry(const HierarchicalId& id);
         [[nodiscard]] const Entry* entry(const HierarchicalId& id) const;
+        /// The entry of the model's @p name; warns and returns null if
+        /// there is none, which would be a bug.
+        [[nodiscard]] const Entry* registeredEntry(
+            const std::string& name) const;
+        [[nodiscard]] std::optional<HierarchicalId> registeredId(
+            const std::string& name) const;
+        /// The IDs of @p names, skipping (and warning about) unknown ones.
+        [[nodiscard]] std::vector<HierarchicalId> registeredIds(
+            const std::vector<std::string>& names) const;
+        void warnUnknown(const std::string& name) const;
 
         ActionRegistryInterfacePtr m_actionRegistry;
         LoggerPtr m_logger;
