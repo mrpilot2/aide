@@ -21,9 +21,9 @@ two halves: on the left and right bars the top half's buttons come first, on
 the bottom bar the left half's.
 
 A button shows the tool window's icon, or the first letter of its name if it
-has no icon. Hover over a button to see the tool window's name and shortcut,
-for example "Project (Alt+1)". The tooltip always shows the current shortcut,
-including one you assigned in the Keymap.
+has no icon. Hover over a button to see the tool window's name, followed by its shortcut
+in parentheses. The tooltip always shows the current shortcut, including one
+you assigned in the Keymap.
 
 The button of an open tool window is highlighted, however you opened it. Click
 a button to open its tool window, or to hide it if it is already open.
