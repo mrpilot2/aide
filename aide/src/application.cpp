@@ -141,3 +141,9 @@ bool Application::enableNotificationsToolWindow(
 {
     return m_appBuilder->enableNotificationsToolWindow(options);
 }
+
+bool Application::enableLogToolWindow(
+    const BuiltInToolWindowOptions& options) const
+{
+    return m_appBuilder->enableLogToolWindow(options);
+}

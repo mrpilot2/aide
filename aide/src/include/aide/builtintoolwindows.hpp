@@ -81,6 +81,19 @@ namespace aide
      * (`notifications-tool-window`). Stable public API.
      */
     [[nodiscard]] const HelpTopicId& notificationsToolWindowHelpTopic();
+
+    /**
+     * @brief Tool Window ID of the built-in Log Tool Window (`Log`). Stable
+     * public API: layouts and the Keymap refer to it, so clients must not
+     * register a Tool Window of their own under it.
+     */
+    [[nodiscard]] const HierarchicalId& logToolWindowId();
+
+    /**
+     * @brief Help Topic of the built-in Log Tool Window (`log-tool-window`).
+     * Stable public API.
+     */
+    [[nodiscard]] const HelpTopicId& logToolWindowHelpTopic();
 } // namespace aide
 
 #endif // AIDE_BUILT_IN_TOOL_WINDOWS_HPP
