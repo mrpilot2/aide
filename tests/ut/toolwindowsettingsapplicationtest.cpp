@@ -18,12 +18,14 @@
 #include <QString>
 #include <QTest>
 #include <QToolButton>
+#include <QTreeView>
 #include <QVariant>
 #include <QWidget>
 
 #include <aide/aideconstants.hpp>
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/builtintoolwindows.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 #include <aide/toolwindowdescriptor.hpp>
@@ -630,4 +632,52 @@ TEST_CASE("Side by side a drop at the edge goes to the Primary Split",
         return run.manager().anchor(problems) == ToolWindowAnchor::Right;
     }));
     REQUIRE(run.manager().split(problems) == ToolWindowSplit::Primary);
+}
+
+TEST_CASE("The Log Tool Window stays at Bottom/Primary when the layout changes",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const StoredSettingsGuard guard;
+    const Run run;
+    run.mainWindow().resize(WINDOW_WIDTH, WINDOW_HEIGHT);
+    run.showMainWindow();
+    const auto* const project =
+        run.addVisible("Project", ToolWindowAnchor::Left);
+    REQUIRE(run.addVisible("Structure", ToolWindowAnchor::Left,
+                           ToolWindowSplit::Secondary) != nullptr);
+    const auto& log = aide::logToolWindowId();
+    REQUIRE(run.app.enableLogToolWindow());
+    run.manager().show(log);
+    settle();
+    const auto* const records =
+        run.mainWindow().findChild<QTreeView*>("aide_logRecords");
+    REQUIRE(records != nullptr);
+    REQUIRE(records->isVisible());
+
+    run.setOption(WIDESCREEN, true);
+    run.setOption(SIDE_BY_SIDE_LEFT, true);
+    settle();
+
+    // Placed again, with the same content, between the side Tool Windows.
+    REQUIRE(run.manager().isVisible(log));
+    REQUIRE(run.manager().anchor(log) == ToolWindowAnchor::Bottom);
+    REQUIRE(run.manager().split(log) == ToolWindowSplit::Primary);
+    REQUIRE(run.mainWindow().findChild<QTreeView*>("aide_logRecords") ==
+            records);
+    REQUIRE(records->isVisible());
+    REQUIRE(run.placeOf(*project).right() < run.placeOf(*records).left());
+    REQUIRE(run.placeOf(*project).bottom() > run.placeOf(*records).top());
+
+    // Hidden while the layout changes back, it is shown below the sides.
+    run.manager().hide(log);
+    run.setOption(WIDESCREEN, false);
+    run.manager().show(log);
+    settle();
+
+    REQUIRE(run.manager().anchor(log) == ToolWindowAnchor::Bottom);
+    REQUIRE(records->isVisible());
+    REQUIRE(run.placeOf(*project).bottom() < run.placeOf(*records).top());
 }
