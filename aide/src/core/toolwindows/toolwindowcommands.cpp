@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <array>
-#include <tuple>
 #include <utility>
 
 #include <QAction>
@@ -12,6 +11,7 @@
 #include <aide/aideconstants.hpp>
 #include <aide/menucontainerinterface.hpp>
 
+#include "toolwindowlabels.hpp"
 #include "toolwindowmanager.hpp"
 
 using aide::HierarchicalId;
@@ -38,6 +38,72 @@ namespace
     bool isAny(ToolWindowAnchor /*anchor*/)
     {
         return true;
+    }
+
+    const HierarchicalId& viewModeCommandId(ToolWindowViewMode mode)
+    {
+        const auto& ids = CONSTANTS();
+        switch (mode) {
+        case ToolWindowViewMode::DockPinned:
+            return ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_PINNED;
+        case ToolWindowViewMode::DockUnpinned:
+            return ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_UNPINNED;
+        case ToolWindowViewMode::Float:
+            return ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_FLOAT;
+        case ToolWindowViewMode::Window:
+            return ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_WINDOW;
+        }
+        return ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_PINNED;
+    }
+
+    const HierarchicalId& moveToCommandId(ToolWindowPlace place)
+    {
+        const auto& ids    = CONSTANTS();
+        const bool primary = place.split == ToolWindowSplit::Primary;
+        switch (place.anchor) {
+        case ToolWindowAnchor::Left:
+            return primary ? ids.ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP
+                           : ids.ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_BOTTOM;
+        case ToolWindowAnchor::Right:
+            return primary ? ids.ACTIVE_TOOL_WINDOW_MOVE_TO_RIGHT_TOP
+                           : ids.ACTIVE_TOOL_WINDOW_MOVE_TO_RIGHT_BOTTOM;
+        case ToolWindowAnchor::Bottom:
+            return primary ? ids.ACTIVE_TOOL_WINDOW_MOVE_TO_BOTTOM_LEFT
+                           : ids.ACTIVE_TOOL_WINDOW_MOVE_TO_BOTTOM_RIGHT;
+        }
+        return ids.ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP;
+    }
+
+    const HierarchicalId& stretchCommandId(ToolWindowStretch direction)
+    {
+        const auto& ids = CONSTANTS();
+        switch (direction) {
+        case ToolWindowStretch::Left:
+            return ids.ACTIVE_TOOL_WINDOW_STRETCH_LEFT;
+        case ToolWindowStretch::Right:
+            return ids.ACTIVE_TOOL_WINDOW_STRETCH_RIGHT;
+        case ToolWindowStretch::Top:
+            return ids.ACTIVE_TOOL_WINDOW_STRETCH_TOP;
+        case ToolWindowStretch::Bottom:
+            return ids.ACTIVE_TOOL_WINDOW_STRETCH_BOTTOM;
+        }
+        return ids.ACTIVE_TOOL_WINDOW_STRETCH_LEFT;
+    }
+
+    // Ctrl+Shift and this key is the default shortcut of a Resize command.
+    Qt::Key stretchKey(ToolWindowStretch direction)
+    {
+        switch (direction) {
+        case ToolWindowStretch::Left:
+            return Qt::Key_Left;
+        case ToolWindowStretch::Right:
+            return Qt::Key_Right;
+        case ToolWindowStretch::Top:
+            return Qt::Key_Up;
+        case ToolWindowStretch::Bottom:
+            return Qt::Key_Down;
+        }
+        return Qt::Key_Left;
     }
 } // namespace
 
@@ -147,25 +213,16 @@ void ToolWindowCommands::createViewModeCommands(QMenu* menu)
     viewMode->setTitle(tr("View Mode"));
     menu->addMenu(viewMode);
 
-    // The order of the options menu's View Mode.
-    const std::array modes{
-        std::tuple{ToolWindowViewMode::DockPinned, tr("Dock Pinned"),
-                   &ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_PINNED},
-        std::tuple{ToolWindowViewMode::DockUnpinned, tr("Dock Unpinned"),
-                   &ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_UNPINNED},
-        std::tuple{ToolWindowViewMode::Float, tr("Float"),
-                   &ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_FLOAT},
-        std::tuple{ToolWindowViewMode::Window, tr("Window"),
-                   &ids.ACTIVE_TOOL_WINDOW_VIEW_MODE_WINDOW},
-    };
     auto* group = new QActionGroup(this);
-    for (const auto& [mode, text, id] : modes) {
-        const ToolWindowViewMode chosen{mode};
-        auto* action = addCommand(viewMode, text, *id, {}, [this, chosen] {
-            if (const auto active = m_manager.activeToolWindow()) {
-                m_manager.setViewMode(*active, chosen);
-            }
-        });
+    for (const auto& entry : toolwindowlabels::VIEW_MODES) {
+        const ToolWindowViewMode chosen{entry.mode};
+        auto* action = addCommand(
+            viewMode, toolwindowlabels::viewModeName(chosen),
+            viewModeCommandId(chosen), {}, [this, chosen] {
+                if (const auto active = m_manager.activeToolWindow()) {
+                    m_manager.setViewMode(*active, chosen);
+                }
+            });
         action->setCheckable(true);
         action->setActionGroup(group);
         m_viewMode.push_back(ViewModeCommand{.mode = chosen, .action = action});
@@ -183,32 +240,14 @@ void ToolWindowCommands::createMoveToCommands(QMenu* menu)
     moveTo->setTitle(tr("Move To"));
     menu->addMenu(moveTo);
 
-    // Move To lists the places in the order of the options menu's Move To.
-    const std::array places{
-        std::tuple{ToolWindowAnchor::Left, ToolWindowSplit::Primary,
-                   tr("Left Top"), &ids.ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP},
-        std::tuple{ToolWindowAnchor::Left, ToolWindowSplit::Secondary,
-                   tr("Left Bottom"),
-                   &ids.ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_BOTTOM},
-        std::tuple{ToolWindowAnchor::Right, ToolWindowSplit::Primary,
-                   tr("Right Top"), &ids.ACTIVE_TOOL_WINDOW_MOVE_TO_RIGHT_TOP},
-        std::tuple{ToolWindowAnchor::Right, ToolWindowSplit::Secondary,
-                   tr("Right Bottom"),
-                   &ids.ACTIVE_TOOL_WINDOW_MOVE_TO_RIGHT_BOTTOM},
-        std::tuple{ToolWindowAnchor::Bottom, ToolWindowSplit::Primary,
-                   tr("Bottom Left"),
-                   &ids.ACTIVE_TOOL_WINDOW_MOVE_TO_BOTTOM_LEFT},
-        std::tuple{ToolWindowAnchor::Bottom, ToolWindowSplit::Secondary,
-                   tr("Bottom Right"),
-                   &ids.ACTIVE_TOOL_WINDOW_MOVE_TO_BOTTOM_RIGHT},
-    };
-    for (const auto& [anchor, split, text, id] : places) {
-        const ToolWindowPlace place{.anchor = anchor, .split = split};
+    for (const auto& entry : toolwindowlabels::PLACES) {
+        const ToolWindowPlace place{entry.place};
         m_moveTo.push_back(MoveToCommand{
             .place  = place,
-            .action = addCommand(moveTo, text, *id, {}, [this, place] {
-                moveActiveToolWindow(place);
-            })});
+            .action = addCommand(moveTo, toolwindowlabels::placeName(place),
+                                 moveToCommandId(place), {}, [this, place] {
+                                     moveActiveToolWindow(place);
+                                 })});
     }
 }
 
@@ -221,36 +260,12 @@ void ToolWindowCommands::createResizeCommands(QMenu* menu)
     resize->setTitle(tr("Resize"));
     menu->addMenu(resize);
 
-    struct Stretch
-    {
-        ToolWindowStretch direction;
-        QString text;
-        const HierarchicalId* id;
-        Qt::Key key;
-    };
-    const std::array stretches{
-        Stretch{.direction = ToolWindowStretch::Left,
-                .text      = tr("Stretch to Left"),
-                .id        = &ids.ACTIVE_TOOL_WINDOW_STRETCH_LEFT,
-                .key       = Qt::Key_Left},
-        Stretch{.direction = ToolWindowStretch::Right,
-                .text      = tr("Stretch to Right"),
-                .id        = &ids.ACTIVE_TOOL_WINDOW_STRETCH_RIGHT,
-                .key       = Qt::Key_Right},
-        Stretch{.direction = ToolWindowStretch::Top,
-                .text      = tr("Stretch to Top"),
-                .id        = &ids.ACTIVE_TOOL_WINDOW_STRETCH_TOP,
-                .key       = Qt::Key_Up},
-        Stretch{.direction = ToolWindowStretch::Bottom,
-                .text      = tr("Stretch to Bottom"),
-                .id        = &ids.ACTIVE_TOOL_WINDOW_STRETCH_BOTTOM,
-                .key       = Qt::Key_Down},
-    };
-    for (const auto& stretch : stretches) {
-        const auto direction = stretch.direction;
+    for (const auto& entry : toolwindowlabels::STRETCHES) {
+        const auto direction = entry.direction;
         auto* action         = addCommand(
-            resize, stretch.text, *stretch.id,
-            {QKeySequence(Qt::CTRL | Qt::SHIFT | stretch.key)},
+            resize, toolwindowlabels::stretchName(direction),
+            stretchCommandId(direction),
+            {QKeySequence(Qt::CTRL | Qt::SHIFT | stretchKey(direction))},
             [this, direction] { stretchActiveToolWindow(direction); });
         m_stretch.push_back(
             StretchCommand{.direction = direction, .action = action});

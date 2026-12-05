@@ -43,6 +43,7 @@ target_sources(
     toolwindows/toolwindowarrangement.cpp
     toolwindows/toolwindowcommands.cpp
     toolwindows/toolwindowdescriptor.cpp
+    toolwindows/toolwindowlabels.cpp
     toolwindows/toolwindowlayoutcommands.cpp
     toolwindows/toolwindowlayouts.cpp
     toolwindows/toolwindowmanager.cpp

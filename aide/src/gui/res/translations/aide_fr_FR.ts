@@ -338,6 +338,21 @@
         <translation>Mode d’affichage</translation>
     </message>
     <message>
+        <source>Move To</source>
+        <translation>Déplacer vers</translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>Agrandir la fenêtre d’outils</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Redimensionner</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
         <source>Dock Pinned</source>
         <translation>Ancrée épinglée</translation>
     </message>
@@ -352,10 +367,6 @@
     <message>
         <source>Window</source>
         <translation>Fenêtre</translation>
-    </message>
-    <message>
-        <source>Move To</source>
-        <translation>Déplacer vers</translation>
     </message>
     <message>
         <source>Left Top</source>
@@ -380,14 +391,6 @@
     <message>
         <source>Bottom Right</source>
         <translation>En bas à droite</translation>
-    </message>
-    <message>
-        <source>Maximize Tool Window</source>
-        <translation>Agrandir la fenêtre d’outils</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>Redimensionner</translation>
     </message>
     <message>
         <source>Stretch to Left</source>
@@ -425,22 +428,6 @@
         <translation>Mode d’affichage</translation>
     </message>
     <message>
-        <source>Dock Pinned</source>
-        <translation>Ancrée épinglée</translation>
-    </message>
-    <message>
-        <source>Dock Unpinned</source>
-        <translation>Ancrée désépinglée</translation>
-    </message>
-    <message>
-        <source>Float</source>
-        <translation>Flottante</translation>
-    </message>
-    <message>
-        <source>Window</source>
-        <translation>Fenêtre</translation>
-    </message>
-    <message>
         <source>Move To</source>
         <translation>Déplacer vers</translation>
     </message>
@@ -461,48 +448,8 @@
         <translation>Aide</translation>
     </message>
     <message>
-        <source>Left Top</source>
-        <translation>Gauche en haut</translation>
-    </message>
-    <message>
-        <source>Left Bottom</source>
-        <translation>Gauche en bas</translation>
-    </message>
-    <message>
-        <source>Right Top</source>
-        <translation>Droite en haut</translation>
-    </message>
-    <message>
-        <source>Right Bottom</source>
-        <translation>Droite en bas</translation>
-    </message>
-    <message>
-        <source>Bottom Left</source>
-        <translation>En bas à gauche</translation>
-    </message>
-    <message>
-        <source>Bottom Right</source>
-        <translation>En bas à droite</translation>
-    </message>
-    <message>
         <source>Resize</source>
         <translation>Redimensionner</translation>
-    </message>
-    <message>
-        <source>Stretch to Left</source>
-        <translation>Étirer vers la gauche</translation>
-    </message>
-    <message>
-        <source>Stretch to Right</source>
-        <translation>Étirer vers la droite</translation>
-    </message>
-    <message>
-        <source>Stretch to Top</source>
-        <translation>Étirer vers le haut</translation>
-    </message>
-    <message>
-        <source>Stretch to Bottom</source>
-        <translation>Étirer vers le bas</translation>
     </message>
 </context>
 <context>
