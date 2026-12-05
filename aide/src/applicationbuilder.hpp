@@ -12,6 +12,7 @@
 #include "aidesettingsprovider.hpp"
 #include "applicationclose.hpp"
 #include "core/showhelpusecase.hpp"
+#include "core/toolwindows/toolwindowappearance.hpp"
 #include "core/toolwindows/toolwindowcommands.hpp"
 #include "core/toolwindows/toolwindowmanager.hpp"
 #include "gui/mainwindow.hpp"
@@ -99,6 +100,10 @@ namespace aide
         std::unique_ptr<aide::core::ToolWindowCommands> m_toolWindowCommands;
 
         aide::core::MainWindowGeometryAndState m_mainWindowGeometryAndState;
+
+        // Only with Tool Windows on.
+        std::unique_ptr<aide::core::ToolWindowAppearanceSettings>
+            m_toolWindowAppearance;
 
         aide::core::ShowSettingsDialog m_showSettingsDialog;
 
