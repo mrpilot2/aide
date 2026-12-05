@@ -149,13 +149,14 @@ The demo has two Help Topics of its own:
 
 - `demo-settings`, returned by `DemoSettingsPage::helpTopicId()`, opened by
   the Settings dialog's **Help** button;
-- `demo-workspace`, bound to the central splitter with `aide::setHelpTopic()`
+- `demo-workspace`, bound to the central widget with `aide::setHelpTopic()`
   and declared with `ApplicationConfig::declareHelpTopic()`, opened by
   Context Help anywhere in the workspace.
 
 The site lives in `demo/help/`: an index page, a page per demo topic, and
 `pymdownx.snippets` stubs that include aIDE's own pages for `appearance`,
-`keymap` and `notifications` (the recipe is described in
+`keymap`, `notifications`, `tool-windows` and `notifications-tool-window`
+(the recipe is described in
 [Building the Help Site](../help/help-site.md)). Build it from the repository
 root with:
 

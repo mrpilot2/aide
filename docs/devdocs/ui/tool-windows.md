@@ -202,3 +202,34 @@ A Tool Window's Help Topic (`setHelpTopic()`) is used in three places:
 - `Application::declaredHelpTopics()` lists the topics of all registered Tool Windows, so your [help coverage test](../help/coverage-test.md) catches a missing page. Register your Tool Windows before you collect the list.
 
 The End-User Help page `tool-windows.md` explains opening and hiding Tool Windows to your users. Add a stub for it to your help site like for the other aIDE pages; see [Building the Help Site](../help/help-site.md).
+
+---
+
+## Built-in Tool Windows
+
+aIDE ships ready-made Tool Windows. Each is turned on with one call on `Application`, which returns `false` (registering nothing) when Tool Windows are off or the window is already registered. Built-in Tool Windows have **no default shortcut**, so you pick one that doesn't clash with your own; pass it, and any other placement, as `aide::BuiltInToolWindowOptions` (`<aide/builtintoolwindows.hpp>`). Options you leave unset keep the built-in's defaults:
+
+```cpp
+#include <aide/builtintoolwindows.hpp>
+
+app.enableNotificationsToolWindow(
+    aide::BuiltInToolWindowOptions{}
+        .setDefaultPlace(aide::ToolWindowAnchor::Right,
+                         aide::ToolWindowSplit::Primary)
+        .setInitiallyVisible(false)
+        .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_2)));
+```
+
+`BuiltInToolWindowOptions` offers `setDefaultPlace()`, `setInitiallyVisible()`, `setInitialSize()` and `setDefaultShortcut()`, with the same meaning as on `ToolWindowDescriptor`. The title, icon, Tool Window ID and Help Topic are aIDE's. The IDs and Help Topics are stable public API, so don't register a Tool Window of your own under them:
+
+| Built-in | Enable with | Tool Window ID | Help Topic | Defaults |
+|---|---|---|---|---|
+| Notifications | `enableNotificationsToolWindow()` | `aide::notificationsToolWindowId()` (`Notifications`) | `aide::notificationsToolWindowHelpTopic()` (`notifications-tool-window`) | Right, Primary, hidden |
+
+Like any Tool Window, a built-in one is moved, shown, hidden and unregistered through `app.toolWindowManager()` with its ID, and its Help Topic appears in `declaredHelpTopics()`. Add a stub for its End-User Help page (`notifications-tool-window.md`) to your help site.
+
+### Notifications
+
+The Notifications Tool Window shows the notification log. Its content is the Notification view that `mainWindow()->notificationLogView()` returns, so the view's settings links still open the built-in Notifications settings page. Without Tool Windows the accessor works as before: the view stays hidden until you place it yourself (see [Notifications](../core/notifications.md#notification-log-view)).
+
+The view moves into the Tool Window the first time the window is shown. Unregistering the Tool Window destroys it, and `notificationLogView()` returns `nullptr` until the Notifications Tool Window is enabled and shown again, which creates a new view.
