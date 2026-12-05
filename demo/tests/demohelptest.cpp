@@ -120,6 +120,37 @@ TEST_CASE("Demo toggles the Notifications Tool Window with Alt+2",
             QList<QKeySequence>{QKeySequence(Qt::ALT | Qt::Key_2)});
 }
 
+TEST_CASE("Demo shows the Log Tool Window at the bottom, visible",
+          "[Application][Help]")
+{
+    if (!toolWindowsBuilt()) {
+        SKIP("aIDE is built without the Tool Windows component");
+    }
+    const DemoApplication demo;
+    const auto& manager = demo.app.toolWindowManager();
+    const auto& id      = aide::logToolWindowId();
+
+    REQUIRE(manager.anchor(id) == aide::ToolWindowAnchor::Bottom);
+    REQUIRE(manager.split(id) == aide::ToolWindowSplit::Primary);
+    REQUIRE(manager.isVisible(id));
+    REQUIRE(contains(demo.app.declaredHelpTopics(), "log-tool-window"));
+}
+
+TEST_CASE("Demo toggles the Log Tool Window with Alt+3", "[Application][Help]")
+{
+    if (!toolWindowsBuilt()) {
+        SKIP("aIDE is built without the Tool Windows component");
+    }
+    const DemoApplication demo;
+
+    const auto& actions = demo.app.actionRegistry()->actions();
+    const auto activate =
+        actions.find(CONSTANTS().WINDOW_TOOL_WINDOWS.addLevel("Log"));
+    REQUIRE(activate != actions.end());
+    REQUIRE(activate->second.defaultKeySequences ==
+            QList<QKeySequence>{QKeySequence(Qt::ALT | Qt::Key_3)});
+}
+
 TEST_CASE("Every demo Help Topic has a page in the demo help site",
           "[Application][Help]")
 {
