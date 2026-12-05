@@ -14,14 +14,7 @@ class QWidget;
 
 namespace aide::core
 {
-    /// One of the six places a Tool Window can live.
-    struct ToolWindowPlace
-    {
-        ToolWindowAnchor anchor{ToolWindowAnchor::Left};
-        ToolWindowSplit split{ToolWindowSplit::Primary};
-
-        bool operator==(const ToolWindowPlace& rhs) const = default;
-    };
+    using aide::ToolWindowPlace;
 
     /// The direction a Resize command moves an edge of a Tool Window in.
     enum class ToolWindowStretch

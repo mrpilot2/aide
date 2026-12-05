@@ -91,6 +91,9 @@ namespace aide::core
 
         void moveTo(const HierarchicalId& id, ToolWindowAnchor anchor,
                     ToolWindowSplit split) override;
+        void moveTo(const HierarchicalId& id, ToolWindowPlace place) override;
+        [[nodiscard]] std::optional<ToolWindowPlace> place(
+            const HierarchicalId& id) const override;
         bool addTitleAction(const HierarchicalId& id, QAction* action) override;
         [[nodiscard]] MenuContainerInterface* optionsMenu(
             const HierarchicalId& id) override;

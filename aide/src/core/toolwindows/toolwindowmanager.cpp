@@ -355,6 +355,19 @@ void ToolWindowManager::moveTo(const HierarchicalId& id,
     move(id, ToolWindowPlace{.anchor = anchor, .split = split});
 }
 
+void ToolWindowManager::moveTo(const HierarchicalId& id, ToolWindowPlace place)
+{
+    move(id, place);
+}
+
+std::optional<aide::ToolWindowPlace> ToolWindowManager::place(
+    const HierarchicalId& id) const
+{
+    const auto state = m_model.state(id.name());
+    if (!state) { return {}; }
+    return state->place;
+}
+
 bool ToolWindowManager::addTitleAction(const HierarchicalId& id,
                                        QAction* action)
 {
