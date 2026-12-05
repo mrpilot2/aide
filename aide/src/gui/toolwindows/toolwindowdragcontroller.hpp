@@ -18,12 +18,19 @@ namespace aide::gui
 {
     class ToolWindowDropOverlay;
 
-    /// The place a drop at @p pos in an area of @p size goes to, if any.
-    [[nodiscard]] std::optional<core::ToolWindowPlace> dropPlaceAt(QSize size,
-                                                                   QPoint pos);
+    /**
+     * @brief The place a drop at @p pos in an area of @p size goes to, if
+     * any. A side laid out side by side in @p appearance halves its band
+     * across instead of along the edge, Primary at the edge.
+     */
+    [[nodiscard]] std::optional<core::ToolWindowPlace> dropPlaceAt(
+        QSize size, QPoint pos,
+        const core::ToolWindowAppearance& appearance = {});
 
     /// The part of an area of @p size highlighted while aiming at @p place.
-    [[nodiscard]] QRect dropRect(QSize size, core::ToolWindowPlace place);
+    [[nodiscard]] QRect dropRect(
+        QSize size, core::ToolWindowPlace place,
+        const core::ToolWindowAppearance& appearance = {});
 
     /**
      * @brief Drags Tool Windows by their title bars onto the six places
@@ -61,6 +68,9 @@ namespace aide::gui
         /// Lets the user drag a Tool Window by @p handle.
         void addHandle(QWidget* handle);
 
+        /// The layout the drop places follow.
+        void setAppearance(const core::ToolWindowAppearance& appearance);
+
     protected:
         bool eventFilter(QObject* watched, QEvent* event) override;
 
@@ -80,6 +90,7 @@ namespace aide::gui
         std::optional<HierarchicalId> m_dragged;
         QPoint m_pressPosition;
         bool m_dragging{false};
+        core::ToolWindowAppearance m_appearance;
     };
 } // namespace aide::gui
 

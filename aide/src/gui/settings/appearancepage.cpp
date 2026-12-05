@@ -1,10 +1,13 @@
 #include "appearancepage.hpp"
 
+#include <QCheckBox>
 #include <QComboBox>
 #include <QFontComboBox>
 #include <QFormLayout>
+#include <QGroupBox>
 #include <QSignalBlocker>
 #include <QSpinBox>
+#include <QVBoxLayout>
 
 #include "aide/appearancemanager.hpp"
 #include "aide/hierarchicalid.hpp"
@@ -18,6 +21,7 @@ namespace
 using aide::gui::AppearancePage;
 
 AppearancePage::AppearancePage(aide::AppearanceManager& manager,
+                               core::ToolWindowAppearanceSettings* toolWindows,
                                QWidget* parent)
     : QWidget(parent)
     , core::SettingsPage(HierarchicalId("Appearance & Behavior")("Appearance"))
@@ -25,6 +29,7 @@ AppearancePage::AppearancePage(aide::AppearanceManager& manager,
     , m_themeCombo(new QComboBox(this))
     , m_fontCombo(new QFontComboBox(this))
     , m_fontSizeSpinBox(new QSpinBox(this))
+    , m_toolWindows(toolWindows)
 {
     m_fontCombo->setFontFilters(QFontComboBox::ScalableFonts);
 
@@ -36,8 +41,75 @@ AppearancePage::AppearancePage(aide::AppearanceManager& manager,
     layout->addRow(tr("Font:"), m_fontCombo);
     layout->addRow(tr("Size:"), m_fontSizeSpinBox);
     setLayout(layout);
+    if (m_toolWindows != nullptr) { addToolWindowsSection(); }
 
     syncControlsToManager();
+}
+
+void AppearancePage::addToolWindowsSection()
+{
+    auto* section = new QGroupBox(tr("Tool Windows"), this);
+    section->setObjectName("aide_toolWindowsSection");
+    auto* sectionLayout = new QVBoxLayout(section);
+
+    const auto addOption = [section, sectionLayout](const QString& text,
+                                                    const char* name) {
+        auto* box = new QCheckBox(text, section);
+        box->setObjectName(name);
+        sectionLayout->addWidget(box);
+        return box;
+    };
+    m_toolWindowControls = ToolWindowControls{
+        .showBars =
+            addOption(tr("Show tool window bars"), "aide_showToolWindowBars"),
+        .showNames =
+            addOption(tr("Show tool window names"), "aide_showToolWindowNames"),
+        .sideBySideLeft    = addOption(tr("Side-by-side layout on the left"),
+                                       "aide_sideBySideLeft"),
+        .sideBySideRight   = addOption(tr("Side-by-side layout on the right"),
+                                       "aide_sideBySideRight"),
+        .widescreen        = addOption(tr("Widescreen tool window layout"),
+                                       "aide_widescreenToolWindows"),
+        .sizePerToolWindow = addOption(tr("Remember size for each tool window"),
+                                       "aide_rememberToolWindowSizes"),
+    };
+
+    if (auto* form = qobject_cast<QFormLayout*>(layout()); form != nullptr) {
+        form->addRow(section);
+    }
+}
+
+aide::core::ToolWindowAppearance AppearancePage::shownToolWindowAppearance()
+    const
+{
+    const auto& controls = m_toolWindowControls;
+    return core::ToolWindowAppearance{
+        .showBars          = controls.showBars->isChecked(),
+        .showNames         = controls.showNames->isChecked(),
+        .sideBySideLeft    = controls.sideBySideLeft->isChecked(),
+        .sideBySideRight   = controls.sideBySideRight->isChecked(),
+        .widescreen        = controls.widescreen->isChecked(),
+        .sizePerToolWindow = controls.sizePerToolWindow->isChecked(),
+    };
+}
+
+void AppearancePage::syncToolWindowControls()
+{
+    if (m_toolWindows == nullptr) { return; }
+    const auto& current  = m_toolWindows->current();
+    const auto& controls = m_toolWindowControls;
+    controls.showBars->setChecked(current.showBars);
+    controls.showNames->setChecked(current.showNames);
+    controls.sideBySideLeft->setChecked(current.sideBySideLeft);
+    controls.sideBySideRight->setChecked(current.sideBySideRight);
+    controls.widescreen->setChecked(current.widescreen);
+    controls.sizePerToolWindow->setChecked(current.sizePerToolWindow);
+}
+
+bool AppearancePage::isToolWindowsSectionModified() const
+{
+    return m_toolWindows != nullptr &&
+           shownToolWindowAppearance() != m_toolWindows->current();
 }
 
 QWidget* AppearancePage::widget()
@@ -49,7 +121,8 @@ bool AppearancePage::isModified() const
 {
     return m_themeCombo->currentText() != m_appliedTheme ||
            m_fontCombo->currentFont().family() != m_appliedFontFamily ||
-           m_fontSizeSpinBox->value() != m_appliedFontSize;
+           m_fontSizeSpinBox->value() != m_appliedFontSize ||
+           isToolWindowsSectionModified();
 }
 
 aide::HelpTopicId AppearancePage::helpTopicId() const
@@ -81,6 +154,8 @@ void AppearancePage::syncControlsToManager()
     m_appliedTheme      = m_themeCombo->currentText();
     m_appliedFontFamily = m_fontCombo->currentFont().family();
     m_appliedFontSize   = m_fontSizeSpinBox->value();
+
+    syncToolWindowControls();
 }
 
 void AppearancePage::reset()
@@ -97,4 +172,8 @@ void AppearancePage::apply()
     m_appliedTheme      = m_themeCombo->currentText();
     m_appliedFontFamily = m_fontCombo->currentFont().family();
     m_appliedFontSize   = m_fontSizeSpinBox->value();
+
+    if (isToolWindowsSectionModified()) {
+        m_toolWindows->apply(shownToolWindowAppearance());
+    }
 }
