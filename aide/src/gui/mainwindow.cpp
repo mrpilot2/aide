@@ -354,6 +354,11 @@ aide::widgets::NotificationView* MainWindow::notificationLogView() const
     return m_notificationLogView;
 }
 
+aide::core::ToolWindowView* MainWindow::toolWindowView() const
+{
+    return m_centralArea->toolWindowView();
+}
+
 void MainWindow::setCentralContent(QWidget* widget)
 {
     m_centralArea->setContent(widget);

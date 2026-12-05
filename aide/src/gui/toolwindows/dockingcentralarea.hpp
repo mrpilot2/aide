@@ -1,6 +1,8 @@
 #ifndef AIDE_DOCKING_CENTRAL_AREA_HPP
 #define AIDE_DOCKING_CENTRAL_AREA_HPP
 
+#include <memory>
+
 #include <QPointer>
 
 #include "../centralarea.hpp"
@@ -14,6 +16,8 @@ namespace ads
 
 namespace aide::gui
 {
+    class DockingToolWindowView;
+
     /**
      * @brief The central area of the Tool Windows docking layout.
      *
@@ -39,6 +43,7 @@ namespace aide::gui
         [[nodiscard]] QWidget* content() const override;
         void setContent(QWidget* widget) override;
         QWidget* takeContent() override;
+        [[nodiscard]] core::ToolWindowView* toolWindowView() const override;
 
     private:
         DockingCentralArea(QMainWindow& mainWindow, QWidget* initialContent);
@@ -49,6 +54,7 @@ namespace aide::gui
         QWidget* m_host{nullptr};
         QVBoxLayout* m_hostLayout{nullptr};
         QPointer<QWidget> m_content;
+        std::unique_ptr<DockingToolWindowView> m_toolWindowView;
     };
 } // namespace aide::gui
 

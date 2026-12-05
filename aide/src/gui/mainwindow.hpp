@@ -31,6 +31,11 @@ namespace aide
     class SettingsInterface;
 } // namespace aide
 
+namespace aide::core
+{
+    class ToolWindowView;
+} // namespace aide::core
+
 class QAction;
 class QIcon;
 class QMenu;
@@ -97,6 +102,9 @@ namespace aide::gui
 
         [[nodiscard]] aide::widgets::NotificationView* notificationLogView()
             const override;
+
+        /// Where Tool Windows are shown; null with Tool Windows off.
+        [[nodiscard]] core::ToolWindowView* toolWindowView() const;
 
     public slots:
         void refreshIcons();
