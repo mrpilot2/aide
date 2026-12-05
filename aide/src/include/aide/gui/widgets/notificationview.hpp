@@ -12,6 +12,7 @@ namespace aide
     class SettingsInterface;
 } // namespace aide
 
+class QAction;
 class QLabel;
 class QListView;
 class QShowEvent;
@@ -52,6 +53,21 @@ namespace aide::widgets
                          aide::SettingsInterface& settings,
                          QWidget* parent = nullptr);
 
+        /**
+         * @brief Shows or hides the header: the "Notifications" title, the
+         * "⋮" menu with Notification Settings… and the collapse button.
+         *
+         * Shown by default. Hide it where a frame around the view already
+         * shows the title, such as the Notifications Tool Window, and offer
+         * settingsAction() there instead. Hiding the header expands a
+         * collapsed view.
+         */
+        void setHeaderVisible(bool visible);
+
+        /// The header menu's "Notification Settings…" entry; it emits
+        /// settingsRequested().
+        [[nodiscard]] QAction* settingsAction() const;
+
     signals:
         // Header overflow menu's "Notification Settings..." entry.
         void settingsRequested();
@@ -70,8 +86,10 @@ namespace aide::widgets
 
         aide::NotificationManagerInterface& m_manager;
 
+        QWidget* m_header{nullptr};
         QWidget* m_body{nullptr};
         QToolButton* m_collapseButton{nullptr};
+        QAction* m_settingsAction{nullptr};
         QListView* m_listView{nullptr};
         QLabel* m_emptyLabel{nullptr};
         aide::core::NotificationLogModel* m_model{nullptr};
