@@ -345,6 +345,31 @@ TEST_CASE("Hiding a maximized Tool Window restores its previous size",
     REQUIRE(QTest::qWaitFor([&] { return fixture.project->width() == width; }));
 }
 
+TEST_CASE("Applying a layout ends Maximize", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const QString layout{"Resize test layout"};
+    const ResizeApplication fixture;
+    REQUIRE(fixture.manager().saveLayoutAs(layout));
+    fixture.project->setFocus();
+    const int width = fixture.project->width();
+    fixture.trigger(MAXIMIZE);
+
+    fixture.manager().applyLayout(layout);
+    const bool restored =
+        QTest::qWaitFor([&] { return fixture.project->width() == width; });
+    fixture.project->setFocus();
+    fixture.trigger(MAXIMIZE);
+    const int maximized = fixture.project->width();
+    fixture.manager().deleteLayout(layout);
+
+    REQUIRE(restored);
+    // Maximizes again instead of restoring a size from before the layout.
+    REQUIRE(isMostOf(maximized, fixture.app.mainWindow()->width()));
+}
+
 TEST_CASE("Maximize Tool Window is disabled without an Active Tool Window",
           "[Application]")
 {
