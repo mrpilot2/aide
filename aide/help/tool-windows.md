@@ -116,6 +116,7 @@ working in, either way, moves the keyboard focus back to the main area.
 ## The Window menu
 
 The **Window** menu lets you work with tool windows from the keyboard. Its
+**Layouts** submenu saves and restores whole arrangements (see below). Its
 **Active Tool Window** submenu acts on the active tool window: the one you are
 working in, or the one you worked in last.
 
@@ -153,6 +154,33 @@ after a restart.
 
 If the saved arrangement can't be read, for example after an update that
 changed its format, the application starts with its original arrangement.
+
+## Layouts
+
+A layout is a saved arrangement of all tool windows: where each one is,
+whether it is open, whether you removed it from its bar and how wide or high
+it is. Keep one layout per task, for example one for writing and one for
+debugging, and switch between them in **Window**, **Layouts**:
+
+- **Default** puts every tool window back where the application placed it
+  originally.
+- **Save Current Layout as New…** saves the current arrangement under a name
+  you enter. The name can't be empty or the name of another layout.
+- **Custom** lists your layouts. Choose one to arrange the tool windows as
+  it says. Its **Rename** and **Delete** submenus rename or delete a layout.
+  If you haven't saved a layout yet, it shows **No saved layouts**.
+
+The layout you applied last is checked. Arranging the tool windows
+afterwards doesn't change that layout: it stays as you saved it, and
+choosing it again brings it back. To keep a changed arrangement, save it as
+a new layout.
+
+A layout also remembers tool windows that aren't there right now, for
+example because a feature is turned off. When they come back, they go to the
+place the layout gave them. Tool windows the layout doesn't know get their
+original place.
+
+Your layouts and the one you applied last are kept after a restart.
 
 ## Settings
 
