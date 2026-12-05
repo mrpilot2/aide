@@ -113,6 +113,7 @@ void MainWindow::registerActions(
     m_ui->menubar->addMenu(menuFile);
 
     registerViewMenu(actionRegistry);
+    registerWindowMenu(actionRegistry);
 
     const auto* menuHelpContainer{
         actionRegistry->createMenu(CONSTANTS().MENU_HELP, m_ui->menubar)};
@@ -174,6 +175,34 @@ void MainWindow::registerViewMenu(
                                    {QKeySequence(Qt::Key_F11)});
 
     m_ui->menubar->addMenu(menuView);
+}
+
+void MainWindow::registerWindowMenu(
+    const ActionRegistryInterfacePtr& actionRegistry)
+{
+    // Only with Tool Windows on. The main window adds the menu and its
+    // submenus to the menu bar; core::ToolWindowCommands fills them.
+    if (toolWindowView() == nullptr) { return; }
+
+    auto* menuWindow{
+        actionRegistry->createMenu(CONSTANTS().MENU_WINDOW, m_ui->menubar)
+            ->menu()};
+    menuWindow->setTitle(QApplication::tr("&Window", "MainWindow"));
+
+    auto* activeToolWindow{
+        actionRegistry
+            ->createMenu(CONSTANTS().WINDOW_ACTIVE_TOOL_WINDOW, menuWindow)
+            ->menu()};
+    activeToolWindow->setTitle(tr("Active Tool Window"));
+    menuWindow->addMenu(activeToolWindow);
+
+    auto* toolWindows{
+        actionRegistry->createMenu(CONSTANTS().WINDOW_TOOL_WINDOWS, menuWindow)
+            ->menu()};
+    toolWindows->setTitle(tr("Tool Windows"));
+    menuWindow->addMenu(toolWindows);
+
+    m_ui->menubar->addMenu(menuWindow);
 }
 
 void MainWindow::registerHelpContentsAction(
