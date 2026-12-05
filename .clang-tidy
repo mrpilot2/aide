@@ -1,4 +1,8 @@
 ---
+# cppcoreguidelines-pro-bounds-avoid-unchecked-container-access (added in
+# recent clang-tidy) flags every operator[], even right after a range check.
+# Bounds checking is covered by _GLIBCXX_ASSERTIONS (Hardening) and the
+# sanitizers, so the check only adds noise.
 Checks:          '*,
                   -android-*,
                   -abseil-*,
@@ -8,6 +12,7 @@ Checks:          '*,
                   -clang-analyzer-*,
                   -bugprone-easily-swappable-parameters,
                   -cppcoreguidelines-owning-memory,
+                  -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access,
                   -llvm-header-guard,
                   -llvm-prefer-static-over-anonymous-namespace,
                   -llvmlibc-*,
