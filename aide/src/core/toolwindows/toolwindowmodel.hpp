@@ -32,6 +32,7 @@ namespace aide::core
             std::optional<int> size;
             /// Removed from its Tool Window Bar by the user.
             bool removedFromBar{false};
+            ToolWindowViewMode viewMode{ToolWindowViewMode::DockPinned};
         };
 
         /**
@@ -62,6 +63,8 @@ namespace aide::core
         void setSize(const std::string& id, std::optional<int> size);
 
         void setRemovedFromBar(const std::string& id, bool removed);
+
+        void setViewMode(const std::string& id, ToolWindowViewMode mode);
 
         /// Registered IDs in the order they were added.
         [[nodiscard]] const std::vector<std::string>& ids() const;
