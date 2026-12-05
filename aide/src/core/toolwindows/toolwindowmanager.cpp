@@ -234,7 +234,7 @@ std::vector<HierarchicalId> ToolWindowManager::toolWindows() const
 {
     std::vector<HierarchicalId> ids;
     for (const auto& name : m_model.ids()) {
-        ids.push_back(m_entries.at(name).descriptor.id());
+        if (const auto id = registeredId(name)) { ids.push_back(*id); }
     }
     return ids;
 }
@@ -268,15 +268,15 @@ void ToolWindowManager::show(const HierarchicalId& id)
     createContentIfNeeded(*toolWindow);
 
     const bool hadActive = m_model.active().has_value();
-    const auto replaced  = m_model.show(name);
+    const auto replaced  = registeredIds(m_model.show(name));
     for (const auto& other : replaced) {
-        m_view->hideToolWindow(m_entries.at(other).descriptor.id());
+        m_view->hideToolWindow(other);
     }
     m_view->showToolWindow(id, state->place);
     m_arrangementSave.request();
 
     for (const auto& other : replaced) {
-        emit toolWindowHidden(m_entries.at(other).descriptor.id());
+        emit toolWindowHidden(other);
     }
     if (hadActive && !m_model.active().has_value()) {
         emit activeToolWindowChanged();
@@ -309,7 +309,7 @@ std::optional<HierarchicalId> ToolWindowManager::activeToolWindow() const
 {
     const auto& active = m_model.active();
     if (!active) { return {}; }
-    return m_entries.at(*active).descriptor.id();
+    return registeredId(*active);
 }
 
 std::optional<ToolWindowAnchor> ToolWindowManager::anchor(
@@ -389,7 +389,12 @@ std::vector<aide::HelpTopicId> ToolWindowManager::helpTopics() const
 {
     std::vector<HelpTopicId> topics;
     for (const auto& name : m_model.ids()) {
-        if (const auto& topic = m_entries.at(name).descriptor.helpTopic();
+        const auto it = m_entries.find(name);
+        if (it == m_entries.end()) {
+            warnUnknown(name);
+            continue;
+        }
+        if (const auto& topic = it->second.descriptor.helpTopic();
             !topic.isEmpty()) {
             topics.push_back(topic);
         }
@@ -441,15 +446,15 @@ void ToolWindowManager::move(const HierarchicalId& id, ToolWindowPlace place)
     // Visible at its new place, it replaces the one shown there.
     const bool hadActive = m_model.active().has_value();
     const bool focused   = m_view->hasFocus(id);
-    const auto replaced  = m_model.show(name);
+    const auto replaced  = registeredIds(m_model.show(name));
     for (const auto& other : replaced) {
-        m_view->hideToolWindow(m_entries.at(other).descriptor.id());
+        m_view->hideToolWindow(other);
     }
     m_view->showToolWindow(id, place);
     if (focused) { m_view->focusToolWindow(id); }
 
     for (const auto& other : replaced) {
-        emit toolWindowHidden(m_entries.at(other).descriptor.id());
+        emit toolWindowHidden(other);
     }
     if (hadActive && !m_model.active().has_value()) {
         emit activeToolWindowChanged();
@@ -527,6 +532,44 @@ const ToolWindowManager::Entry* ToolWindowManager::entry(
     return it == m_entries.end() ? nullptr : &it->second;
 }
 
+const ToolWindowManager::Entry* ToolWindowManager::registeredEntry(
+    const std::string& name) const
+{
+    const auto it = m_entries.find(name);
+    if (it == m_entries.end()) {
+        warnUnknown(name);
+        return nullptr;
+    }
+    return &it->second;
+}
+
+std::optional<HierarchicalId> ToolWindowManager::registeredId(
+    const std::string& name) const
+{
+    const auto* const toolWindow = registeredEntry(name);
+    if (toolWindow == nullptr) { return {}; }
+    return toolWindow->descriptor.id();
+}
+
+std::vector<HierarchicalId> ToolWindowManager::registeredIds(
+    const std::vector<std::string>& names) const
+{
+    std::vector<HierarchicalId> ids;
+    for (const auto& name : names) {
+        if (const auto id = registeredId(name)) { ids.push_back(*id); }
+    }
+    return ids;
+}
+
+void ToolWindowManager::warnUnknown(const std::string& name) const
+{
+    // The model and the entries are added and removed together.
+    m_logger->warn(
+        R"(Skipping Tool Window "{}": the model knows it, but it has no )"
+        R"(entry; this is a bug)",
+        name);
+}
+
 void ToolWindowManager::restoreLayouts()
 {
     const auto stored =
@@ -553,8 +596,9 @@ void ToolWindowManager::storeLayouts()
 ToolWindowArrangement ToolWindowManager::currentArrangement()
 {
     for (const auto& name : m_model.ids()) {
-        m_model.setSize(
-            name, m_view->toolWindowSize(m_entries.at(name).descriptor.id()));
+        if (const auto id = registeredId(name)) {
+            m_model.setSize(name, m_view->toolWindowSize(*id));
+        }
     }
     return ToolWindowArrangement{.toolWindows = m_model.knownStates()};
 }
@@ -634,7 +678,9 @@ void ToolWindowManager::applyArrangement(
 
     std::vector<std::pair<HierarchicalId, ToolWindowModel::State>> registered;
     for (const auto& name : m_model.ids()) {
-        const auto& descriptor = m_entries.at(name).descriptor;
+        const auto* const toolWindow = registeredEntry(name);
+        if (toolWindow == nullptr) { continue; }
+        const auto& descriptor = toolWindow->descriptor;
         const auto it          = target.find(name);
         registered.emplace_back(
             descriptor.id(),
