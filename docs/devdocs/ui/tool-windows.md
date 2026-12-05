@@ -137,7 +137,7 @@ A Tool Window's **View Mode** (`aide::ToolWindowViewMode` in `<aide/toolwindowde
 
 A Tool Window keeps its Anchor and Split in every mode, so its bar button, Move To and the one-visible-per-Split rule work as for a docked one: showing another Tool Window of the same Split hides a floating one. Changing the mode of a visible Tool Window presents it the new way at once and keeps its focus; a hidden one gets the new mode the next time it is shown. The manager emits `toolWindowViewModeChanged(aide::HierarchicalId)`. The mode is saved with the arrangement and remembered across unregistering.
 
-Floating windows (`Float`, `Window`) can't be docked by dragging them; closing one hides the Tool Window. They carry the main window's shortcuts, including Context Help and the activate actions.
+Floating windows (`Float`, `Window`) can't be docked by dragging them; closing one hides the Tool Window. They carry the main window's shortcuts, including Context Help and the activate actions. Resize and Maximize Tool Window act on `DockPinned` Tool Windows only; switching the View Mode of a maximized one restores its size first.
 
 ---
 
