@@ -18,6 +18,7 @@ Settings dialog, configurable keyboard shortcuts and notifications.
 - **Workspace**: the main window of the demo.
 - **Tool Windows**: the panels around the workspace, such as the project
   view.
+- **Project Tool Window**: the demo's example project view.
 - **Demo settings**: the example pages of the Settings dialog.
 - **Appearance**, **Keymap** and **Notifications**: the built-in pages of the
   Settings dialog.
