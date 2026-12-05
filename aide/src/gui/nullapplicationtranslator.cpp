@@ -3,17 +3,19 @@
  * installed. This is for example the case on lgtm.com
  */
 
+#include <utility>
+
 #include "applicationtranslator.hpp"
 
 using aide::gui::ApplicationTranslator;
 
-ApplicationTranslator::ApplicationTranslator(
-    [[maybe_unused]] LoggerPtr loggerInterface)
+ApplicationTranslator::ApplicationTranslator(LoggerPtr loggerInterface)
+    : logger{std::move(loggerInterface)}
 {}
 
 std::set<std::string> ApplicationTranslator::getAvailableTranslations() const
 {
-    return std::set<std::string>();
+    return {};
 }
 
 void ApplicationTranslator::addAdditionalTranslationFilePath(

@@ -18,7 +18,7 @@ namespace
 {
     struct SeverityButton
     {
-        NotificationType type;
+        NotificationType type{};
         QString buttonLabel;
         QString message;
     };
