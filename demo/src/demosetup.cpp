@@ -279,6 +279,15 @@ namespace demo
                                  aide::ToolWindowSplit::Primary)
                 .setInitiallyVisible(false)
                 .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_2)));
+
+        // The built-in Log Tool Window shows the demo's log live; like the
+        // Notifications one it has no shortcut of its own.
+        app.enableLogToolWindow(
+            aide::BuiltInToolWindowOptions{}
+                .setDefaultPlace(aide::ToolWindowAnchor::Bottom,
+                                 aide::ToolWindowSplit::Primary)
+                .setInitiallyVisible(true)
+                .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_3)));
     }
 
     void registerDemoSettingsPages(const aide::Application& app)

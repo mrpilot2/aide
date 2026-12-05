@@ -248,11 +248,25 @@ app.enableNotificationsToolWindow(
 | Built-in | Enable with | Tool Window ID | Help Topic | Defaults |
 |---|---|---|---|---|
 | Notifications | `enableNotificationsToolWindow()` | `aide::notificationsToolWindowId()` (`Notifications`) | `aide::notificationsToolWindowHelpTopic()` (`notifications-tool-window`) | Right, Primary, hidden |
+| Log | `enableLogToolWindow()` | `aide::logToolWindowId()` (`Log`) | `aide::logToolWindowHelpTopic()` (`log-tool-window`) | Bottom, Primary, hidden |
 
-Like any Tool Window, a built-in one is moved, shown, hidden and unregistered through `app.toolWindowManager()` with its ID, and its Help Topic appears in `declaredHelpTopics()`. Add a stub for its End-User Help page (`notifications-tool-window.md`) to your help site.
+Like any Tool Window, a built-in one is moved, shown, hidden and unregistered through `app.toolWindowManager()` with its ID, and its Help Topic appears in `declaredHelpTopics()`. Add a stub for its End-User Help page (`notifications-tool-window.md`, `log-tool-window.md`) to your help site.
 
 ### Notifications
 
 The Notifications Tool Window shows the notification log. Its content is the Notification view that `mainWindow()->notificationLogView()` returns, so the view's settings links still open the built-in Notifications settings page. Without Tool Windows the accessor works as before: the view stays hidden until you place it yourself (see [Notifications](../core/notifications.md#notification-log-view)).
 
 The view moves into the Tool Window the first time the window is shown. Unregistering the Tool Window destroys it, and `notificationLogView()` returns `nullptr` until the Notifications Tool Window is enabled and shown again, which creates a new view.
+
+### Log
+
+The Log Tool Window shows the application log live, from the process-wide [Qt log sink](../core/logging.md#showing-log-records-in-qt-widgets) that aIDE attaches to every logger `LoggerFactory` creates (the application logger and those from `Application::logger(name)`). When it is first shown it lists every record the sink has buffered since startup (the last 10,000), then appends new ones as they are logged, from any thread. It keeps at most 10,000 records itself and drops the oldest first. Records of an spdlog logger that aIDE didn't create appear only if you attach `LoggerFactory::logSink().spdlogSink()` to it; the log file of earlier sessions is never read.
+
+Each row shows the time, level, logger name and message. The user can pick a minimum level (Trace to Critical), and an **Auto-scroll** check box keeps the newest record in view. Scrolling away from the end turns auto-scroll off, so the rows stay put while the user reads; scrolling back to the end, or checking the box, turns it on again.
+
+```cpp
+app.enableLogToolWindow(
+    aide::BuiltInToolWindowOptions{}
+        .setInitiallyVisible(true)
+        .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_3)));
+```

@@ -119,3 +119,21 @@ const HelpTopicId& aide::notificationsToolWindowHelpTopic()
     static const HelpTopicId topic{QStringLiteral("notifications-tool-window")};
     return topic;
 }
+
+const HierarchicalId& aide::logToolWindowId()
+{
+    try {
+        static const HierarchicalId id{"Log"};
+        return id;
+    }
+    catch (...) {
+        AIDE_LOG_CRITICAL("Could not create the Log Tool Window ID")
+        std::terminate();
+    }
+}
+
+const HelpTopicId& aide::logToolWindowHelpTopic()
+{
+    static const HelpTopicId topic{QStringLiteral("log-tool-window")};
+    return topic;
+}

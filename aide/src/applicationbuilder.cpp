@@ -5,6 +5,7 @@
 #include <settings/keymap/keymappage.hpp>
 
 #include "core/urllauncherresolver.hpp"
+#include "gui/logtoolwindow.hpp"
 #include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"
 #include "gui/settings/notifications/notificationssettingspage.hpp"
@@ -124,6 +125,12 @@ bool ApplicationBuilder::enableNotificationsToolWindow(
     return gui::enableNotificationsToolWindow(
         m_toolWindowManager, *m_mainWindow, *m_notificationManager,
         *(AideSettingsProvider::versionableSettings()), options);
+}
+
+bool ApplicationBuilder::enableLogToolWindow(
+    const BuiltInToolWindowOptions& options)
+{
+    return gui::enableLogToolWindow(m_toolWindowManager, options);
 }
 
 const aide::ApplicationConfig& ApplicationBuilder::config() const

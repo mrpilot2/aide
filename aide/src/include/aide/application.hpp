@@ -102,6 +102,23 @@ namespace aide
             const BuiltInToolWindowOptions& options = {}) const;
 
         /**
+         * @brief Registers aIDE's built-in Log Tool Window, which shows the
+         * records of core::LoggerFactory::logSink(): those buffered since
+         * startup, then new ones as they are logged, with a level filter and
+         * auto-scroll.
+         *
+         * Its Tool Window ID is logToolWindowId() and its Help Topic
+         * logToolWindowHelpTopic(). Unless @p options say otherwise it lives
+         * at Bottom, Primary, is initially hidden and has no shortcut.
+         *
+         * @return false, registering nothing, when Tool Windows are off
+         *         (ApplicationConfig::Feature::ToolWindows) or it is already
+         *         registered.
+         */
+        bool enableLogToolWindow(
+            const BuiltInToolWindowOptions& options = {}) const;
+
+        /**
          * @brief Opens the Help Page of a Help Topic in the browser.
          *
          * The topic resolves to `<Help Base URL>/<topic-id>/` after any
