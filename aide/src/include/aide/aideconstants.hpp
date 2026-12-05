@@ -26,7 +26,14 @@ namespace aide::constants
         const HierarchicalId WINDOW_LAYOUTS{MENU_WINDOW.addLevel("Layouts")};
         const HierarchicalId LAYOUTS_DEFAULT{
             WINDOW_LAYOUTS.addLevel("Default")};
+        // Parent of each saved layout's apply action: layout `Debugging` is
+        // `Main Menu/Window/Layouts/Custom/Debugging`, its Rename and Delete
+        // entries are under LAYOUTS_CUSTOM_RENAME and LAYOUTS_CUSTOM_DELETE.
         const HierarchicalId LAYOUTS_CUSTOM{WINDOW_LAYOUTS.addLevel("Custom")};
+        const HierarchicalId LAYOUTS_CUSTOM_RENAME{
+            LAYOUTS_CUSTOM.addLevel("Rename")};
+        const HierarchicalId LAYOUTS_CUSTOM_DELETE{
+            LAYOUTS_CUSTOM.addLevel("Delete")};
         const HierarchicalId LAYOUTS_SAVE_AS_NEW{
             WINDOW_LAYOUTS.addLevel("Save Current Layout as New")};
 

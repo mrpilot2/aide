@@ -178,7 +178,7 @@ With the feature on, aIDE adds a **Window** menu between View and Help. Its entr
 | Entry | Action ID | Default shortcut | Does |
 |---|---|---|---|
 | Layouts ▸ Default | `CONSTANTS().LAYOUTS_DEFAULT` | none | `applyDefaultLayout()`; checked when it was applied last |
-| Layouts ▸ Custom ▸ *name*, Rename ▸ *name*, Delete ▸ *name* | none (menu `CONSTANTS().LAYOUTS_CUSTOM`) | none | `applyLayout()`, `renameLayout()` (asks for the new name), `deleteLayout()`; the applied layout is checked |
+| Layouts ▸ Custom ▸ *name*, Rename ▸ *name*, Delete ▸ *name* | `CONSTANTS().LAYOUTS_CUSTOM`, `LAYOUTS_CUSTOM_RENAME` and `LAYOUTS_CUSTOM_DELETE`, each plus the layout name as the last level | none | `applyLayout()`, `renameLayout()` (asks for the new name), `deleteLayout()`; the applied layout is checked |
 | Layouts ▸ Save Current Layout as New… | `CONSTANTS().LAYOUTS_SAVE_AS_NEW` | none | asks for a name, then `saveLayoutAs()` |
 | Active Tool Window ▸ Hide Active Tool Window | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE` | Shift+Escape | hides `activeToolWindow()` |
 | Active Tool Window ▸ Hide Side Tool Windows | `CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_SIDE` | none | hides the visible Left and Right Tool Windows |
@@ -204,7 +204,7 @@ The hide button's tooltip in every title bar shows the shortcut of Hide Active T
 | `viewMode(id)` | its View Mode |
 | `isRemovedFromBar(id)` | whether the user removed it from its Tool Window Bar |
 
-The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)`, `activeToolWindowChanged()`, `toolWindowMoved(aide::HierarchicalId)` and `toolWindowViewModeChanged(aide::HierarchicalId)` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:
+The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)`, `activeToolWindowChanged()`, `toolWindowMoved(aide::HierarchicalId)`, `toolWindowViewModeChanged(aide::HierarchicalId)` and `layoutsChanged()` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:
 
 ```cpp
 QObject::connect(&app.toolWindowManager(),
@@ -254,7 +254,8 @@ toolWindows.isDefaultLayoutApplied();
 
 - A layout stores the same per-ID state as the working arrangement, including the entries of IDs that aren't registered. Applying it gives every Tool Window the layout's state, and its descriptor's defaults when the layout doesn't know it; unregistered IDs get the layout's state when they are registered.
 - Applying a layout doesn't bind later changes to it; only `saveLayoutAs()` stores an arrangement.
-- Names are trimmed and must be unique. The Custom menu entries are not registered actions, since their IDs would depend on the user's names.
+- Names are trimmed and must be unique. Each saved layout's Custom, Rename and Delete entries are registered actions under an ID ending in its name (a "/" in the name becomes "∕", U+2215, so the name stays one level), so the user can bind them in the Keymap. They are registered and unregistered as layouts are saved, renamed and deleted; a shortcut the user gave a layout is kept across restarts and follows a rename, and deleting the layout forgets it.
+- The manager emits `layoutsChanged()` after a layout is saved, renamed or deleted.
 - Layouts are saved right away, as versioned JSON, in the unversionable settings store under `State/ToolWindowLayouts`. Unreadable data is ignored with a warning, which starts without saved layouts.
 
 ---
