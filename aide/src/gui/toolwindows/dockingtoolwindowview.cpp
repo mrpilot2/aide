@@ -5,14 +5,19 @@
 #include <DockManager.h>
 #include <DockWidget.h>
 #include <DockWidgetTab.h>
+#include <array>
 
 #include <QAction>
 #include <QApplication>
+#include <QContextMenuEvent>
 #include <QEvent>
 #include <QMainWindow>
+#include <QMenu>
 #include <QSplitter>
 #include <QTimer>
 #include <QToolButton>
+
+#include <aide/widgethelptopic.hpp>
 
 #include "toolwindowdragcontroller.hpp"
 
@@ -26,6 +31,23 @@ using aide::gui::DockingToolWindowView;
 namespace
 {
     constexpr char16_t emDash{u'—'};
+    constexpr char16_t verticalEllipsis{u'⋮'};
+
+    // Move To lists the places in this order.
+    constexpr std::array allPlaces{
+        ToolWindowPlace{.anchor = ToolWindowAnchor::Left,
+                        .split  = ToolWindowSplit::Primary},
+        ToolWindowPlace{.anchor = ToolWindowAnchor::Left,
+                        .split  = ToolWindowSplit::Secondary},
+        ToolWindowPlace{.anchor = ToolWindowAnchor::Right,
+                        .split  = ToolWindowSplit::Primary},
+        ToolWindowPlace{.anchor = ToolWindowAnchor::Right,
+                        .split  = ToolWindowSplit::Secondary},
+        ToolWindowPlace{.anchor = ToolWindowAnchor::Bottom,
+                        .split  = ToolWindowSplit::Primary},
+        ToolWindowPlace{.anchor = ToolWindowAnchor::Bottom,
+                        .split  = ToolWindowSplit::Secondary},
+    };
 
     QString barButtonName(const HierarchicalId& id)
     {
@@ -42,6 +64,12 @@ namespace
     QString hideActionName(const HierarchicalId& id)
     {
         return QStringLiteral("aide_hideToolWindow/%1")
+            .arg(QString::fromStdString(id.name()));
+    }
+
+    QString optionsActionName(const HierarchicalId& id)
+    {
+        return QStringLiteral("aide_toolWindowOptions/%1")
             .arg(QString::fromStdString(id.name()));
     }
 
@@ -141,32 +169,45 @@ void DockingToolWindowView::addToolWindow(
     // hide button below goes through the Tool Window Manager.
     dockWidget->setFeatures(ads::CDockWidget::NoDockWidgetFeatures);
     dockWidget->installEventFilter(this);
+    // Context Help inside the Tool Window resolves to its Help Topic unless
+    // a widget in the content has its own.
+    aide::setHelpTopic(dockWidget, descriptor.helpTopic());
 
     auto* hideAction = new QAction(QString{emDash}, dockWidget);
     hideAction->setObjectName(hideActionName(id));
     connect(hideAction, &QAction::triggered, this, [this, id] {
         if (m_listener != nullptr) { m_listener->onUserHidesToolWindow(id); }
     });
-    dockWidget->setTitleBarActions({hideAction});
+    // A right-click on the title opens the options menu.
+    dockWidget->tabWidget()->installEventFilter(this);
     dockWidget->tabWidget()->setObjectName(titleBarName(id));
     m_dragController->addHandle(dockWidget->tabWidget());
 
     m_mainWindow.addAction(activateAction);
 
-    const auto [it, inserted] = m_entries.insert_or_assign(
-        id.name(), Entry{.id             = id,
-                         .dockWidget     = dockWidget,
-                         .activateAction = activateAction,
-                         .hideAction     = hideAction,
-                         .barButton      = createBarButton(descriptor),
-                         .barPlace       = {},
-                         .visible        = false,
-                         .place          = std::nullopt,
-                         .pendingSize    = descriptor.initialSize(),
-                         .lastSize       = std::nullopt});
+    Entry added{.id             = id,
+                .dockWidget     = dockWidget,
+                .activateAction = activateAction,
+                .hideAction     = hideAction,
+                .barButton      = createBarButton(descriptor),
+                .barPlace       = {},
+                .visible        = false,
+                .place          = std::nullopt,
+                .pendingSize    = descriptor.initialSize(),
+                .lastSize       = std::nullopt,
+                .titleActions   = {},
+                .optionsAction  = {},
+                .helpAction     = {},
+                .moveToMenu     = {},
+                .clientMenu     = {},
+                .helpEnabled    = false};
+    const auto [it, inserted] =
+        m_entries.insert_or_assign(id.name(), std::move(added));
     moveBarButton(it->second,
                   ToolWindowPlace{.anchor = descriptor.defaultAnchor(),
                                   .split  = descriptor.defaultSplit()});
+    createOptionsMenu(it->second);
+    updateTitleBarActions(it->second);
     updateHideToolTip(it->second);
     updateBarButtonToolTip(it->second);
     // Keeps the tooltip in step with Keymap changes to the shortcut.
@@ -253,6 +294,129 @@ void DockingToolWindowView::updateHideToolTip(const Entry& entry)
             : tr("Hide (%1)").arg(shortcut.toString(QKeySequence::NativeText)));
 }
 
+void DockingToolWindowView::createOptionsMenu(Entry& entry)
+{
+    auto* dockWidget = entry.dockWidget.data();
+    entry.clientMenu = std::make_unique<MenuContainer>(dockWidget);
+
+    auto* menu = new QMenu(dockWidget);
+    menu->setObjectName(optionsActionName(entry.id));
+    connect(menu, &QMenu::aboutToShow, this,
+            [this, name = entry.id.name()] { fillOptionsMenu(name); });
+
+    auto* options = new QAction(QString{verticalEllipsis}, dockWidget);
+    options->setObjectName(optionsActionName(entry.id));
+    options->setToolTip(tr("Options"));
+    options->setMenu(menu);
+    entry.optionsAction = options;
+
+    entry.moveToMenu = new QMenu(tr("Move To"), dockWidget);
+
+    auto* help = new QAction(tr("Help"), dockWidget);
+    connect(help, &QAction::triggered, this, [this, id = entry.id] {
+        if (m_listener != nullptr) { m_listener->onUserWantsHelp(id); }
+    });
+    entry.helpAction = help;
+}
+
+void DockingToolWindowView::fillOptionsMenu(const std::string& name)
+{
+    const auto it = m_entries.find(name);
+    if (it == m_entries.end() || it->second.optionsAction == nullptr) {
+        return;
+    }
+    const auto& entry = it->second;
+    auto* menu        = entry.optionsAction->menu();
+
+    // Keeps the client's and aIDE's actions: clear() deletes only the
+    // separators, which the menu owns.
+    menu->clear();
+    if (const auto clientActions = entry.clientMenu->menu()->actions();
+        !clientActions.isEmpty()) {
+        menu->addActions(clientActions);
+        menu->addSeparator();
+    }
+    fillMoveToMenu(entry);
+    menu->addMenu(entry.moveToMenu);
+    if (entry.helpEnabled) { menu->addAction(entry.helpAction); }
+}
+
+void DockingToolWindowView::fillMoveToMenu(const Entry& entry)
+{
+    auto* menu = entry.moveToMenu.data();
+    menu->clear();
+    for (const auto place : allPlaces) {
+        if (entry.place == place) { continue; }
+        auto* action = menu->addAction(placeName(place));
+        connect(action, &QAction::triggered, this,
+                [this, id = entry.id, place] {
+                    if (m_listener != nullptr) {
+                        m_listener->onUserMovesToolWindow(id, place);
+                    }
+                });
+    }
+}
+
+QString DockingToolWindowView::placeName(ToolWindowPlace place)
+{
+    const bool primary = place.split == ToolWindowSplit::Primary;
+    switch (place.anchor) {
+    case ToolWindowAnchor::Left:
+        return primary ? tr("Left Top") : tr("Left Bottom");
+    case ToolWindowAnchor::Right:
+        return primary ? tr("Right Top") : tr("Right Bottom");
+    case ToolWindowAnchor::Bottom:
+        return primary ? tr("Bottom Left") : tr("Bottom Right");
+    }
+    return {};
+}
+
+void DockingToolWindowView::updateTitleBarActions(const Entry& entry)
+{
+    if (entry.dockWidget == nullptr) { return; }
+    QList<QAction*> actions;
+    for (const auto& action : entry.titleActions) {
+        if (action != nullptr) { actions.append(action); }
+    }
+    actions.append(entry.optionsAction);
+    actions.append(entry.hideAction);
+    entry.dockWidget->setTitleBarActions(actions);
+
+    // ADS reads the actions when a tab becomes current; refresh a title bar
+    // that already shows this Tool Window.
+    if (auto* area = entry.dockWidget->dockAreaWidget();
+        area != nullptr && area->currentDockWidget() == entry.dockWidget) {
+        area->titleBar()->updateDockWidgetActionsButtons();
+    }
+}
+
+void DockingToolWindowView::addTitleAction(const HierarchicalId& id,
+                                           QAction* action)
+{
+    auto* toolWindow = entry(id);
+    if (toolWindow == nullptr || toolWindow->dockWidget == nullptr) {
+        delete action;
+        return;
+    }
+    action->setParent(toolWindow->dockWidget);
+    toolWindow->titleActions.emplace_back(action);
+    updateTitleBarActions(*toolWindow);
+}
+
+aide::MenuContainerInterface* DockingToolWindowView::optionsMenu(
+    const HierarchicalId& id)
+{
+    auto* toolWindow = entry(id);
+    return toolWindow == nullptr ? nullptr : toolWindow->clientMenu.get();
+}
+
+void DockingToolWindowView::enableHelp(const HierarchicalId& id)
+{
+    if (auto* toolWindow = entry(id); toolWindow != nullptr) {
+        toolWindow->helpEnabled = true;
+    }
+}
+
 void DockingToolWindowView::setContent(const HierarchicalId& id,
                                        QWidget* content)
 {
@@ -319,6 +483,7 @@ void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
     forgetSizeIfTurned(*toolWindow, place);
     if (toolWindow->place != place) {
         placeDockWidget(*toolWindow, place);
+        watchTitleBar(*toolWindow);
         // The title bar's free space drags the Tool Window too.
         if (auto* area = toolWindow->dockWidget->dockAreaWidget();
             area != nullptr) {
@@ -392,6 +557,15 @@ std::optional<int> DockingToolWindowView::shownSize(const Entry& entry)
 
 bool DockingToolWindowView::eventFilter(QObject* watched, QEvent* event)
 {
+    if (event->type() == QEvent::ContextMenu) {
+        const auto* contextEvent = dynamic_cast<QContextMenuEvent*>(event);
+        if (const auto* toolWindow = entryForContextMenu(watched);
+            contextEvent != nullptr && toolWindow != nullptr &&
+            toolWindow->optionsAction != nullptr) {
+            toolWindow->optionsAction->menu()->popup(contextEvent->globalPos());
+            return true;
+        }
+    }
     if (event->type() == QEvent::Resize) {
         for (auto& [name, toolWindow] : m_entries) {
             if (toolWindow.dockWidget == watched &&
@@ -408,6 +582,34 @@ bool DockingToolWindowView::eventFilter(QObject* watched, QEvent* event)
         }
     }
     return QObject::eventFilter(watched, event);
+}
+
+const DockingToolWindowView::Entry* DockingToolWindowView::entryForContextMenu(
+    QObject* watched) const
+{
+    const ads::CDockWidget* dockWidget{nullptr};
+    if (const auto* titleBar = qobject_cast<ads::CDockAreaTitleBar*>(watched);
+        titleBar != nullptr && titleBar->dockAreaWidget() != nullptr) {
+        dockWidget = titleBar->dockAreaWidget()->currentDockWidget();
+    } else if (const auto* tab = qobject_cast<ads::CDockWidgetTab*>(watched);
+               tab != nullptr) {
+        dockWidget = tab->dockWidget();
+    }
+    if (dockWidget == nullptr) { return nullptr; }
+
+    for (const auto& [name, toolWindow] : m_entries) {
+        if (toolWindow.dockWidget == dockWidget) { return &toolWindow; }
+    }
+    return nullptr;
+}
+
+void DockingToolWindowView::watchTitleBar(const Entry& entry)
+{
+    if (entry.dockWidget == nullptr) { return; }
+    if (auto* area = entry.dockWidget->dockAreaWidget(); area != nullptr) {
+        // Installing the same filter again only moves it to the front.
+        area->titleBar()->installEventFilter(this);
+    }
 }
 
 void DockingToolWindowView::placeDockWidget(Entry& entry, ToolWindowPlace place)

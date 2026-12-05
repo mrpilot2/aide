@@ -36,9 +36,9 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     , m_settingsDialog(std::make_shared<SettingsDialog>(m_mainWindow.get()))
     , m_applicationClose(m_mainWindow,
                          *(AideSettingsProvider::versionableSettings()))
-    , m_toolWindowManager(m_actionRegistry, m_logger,
-                          m_mainWindow->toolWindowView(),
-                          *(AideSettingsProvider::unversionableSettings()))
+    , m_toolWindowManager(
+          m_actionRegistry, m_logger, m_mainWindow->toolWindowView(),
+          *(AideSettingsProvider::unversionableSettings()), m_showHelpUseCase)
     , m_mainWindowGeometryAndState(
           m_mainWindow, *(AideSettingsProvider::unversionableSettings()),
           &m_toolWindowManager)
@@ -61,6 +61,8 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     m_mainWindow->createNotificationLogView(
         *m_notificationManager, *(AideSettingsProvider::versionableSettings()));
     m_settingsDialog->setController(m_settingsDialogController);
+    m_showHelpUseCase.addHelpTopicSource(
+        [this] { return m_toolWindowManager.helpTopics(); });
 
     m_mainWindowGeometryAndState.restoreGeometryAndState();
 

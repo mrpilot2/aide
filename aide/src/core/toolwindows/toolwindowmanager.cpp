@@ -21,11 +21,13 @@ using aide::core::settings::KEYS;
 
 ToolWindowManager::ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
                                      LoggerPtr logger, ToolWindowView* view,
-                                     SettingsInterface& settings)
+                                     SettingsInterface& settings,
+                                     const ShowHelpUseCase& help)
     : m_actionRegistry{std::move(actionRegistry)}
     , m_logger{std::move(logger)}
     , m_view{view}
     , m_settings{settings}
+    , m_help{help}
 {
     if (m_view != nullptr) {
         m_view->setListener(this);
@@ -157,6 +159,9 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
     if (initial.size.has_value()) { presented.setInitialSize(*initial.size); }
     m_view->addToolWindow(presented, action);
     if (content != nullptr) { m_view->setContent(descriptor.id(), content); }
+    if (m_help.isHelpAvailable(descriptor.helpTopic())) {
+        m_view->enableHelp(descriptor.id());
+    }
     m_view->setToolWindowPlace(descriptor.id(), initial.place);
     if (initial.visible) { show(entry.descriptor.id()); }
     return true;
@@ -301,6 +306,47 @@ std::optional<ToolWindowSplit> ToolWindowManager::split(
     return state->place.split;
 }
 
+void ToolWindowManager::moveTo(const HierarchicalId& id,
+                               ToolWindowAnchor anchor, ToolWindowSplit split)
+{
+    move(id, ToolWindowPlace{.anchor = anchor, .split = split});
+}
+
+bool ToolWindowManager::addTitleAction(const HierarchicalId& id,
+                                       QAction* action)
+{
+    if (action == nullptr) { return false; }
+    if (entry(id) == nullptr) {
+        m_logger->warn(
+            R"(Ignoring a title action for Tool Window "{}": it is not )"
+            R"(registered)",
+            id.name());
+        delete action;
+        return false;
+    }
+    m_view->addTitleAction(id, action);
+    return true;
+}
+
+aide::MenuContainerInterface* ToolWindowManager::optionsMenu(
+    const HierarchicalId& id)
+{
+    if (entry(id) == nullptr) { return nullptr; }
+    return m_view->optionsMenu(id);
+}
+
+std::vector<aide::HelpTopicId> ToolWindowManager::helpTopics() const
+{
+    std::vector<HelpTopicId> topics;
+    for (const auto& name : m_model.ids()) {
+        if (const auto& topic = m_entries.at(name).descriptor.helpTopic();
+            !topic.isEmpty()) {
+            topics.push_back(topic);
+        }
+    }
+    return topics;
+}
+
 void ToolWindowManager::onUserHidesToolWindow(const HierarchicalId& id)
 {
     hide(id);
@@ -333,20 +379,23 @@ void ToolWindowManager::move(const HierarchicalId& id, ToolWindowPlace place)
     if (!state || state->place == place) { return; }
 
     m_model.setPlace(name, place);
-    // A hidden Tool Window goes to its new place when it is shown next; only
-    // its Tool Window Bar button moves now.
+    // A hidden Tool Window goes to its new place when it is shown next;
+    // only its Tool Window Bar button moves now.
     if (!state->visible) {
         m_view->setToolWindowPlace(id, place);
+        emit toolWindowMoved(id);
         return;
     }
 
     // Visible at its new place, it replaces the one shown there.
     const bool hadActive = m_model.active().has_value();
+    const bool focused   = m_view->hasFocus(id);
     const auto replaced  = m_model.show(name);
     for (const auto& other : replaced) {
         m_view->hideToolWindow(m_entries.at(other).descriptor.id());
     }
     m_view->showToolWindow(id, place);
+    if (focused) { m_view->focusToolWindow(id); }
 
     for (const auto& other : replaced) {
         emit toolWindowHidden(m_entries.at(other).descriptor.id());
@@ -354,11 +403,19 @@ void ToolWindowManager::move(const HierarchicalId& id, ToolWindowPlace place)
     if (hadActive && !m_model.active().has_value()) {
         emit activeToolWindowChanged();
     }
+    emit toolWindowMoved(id);
 }
 
 void ToolWindowManager::onToolWindowFocused(const HierarchicalId& id)
 {
     setActive(id.name());
+}
+
+void ToolWindowManager::onUserWantsHelp(const HierarchicalId& id)
+{
+    if (const auto* toolWindow = entry(id); toolWindow != nullptr) {
+        m_help.showHelp(toolWindow->descriptor.helpTopic());
+    }
 }
 
 void ToolWindowManager::createContentIfNeeded(Entry& entry)
