@@ -5,6 +5,8 @@
 #include <memory>
 #include <vector>
 
+#include <QPointer>
+
 #include <aide/actionregistryinterface.hpp>
 #include <aide/applicationconfig.hpp>
 #include <aide/mainwindowinterface.hpp>
@@ -169,7 +171,7 @@ namespace aide::gui
         QVBoxLayout* m_bannerHostLayout{nullptr};
         std::vector<aide::widgets::Banner*> m_banners;
 
-        aide::widgets::NotificationView* m_notificationLogView{nullptr};
+                QPointer<aide::widgets::NotificationView> m_notificationLogView;
 
         core::DeferredSave m_geometrySave{[this] {
             saveGeometryAndState();

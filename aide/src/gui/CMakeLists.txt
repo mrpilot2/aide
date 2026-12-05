@@ -42,6 +42,7 @@ target_sources(
     mainwindow.cpp
     mainwindowcontroller.cpp
     notificationballoonhost.cpp
+    notificationstoolwindow.cpp
     thirdpartylicensesdialog.cpp
     settings/appearancepage.cpp
     settings/changedetector.cpp

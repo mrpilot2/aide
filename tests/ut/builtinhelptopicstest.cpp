@@ -4,6 +4,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <aide/appearancemanager.hpp>
+#include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/notificationmanager.hpp>
 
@@ -55,4 +56,16 @@ TEST_CASE("Built-in settings pages declare exactly the stable help topics",
                                          HelpTopicId{"notifications"}};
 
     REQUIRE(declared == expected);
+}
+
+// Golden values: the built-in Tool Windows' IDs and Help Topics are stable
+// public API, like the settings pages' topics above.
+TEST_CASE(
+    "The built-in Notifications Tool Window has a stable ID and Help "
+    "Topic",
+    "[HelpTopicId]")
+{
+    REQUIRE(aide::notificationsToolWindowId().name() == "Notifications");
+    REQUIRE(aide::notificationsToolWindowHelpTopic() ==
+            HelpTopicId{"notifications-tool-window"});
 }
