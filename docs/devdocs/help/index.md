@@ -178,6 +178,7 @@ The built-in Tool Windows declare their own topics when you enable them (see [To
 | Help Topic ID | Tool Window |
 |---|---|
 | `notifications-tool-window` | Notifications |
+| `log-tool-window` | Log |
 
 The **IDs are stable public API**: renaming or removing one is a breaking change, announced as such in the changelog, because your stubs and published page paths depend on them. The **content** of aIDE's pages for them is not stable API: it changes with aIDE releases and arrives with your next aIDE upgrade and docs build. To keep an old URL working after you move a page, use `remapHelpTopic()` or a redirect in your docs site.
 
