@@ -8,10 +8,14 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <QAbstractButton>
+#include <QAction>
+#include <QApplication>
 #include <QCoreApplication>
 #include <QDockWidget>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMenu>
 #include <QMouseEvent>
 #include <QPoint>
 #include <QSettings>
@@ -19,6 +23,7 @@
 #include <QSplitterHandle>
 #include <QString>
 #include <QTest>
+#include <QTimer>
 #include <QVariant>
 #include <QWidget>
 
@@ -279,6 +284,37 @@ namespace
     {
         return std::abs(widget.height() - height) <= FRAME_TOLERANCE;
     }
+
+    // Picks "Remove from Sidebar" in the options menu of the visible @p id.
+    void removeFromBar(const QWidget& window, const HierarchicalId& id)
+    {
+        QAbstractButton* options{nullptr};
+        for (auto* button : window.findChildren<QAbstractButton*>(
+                 QString("aide_toolWindowOptions/%1").arg(id.name().c_str()))) {
+            if (button->isVisible()) { options = button; }
+        }
+        REQUIRE(options != nullptr);
+
+        bool removed{false};
+        QTimer timer;
+        timer.setInterval(0);
+        QObject::connect(&timer, &QTimer::timeout, &timer, [&] {
+            auto* menu =
+                qobject_cast<QMenu*>(QApplication::activePopupWidget());
+            if (menu == nullptr) { return; }
+            timer.stop();
+            menu->close();
+            for (auto* action : menu->actions()) {
+                if (action->text() == "Remove from Sidebar") {
+                    action->trigger();
+                    removed = true;
+                }
+            }
+        });
+        timer.start();
+        options->click();
+        REQUIRE(QTest::qWaitFor([&] { return removed; }));
+    }
 } // namespace
 
 TEST_CASE("Anchor, Split and visibility survive a restart", "[Application]")
@@ -395,6 +431,40 @@ TEST_CASE("A Tool Window dragged to another place keeps it after a restart",
     REQUIRE(second.manager().isVisible(PROJECT));
     // The height it had at Bottom, not the width it had at Left.
     REQUIRE(QTest::qWaitFor([&] { return hasHeight(*content, movedHeight); }));
+}
+
+TEST_CASE("A Tool Window removed from its bar stays removed after a restart",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const StoredSettingsGuard guard;
+    {
+        const Run first;
+        first.manager().registerToolWindow(project().setInitiallyVisible(true),
+                                           new QLabel("project"));
+        first.manager().registerToolWindow(structure(),
+                                           new QLabel("structure"));
+        first.showMainWindow();
+        removeFromBar(first.mainWindow(), PROJECT);
+        REQUIRE(first.manager().isRemovedFromBar(PROJECT));
+        first.exit();
+    }
+
+    const Run second;
+    second.showMainWindow();
+    second.manager().registerToolWindow(project(), new QLabel("project"));
+    second.manager().registerToolWindow(structure(), new QLabel("structure"));
+
+    REQUIRE(second.manager().isRemovedFromBar(PROJECT));
+    REQUIRE_FALSE(second.manager().isRemovedFromBar(STRUCTURE));
+    REQUIRE(second.mainWindow().findChild<QWidget*>(
+                "aide_toolWindowBarButton/Test Project") != nullptr);
+    REQUIRE_FALSE(
+        second.mainWindow()
+            .findChild<QWidget*>("aide_toolWindowBarButton/Test Project")
+            ->isVisible());
 }
 
 TEST_CASE("Unusable stored data starts with the Default arrangement",

@@ -14,8 +14,10 @@ ToolWindowModel::State ToolWindowModel::add(const std::string& id,
     }
 
     m_order.push_back(id);
-    m_states[id] =
-        State{.place = initial.place, .visible = false, .size = initial.size};
+    m_states[id] = State{.place          = initial.place,
+                         .visible        = false,
+                         .size           = initial.size,
+                         .removedFromBar = initial.removedFromBar};
     return initial;
 }
 
@@ -55,6 +57,13 @@ void ToolWindowModel::setSize(const std::string& id, std::optional<int> size)
 {
     if (const auto it = m_states.find(id); it != m_states.end()) {
         it->second.size = size;
+    }
+}
+
+void ToolWindowModel::setRemovedFromBar(const std::string& id, bool removed)
+{
+    if (const auto it = m_states.find(id); it != m_states.end()) {
+        it->second.removedFromBar = removed;
     }
 }
 
