@@ -86,6 +86,12 @@ QList<QKeySequence> ActionRegistry::loadUserKeySequences(
     return QKeySequence::listFromString(settings.value(settingsId).toString());
 }
 
+void ActionRegistry::unregisterAction(const HierarchicalId& uniqueId)
+{
+    if (m_actions.erase(uniqueId) == 0) { return; }
+    logger->trace(R"(Unregister action "{}")", uniqueId.name());
+}
+
 void ActionRegistry::modifyShortcutsForAction(
     const HierarchicalId id, const QList<QKeySequence>& shortcuts)
 {

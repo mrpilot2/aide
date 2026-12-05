@@ -33,6 +33,11 @@ namespace
             m_actions[id]           = act;
         }
 
+        void unregisterAction(const HierarchicalId& uniqueId) override
+        {
+            m_actions.erase(uniqueId);
+        }
+
         void modifyShortcutsForAction(
             HierarchicalId id, const QList<QKeySequence>& shortcuts) override
         {
