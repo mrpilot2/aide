@@ -262,6 +262,7 @@ target_sources(
     toolwindowresizeapplicationtest.cpp
     toolwindowsettingsapplicationtest.cpp
     toolwindowsapplicationtest.cpp
+    toolwindowviewmodeapplicationtest.cpp
     toolwindowwindowmenuapplicationtest.cpp
 )
 
