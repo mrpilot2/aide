@@ -361,6 +361,30 @@
         <source>Bottom Right</source>
         <translation>底部右侧</translation>
     </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>最大化工具窗口</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>调整大小</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>向左拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>向右拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>向上拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>向下拉伸</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::DockingToolWindowView</name>
@@ -419,6 +443,26 @@
     <message>
         <source>Bottom Right</source>
         <translation>底部右侧</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>调整大小</translation>
+    </message>
+    <message>
+        <source>Stretch to Left</source>
+        <translation>向左拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Right</source>
+        <translation>向右拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Top</source>
+        <translation>向上拉伸</translation>
+    </message>
+    <message>
+        <source>Stretch to Bottom</source>
+        <translation>向下拉伸</translation>
     </message>
 </context>
 <context>
