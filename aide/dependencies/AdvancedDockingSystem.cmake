@@ -1,7 +1,8 @@
 # Qt-Advanced-Docking-System (ADS) for the Tool Windows build component.
-# With the repository's conan_provider.cmake it comes from the local Conan
-# recipe in conan/recipes/qt-advanced-docking-system, built against the
-# system Qt; other builds provide their own qtadvanceddocking-qt6 package.
+# The repository's conan_provider.cmake prefers an installed
+# qtadvanceddocking-qt6 package; without one it builds the local Conan recipe
+# in conan/recipes/qt-advanced-docking-system against the system Qt. Other
+# builds provide their own qtadvanceddocking-qt6 package.
 find_package(qtadvanceddocking-qt6 REQUIRED GLOBAL)
 
 # ADS is LGPL-2.1: link it dynamically so end users can swap the library
