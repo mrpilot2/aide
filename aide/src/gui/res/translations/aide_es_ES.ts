@@ -458,38 +458,6 @@
         <source>Hide (%1)</source>
         <translation>Ocultar (%1)</translation>
     </message>
-    <message>
-        <source>Options</source>
-        <translation>Opciones</translation>
-    </message>
-    <message>
-        <source>View Mode</source>
-        <translation>Modo de vista</translation>
-    </message>
-    <message>
-        <source>Move To</source>
-        <translation>Mover a</translation>
-    </message>
-    <message>
-        <source>Remove from Sidebar</source>
-        <translation>Quitar de la barra lateral</translation>
-    </message>
-    <message>
-        <source>More Tool Windows</source>
-        <translation>Más ventanas de herramientas</translation>
-    </message>
-    <message>
-        <source>No hidden tool windows</source>
-        <translation>No hay ventanas de herramientas ocultas</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Ayuda</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>Cambiar tamaño</translation>
-    </message>
 </context>
 <context>
     <name>aide::gui::LogRecordModel</name>
@@ -682,10 +650,48 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>Más ventanas de herramientas</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>No hay ventanas de herramientas ocultas</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::ToolWindowLayoutNameDialog</name>
     <message>
         <source>Layout name:</source>
         <translation>Nombre del diseño:</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
+    <message>
+        <source>Options</source>
+        <translation>Opciones</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>Modo de vista</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>Mover a</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Cambiar tamaño</translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation>Quitar de la barra lateral</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ayuda</translation>
     </message>
 </context>
 <context>
