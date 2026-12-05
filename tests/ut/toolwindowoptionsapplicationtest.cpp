@@ -5,6 +5,7 @@
 #include <string>
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <QAbstractButton>
 #include <QAction>
@@ -193,6 +194,57 @@ TEST_CASE("Client title actions are buttons before the options button",
     REQUIRE(button->x() < optionsButton(fixture.mainWindow(), PROJECT)->x());
     button->click();
     REQUIRE(triggered == 1);
+}
+
+namespace
+{
+    // Whether a style sheet that applies to @p button, its own or one of
+    // its ancestors', hides Qt's menu indicator arrow on tool buttons.
+    bool hidesMenuIndicator(const QWidget& button)
+    {
+        for (const auto* widget = &button; widget != nullptr;
+             widget             = widget->parentWidget()) {
+            const auto sheet = widget->styleSheet();
+            if (sheet.contains("QToolButton::menu-indicator") &&
+                sheet.contains("image: none")) {
+                return true;
+            }
+        }
+        return false;
+    }
+} // namespace
+
+TEST_CASE("Title bar buttons with menus show no menu indicator",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const auto mode = GENERATE(aide::ToolWindowViewMode::DockPinned,
+                               aide::ToolWindowViewMode::Float);
+    const HelpToolWindowApplication fixture;
+    fixture.manager().registerToolWindow(project().setInitiallyVisible(true),
+                                         new QLabel("project"));
+    auto* const filter = new QAction("Filter");
+    filter->setObjectName("test_filter");
+    auto* const filterMenu = new QMenu;
+    QObject::connect(filter, &QObject::destroyed, filterMenu,
+                     &QObject::deleteLater);
+    filterMenu->addAction("Errors only");
+    filter->setMenu(filterMenu);
+    REQUIRE(fixture.manager().addTitleAction(PROJECT, filter));
+    fixture.showMainWindow();
+
+    fixture.manager().setViewMode(PROJECT, mode);
+
+    // A Float window is parented to the main window's dock manager.
+    QAbstractButton* client{nullptr};
+    QAbstractButton* options{nullptr};
+    REQUIRE(QTest::qWaitFor([&] {
+        client  = visibleButton(fixture.mainWindow(), "test_filter");
+        options = optionsButton(fixture.mainWindow(), PROJECT);
+        return client != nullptr && options != nullptr;
+    }));
+    REQUIRE(hidesMenuIndicator(*options));
+    REQUIRE(hidesMenuIndicator(*client));
 }
 
 TEST_CASE("A title action for an unregistered Tool Window is deleted",

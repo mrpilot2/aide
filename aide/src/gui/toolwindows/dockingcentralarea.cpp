@@ -12,10 +12,12 @@
 #include <QWidget>
 
 #include "dockingtoolwindowview.hpp"
+#include "toolwindowstyle.hpp"
 
 using aide::ToolWindowAnchor;
 using aide::gui::DockingCentralArea;
 using aide::gui::ToolWindowBar;
+using aide::gui::toolWindowTitleBarStyleSheet;
 
 namespace
 {
@@ -49,7 +51,8 @@ namespace
     // ADS needs FocusHighlighting for a focus controller, which its
     // auto-hide overlays (Dock Unpinned) call unconditionally. aIDE doesn't
     // highlight the focused Tool Window, so whenever ADS (re)loads its
-    // focus highlighting stylesheet, this puts the plain one back.
+    // focus highlighting stylesheet, this puts the plain one back, with
+    // aIDE's additions for Tool Window title bars.
     class PlainStyleSheetKeeper : public QObject
     {
     public:
@@ -77,7 +80,8 @@ namespace
             const auto plain = plainStyleSheet(m_dockManager);
             if (plain.isEmpty()) { return; }
             // Setting it sends another StyleChange, which finds the marker.
-            m_dockManager.setStyleSheet(marker() + plain);
+            m_dockManager.setStyleSheet(marker() + plain +
+                                        toolWindowTitleBarStyleSheet());
         }
 
         static QString marker()
