@@ -394,6 +394,71 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::LogRecordModel</name>
+    <message>
+        <source>Time</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Logger</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Message</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Trace</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Debug</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Warning</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogToolWindow</name>
+    <message>
+        <source>Log</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::LogView</name>
+    <message>
+        <source>&amp;Level:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>&amp;Auto-scroll</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Scroll to each new record as it arrives</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::MainWindow</name>
     <message>
         <source>Quit</source>
