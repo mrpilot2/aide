@@ -27,6 +27,10 @@ jobs:
         with:
           qt_version: ${{ matrix.qt }}
 
+      # The install presets build aIDE with the Tool Windows component, so
+      # the installed AideConfig.cmake's find_dependency() on
+      # qtadvanceddocking-qt6 is exercised; the tests project's Conan install
+      # provides ADS. Linux only: Tool Windows aren't verified on Windows yet.
       - name: "Static Release: Workflow lib install"
         working-directory: aide
         run: cmake --workflow --preset workflow-ci-install-lib-unix-static-release
