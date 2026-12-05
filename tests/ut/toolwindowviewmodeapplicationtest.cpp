@@ -225,6 +225,22 @@ TEST_CASE("Active Tool Window View Mode changes the Active Tool Window's mode",
     REQUIRE(action->isChecked());
 }
 
+TEST_CASE("Choosing the current View Mode again keeps it checked",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const ProjectToolWindow fixture;
+    fixture.manager().activate(PROJECT);
+    auto* const pinned =
+        registeredAction(fixture, VIEW_MODE.addLevel("Dock Pinned"));
+    REQUIRE(pinned->isChecked());
+
+    pinned->trigger();
+
+    REQUIRE(fixture.manager().viewMode(PROJECT) == ViewMode::DockPinned);
+    REQUIRE(pinned->isChecked());
+}
+
 TEST_CASE("Active Tool Window View Mode is disabled without one",
           "[Application]")
 {
