@@ -4,6 +4,7 @@
 #include <memory>
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <QAbstractButton>
 #include <QApplication>
@@ -341,6 +342,36 @@ namespace
         return std::abs(widget.width() - width) <= FRAME_TOLERANCE;
     }
 } // namespace
+
+TEST_CASE("Applying a layout restores the View Modes", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    using ViewMode = aide::ToolWindowViewMode;
+    const auto mode =
+        GENERATE(ViewMode::DockUnpinned, ViewMode::Float, ViewMode::Window);
+    const StoredSettingsGuard guard;
+    const Run run;
+    run.showMainWindow();
+    auto* const content = new QLabel("project");
+    run.manager().registerToolWindow(project().setInitiallyVisible(true),
+                                     content);
+    run.manager().setViewMode(PROJECT, mode);
+    REQUIRE(run.manager().saveLayoutAs("Floating"));
+    run.manager().setViewMode(PROJECT, ViewMode::DockPinned);
+
+    REQUIRE(run.manager().applyLayout("Floating"));
+
+    REQUIRE(run.manager().viewMode(PROJECT) == mode);
+    REQUIRE(run.manager().isVisible(PROJECT));
+    REQUIRE(content->isVisible());
+
+    run.manager().applyDefaultLayout();
+
+    REQUIRE(run.manager().viewMode(PROJECT) == ViewMode::DockPinned);
+    REQUIRE(content->window() == &run.mainWindow());
+}
 
 TEST_CASE("Applying a layout restores the sizes", "[Application]")
 {
