@@ -288,6 +288,42 @@
         <source>Hide (%1)</source>
         <translation>隐藏 (%1)</translation>
     </message>
+    <message>
+        <source>Options</source>
+        <translation>选项</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>移动到</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>帮助</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>左侧顶部</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>左侧底部</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>右侧顶部</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>右侧底部</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>底部左侧</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>底部右侧</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>

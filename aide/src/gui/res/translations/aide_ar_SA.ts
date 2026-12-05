@@ -288,6 +288,42 @@
         <source>Hide (%1)</source>
         <translation>إخفاء (%1)</translation>
     </message>
+    <message>
+        <source>Options</source>
+        <translation>خيارات</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>نقل إلى</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>مساعدة</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>اليسار أعلى</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>اليسار أسفل</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>اليمين أعلى</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>اليمين أسفل</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>الأسفل يسار</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>الأسفل يمين</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>

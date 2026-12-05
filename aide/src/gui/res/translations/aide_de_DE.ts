@@ -327,6 +327,42 @@
         <source>Hide (%1)</source>
         <translation>Ausblenden (%1)</translation>
     </message>
+    <message>
+        <source>Options</source>
+        <translation>Optionen</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>Verschieben nach</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hilfe</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>Links oben</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>Links unten</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>Rechts oben</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>Rechts unten</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>Unten links</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>Unten rechts</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
