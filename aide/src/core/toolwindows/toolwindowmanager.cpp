@@ -150,8 +150,10 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
                   .visible = descriptor.isInitiallyVisible(),
                   .size    = descriptor.initialSize()});
 
-    // A remembered size replaces the initial one.
+    // A remembered place and size replace the defaults, so the view knows
+    // which place the size was measured at.
     auto presented = descriptor;
+    presented.setDefaultPlace(initial.place.anchor, initial.place.split);
     if (initial.size.has_value()) { presented.setInitialSize(*initial.size); }
     m_view->addToolWindow(presented, action);
     if (content != nullptr) { m_view->setContent(descriptor.id(), content); }
