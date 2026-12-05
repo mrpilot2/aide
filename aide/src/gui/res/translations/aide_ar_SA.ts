@@ -458,38 +458,6 @@
         <source>Hide (%1)</source>
         <translation>إخفاء (%1)</translation>
     </message>
-    <message>
-        <source>Options</source>
-        <translation>خيارات</translation>
-    </message>
-    <message>
-        <source>View Mode</source>
-        <translation>وضع العرض</translation>
-    </message>
-    <message>
-        <source>Move To</source>
-        <translation>نقل إلى</translation>
-    </message>
-    <message>
-        <source>Remove from Sidebar</source>
-        <translation>إزالة من الشريط الجانبي</translation>
-    </message>
-    <message>
-        <source>More Tool Windows</source>
-        <translation>المزيد من نوافذ الأدوات</translation>
-    </message>
-    <message>
-        <source>No hidden tool windows</source>
-        <translation>لا توجد نوافذ أدوات مخفية</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>مساعدة</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>تغيير الحجم</translation>
-    </message>
 </context>
 <context>
     <name>aide::gui::LogRecordModel</name>
@@ -682,10 +650,48 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>المزيد من نوافذ الأدوات</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>لا توجد نوافذ أدوات مخفية</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::ToolWindowLayoutNameDialog</name>
     <message>
         <source>Layout name:</source>
         <translation>اسم التخطيط:</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
+    <message>
+        <source>Options</source>
+        <translation>خيارات</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>وضع العرض</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>نقل إلى</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>تغيير الحجم</translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation>إزالة من الشريط الجانبي</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>مساعدة</translation>
     </message>
 </context>
 <context>

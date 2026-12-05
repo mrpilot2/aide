@@ -497,38 +497,6 @@
         <source>Hide (%1)</source>
         <translation>Ausblenden (%1)</translation>
     </message>
-    <message>
-        <source>Options</source>
-        <translation>Optionen</translation>
-    </message>
-    <message>
-        <source>View Mode</source>
-        <translation>Ansichtsmodus</translation>
-    </message>
-    <message>
-        <source>Move To</source>
-        <translation>Verschieben nach</translation>
-    </message>
-    <message>
-        <source>Remove from Sidebar</source>
-        <translation>Aus der Seitenleiste entfernen</translation>
-    </message>
-    <message>
-        <source>More Tool Windows</source>
-        <translation>Weitere Werkzeugfenster</translation>
-    </message>
-    <message>
-        <source>No hidden tool windows</source>
-        <translation>Keine ausgeblendeten Werkzeugfenster</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Hilfe</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>Größe ändern</translation>
-    </message>
 </context>
 <context>
     <name>aide::gui::LogRecordModel</name>
@@ -721,10 +689,48 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>Weitere Werkzeugfenster</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>Keine ausgeblendeten Werkzeugfenster</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::ToolWindowLayoutNameDialog</name>
     <message>
         <source>Layout name:</source>
         <translation>اسم التخطيط:</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
+    <message>
+        <source>Options</source>
+        <translation>Optionen</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>Ansichtsmodus</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>Verschieben nach</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Größe ändern</translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation>Aus der Seitenleiste entfernen</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hilfe</translation>
     </message>
 </context>
 <context>

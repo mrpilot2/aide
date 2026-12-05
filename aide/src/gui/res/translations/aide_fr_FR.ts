@@ -458,38 +458,6 @@
         <source>Hide (%1)</source>
         <translation>Masquer (%1)</translation>
     </message>
-    <message>
-        <source>Options</source>
-        <translation>Options</translation>
-    </message>
-    <message>
-        <source>View Mode</source>
-        <translation>Mode d’affichage</translation>
-    </message>
-    <message>
-        <source>Move To</source>
-        <translation>Déplacer vers</translation>
-    </message>
-    <message>
-        <source>Remove from Sidebar</source>
-        <translation>Retirer de la barre latérale</translation>
-    </message>
-    <message>
-        <source>More Tool Windows</source>
-        <translation>Plus de fenêtres d’outils</translation>
-    </message>
-    <message>
-        <source>No hidden tool windows</source>
-        <translation>Aucune fenêtre d’outils masquée</translation>
-    </message>
-    <message>
-        <source>Help</source>
-        <translation>Aide</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>Redimensionner</translation>
-    </message>
 </context>
 <context>
     <name>aide::gui::LogRecordModel</name>
@@ -682,10 +650,48 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>Plus de fenêtres d’outils</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>Aucune fenêtre d’outils masquée</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::ToolWindowLayoutNameDialog</name>
     <message>
         <source>Layout name:</source>
         <translation>Nom de la disposition :</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
+    <message>
+        <source>Options</source>
+        <translation>Options</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>Mode d’affichage</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>Déplacer vers</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Redimensionner</translation>
+    </message>
+    <message>
+        <source>Remove from Sidebar</source>
+        <translation>Retirer de la barre latérale</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Aide</translation>
     </message>
 </context>
 <context>
