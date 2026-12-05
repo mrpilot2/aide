@@ -89,6 +89,11 @@ namespace
 
 QByteArray ToolWindowArrangement::toJson() const
 {
+    return QJsonDocument{toJsonObject()}.toJson(QJsonDocument::Compact);
+}
+
+QJsonObject ToolWindowArrangement::toJsonObject() const
+{
     QJsonObject entries;
     for (const auto& [id, state] : toolWindows) {
         QJsonObject entry{
@@ -100,8 +105,7 @@ QByteArray ToolWindowArrangement::toJson() const
         if (state.removedFromBar) { entry.insert(REMOVED_FROM_BAR_KEY, true); }
         entries.insert(QString::fromStdString(id), entry);
     }
-    const QJsonObject root{{VERSION_KEY, VERSION}, {TOOL_WINDOWS_KEY, entries}};
-    return QJsonDocument{root}.toJson(QJsonDocument::Compact);
+    return QJsonObject{{VERSION_KEY, VERSION}, {TOOL_WINDOWS_KEY, entries}};
 }
 
 std::optional<ToolWindowArrangement> ToolWindowArrangement::fromJson(
@@ -113,8 +117,12 @@ std::optional<ToolWindowArrangement> ToolWindowArrangement::fromJson(
         error = "it is not readable";
         return {};
     }
+    return fromJsonObject(document.object(), error);
+}
 
-    const auto root = document.object();
+std::optional<ToolWindowArrangement> ToolWindowArrangement::fromJsonObject(
+    const QJsonObject& root, std::string& error)
+{
     if (root.value(VERSION_KEY).toInt(-1) != VERSION) {
         error = "its version is not " + std::to_string(VERSION);
         return {};

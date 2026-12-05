@@ -1,6 +1,8 @@
 #include "toolwindowmanager.hpp"
 
+#include <algorithm>
 #include <utility>
+#include <vector>
 
 #include <QAction>
 #include <QWidget>
@@ -16,6 +18,7 @@ using aide::ToolWindowAnchor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
 using aide::core::ToolWindowArrangement;
+using aide::core::ToolWindowLayouts;
 using aide::core::ToolWindowManager;
 using aide::core::settings::KEYS;
 
@@ -32,6 +35,7 @@ ToolWindowManager::ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
     if (m_view != nullptr) {
         m_view->setListener(this);
         restoreArrangement();
+        restoreLayouts();
     }
 }
 
@@ -77,13 +81,8 @@ void ToolWindowManager::saveArrangement()
 {
     if (m_view == nullptr) { return; }
 
-    for (const auto& name : m_model.ids()) {
-        m_model.setSize(
-            name, m_view->toolWindowSize(m_entries.at(name).descriptor.id()));
-    }
-    const ToolWindowArrangement arrangement{.toolWindows =
-                                                m_model.knownStates()};
-    m_settings.setValue(KEYS().UI.TOOL_WINDOWS_STATE_KEY, arrangement.toJson());
+    m_settings.setValue(KEYS().UI.TOOL_WINDOWS_STATE_KEY,
+                        currentArrangement().toJson());
 }
 
 bool ToolWindowManager::registerToolWindow(
@@ -133,6 +132,17 @@ bool ToolWindowManager::canRegister(
     return true;
 }
 
+aide::core::ToolWindowModel::State ToolWindowManager::defaultState(
+    const ToolWindowDescriptor& descriptor)
+{
+    return ToolWindowModel::State{
+        .place          = ToolWindowPlace{.anchor = descriptor.defaultAnchor(),
+                                          .split  = descriptor.defaultSplit()},
+        .visible        = descriptor.isInitiallyVisible(),
+        .size           = descriptor.initialSize(),
+        .removedFromBar = false};
+}
+
 bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
                             ToolWindowFactory factory, QWidget* content)
 {
@@ -148,13 +158,7 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
                                      .hasContent     = content != nullptr})
             .first->second;
 
-    const auto initial = m_model.add(
-        name, ToolWindowModel::State{
-                  .place = ToolWindowPlace{.anchor = descriptor.defaultAnchor(),
-                                           .split  = descriptor.defaultSplit()},
-                  .visible        = descriptor.isInitiallyVisible(),
-                  .size           = descriptor.initialSize(),
-                  .removedFromBar = false});
+    const auto initial = m_model.add(name, defaultState(descriptor));
 
     // A remembered place and size replace the defaults, so the view knows
     // which place the size was measured at.
@@ -488,4 +492,148 @@ const ToolWindowManager::Entry* ToolWindowManager::entry(
 {
     const auto it = m_entries.find(id.name());
     return it == m_entries.end() ? nullptr : &it->second;
+}
+
+void ToolWindowManager::restoreLayouts()
+{
+    const auto stored =
+        m_settings.value(KEYS().UI.TOOL_WINDOW_LAYOUTS_KEY).toByteArray();
+    if (stored.isEmpty()) { return; }
+
+    std::string error;
+    auto layouts = ToolWindowLayouts::fromJson(stored, error);
+    if (!layouts) {
+        m_logger->warn(
+            "Ignoring the stored Tool Window Layouts because {}; starting "
+            "without saved layouts",
+            error);
+        return;
+    }
+    m_layouts = std::move(*layouts);
+}
+
+void ToolWindowManager::storeLayouts()
+{
+    m_settings.setValue(KEYS().UI.TOOL_WINDOW_LAYOUTS_KEY, m_layouts.toJson());
+}
+
+ToolWindowArrangement ToolWindowManager::currentArrangement()
+{
+    for (const auto& name : m_model.ids()) {
+        m_model.setSize(
+            name, m_view->toolWindowSize(m_entries.at(name).descriptor.id()));
+    }
+    return ToolWindowArrangement{.toolWindows = m_model.knownStates()};
+}
+
+QStringList ToolWindowManager::layouts() const
+{
+    return m_layouts.names();
+}
+
+bool ToolWindowManager::saveLayoutAs(const QString& name)
+{
+    if (m_view == nullptr || !m_layouts.add(name, currentArrangement())) {
+        return false;
+    }
+    storeLayouts();
+    return true;
+}
+
+bool ToolWindowManager::applyLayout(const QString& name)
+{
+    if (m_view == nullptr) { return false; }
+    const auto* const layout = m_layouts.find(name);
+    if (layout == nullptr) { return false; }
+
+    // A copy, as the layouts are changed below.
+    const auto toolWindows = layout->toolWindows;
+    applyArrangement(toolWindows);
+    m_layouts.setApplied(name);
+    storeLayouts();
+    return true;
+}
+
+void ToolWindowManager::applyDefaultLayout()
+{
+    if (m_view == nullptr) { return; }
+    applyArrangement({});
+    m_layouts.setDefaultApplied();
+    storeLayouts();
+}
+
+std::optional<QString> ToolWindowManager::appliedLayout() const
+{
+    return m_layouts.applied();
+}
+
+bool ToolWindowManager::isDefaultLayoutApplied() const
+{
+    return m_layouts.isDefaultApplied();
+}
+
+bool ToolWindowManager::renameLayout(const QString& name,
+                                     const QString& newName)
+{
+    if (!m_layouts.rename(name, newName)) { return false; }
+    storeLayouts();
+    return true;
+}
+
+bool ToolWindowManager::deleteLayout(const QString& name)
+{
+    if (!m_layouts.remove(name)) { return false; }
+    storeLayouts();
+    return true;
+}
+
+void ToolWindowManager::applyArrangement(
+    const std::map<std::string, ToolWindowModel::State>& target)
+{
+    // Unregistered IDs get the layout's state when they are registered, or
+    // their defaults if the layout doesn't know them.
+    for (const auto& known : m_model.knownStates()) {
+        if (!m_model.contains(known.first)) { m_model.forget(known.first); }
+    }
+    for (const auto& [name, state] : target) {
+        m_model.remember(name, state);
+    }
+
+    std::vector<std::pair<HierarchicalId, ToolWindowModel::State>> registered;
+    for (const auto& name : m_model.ids()) {
+        const auto& descriptor = m_entries.at(name).descriptor;
+        const auto it          = target.find(name);
+        registered.emplace_back(
+            descriptor.id(),
+            it != target.end() ? it->second : defaultState(descriptor));
+    }
+
+    // Hide first, so that no Tool Window replaces one still to be placed.
+    for (const auto& [id, state] : registered) {
+        const auto current = m_model.state(id.name());
+        if (current.has_value() && current->visible &&
+            (!state.visible || current->place != state.place)) {
+            hide(id);
+        }
+    }
+    // Hidden ones first: at a shared Split size the visible one's wins.
+    std::ranges::stable_partition(
+        registered, [](const auto& entry) { return !entry.second.visible; });
+    for (const auto& [id, state] : registered) {
+        applyPlacement(id, state);
+    }
+    for (const auto& [id, state] : registered) {
+        if (state.visible) { show(id); }
+    }
+}
+
+void ToolWindowManager::applyPlacement(const HierarchicalId& id,
+                                       const ToolWindowModel::State& state)
+{
+    // Add a new State field here: everything but the visibility, which
+    // applyArrangement() handles for all Tool Windows together.
+    setRemovedFromBar(id, state.removedFromBar);
+    move(id, state.place);
+    m_model.setSize(id.name(), state.size);
+    m_view->setToolWindowSize(id, state.size);
 }
