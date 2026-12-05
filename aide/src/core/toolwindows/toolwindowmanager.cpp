@@ -614,6 +614,7 @@ bool ToolWindowManager::saveLayoutAs(const QString& name)
         return false;
     }
     storeLayouts();
+    emit layoutsChanged();
     return true;
 }
 
@@ -654,6 +655,7 @@ bool ToolWindowManager::renameLayout(const QString& name,
 {
     if (!m_layouts.rename(name, newName)) { return false; }
     storeLayouts();
+    emit layoutsChanged();
     return true;
 }
 
@@ -661,6 +663,7 @@ bool ToolWindowManager::deleteLayout(const QString& name)
 {
     if (!m_layouts.remove(name)) { return false; }
     storeLayouts();
+    emit layoutsChanged();
     return true;
 }
 
