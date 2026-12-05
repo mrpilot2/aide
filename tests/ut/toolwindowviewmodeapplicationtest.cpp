@@ -183,10 +183,15 @@ namespace
     ShownMenu showOptionsMenu(const QWidget& window, const HierarchicalId& id,
                               const QString& choose = {})
     {
-        auto* const button = visibleButton(
-            window,
-            QString("aide_toolWindowOptions/%1").arg(id.name().c_str()));
-        REQUIRE(button != nullptr);
+        const auto name =
+            QString("aide_toolWindowOptions/%1").arg(id.name().c_str());
+        // A title bar that was just created shows its buttons a moment
+        // later.
+        QAbstractButton* button{nullptr};
+        REQUIRE(QTest::qWaitFor([&] {
+            button = visibleButton(window, name);
+            return button != nullptr;
+        }));
         return showMenu([button] { button->click(); }, choose);
     }
 } // namespace
@@ -217,16 +222,18 @@ TEST_CASE("Choosing a View Mode in the options menu changes and checks it",
         GENERATE(std::pair{"Dock Unpinned", ViewMode::DockUnpinned},
                  std::pair{"Float", ViewMode::Float},
                  std::pair{"Window", ViewMode::Window});
+    INFO(text);
     const ProjectToolWindow fixture;
 
     showOptionsMenu(fixture.mainWindow(), PROJECT, text);
 
     REQUIRE(fixture.manager().viewMode(PROJECT) == mode);
     REQUIRE(fixture.manager().isVisible(PROJECT));
-    fixture.manager().setViewMode(PROJECT, ViewMode::DockPinned);
-    fixture.manager().setViewMode(PROJECT, mode);
-    REQUIRE(showOptionsMenu(fixture.mainWindow(), PROJECT).checkedViewModes ==
-            QStringList{text});
+    REQUIRE(fixture.project->isVisible());
+    // A floating Tool Window has its title bar in its own window.
+    REQUIRE(
+        showOptionsMenu(*fixture.project->window(), PROJECT).checkedViewModes ==
+        QStringList{text});
 }
 
 namespace
@@ -322,4 +329,284 @@ TEST_CASE("Active Tool Window View Mode is disabled without one",
         registeredAction(fixture, VIEW_MODE.addLevel("Float"))->isEnabled());
     REQUIRE_FALSE(registeredAction(fixture, VIEW_MODE.addLevel("Dock Pinned"))
                       ->isChecked());
+}
+
+namespace
+{
+    // Waits until keyboard focus is in @p widget.
+    bool waitForFocus(const QWidget* widget)
+    {
+        return QTest::qWaitFor(
+            [widget] { return QApplication::focusWidget() == widget; });
+    }
+
+    QAbstractButton* barButton(const QWidget& window, const HierarchicalId& id)
+    {
+        return visibleButton(
+            window,
+            QString("aide_toolWindowBarButton/%1").arg(id.name().c_str()));
+    }
+
+    int leftIn(const QWidget& window, const QWidget& widget)
+    {
+        return widget.mapTo(&window, QPoint{0, 0}).x();
+    }
+} // namespace
+
+TEST_CASE("Dock Unpinned hides when the focus leaves the Tool Window",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const ProjectToolWindow fixture;
+    fixture.manager().setViewMode(PROJECT, ViewMode::DockUnpinned);
+    fixture.manager().activate(PROJECT);
+    REQUIRE(waitForFocus(fixture.project));
+    REQUIRE(fixture.project->isVisible());
+
+    fixture.central->setFocus();
+
+    REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
+    REQUIRE_FALSE(fixture.project->isVisible());
+    REQUIRE(fixture.manager().viewMode(PROJECT) == ViewMode::DockUnpinned);
+}
+
+TEST_CASE("The bar button toggles a Dock Unpinned Tool Window", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const ProjectToolWindow fixture;
+    fixture.manager().setViewMode(PROJECT, ViewMode::DockUnpinned);
+    fixture.manager().hide(PROJECT);
+    auto* const button = barButton(fixture.mainWindow(), PROJECT);
+    REQUIRE(button != nullptr);
+
+    button->click();
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+    REQUIRE(fixture.project->isVisible());
+    REQUIRE(button->isChecked());
+    REQUIRE(waitForFocus(fixture.project));
+
+    button->click();
+    REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
+    REQUIRE_FALSE(fixture.project->isVisible());
+    REQUIRE_FALSE(button->isChecked());
+}
+
+TEST_CASE("A Dock Unpinned title bar has only aIDE's buttons", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const ProjectToolWindow fixture;
+    fixture.manager().setViewMode(PROJECT, ViewMode::DockUnpinned);
+    const auto& window = fixture.mainWindow();
+    REQUIRE(QTest::qWaitFor([&window] {
+        return visibleButton(window, "aide_toolWindowOptions/Test Project") !=
+               nullptr;
+    }));
+
+    QStringList shown;
+    for (const auto* button : window.findChildren<QAbstractButton*>()) {
+        if (button->isVisible() &&
+            button->objectName().startsWith("dockArea")) {
+            shown << button->objectName();
+        }
+    }
+    REQUIRE(shown.isEmpty());
+}
+
+TEST_CASE("A Dock Unpinned Tool Window slides over the central area",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const ProjectToolWindow fixture;
+    const auto& window   = fixture.mainWindow();
+    const int pinnedLeft = leftIn(window, *fixture.central);
+
+    fixture.manager().setViewMode(PROJECT, ViewMode::DockUnpinned);
+
+    // The central area takes the room back, and the Tool Window lies over
+    // its left edge.
+    REQUIRE(QTest::qWaitFor(
+        [&] { return leftIn(window, *fixture.central) < pinnedLeft; }));
+    REQUIRE(fixture.project->isVisible());
+    REQUIRE(fixture.project->window() == &window);
+    REQUIRE(leftIn(window, *fixture.project) <
+            leftIn(window, *fixture.central) + fixture.central->width());
+}
+
+TEST_CASE("Float shows the Tool Window in a window kept above the main window",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const ProjectToolWindow fixture;
+
+    fixture.manager().setViewMode(PROJECT, ViewMode::Float);
+
+    const auto* const window = fixture.project->window();
+    REQUIRE(window != &fixture.mainWindow());
+    REQUIRE(window->isVisible());
+    REQUIRE(fixture.project->isVisible());
+    // A window with a parent stays above it.
+    REQUIRE(window->parentWidget() != nullptr);
+    REQUIRE(window->parentWidget()->window() == &fixture.mainWindow());
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+}
+
+TEST_CASE("Window shows the Tool Window in an ordinary top-level window",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const ProjectToolWindow fixture;
+
+    fixture.manager().setViewMode(PROJECT, ViewMode::Window);
+
+    const auto* const window = fixture.project->window();
+    REQUIRE(window != &fixture.mainWindow());
+    REQUIRE(window->isVisible());
+    REQUIRE(fixture.project->isVisible());
+    REQUIRE(window->parentWidget() == nullptr);
+}
+
+TEST_CASE("Dock Pinned puts a floating Tool Window back into the main window",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const auto mode =
+        GENERATE(ViewMode::Float, ViewMode::Window, ViewMode::DockUnpinned);
+    const ProjectToolWindow fixture;
+    fixture.manager().setViewMode(PROJECT, mode);
+
+    fixture.manager().setViewMode(PROJECT, ViewMode::DockPinned);
+
+    REQUIRE(fixture.project->window() == &fixture.mainWindow());
+    REQUIRE(fixture.project->isVisible());
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+}
+
+TEST_CASE("Closing a floating Tool Window's window hides the Tool Window",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const auto mode = GENERATE(ViewMode::Float, ViewMode::Window);
+    const ProjectToolWindow fixture;
+    fixture.manager().setViewMode(PROJECT, mode);
+    auto* const window = fixture.project->window();
+
+    window->close();
+
+    REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
+    REQUIRE_FALSE(window->isVisible());
+    REQUIRE_FALSE(barButton(fixture.mainWindow(), PROJECT)->isChecked());
+
+    fixture.manager().show(PROJECT);
+    REQUIRE(fixture.project->window() == window);
+    REQUIRE(window->isVisible());
+    REQUIRE(fixture.manager().viewMode(PROJECT) == mode);
+}
+
+namespace
+{
+    // A view mode application with Project and Structure at Left Top,
+    // both hidden, Project in the View Mode under test.
+    struct TwoToolWindowsAtOnePlace : ViewModeApplication
+    {
+        explicit TwoToolWindowsAtOnePlace(ViewMode mode)
+        {
+            manager().registerToolWindow(
+                ToolWindowDescriptor{PROJECT, "Project"}, project);
+            manager().registerToolWindow(
+                ToolWindowDescriptor{STRUCTURE, "Structure"}, structure);
+            manager().setViewMode(PROJECT, mode);
+            showMainWindow();
+        }
+
+        QLineEdit* project{new QLineEdit("project content")};
+        QLineEdit* structure{new QLineEdit("structure content")};
+    };
+} // namespace
+
+TEST_CASE("Activation works the same in every View Mode", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const auto mode = GENERATE(ViewMode::DockPinned, ViewMode::DockUnpinned,
+                               ViewMode::Float, ViewMode::Window);
+    const TwoToolWindowsAtOnePlace fixture{mode};
+
+    fixture.manager().activate(PROJECT);
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+    REQUIRE(fixture.manager().activeToolWindow() == PROJECT);
+    REQUIRE(waitForFocus(fixture.project));
+
+    fixture.manager().activate(PROJECT);
+    REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
+    REQUIRE_FALSE(fixture.project->isVisible());
+    REQUIRE(waitForFocus(fixture.central));
+
+    fixture.manager().show(PROJECT);
+    fixture.manager().activate(PROJECT);
+    REQUIRE(waitForFocus(fixture.project));
+}
+
+TEST_CASE("One Tool Window per Split holds in every View Mode", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const auto mode = GENERATE(ViewMode::DockPinned, ViewMode::DockUnpinned,
+                               ViewMode::Float, ViewMode::Window);
+    const TwoToolWindowsAtOnePlace fixture{mode};
+    fixture.manager().show(PROJECT);
+
+    fixture.manager().show(STRUCTURE);
+
+    REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
+    REQUIRE_FALSE(fixture.project->isVisible());
+    REQUIRE(fixture.structure->isVisible());
+
+    fixture.manager().show(PROJECT);
+
+    REQUIRE(fixture.project->isVisible());
+    REQUIRE_FALSE(fixture.manager().isVisible(STRUCTURE));
+    REQUIRE_FALSE(fixture.structure->isVisible());
+}
+
+TEST_CASE("The main window's shortcuts work in a floating Tool Window",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const auto mode = GENERATE(ViewMode::Float, ViewMode::Window);
+    const ViewModeApplication fixture;
+    auto* const project = new QLineEdit;
+    const QKeySequence shortcut{Qt::ALT | Qt::Key_1};
+    fixture.manager().registerToolWindow(
+        ToolWindowDescriptor{PROJECT, "Project"}.setDefaultShortcut(shortcut),
+        project);
+    fixture.manager().setViewMode(PROJECT, mode);
+    fixture.showMainWindow();
+    fixture.manager().activate(PROJECT);
+    REQUIRE(QTest::qWaitForWindowActive(project->window()));
+    REQUIRE(waitForFocus(project));
+
+    // Activating the focused Tool Window hides it.
+    QTest::keySequence(project, shortcut);
+
+    REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
 }
