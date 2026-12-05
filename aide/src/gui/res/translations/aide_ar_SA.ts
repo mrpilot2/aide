@@ -338,6 +338,21 @@
         <translation>وضع العرض</translation>
     </message>
     <message>
+        <source>Move To</source>
+        <translation>نقل إلى</translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>تكبير نافذة الأدوات</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>تغيير الحجم</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
         <source>Dock Pinned</source>
         <translation>مثبتة في الرصيف</translation>
     </message>
@@ -352,10 +367,6 @@
     <message>
         <source>Window</source>
         <translation>نافذة</translation>
-    </message>
-    <message>
-        <source>Move To</source>
-        <translation>نقل إلى</translation>
     </message>
     <message>
         <source>Left Top</source>
@@ -380,14 +391,6 @@
     <message>
         <source>Bottom Right</source>
         <translation>الأسفل يمين</translation>
-    </message>
-    <message>
-        <source>Maximize Tool Window</source>
-        <translation>تكبير نافذة الأدوات</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>تغيير الحجم</translation>
     </message>
     <message>
         <source>Stretch to Left</source>
@@ -425,22 +428,6 @@
         <translation>وضع العرض</translation>
     </message>
     <message>
-        <source>Dock Pinned</source>
-        <translation>مثبتة في الرصيف</translation>
-    </message>
-    <message>
-        <source>Dock Unpinned</source>
-        <translation>غير مثبتة في الرصيف</translation>
-    </message>
-    <message>
-        <source>Float</source>
-        <translation>عائمة</translation>
-    </message>
-    <message>
-        <source>Window</source>
-        <translation>نافذة</translation>
-    </message>
-    <message>
         <source>Move To</source>
         <translation>نقل إلى</translation>
     </message>
@@ -461,48 +448,8 @@
         <translation>مساعدة</translation>
     </message>
     <message>
-        <source>Left Top</source>
-        <translation>اليسار أعلى</translation>
-    </message>
-    <message>
-        <source>Left Bottom</source>
-        <translation>اليسار أسفل</translation>
-    </message>
-    <message>
-        <source>Right Top</source>
-        <translation>اليمين أعلى</translation>
-    </message>
-    <message>
-        <source>Right Bottom</source>
-        <translation>اليمين أسفل</translation>
-    </message>
-    <message>
-        <source>Bottom Left</source>
-        <translation>الأسفل يسار</translation>
-    </message>
-    <message>
-        <source>Bottom Right</source>
-        <translation>الأسفل يمين</translation>
-    </message>
-    <message>
         <source>Resize</source>
         <translation>تغيير الحجم</translation>
-    </message>
-    <message>
-        <source>Stretch to Left</source>
-        <translation>تمديد إلى اليسار</translation>
-    </message>
-    <message>
-        <source>Stretch to Right</source>
-        <translation>تمديد إلى اليمين</translation>
-    </message>
-    <message>
-        <source>Stretch to Top</source>
-        <translation>تمديد إلى الأعلى</translation>
-    </message>
-    <message>
-        <source>Stretch to Bottom</source>
-        <translation>تمديد إلى الأسفل</translation>
     </message>
 </context>
 <context>

@@ -79,6 +79,29 @@ TEST_CASE("An empty NotificationView", "[NotificationView]")
     }
 }
 
+TEST_CASE("A NotificationView shows its header unless told otherwise",
+          "[NotificationView]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    NotificationView view{manager, settings};
+    view.show();
+    QApplication::processEvents();
+    auto* const collapse = collapseButton(view);
+    REQUIRE(collapse != nullptr);
+    REQUIRE(collapse->isVisible());
+    REQUIRE(view.settingsAction() != nullptr);
+    REQUIRE(view.settingsAction()->text() == "Notification Settings…");
+    collapse->click();
+    REQUIRE_FALSE(clearAllButton(view)->isVisible());
+
+    view.setHeaderVisible(false);
+
+    REQUIRE_FALSE(collapse->isVisible());
+    // A collapsed view expands, as nothing else could expand it.
+    REQUIRE(clearAllButton(view)->isVisible());
+}
+
 TEST_CASE("A NotificationView with entries", "[NotificationView]")
 {
     MockSettings settings;

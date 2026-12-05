@@ -257,6 +257,9 @@ namespace aide
 
         /// A Tool Window's View Mode changed, by the user or from code.
         void toolWindowViewModeChanged(const aide::HierarchicalId& id);
+
+        /// A layout was saved, renamed or deleted: layouts() changed.
+        void layoutsChanged();
     };
 } // namespace aide
 
