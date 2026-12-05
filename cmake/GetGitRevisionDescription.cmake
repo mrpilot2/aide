@@ -66,10 +66,25 @@ function(get_git_head_revision _refspecvar _hashvar)
     file(READ ${GIT_DIR} submodule)
     string(REGEX REPLACE "gitdir: (.*)\n$" "\\1" GIT_DIR_RELATIVE ${submodule})
     get_filename_component(SUBMODULE_DIR ${GIT_DIR} PATH)
+    # gitdir is relative for submodules but absolute for linked worktrees
     get_filename_component(
       GIT_DIR
-      ${SUBMODULE_DIR}/${GIT_DIR_RELATIVE}
+      "${GIT_DIR_RELATIVE}"
       ABSOLUTE
+      BASE_DIR "${SUBMODULE_DIR}"
+    )
+  endif()
+  # In a linked worktree GIT_DIR holds only HEAD; branch refs and packed-refs
+  # live in the common dir named by its "commondir" file.
+  set(GIT_COMMON_DIR "${GIT_DIR}")
+  if(EXISTS "${GIT_DIR}/commondir")
+    file(READ "${GIT_DIR}/commondir" _git_commondir)
+    string(STRIP "${_git_commondir}" _git_commondir)
+    get_filename_component(
+      GIT_COMMON_DIR
+      "${_git_commondir}"
+      ABSOLUTE
+      BASE_DIR "${GIT_DIR}"
     )
   endif()
   set(GIT_DATA "${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/git-data")
