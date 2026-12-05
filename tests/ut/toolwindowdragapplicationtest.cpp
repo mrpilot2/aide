@@ -2,6 +2,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QAbstractButton>
 #include <QCoreApplication>
 #include <QLabel>
 #include <QLineEdit>
@@ -24,8 +25,12 @@ namespace
 {
     constexpr int WINDOW_WIDTH{1000};
     constexpr int WINDOW_HEIGHT{800};
-    // How far from a window edge a drag ends when it aims at that edge.
+    // How far from a docking area edge a drag ends when it aims at that
+    // edge.
     constexpr int EDGE_DISTANCE{10};
+    // Where along an edge a drag aims at its first or second Split.
+    constexpr double LEFT_HALF{0.25};
+    constexpr double LOWER_HALF{0.75};
 
     // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
     const HierarchicalId PROJECT{"Test Project"};
@@ -97,6 +102,54 @@ namespace
             QCoreApplication::processEvents();
         }
 
+        // The docking area inside the Tool Window Bars, in main window
+        // coordinates.
+        [[nodiscard]] QRect dockingArea() const
+        {
+            auto* const area =
+                mainWindow().findChild<QWidget*>("aide_dockManager");
+            REQUIRE(area != nullptr);
+            return rect(*area);
+        }
+
+        // The point EDGE_DISTANCE inside the right edge of the docking
+        // area, at @p fraction of its height.
+        [[nodiscard]] QPoint onRightEdge(double fraction) const
+        {
+            const auto area = dockingArea();
+            return {area.right() - EDGE_DISTANCE,
+                    area.top() + static_cast<int>(area.height() * fraction)};
+        }
+
+        // The point EDGE_DISTANCE inside the bottom edge of the docking
+        // area, at @p fraction of its width.
+        [[nodiscard]] QPoint onBottomEdge(double fraction) const
+        {
+            const auto area = dockingArea();
+            return {area.left() + static_cast<int>(area.width() * fraction),
+                    area.bottom() - EDGE_DISTANCE};
+        }
+
+        [[nodiscard]] QAbstractButton* barButton(const HierarchicalId& id) const
+        {
+            return mainWindow().findChild<QAbstractButton*>(
+                QString("aide_toolWindowBarButton/%1").arg(id.name().c_str()));
+        }
+
+        // The Tool Window Bar the button of @p id sits on.
+        [[nodiscard]] QString barOf(const HierarchicalId& id) const
+        {
+            const auto* const button = barButton(id);
+            if (button == nullptr) { return {}; }
+            for (auto* parent = button->parentWidget(); parent != nullptr;
+                 parent       = parent->parentWidget()) {
+                if (parent->objectName().startsWith("aide_toolWindowBar/")) {
+                    return parent->objectName();
+                }
+            }
+            return {};
+        }
+
         [[nodiscard]] QRect rect(const QWidget& widget) const
         {
             return {widget.mapTo(&mainWindow(), QPoint{0, 0}), widget.size()};
@@ -121,8 +174,7 @@ TEST_CASE("Dragging a Tool Window's title bar moves it to another place",
     fixture.showMainWindow();
 
     // The lower half of the right edge is Right/Secondary.
-    fixture.dragTitleBar(PROJECT,
-                         {WINDOW_WIDTH - EDGE_DISTANCE, WINDOW_HEIGHT * 3 / 4});
+    fixture.dragTitleBar(PROJECT, fixture.onRightEdge(LOWER_HALF));
 
     REQUIRE(fixture.manager().anchor(PROJECT) == ToolWindowAnchor::Right);
     REQUIRE(fixture.manager().split(PROJECT) == ToolWindowSplit::Secondary);
@@ -150,8 +202,7 @@ TEST_CASE("Dropping a Tool Window hides the one visible at that place",
                             SIGNAL(toolWindowHidden(aide::HierarchicalId)));
 
     // The left half of the bottom edge is Bottom/Primary.
-    fixture.dragTitleBar(PROJECT,
-                         {WINDOW_WIDTH / 4, WINDOW_HEIGHT - EDGE_DISTANCE});
+    fixture.dragTitleBar(PROJECT, fixture.onBottomEdge(LEFT_HALF));
 
     REQUIRE(fixture.manager().anchor(PROJECT) == ToolWindowAnchor::Bottom);
     REQUIRE(fixture.manager().split(PROJECT) == ToolWindowSplit::Primary);
@@ -185,4 +236,39 @@ TEST_CASE("A Tool Window dropped outside the six places stays where it was",
     REQUIRE(fixture.manager().isVisible(PROJECT));
     REQUIRE(hidden.count() == 0);
     REQUIRE(fixture.rect(*fixture.projectContent).right() < centralRect.left());
+}
+
+TEST_CASE("A dropped Tool Window's bar button moves to its new place",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const DraggableProject fixture;
+    const HierarchicalId notifications{"Test Notifications"};
+    fixture.manager().registerToolWindow(
+        ToolWindowDescriptor{notifications, "Notifications"}.setDefaultPlace(
+            ToolWindowAnchor::Right, ToolWindowSplit::Primary),
+        new QLabel("notifications"));
+    fixture.showMainWindow();
+    REQUIRE(fixture.barOf(PROJECT) == "aide_toolWindowBar/Left");
+
+    fixture.dragTitleBar(PROJECT, fixture.onRightEdge(LOWER_HALF));
+
+    REQUIRE(fixture.barOf(PROJECT) == "aide_toolWindowBar/Right");
+    REQUIRE(fixture.barButton(PROJECT) != nullptr);
+    REQUIRE(fixture.barButton(notifications) != nullptr);
+    REQUIRE(fixture.barButton(PROJECT)->isChecked());
+    // Right/Secondary: below the separator, under Right/Primary's button.
+    const auto* const rightBar =
+        fixture.mainWindow().findChild<QWidget*>("aide_toolWindowBar/Right");
+    REQUIRE(rightBar != nullptr);
+    const auto* const rightSeparator =
+        rightBar->findChild<QWidget*>("aide_toolWindowBarSeparator");
+    REQUIRE(rightSeparator != nullptr);
+    REQUIRE(rightSeparator->isVisible());
+    REQUIRE(fixture.rect(*fixture.barButton(notifications)).bottom() <
+            fixture.rect(*rightSeparator).top());
+    REQUIRE(fixture.rect(*rightSeparator).bottom() <
+            fixture.rect(*fixture.barButton(PROJECT)).top());
 }
