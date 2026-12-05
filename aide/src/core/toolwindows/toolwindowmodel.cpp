@@ -110,7 +110,10 @@ std::vector<std::string> ToolWindowModel::show(const std::string& id)
     std::vector<std::string> replaced;
     for (const auto& other : m_order) {
         if (other == id) { continue; }
-        const auto& otherState = m_states.at(other);
+        // m_order and m_states change together; skip rather than throw.
+        const auto otherIt = m_states.find(other);
+        if (otherIt == m_states.end()) { continue; }
+        const auto& otherState = otherIt->second;
         if (otherState.visible && otherState.place == it->second.place) {
             replaced.push_back(other);
         }
