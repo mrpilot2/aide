@@ -2,7 +2,7 @@
 
 Tool windows are the panels around the main area of the window, for example a
 project view on the left or a log at the bottom. Each tool window has a title
-bar with its name and a hide button.
+bar with its name, an options button (**⋮**) and a hide button.
 
 ## Where tool windows live
 
@@ -44,23 +44,46 @@ The action of a tool window does what you most likely want next:
 
 So the same shortcut takes you into a tool window and back out of it.
 
+## The options menu
+
+Click the options button (**⋮**) in a tool window's title bar, or right-click
+the title bar, to open the tool window's options menu. Both open the same
+menu.
+
+The tool window can put its own entries at the top of the menu, above a
+separator. Some tool windows also put buttons for their most common commands
+into the title bar, left of the options button; hover over a button to see
+what it does.
+
+Below the separator you find:
+
+- **Move To**: moves the tool window to another place (see below).
+- **Help**: opens the help page of the tool window. It appears only when the
+  tool window has one.
+
 ## Move a tool window
 
-Drag a tool window by its title bar to put it in another half of an edge.
-While you drag, the half that the tool window would go to is highlighted.
-Each edge accepts a drop near it, within about a quarter of the window's
-width or height:
+You can move a tool window in two ways.
+
+**With the options menu:** choose **Move To** and then one of the other five
+places: **Left Top**, **Left Bottom**, **Right Top**, **Right Bottom**,
+**Bottom Left** or **Bottom Right**.
+
+**By dragging:** drag a tool window by its title bar to put it in another
+half of an edge. While you drag, the half that the tool window would go to is
+highlighted. Each edge accepts a drop near it, within about a quarter of the
+window's width or height:
 
 - near the left or right edge, the upper half or the lower half;
 - near the bottom edge, the left half or the right half.
 
-Release the mouse button to move the tool window there. It stays open and
-gets the keyboard focus. If another tool window was open in that half, it is
-hidden, because a half shows one tool window at a time.
+Release the mouse button to move the tool window there. Tool windows can't go
+anywhere else. Releasing the mouse button over the middle of the window or
+near the top edge leaves the tool window where it was.
 
-Tool windows can't go anywhere else. Releasing the mouse button over the
-middle of the window or near the top edge leaves the tool window where it
-was.
+Either way, the tool window stays open at its new place and gets the keyboard
+focus. If another tool window was open in that half, it is hidden, because a
+half shows one tool window at a time.
 
 ## Hide a tool window
 
