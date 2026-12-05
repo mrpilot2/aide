@@ -334,6 +334,21 @@
         <translation>Modo de vista</translation>
     </message>
     <message>
+        <source>Move To</source>
+        <translation>Mover a</translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation>Maximizar la ventana de herramientas</translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation>Cambiar tamaño</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
         <source>Dock Pinned</source>
         <translation>Acoplada fijada</translation>
     </message>
@@ -348,10 +363,6 @@
     <message>
         <source>Window</source>
         <translation>Ventana</translation>
-    </message>
-    <message>
-        <source>Move To</source>
-        <translation>Mover a</translation>
     </message>
     <message>
         <source>Left Top</source>
@@ -376,14 +387,6 @@
     <message>
         <source>Bottom Right</source>
         <translation>Abajo a la derecha</translation>
-    </message>
-    <message>
-        <source>Maximize Tool Window</source>
-        <translation>Maximizar la ventana de herramientas</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>Cambiar tamaño</translation>
     </message>
     <message>
         <source>Stretch to Left</source>
@@ -421,22 +424,6 @@
         <translation>Modo de vista</translation>
     </message>
     <message>
-        <source>Dock Pinned</source>
-        <translation>Acoplada fijada</translation>
-    </message>
-    <message>
-        <source>Dock Unpinned</source>
-        <translation>Acoplada sin fijar</translation>
-    </message>
-    <message>
-        <source>Float</source>
-        <translation>Flotante</translation>
-    </message>
-    <message>
-        <source>Window</source>
-        <translation>Ventana</translation>
-    </message>
-    <message>
         <source>Move To</source>
         <translation>Mover a</translation>
     </message>
@@ -457,48 +444,8 @@
         <translation>Ayuda</translation>
     </message>
     <message>
-        <source>Left Top</source>
-        <translation>Izquierda arriba</translation>
-    </message>
-    <message>
-        <source>Left Bottom</source>
-        <translation>Izquierda abajo</translation>
-    </message>
-    <message>
-        <source>Right Top</source>
-        <translation>Derecha arriba</translation>
-    </message>
-    <message>
-        <source>Right Bottom</source>
-        <translation>Derecha abajo</translation>
-    </message>
-    <message>
-        <source>Bottom Left</source>
-        <translation>Abajo a la izquierda</translation>
-    </message>
-    <message>
-        <source>Bottom Right</source>
-        <translation>Abajo a la derecha</translation>
-    </message>
-    <message>
         <source>Resize</source>
         <translation>Cambiar tamaño</translation>
-    </message>
-    <message>
-        <source>Stretch to Left</source>
-        <translation>Estirar hacia la izquierda</translation>
-    </message>
-    <message>
-        <source>Stretch to Right</source>
-        <translation>Estirar hacia la derecha</translation>
-    </message>
-    <message>
-        <source>Stretch to Top</source>
-        <translation>Estirar hacia arriba</translation>
-    </message>
-    <message>
-        <source>Stretch to Bottom</source>
-        <translation>Estirar hacia abajo</translation>
     </message>
 </context>
 <context>

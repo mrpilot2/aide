@@ -334,6 +334,21 @@
         <translation></translation>
     </message>
     <message>
+        <source>Move To</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Maximize Tool Window</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Resize</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLabels</name>
+    <message>
         <source>Dock Pinned</source>
         <translation></translation>
     </message>
@@ -347,10 +362,6 @@
     </message>
     <message>
         <source>Window</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Move To</source>
         <translation></translation>
     </message>
     <message>
@@ -375,14 +386,6 @@
     </message>
     <message>
         <source>Bottom Right</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Maximize Tool Window</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Resize</source>
         <translation></translation>
     </message>
     <message>
@@ -421,22 +424,6 @@
         <translation></translation>
     </message>
     <message>
-        <source>Dock Pinned</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Dock Unpinned</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Float</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Window</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Move To</source>
         <translation></translation>
     </message>
@@ -457,47 +444,7 @@
         <translation></translation>
     </message>
     <message>
-        <source>Left Top</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Left Bottom</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Right Top</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Right Bottom</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Bottom Left</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Bottom Right</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Resize</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Stretch to Left</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Stretch to Right</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Stretch to Top</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Stretch to Bottom</source>
         <translation></translation>
     </message>
 </context>
