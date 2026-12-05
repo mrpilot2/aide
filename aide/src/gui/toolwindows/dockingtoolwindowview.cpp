@@ -7,6 +7,9 @@
 #include <DockWidgetTab.h>
 #include <algorithm>
 #include <array>
+#include <optional>
+#include <ranges>
+#include <utility>
 #include <vector>
 
 #include <QAction>
@@ -28,6 +31,7 @@ using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
 using aide::core::ToolWindowPlace;
+using aide::core::ToolWindowStretch;
 using aide::gui::DockingToolWindowView;
 
 namespace
@@ -128,6 +132,17 @@ namespace
         return primary ? ads::TopDockWidgetArea : ads::BottomDockWidgetArea;
     }
 
+    // How far one Resize command moves an edge.
+    constexpr int stretchStep{20};
+
+    Qt::Orientation stretchOrientation(ToolWindowStretch direction)
+    {
+        return direction == ToolWindowStretch::Left ||
+                       direction == ToolWindowStretch::Right
+                   ? Qt::Horizontal
+                   : Qt::Vertical;
+    }
+
     // An index for each of the six places.
     std::size_t placeIndex(ToolWindowPlace place)
     {
@@ -151,6 +166,65 @@ namespace
             return towardsCenter;
         }
         return anchor == ToolWindowAnchor::Left ? index - 1 : index + 1;
+    }
+
+    // The splitter whose edge a Resize command moves, and the index of the
+    // part holding child in it. Across the Anchor the edge facing the
+    // central area may be in an outer splitter; along it, the edge to the
+    // other Split is in the dock area's own one.
+    std::pair<QSplitter*, int> stretchSplitter(QWidget* child,
+                                               Qt::Orientation orientation,
+                                               bool acrossAnchor)
+    {
+        while (child != nullptr) {
+            auto* splitter = qobject_cast<QSplitter*>(child->parentWidget());
+            if (splitter == nullptr) { break; }
+            if (splitter->orientation() == orientation) {
+                return {splitter, splitter->indexOf(child)};
+            }
+            if (!acrossAnchor) { break; }
+            child = splitter;
+        }
+        return {nullptr, -1};
+    }
+
+    // The sizes of splitter with the edge between the parts index and other
+    // moved by stretchStep, or nothing if it cannot move.
+    std::optional<QList<int>> stretchedSizes(const QSplitter& splitter,
+                                             int index, int other,
+                                             bool towardsHigher)
+    {
+        auto sizes = splitter.sizes();
+        if (index < 0 || other < 0 || other >= sizes.size() ||
+            !splitter.widget(other)->isVisibleTo(&splitter)) {
+            return std::nullopt;
+        }
+        // Moving the edge towards the neighbour shrinks it.
+        const bool grows    = towardsHigher == (other > index);
+        const int growing   = grows ? index : other;
+        const int shrinking = grows ? other : index;
+        const int step      = std::min(stretchStep, sizes[shrinking] - 1);
+        if (step <= 0) { return std::nullopt; }
+        sizes[growing] += step;
+        sizes[shrinking] -= step;
+        return sizes;
+    }
+
+    // The sizes of splitter with the part at index taking all the space the
+    // visible parts have; the others shrink to their minimum.
+    QList<int> sizesMaximizing(const QSplitter& splitter, int index)
+    {
+        auto sizes = splitter.sizes();
+        int total{0};
+        for (qsizetype i = 0; i < sizes.size(); ++i) {
+            if (!splitter.widget(static_cast<int>(i))->isVisibleTo(&splitter)) {
+                continue;
+            }
+            total += sizes[i];
+            sizes[i] = 0;
+        }
+        sizes[index] = total;
+        return sizes;
     }
 } // namespace
 
@@ -274,6 +348,7 @@ void DockingToolWindowView::addToolWindow(
                 .optionsAction       = {},
                 .helpAction          = {},
                 .moveToMenu          = {},
+                .resizeMenu          = {},
                 .removeFromBarAction = {},
                 .clientMenu          = {},
                 .helpEnabled         = false};
@@ -429,6 +504,7 @@ void DockingToolWindowView::createOptionsMenu(Entry& entry)
     entry.optionsAction = options;
 
     entry.moveToMenu = new QMenu(tr("Move To"), dockWidget);
+    createResizeMenu(entry);
 
     auto* removeFromBar = new QAction(tr("Remove from Sidebar"), dockWidget);
     connect(removeFromBar, &QAction::triggered, this, [this, id = entry.id] {
@@ -462,8 +538,49 @@ void DockingToolWindowView::fillOptionsMenu(const std::string& name)
     }
     fillMoveToMenu(entry);
     menu->addMenu(entry.moveToMenu);
+    fillResizeMenu(entry);
+    menu->addMenu(entry.resizeMenu);
     menu->addAction(entry.removeFromBarAction);
     if (entry.helpEnabled) { menu->addAction(entry.helpAction); }
+}
+
+void DockingToolWindowView::createResizeMenu(Entry& entry)
+{
+    entry.resizeMenu = new QMenu(tr("Resize"), entry.dockWidget.data());
+    const std::array stretches{
+        std::pair{ToolWindowStretch::Left, tr("Stretch to Left")},
+        std::pair{ToolWindowStretch::Right, tr("Stretch to Right")},
+        std::pair{ToolWindowStretch::Top, tr("Stretch to Top")},
+        std::pair{ToolWindowStretch::Bottom, tr("Stretch to Bottom")},
+    };
+    for (const auto& stretch : stretches) {
+        const auto direction = stretch.first;
+        auto* action         = entry.resizeMenu->addAction(stretch.second);
+        // The shortcut is only shown: the Window menu's command has it.
+        action->setShortcutContext(Qt::WidgetShortcut);
+        connect(action, &QAction::triggered, this,
+                [this, id = entry.id, direction] {
+                    stretchToolWindow(id, direction);
+                });
+    }
+}
+
+void DockingToolWindowView::fillResizeMenu(const Entry& entry) const
+{
+    const auto actions = entry.resizeMenu->actions();
+    for (std::size_t i = 0; i < m_stretchActions.size(); ++i) {
+        const auto index = static_cast<qsizetype>(i);
+        if (index >= actions.size()) { return; }
+        const auto& command = m_stretchActions.at(i);
+        actions.at(index)->setShortcut(command != nullptr ? command->shortcut()
+                                                          : QKeySequence{});
+    }
+}
+
+void DockingToolWindowView::setStretchAction(ToolWindowStretch direction,
+                                             QAction* action)
+{
+    m_stretchActions.at(static_cast<std::size_t>(direction)) = action;
 }
 
 void DockingToolWindowView::fillMoveToMenu(const Entry& entry)
@@ -556,6 +673,9 @@ void DockingToolWindowView::removeToolWindow(const HierarchicalId& id)
 {
     const auto it = m_entries.find(id.name());
     if (it == m_entries.end()) { return; }
+    if (m_maximized.has_value() && m_maximized->name == id.name()) {
+        m_maximized.reset();
+    }
 
     if (auto* dockWidget = it->second.dockWidget.data();
         dockWidget != nullptr) {
@@ -605,6 +725,7 @@ void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
     auto* toolWindow = entry(id);
     if (toolWindow == nullptr || toolWindow->dockWidget == nullptr) { return; }
 
+    if (toolWindow->place != place) { restoreMaximized(id.name()); }
     forgetSizeIfTurned(*toolWindow, place);
     takeSizeToShow(*toolWindow, place);
     if (toolWindow->place != place) { placeAndWatch(*toolWindow, place); }
@@ -639,6 +760,7 @@ void DockingToolWindowView::hideToolWindow(const HierarchicalId& id)
 {
     if (auto* toolWindow = entry(id);
         toolWindow != nullptr && toolWindow->dockWidget != nullptr) {
+        restoreMaximized(id.name());
         if (const auto size = shownSize(*toolWindow); size.has_value()) {
             toolWindow->lastSize = size;
             if (const auto& place = toolWindow->place; place.has_value()) {
@@ -683,6 +805,9 @@ std::optional<int> DockingToolWindowView::toolWindowSize(
     if (toolWindow == nullptr) { return {}; }
     // A size not applied yet is the one the user will see.
     if (toolWindow->pendingSize.has_value()) { return toolWindow->pendingSize; }
+    if (m_maximized.has_value() && m_maximized->name == id.name()) {
+        return m_maximized->size;
+    }
     if (const auto size = shownSize(*toolWindow); size.has_value()) {
         return size;
     }
@@ -736,6 +861,9 @@ void DockingToolWindowView::setAppearance(
         appearance.sideBySideLeft != m_appearance.sideBySideLeft ||
         appearance.sideBySideRight != m_appearance.sideBySideRight ||
         appearance.widescreen != m_appearance.widescreen;
+    if (relayout && m_maximized.has_value()) {
+        restoreMaximized(m_maximized->name);
+    }
     m_appearance = appearance;
     m_dragController->setAppearance(appearance);
 
@@ -970,6 +1098,83 @@ void DockingToolWindowView::applyPendingSize(Entry& entry)
         splitter->setSizes(sizes);
         entry.pendingSize.reset();
         return;
+    }
+}
+
+DockingToolWindowView::Entry* DockingToolWindowView::shownEntry(
+    const HierarchicalId& id)
+{
+    auto* toolWindow = entry(id);
+    if (toolWindow == nullptr || !toolWindow->place.has_value() ||
+        toolWindow->dockWidget == nullptr ||
+        !toolWindow->dockWidget->isVisible()) {
+        return nullptr;
+    }
+    return toolWindow;
+}
+
+void DockingToolWindowView::stretchToolWindow(const HierarchicalId& id,
+                                              ToolWindowStretch direction)
+{
+    auto* toolWindow = shownEntry(id);
+    if (toolWindow == nullptr || !toolWindow->place.has_value()) { return; }
+    const auto anchor      = toolWindow->place->anchor;
+    const auto orientation = stretchOrientation(direction);
+    const auto [splitter, index] =
+        stretchSplitter(toolWindow->dockWidget->dockAreaWidget(), orientation,
+                        orientation == sizeOrientation(anchor));
+    if (splitter == nullptr) { return; }
+
+    const int other          = neighbourIndex(anchor, index, splitter->count());
+    const bool towardsHigher = direction == ToolWindowStretch::Right ||
+                               direction == ToolWindowStretch::Bottom;
+    const auto sizes = stretchedSizes(*splitter, index, other, towardsHigher);
+    if (!sizes.has_value()) { return; }
+    // The user's size wins over one still waiting to be applied.
+    toolWindow->pendingSize.reset();
+    splitter->setSizes(*sizes);
+}
+
+void DockingToolWindowView::toggleMaximized(const HierarchicalId& id)
+{
+    if (m_maximized.has_value()) {
+        const bool same = m_maximized->name == id.name();
+        restoreMaximized(m_maximized->name);
+        if (same) { return; }
+    }
+    auto* toolWindow = shownEntry(id);
+    if (toolWindow == nullptr) { return; }
+
+    Maximized maximized{.name  = id.name(),
+                        .sizes = {},
+                        .size  = shownSize(*toolWindow)};
+    // In every splitter up to the dock manager, the part holding the Tool
+    // Window takes all the space; the others shrink to their minimum.
+    QWidget* child = toolWindow->dockWidget->dockAreaWidget();
+    while (child != nullptr) {
+        auto* splitter = qobject_cast<QSplitter*>(child->parentWidget());
+        if (splitter == nullptr) { break; }
+        const int index = splitter->indexOf(child);
+        if (index < 0) { break; }
+        maximized.sizes.emplace_back(splitter, splitter->sizes());
+        splitter->setSizes(sizesMaximizing(*splitter, index));
+        child = splitter;
+    }
+    toolWindow->pendingSize.reset();
+    m_maximized = std::move(maximized);
+}
+
+void DockingToolWindowView::restoreMaximized(const std::string& name)
+{
+    if (!m_maximized.has_value() || m_maximized->name != name) { return; }
+    const auto maximized = std::move(*m_maximized);
+    m_maximized.reset();
+    // The outer splitters first, as they decide how much the inner get.
+    for (const auto& [splitter, sizes] :
+         std::ranges::reverse_view(maximized.sizes)) {
+        if (splitter != nullptr && splitter->count() == sizes.size()) {
+            splitter->setSizes(sizes);
+        }
     }
 }
 
