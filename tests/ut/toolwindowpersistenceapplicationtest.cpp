@@ -8,15 +8,18 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <QCoreApplication>
 #include <QDockWidget>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMouseEvent>
+#include <QPoint>
 #include <QSettings>
 #include <QSplitterHandle>
 #include <QString>
 #include <QTest>
 #include <QVariant>
+#include <QWidget>
 
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
@@ -227,12 +230,48 @@ namespace
         return records.empty() ? 0 : records.back().sequence;
     }
 
+    // The visible title bar of the Tool Window @p id, which a user drags.
+    QWidget* titleBar(const QWidget& window, const HierarchicalId& id)
+    {
+        const auto name =
+            QString("aide_toolWindowTitleBar/%1").arg(id.name().c_str());
+        for (auto* widget : window.findChildren<QWidget*>(name)) {
+            if (widget->isVisible()) { return widget; }
+        }
+        return nullptr;
+    }
+
+    // Drags the title bar of @p id with the left mouse button and drops it
+    // near the bottom edge, in the left half: Bottom/Primary.
+    void dragToBottomPrimary(const QWidget& window, const HierarchicalId& id)
+    {
+        constexpr int edgeDistance{10};
+        constexpr int leftQuarter{4};
+        auto* const title = titleBar(window, id);
+        REQUIRE(title != nullptr);
+        auto* const area = window.findChild<QWidget*>("aide_dockManager");
+        REQUIRE(area != nullptr);
+        const auto end = title->mapFrom(
+            area,
+            QPoint{area->width() / leftQuarter, area->height() - edgeDistance});
+
+        QTest::mousePress(title, Qt::LeftButton, {}, title->rect().center());
+        QTest::mouseMove(title, end);
+        QTest::mouseRelease(title, Qt::LeftButton, {}, end);
+        QCoreApplication::processEvents();
+    }
+
     // The content sits inside the dock widget's frame, so allow a few pixels.
     constexpr int FRAME_TOLERANCE{8};
 
     bool hasWidth(const QWidget& widget, int width)
     {
         return std::abs(widget.width() - width) <= FRAME_TOLERANCE;
+    }
+
+    bool hasHeight(const QWidget& widget, int height)
+    {
+        return std::abs(widget.height() - height) <= FRAME_TOLERANCE;
     }
 } // namespace
 
@@ -305,6 +344,51 @@ TEST_CASE("A Tool Window's size survives a restart", "[Application]")
         content);
 
     REQUIRE(QTest::qWaitFor([&] { return content->width() == resizedWidth; }));
+}
+
+TEST_CASE("A Tool Window dragged to another place keeps it after a restart",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    constexpr int windowWidth{1000};
+    constexpr int windowHeight{800};
+    constexpr int initialWidth{200};
+    const StoredSettingsGuard guard;
+    int movedHeight{0};
+    {
+        const Run first;
+        first.mainWindow().resize(windowWidth, windowHeight);
+        first.showMainWindow();
+        auto* const content = new QLabel("project");
+        first.manager().registerToolWindow(
+            project().setInitiallyVisible(true).setInitialSize(initialWidth),
+            content);
+        REQUIRE(
+            QTest::qWaitFor([&] { return hasWidth(*content, initialWidth); }));
+
+        dragToBottomPrimary(first.mainWindow(), PROJECT);
+
+        REQUIRE(first.manager().anchor(PROJECT) == ToolWindowAnchor::Bottom);
+        QCoreApplication::processEvents();
+        movedHeight = content->height();
+        first.exit();
+    }
+
+    const Run second;
+    second.showMainWindow();
+    auto* const content = new QLabel("project");
+    // The defaults still say Left with a width.
+    second.manager().registerToolWindow(
+        project().setInitiallyVisible(true).setInitialSize(initialWidth),
+        content);
+
+    REQUIRE(second.manager().anchor(PROJECT) == ToolWindowAnchor::Bottom);
+    REQUIRE(second.manager().split(PROJECT) == ToolWindowSplit::Primary);
+    REQUIRE(second.manager().isVisible(PROJECT));
+    // The height it had at Bottom, not the width it had at Left.
+    REQUIRE(QTest::qWaitFor([&] { return hasHeight(*content, movedHeight); }));
 }
 
 TEST_CASE("Unusable stored data starts with the Default arrangement",
