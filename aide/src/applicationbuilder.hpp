@@ -56,6 +56,8 @@ namespace aide
         bool enableNotificationsToolWindow(
             const BuiltInToolWindowOptions& options);
 
+        bool enableLogToolWindow(const BuiltInToolWindowOptions& options);
+
         static LoggerPtr setupLogger(const std::string& loggerName);
 
     private:

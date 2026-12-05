@@ -42,6 +42,9 @@ target_sources(
     mainwindow.cpp
     mainwindowcontroller.cpp
     notificationballoonhost.cpp
+    logrecordmodel.cpp
+    logtoolwindow.cpp
+    logview.cpp
     notificationstoolwindow.cpp
     thirdpartylicensesdialog.cpp
     settings/appearancepage.cpp
