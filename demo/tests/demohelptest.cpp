@@ -87,6 +87,17 @@ TEST_CASE("Demo declares its own and the built-in Help Topics",
     REQUIRE(contains(topics, "notifications"));
 }
 
+TEST_CASE("Demo gives the Project Tool Window its own Help Topic",
+          "[Application][Help]")
+{
+    if (!toolWindowsBuilt()) {
+        SKIP("aIDE is built without the Tool Windows component");
+    }
+    const DemoApplication demo;
+
+    REQUIRE(contains(demo.app.declaredHelpTopics(), "demo-project"));
+}
+
 TEST_CASE("Demo shows the Notifications Tool Window on the right, hidden",
           "[Application][Help]")
 {
