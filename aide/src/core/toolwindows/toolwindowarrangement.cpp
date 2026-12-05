@@ -23,6 +23,8 @@ namespace
     constexpr auto SPLIT_KEY{"split"};
     constexpr auto VISIBLE_KEY{"visible"};
     constexpr auto SIZE_KEY{"size"};
+    // Added after version 1 without a version change: missing means false.
+    constexpr auto REMOVED_FROM_BAR_KEY{"removedFromBar"};
 
     constexpr std::array<std::pair<ToolWindowAnchor, const char*>, 3> ANCHORS{{
         {ToolWindowAnchor::Left, "left"},
@@ -68,11 +70,17 @@ namespace
         ToolWindowModel::State state{
             .place   = ToolWindowPlace{.anchor = *anchor, .split = *split},
             .visible = visible.toBool(),
-            .size    = std::nullopt};
+            .size    = std::nullopt,
+            .removedFromBar = false};
         if (const auto size = object.value(SIZE_KEY); !size.isUndefined()) {
             const int pixels = size.toInt(-1);
             if (!size.isDouble() || pixels <= 0) { return {}; }
             state.size = pixels;
+        }
+        if (const auto removed = object.value(REMOVED_FROM_BAR_KEY);
+            !removed.isUndefined()) {
+            if (!removed.isBool()) { return {}; }
+            state.removedFromBar = removed.toBool();
         }
         return state;
     }
@@ -88,6 +96,7 @@ QByteArray ToolWindowArrangement::toJson() const
             {VISIBLE_KEY, state.visible},
         };
         if (state.size.has_value()) { entry.insert(SIZE_KEY, *state.size); }
+        if (state.removedFromBar) { entry.insert(REMOVED_FROM_BAR_KEY, true); }
         entries.insert(QString::fromStdString(id), entry);
     }
     const QJsonObject root{{VERSION_KEY, VERSION}, {TOOL_WINDOWS_KEY, entries}};
