@@ -7,6 +7,8 @@
 #include <aide/menucontainerinterface.hpp>
 #include <aide/toolwindowdescriptor.hpp>
 
+#include "toolwindowappearance.hpp"
+
 class QAction;
 class QWidget;
 
@@ -151,6 +153,12 @@ namespace aide::core
          */
         [[nodiscard]] virtual std::optional<int> toolWindowSize(
             const HierarchicalId& id) const = 0;
+
+        /**
+         * @brief Applies the look of the Tool Window Bars and the layout of
+         * the six places, also to the Tool Windows shown right now.
+         */
+        virtual void setAppearance(const ToolWindowAppearance& appearance) = 0;
     };
 } // namespace aide::core
 
