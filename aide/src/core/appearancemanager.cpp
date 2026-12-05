@@ -129,16 +129,18 @@ AppearanceManager::AppearanceManager(
 {
     qInitResources_icon_themes();
 
-    m_themes.push_back(
-        {SYSTEM_THEME_NAME, QPalette{}, "", {BUILTIN_ICON_SEARCH_PATH}});
-    m_themes.push_back({LIGHT_THEME_NAME,
-                        lightPalette(),
-                        DARK_ICON_THEME,
-                        {BUILTIN_ICON_SEARCH_PATH}});
-    m_themes.push_back({DARK_THEME_NAME,
-                        darkPalette(),
-                        LIGHT_ICON_THEME,
-                        {BUILTIN_ICON_SEARCH_PATH}});
+    m_themes.push_back({.name            = SYSTEM_THEME_NAME,
+                        .palette         = QPalette{},
+                        .iconThemeName   = "",
+                        .iconSearchPaths = {BUILTIN_ICON_SEARCH_PATH}});
+    m_themes.push_back({.name            = LIGHT_THEME_NAME,
+                        .palette         = lightPalette(),
+                        .iconThemeName   = DARK_ICON_THEME,
+                        .iconSearchPaths = {BUILTIN_ICON_SEARCH_PATH}});
+    m_themes.push_back({.name            = DARK_THEME_NAME,
+                        .palette         = darkPalette(),
+                        .iconThemeName   = LIGHT_ICON_THEME,
+                        .iconSearchPaths = {BUILTIN_ICON_SEARCH_PATH}});
 
     restoreFromSettings();
 }
