@@ -36,6 +36,8 @@ ctest --preset test-client-unix-static-debug
 
 Build output: `build/<preset-name>/`.
 
+Tool Windows build component: `AIDE_ENABLE_TOOL_WINDOWS` (default `OFF`; `ON` in the Unix `dev`/`ci-*` presets via the hidden `tool-windows` preset). `conan_provider.cmake` then exports `conan/recipes/qt-advanced-docking-system` (ADS built against the system Qt; Linux needs Qt private GUI headers and libxcb headers) and sets the `tool_windows` option of `conanfile.py`. ADS code lives only in `aide/src/gui/toolwindows/` (ADR 0003).
+
 ### Run a single test
 
 Catch2 3.x, binaries in `bin/` inside the build dir: `ut.aide` for most tests, `ut.aide.application` for `[Application]` tests (each constructs its own `aide::Application`):
