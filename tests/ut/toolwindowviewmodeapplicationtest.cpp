@@ -25,9 +25,7 @@
 #include <aide/toolwindowmanagerinterface.hpp>
 
 using aide::HierarchicalId;
-using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
-using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
 using ViewMode = aide::ToolWindowViewMode;
 using Feature  = aide::ApplicationConfig::Feature;
@@ -269,7 +267,7 @@ namespace
     }
 } // namespace
 
-TEST_CASE("Active Tool Window offers View Mode between Jump and Move To",
+TEST_CASE("Active Tool Window offers View Mode between Maximize and Move To",
           "[Application]")
 {
 #ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
@@ -283,7 +281,7 @@ TEST_CASE("Active Tool Window offers View Mode between Jump and Move To",
 
     const auto texts = entries(*active);
     REQUIRE(texts.indexOf("View Mode") ==
-            texts.indexOf("Jump to Last Tool Window") + 1);
+            texts.indexOf("Maximize Tool Window") + 1);
     REQUIRE(texts.indexOf("Move To") == texts.indexOf("View Mode") + 1);
     REQUIRE(entries(*viewMode) ==
             QStringList{"Dock Pinned", "Dock Unpinned", "Float", "Window"});
