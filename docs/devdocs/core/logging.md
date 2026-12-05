@@ -155,6 +155,8 @@ for (const auto& record : sink.records()) { myLogView->append(record); }
 
 The string-based `connect` keeps this working in shared Windows builds; see `CODING_STANDARDS.md`. Because the signal is queued, a record can be in the `records()` snapshot while its signal is still on the way. Have `append()` skip any record whose `sequence` is not greater than the last one it showed, so such a record is shown once.
 
+For a ready-made view of these records, enable the built-in Log Tool Window with `app.enableLogToolWindow()`; see [Tool Windows](../ui/tool-windows.md#log).
+
 ### Your own sink
 
 To capture a logger that aIDE doesn't create, attach a sink of your own. `spdlogSink()` can be attached to any number of spdlog loggers, and outlives the `QtLogSink` safely: once the `QtLogSink` is destroyed, records are no longer delivered.
