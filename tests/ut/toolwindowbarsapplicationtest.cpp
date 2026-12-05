@@ -81,10 +81,12 @@ namespace
 
         [[nodiscard]] QAction* activateAction(const char* name) const
         {
-            const auto action = app.actionRegistry()->action(
-                CONSTANTS().WINDOW_TOOL_WINDOWS.addLevel(name));
-            REQUIRE(action.has_value());
-            return *action;
+            auto* const action =
+                app.actionRegistry()
+                    ->action(CONSTANTS().WINDOW_TOOL_WINDOWS.addLevel(name))
+                    .value_or(nullptr);
+            REQUIRE(action != nullptr);
+            return action;
         }
 
         int numberOfArgs{1};
