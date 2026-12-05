@@ -458,6 +458,20 @@
         <source>Hide (%1)</source>
         <translation>Ausblenden (%1)</translation>
     </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>Weitere Werkzeugfenster</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>Keine ausgeblendeten Werkzeugfenster</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
     <message>
         <source>Options</source>
         <translation>Optionen</translation>
@@ -471,24 +485,16 @@
         <translation>Verschieben nach</translation>
     </message>
     <message>
+        <source>Resize</source>
+        <translation>Größe ändern</translation>
+    </message>
+    <message>
         <source>Remove from Sidebar</source>
         <translation>Aus der Seitenleiste entfernen</translation>
     </message>
     <message>
-        <source>More Tool Windows</source>
-        <translation>Weitere Werkzeugfenster</translation>
-    </message>
-    <message>
-        <source>No hidden tool windows</source>
-        <translation>Keine ausgeblendeten Werkzeugfenster</translation>
-    </message>
-    <message>
         <source>Help</source>
         <translation>Hilfe</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>Größe ändern</translation>
     </message>
 </context>
 <context>

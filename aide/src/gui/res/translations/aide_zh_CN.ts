@@ -419,6 +419,20 @@
         <source>Hide (%1)</source>
         <translation>隐藏 (%1)</translation>
     </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation>更多工具窗口</translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation>没有隐藏的工具窗口</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
     <message>
         <source>Options</source>
         <translation>选项</translation>
@@ -432,24 +446,16 @@
         <translation>移动到</translation>
     </message>
     <message>
+        <source>Resize</source>
+        <translation>调整大小</translation>
+    </message>
+    <message>
         <source>Remove from Sidebar</source>
         <translation>从侧边栏移除</translation>
     </message>
     <message>
-        <source>More Tool Windows</source>
-        <translation>更多工具窗口</translation>
-    </message>
-    <message>
-        <source>No hidden tool windows</source>
-        <translation>没有隐藏的工具窗口</translation>
-    </message>
-    <message>
         <source>Help</source>
         <translation>帮助</translation>
-    </message>
-    <message>
-        <source>Resize</source>
-        <translation>调整大小</translation>
     </message>
 </context>
 <context>

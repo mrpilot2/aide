@@ -419,6 +419,20 @@
         <source>Hide (%1)</source>
         <translation></translation>
     </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowBarButtons</name>
+    <message>
+        <source>More Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No hidden tool windows</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowOptionsMenu</name>
     <message>
         <source>Options</source>
         <translation></translation>
@@ -432,23 +446,15 @@
         <translation></translation>
     </message>
     <message>
+        <source>Resize</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Remove from Sidebar</source>
         <translation></translation>
     </message>
     <message>
-        <source>More Tool Windows</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>No hidden tool windows</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Help</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Resize</source>
         <translation></translation>
     </message>
 </context>
