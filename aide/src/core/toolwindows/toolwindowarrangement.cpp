@@ -27,6 +27,9 @@ namespace
     constexpr auto SIZE_KEY{"size"};
     // Added after version 1 without a version change: missing means false.
     constexpr auto REMOVED_FROM_BAR_KEY{"removedFromBar"};
+    // Added after version 1 without a version change: missing means Dock
+    // Pinned.
+    constexpr auto VIEW_MODE_KEY{"viewMode"};
 
     constexpr std::array<std::pair<ToolWindowAnchor, const char*>, 3> ANCHORS{{
         {ToolWindowAnchor::Left, "left"},
@@ -37,6 +40,13 @@ namespace
         {ToolWindowSplit::Primary, "primary"},
         {ToolWindowSplit::Secondary, "secondary"},
     }};
+    constexpr std::array<std::pair<ToolWindowViewMode, const char*>, 4>
+        VIEW_MODES{{
+            {ToolWindowViewMode::DockPinned, "dockPinned"},
+            {ToolWindowViewMode::DockUnpinned, "dockUnpinned"},
+            {ToolWindowViewMode::Float, "float"},
+            {ToolWindowViewMode::Window, "window"},
+        }};
 
     template <typename Enum, std::size_t N>
     QString nameOf(const std::array<std::pair<Enum, const char*>, N>& names,
@@ -85,6 +95,12 @@ namespace
             if (!removed.isBool()) { return {}; }
             state.removedFromBar = removed.toBool();
         }
+        if (const auto mode = object.value(VIEW_MODE_KEY);
+            !mode.isUndefined()) {
+            const auto viewMode = valueOf(VIEW_MODES, mode);
+            if (!viewMode) { return {}; }
+            state.viewMode = *viewMode;
+        }
         return state;
     }
 } // namespace
@@ -105,6 +121,9 @@ QJsonObject ToolWindowArrangement::toJsonObject() const
         };
         if (state.size.has_value()) { entry.insert(SIZE_KEY, *state.size); }
         if (state.removedFromBar) { entry.insert(REMOVED_FROM_BAR_KEY, true); }
+        if (state.viewMode != ToolWindowViewMode::DockPinned) {
+            entry.insert(VIEW_MODE_KEY, nameOf(VIEW_MODES, state.viewMode));
+        }
         entries.insert(QString::fromStdString(id), entry);
     }
     return QJsonObject{{VERSION_KEY, VERSION}, {TOOL_WINDOWS_KEY, entries}};
