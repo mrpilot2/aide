@@ -1,6 +1,7 @@
 #include <memory>
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <aide/applicationconfig.hpp>
 
@@ -145,6 +146,59 @@ TEST_CASE("An application config")
         REQUIRE(original.urlLauncher() == launcher);
         REQUIRE(copy.urlLauncher() == nullptr);
     }
+}
+
+// AIDE_TEST_TOOL_WINDOWS_BUILT mirrors the AIDE_ENABLE_TOOL_WINDOWS build
+// component switch (tests/ut/CMakeLists.txt).
+#ifdef AIDE_TEST_TOOL_WINDOWS_BUILT
+constexpr bool toolWindowsComponentBuilt{true};
+#else
+constexpr bool toolWindowsComponentBuilt{false};
+#endif
+
+TEST_CASE("An application config's Tool Windows feature")
+{
+    SECTION("defaults to disabled")
+    {
+        const ApplicationConfig config;
+
+        REQUIRE_FALSE(config.isEnabled(Feature::ToolWindows));
+    }
+
+    SECTION("is available exactly when the build component is built")
+    {
+        REQUIRE(ApplicationConfig::isAvailable(Feature::ToolWindows) ==
+                toolWindowsComponentBuilt);
+    }
+
+    SECTION("can be enabled only when the build component is built")
+    {
+        ApplicationConfig config;
+
+        config.setEnabled(Feature::ToolWindows, true);
+
+        REQUIRE(config.isEnabled(Feature::ToolWindows) ==
+                toolWindowsComponentBuilt);
+    }
+
+    SECTION("can be disabled again")
+    {
+        ApplicationConfig config;
+
+        config.setEnabled(Feature::ToolWindows, true);
+        config.setEnabled(Feature::ToolWindows, false);
+
+        REQUIRE_FALSE(config.isEnabled(Feature::ToolWindows));
+    }
+}
+
+TEST_CASE("An application config's features are always available")
+{
+    const auto feature = GENERATE(Feature::ViewFullscreenAction,
+                                  Feature::ShowLogInFileManagerAction,
+                                  Feature::ReportBugAction, Feature::Help);
+
+    REQUIRE(ApplicationConfig::isAvailable(feature));
 }
 
 TEST_CASE("An application config's help settings")

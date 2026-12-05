@@ -40,6 +40,7 @@ class QWidget;
 
 namespace aide::gui
 {
+    class CentralArea;
     class TranslatorInterface;
 
     class MainWindow
@@ -103,6 +104,10 @@ namespace aide::gui
     protected:
         void changeEvent(QEvent* event) override;
 
+        void setCentralContent(QWidget* widget) override;
+        [[nodiscard]] QWidget* centralContent() const override;
+        QWidget* takeCentralContent() override;
+
     private:
         void closeEvent(QCloseEvent* event) override;
 
@@ -135,6 +140,7 @@ namespace aide::gui
 
         std::shared_ptr<TranslatorInterface> m_translator;
         std::unique_ptr<Ui::MainWindow> m_ui;
+        std::unique_ptr<CentralArea> m_centralArea;
         QAction* m_actionSettings{nullptr};
         QAction* m_actionQuit{nullptr};
         QAction* m_actionFullScreen{nullptr};

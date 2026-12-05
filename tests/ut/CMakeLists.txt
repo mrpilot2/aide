@@ -245,7 +245,10 @@ endif()
 
 add_executable(ut.aide.application)
 
-target_sources(ut.aide.application PRIVATE applicationtest.cpp)
+target_sources(
+  ut.aide.application
+  PRIVATE applicationtest.cpp toolwindowsapplicationtest.cpp
+)
 
 target_link_libraries(
   ut.aide.application
@@ -291,6 +294,16 @@ if(MSVC AND BUILD_SHARED_LIBS)
   target_compile_definitions(
     ut.aide.application
     PRIVATE BUILD_SHARED_LIBS_ON_MSVC
+  )
+endif()
+
+# Lets tests tell whether the Tool Windows build component is built, from the
+# same switch the library uses (set by AideConfig.cmake for an installed aIDE).
+if(AIDE_ENABLE_TOOL_WINDOWS)
+  target_compile_definitions(ut.aide PRIVATE AIDE_TEST_TOOL_WINDOWS_BUILT)
+  target_compile_definitions(
+    ut.aide.application
+    PRIVATE AIDE_TEST_TOOL_WINDOWS_BUILT
   )
 endif()
 
