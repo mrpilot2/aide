@@ -11,6 +11,11 @@
 
 class QString;
 
+namespace aide
+{
+    class QtLogSink;
+} // namespace aide
+
 namespace aide::core
 {
     class LoggerFactory
@@ -23,6 +28,12 @@ namespace aide::core
         // Returns the resolved, absolute log file path currently in use, or
         // an absent value if no writable location could be resolved.
         static std::optional<std::string> logFilePath();
+
+        // The process-wide QtLogSink attached to every logger this factory
+        // creates, aIDE's application logger included, so it holds records
+        // from startup on. It lives in the thread that first calls this or
+        // creates a logger (the GUI thread in an aIDE application).
+        static QtLogSink& logSink();
 
     private:
         static LoggerPtr setupLogger(const std::string& loggerName);
