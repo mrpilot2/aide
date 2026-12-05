@@ -3,9 +3,12 @@
 The workspace is the main window of the demo application. In the middle is
 a short description of the demo. Around it are tool windows:
 
-- on the left, the **Project** tool window with an example file tree;
+- on the left, the **Project** tool window with an example file tree (see
+  **Project Tool Window**);
 - on the right, the **Notifications** tool window, which lists the
-  notifications the application has shown. It is hidden at first.
+  notifications the application has shown. It is hidden at first;
+- at the bottom, the **Log** tool window, which shows the application's log
+  as it is written.
 
 ## Show or hide the Notifications tool window
 
