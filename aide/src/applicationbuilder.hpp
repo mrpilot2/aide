@@ -11,6 +11,7 @@
 #include "aidesettingsprovider.hpp"
 #include "applicationclose.hpp"
 #include "core/showhelpusecase.hpp"
+#include "core/toolwindows/toolwindowmanager.hpp"
 #include "gui/mainwindow.hpp"
 #include "gui/mainwindowcontroller.hpp"
 #include "gui/notificationballoonhost.hpp"
@@ -47,6 +48,8 @@ namespace aide
 
         [[nodiscard]] const aide::core::ShowHelpUseCase& showHelpUseCase()
             const;
+
+        [[nodiscard]] aide::ToolWindowManagerInterface& toolWindowManager();
 
         static LoggerPtr setupLogger(const std::string& loggerName);
 
@@ -89,6 +92,8 @@ namespace aide
         aide::gui::SettingsDialogControllerPtr m_settingsDialogController;
 
         aide::gui::MainWindowControllerPtr m_mainController;
+
+        aide::core::ToolWindowManager m_toolWindowManager;
 
         std::unique_ptr<aide::gui::KeymapPageWidget> m_keyMapPageWidget;
 

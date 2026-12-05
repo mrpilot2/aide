@@ -15,6 +15,7 @@
 #include <aide/mainwindowinterface.hpp>
 #include <aide/notificationmanagerinterface.hpp>
 #include <aide/settings/settingspageregistry.hpp>
+#include <aide/toolwindowmanagerinterface.hpp>
 
 namespace aide
 {
@@ -72,6 +73,13 @@ namespace aide
         [[nodiscard]] AppearanceManager& appearanceManager() const;
 
         [[nodiscard]] const ApplicationConfig& config() const;
+
+        /**
+         * @brief The Tool Window Manager, through which Tool Windows are
+         * registered. Refuses every registration unless
+         * ApplicationConfig::Feature::ToolWindows is on.
+         */
+        [[nodiscard]] ToolWindowManagerInterface& toolWindowManager() const;
 
         /**
          * @brief Opens the Help Page of a Help Topic in the browser.
