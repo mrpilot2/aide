@@ -117,6 +117,11 @@ namespace aide
         [[nodiscard]] virtual std::optional<ToolWindowSplit> split(
             const HierarchicalId& id) const = 0;
 
+        /// The place of Tool Window @p id: its Anchor and Split together.
+        /// Empty when @p id is not registered.
+        [[nodiscard]] virtual std::optional<ToolWindowPlace> place(
+            const HierarchicalId& id) const = 0;
+
         /**
          * @brief Whether the user removed Tool Window @p id from its Tool
          * Window Bar ("Remove from Sidebar" in its options menu).
@@ -157,6 +162,10 @@ namespace aide
          */
         virtual void moveTo(const HierarchicalId& id, ToolWindowAnchor anchor,
                             ToolWindowSplit split) = 0;
+
+        /// Moves a Tool Window to @p place; see the overload above.
+        virtual void moveTo(const HierarchicalId& id,
+                            ToolWindowPlace place) = 0;
 
         /**
          * @brief Adds @p action as a button to the title bar of Tool Window

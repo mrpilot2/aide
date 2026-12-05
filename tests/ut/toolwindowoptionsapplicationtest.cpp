@@ -349,6 +349,26 @@ TEST_CASE("moveTo() moves a hidden Tool Window without showing it",
     REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
 }
 
+TEST_CASE("place() and moveTo() take a Tool Window's place as one value",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const HelpToolWindowApplication fixture;
+    fixture.manager().registerToolWindow(project(), new QLabel("project"));
+    const aide::ToolWindowPlace rightBottom{
+        .anchor = ToolWindowAnchor::Right,
+        .split  = ToolWindowSplit::Secondary};
+    REQUIRE(fixture.manager().place(PROJECT) ==
+            aide::ToolWindowPlace{.anchor = ToolWindowAnchor::Left,
+                                  .split  = ToolWindowSplit::Primary});
+
+    fixture.manager().moveTo(PROJECT, rightBottom);
+
+    REQUIRE(fixture.manager().place(PROJECT) == rightBottom);
+    REQUIRE(fixture.manager().anchor(PROJECT) == ToolWindowAnchor::Right);
+    REQUIRE_FALSE(fixture.manager().place(HierarchicalId("Unknown")));
+}
+
 TEST_CASE("Moving a hidden Tool Window moves its Tool Window Bar button",
           "[Application]")
 {

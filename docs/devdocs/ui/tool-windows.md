@@ -25,7 +25,7 @@ With the feature off, `app.toolWindowManager()` still exists, but it refuses eve
 
 ## Anchors and Splits
 
-Every Tool Window lives at one of six places: an **Anchor** (`ToolWindowAnchor::Left`, `Right` or `Bottom`) combined with a **Split** (`ToolWindowSplit::Primary` or `Secondary`).
+Every Tool Window lives at one of six places: an **Anchor** (`ToolWindowAnchor::Left`, `Right` or `Bottom`) combined with a **Split** (`ToolWindowSplit::Primary` or `Secondary`). `aide::ToolWindowPlace` holds both as one value.
 
 | Anchor | Primary | Secondary |
 |---|---|---|
@@ -122,7 +122,7 @@ options->menu()->addAction(tr("Collapse All"), projectTree,
 
 ### Moving from code
 
-`moveTo(id, anchor, split)` moves a Tool Window like a drop or Move To does, except that it doesn't move the keyboard focus. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits `toolWindowMoved(aide::HierarchicalId)`, whether the user or your code moved it.
+`moveTo(id, anchor, split)`, or `moveTo(id, place)` with a `ToolWindowPlace`, moves a Tool Window like a drop or Move To does, except that it doesn't move the keyboard focus. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits `toolWindowMoved(aide::HierarchicalId)`, whether the user or your code moved it.
 
 ### View Modes
 
@@ -200,7 +200,7 @@ The hide button's tooltip in every title bar shows the shortcut of Hide Active T
 | `isRegistered(id)`, `toolWindows()` | registration state, the IDs in registration order |
 | `isVisible(id)` | whether it is shown |
 | `activeToolWindow()` | the **Active Tool Window**: the visible Tool Window that has the keyboard focus or last had it; empty after it was hidden |
-| `anchor(id)`, `split(id)` | its current place |
+| `place(id)`, or `anchor(id)` and `split(id)` | its current place |
 | `viewMode(id)` | its View Mode |
 | `isRemovedFromBar(id)` | whether the user removed it from its Tool Window Bar |
 
