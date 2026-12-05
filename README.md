@@ -237,7 +237,7 @@ The following CMake options are available (most are set automatically by presets
 | `AIDE_ENABLE_CACHE`               | `OFF` (client) / `ON` (dev) | Enable ccache                     |
 | `AIDE_ENABLE_IPO`                 | `OFF`                       | Enable link-time optimization     |
 | `AIDE_WARNINGS_AS_ERRORS`         | `OFF` (client) / `ON` (dev) | Treat warnings as errors          |
-| `AIDE_ENABLE_TOOL_WINDOWS`        | `OFF` (client) / `ON` (dev, Unix CI) | Build the Tool Windows component (Qt-Advanced-Docking-System) |
+| `AIDE_ENABLE_TOOL_WINDOWS`        | `OFF` (`ON` in all presets)         | Build the Tool Windows component (Qt-Advanced-Docking-System) |
 | `AIDE_ALLOW_STATIC_ADS`           | `OFF`                       | Allow a static Qt-Advanced-Docking-System |
 
 ---
