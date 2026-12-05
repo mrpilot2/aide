@@ -318,6 +318,17 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::DockingToolWindowView</name>
+    <message>
+        <source>Hide</source>
+        <translation>Ausblenden</translation>
+    </message>
+    <message>
+        <source>Hide (%1)</source>
+        <translation>Ausblenden (%1)</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::MainWindow</name>
     <message>
         <source>Quit</source>

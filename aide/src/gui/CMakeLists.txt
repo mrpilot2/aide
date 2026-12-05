@@ -90,7 +90,12 @@ target_link_libraries(
 
 # Tool Windows build component: the only code that talks to ADS (ADR 0003).
 if(AIDE_ENABLE_TOOL_WINDOWS)
-  target_sources(AideGui PRIVATE toolwindows/dockingcentralarea.cpp)
+  target_sources(
+    AideGui
+    PRIVATE
+      toolwindows/dockingcentralarea.cpp
+      toolwindows/dockingtoolwindowview.cpp
+  )
   target_compile_definitions(AideGui PRIVATE AIDE_HAS_TOOL_WINDOWS)
   target_link_libraries(AideGui PRIVATE ads::qtadvanceddocking-qt6)
   if(TARGET aide_ads_runtime)

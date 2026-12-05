@@ -247,7 +247,10 @@ add_executable(ut.aide.application)
 
 target_sources(
   ut.aide.application
-  PRIVATE applicationtest.cpp toolwindowsapplicationtest.cpp
+  PRIVATE
+    applicationtest.cpp
+    toolwindowmanagerapplicationtest.cpp
+    toolwindowsapplicationtest.cpp
 )
 
 target_link_libraries(

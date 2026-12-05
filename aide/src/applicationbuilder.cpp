@@ -46,6 +46,8 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     , m_mainController(std::make_shared<MainWindowController>(
           m_mainWindow, m_applicationClose, m_mainWindowGeometryAndState,
           m_showSettingsDialog, m_urlLauncher, m_showHelpUseCase))
+    , m_toolWindowManager(m_actionRegistry, m_logger,
+                          m_mainWindow->toolWindowView())
     , m_keyMapPageWidget{std::make_unique<KeymapPageWidget>(
           m_settingsDialog.get())}
     , m_keyMapPage(std::make_shared<KeymapPage>(m_actionRegistry,
@@ -99,6 +101,11 @@ aide::AppearanceManager& ApplicationBuilder::appearanceManager()
 const aide::core::ShowHelpUseCase& ApplicationBuilder::showHelpUseCase() const
 {
     return m_showHelpUseCase;
+}
+
+aide::ToolWindowManagerInterface& ApplicationBuilder::toolWindowManager()
+{
+    return m_toolWindowManager;
 }
 
 const aide::ApplicationConfig& ApplicationBuilder::config() const

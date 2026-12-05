@@ -8,6 +8,8 @@
 #include <QVBoxLayout>
 #include <QWidget>
 
+#include "dockingtoolwindowview.hpp"
+
 using aide::gui::DockingCentralArea;
 
 namespace
@@ -16,8 +18,16 @@ namespace
     {
         // ADS configuration is process-wide and must be set before a dock
         // manager is created; set it every time, not once per process.
-        ads::CDockManager::setConfigFlags(
-            ads::CDockManager::DefaultOpaqueConfig);
+        // Tool Window title bars carry only aIDE's own buttons: no ADS
+        // close, undock or tabs menu buttons, and no undocking by
+        // double-click.
+        ads::CDockManager::ConfigFlags flags{
+            ads::CDockManager::DefaultOpaqueConfig};
+        flags &= ~ads::CDockManager::ConfigFlags{
+            ads::CDockManager::DefaultDockAreaButtons |
+            ads::CDockManager::ActiveTabHasCloseButton |
+            ads::CDockManager::DoubleClickUndocksWidget};
+        ads::CDockManager::setConfigFlags(flags);
         ads::CDockManager::setAutoHideConfigFlags({});
 
         auto* dockManager = new ads::CDockManager(&mainWindow);
@@ -56,6 +66,8 @@ DockingCentralArea::DockingCentralArea(QMainWindow& mainWindow,
     : m_dockManager{createDockManager(mainWindow)}
     , m_host{createContentHost(*m_dockManager)}
     , m_hostLayout{new QVBoxLayout(m_host)}
+    , m_toolWindowView{
+          std::make_unique<DockingToolWindowView>(mainWindow, *m_dockManager)}
 {
     m_hostLayout->setContentsMargins(0, 0, 0, 0);
     m_hostLayout->setSpacing(0);
@@ -86,6 +98,11 @@ void DockingCentralArea::replaceContent(QWidget* widget)
 
     m_content = widget;
     if (widget != nullptr) { m_hostLayout->addWidget(widget); }
+}
+
+aide::core::ToolWindowView* DockingCentralArea::toolWindowView() const
+{
+    return m_toolWindowView.get();
 }
 
 QWidget* DockingCentralArea::takeContent()
