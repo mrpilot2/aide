@@ -135,3 +135,9 @@ std::vector<HelpTopicId> Application::declaredHelpTopics() const
 {
     return m_appBuilder->showHelpUseCase().declaredHelpTopics();
 }
+
+bool Application::enableNotificationsToolWindow(
+    const BuiltInToolWindowOptions& options) const
+{
+    return m_appBuilder->enableNotificationsToolWindow(options);
+}
