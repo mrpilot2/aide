@@ -11,6 +11,11 @@
 // that aide_ENABLE_SANITIZER_LEAK is already OFF: this project never wanted
 // a leak sanitizer, but ASan's built-in LSan integration runs by default
 // unless told otherwise.
+//
+// detect_container_overflow=0 on macOS: libc++ annotates std::vector, but
+// Conan's Catch2 is built without ASan. The linker may pick its copy of e.g.
+// std::vector<std::string>::push_back, which doesn't update the annotations,
+// and instrumented code then reports a valid element as an overflow.
 #ifdef __has_feature
 #if __has_feature(address_sanitizer)
 #define AIDE_ASAN_BUILD
@@ -25,7 +30,11 @@
 extern "C" const char* __asan_default_options() // NOLINT
 {
     return "detect_odr_violation=0:detect_stack_use_after_return=1:detect_"
-           "leaks=0";
+           "leaks=0"
+#ifdef __APPLE__
+           ":detect_container_overflow=0"
+#endif
+        ;
 }
 
 #endif
