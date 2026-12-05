@@ -6,20 +6,31 @@
 #include <QWidget>
 
 #include <aide/aideconstants.hpp>
+#include <aide/settingsinterface.hpp>
+
+#include "commonsettingskeys.hpp"
+#include "toolwindowarrangement.hpp"
 
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
+using aide::core::ToolWindowArrangement;
 using aide::core::ToolWindowManager;
+using aide::core::settings::KEYS;
 
 ToolWindowManager::ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
-                                     LoggerPtr logger, ToolWindowView* view)
+                                     LoggerPtr logger, ToolWindowView* view,
+                                     SettingsInterface& settings)
     : m_actionRegistry{std::move(actionRegistry)}
     , m_logger{std::move(logger)}
     , m_view{view}
+    , m_settings{settings}
 {
-    if (m_view != nullptr) { m_view->setListener(this); }
+    if (m_view != nullptr) {
+        m_view->setListener(this);
+        restoreArrangement();
+    }
 }
 
 ToolWindowManager::~ToolWindowManager()
@@ -35,6 +46,39 @@ HierarchicalId ToolWindowManager::activateActionId(const HierarchicalId& id)
         actionId.addLevel(level);
     }
     return actionId;
+}
+
+void ToolWindowManager::restoreArrangement()
+{
+    const auto stored =
+        m_settings.value(KEYS().UI.TOOL_WINDOWS_STATE_KEY).toByteArray();
+    if (stored.isEmpty()) { return; }
+
+    std::string error;
+    const auto arrangement = ToolWindowArrangement::fromJson(stored, error);
+    if (!arrangement) {
+        m_logger->warn(
+            "Ignoring the stored Tool Window arrangement because "
+            "{}; starting with the Default arrangement",
+            error);
+        return;
+    }
+    for (const auto& [name, state] : arrangement->toolWindows) {
+        m_model.remember(name, state);
+    }
+}
+
+void ToolWindowManager::saveArrangement()
+{
+    if (m_view == nullptr) { return; }
+
+    for (const auto& name : m_model.ids()) {
+        m_model.setSize(
+            name, m_view->toolWindowSize(m_entries.at(name).descriptor.id()));
+    }
+    const ToolWindowArrangement arrangement{.toolWindows =
+                                                m_model.knownStates()};
+    m_settings.setValue(KEYS().UI.TOOL_WINDOWS_STATE_KEY, arrangement.toJson());
 }
 
 bool ToolWindowManager::registerToolWindow(
@@ -99,14 +143,18 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
                                      .hasContent     = content != nullptr})
             .first->second;
 
-    m_view->addToolWindow(descriptor, action);
-    if (content != nullptr) { m_view->setContent(descriptor.id(), content); }
-
     const auto initial = m_model.add(
         name, ToolWindowModel::State{
                   .place = ToolWindowPlace{.anchor = descriptor.defaultAnchor(),
                                            .split  = descriptor.defaultSplit()},
-                  .visible = descriptor.isInitiallyVisible()});
+                  .visible = descriptor.isInitiallyVisible(),
+                  .size    = descriptor.initialSize()});
+
+    // A remembered size replaces the initial one.
+    auto presented = descriptor;
+    if (initial.size.has_value()) { presented.setInitialSize(*initial.size); }
+    m_view->addToolWindow(presented, action);
+    if (content != nullptr) { m_view->setContent(descriptor.id(), content); }
     m_view->setToolWindowPlace(descriptor.id(), initial.place);
     if (initial.visible) { show(entry.descriptor.id()); }
     return true;
@@ -140,6 +188,7 @@ bool ToolWindowManager::unregisterToolWindow(const HierarchicalId& id)
     const bool wasVisible = isVisible(id);
     const bool wasActive  = m_model.active() == name;
 
+    m_model.setSize(name, m_view->toolWindowSize(id));
     m_model.remove(name);
     m_view->removeToolWindow(id);
     m_actionRegistry->unregisterAction(activateActionId(id));
