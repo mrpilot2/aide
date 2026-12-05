@@ -1,51 +1,20 @@
-#include <array>
-
 #include <catch2/catch_test_macros.hpp>
 
 #include <QCoreApplication>
 #include <QEvent>
 #include <QLabel>
 #include <QPointer>
-#include <QTest>
 
-#include <aide/application.hpp>
-#include <aide/applicationconfig.hpp>
 #include <aide/gui/widgets/banner.hpp>
 
-using Feature = aide::ApplicationConfig::Feature;
+#include "toolwindowtestfixture.hpp"
 
 namespace
 {
     // An Application that asks for Tool Windows. Without the Tool Windows
     // build component the request has no effect, so every test here also
     // states that the main window behaves as before in such a build.
-    struct ToolWindowsApplication
-    {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            REQUIRE(QTest::qWaitForWindowExposed(&mainWindow()));
-        }
-
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app{numberOfArgs, appName.data(), prepare()};
-    };
+    using ToolWindowsApplication = aide::test::ToolWindowTestApplication;
 
     int topInWindow(const QWidget& widget, const QWidget& window)
     {
@@ -121,9 +90,7 @@ TEST_CASE("With Tool Windows on, a removed Banner leaves the central content",
 TEST_CASE("With Tool Windows on, a docking area hosts the central content",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowsApplication fixture;
     auto* const content = new QLabel("central content");
 

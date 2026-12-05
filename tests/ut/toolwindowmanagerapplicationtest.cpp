@@ -20,51 +20,22 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
     // An Application with Tool Windows on and a central widget, so Tool
     // Window placement can be checked against the central content.
-    struct ToolWindowApplication
+    struct ToolWindowApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
-
         ToolWindowApplication() { app.mainWindow()->setCentralWidget(central); }
 
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
-        }
-
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app{numberOfArgs, appName.data(), prepare()};
         QLineEdit* central{new QLineEdit("central content")};
     };
 
@@ -125,9 +96,7 @@ namespace
 TEST_CASE("A factory creates Tool Window content only on first show",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     fixture.showMainWindow();
     int created{0};
@@ -155,9 +124,7 @@ TEST_CASE("A factory creates Tool Window content only on first show",
 TEST_CASE("A Tool Window registered with a widget shows its title",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     auto* const content = new QLabel("project content");
 
@@ -172,9 +139,7 @@ TEST_CASE("A Tool Window registered with a widget shows its title",
 
 TEST_CASE("The hide button of a Tool Window hides it", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     auto* const content = new QLabel("project content");
     fixture.manager().registerToolWindow(
@@ -236,9 +201,7 @@ namespace
 TEST_CASE("Left Tool Windows show left of the central widget, primary on top",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const PlacedToolWindows fixture;
     const auto central = fixture.rect(fixture.central);
 
@@ -251,9 +214,7 @@ TEST_CASE("Left Tool Windows show left of the central widget, primary on top",
 TEST_CASE("Right Tool Windows show right of the central widget",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const PlacedToolWindows fixture;
 
     REQUIRE(fixture.rect(fixture.right).left() >
@@ -267,9 +228,7 @@ TEST_CASE("Right Tool Windows show right of the central widget",
 TEST_CASE("Bottom Tool Windows show below the central widget, primary left",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const PlacedToolWindows fixture;
 
     REQUIRE(fixture.rect(fixture.bottomPrimary).top() >
@@ -283,9 +242,7 @@ TEST_CASE("Bottom Tool Windows show below the central widget, primary left",
 TEST_CASE("Showing a Tool Window hides the other one in its Split",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     const HierarchicalId structure{"Test Structure"};
     auto* const projectContent   = new QLabel("project");
@@ -310,9 +267,7 @@ TEST_CASE("Showing a Tool Window hides the other one in its Split",
 
 TEST_CASE("A Tool Window's activate action is in the Keymap", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project().setDefaultShortcut(ALT_1),
                                          new QLabel("project"));
@@ -350,9 +305,7 @@ namespace
 TEST_CASE("The activate shortcut shows and focuses a hidden Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ActivatableProject fixture;
     const QSignalSpy activeChanged(&fixture.manager(),
                                    SIGNAL(activeToolWindowChanged()));
@@ -368,9 +321,7 @@ TEST_CASE("The activate shortcut shows and focuses a hidden Tool Window",
 TEST_CASE("The activate shortcut focuses a visible Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ActivatableProject fixture;
     fixture.manager().show(PROJECT);
     fixture.central->setFocus();
@@ -383,9 +334,7 @@ TEST_CASE("The activate shortcut focuses a visible Tool Window",
 
 TEST_CASE("The activate shortcut hides a focused Tool Window", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ActivatableProject fixture;
     fixture.pressAlt1();
     const QSignalSpy activeChanged(&fixture.manager(),
@@ -402,9 +351,7 @@ TEST_CASE("The activate shortcut hides a focused Tool Window", "[Application]")
 TEST_CASE("Focusing a Tool Window makes it the Active Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     const HierarchicalId log{"Test Log"};
     auto* const logContent = new QLineEdit;
@@ -432,9 +379,7 @@ TEST_CASE("Focusing a Tool Window makes it the Active Tool Window",
 TEST_CASE("Unregistering a Tool Window destroys its content and action",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     const QPointer<QLabel> content{new QLabel("project")};
     fixture.manager().registerToolWindow(project().setInitiallyVisible(true),
@@ -458,9 +403,7 @@ TEST_CASE("Unregistering a Tool Window destroys its content and action",
 TEST_CASE("Registering an ID again restores its last place and visibility",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     const auto descriptor = project().setDefaultPlace(
         ToolWindowAnchor::Right, ToolWindowSplit::Secondary);
@@ -483,9 +426,7 @@ TEST_CASE("Registering an ID again restores its last place and visibility",
 
 TEST_CASE("An ID can be registered only once", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     const QPointer<QLabel> second{new QLabel("second")};
     fixture.manager().registerToolWindow(project(), new QLabel("first"));
@@ -523,9 +464,7 @@ TEST_CASE(
     "shortcut in the Keymap",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ToolWindowApplication fixture;
     fixture.manager().registerToolWindow(
         project().setInitiallyVisible(true).setDefaultShortcut(ALT_1),
@@ -552,9 +491,7 @@ TEST_CASE(
 
 TEST_CASE("A Tool Window starts with its initial size", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     constexpr int windowWidth{1000};
     constexpr int windowHeight{700};
     constexpr int initialWidth{321};

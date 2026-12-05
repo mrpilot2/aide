@@ -1,6 +1,5 @@
 #include <algorithm>
 #include <array>
-#include <functional>
 #include <memory>
 #include <string>
 
@@ -31,6 +30,7 @@
 #include <aide/toolwindowmanagerinterface.hpp>
 
 #include "mockurllauncher.hpp"
+#include "toolwindowtestfixture.hpp"
 
 using aide::BuiltInToolWindowOptions;
 using aide::HelpTopicId;
@@ -39,48 +39,25 @@ using aide::ToolWindowAnchor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
 using aide::widgets::NotificationView;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
     // An Application with help active through a mock launcher and Tool
     // Windows on unless the constructor is told otherwise.
-    struct NotificationsApplication
+    struct NotificationsApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare(
-            const std::shared_ptr<aide::test::MockUrlLauncher>& launcher,
-            bool toolWindows)
+        static aide::ApplicationConfig prepareHelp(bool toolWindows)
         {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}
-                .setEnabled(Feature::ToolWindows, toolWindows)
-                .setUrlLauncher(launcher)
-                .setHelpBaseUrl(QUrl("https://x/help"));
+            auto config = prepare(toolWindows);
+            config.setHelpBaseUrl(QUrl("https://x/help"));
+            return config;
         }
 
         explicit NotificationsApplication(bool toolWindows = true)
-            : app{numberOfArgs, appName.data(), prepare(launcher, toolWindows)}
+            : ToolWindowTestApplication{prepareHelp(toolWindows),
+                                        {.mockLauncher = true}}
         {
             app.mainWindow()->setCentralWidget(central);
-        }
-
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
         }
 
         // The shown Notification view, once the Tool Window shows it.
@@ -92,12 +69,6 @@ namespace
             return view;
         }
 
-        std::shared_ptr<aide::test::MockUrlLauncher> launcher{
-            std::make_shared<aide::test::MockUrlLauncher>()};
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app;
         QLineEdit* central{new QLineEdit("central content")};
     };
 
@@ -117,45 +88,6 @@ namespace
         const auto it       = actions.find(
             CONSTANTS().WINDOW_TOOL_WINDOWS.addLevel("Notifications"));
         return it == actions.end() ? nullptr : &it->second;
-    }
-
-    // Records the first popup menu @p open opens, then closes it. Works for
-    // menus that block in exec() as well as for popup().
-    QPointer<QMenu> openMenu(const std::function<void()>& open)
-    {
-        QPointer<QMenu> opened;
-        QTimer timer;
-        timer.setInterval(0);
-        QObject::connect(&timer, &QTimer::timeout, &timer, [&] {
-            auto* menu =
-                qobject_cast<QMenu*>(QApplication::activePopupWidget());
-            if (menu == nullptr) { return; }
-            opened = menu;
-            timer.stop();
-            menu->close();
-        });
-        timer.start();
-        open();
-        REQUIRE(QTest::qWaitFor([&] { return !opened.isNull(); }));
-        return opened;
-    }
-
-    // The menu the "⋮" button in the Tool Window's title bar opens.
-    QPointer<QMenu> openOptionsMenu(const QWidget& window)
-    {
-        QAbstractButton* options{nullptr};
-        // A new title bar shows its buttons only in the next event loop run.
-        const bool shown = QTest::qWaitFor([&] {
-            const auto buttons = window.findChildren<QAbstractButton*>(
-                "aide_toolWindowOptions/Notifications");
-            const auto it = std::ranges::find_if(
-                buttons,
-                [](const auto* button) { return button->isVisible(); });
-            if (it != buttons.end()) { options = *it; }
-            return options != nullptr;
-        });
-        REQUIRE(shown);
-        return openMenu([options] { options->click(); });
     }
 
     QAction* findAction(const QList<QAction*>& actions, const QString& text)
@@ -193,9 +125,7 @@ TEST_CASE(
     "notification log",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     const QPointer<NotificationView> before{
         fixture.mainWindow().notificationLogView()};
@@ -213,9 +143,7 @@ TEST_CASE(
     "and has no shortcut",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
 
     REQUIRE(fixture.app.enableNotificationsToolWindow());
@@ -236,9 +164,7 @@ TEST_CASE(
     "shortcut",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     const QKeySequence alt2{Qt::ALT | Qt::Key_2};
 
@@ -261,9 +187,7 @@ TEST_CASE(
 
 TEST_CASE("The Notifications Tool Window has an icon", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow());
 
@@ -277,9 +201,7 @@ TEST_CASE("The Notifications Tool Window has an icon", "[Application]")
 
 TEST_CASE("The Notifications Tool Window is enabled only once", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
 
     REQUIRE(fixture.app.enableNotificationsToolWindow());
@@ -289,9 +211,7 @@ TEST_CASE("The Notifications Tool Window is enabled only once", "[Application]")
 TEST_CASE("The Notifications Tool Window has only the Tool Window's title bar",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
@@ -304,13 +224,12 @@ TEST_CASE(
     "opens the Notifications settings page",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
-    const auto menu = openOptionsMenu(fixture.mainWindow());
+    const auto menu =
+        aide::test::openOptionsMenu(fixture.mainWindow(), notifications()).menu;
     REQUIRE(menu != nullptr);
     REQUIRE(findAction(menu->actions(), "Help") != nullptr);
     auto* const settingsLink =
@@ -323,9 +242,7 @@ TEST_CASE(
 TEST_CASE("The Notifications Tool Window declares its Help Topic",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow());
 
@@ -341,14 +258,13 @@ TEST_CASE(
     "Help Topic",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
 
-    const auto menu = openOptionsMenu(fixture.mainWindow());
+    const auto menu =
+        aide::test::openOptionsMenu(fixture.mainWindow(), notifications()).menu;
     REQUIRE(menu != nullptr);
     auto* const help = findAction(menu->actions(), "Help");
     REQUIRE(help != nullptr);
@@ -361,9 +277,7 @@ TEST_CASE(
 TEST_CASE("Context Help in the Notifications Tool Window opens its Help Topic",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
@@ -395,9 +309,7 @@ TEST_CASE(
     "it shows a new Notification view",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
@@ -416,9 +328,7 @@ TEST_CASE(
     "Settings when it is enabled again",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
@@ -427,7 +337,8 @@ TEST_CASE(
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
 
     REQUIRE(fixture.shownView() != nullptr);
-    const auto menu = openOptionsMenu(fixture.mainWindow());
+    const auto menu =
+        aide::test::openOptionsMenu(fixture.mainWindow(), notifications()).menu;
     REQUIRE(menu != nullptr);
     REQUIRE(findAction(menu->actions(), "Notification Settings…") != nullptr);
 }
