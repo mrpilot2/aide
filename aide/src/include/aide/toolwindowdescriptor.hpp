@@ -33,6 +33,15 @@ namespace aide
         Secondary,
     };
 
+    /// One of the six places a Tool Window can live: an Anchor and a Split.
+    struct ToolWindowPlace
+    {
+        ToolWindowAnchor anchor{ToolWindowAnchor::Left};
+        ToolWindowSplit split{ToolWindowSplit::Primary};
+
+        bool operator==(const ToolWindowPlace& rhs) const = default;
+    };
+
     /**
      * @brief How a Tool Window is presented relative to the central area.
      *
