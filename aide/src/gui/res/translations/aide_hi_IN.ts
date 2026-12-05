@@ -334,6 +334,26 @@
         <translation>पिछली टूल विंडो पर जाएँ</translation>
     </message>
     <message>
+        <source>View Mode</source>
+        <translation>व्यू मोड</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>डॉक पिन किया हुआ</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>डॉक अनपिन किया हुआ</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>फ़्लोट</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>विंडो</translation>
+    </message>
+    <message>
         <source>Move To</source>
         <translation>यहाँ ले जाएँ</translation>
     </message>
@@ -399,6 +419,26 @@
     <message>
         <source>Options</source>
         <translation>विकल्प</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>व्यू मोड</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>डॉक पिन किया हुआ</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>डॉक अनपिन किया हुआ</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>फ़्लोट</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>विंडो</translation>
     </message>
     <message>
         <source>Move To</source>

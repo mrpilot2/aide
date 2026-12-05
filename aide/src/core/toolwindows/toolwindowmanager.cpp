@@ -16,6 +16,7 @@
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowSplit;
+using aide::ToolWindowViewMode;
 using aide::constants::CONSTANTS;
 using aide::core::ToolWindowArrangement;
 using aide::core::ToolWindowLayouts;
@@ -140,7 +141,8 @@ aide::core::ToolWindowModel::State ToolWindowManager::defaultState(
                                           .split  = descriptor.defaultSplit()},
         .visible        = descriptor.isInitiallyVisible(),
         .size           = descriptor.initialSize(),
-        .removedFromBar = false};
+        .removedFromBar = false,
+        .viewMode       = ToolWindowViewMode::DockPinned};
 }
 
 bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
@@ -171,6 +173,9 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
         m_view->enableHelp(descriptor.id());
     }
     m_view->setToolWindowPlace(descriptor.id(), initial.place);
+    if (initial.viewMode != ToolWindowViewMode::DockPinned) {
+        m_view->setViewMode(descriptor.id(), initial.viewMode);
+    }
     if (initial.removedFromBar) {
         m_view->setToolWindowOnBar(descriptor.id(), false);
     }
@@ -329,6 +334,28 @@ bool ToolWindowManager::isRemovedFromBar(const HierarchicalId& id) const
     return state.has_value() && state->removedFromBar;
 }
 
+std::optional<ToolWindowViewMode> ToolWindowManager::viewMode(
+    const HierarchicalId& id) const
+{
+    const auto state = m_model.state(id.name());
+    if (!state) { return {}; }
+    return state->viewMode;
+}
+
+void ToolWindowManager::setViewMode(const HierarchicalId& id,
+                                    ToolWindowViewMode mode)
+{
+    const auto state = m_model.state(id.name());
+    if (!state || state->viewMode == mode) { return; }
+
+    // Presenting it anew takes the focus out of it; give it back.
+    const bool focused = state->visible && m_view->hasFocus(id);
+    m_model.setViewMode(id.name(), mode);
+    m_view->setViewMode(id, mode);
+    if (focused) { m_view->focusToolWindow(id); }
+    emit toolWindowViewModeChanged(id);
+}
+
 void ToolWindowManager::moveTo(const HierarchicalId& id,
                                ToolWindowAnchor anchor, ToolWindowSplit split)
 {
@@ -452,6 +479,12 @@ void ToolWindowManager::onUserRemovesFromBar(const HierarchicalId& id)
     if (entry(id) == nullptr) { return; }
     hide(id);
     setRemovedFromBar(id, true);
+}
+
+void ToolWindowManager::onUserChangesViewMode(const HierarchicalId& id,
+                                              ToolWindowViewMode mode)
+{
+    setViewMode(id, mode);
 }
 
 void ToolWindowManager::setRemovedFromBar(const HierarchicalId& id,
@@ -634,6 +667,7 @@ void ToolWindowManager::applyPlacement(const HierarchicalId& id,
     // applyArrangement() handles for all Tool Windows together.
     setRemovedFromBar(id, state.removedFromBar);
     move(id, state.place);
+    setViewMode(id, state.viewMode);
     m_model.setSize(id.name(), state.size);
     m_view->setToolWindowSize(id, state.size);
 }
