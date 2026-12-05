@@ -8,8 +8,9 @@ It sits on the left of the workspace and is open when the demo starts.
 
 ## Show or hide it
 
-- Press **Alt+1**, or click the **Project** button on the tool window bar at
-  the left edge. If the tool window has the keyboard focus, this hides it.
+- Use the shortcut of the **Project** action, or click the **Project** button on
+  the tool window bar at the left edge. If the tool window has the keyboard
+  focus, this hides it.
 - Choose **Project** in **Window**, **Tool Windows**.
 
 The shortcut can be changed on the **Keymap** page of the Settings dialog,
