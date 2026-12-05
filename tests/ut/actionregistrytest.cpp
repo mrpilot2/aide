@@ -260,3 +260,23 @@ TEST_CASE("Any action registry ")
         delete firstInsertion->menu();
     }
 }
+
+TEST_CASE("An unregistered action can be registered again with its shortcut")
+{
+    MockSettings settings;
+    ActionRegistry registry{settings, std::make_shared<NullLogger>()};
+    const HierarchicalId id{HierarchicalId("MainMenu")("Plugin")};
+    const QKeySequence userShortcut{"F6"};
+    auto first = std::make_unique<QAction>("Plugin", nullptr);
+    registry.registerAction(first.get(), id);
+    registry.modifyShortcutsForAction(id, {userShortcut});
+
+    registry.unregisterAction(id);
+    const bool removed = !registry.actions().contains(id);
+    auto second        = std::make_unique<QAction>("Plugin", nullptr);
+    registry.registerAction(second.get(), id);
+
+    REQUIRE(removed);
+    REQUIRE(registry.action(id) == second.get());
+    REQUIRE(second->shortcut() == userShortcut);
+}

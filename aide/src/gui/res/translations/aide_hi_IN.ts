@@ -279,6 +279,17 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::DockingToolWindowView</name>
+    <message>
+        <source>Hide</source>
+        <translation>छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hide (%1)</source>
+        <translation>छिपाएँ (%1)</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::MainWindow</name>
     <message>
         <source>Settings</source>

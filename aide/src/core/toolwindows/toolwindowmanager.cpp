@@ -1,0 +1,292 @@
+#include "toolwindowmanager.hpp"
+
+#include <utility>
+
+#include <QAction>
+#include <QWidget>
+
+#include <aide/aideconstants.hpp>
+
+using aide::HierarchicalId;
+using aide::ToolWindowAnchor;
+using aide::ToolWindowSplit;
+using aide::constants::CONSTANTS;
+using aide::core::ToolWindowManager;
+
+ToolWindowManager::ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
+                                     LoggerPtr logger, ToolWindowView* view)
+    : m_actionRegistry{std::move(actionRegistry)}
+    , m_logger{std::move(logger)}
+    , m_view{view}
+{
+    if (m_view != nullptr) { m_view->setListener(this); }
+}
+
+ToolWindowManager::~ToolWindowManager()
+{
+    // The view belongs to the main window, which can outlive the manager.
+    if (m_view != nullptr) { m_view->setListener(nullptr); }
+}
+
+HierarchicalId ToolWindowManager::activateActionId(const HierarchicalId& id)
+{
+    auto actionId = CONSTANTS().WINDOW_TOOL_WINDOWS;
+    for (const auto* level : id) {
+        actionId.addLevel(level);
+    }
+    return actionId;
+}
+
+bool ToolWindowManager::registerToolWindow(
+    const ToolWindowDescriptor& descriptor, ToolWindowFactory factory)
+{
+    if (!factory) {
+        m_logger->warn(
+            R"(Ignoring Tool Window "{}": it was registered without a factory)",
+            descriptor.id().name());
+        return false;
+    }
+    return add(descriptor, std::move(factory), nullptr);
+}
+
+bool ToolWindowManager::registerToolWindow(
+    const ToolWindowDescriptor& descriptor, QWidget* content)
+{
+    if (content == nullptr) {
+        m_logger->warn(
+            R"(Ignoring Tool Window "{}": it was registered without content)",
+            descriptor.id().name());
+        return false;
+    }
+    if (!add(descriptor, {}, content)) {
+        delete content;
+        return false;
+    }
+    return true;
+}
+
+bool ToolWindowManager::canRegister(
+    const ToolWindowDescriptor& descriptor) const
+{
+    const auto name = descriptor.id().name();
+    if (m_view == nullptr) {
+        m_logger->warn(
+            R"(Ignoring Tool Window "{}": Tool Windows are off; enable )"
+            R"(ApplicationConfig::Feature::ToolWindows)",
+            name);
+        return false;
+    }
+    if (m_model.contains(name)) {
+        m_logger->warn(R"(Ignoring Tool Window "{}": it is already registered)",
+                       name);
+        return false;
+    }
+    return true;
+}
+
+bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
+                            ToolWindowFactory factory, QWidget* content)
+{
+    if (!canRegister(descriptor)) { return false; }
+
+    const auto name    = descriptor.id().name();
+    auto* const action = createActivateAction(descriptor);
+    auto& entry =
+        m_entries
+            .try_emplace(name, Entry{.descriptor     = descriptor,
+                                     .factory        = std::move(factory),
+                                     .activateAction = action,
+                                     .hasContent     = content != nullptr})
+            .first->second;
+
+    m_view->addToolWindow(descriptor, action);
+    if (content != nullptr) { m_view->setContent(descriptor.id(), content); }
+
+    const auto initial = m_model.add(
+        name, ToolWindowModel::State{
+                  .place = ToolWindowPlace{.anchor = descriptor.defaultAnchor(),
+                                           .split  = descriptor.defaultSplit()},
+                  .visible = descriptor.isInitiallyVisible()});
+    if (initial.visible) { show(entry.descriptor.id()); }
+    return true;
+}
+
+QAction* ToolWindowManager::createActivateAction(
+    const ToolWindowDescriptor& descriptor)
+{
+    auto* action = new QAction(descriptor.title(), this);
+    action->setIcon(descriptor.icon());
+
+    const auto& id = descriptor.id();
+    connect(action, &QAction::triggered, this, [this, id] { activate(id); });
+
+    std::vector<QKeySequence> defaultShortcuts;
+    if (!descriptor.defaultShortcut().isEmpty()) {
+        defaultShortcuts.push_back(descriptor.defaultShortcut());
+    }
+    m_actionRegistry->registerAction(action, activateActionId(id),
+                                     descriptor.title().toStdString(),
+                                     defaultShortcuts);
+    return action;
+}
+
+bool ToolWindowManager::unregisterToolWindow(const HierarchicalId& id)
+{
+    const auto name = id.name();
+    const auto it   = m_entries.find(name);
+    if (it == m_entries.end()) { return false; }
+
+    const bool wasVisible = isVisible(id);
+    const bool wasActive  = m_model.active() == name;
+
+    m_model.remove(name);
+    m_view->removeToolWindow(id);
+    m_actionRegistry->unregisterAction(activateActionId(id));
+    delete it->second.activateAction;
+    m_entries.erase(it);
+
+    if (wasVisible) { emit toolWindowHidden(id); }
+    if (wasActive) { emit activeToolWindowChanged(); }
+    return true;
+}
+
+bool ToolWindowManager::isRegistered(const HierarchicalId& id) const
+{
+    return m_model.contains(id.name());
+}
+
+std::vector<HierarchicalId> ToolWindowManager::toolWindows() const
+{
+    std::vector<HierarchicalId> ids;
+    for (const auto& name : m_model.ids()) {
+        ids.push_back(m_entries.at(name).descriptor.id());
+    }
+    return ids;
+}
+
+void ToolWindowManager::activate(const HierarchicalId& id)
+{
+    const auto name = id.name();
+    if (!m_model.contains(name)) { return; }
+
+    if (!isVisible(id)) {
+        show(id);
+    } else if (m_view->hasFocus(id)) {
+        hide(id);
+        return;
+    }
+
+    m_view->focusToolWindow(id);
+    setActive(name);
+}
+
+void ToolWindowManager::show(const HierarchicalId& id)
+{
+    auto* const toolWindow = entry(id);
+    if (toolWindow == nullptr) { return; }
+    const auto name  = id.name();
+    const auto state = m_model.state(name);
+    if (!state || state->visible) { return; }
+
+    createContentIfNeeded(*toolWindow);
+
+    const bool hadActive = m_model.active().has_value();
+    const auto replaced  = m_model.show(name);
+    for (const auto& other : replaced) {
+        m_view->hideToolWindow(m_entries.at(other).descriptor.id());
+    }
+    m_view->showToolWindow(id, state->place);
+
+    for (const auto& other : replaced) {
+        emit toolWindowHidden(m_entries.at(other).descriptor.id());
+    }
+    if (hadActive && !m_model.active().has_value()) {
+        emit activeToolWindowChanged();
+    }
+    emit toolWindowShown(toolWindow->descriptor.id());
+}
+
+void ToolWindowManager::hide(const HierarchicalId& id)
+{
+    const auto* const toolWindow = entry(id);
+    if (toolWindow == nullptr) { return; }
+    const auto name = id.name();
+
+    const bool wasActive = m_model.active() == name;
+    if (!m_model.hide(name)) { return; }
+
+    m_view->hideToolWindow(id);
+    emit toolWindowHidden(toolWindow->descriptor.id());
+    if (wasActive) { emit activeToolWindowChanged(); }
+}
+
+bool ToolWindowManager::isVisible(const HierarchicalId& id) const
+{
+    const auto state = m_model.state(id.name());
+    return state.has_value() && state->visible;
+}
+
+std::optional<HierarchicalId> ToolWindowManager::activeToolWindow() const
+{
+    const auto& active = m_model.active();
+    if (!active) { return {}; }
+    return m_entries.at(*active).descriptor.id();
+}
+
+std::optional<ToolWindowAnchor> ToolWindowManager::anchor(
+    const HierarchicalId& id) const
+{
+    const auto state = m_model.state(id.name());
+    if (!state) { return {}; }
+    return state->place.anchor;
+}
+
+std::optional<ToolWindowSplit> ToolWindowManager::split(
+    const HierarchicalId& id) const
+{
+    const auto state = m_model.state(id.name());
+    if (!state) { return {}; }
+    return state->place.split;
+}
+
+void ToolWindowManager::onUserHidesToolWindow(const HierarchicalId& id)
+{
+    hide(id);
+}
+
+void ToolWindowManager::onToolWindowFocused(const HierarchicalId& id)
+{
+    setActive(id.name());
+}
+
+void ToolWindowManager::createContentIfNeeded(Entry& entry)
+{
+    if (entry.hasContent) { return; }
+    entry.hasContent = true;
+
+    auto* content = entry.factory();
+    if (content == nullptr) {
+        m_logger->warn(R"(The factory of Tool Window "{}" created no content)",
+                       entry.descriptor.id().name());
+        return;
+    }
+    m_view->setContent(entry.descriptor.id(), content);
+}
+
+void ToolWindowManager::setActive(const std::string& name)
+{
+    if (m_model.setActive(name)) { emit activeToolWindowChanged(); }
+}
+
+ToolWindowManager::Entry* ToolWindowManager::entry(const HierarchicalId& id)
+{
+    const auto it = m_entries.find(id.name());
+    return it == m_entries.end() ? nullptr : &it->second;
+}
+
+const ToolWindowManager::Entry* ToolWindowManager::entry(
+    const HierarchicalId& id) const
+{
+    const auto it = m_entries.find(id.name());
+    return it == m_entries.end() ? nullptr : &it->second;
+}

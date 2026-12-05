@@ -37,6 +37,10 @@ target_sources(
     settingsinterface.cpp
     showhelpusecase.cpp
     showloginfilemanagerusecase.cpp
+    toolwindows/toolwindowdescriptor.cpp
+    toolwindows/toolwindowmanager.cpp
+    toolwindows/toolwindowmanagerinterface.cpp
+    toolwindows/toolwindowmodel.cpp
     widgethelptopic.cpp
     settings/settingsdialogchangepagecontroller.cpp
     settings/settingsdialoggeometryandstate.cpp
@@ -95,6 +99,8 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationtype.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/theme.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowdescriptor.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowmanagerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/urllauncherinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/widgethelptopic.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settings/settingspage.hpp

@@ -1,6 +1,6 @@
 # Building the Help Site
 
-Your End-User Help is your own mkdocs-material site, served at your [Help Base URL](index.md#turning-help-on). aIDE ships the pages for its [built-in Help Topics](index.md#built-in-help-topics) (`appearance.md`, `keymap.md`, `notifications.md`); you pull them into your site with small **stub** pages that include them through `pymdownx.snippets`. The text then appears under your application's name, theme and URLs, and it always matches the aIDE version you link against.
+Your End-User Help is your own mkdocs-material site, served at your [Help Base URL](index.md#turning-help-on). aIDE ships the pages for its [built-in Help Topics](index.md#built-in-help-topics) (`appearance.md`, `keymap.md`, `notifications.md`), plus `tool-windows.md` for applications with [Tool Windows](../ui/tool-windows.md); you pull them into your site with small **stub** pages that include them through `pymdownx.snippets`. The text then appears under your application's name, theme and URLs, and it always matches the aIDE version you link against.
 
 The demo application's help site in [`demo/help/`](https://github.com/mrpilot2/aide/tree/develop/demo/help) is the reference for this recipe: copy its `mkdocs.yml`, `requirements.txt` and stubs as a starting point.
 
