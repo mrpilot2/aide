@@ -162,7 +162,8 @@ void DockingToolWindowView::addToolWindow(
                          .barPlace       = {},
                          .visible        = false,
                          .place          = std::nullopt,
-                         .pendingSize    = descriptor.initialSize()});
+                         .pendingSize    = descriptor.initialSize(),
+                         .lastSize       = std::nullopt});
     moveBarButton(it->second,
                   ToolWindowPlace{.anchor = descriptor.defaultAnchor(),
                                   .split  = descriptor.defaultSplit()});
@@ -292,7 +293,20 @@ void DockingToolWindowView::setToolWindowPlace(const HierarchicalId& id,
 {
     if (auto* toolWindow = entry(id);
         toolWindow != nullptr && toolWindow->barPlace != place) {
+        forgetSizeIfTurned(*toolWindow, place);
         moveBarButton(*toolWindow, place);
+    }
+}
+
+void DockingToolWindowView::forgetSizeIfTurned(Entry& entry,
+                                               ToolWindowPlace place)
+{
+    // A width doesn't make a good height: a Tool Window moved between a side
+    // and Bottom gets the size ADS gives it at its new place.
+    if (sizeOrientation(entry.barPlace.anchor) !=
+        sizeOrientation(place.anchor)) {
+        entry.pendingSize.reset();
+        entry.lastSize.reset();
     }
 }
 
@@ -302,6 +316,7 @@ void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
     auto* toolWindow = entry(id);
     if (toolWindow == nullptr || toolWindow->dockWidget == nullptr) { return; }
 
+    forgetSizeIfTurned(*toolWindow, place);
     if (toolWindow->place != place) {
         placeDockWidget(*toolWindow, place);
         // The title bar's free space drags the Tool Window too.
@@ -320,6 +335,9 @@ void DockingToolWindowView::hideToolWindow(const HierarchicalId& id)
 {
     if (auto* toolWindow = entry(id);
         toolWindow != nullptr && toolWindow->dockWidget != nullptr) {
+        if (const auto size = shownSize(*toolWindow); size.has_value()) {
+            toolWindow->lastSize = size;
+        }
         toolWindow->dockWidget->toggleView(false);
         setVisibleState(*toolWindow, false);
     }
@@ -343,6 +361,33 @@ bool DockingToolWindowView::hasFocus(const HierarchicalId& id) const
     return focused != nullptr &&
            (focused == toolWindow->dockWidget ||
             toolWindow->dockWidget->isAncestorOf(focused));
+}
+
+std::optional<int> DockingToolWindowView::toolWindowSize(
+    const HierarchicalId& id) const
+{
+    const auto* toolWindow = entry(id);
+    if (toolWindow == nullptr) { return {}; }
+    // A size not applied yet is the one the user will see.
+    if (toolWindow->pendingSize.has_value()) { return toolWindow->pendingSize; }
+    if (const auto size = shownSize(*toolWindow); size.has_value()) {
+        return size;
+    }
+    return toolWindow->lastSize;
+}
+
+std::optional<int> DockingToolWindowView::shownSize(const Entry& entry)
+{
+    if (!entry.place.has_value() || entry.dockWidget == nullptr ||
+        !entry.dockWidget->isVisible()) {
+        return {};
+    }
+    // The dock area is what applyPendingSize() sizes in its splitter.
+    const auto* area = entry.dockWidget->dockAreaWidget();
+    if (area == nullptr) { return {}; }
+    return sizeOrientation(entry.place->anchor) == Qt::Horizontal
+               ? area->width()
+               : area->height();
 }
 
 bool DockingToolWindowView::eventFilter(QObject* watched, QEvent* event)

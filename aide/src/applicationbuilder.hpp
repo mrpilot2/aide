@@ -85,6 +85,9 @@ namespace aide
 
         aide::core::ApplicationClose m_applicationClose;
 
+        // Before m_mainWindowGeometryAndState, which saves its arrangement.
+        aide::core::ToolWindowManager m_toolWindowManager;
+
         aide::core::MainWindowGeometryAndState m_mainWindowGeometryAndState;
 
         aide::core::ShowSettingsDialog m_showSettingsDialog;
@@ -92,8 +95,6 @@ namespace aide
         aide::gui::SettingsDialogControllerPtr m_settingsDialogController;
 
         aide::gui::MainWindowControllerPtr m_mainController;
-
-        aide::core::ToolWindowManager m_toolWindowManager;
 
         std::unique_ptr<aide::gui::KeymapPageWidget> m_keyMapPageWidget;
 
