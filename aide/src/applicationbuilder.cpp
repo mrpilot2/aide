@@ -59,6 +59,11 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
           m_keyMapPage->getTreeModel(), m_keyMapPage->keyMapWidget()))
 {
     m_mainWindow->setMainWindowController(m_mainController, m_actionRegistry);
+    // After setMainWindowController(), which creates the Window menu.
+    if (auto* view = m_mainWindow->toolWindowView(); view != nullptr) {
+        m_toolWindowCommands = std::make_unique<core::ToolWindowCommands>(
+            m_actionRegistry, m_toolWindowManager, *view);
+    }
     m_mainWindow->createNotificationLogView(
         *m_notificationManager, *(AideSettingsProvider::versionableSettings()));
     m_settingsDialog->setController(m_settingsDialogController);

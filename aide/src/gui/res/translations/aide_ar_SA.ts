@@ -119,6 +119,11 @@
         <comment>MainWindow</comment>
         <translation>&amp;عرض</translation>
     </message>
+    <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation>&amp;نافذة</translation>
+    </message>
 </context>
 <context>
     <name>SearchFilterWidget</name>
@@ -279,6 +284,57 @@
     </message>
 </context>
 <context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation>إخفاء نافذة الأدوات النشطة</translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation>إخفاء نوافذ الأدوات الجانبية</translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation>إخفاء نوافذ الأدوات السفلية</translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation>إخفاء كل النوافذ</translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation>الانتقال إلى آخر نافذة أدوات</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>نقل إلى</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>اليسار أعلى</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>اليسار أسفل</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>اليمين أعلى</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>اليمين أسفل</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>الأسفل يسار</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>الأسفل يمين</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -406,6 +462,14 @@
     <message>
         <source>Report Bug in aIDE</source>
         <translation>الإبلاغ عن خلل في aIDE</translation>
+    </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation>نافذة الأدوات النشطة</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>نوافذ الأدوات</translation>
     </message>
 </context>
 <context>
