@@ -155,7 +155,8 @@ The demo has two Help Topics of its own:
 
 The site lives in `demo/help/`: an index page, a page per demo topic, and
 `pymdownx.snippets` stubs that include aIDE's own pages for `appearance`,
-`keymap`, `notifications`, `tool-windows` and `notifications-tool-window`
+`keymap`, `notifications`, `tool-windows`, `notifications-tool-window` and
+`log-tool-window`
 (the recipe is described in
 [Building the Help Site](../help/help-site.md)). Build it from the repository
 root with:
