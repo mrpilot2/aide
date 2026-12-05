@@ -25,6 +25,7 @@
 #include "aide/gui/widgets/banner.hpp"
 #include "aideconstants.hpp"
 #include "applicationtranslator.hpp"
+#include "centralarea.hpp"
 #include "mainwindowcontroller.hpp"
 #include "menucontainerinterface.hpp"
 #include "osfilemanagerlauncher.hpp"
@@ -55,6 +56,9 @@ MainWindow::MainWindow(LoggerPtr loggerInterface, ApplicationConfig config,
     qInitResources_icons();
 
     m_ui->setupUi(this);
+
+    m_centralArea = createCentralArea(
+        *this, m_config.isEnabled(ApplicationConfig::Feature::ToolWindows));
 }
 
 MainWindow::~MainWindow() = default;
@@ -350,19 +354,32 @@ aide::widgets::NotificationView* MainWindow::notificationLogView() const
     return m_notificationLogView;
 }
 
+void MainWindow::setCentralContent(QWidget* widget)
+{
+    m_centralArea->setContent(widget);
+}
+
+QWidget* MainWindow::centralContent() const
+{
+    return m_centralArea->content();
+}
+
+QWidget* MainWindow::takeCentralContent()
+{
+    return m_centralArea->takeContent();
+}
+
 void MainWindow::ensureBannerHost()
 {
     // The banner host wraps whatever is currently the central widget the
     // first time a banner is requested, so it works whether the consumer
-    // set a central widget before or never at all. QMainWindow's own
-    // setCentralWidget() is not virtual and cannot be intercepted, so a
-    // consumer replacing the central widget again after banners exist would
-    // discard this wrapper along with any active banners - an inherent
-    // QMainWindow single-owner constraint, not something addBanner() can
-    // guard against.
+    // set a central widget before or never at all. A consumer replacing the
+    // central widget again after banners exist discards this wrapper along
+    // with any active banners, as QMainWindow::setCentralWidget() deletes
+    // the previous central widget.
     if (m_bannerWrapper != nullptr) { return; }
 
-    auto* previousCentralWidget = centralWidget();
+    auto* previousCentralWidget = m_centralArea->takeContent();
 
     m_bannerWrapper     = new QWidget(this);
     auto* wrapperLayout = new QVBoxLayout(m_bannerWrapper);
@@ -379,7 +396,7 @@ void MainWindow::ensureBannerHost()
         wrapperLayout->addWidget(previousCentralWidget, 1);
     }
 
-    setCentralWidget(m_bannerWrapper);
+    m_centralArea->setContent(m_bannerWrapper);
 }
 
 void MainWindow::rebuildBannerHostLayout()

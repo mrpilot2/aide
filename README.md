@@ -237,6 +237,8 @@ The following CMake options are available (most are set automatically by presets
 | `AIDE_ENABLE_CACHE`               | `OFF` (client) / `ON` (dev) | Enable ccache                     |
 | `AIDE_ENABLE_IPO`                 | `OFF`                       | Enable link-time optimization     |
 | `AIDE_WARNINGS_AS_ERRORS`         | `OFF` (client) / `ON` (dev) | Treat warnings as errors          |
+| `AIDE_ENABLE_TOOL_WINDOWS`        | `OFF` (`ON` in all presets)         | Build the Tool Windows component (Qt-Advanced-Docking-System) |
+| `AIDE_ALLOW_STATIC_ADS`           | `OFF`                       | Allow a static Qt-Advanced-Docking-System |
 
 ---
 
@@ -245,6 +247,8 @@ The following CMake options are available (most are set automatically by presets
 aIDE is licensed under the **[MIT License](LICENSE)**.
 
 > **Note on Qt:** aIDE links against Qt, which is available under the LGPLv3 (or a commercial license). To comply with the LGPL, link Qt **dynamically** (as shared libraries) so end users can replace the Qt libraries in your distributed application. aIDE's build refuses a static Qt by default; set `AIDE_ALLOW_STATIC_QT=ON` only if you hold a commercial Qt license or otherwise meet the LGPL relinking requirements.
+
+> **Note on Qt-Advanced-Docking-System:** the optional Tool Windows component (`AIDE_ENABLE_TOOL_WINDOWS`) uses [Qt-Advanced-Docking-System](https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System) (ADS), which is licensed under the LGPL-2.1. Builds without the component never fetch or link ADS. With it, link ADS **dynamically**, as for Qt: aIDE's build refuses a static ADS by default; set `AIDE_ALLOW_STATIC_ADS=ON` only if you meet the LGPL relinking requirements.
 
 aIDE includes third-party open-source libraries under their own licenses. See [3rd-party-licenses.md](3rd-party-licenses.md) for details.
 

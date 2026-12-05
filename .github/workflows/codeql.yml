@@ -31,7 +31,7 @@ jobs:
       - name: Install Packages
         run: |
           sudo apt-get update
-          sudo apt-get install --yes g++ ccache
+          sudo apt-get install --yes g++ ccache libxcb1-dev
 
       - name: Setup Python
         uses: actions/setup-python@v6

@@ -37,6 +37,7 @@ target_sources(
   AideGui
   PRIVATE
     aboutaidedialog.cpp
+    centralarea.cpp
     contexthelptopic.cpp
     mainwindow.cpp
     mainwindowcontroller.cpp
@@ -86,6 +87,13 @@ target_link_libraries(
     $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_warnings>:aide_warnings>>
     $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_coverage>:aide_coverage>>
 )
+
+# Tool Windows build component: the only code that talks to ADS (ADR 0003).
+if(AIDE_ENABLE_TOOL_WINDOWS)
+  target_sources(AideGui PRIVATE toolwindows/dockingcentralarea.cpp)
+  target_compile_definitions(AideGui PRIVATE AIDE_HAS_TOOL_WINDOWS)
+  target_link_libraries(AideGui PRIVATE ads::qtadvanceddocking-qt6)
+endif()
 
 set_source_files_properties(
   ${CMAKE_CURRENT_BINARY_DIR}/AideGui_autogen/mocs_compilation.cpp

@@ -87,6 +87,21 @@ add_license_dependency(
   "https://www.qt.io/development/qt-framework/qt-licensing"
 )
 
+if(AIDE_ENABLE_TOOL_WINDOWS)
+  add_license_dependency(
+    PROJECT
+    "Qt-Advanced-Docking-System"
+    PROJECT_URL
+    "https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System"
+    VERSION
+    "${qtadvanceddocking-qt6_VERSION}"
+    LICENSE
+    "LGPL-2.1-or-later"
+    LICENSE_URL
+    "https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System/blob/v${qtadvanceddocking-qt6_VERSION}/LICENSE"
+  )
+endif()
+
 add_license_dependency(
   PROJECT
   "spdlog"

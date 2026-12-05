@@ -36,7 +36,9 @@
         "AIDE_ENABLE_CACHE": "ON",
         "aide_ENABLE_ABI_COMPLIANCE_CHECK": "OFF",
 
-        "AIDE_ENABLE_COVERAGE": "OFF"
+        "AIDE_ENABLE_COVERAGE": "OFF",
+
+        "AIDE_ENABLE_TOOL_WINDOWS": "ON"
       }
     },
 

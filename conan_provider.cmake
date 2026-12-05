@@ -472,11 +472,101 @@ function(conan_profile_detect_default)
   endif()
 endfunction()
 
+# aIDE: whether qtadvanceddocking-qt6 is installed outside Conan. find_package()
+# can't probe for it here: a package config that calls find_dependency() (Qt)
+# would re-enter this provider before 'conan install' finished, so the probe
+# configures a tiny separate project with the same search settings instead.
+function(aide_find_system_ads out_dir)
+  set(_probe_dir "${CMAKE_BINARY_DIR}/aide-ads-probe")
+  file(
+    WRITE "${_probe_dir}/src/CMakeLists.txt"
+    "cmake_minimum_required(VERSION 3.26)\n"
+    "project(aide_ads_probe LANGUAGES NONE)\n"
+    "find_package(qtadvanceddocking-qt6 CONFIG QUIET)\n"
+    "if(qtadvanceddocking-qt6_FOUND)\n"
+    "  file(WRITE \"${_probe_dir}/result.txt\" \"\${qtadvanceddocking-qt6_DIR}\")\n"
+    "endif()\n"
+  )
+  file(REMOVE "${_probe_dir}/result.txt")
+  set(_init "")
+  foreach(
+    _var
+    CMAKE_PREFIX_PATH
+    CMAKE_FIND_ROOT_PATH
+    CMAKE_LIBRARY_ARCHITECTURE
+    Qt6_DIR
+    qtadvanceddocking-qt6_ROOT
+  )
+    if(DEFINED ${_var})
+      string(APPEND _init "set(${_var} [==[${${_var}}]==] CACHE STRING \"\")\n")
+    endif()
+  endforeach()
+  file(WRITE "${_probe_dir}/init.cmake" "${_init}")
+  execute_process(
+    COMMAND
+      ${CMAKE_COMMAND} -G "${CMAKE_GENERATOR}" -C "${_probe_dir}/init.cmake" -S
+      "${_probe_dir}/src" -B "${_probe_dir}/build" --fresh
+    RESULT_VARIABLE _probe_result
+    OUTPUT_QUIET
+    ERROR_QUIET
+  )
+  set(_dir "")
+  if(_probe_result EQUAL 0 AND EXISTS "${_probe_dir}/result.txt")
+    file(READ "${_probe_dir}/result.txt" _dir)
+  endif()
+  set(${out_dir} "${_dir}" PARENT_SCOPE)
+endfunction()
+
+# aIDE: the Tool Windows build component (AIDE_ENABLE_TOOL_WINDOWS). Uses an
+# installed qtadvanceddocking-qt6 when there is one. Otherwise exports the local
+# qt-advanced-docking-system recipe, which builds against the system Qt, and
+# returns the conanfile.py option that requires it.
+function(aide_conan_tool_windows_args out_args)
+  set(_args "")
+  if(AIDE_ENABLE_TOOL_WINDOWS)
+    aide_find_system_ads(_system_ads_dir)
+  endif()
+  if(_system_ads_dir)
+    message(
+      STATUS
+      "CMake-Conan: using the installed Qt-Advanced-Docking-System in ${_system_ads_dir}"
+    )
+    # Pin find_package() to it, also over a Conan ADS from an earlier configure.
+    set(
+      qtadvanceddocking-qt6_DIR
+      "${_system_ads_dir}"
+      CACHE PATH
+      "The directory containing a CMake configuration file for qtadvanceddocking-qt6."
+      FORCE
+    )
+  elseif(AIDE_ENABLE_TOOL_WINDOWS)
+    set(
+      _recipe
+      "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/conan/recipes/qt-advanced-docking-system"
+    )
+    message(STATUS "CMake-Conan: exporting ${_recipe}")
+    execute_process(
+      COMMAND
+        ${CONAN_COMMAND} export ${_recipe} --version 5.1.1 --user aide --channel
+        system-qt
+      RESULT_VARIABLE _export_result
+      OUTPUT_QUIET
+      ERROR_VARIABLE _export_stderr
+    )
+    if(NOT _export_result EQUAL 0)
+      message(FATAL_ERROR "Conan export failed: ${_export_stderr}")
+    endif()
+    set(_args "-o;&:tool_windows=True")
+  endif()
+  set(${out_args} "${_args}" PARENT_SCOPE)
+endfunction()
+
 function(conan_install)
   cmake_parse_arguments(ARGS CONAN_ARGS ${ARGN})
   set(CONAN_OUTPUT_FOLDER ${CMAKE_BINARY_DIR}/conan)
   # Invoke "conan install" with the provided arguments
-  set(CONAN_ARGS ${CONAN_ARGS} -of=${CONAN_OUTPUT_FOLDER})
+  aide_conan_tool_windows_args(_aide_args)
+  set(CONAN_ARGS ${CONAN_ARGS} -of=${CONAN_OUTPUT_FOLDER} ${_aide_args})
   message(
     STATUS
     "CMake-Conan: conan install ${CMAKE_CURRENT_FUNCTION_LIST_DIR} ${CONAN_ARGS} ${ARGN}"
@@ -487,6 +577,28 @@ function(conan_install)
   if(DEFINED PATH_TO_CMAKE_BIN)
     set(_OLD_PATH $ENV{PATH})
     set(ENV{PATH} "$ENV{PATH}:${PATH_TO_CMAKE_BIN}")
+  endif()
+
+  # aIDE: packages built from source against the system Qt (ADS) find it
+  # through the environment, so forward where this project looks for Qt.
+  set(_OLD_CMAKE_PREFIX_PATH "$ENV{CMAKE_PREFIX_PATH}")
+  set(_OLD_Qt6_DIR "$ENV{Qt6_DIR}")
+  if(CMAKE_PREFIX_PATH)
+    cmake_path(
+      CONVERT "${CMAKE_PREFIX_PATH}"
+      TO_NATIVE_PATH_LIST _native_prefix_path
+    )
+    if(_OLD_CMAKE_PREFIX_PATH)
+      if(CMAKE_HOST_WIN32)
+        string(APPEND _native_prefix_path ";${_OLD_CMAKE_PREFIX_PATH}")
+      else()
+        string(APPEND _native_prefix_path ":${_OLD_CMAKE_PREFIX_PATH}")
+      endif()
+    endif()
+    set(ENV{CMAKE_PREFIX_PATH} "${_native_prefix_path}")
+  endif()
+  if(Qt6_DIR AND NOT _OLD_Qt6_DIR)
+    set(ENV{Qt6_DIR} "${Qt6_DIR}")
   endif()
 
   execute_process(
@@ -504,6 +616,8 @@ function(conan_install)
   if(DEFINED PATH_TO_CMAKE_BIN)
     set(ENV{PATH} "${_OLD_PATH}")
   endif()
+  set(ENV{CMAKE_PREFIX_PATH} "${_OLD_CMAKE_PREFIX_PATH}")
+  set(ENV{Qt6_DIR} "${_OLD_Qt6_DIR}")
 
   if(NOT "${return_code}" STREQUAL "0")
     message(FATAL_ERROR "Conan install failed='${return_code}'")

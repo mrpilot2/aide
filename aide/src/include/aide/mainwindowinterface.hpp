@@ -8,6 +8,7 @@
 #include <aide/notificationtype.hpp>
 
 class QString;
+class QWidget;
 
 namespace aide::widgets
 {
@@ -23,6 +24,33 @@ namespace aide::core
         explicit MainWindowInterface(QWidget* parent = nullptr);
 
         virtual ~MainWindowInterface();
+
+        /**
+         * @brief Sets the client's central widget, taking ownership of it.
+         *
+         * Behaves like QMainWindow::setCentralWidget(), which it hides: a
+         * previous central widget is deleted, and Banners (addBanner()) sit
+         * above it. With ApplicationConfig::Feature::ToolWindows on, the
+         * widget goes into the central area of the docking layout instead of
+         * QMainWindow's own central slot. Call it through this interface (as
+         * Application::mainWindow() returns it), not through a QMainWindow
+         * pointer, which would replace the docking layout.
+         */
+        void setCentralWidget(QWidget* widget);
+
+        /**
+         * @brief The widget set with setCentralWidget(), or the Banner host
+         * wrapping it once a Banner was added; hides
+         * QMainWindow::centralWidget() like setCentralWidget() does.
+         */
+        [[nodiscard]] QWidget* centralWidget() const;
+
+        /**
+         * @brief Removes the central widget without deleting it and passes
+         * ownership to the caller; hides QMainWindow::takeCentralWidget()
+         * like setCentralWidget() does.
+         */
+        QWidget* takeCentralWidget();
 
         virtual void restoreGeometryAndState(QByteArray geometry,
                                              QByteArray state) = 0;
@@ -41,6 +69,16 @@ namespace aide::core
          */
         [[nodiscard]] virtual aide::widgets::NotificationView*
         notificationLogView() const = 0;
+
+    protected:
+        /// Implements setCentralWidget(); defaults to QMainWindow's.
+        virtual void setCentralContent(QWidget* widget);
+
+        /// Implements centralWidget(); defaults to QMainWindow's.
+        [[nodiscard]] virtual QWidget* centralContent() const;
+
+        /// Implements takeCentralWidget(); defaults to QMainWindow's.
+        virtual QWidget* takeCentralContent();
     };
 
     using MainWindowInterfaceWeakPtr = std::weak_ptr<MainWindowInterface>;

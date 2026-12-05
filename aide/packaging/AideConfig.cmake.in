@@ -9,7 +9,26 @@ include(CMakeFindDependencyMacro)
 find_dependency(spdlog)
 find_dependency(fmt)
 
+# Whether this aIDE was built with the Tool Windows component. Its static
+# libraries then link Qt-Advanced-Docking-System, which consumers must provide
+# (shared, see AIDE_ALLOW_STATIC_ADS).
+set(AIDE_ENABLE_TOOL_WINDOWS @AIDE_ENABLE_TOOL_WINDOWS@)
+if(AIDE_ENABLE_TOOL_WINDOWS)
+  find_dependency(qtadvanceddocking-qt6)
+endif()
+
 include("${CMAKE_CURRENT_LIST_DIR}/AideQt@QT_VERSION_MAJOR@Targets.cmake")
+
+# A shared AideGui links ADS privately, so its exported target doesn't hand ADS
+# to consumers, whose linker then can't resolve libAideGui's references to it.
+# LINK_ONLY: consumers link ADS but don't get its headers (ADR 0003).
+if(AIDE_ENABLE_TOOL_WINDOWS)
+  set_property(
+    TARGET Aide::AideGui
+    APPEND
+    PROPERTY INTERFACE_LINK_LIBRARIES "$<LINK_ONLY:ads::qtadvanceddocking-qt6>"
+  )
+endif()
 
 # Create versionless targets
 add_library(Aide::AideApplication INTERFACE IMPORTED)
