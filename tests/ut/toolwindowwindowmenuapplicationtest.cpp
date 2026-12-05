@@ -19,50 +19,29 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
-using Feature   = aide::ApplicationConfig::Feature;
 using Shortcuts = QList<QKeySequence>;
 
 namespace
 {
+    using aide::test::entries;
+    using aide::test::submenu;
+    using aide::test::windowMenu;
+
     // An Application with Tool Windows switched by @p toolWindows and a
     // focusable central widget.
-    struct WindowMenuApplication
+    struct WindowMenuApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare(bool toolWindows)
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        toolWindows);
-        }
-
         explicit WindowMenuApplication(bool toolWindows = true)
-            : app{numberOfArgs, appName.data(), prepare(toolWindows)}
+            : ToolWindowTestApplication{prepare(toolWindows)}
         {
             app.mainWindow()->setCentralWidget(central);
-        }
-
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
         }
 
         [[nodiscard]] QStringList menuBarTitles() const
@@ -74,10 +53,6 @@ namespace
             return titles;
         }
 
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app;
         QLineEdit* central{new QLineEdit("central content")};
     };
 } // namespace
@@ -85,9 +60,7 @@ namespace
 TEST_CASE("The Window menu sits between View and Help with Tool Windows on",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const WindowMenuApplication fixture;
 
     REQUIRE(fixture.menuBarTitles() ==
@@ -170,14 +143,6 @@ namespace
                                          content);
         }
 
-        [[nodiscard]] QAction* action(const HierarchicalId& id) const
-        {
-            auto* const found =
-                app.actionRegistry()->action(id).value_or(nullptr);
-            REQUIRE(found != nullptr);
-            return found;
-        }
-
         void trigger(const HierarchicalId& id) const { action(id)->trigger(); }
 
         [[nodiscard]] QStringList visibleToolWindows() const
@@ -194,31 +159,6 @@ namespace
         QLineEdit* notes{new QLineEdit};
         QLineEdit* log{new QLineEdit};
     };
-
-    QStringList entries(const QMenu& menu)
-    {
-        QStringList texts;
-        for (const auto* action : menu.actions()) {
-            texts << (action->isSeparator() ? QString{} : action->text());
-        }
-        return texts;
-    }
-
-    QMenu* submenu(const QMenu& menu, const QString& text)
-    {
-        for (const auto* action : menu.actions()) {
-            if (action->text() == text) { return action->menu(); }
-        }
-        return nullptr;
-    }
-
-    QMenu* windowMenu(const aide::core::MainWindowInterface& window)
-    {
-        for (const auto* action : window.menuBar()->actions()) {
-            if (action->text() == "&Window") { return action->menu(); }
-        }
-        return nullptr;
-    }
 
     QMenu* windowSubmenu(const aide::core::MainWindowInterface& window,
                          const QString& text)
@@ -242,9 +182,7 @@ namespace
 TEST_CASE("The Window menu offers Active Tool Window and Tool Windows",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     const auto* const window = windowMenu(fixture.mainWindow());
     REQUIRE(window != nullptr);
@@ -286,9 +224,7 @@ namespace
 TEST_CASE("Active Tool Window commands are in the Keymap with their shortcuts",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const WindowMenuApplication fixture;
 
     REQUIRE(defaultShortcuts(fixture, HIDE_ACTIVE) ==
@@ -304,9 +240,7 @@ TEST_CASE(
     "Keymap",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const WindowMenuApplication fixture;
 
     REQUIRE(defaultShortcuts(fixture, HIDE_SIDE) == Shortcuts{});
@@ -326,9 +260,7 @@ TEST_CASE("Without Tool Windows no Active Tool Window command is registered",
 TEST_CASE("Hide Active Tool Window hides the Active Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     fixture.notes->setFocus();
 
@@ -344,9 +276,7 @@ TEST_CASE("Hide Active Tool Window hides the Active Tool Window",
 TEST_CASE("Hide Active Tool Window is disabled without an Active Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     REQUIRE_FALSE(fixture.action(HIDE_ACTIVE)->isEnabled());
 
@@ -358,9 +288,7 @@ TEST_CASE("Hide Active Tool Window is disabled without an Active Tool Window",
 TEST_CASE("Hide Side Tool Windows hides the left and right Tool Windows",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     REQUIRE(fixture.action(HIDE_SIDE)->isEnabled());
 
@@ -374,9 +302,7 @@ TEST_CASE("Hide Side Tool Windows hides the left and right Tool Windows",
 TEST_CASE("Hide Bottom Tool Windows hides the bottom Tool Windows",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     REQUIRE(fixture.action(HIDE_BOTTOM)->isEnabled());
 
@@ -390,9 +316,7 @@ TEST_CASE("Hide Bottom Tool Windows hides the bottom Tool Windows",
 
 TEST_CASE("Hide All Windows hides every Tool Window", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     REQUIRE(fixture.action(HIDE_ALL)->isEnabled());
 
@@ -409,9 +333,7 @@ TEST_CASE(
     "focus",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     fixture.notes->setFocus();
     fixture.central->setFocus();
@@ -425,9 +347,7 @@ TEST_CASE(
 TEST_CASE("Jump to Last Tool Window reopens the last one after it was hidden",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     fixture.notes->setFocus();
     fixture.trigger(HIDE_ACTIVE);
@@ -443,9 +363,7 @@ TEST_CASE("Jump to Last Tool Window reopens the last one after it was hidden",
 TEST_CASE("Jump to Last Tool Window keeps a focused Tool Window open",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     fixture.notes->setFocus();
 
@@ -460,9 +378,7 @@ TEST_CASE(
     "active",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     REQUIRE_FALSE(fixture.action(JUMP_TO_LAST)->isEnabled());
 
@@ -477,9 +393,7 @@ TEST_CASE(
     "unregistered",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     fixture.log->setFocus();
     fixture.central->setFocus();
@@ -491,9 +405,7 @@ TEST_CASE(
 
 TEST_CASE("Move To moves the Active Tool Window", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     fixture.project->setFocus();
     REQUIRE_FALSE(fixture.action(MOVE_TO_LEFT_TOP)->isEnabled());
@@ -509,9 +421,7 @@ TEST_CASE("Move To moves the Active Tool Window", "[Application]")
 
 TEST_CASE("Move To is disabled without an Active Tool Window", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
 
     REQUIRE_FALSE(fixture.action(MOVE_TO_RIGHT_BOTTOM)->isEnabled());
@@ -521,9 +431,7 @@ TEST_CASE("Move To is disabled without an Active Tool Window", "[Application]")
 TEST_CASE("The Tool Windows submenu lists every registered Tool Window",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     fixture.manager().unregisterToolWindow(STRUCTURE);
     auto* const toolWindows =
@@ -537,9 +445,7 @@ TEST_CASE("The Tool Windows submenu lists every registered Tool Window",
 TEST_CASE("Choosing a Tool Window in the Tool Windows submenu activates it",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const FourToolWindows fixture;
     fixture.manager().hide(NOTES);
     auto* const toolWindows =

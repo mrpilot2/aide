@@ -12,6 +12,7 @@
 
 #include "mocksettings.hpp"
 #include "offscreenmessagefilter.hpp"
+#include "settingssandbox.hpp"
 
 namespace
 {
@@ -47,6 +48,10 @@ int main(int argc, char* argv[])
         qputenv("QT_QPA_PLATFORM", "offscreen");
     }
     aide::test::installOffscreenMessageFilter();
+
+    // No test reads or writes the user's real settings, and test processes
+    // running at the same time don't share settings files.
+    const aide::test::SettingsSandbox settingsSandbox;
 
     aide::AideSettingsProvider::provideVersionableSettings(
         std::make_shared<aide::test::MockSettings>());

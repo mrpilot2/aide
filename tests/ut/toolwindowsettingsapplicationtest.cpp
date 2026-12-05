@@ -31,17 +31,18 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
-    constexpr const char* ORGANIZATION{"aide_company"};
-    constexpr const char* APPLICATION{"aide_test"};
+    using aide::test::hasWidth;
+    using aide::test::StoredSettingsGuard;
 
     // The check boxes of the Appearance page's Tool Windows section.
     constexpr const char* SHOW_BARS{"aide_showToolWindowBars"};
@@ -54,121 +55,15 @@ namespace
     constexpr int WINDOW_WIDTH{1200};
     constexpr int WINDOW_HEIGHT{900};
 
-    // The settings this file's tests change, as aIDE stores them: the Tool
-    // Windows settings in the versionable store, and what an exit writes to
-    // the unversionable one.
-    struct StoredKey
-    {
-        bool versionable;
-        const char* key;
-    };
-    constexpr std::array STORED_KEYS{
-        StoredKey{.versionable = true,
-                  .key         = "Appearance/ToolWindows/ShowBars"},
-        StoredKey{.versionable = true,
-                  .key         = "Appearance/ToolWindows/ShowNames"},
-        StoredKey{.versionable = true,
-                  .key         = "Appearance/ToolWindows/SideBySideLeft"},
-        StoredKey{.versionable = true,
-                  .key         = "Appearance/ToolWindows/SideBySideRight"},
-        StoredKey{.versionable = true,
-                  .key         = "Appearance/ToolWindows/Widescreen"},
-        StoredKey{.versionable = true,
-                  .key = "Appearance/ToolWindows/RememberSizePerToolWindow"},
-        StoredKey{.versionable = true,
-                  .key         = "System/Behavior/AskExitConfirmation"},
-        StoredKey{.versionable = false, .key = "Geometry/MainWindow"},
-        StoredKey{.versionable = false, .key = "State/MainWindow"},
-        StoredKey{.versionable = false, .key = "State/ToolWindows"},
-    };
-
-    std::unique_ptr<QSettings> openSettings(bool versionable)
-    {
-        return std::make_unique<QSettings>(
-            ORGANIZATION, versionable
-                              ? QString(APPLICATION)
-                              : QString(APPLICATION) + "_unversionable");
-    }
-
-    // Starts every test from the default Tool Windows settings and an empty
-    // arrangement and puts the stored ones back afterwards, so no other test
-    // sees this test's settings. Also lets the main window close without the
-    // exit confirmation.
-    class StoredSettingsGuard
-    {
-    public:
-        StoredSettingsGuard()
-        {
-            for (const auto& stored : STORED_KEYS) {
-                const auto settings = openSettings(stored.versionable);
-                if (settings->contains(stored.key)) {
-                    m_previous[stored.key] = settings->value(stored.key);
-                }
-                settings->remove(stored.key);
-            }
-            openSettings(true)->setValue("System/Behavior/AskExitConfirmation",
-                                         false);
-        }
-
-        ~StoredSettingsGuard()
-        {
-            for (const auto& stored : STORED_KEYS) {
-                const auto settings = openSettings(stored.versionable);
-                if (const auto it = m_previous.find(stored.key);
-                    it != m_previous.end()) {
-                    settings->setValue(stored.key, it->second);
-                } else {
-                    settings->remove(stored.key);
-                }
-            }
-        }
-
-        StoredSettingsGuard(const StoredSettingsGuard&)            = delete;
-        StoredSettingsGuard& operator=(const StoredSettingsGuard&) = delete;
-        StoredSettingsGuard(StoredSettingsGuard&&)                 = delete;
-        StoredSettingsGuard& operator=(StoredSettingsGuard&&)      = delete;
-
-    private:
-        std::map<const char*, QVariant> m_previous;
-    };
-
     // One run of an application: construct it to start, exit() to close the
     // main window as the user would.
-    struct Run
+    struct Run : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare(bool toolWindows)
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName(APPLICATION);
-            aide::Application::setOrganizationName(ORGANIZATION);
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        toolWindows);
-        }
-
         explicit Run(bool toolWindows = true)
-            : app{numberOfArgs, appName.data(), prepare(toolWindows)}
+            : ToolWindowTestApplication{prepare(toolWindows)}
         {
             app.mainWindow()->setCentralWidget(new QLabel("central"));
         }
-
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
-        }
-
-        void exit() const { REQUIRE(mainWindow().close()); }
 
         [[nodiscard]] aide::core::SettingsPage* appearancePage() const
         {
@@ -252,11 +147,6 @@ namespace
         {
             return {widget.mapTo(&mainWindow(), QPoint{0, 0}), widget.size()};
         }
-
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>(APPLICATION)}};
-        aide::Application app;
     };
 
     // Lets queued layout and resize work finish.
@@ -265,14 +155,6 @@ namespace
         constexpr int layoutTime{50};
         QTest::qWait(layoutTime);
         QCoreApplication::processEvents();
-    }
-
-    // The content sits inside the dock widget's frame, so allow a few pixels.
-    constexpr int FRAME_TOLERANCE{8};
-
-    bool hasWidth(const QWidget& widget, int width)
-    {
-        return std::abs(widget.width() - width) <= FRAME_TOLERANCE;
     }
 
     constexpr int PROJECT_WIDTH{300};
@@ -308,9 +190,7 @@ namespace
 TEST_CASE("The Tool Windows settings section appears only with Tool Windows on",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     {
         const Run withoutToolWindows{false};
@@ -326,9 +206,7 @@ TEST_CASE("The Tool Windows settings section appears only with Tool Windows on",
 TEST_CASE("Hidden Tool Window Bars leave the Tool Windows reachable",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     run.showMainWindow();
@@ -358,9 +236,7 @@ TEST_CASE("Hidden Tool Window Bars leave the Tool Windows reachable",
 
 TEST_CASE("Tool Window names show under the bar icons", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     constexpr int iconSize{16};
     const StoredSettingsGuard guard;
     const Run run;
@@ -393,9 +269,7 @@ TEST_CASE("Tool Window names show under the bar icons", "[Application]")
 TEST_CASE("Side-by-side layout on the left puts the Splits next to each other",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     run.mainWindow().resize(WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -425,9 +299,7 @@ TEST_CASE("Side-by-side layout on the left puts the Splits next to each other",
 TEST_CASE("Side-by-side layout on the right puts the Splits next to each other",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     run.mainWindow().resize(WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -453,9 +325,7 @@ TEST_CASE("Side-by-side layout on the right puts the Splits next to each other",
 TEST_CASE("Widescreen layout runs the side Tool Windows the full height",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     run.mainWindow().resize(WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -487,9 +357,7 @@ TEST_CASE("Widescreen layout runs the side Tool Windows the full height",
 
 TEST_CASE("Each Tool Window keeps its own size by default", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     REQUIRE(run.option(SIZE_PER_TOOL_WINDOW)->isChecked());
@@ -507,9 +375,7 @@ TEST_CASE("Each Tool Window keeps its own size by default", "[Application]")
 TEST_CASE("Without a size for each Tool Window a Split shares one size",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     run.setOption(SIZE_PER_TOOL_WINDOW, false);
@@ -543,9 +409,7 @@ namespace
 
 TEST_CASE("Tool Windows settings survive a restart", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     {
         const Run first;
@@ -568,42 +432,27 @@ TEST_CASE("Tool Windows settings survive a restart", "[Application]")
 
 namespace
 {
-    // The visible title bar of the Tool Window @p name, which a user drags.
-    QWidget* titleBar(const QWidget& window, const char* name)
-    {
-        for (auto* widget : window.findChildren<QWidget*>(
-                 QString("aide_toolWindowTitleBar/%1").arg(name))) {
-            if (widget->isVisible()) { return widget; }
-        }
-        return nullptr;
-    }
-
     // Drags the title bar of @p name and drops it at the point given as
     // fractions @p across and @p down of the docking area's width and height.
     void dragTo(const QWidget& window, const char* name, double across,
                 double down)
     {
-        auto* const title = titleBar(window, name);
+        auto* const title =
+            aide::test::titleBar(window, aide::HierarchicalId(name));
         REQUIRE(title != nullptr);
         auto* const area = window.findChild<QWidget*>("aide_dockManager");
         REQUIRE(area != nullptr);
         const auto end = title->mapFrom(
             area, QPoint{static_cast<int>(area->width() * across),
                          static_cast<int>(area->height() * down)});
-
-        QTest::mousePress(title, Qt::LeftButton, {}, title->rect().center());
-        QTest::mouseMove(title, end);
-        QTest::mouseRelease(title, Qt::LeftButton, {}, end);
-        QCoreApplication::processEvents();
+        aide::test::dragTitleBar(*title, end);
     }
 } // namespace
 
 TEST_CASE("Side by side a drop at the edge goes to the Primary Split",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     // In the drop bands along the side edges, a quarter of the width each.
     constexpr double innerHalfOfLeftBand{0.2};
     constexpr double outerHalfOfRightBand{0.95};
@@ -637,9 +486,7 @@ TEST_CASE("Side by side a drop at the edge goes to the Primary Split",
 TEST_CASE("The Log Tool Window stays at Bottom/Primary when the layout changes",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     run.mainWindow().resize(WINDOW_WIDTH, WINDOW_HEIGHT);

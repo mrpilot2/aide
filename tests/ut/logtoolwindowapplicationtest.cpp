@@ -40,6 +40,7 @@
 #include <aide/toolwindowmanagerinterface.hpp>
 
 #include "mockurllauncher.hpp"
+#include "toolwindowtestfixture.hpp"
 
 using aide::BuiltInToolWindowOptions;
 using aide::HelpTopicId;
@@ -47,56 +48,27 @@ using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
     // An Application with Tool Windows on and help active through a mock
     // launcher.
-    struct LogApplication
+    struct LogApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare(
-            const std::shared_ptr<aide::test::MockUrlLauncher>& launcher,
-            bool toolWindows)
+        static aide::ApplicationConfig prepareHelp(bool toolWindows)
         {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}
-                .setEnabled(Feature::ToolWindows, toolWindows)
-                .setUrlLauncher(launcher)
-                .setHelpBaseUrl(QUrl("https://x/help"));
+            auto config = prepare(toolWindows);
+            config.setHelpBaseUrl(QUrl("https://x/help"));
+            return config;
         }
 
         explicit LogApplication(bool toolWindows = true)
-            : app{numberOfArgs, appName.data(), prepare(launcher, toolWindows)}
+            : ToolWindowTestApplication{prepareHelp(toolWindows),
+                                        {.mockLauncher = true}}
         {
             app.mainWindow()->setCentralWidget(central);
         }
 
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
-        }
-
-        std::shared_ptr<aide::test::MockUrlLauncher> launcher{
-            std::make_shared<aide::test::MockUrlLauncher>()};
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app;
         QLineEdit* central{new QLineEdit("central content")};
     };
 
@@ -165,9 +137,7 @@ namespace
 TEST_CASE("The Log Tool Window exists only after the client enables it",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     const bool registeredBefore = fixture.manager().isRegistered(logId());
 
@@ -183,9 +153,7 @@ TEST_CASE("The Log Tool Window exists only after the client enables it",
 TEST_CASE("The Log Tool Window shows records logged before it was opened",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     fixture.app.enableLogToolWindow();
     aide::Application::logger()->info("logged before the Log was opened");
@@ -200,9 +168,7 @@ TEST_CASE("The Log Tool Window shows records logged before it was opened",
 TEST_CASE("The Log Tool Window appends records as they are logged",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     fixture.app.enableLogToolWindow();
     fixture.showMainWindow();
@@ -219,9 +185,7 @@ TEST_CASE("The Log Tool Window appends records as they are logged",
 TEST_CASE("The Log Tool Window shows a record logged as it opens only once",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     fixture.app.enableLogToolWindow();
     fixture.showMainWindow();
@@ -242,9 +206,7 @@ TEST_CASE("The Log Tool Window shows a record logged as it opens only once",
 TEST_CASE("The Log Tool Window's level filter hides less important records",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     fixture.app.enableLogToolWindow();
     fixture.showMainWindow();
@@ -322,9 +284,7 @@ namespace
 
 TEST_CASE("The Log Tool Window scrolls to new records", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const OpenLog log;
 
     REQUIRE(log.autoScroll().isChecked());
@@ -334,9 +294,7 @@ TEST_CASE("The Log Tool Window scrolls to new records", "[Application]")
 TEST_CASE("Scrolling up in the Log Tool Window pauses auto-scroll",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const OpenLog log;
     REQUIRE(log.isAtEnd());
 
@@ -350,9 +308,7 @@ TEST_CASE("Scrolling up in the Log Tool Window pauses auto-scroll",
 TEST_CASE("Turning auto-scroll back on scrolls to the newest record",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const OpenLog log;
     log.autoScroll().setChecked(false);
     log.scrollBar().setValue(0);
@@ -375,27 +331,6 @@ namespace
         return it == actions.end() ? nullptr : &it->second;
     }
 
-    // Records the first popup menu @p open opens, then closes it. Works for
-    // menus that block in exec() as well as for popup().
-    QPointer<QMenu> openMenu(const std::function<void()>& open)
-    {
-        QPointer<QMenu> opened;
-        QTimer timer;
-        timer.setInterval(0);
-        QObject::connect(&timer, &QTimer::timeout, &timer, [&] {
-            auto* menu =
-                qobject_cast<QMenu*>(QApplication::activePopupWidget());
-            if (menu == nullptr) { return; }
-            opened = menu;
-            timer.stop();
-            menu->close();
-        });
-        timer.start();
-        open();
-        REQUIRE(QTest::qWaitFor([&] { return !opened.isNull(); }));
-        return opened;
-    }
-
     QAction* findAction(const QList<QAction*>& actions, const QString& text)
     {
         const auto it = std::ranges::find_if(
@@ -407,9 +342,7 @@ namespace
 
 TEST_CASE("The Log Tool Window has an icon", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     REQUIRE(fixture.app.enableLogToolWindow());
 
@@ -422,9 +355,7 @@ TEST_CASE("The Log Tool Window has an icon", "[Application]")
 
 TEST_CASE("The Log Tool Window colors each level differently", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     showOneRecordPerLevel(fixture);
     const auto& window = fixture.mainWindow();
@@ -441,9 +372,7 @@ TEST_CASE("The Log Tool Window colors each level differently", "[Application]")
 
 TEST_CASE("The Log Tool Window highlights critical records", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     showOneRecordPerLevel(fixture);
     const auto& window = fixture.mainWindow();
@@ -461,9 +390,7 @@ TEST_CASE("The Log Tool Window highlights critical records", "[Application]")
 TEST_CASE("The Log Tool Window uses lighter level colors on a dark palette",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     showOneRecordPerLevel(fixture);
     const auto& window  = fixture.mainWindow();
@@ -485,9 +412,7 @@ TEST_CASE("The Log Tool Window uses lighter level colors on a dark palette",
 
 TEST_CASE("The Log Tool Window has no default shortcut", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     REQUIRE(fixture.app.enableLogToolWindow());
 
@@ -501,9 +426,7 @@ TEST_CASE("The Log Tool Window has no default shortcut", "[Application]")
 TEST_CASE("The client places the Log Tool Window and picks its shortcut",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     const QKeySequence alt3{Qt::ALT | Qt::Key_3};
 
@@ -524,9 +447,7 @@ TEST_CASE("The client places the Log Tool Window and picks its shortcut",
 
 TEST_CASE("The Log Tool Window is enabled only once", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
 
     REQUIRE(fixture.app.enableLogToolWindow());
@@ -544,9 +465,7 @@ TEST_CASE("Without Tool Windows the Log Tool Window can't be enabled",
 
 TEST_CASE("The Log Tool Window declares its Help Topic", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     REQUIRE(fixture.app.enableLogToolWindow());
 
@@ -559,9 +478,7 @@ TEST_CASE("The Log Tool Window declares its Help Topic", "[Application]")
 TEST_CASE("Help in the Log Tool Window's options menu opens its Help Topic",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     REQUIRE(fixture.app.enableLogToolWindow(
         BuiltInToolWindowOptions{}.setInitiallyVisible(true)));
@@ -573,7 +490,8 @@ TEST_CASE("Help in the Log Tool Window's options menu opens its Help Topic",
     }
     REQUIRE(options != nullptr);
 
-    const auto menu = openMenu([options] { options->click(); });
+    const auto menu =
+        aide::test::openMenu([options] { options->click(); }).menu;
     REQUIRE(menu != nullptr);
     auto* const help = findAction(menu->actions(), "Help");
     REQUIRE(help != nullptr);
@@ -586,9 +504,7 @@ TEST_CASE("Help in the Log Tool Window's options menu opens its Help Topic",
 TEST_CASE("Context Help in the Log Tool Window opens its Help Topic",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LogApplication fixture;
     REQUIRE(fixture.app.enableLogToolWindow(
         BuiltInToolWindowOptions{}.setInitiallyVisible(true)));

@@ -29,123 +29,25 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
-    constexpr const char* ORGANIZATION{"aide_company"};
-    constexpr const char* APPLICATION{"aide_test"};
-
-    struct StoredKey
-    {
-        bool versionable;
-        const char* key;
-    };
-    // Every key these tests make aIDE write: the layouts, and what an exit
-    // stores.
-    constexpr std::array STORED_KEYS{
-        StoredKey{.versionable = true,
-                  .key         = "System/Behavior/AskExitConfirmation"},
-        StoredKey{.versionable = false, .key = "Geometry/MainWindow"},
-        StoredKey{.versionable = false, .key = "State/MainWindow"},
-        StoredKey{.versionable = false, .key = "State/ToolWindows"},
-        StoredKey{.versionable = false, .key = "State/ToolWindowLayouts"},
-    };
-
-    std::unique_ptr<QSettings> openSettings(bool versionable)
-    {
-        return std::make_unique<QSettings>(
-            ORGANIZATION, versionable
-                              ? QString(APPLICATION)
-                              : QString(APPLICATION) + "_unversionable");
-    }
-
-    // The tests use real settings: starts each test without stored layouts
-    // or arrangement, lets the main window close without the exit
-    // confirmation, and puts every key back as it was afterwards.
-    class StoredSettingsGuard
-    {
-    public:
-        StoredSettingsGuard()
-        {
-            for (const auto& stored : STORED_KEYS) {
-                const auto settings = openSettings(stored.versionable);
-                if (settings->contains(stored.key)) {
-                    m_previous[stored.key] = settings->value(stored.key);
-                }
-                settings->remove(stored.key);
-            }
-            openSettings(true)->setValue("System/Behavior/AskExitConfirmation",
-                                         false);
-        }
-
-        ~StoredSettingsGuard()
-        {
-            for (const auto& stored : STORED_KEYS) {
-                const auto settings = openSettings(stored.versionable);
-                if (const auto it = m_previous.find(stored.key);
-                    it != m_previous.end()) {
-                    settings->setValue(stored.key, it->second);
-                } else {
-                    settings->remove(stored.key);
-                }
-            }
-        }
-
-        StoredSettingsGuard(const StoredSettingsGuard&)            = delete;
-        StoredSettingsGuard& operator=(const StoredSettingsGuard&) = delete;
-        StoredSettingsGuard(StoredSettingsGuard&&)                 = delete;
-        StoredSettingsGuard& operator=(StoredSettingsGuard&&)      = delete;
-
-    private:
-        std::map<const char*, QVariant> m_previous;
-    };
+    using aide::test::dragHorizontally;
+    using aide::test::handleRightOf;
+    using aide::test::hasWidth;
+    using aide::test::removeFromBar;
+    using aide::test::StoredSettingsGuard;
 
     // One run of an application with Tool Windows on.
-    struct Run
+    struct Run : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName(APPLICATION);
-            aide::Application::setOrganizationName(ORGANIZATION);
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
-
-        Run()
-            : app{numberOfArgs, appName.data(), prepare()}
-        {
-            app.mainWindow()->setCentralWidget(new QLineEdit("central"));
-        }
-
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
-        }
-
-        void exit() const { REQUIRE(mainWindow().close()); }
-
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>(APPLICATION)}};
-        aide::Application app;
+        Run() { app.mainWindow()->setCentralWidget(new QLineEdit("central")); }
     };
 
     // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
@@ -167,9 +69,7 @@ namespace
 TEST_CASE("Saving the current layout as new lists it under its name",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     run.manager().registerToolWindow(project(), new QLabel("project"));
@@ -182,9 +82,7 @@ TEST_CASE("Saving the current layout as new lists it under its name",
 
 TEST_CASE("Saving a layout refuses an empty or taken name", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     REQUIRE(run.manager().saveLayoutAs(" Debugging "));
@@ -199,36 +97,6 @@ TEST_CASE("Saving a layout refuses an empty or taken name", "[Application]")
 
 namespace
 {
-    // Picks "Remove from Sidebar" in the options menu of the visible @p id.
-    void removeFromBar(const QWidget& window, const HierarchicalId& id)
-    {
-        QAbstractButton* options{nullptr};
-        for (auto* button : window.findChildren<QAbstractButton*>(
-                 QString("aide_toolWindowOptions/%1").arg(id.name().c_str()))) {
-            if (button->isVisible()) { options = button; }
-        }
-        REQUIRE(options != nullptr);
-
-        bool removed{false};
-        QTimer timer;
-        timer.setInterval(0);
-        QObject::connect(&timer, &QTimer::timeout, &timer, [&] {
-            auto* menu =
-                qobject_cast<QMenu*>(QApplication::activePopupWidget());
-            if (menu == nullptr) { return; }
-            timer.stop();
-            menu->close();
-            for (auto* action : menu->actions()) {
-                if (action->text() == "Remove from Sidebar") {
-                    action->trigger();
-                    removed = true;
-                }
-            }
-        });
-        timer.start();
-        options->click();
-        REQUIRE(QTest::qWaitFor([&] { return removed; }));
-    }
 } // namespace
 
 TEST_CASE(
@@ -236,9 +104,7 @@ TEST_CASE(
     "state",
     "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     auto& manager = run.manager();
@@ -276,9 +142,7 @@ TEST_CASE(
 TEST_CASE("Applying a layout that doesn't exist changes nothing",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     run.manager().registerToolWindow(project().setInitiallyVisible(true),
@@ -292,62 +156,11 @@ TEST_CASE("Applying a layout that doesn't exist changes nothing",
 
 namespace
 {
-    // The splitter handle a user drags to resize a Left Tool Window: the
-    // vertical one just right of its content.
-    QSplitterHandle* handleRightOf(const QWidget& window,
-                                   const QWidget& content)
-    {
-        constexpr int reach{20};
-        const int contentRight =
-            content.mapTo(&window, QPoint{content.width(), 0}).x();
-        for (auto* handle : window.findChildren<QSplitterHandle*>()) {
-            if (!handle->isVisible() ||
-                handle->orientation() != Qt::Horizontal) {
-                continue;
-            }
-            const int left = handle->mapTo(&window, QPoint{0, 0}).x();
-            if (left >= contentRight && left <= contentRight + reach) {
-                return handle;
-            }
-        }
-        return nullptr;
-    }
-
-    void dragHorizontally(QSplitterHandle& handle, int distance)
-    {
-        const QPoint start = handle.rect().center();
-        const QPoint end   = start + QPoint{distance, 0};
-        QMouseEvent press{
-            QEvent::MouseButtonPress, start,          handle.mapToGlobal(start),
-            Qt::LeftButton,           Qt::LeftButton, Qt::NoModifier};
-        QMouseEvent move{QEvent::MouseMove,       end,
-                         handle.mapToGlobal(end), Qt::NoButton,
-                         Qt::LeftButton,          Qt::NoModifier};
-        QMouseEvent release{QEvent::MouseButtonRelease,
-                            end,
-                            handle.mapToGlobal(end),
-                            Qt::LeftButton,
-                            Qt::NoButton,
-                            Qt::NoModifier};
-        QCoreApplication::sendEvent(&handle, &press);
-        QCoreApplication::sendEvent(&handle, &move);
-        QCoreApplication::sendEvent(&handle, &release);
-    }
-
-    // The content sits inside the dock widget's frame, so allow a few pixels.
-    constexpr int FRAME_TOLERANCE{8};
-
-    bool hasWidth(const QWidget& widget, int width)
-    {
-        return std::abs(widget.width() - width) <= FRAME_TOLERANCE;
-    }
 } // namespace
 
 TEST_CASE("Applying a layout restores the View Modes", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     using ViewMode = aide::ToolWindowViewMode;
     const auto mode =
         GENERATE(ViewMode::DockUnpinned, ViewMode::Float, ViewMode::Window);
@@ -375,9 +188,7 @@ TEST_CASE("Applying a layout restores the View Modes", "[Application]")
 
 TEST_CASE("Applying a layout restores the sizes", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     constexpr int initialWidth{200};
     constexpr int dragDistance{90};
     const StoredSettingsGuard guard;
@@ -403,9 +214,7 @@ TEST_CASE("Applying a layout restores the sizes", "[Application]")
 
 TEST_CASE("Default restores the registration defaults", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     auto& manager = run.manager();
@@ -436,9 +245,7 @@ TEST_CASE("Default restores the registration defaults", "[Application]")
 
 TEST_CASE("Changes after applying a layout don't modify it", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     auto& manager = run.manager();
@@ -459,9 +266,7 @@ TEST_CASE("Changes after applying a layout don't modify it", "[Application]")
 TEST_CASE("Renaming a layout keeps its arrangement and refuses taken names",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     auto& manager = run.manager();
@@ -485,9 +290,7 @@ TEST_CASE("Renaming a layout keeps its arrangement and refuses taken names",
 
 TEST_CASE("Deleting a layout removes it", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     const Run run;
     auto& manager = run.manager();
@@ -505,9 +308,7 @@ TEST_CASE("Deleting a layout removes it", "[Application]")
 
 TEST_CASE("Layouts, renames and deletions survive a restart", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     {
         const Run first;
@@ -541,9 +342,7 @@ TEST_CASE("Layouts, renames and deletions survive a restart", "[Application]")
 TEST_CASE("A layout keeps the place of a Tool Window that isn't registered",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
     {
         const Run first;
@@ -573,12 +372,10 @@ TEST_CASE("A layout keeps the place of a Tool Window that isn't registered",
 
 TEST_CASE("Unreadable stored layouts start without layouts", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const StoredSettingsGuard guard;
-    openSettings(false)->setValue("State/ToolWindowLayouts",
-                                  QByteArray("not layouts"));
+    StoredSettingsGuard::openSettings(false)->setValue(
+        "State/ToolWindowLayouts", QByteArray("not layouts"));
 
     const Run run;
 
