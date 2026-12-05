@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <array>
 #include <functional>
 #include <memory>
@@ -486,4 +487,45 @@ TEST_CASE("The main window's shortcuts work in a floating Tool Window",
     QTest::keySequence(project, shortcut);
 
     REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
+}
+
+TEST_CASE("Dock Unpinned placement has the ADS focus controller it calls",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const ProjectToolWindow fixture;
+    const auto* const dockManager =
+        fixture.mainWindow().findChild<QWidget*>("aide_dockManager");
+    REQUIRE(dockManager != nullptr);
+
+    // Placing an ADS auto-hide overlay clears the dock widget's focus
+    // through the dock manager's focus controller; without one, ADS calls
+    // it through a null pointer.
+    const auto children = dockManager->findChildren<QObject*>();
+    const bool hasFocusController =
+        std::ranges::any_of(children, [](const QObject* child) {
+            return QString(child->metaObject()->className()) ==
+                   "ads::CDockFocusController";
+        });
+    fixture.manager().setViewMode(PROJECT, ViewMode::DockUnpinned);
+
+    REQUIRE(hasFocusController);
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+    REQUIRE(fixture.project->isVisible());
+}
+
+TEST_CASE("Tool Windows are styled without focus highlighting", "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const ProjectToolWindow fixture;
+    const auto* const dockManager =
+        fixture.mainWindow().findChild<QWidget*>("aide_dockManager");
+    REQUIRE(dockManager != nullptr);
+
+    fixture.project->setFocus();
+
+    REQUIRE_FALSE(dockManager->styleSheet().isEmpty());
+    // ADS's focus highlighting colours the focused Tool Window's tab.
+    REQUIRE_FALSE(dockManager->styleSheet().contains(
+        "ads--CDockWidgetTab[focused=\"true\"]"));
 }
