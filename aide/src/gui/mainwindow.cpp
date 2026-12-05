@@ -187,6 +187,13 @@ void MainWindow::registerWindowMenu(
             ->menu()};
     menuWindow->setTitle(QApplication::tr("&Window", "MainWindow"));
 
+    // core::ToolWindowLayoutCommands fills it.
+    auto* layouts{
+        actionRegistry->createMenu(CONSTANTS().WINDOW_LAYOUTS, menuWindow)
+            ->menu()};
+    layouts->setTitle(tr("Layouts"));
+    menuWindow->addMenu(layouts);
+
     auto* activeToolWindow{
         actionRegistry
             ->createMenu(CONSTANTS().WINDOW_ACTIVE_TOOL_WINDOW, menuWindow)
