@@ -282,6 +282,34 @@
         <source>Appearance</source>
         <translation>外观</translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>工具窗口</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>显示工具窗口栏</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>显示工具窗口名称</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>左侧并排布局</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>右侧并排布局</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>宽屏工具窗口布局</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>记住每个工具窗口的大小</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::ToolWindowCommands</name>

@@ -43,6 +43,13 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
           *(AideSettingsProvider::unversionableSettings()), m_showHelpUseCase)
     , m_mainWindowGeometryAndState(
           m_mainWindow, *(AideSettingsProvider::unversionableSettings()))
+    , m_toolWindowAppearance{m_mainWindow->toolWindowView() == nullptr
+                                 ? nullptr
+                                 : std::make_unique<
+                                       core::ToolWindowAppearanceSettings>(
+                                       *m_mainWindow->toolWindowView(),
+                                       *(AideSettingsProvider::
+                                             versionableSettings()))}
     , m_showSettingsDialog(m_settingsDialog, m_settingsPageRegistry,
                            *(AideSettingsProvider::unversionableSettings()),
                            m_logger, &m_showHelpUseCase, m_actionRegistry)
@@ -78,8 +85,8 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
         widget->setController(m_keymapPageController);
     }
 
-    m_settingsPageRegistry.addPage(
-        std::make_shared<gui::AppearancePage>(m_appearanceManager));
+    m_settingsPageRegistry.addPage(std::make_shared<gui::AppearancePage>(
+        m_appearanceManager, m_toolWindowAppearance.get()));
     m_settingsPageRegistry.addPage(m_keyMapPage);
     m_settingsPageRegistry.addPage(
         std::make_shared<gui::NotificationsSettingsPage>(
