@@ -314,7 +314,7 @@ Like any Tool Window, a built-in one is moved, shown, hidden and unregistered th
 
 ### Notifications
 
-The Notifications Tool Window shows the notification log. Its content is the Notification view that `mainWindow()->notificationLogView()` returns, so the view's settings links still open the built-in Notifications settings page. Without Tool Windows the accessor works as before: the view stays hidden until you place it yourself (see [Notifications](../core/notifications.md#notification-log-view)).
+The Notifications Tool Window shows the notification log. Its content is the Notification view that `mainWindow()->notificationLogView()` returns, so the view's settings links still open the built-in Notifications settings page. The view's own header is hidden there, as the title bar shows the title; its Notification Settings… entry heads the Tool Window's options menu instead. Without Tool Windows the accessor works as before: the view stays hidden until you place it yourself (see [Notifications](../core/notifications.md#notification-log-view)).
 
 The view moves into the Tool Window the first time the window is shown. Unregistering the Tool Window destroys it, and `notificationLogView()` returns `nullptr` until the Notifications Tool Window is enabled and shown again, which creates a new view.
 

@@ -11,11 +11,13 @@
 #include <QApplication>
 #include <QDialog>
 #include <QKeySequence>
+#include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
 #include <QPointer>
 #include <QTest>
 #include <QTimer>
+#include <QToolButton>
 #include <QTreeView>
 #include <QUrl>
 
@@ -202,12 +204,56 @@ TEST_CASE(
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
+    REQUIRE(fixture.shownView() != nullptr);
+    const auto menu =
+        aide::test::openOptionsMenu(fixture.mainWindow(), notifications()).menu;
+    REQUIRE(menu != nullptr);
     auto* const settingsLink =
-        findAction(fixture.shownView()->findChildren<QAction*>(),
-                   "Notification Settings…");
+        findAction(menu->actions(), "Notification Settings…");
     REQUIRE(settingsLink != nullptr);
 
     REQUIRE(settingsPageOpenedBy(*settingsLink) == "Notifications");
+}
+
+TEST_CASE("The Notifications Tool Window shows its title only once",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const NotificationsApplication fixture;
+    REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
+    fixture.showMainWindow();
+    const auto* const view = fixture.shownView();
+
+    // The title bar shows the title and the options button; the view's own
+    // header with the same title, its "⋮" and "—" buttons stays hidden.
+    for (const auto* label : view->findChildren<QLabel*>()) {
+        INFO(label->text().toStdString());
+        REQUIRE_FALSE((label->isVisible() && label->text() == "Notifications"));
+    }
+    for (const auto* button : view->findChildren<QToolButton*>()) {
+        INFO(button->text().toStdString());
+        REQUIRE_FALSE(button->isVisible());
+    }
+}
+
+TEST_CASE(
+    "The Notifications Tool Window's options menu starts with Notification "
+    "Settings",
+    "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const NotificationsApplication fixture;
+    REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
+    fixture.showMainWindow();
+    REQUIRE(fixture.shownView() != nullptr);
+
+    const auto opened =
+        aide::test::openOptionsMenu(fixture.mainWindow(), notifications());
+
+    REQUIRE(opened.entries.size() > 2);
+    REQUIRE(opened.entries.at(0) == "Notification Settings…");
+    REQUIRE(opened.entries.at(1).isEmpty());
+    REQUIRE(opened.entries.at(2) == "View Mode");
 }
 
 TEST_CASE("The Notifications Tool Window declares its Help Topic",

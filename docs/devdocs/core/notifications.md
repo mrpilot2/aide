@@ -123,7 +123,8 @@ Bind an unread indicator on whatever opener button toggles this view to `Notific
 
 You don't have to create one yourself. aIDE creates a hidden view, already wired so its settings links open the Notifications settings page, and returns it from `app.mainWindow()->notificationLogView()`:
 
-- With Tool Windows on, `app.enableNotificationsToolWindow()` shows it as the built-in Notifications Tool Window; see [Tool Windows](../ui/tool-windows.md#built-in-tool-windows).
+- With Tool Windows on, `app.enableNotificationsToolWindow()` shows it as the built-in Notifications Tool Window; see [Tool Windows](../ui/tool-windows.md#built-in-tool-windows). There the view's own header (title, "⋮" and collapse button) is hidden, since the Tool Window's title bar shows the title, and "Notification Settings…" is the first entry of the Tool Window's options menu.
+- In a frame of your own that already shows the title, call `view->setHeaderVisible(false)` and offer `view->settingsAction()` where your frame keeps its commands.
 - Without Tool Windows, add the view to a layout of your own and show it.
 
 ---
