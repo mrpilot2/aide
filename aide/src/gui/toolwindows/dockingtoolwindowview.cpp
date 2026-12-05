@@ -1,8 +1,10 @@
 #include "dockingtoolwindowview.hpp"
 
+#include <DockAreaTitleBar.h>
 #include <DockAreaWidget.h>
 #include <DockManager.h>
 #include <DockWidget.h>
+#include <DockWidgetTab.h>
 
 #include <QAction>
 #include <QApplication>
@@ -11,6 +13,8 @@
 #include <QSplitter>
 #include <QTimer>
 #include <QToolButton>
+
+#include "toolwindowdragcontroller.hpp"
 
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
@@ -26,6 +30,12 @@ namespace
     QString barButtonName(const HierarchicalId& id)
     {
         return QStringLiteral("aide_toolWindowBarButton/%1")
+            .arg(QString::fromStdString(id.name()));
+    }
+
+    QString titleBarName(const HierarchicalId& id)
+    {
+        return QStringLiteral("aide_toolWindowTitleBar/%1")
             .arg(QString::fromStdString(id.name()));
     }
 
@@ -90,6 +100,14 @@ DockingToolWindowView::DockingToolWindowView(QMainWindow& mainWindow,
     : m_mainWindow{mainWindow}
     , m_dockManager{dockManager}
     , m_bars{bars}
+    , m_dragController{std::make_unique<ToolWindowDragController>(
+          dockManager,
+          [this](const QObject* handle) { return toolWindowOfHandle(handle); },
+          [this](const HierarchicalId& id, ToolWindowPlace place) {
+              if (m_listener != nullptr) {
+                  m_listener->onUserMovesToolWindow(id, place);
+              }
+          })}
 {
     connect(qApp, &QApplication::focusChanged, this,
             [this](QWidget* /*old*/, QWidget* now) { onFocusChanged(now); });
@@ -130,6 +148,8 @@ void DockingToolWindowView::addToolWindow(
         if (m_listener != nullptr) { m_listener->onUserHidesToolWindow(id); }
     });
     dockWidget->setTitleBarActions({hideAction});
+    dockWidget->tabWidget()->setObjectName(titleBarName(id));
+    m_dragController->addHandle(dockWidget->tabWidget());
 
     m_mainWindow.addAction(activateAction);
 
@@ -282,7 +302,14 @@ void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
     auto* toolWindow = entry(id);
     if (toolWindow == nullptr || toolWindow->dockWidget == nullptr) { return; }
 
-    if (toolWindow->place != place) { placeDockWidget(*toolWindow, place); }
+    if (toolWindow->place != place) {
+        placeDockWidget(*toolWindow, place);
+        // The title bar's free space drags the Tool Window too.
+        if (auto* area = toolWindow->dockWidget->dockAreaWidget();
+            area != nullptr) {
+            m_dragController->addHandle(area->titleBar());
+        }
+    }
     if (toolWindow->barPlace != place) { moveBarButton(*toolWindow, place); }
     toolWindow->dockWidget->toggleView(true);
     toolWindow->dockWidget->setAsCurrentTab();
@@ -440,6 +467,27 @@ void DockingToolWindowView::onFocusChanged(QWidget* now)
             return;
         }
     }
+}
+
+std::optional<HierarchicalId> DockingToolWindowView::toolWindowOfHandle(
+    const QObject* handle) const
+{
+    // A title bar drags whichever of its area's Tool Windows is shown.
+    const ads::CDockWidget* dragged{nullptr};
+    if (const auto* titleBar =
+            qobject_cast<const ads::CDockAreaTitleBar*>(handle);
+        titleBar != nullptr && titleBar->dockAreaWidget() != nullptr) {
+        dragged = titleBar->dockAreaWidget()->currentDockWidget();
+    }
+
+    for (const auto& [name, toolWindow] : m_entries) {
+        if (toolWindow.dockWidget == nullptr) { continue; }
+        if (toolWindow.dockWidget == dragged ||
+            toolWindow.dockWidget->tabWidget() == handle) {
+            return toolWindow.id;
+        }
+    }
+    return {};
 }
 
 DockingToolWindowView::Entry* DockingToolWindowView::entry(
