@@ -288,6 +288,42 @@
         <source>Hide (%1)</source>
         <translation>छिपाएँ (%1)</translation>
     </message>
+    <message>
+        <source>Options</source>
+        <translation>विकल्प</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>यहाँ ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>सहायता</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>बाएँ ऊपर</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>बाएँ नीचे</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>दाएँ ऊपर</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>दाएँ नीचे</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>नीचे बाएँ</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>नीचे दाएँ</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
