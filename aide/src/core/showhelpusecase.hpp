@@ -1,6 +1,7 @@
 #ifndef AIDE_SHOW_HELP_USE_CASE_HPP
 #define AIDE_SHOW_HELP_USE_CASE_HPP
 
+#include <functional>
 #include <set>
 #include <vector>
 
@@ -21,6 +22,10 @@ namespace aide::core
     class ShowHelpUseCase
     {
     public:
+        // Supplies more Help Topics for declaredHelpTopics(), as declared
+        // (before disabling or remapping).
+        using HelpTopicSource = std::function<std::vector<HelpTopicId>()>;
+
         // @p registry supplies the settings pages' Help Topics for
         // declaredHelpTopics(); it must outlive the use case.
         ShowHelpUseCase(ApplicationConfig config, UrlLauncherPtr launcher,
@@ -53,10 +58,16 @@ namespace aide::core
         // declaredHelpTopics()), a warning is logged once for that topic.
         bool showContextHelp(const HelpTopicId& resolvedTopic) const;
 
+        // Adds @p source to the topics declaredHelpTopics() lists (the Tool
+        // Window Manager adds the registered Tool Windows' topics). It is
+        // asked on every call, so it must outlive the use case.
+        void addHelpTopicSource(HelpTopicSource source);
+
         // Every Help Topic the application resolves to, sorted and
-        // de-duplicated: the registered settings pages' topics plus the
-        // config's declared widget topics, minus disabled ones (checked
-        // against the declared ID), with remaps applied one step.
+        // de-duplicated: the registered settings pages' topics, the config's
+        // declared widget topics and those of every added source, minus
+        // disabled ones (checked against the declared ID), with remaps
+        // applied one step.
         // Independent of whether help is active.
         [[nodiscard]] std::vector<HelpTopicId> declaredHelpTopics() const;
 
@@ -66,8 +77,8 @@ namespace aide::core
         [[nodiscard]] HelpTopicId resolvedHelpTopic(
             const HelpTopicId& id) const;
 
-        // The settings pages' and declared widget topics as declared: before
-        // disabling or remapping, possibly with duplicates.
+        // The settings pages', declared widget and added sources' topics as
+        // declared: before disabling or remapping, possibly with duplicates.
         [[nodiscard]] std::vector<HelpTopicId> unresolvedDeclaredHelpTopics()
             const;
 
@@ -81,6 +92,7 @@ namespace aide::core
         UrlLauncherPtr m_launcher;
         LoggerPtr m_logger;
         const SettingsPageRegistry& m_registry;
+        std::vector<HelpTopicSource> m_helpTopicSources;
         mutable std::set<HelpTopicId> m_warnedUndeclaredTopics;
     };
 } // namespace aide::core

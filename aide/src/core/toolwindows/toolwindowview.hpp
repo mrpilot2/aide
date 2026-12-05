@@ -4,6 +4,7 @@
 #include <optional>
 
 #include <aide/hierarchicalid.hpp>
+#include <aide/menucontainerinterface.hpp>
 #include <aide/toolwindowdescriptor.hpp>
 
 class QAction;
@@ -41,12 +42,16 @@ namespace aide::core
         /// The user clicked the Tool Window Bar button of @p id.
         virtual void onUserTogglesToolWindow(const HierarchicalId& id) = 0;
 
-        /// The user dropped @p id at @p place (dragging its title bar).
+        /// The user dropped @p id at @p place (dragging its title bar) or
+        /// picked @p place in the options menu's Move To.
         virtual void onUserMovesToolWindow(const HierarchicalId& id,
                                            ToolWindowPlace place) = 0;
 
         /// Keyboard focus moved into @p id.
         virtual void onToolWindowFocused(const HierarchicalId& id) = 0;
+
+        /// The user picked Help in the options menu.
+        virtual void onUserWantsHelp(const HierarchicalId& id) = 0;
     };
 
     /**
@@ -105,6 +110,20 @@ namespace aide::core
         virtual void focusToolWindow(const HierarchicalId& id) = 0;
 
         [[nodiscard]] virtual bool hasFocus(const HierarchicalId& id) const = 0;
+
+        /**
+         * @brief Adds a client title action to the title bar, before the
+         * options button, taking ownership of it.
+         */
+        virtual void addTitleAction(const HierarchicalId& id,
+                                    QAction* action) = 0;
+
+        /// The client's part of the Tool Window's options menu.
+        [[nodiscard]] virtual MenuContainerInterface* optionsMenu(
+            const HierarchicalId& id) = 0;
+
+        /// Offers Help in the Tool Window's options menu.
+        virtual void enableHelp(const HierarchicalId& id) = 0;
 
         /**
          * @brief The size of the Tool Window's place (width at Left and
