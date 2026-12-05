@@ -11,6 +11,7 @@
 
 using aide::ToolWindowAnchor;
 using aide::ToolWindowSplit;
+using aide::ToolWindowViewMode;
 using aide::core::ToolWindowArrangement;
 using aide::core::ToolWindowModel;
 using aide::core::ToolWindowPlace;
@@ -71,7 +72,8 @@ namespace
             .place   = ToolWindowPlace{.anchor = *anchor, .split = *split},
             .visible = visible.toBool(),
             .size    = std::nullopt,
-            .removedFromBar = false};
+            .removedFromBar = false,
+            .viewMode       = ToolWindowViewMode::DockPinned};
         if (const auto size = object.value(SIZE_KEY); !size.isUndefined()) {
             const int pixels = size.toInt(-1);
             if (!size.isDouble() || pixels <= 0) { return {}; }

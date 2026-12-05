@@ -334,6 +334,26 @@
         <translation></translation>
     </message>
     <message>
+        <source>View Mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Move To</source>
         <translation></translation>
     </message>
@@ -398,6 +418,26 @@
     </message>
     <message>
         <source>Options</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Window</source>
         <translation></translation>
     </message>
     <message>

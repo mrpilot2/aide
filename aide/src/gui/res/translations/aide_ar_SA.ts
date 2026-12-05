@@ -334,6 +334,26 @@
         <translation>الانتقال إلى آخر نافذة أدوات</translation>
     </message>
     <message>
+        <source>View Mode</source>
+        <translation>وضع العرض</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>مثبتة في الرصيف</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>غير مثبتة في الرصيف</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>عائمة</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>نافذة</translation>
+    </message>
+    <message>
         <source>Move To</source>
         <translation>نقل إلى</translation>
     </message>
@@ -399,6 +419,26 @@
     <message>
         <source>Options</source>
         <translation>خيارات</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>وضع العرض</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>مثبتة في الرصيف</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>غير مثبتة في الرصيف</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>عائمة</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>نافذة</translation>
     </message>
     <message>
         <source>Move To</source>

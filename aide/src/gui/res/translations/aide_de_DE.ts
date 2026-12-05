@@ -373,6 +373,26 @@
         <translation>Zum letzten Werkzeugfenster springen</translation>
     </message>
     <message>
+        <source>View Mode</source>
+        <translation>Ansichtsmodus</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>Angedockt fixiert</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>Angedockt nicht fixiert</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>Schwebend</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Fenster</translation>
+    </message>
+    <message>
         <source>Move To</source>
         <translation>Verschieben nach</translation>
     </message>
@@ -438,6 +458,26 @@
     <message>
         <source>Options</source>
         <translation>Optionen</translation>
+    </message>
+    <message>
+        <source>View Mode</source>
+        <translation>Ansichtsmodus</translation>
+    </message>
+    <message>
+        <source>Dock Pinned</source>
+        <translation>Angedockt fixiert</translation>
+    </message>
+    <message>
+        <source>Dock Unpinned</source>
+        <translation>Angedockt nicht fixiert</translation>
+    </message>
+    <message>
+        <source>Float</source>
+        <translation>Schwebend</translation>
+    </message>
+    <message>
+        <source>Window</source>
+        <translation>Fenster</translation>
     </message>
     <message>
         <source>Move To</source>

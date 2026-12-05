@@ -66,6 +66,10 @@ namespace aide::core
 
         /// The user picked Remove from Sidebar in the options menu.
         virtual void onUserRemovesFromBar(const HierarchicalId& id) = 0;
+
+        /// The user picked @p mode in the options menu's View Mode.
+        virtual void onUserChangesViewMode(const HierarchicalId& id,
+                                           ToolWindowViewMode mode) = 0;
     };
 
     /**
@@ -121,6 +125,17 @@ namespace aide::core
          */
         virtual void setToolWindowOnBar(const HierarchicalId& id,
                                         bool onBar) = 0;
+
+        /**
+         * @brief Presents the Tool Window in @p mode from now on: a shown
+         * one at once, a hidden one when it is shown next. A newly added
+         * Tool Window is Dock Pinned.
+         *
+         * A Dock Unpinned Tool Window that loses the keyboard focus is
+         * reported to the listener as hidden by the user.
+         */
+        virtual void setViewMode(const HierarchicalId& id,
+                                 ToolWindowViewMode mode) = 0;
 
         /// Shows the Tool Window at @p place, moving it there if needed.
         virtual void showToolWindow(const HierarchicalId& id,

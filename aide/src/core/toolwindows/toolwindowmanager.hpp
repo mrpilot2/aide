@@ -84,6 +84,11 @@ namespace aide::core
         [[nodiscard]] bool isRemovedFromBar(
             const HierarchicalId& id) const override;
 
+        [[nodiscard]] std::optional<ToolWindowViewMode> viewMode(
+            const HierarchicalId& id) const override;
+        void setViewMode(const HierarchicalId& id,
+                         ToolWindowViewMode mode) override;
+
         void moveTo(const HierarchicalId& id, ToolWindowAnchor anchor,
                     ToolWindowSplit split) override;
         bool addTitleAction(const HierarchicalId& id, QAction* action) override;
@@ -109,6 +114,8 @@ namespace aide::core
         void onToolWindowFocused(const HierarchicalId& id) override;
         void onUserWantsHelp(const HierarchicalId& id) override;
         void onUserRemovesFromBar(const HierarchicalId& id) override;
+        void onUserChangesViewMode(const HierarchicalId& id,
+                                   ToolWindowViewMode mode) override;
 
     private:
         struct Entry
