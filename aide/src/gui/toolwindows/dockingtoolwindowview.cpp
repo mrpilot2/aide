@@ -29,6 +29,7 @@
 #include <aide/widgethelptopic.hpp>
 
 #include "toolwindowdragcontroller.hpp"
+#include "toolwindowstyle.hpp"
 
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
@@ -1405,6 +1406,11 @@ void DockingToolWindowView::placeFloating(Entry& entry)
     // Closing the main window quits, whatever Tool Window floats.
     floating->setAttribute(Qt::WA_QuitOnClose, false);
     floating->installEventFilter(this);
+    // A Window has no parent to inherit the title bar style from.
+    if (!floating->styleSheet().contains(toolWindowTitleBarStyleSheet())) {
+        floating->setStyleSheet(floating->styleSheet() +
+                                toolWindowTitleBarStyleSheet());
+    }
 
     const auto size =
         entry.dockWidget->sizeHint().expandedTo(minimumFloatingSize);
