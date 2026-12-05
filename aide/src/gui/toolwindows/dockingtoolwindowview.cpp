@@ -1342,7 +1342,7 @@ void DockingToolWindowView::hideUnpinnedLeftBy(QWidget* old, QWidget* now)
             continue;
         }
         // The overlay holds the title bar as well as the content.
-        QWidget* overlay = dockWidget->autoHideDockContainer();
+        const QWidget* overlay = dockWidget->autoHideDockContainer();
         if (overlay == nullptr) { overlay = dockWidget; }
         const auto inside = [overlay](const QWidget* widget) {
             return widget == overlay || overlay->isAncestorOf(widget);
