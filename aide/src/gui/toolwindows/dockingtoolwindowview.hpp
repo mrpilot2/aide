@@ -6,10 +6,13 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <utility>
 #include <vector>
 
+#include <QList>
 #include <QObject>
 #include <QPointer>
+#include <QSplitter>
 
 #include "menucontainer.hpp"
 #include "toolwindowbar.hpp"
@@ -48,8 +51,8 @@ namespace aide::gui
      * The title bar shows the client's title actions, the options button
      * and the hide button. The options button and a right-click on the
      * title bar open the same options menu, which is filled each time it
-     * opens: the client's entries, a separator, Move To, Remove from Sidebar
-     * and Help.
+     * opens: the client's entries, a separator, Move To, Resize, Remove from
+     * Sidebar and Help.
      * Every Tool Window also has a button on the Tool Window Bar of its
      * Anchor, checked while the Tool Window is visible; clicking it reports
      * a toggle to the listener. A Tool Window removed from its bar has no
@@ -95,6 +98,11 @@ namespace aide::gui
                                std::optional<int> size) override;
         void setAppearance(
             const core::ToolWindowAppearance& appearance) override;
+        void stretchToolWindow(const HierarchicalId& id,
+                               core::ToolWindowStretch direction) override;
+        void toggleMaximized(const HierarchicalId& id) override;
+        void setStretchAction(core::ToolWindowStretch direction,
+                              QAction* action) override;
 
     protected:
         bool eventFilter(QObject* watched, QEvent* event) override;
@@ -117,12 +125,24 @@ namespace aide::gui
             QPointer<QAction> optionsAction;
             QPointer<QAction> helpAction;
             QPointer<QMenu> moveToMenu;
+            // Its entries are in the order of core::ToolWindowStretch.
+            QPointer<QMenu> resizeMenu;
             QPointer<QAction> removeFromBarAction;
             // The client's part of the options menu.
             std::unique_ptr<MenuContainer> clientMenu;
             bool helpEnabled{false};
         };
 
+        // A maximized Tool Window: the splitter sizes it had before,
+        // innermost splitter first, and its size then.
+        struct Maximized
+        {
+            std::string name;
+            std::vector<std::pair<QPointer<QSplitter>, QList<int>>> sizes;
+            std::optional<int> size;
+        };
+
+        void restoreMaximized(const std::string& name);
         void placeDockWidget(Entry& entry, core::ToolWindowPlace place);
         void placeAndWatch(Entry& entry, core::ToolWindowPlace place);
         void placeAllAgain();
@@ -142,6 +162,8 @@ namespace aide::gui
         void createOptionsMenu(Entry& entry);
         void fillOptionsMenu(const std::string& name);
         void fillMoveToMenu(const Entry& entry);
+        void createResizeMenu(Entry& entry);
+        void fillResizeMenu(const Entry& entry) const;
         static void updateTitleBarActions(const Entry& entry);
         [[nodiscard]] static QString placeName(core::ToolWindowPlace place);
         [[nodiscard]] const Entry* entryForContextMenu(QObject* watched) const;
@@ -167,6 +189,11 @@ namespace aide::gui
         // Windows unless each keeps its own.
         static constexpr std::size_t PLACE_COUNT{6};
         std::array<std::optional<int>, PLACE_COUNT> m_splitSizes;
+        std::optional<Maximized> m_maximized;
+        // The Window menu's Resize commands, in the order of
+        // core::ToolWindowStretch; their shortcuts are in the options menus.
+        static constexpr std::size_t STRETCH_COUNT{4};
+        std::array<QPointer<QAction>, STRETCH_COUNT> m_stretchActions;
         QPointer<QMenu> m_moreMenu;
         // Its shortcut is in every hide button's tooltip.
         QPointer<QAction> m_hideActiveAction;
