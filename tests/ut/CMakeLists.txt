@@ -258,6 +258,7 @@ target_sources(
     toolwindowoptionsapplicationtest.cpp
     toolwindowpersistenceapplicationtest.cpp
     toolwindowsapplicationtest.cpp
+    toolwindowwindowmenuapplicationtest.cpp
 )
 
 target_link_libraries(

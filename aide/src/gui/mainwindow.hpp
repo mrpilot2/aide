@@ -127,6 +127,8 @@ namespace aide::gui
         void registerActions(const ActionRegistryInterfacePtr& actionRegistry);
 
         void registerViewMenu(const ActionRegistryInterfacePtr& actionRegistry);
+        void registerWindowMenu(
+            const ActionRegistryInterfacePtr& actionRegistry);
 
         void registerHelpContentsAction(
             QMenu* menuHelp, const ActionRegistryInterfacePtr& actionRegistry);

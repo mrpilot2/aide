@@ -119,6 +119,11 @@
         <comment>MainWindow</comment>
         <translation>&amp;दृश्य</translation>
     </message>
+    <message>
+        <source>&amp;Window</source>
+        <comment>MainWindow</comment>
+        <translation>&amp;विंडो</translation>
+    </message>
 </context>
 <context>
     <name>SearchFilterWidget</name>
@@ -279,6 +284,57 @@
     </message>
 </context>
 <context>
+    <name>aide::core::ToolWindowCommands</name>
+    <message>
+        <source>Hide Active Tool Window</source>
+        <translation>सक्रिय टूल विंडो छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hide Side Tool Windows</source>
+        <translation>किनारे की टूल विंडो छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hide Bottom Tool Windows</source>
+        <translation>नीचे की टूल विंडो छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Hide All Windows</source>
+        <translation>सभी विंडो छिपाएँ</translation>
+    </message>
+    <message>
+        <source>Jump to Last Tool Window</source>
+        <translation>पिछली टूल विंडो पर जाएँ</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>यहाँ ले जाएँ</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>बाएँ ऊपर</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>बाएँ नीचे</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>दाएँ ऊपर</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>दाएँ नीचे</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>नीचे बाएँ</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>नीचे दाएँ</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -406,6 +462,14 @@
     <message>
         <source>Report Bug in aIDE</source>
         <translation>aIDE में बग की रिपोर्ट करें</translation>
+    </message>
+    <message>
+        <source>Active Tool Window</source>
+        <translation>सक्रिय टूल विंडो</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>टूल विंडो</translation>
     </message>
 </context>
 <context>
