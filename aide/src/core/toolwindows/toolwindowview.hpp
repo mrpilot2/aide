@@ -23,6 +23,15 @@ namespace aide::core
         bool operator==(const ToolWindowPlace& rhs) const = default;
     };
 
+    /// The direction a Resize command moves an edge of a Tool Window in.
+    enum class ToolWindowStretch
+    {
+        Left,
+        Right,
+        Top,
+        Bottom
+    };
+
     /**
      * @brief What the Tool Window view reports back to the Tool Window
      * Manager: things the user did.
@@ -167,6 +176,36 @@ namespace aide::core
          * the six places, also to the Tool Windows shown right now.
          */
         virtual void setAppearance(const ToolWindowAppearance& appearance) = 0;
+
+        /**
+         * @brief Moves an edge of a shown Tool Window a step towards
+         * @p direction.
+         *
+         * Across its Anchor (Left and Right at a side, Top and Bottom at
+         * Bottom) that is the edge facing the central area; along it, the
+         * edge to the other Split. Does nothing without such an edge.
+         */
+        virtual void stretchToolWindow(const HierarchicalId& id,
+                                       ToolWindowStretch direction) = 0;
+
+        /**
+         * @brief Gives a shown Tool Window most of the main window, or, if
+         * it has it, its previous size back.
+         *
+         * Maximizing one Tool Window gives a maximized other one its size
+         * back. Hiding or moving the maximized Tool Window does, too, and
+         * toolWindowSize() reports its previous size while it is maximized.
+         */
+        virtual void toggleMaximized(const HierarchicalId& id) = 0;
+
+        /**
+         * @brief The Window menu's Resize command for @p direction: the
+         * options menu's Resize entries show its current shortcut.
+         *
+         * @p action may be null. The view doesn't take ownership.
+         */
+        virtual void setStretchAction(ToolWindowStretch direction,
+                                      QAction* action) = 0;
     };
 } // namespace aide::core
 
