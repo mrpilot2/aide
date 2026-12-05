@@ -29,6 +29,21 @@ The button of an open tool window is highlighted, however you opened it. Click
 a button to open its tool window, or to hide it if it is already open.
 Right-clicking a button does nothing.
 
+## Remove a tool window from its bar
+
+To keep a bar tidy, choose **Remove from Sidebar** in a tool window's options
+menu. The tool window is hidden and its button leaves the bar.
+
+The left bar always ends with the **More Tool Windows** button (**⋯**). Click
+it to see the tool windows you removed, each with its icon and shortcut. If
+you haven't removed any, it shows **No hidden tool windows**. Choose a tool
+window there to open it. Its button goes back on its bar, at the place where
+the tool window was before.
+
+The shortcut of a removed tool window keeps working: it opens the tool window
+and puts its button back on its bar, too. Removed tool windows stay removed
+after a restart.
+
 ## Open a tool window
 
 Besides its button, every tool window has its own action, which you can find on the **Keymap**
@@ -58,6 +73,8 @@ what it does.
 Below the separator you find:
 
 - **Move To**: moves the tool window to another place (see below).
+- **Remove from Sidebar**: hides the tool window and removes its button from
+  the bar (see above).
 - **Help**: opens the help page of the tool window. It appears only when the
   tool window has one.
 
@@ -93,9 +110,10 @@ in it.
 
 ## Your arrangement is kept
 
-The application saves where each tool window is, whether it is open and
-how wide or high it is, as you change it. The next start restores this
-arrangement, even if the application ended unexpectedly. A tool window that disappears and comes back, for example
+The application saves where each tool window is, whether it is open,
+whether you removed it from its bar and how wide or high it is, as you
+change it. The next start restores this arrangement, even if the
+application ended unexpectedly. A tool window that disappears and comes back, for example
 because a feature was turned off and on again, returns to its place, even
 after a restart.
 

@@ -17,7 +17,8 @@ namespace aide::gui
      *
      * The Primary Split's buttons come first (top, or left at Bottom), then a
      * separator, then the Secondary Split's. The separator shows only while
-     * both Splits have buttons, the bar only while it has any. The bar lays
+     * both Splits have buttons, the bar only while it has any or holds the
+     * More Tool Windows button, which never hides. The bar lays
      * the buttons out and owns them; the docking view creates and updates
      * them.
      */
@@ -34,6 +35,13 @@ namespace aide::gui
         /// Takes @p button out of the bar; the caller owns it again.
         void removeButton(QAbstractButton* button);
 
+        /**
+         * @brief Puts the More Tool Windows button @p button after the
+         * Tool Window buttons, taking ownership of it. The bar then stays
+         * visible even without Tool Window buttons.
+         */
+        void setMoreButton(QAbstractButton* button);
+
     private:
         void updateVisibility();
         [[nodiscard]] QBoxLayout* group(ToolWindowSplit split) const;
@@ -41,6 +49,7 @@ namespace aide::gui
         QBoxLayout* m_primary{nullptr};
         QFrame* m_separator{nullptr};
         QBoxLayout* m_secondary{nullptr};
+        QBoxLayout* m_more{nullptr};
     };
 
     /// The three Tool Window Bars, owned by their parent widget.
