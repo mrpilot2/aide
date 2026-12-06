@@ -1847,6 +1847,7 @@
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">mainWindow</span><span class="o">-&gt;</span><span class="n">setCentralWidget</span><span class="p">(</span><span class="n">myWidget</span><span class="p">);</span>
 </code></pre></div>
 <p>The central widget is the primary content area. It is <code>nullptr</code> by default, so calling <code>setCentralWidget</code> is required to show any content.</p>
+<p><code>MainWindowInterface::setCentralWidget()</code>, <code>centralWidget()</code> and <code>takeCentralWidget()</code> hide the <code>QMainWindow</code> functions of the same names and behave like them. With <code>ApplicationConfig::Feature::ToolWindows</code> on, they act on the central area of the Tool Windows docking layout instead of <code>QMainWindow</code>'s own central slot, so call them through <code>MainWindowInterface</code> (the type <code>app.mainWindow()</code> returns), not through a <code>QMainWindow</code> pointer. Tool Windows are an optional build component under the LGPL-2.1 Qt-Advanced-Docking-System; see <a href="../../getting-started/installation/#tool-windows-component">Installation</a> for the component and the static-linking option.</p>
 <hr />
 <h2 id="pre-built-menu-bar">Pre-built menu bar<a class="headerlink" href="#pre-built-menu-bar" title="Permanent link">&para;</a></h2>
 <p>The main window's menu bar is populated during <code>Application</code> construction with:</p>

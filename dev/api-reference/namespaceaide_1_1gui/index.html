@@ -1701,6 +1701,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#function-createcentralarea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function createCentralArea
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-contexthelptopic" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1801,6 +1812,10 @@
 </tr>
 <tr>
 <td>class</td>
+<td><strong><a href="../classaide_1_1gui_1_1CentralArea/">aide::gui::CentralArea</a></strong> <br>Where the main window keeps the client's central widget.</td>
+</tr>
+<tr>
+<td>class</td>
 <td><strong><a href="../classaide_1_1gui_1_1MainWindow/">aide::gui::MainWindow</a></strong></td>
 </tr>
 <tr>
@@ -1847,6 +1862,10 @@
 <td>class</td>
 <td><strong><a href="../classaide_1_1gui_1_1ThirdPartyLicensesDialog/">aide::gui::ThirdPartyLicensesDialog</a></strong></td>
 </tr>
+<tr>
+<td>class</td>
+<td><strong><a href="../classaide_1_1gui_1_1DockingCentralArea/">aide::gui::DockingCentralArea</a></strong> <br>The central area of the Tool Windows docking layout.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h2>
@@ -1882,6 +1901,10 @@
 </thead>
 <tbody>
 <tr>
+<td>std::unique_ptr&lt; <a href="../classaide_1_1gui_1_1CentralArea/">CentralArea</a> &gt;</td>
+<td><strong><a href="./#function-createcentralarea">createCentralArea</a></strong>(QMainWindow &amp; mainWindow, bool toolWindows)<br>Creates the central area for <code>mainWindow:</code> the docking layout when <code>toolWindows</code> is set (only passed when the Tool Windows component is built and the feature is on), QMainWindow's central slot otherwise. Keeps <code>mainWindow's</code> current central widget as the initial content.</td>
+</tr>
+<tr>
 <td><a href="../classaide_1_1HelpTopicId/">HelpTopicId</a></td>
 <td><strong><a href="./#function-contexthelptopic">contextHelpTopic</a></strong>(const QWidget * focusWidget)</td>
 </tr>
@@ -1911,28 +1934,35 @@
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">SettingsDialogController</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <h2 id="functions-documentation">Functions Documentation<a class="headerlink" href="#functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-createcentralarea">function createCentralArea<a class="headerlink" href="#function-createcentralarea" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">CentralArea</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">createCentralArea</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">QMainWindow</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mainWindow</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">toolWindows</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span>
+</code></pre></div>
+<p>Creates the central area for <code>mainWindow:</code> the docking layout when <code>toolWindows</code> is set (only passed when the Tool Windows component is built and the feature is on), QMainWindow's central slot otherwise. Keeps <code>mainWindow's</code> current central widget as the initial content. </p>
 <h3 id="function-contexthelptopic">function contextHelpTopic<a class="headerlink" href="#function-contexthelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">contextHelpTopic</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">focusWidget</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">contextHelpTopic</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">focusWidget</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-focusedcontexthelptopic">function focusedContextHelpTopic<a class="headerlink" href="#function-focusedcontexthelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">focusedContextHelpTopic</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">focusedContextHelpTopic</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="function-installchangedetector">function installChangeDetector<a class="headerlink" href="#function-installchangedetector" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">installChangeDetector</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SettingsDialogControllerPtr</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">controller</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
-</code></pre></div>
-<h3 id="function-uninstallchangedetector">function unInstallChangeDetector<a class="headerlink" href="#function-uninstallchangedetector" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">unInstallChangeDetector</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">installChangeDetector</span><span class="p">(</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SettingsDialogControllerPtr</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">controller</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span>
 </code></pre></div>
+<h3 id="function-uninstallchangedetector">function unInstallChangeDetector<a class="headerlink" href="#function-uninstallchangedetector" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">unInstallChangeDetector</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SettingsDialogControllerPtr</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">controller</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span>
+</code></pre></div>
 <hr />
-<p>Updated on 2026-12-05 at 18:21:06 +0000</p>
+<p>Updated on 2026-12-06 at 10:22:35 +0000</p>
 
 
 

@@ -1679,6 +1679,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#function-isavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function isAvailable
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-applicationconfig" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1923,7 +1934,7 @@
 <tbody>
 <tr>
 <td>enum class</td>
-<td><strong><a href="./#enum-feature">Feature</a></strong> { ViewFullscreenAction, ShowLogInFileManagerAction, ReportBugAction, Help}<br>Built-in features that a consumer can switch on or off.</td>
+<td><strong><a href="./#enum-feature">Feature</a></strong> { ViewFullscreenAction, ShowLogInFileManagerAction, ReportBugAction, Help, ToolWindows}<br>Built-in features that a consumer can switch on or off.</td>
 </tr>
 </tbody>
 </table>
@@ -1936,6 +1947,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>bool</td>
+<td><strong><a href="./#function-isavailable">isAvailable</a></strong>(<a href="./#enum-feature">Feature</a> feature)<br>Whether this aIDE build provides <code>feature</code> at all.</td>
+</tr>
 <tr>
 <td></td>
 <td><strong><a href="./#function-applicationconfig">ApplicationConfig</a></strong>()</td>
@@ -2014,7 +2029,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="p">;</span>
 </code></pre></div>
 <p>Consumer-facing set of built-in feature toggles for aIDE. </p>
-<p>A client fills in an <a href="./">ApplicationConfig</a> programmatically and hands it to the <a href="../classaide_1_1Application/">aide::Application</a> at construction time to declare which built-in features the application uses. Every feature defaults to enabled, so a zero-configuration application behaves exactly like today's aIDE - with two documented exceptions, ShowLogInFileManagerAction and ReportBugAction, which default to disabled since they are only appropriate for developer-facing consumer applications and would otherwise expose concepts (the log file, aIDE's own issue tracker) that end users of most aIDE-based applications have no reason to know about.</p>
+<p>A client fills in an <a href="./">ApplicationConfig</a> programmatically and hands it to the <a href="../classaide_1_1Application/">aide::Application</a> at construction time to declare which built-in features the application uses. Every feature defaults to enabled, so a zero-configuration application behaves exactly like today's aIDE - with three documented exceptions. ShowLogInFileManagerAction and ReportBugAction default to disabled since they are only appropriate for developer-facing consumer applications and would otherwise expose concepts (the log file, aIDE's own issue tracker) that end users of most aIDE-based applications have no reason to know about. ToolWindows defaults to disabled so existing applications keep their main window unchanged, and it can only be enabled when aIDE was built with the Tool Windows component (see <a href="./#function-isavailable">isAvailable()</a>).</p>
 <p>The type is an ordinary copyable value with a private implementation (pImpl) so its binary layout stays stable as new toggles are added: growing the configuration is an additive enum value plus a default-table entry, never a public layout change. Copies deep-copy their overrides, so a copy can be modified without affecting the original. </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="enum-feature">enum Feature<a class="headerlink" href="#enum-feature" title="Permanent link">&para;</a></h3>
@@ -2047,120 +2062,133 @@
 <td></td>
 <td>The web-based help system. Help is only active when this is enabled <em>and</em> a Help Base URL is set (see <a href="./#function-sethelpbaseurl">setHelpBaseUrl()</a>).</td>
 </tr>
+<tr>
+<td>ToolWindows</td>
+<td></td>
+<td>Tool Windows: the main window hosts a docking area around the central widget. Defaults to disabled, and stays disabled unless aIDE was built with the Tool Windows component (AIDE_ENABLE_TOOL_WINDOWS, see <a href="./#function-isavailable">isAvailable()</a>).</td>
+</tr>
 </tbody>
 </table>
 <p>Built-in features that a consumer can switch on or off. </p>
 <p>New features are appended as additional enum values; each also gets a default-table entry in the implementation. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-isavailable">function isAvailable<a class="headerlink" href="#function-isavailable" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isAvailable</span><span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">Feature</span><span class="w"> </span><span class="n">feature</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Whether this aIDE build provides <code>feature</code> at all. </p>
+<p>Only <a href="./#enumvalue-toolwindows">Feature::ToolWindows</a> depends on the build: it is available when aIDE was built with the Tool Windows component. Enabling an unavailable feature logs a warning and leaves it disabled. </p>
 <h3 id="function-applicationconfig">function ApplicationConfig<a class="headerlink" href="#function-applicationconfig" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ApplicationConfig</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ApplicationConfig</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="function-applicationconfig_1">function ~ApplicationConfig<a class="headerlink" href="#function-applicationconfig_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">~</span><span class="n">ApplicationConfig</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="o">~</span><span class="n">ApplicationConfig</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="function-applicationconfig_2">function ApplicationConfig<a class="headerlink" href="#function-applicationconfig_2" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ApplicationConfig</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span>
-</code></pre></div>
-<h3 id="function-operator">function operator=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">ApplicationConfig</span><span class="p">(</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span>
 </code></pre></div>
-<h3 id="function-applicationconfig_3">function ApplicationConfig<a class="headerlink" href="#function-applicationconfig_3" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ApplicationConfig</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+<h3 id="function-operator">function operator=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">other</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span>
 </code></pre></div>
-<h3 id="function-operator_1">function operator=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<h3 id="function-applicationconfig_3">function ApplicationConfig<a class="headerlink" href="#function-applicationconfig_3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ApplicationConfig</span><span class="p">(</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span>
 </code></pre></div>
+<h3 id="function-operator_1">function operator=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">other</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span>
+</code></pre></div>
 <h3 id="function-setenabled">function setEnabled<a class="headerlink" href="#function-setenabled" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setEnabled</span><span class="p">(</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">Feature</span><span class="w"> </span><span class="n">feature</span><span class="p">,</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setEnabled</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">Feature</span><span class="w"> </span><span class="n">feature</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>Enables or disables a feature. </p>
 <p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p>Enabling a feature this build does not provide (see <a href="./#function-isavailable">isAvailable()</a>) logs a warning and has no effect. </p>
 <h3 id="function-isenabled">function isEnabled<a class="headerlink" href="#function-isenabled" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isEnabled</span><span class="p">(</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">Feature</span><span class="w"> </span><span class="n">feature</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isEnabled</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">Feature</span><span class="w"> </span><span class="n">feature</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Whether a feature is enabled. </p>
-<p><strong>Return</strong>: the consumer's override if one was set, otherwise the feature's built-in default. </p>
+<p><strong>Return</strong>: false if this build does not provide the feature, otherwise the consumer's override if one was set, otherwise the feature's built-in default. </p>
 <h3 id="function-seturllauncher">function setUrlLauncher<a class="headerlink" href="#function-seturllauncher" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setUrlLauncher</span><span class="p">(</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">UrlLauncherPtr</span><span class="w"> </span><span class="n">launcher</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setUrlLauncher</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">UrlLauncherPtr</span><span class="w"> </span><span class="n">launcher</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Substitutes a consumer-supplied launcher for the one used to open URLs (e.g. by the "Report Bug in aIDE" action), instead of the default OS-backed launcher. </p>
 <p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
 <h3 id="function-urllauncher">function urlLauncher<a class="headerlink" href="#function-urllauncher" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">UrlLauncherPtr</span><span class="w"> </span><span class="n">urlLauncher</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">UrlLauncherPtr</span><span class="w"> </span><span class="n">urlLauncher</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>The consumer-supplied URL launcher override, if any. </p>
 <p><strong>Return</strong>: the overriding launcher, or nullptr if none was set - in which case the caller should fall back to the default OS-backed launcher. </p>
 <h3 id="function-sethelpbaseurl">function setHelpBaseUrl<a class="headerlink" href="#function-sethelpbaseurl" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setHelpBaseUrl</span><span class="p">(</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QUrl</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">baseUrl</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setHelpBaseUrl</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QUrl</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">baseUrl</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Sets the Help Base URL, the root of the client's web help. </p>
 <p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
 <p>A Help Topic resolves to <code>&lt;base&gt;/&lt;topic-id&gt;/</code>; a missing trailing slash on the base is added. Without a base URL help stays inactive even when <a href="./#enumvalue-help">Feature::Help</a> is enabled. </p>
 <h3 id="function-helpbaseurl">function helpBaseUrl<a class="headerlink" href="#function-helpbaseurl" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QUrl</span><span class="w"> </span><span class="n">helpBaseUrl</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QUrl</span><span class="w"> </span><span class="n">helpBaseUrl</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>The Help Base URL, or an empty QUrl if none was set. </p>
 <h3 id="function-remaphelptopic">function remapHelpTopic<a class="headerlink" href="#function-remaphelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">remapHelpTopic</span><span class="p">(</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">source</span><span class="p">,</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">target</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">remapHelpTopic</span><span class="p">(</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">source</span><span class="p">,</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">target</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>Sends the Help Topic <code>source</code> to the location of <code>target</code>. </p>
 <p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
 <p>Remaps apply one step only (<code>a→b</code>, <code>b→c</code> sends <code>a</code> to <code>b</code>), and the last registration for <code>source</code> wins. Remapping onto a disabled topic does not disable <code>source</code>. An empty <code>target</code> is ignored with a logged warning (<code>source</code> keeps its declared ID); to turn a topic's help off, use <a href="./#function-disablehelptopic">disableHelpTopic()</a>. </p>
 <h3 id="function-remappedhelptopic">function remappedHelpTopic<a class="headerlink" href="#function-remappedhelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">remappedHelpTopic</span><span class="p">(</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">remappedHelpTopic</span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Where the Help Topic <code>id</code> resolves to after remapping. </p>
 <p><strong>Return</strong>: the remap target if <code>id</code> was remapped, otherwise <code>id</code>. </p>
 <h3 id="function-disablehelptopic">function disableHelpTopic<a class="headerlink" href="#function-disablehelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">disableHelpTopic</span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">disableHelpTopic</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Turns off help for the Help Topic <code>id</code>. </p>
 <p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
 <p>Checked against the declared ID, before any remap. </p>
 <h3 id="function-ishelptopicdisabled">function isHelpTopicDisabled<a class="headerlink" href="#function-ishelptopicdisabled" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpTopicDisabled</span><span class="p">(</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpTopicDisabled</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Whether <a href="./#function-disablehelptopic">disableHelpTopic()</a> was called for <code>id</code>. </p>
 <h3 id="function-declarehelptopic">function declareHelpTopic<a class="headerlink" href="#function-declarehelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">declareHelpTopic</span><span class="p">(</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">declareHelpTopic</span><span class="p">(</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Declares the widget Help Topic <code>id</code> up front. </p>
 <p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
 <p>Settings pages declare their topics themselves; widget topics set with <a href="../namespaceaide/#function-sethelptopic">aide::setHelpTopic()</a> are only known once the widget exists. Declaring them here lets <a href="../classaide_1_1Application/#function-declaredhelptopics">Application::declaredHelpTopics()</a> list them even when the widgets are created lazily. Declaring an empty ID or the same ID twice has no further effect. </p>
 <h3 id="function-declaredwidgethelptopics">function declaredWidgetHelpTopics<a class="headerlink" href="#function-declaredwidgethelptopics" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredWidgetHelpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredWidgetHelpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>The widget Help Topics passed to <a href="./#function-declarehelptopic">declareHelpTopic()</a>, sorted, as declared: before any disable or remap. </p>
 <hr />
-<p>Updated on 2026-12-05 at 18:21:06 +0000</p>
+<p>Updated on 2026-12-06 at 10:22:35 +0000</p>
 
 
 

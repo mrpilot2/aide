@@ -502,6 +502,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="CMake options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tool-windows-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Windows component
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1786,6 +1803,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="CMake options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tool-windows-component" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Windows component
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -1971,9 +2005,23 @@ own help site.</p>
 <td><code>OFF</code></td>
 <td>Enable link-time optimization</td>
 </tr>
+<tr>
+<td><code>AIDE_ENABLE_TOOL_WINDOWS</code></td>
+<td><code>OFF</code></td>
+<td>Build the Tool Windows component (see below)</td>
+</tr>
+<tr>
+<td><code>AIDE_ALLOW_STATIC_ADS</code></td>
+<td><code>OFF</code></td>
+<td>Allow a static Qt-Advanced-Docking-System (see below)</td>
+</tr>
 </tbody>
 </table>
 <p>Set them with <code>-DAIDE_ENABLE_DEMO=OFF</code> on the CMake command line or via <code>FetchContent_Declare</code>'s <code>CMAKE_ARGS</code>.</p>
+<h3 id="tool-windows-component">Tool Windows component<a class="headerlink" href="#tool-windows-component" title="Permanent link">&para;</a></h3>
+<p>Tool Windows (<code>ApplicationConfig::Feature::ToolWindows</code>) are an optional build component, because they need <a href="https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System">Qt-Advanced-Docking-System</a> (ADS, LGPL-2.1). Without <code>AIDE_ENABLE_TOOL_WINDOWS=ON</code>, ADS is neither fetched nor linked, and enabling the feature at runtime has no effect (<code>ApplicationConfig::isAvailable()</code> tells which build you have).</p>
+<p>With the component on, aIDE looks for the CMake package <code>qtadvanceddocking-qt6</code> (target <code>ads::qtadvanceddocking-qt6</code>). aIDE's presets turn the component on. aIDE's own Conan integration (<code>conan_provider.cmake</code>) first looks for an installed <code>qtadvanceddocking-qt6</code> (for example Debian/Ubuntu's <code>libqt-advanced-docking-system-dev</code>, or one under <code>CMAKE_PREFIX_PATH</code>) and uses it when found. Otherwise it exports the local recipe in <code>conan/recipes/qt-advanced-docking-system</code> as <code>qt-advanced-docking-system/5.1.1@aide/system-qt</code> and sets the <code>tool_windows</code> option of <code>conanfile.py</code>. That recipe builds ADS from source against the <strong>system Qt</strong> you build aIDE with, so no second Qt is downloaded or built. It finds that Qt through <code>CMAKE_PREFIX_PATH</code>, <code>Qt6_DIR</code>, or Qt on <code>PATH</code>. On Linux, ADS needs the Qt private GUI headers (for example Ubuntu's <code>qt6-base-private-dev</code> or Fedora's <code>qt6-qtbase-private-devel</code>; the Qt online installer and aqt include them) and the libxcb headers (<code>libxcb1-dev</code>, <code>libxcb-devel</code>). Other build setups provide <code>qtadvanceddocking-qt6</code> themselves.</p>
+<p>ADS is LGPL-2.1, so aIDE links it <strong>dynamically</strong>, as it does Qt. Configuring against a static ADS fails unless you set <code>AIDE_ALLOW_STATIC_ADS=ON</code>, which you should do only if you meet the LGPL relinking requirements. An installed aIDE built with the component requires <code>qtadvanceddocking-qt6</code> from its package config, and sets <code>AIDE_ENABLE_TOOL_WINDOWS</code> for you.</p>
 
 
 
