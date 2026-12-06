@@ -39,8 +39,10 @@ if(NOT "${res_var}" STREQUAL "0")
         "Checking if commit ${git_hash} is marked as breaking change."
       )
 
+      # The raw message, so that ^ anchors at the subject line, not at the
+      # "commit <hash>" header that git show prints.
       execute_process(
-        COMMAND git show -s ${git_hash}
+        COMMAND git log -1 --format=%B ${git_hash}
         OUTPUT_VARIABLE COMMIT_MESSAGE
       )
 
@@ -49,8 +51,8 @@ if(NOT "${res_var}" STREQUAL "0")
       string(STRIP "${COMMIT_MESSAGE}" COMMIT_MESSAGE)
 
       if(
-        "${COMMIT_MESSAGE}" MATCHES ".*BREAKING CHANGE:.*"
-        OR "${COMMIT_MESSAGE}" MATCHES "^[a-z]+(\(.*\))?!:.*"
+        "${COMMIT_MESSAGE}" MATCHES "(^|\n)BREAKING[ -]CHANGE:"
+        OR "${COMMIT_MESSAGE}" MATCHES "^[a-z]+(\\([^)]*\\))?!:"
       )
         message(
           STATUS
