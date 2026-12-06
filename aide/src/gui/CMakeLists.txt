@@ -93,6 +93,9 @@ if(AIDE_ENABLE_TOOL_WINDOWS)
   target_sources(AideGui PRIVATE toolwindows/dockingcentralarea.cpp)
   target_compile_definitions(AideGui PRIVATE AIDE_HAS_TOOL_WINDOWS)
   target_link_libraries(AideGui PRIVATE ads::qtadvanceddocking-qt6)
+  if(TARGET aide_ads_runtime)
+    add_dependencies(AideGui aide_ads_runtime)
+  endif()
 endif()
 
 set_source_files_properties(
