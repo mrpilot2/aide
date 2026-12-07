@@ -11,7 +11,6 @@
 
 #include "dockingtoolwindowview.hpp"
 
-using aide::ToolWindowAnchor;
 using aide::gui::DockingCentralArea;
 using aide::gui::ToolWindowBar;
 
