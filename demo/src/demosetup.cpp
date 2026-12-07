@@ -4,6 +4,7 @@
 #include <utility>
 
 #include <QDir>
+#include <QIcon>
 #include <QLabel>
 #include <QMenu>
 #include <QMenuBar>
@@ -252,6 +253,7 @@ namespace demo
         app.toolWindowManager().registerToolWindow(
             aide::ToolWindowDescriptor{aide::HierarchicalId("Project"),
                                        QApplication::tr("Project")}
+                .setIcon(QIcon::fromTheme("folder"))
                 .setDefaultPlace(aide::ToolWindowAnchor::Left,
                                  aide::ToolWindowSplit::Primary)
                 .setInitiallyVisible(true)
