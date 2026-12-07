@@ -4,6 +4,7 @@
 
 #include <QAbstractButton>
 #include <QCoreApplication>
+#include <QImage>
 #include <QLabel>
 #include <QLineEdit>
 #include <QSignalSpy>
@@ -93,13 +94,38 @@ namespace
         {
             auto* const title = titleBar(id);
             REQUIRE(title != nullptr);
-            const auto end = title->mapFrom(&mainWindow(), target);
+            drag(*title, target);
+        }
 
-            QTest::mousePress(title, Qt::LeftButton, {},
-                              title->rect().center());
-            QTest::mouseMove(title, end);
-            QTest::mouseRelease(title, Qt::LeftButton, {}, end);
+        // Drags @p handle with @p button and drops it at @p target, in main
+        // window coordinates.
+        void drag(QWidget& handle, QPoint target,
+                  Qt::MouseButton button = Qt::LeftButton) const
+        {
+            const auto end = handle.mapFrom(&mainWindow(), target);
+            QTest::mousePress(&handle, button, {}, handle.rect().center());
+            QTest::mouseMove(&handle, end);
+            QTest::mouseRelease(&handle, button, {}, end);
             QCoreApplication::processEvents();
+        }
+
+        // The overlay highlighting the place a drag aims at.
+        [[nodiscard]] QWidget* dropOverlay() const
+        {
+            return mainWindow().findChild<QWidget*>(
+                "aide_toolWindowDropOverlay");
+        }
+
+        // Whether the drop overlay paints anything at @p point, in main
+        // window coordinates.
+        [[nodiscard]] bool isHighlighted(QPoint point) const
+        {
+            auto* const overlay = dropOverlay();
+            REQUIRE(overlay != nullptr);
+            const auto image = overlay->grab().toImage();
+            const auto pixel = overlay->mapFrom(&mainWindow(), point) *
+                               image.devicePixelRatio();
+            return image.pixelColor(pixel).alpha() > 0;
         }
 
         // The docking area inside the Tool Window Bars, in main window
@@ -110,6 +136,27 @@ namespace
                 mainWindow().findChild<QWidget*>("aide_dockManager");
             REQUIRE(area != nullptr);
             return rect(*area);
+        }
+
+        // Moves a drag of @p handle, already pressed, to @p target, in main
+        // window coordinates; true if the overlay is shown and highlights
+        // @p target but not the central widget.
+        [[nodiscard]] bool aimHighlightsOnlyTarget(QWidget& handle,
+                                                   QPoint target) const
+        {
+            QTest::mouseMove(&handle, handle.mapFrom(&mainWindow(), target));
+            const auto centralCenter = rect(*central).center();
+            return dropOverlay()->isVisible() && isHighlighted(target) &&
+                   !isHighlighted(centralCenter);
+        }
+
+        // The point EDGE_DISTANCE inside the left edge of the docking
+        // area, at @p fraction of its height.
+        [[nodiscard]] QPoint onLeftEdge(double fraction) const
+        {
+            const auto area = dockingArea();
+            return {area.left() + EDGE_DISTANCE,
+                    area.top() + static_cast<int>(area.height() * fraction)};
         }
 
         // The point EDGE_DISTANCE inside the right edge of the docking
@@ -271,4 +318,145 @@ TEST_CASE("A dropped Tool Window's bar button moves to its new place",
             fixture.rect(*rightSeparator).top());
     REQUIRE(fixture.rect(*rightSeparator).bottom() <
             fixture.rect(*fixture.barButton(PROJECT)).top());
+}
+
+TEST_CASE("While a Tool Window is dragged, the place it aims at is highlighted",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const DraggableProject fixture;
+    fixture.showMainWindow();
+    auto* const title = fixture.titleBar(PROJECT);
+    REQUIRE(title != nullptr);
+    const auto area = fixture.dockingArea();
+    // The bottom right corner is nearer the bottom edge than the right one.
+    const QPoint corner{area.right() - (2 * EDGE_DISTANCE),
+                        area.bottom() - EDGE_DISTANCE};
+    const std::array targets{
+        fixture.onLeftEdge(LEFT_HALF),
+        fixture.onLeftEdge(LOWER_HALF),
+        fixture.onRightEdge(LEFT_HALF),
+        fixture.onRightEdge(LOWER_HALF),
+        fixture.onBottomEdge(LEFT_HALF),
+        fixture.onBottomEdge(LOWER_HALF),
+        corner,
+    };
+
+    QTest::mousePress(title, Qt::LeftButton, {}, title->rect().center());
+    for (const auto& target : targets) {
+        CHECK(fixture.aimHighlightsOnlyTarget(*title, target));
+    }
+    QTest::mouseRelease(title, Qt::LeftButton, {},
+                        title->mapFrom(&fixture.mainWindow(), corner));
+}
+
+TEST_CASE("Over the central area a drag highlights nothing", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const DraggableProject fixture;
+    fixture.showMainWindow();
+    auto* const title = fixture.titleBar(PROJECT);
+    REQUIRE(title != nullptr);
+    const auto centralCenter = fixture.rect(*fixture.central).center();
+    const auto end = title->mapFrom(&fixture.mainWindow(), centralCenter);
+
+    QTest::mousePress(title, Qt::LeftButton, {}, title->rect().center());
+    QTest::mouseMove(title, end);
+    REQUIRE(fixture.dropOverlay()->isVisible());
+    REQUIRE_FALSE(fixture.isHighlighted(fixture.onLeftEdge(LEFT_HALF)));
+    REQUIRE_FALSE(fixture.isHighlighted(centralCenter));
+    QTest::mouseRelease(title, Qt::LeftButton, {}, end);
+    QCoreApplication::processEvents();
+
+    REQUIRE_FALSE(fixture.dropOverlay()->isVisible());
+    REQUIRE(fixture.manager().anchor(PROJECT) == ToolWindowAnchor::Left);
+}
+
+TEST_CASE("Only the left mouse button drags a Tool Window", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const DraggableProject fixture;
+    fixture.showMainWindow();
+    auto* const title = fixture.titleBar(PROJECT);
+    REQUIRE(title != nullptr);
+
+    fixture.drag(*title, fixture.onRightEdge(LOWER_HALF), Qt::RightButton);
+
+    REQUIRE_FALSE(fixture.dropOverlay()->isVisible());
+    REQUIRE(fixture.manager().anchor(PROJECT) == ToolWindowAnchor::Left);
+    REQUIRE(fixture.manager().split(PROJECT) == ToolWindowSplit::Primary);
+}
+
+TEST_CASE("Double-clicking a Tool Window's title bar keeps it docked",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const DraggableProject fixture;
+    fixture.showMainWindow();
+    auto* const title = fixture.titleBar(PROJECT);
+    REQUIRE(title != nullptr);
+
+    QTest::mouseDClick(title, Qt::LeftButton, {}, title->rect().center());
+    QCoreApplication::processEvents();
+
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+    REQUIRE(fixture.manager().anchor(PROJECT) == ToolWindowAnchor::Left);
+    REQUIRE(fixture.projectContent->window() == &fixture.mainWindow());
+}
+
+TEST_CASE("Dragging the free space of a title bar moves its Tool Window",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const DraggableProject fixture;
+    fixture.showMainWindow();
+    QWidget* areaTitleBar = fixture.titleBar(PROJECT);
+    while (areaTitleBar != nullptr &&
+           !areaTitleBar->inherits("ads::CDockAreaTitleBar")) {
+        areaTitleBar = areaTitleBar->parentWidget();
+    }
+    REQUIRE(areaTitleBar != nullptr);
+
+    fixture.drag(*areaTitleBar, fixture.onRightEdge(LEFT_HALF));
+
+    REQUIRE(fixture.manager().anchor(PROJECT) == ToolWindowAnchor::Right);
+    REQUIRE(fixture.manager().split(PROJECT) == ToolWindowSplit::Primary);
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+}
+
+TEST_CASE("Dropping a Tool Window onto the active one makes it active instead",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const DraggableProject fixture;
+    auto* const logContent = new QLineEdit("log");
+    fixture.manager().registerToolWindow(
+        ToolWindowDescriptor{LOG, "Log"}
+            .setDefaultPlace(ToolWindowAnchor::Bottom, ToolWindowSplit::Primary)
+            .setInitiallyVisible(true),
+        logContent);
+    fixture.showMainWindow();
+    logContent->setFocus();
+    QCoreApplication::processEvents();
+    REQUIRE(fixture.manager().activeToolWindow() == LOG);
+    const QSignalSpy activeChanged(&fixture.manager(),
+                                   SIGNAL(activeToolWindowChanged()));
+
+    fixture.dragTitleBar(PROJECT, fixture.onBottomEdge(LEFT_HALF));
+
+    REQUIRE_FALSE(fixture.manager().isVisible(LOG));
+    REQUIRE(fixture.manager().activeToolWindow() == PROJECT);
+    REQUIRE(activeChanged.count() >= 1);
 }
