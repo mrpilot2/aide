@@ -1734,6 +1734,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-onusertogglestoolwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function onUserTogglesToolWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-ontoolwindowfocused" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1824,6 +1835,10 @@ summary: What the Tool Window view reports back to the Tool Window Manager: thin
 </tr>
 <tr>
 <td>virtual void</td>
+<td><strong><a href="./#function-onusertogglestoolwindow">onUserTogglesToolWindow</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>The user clicked the Tool Window Bar button of <code>id</code>.</td>
+</tr>
+<tr>
+<td>virtual void</td>
 <td><strong><a href="./#function-ontoolwindowfocused">onToolWindowFocused</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>Keyboard focus moved into <code>id</code>.</td>
 </tr>
 </tbody>
@@ -1862,15 +1877,22 @@ summary: What the Tool Window view reports back to the Tool Window Manager: thin
 </code></pre></div>
 <p>The user asked to hide <code>id</code> (its title bar's hide button). </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-onuserhidestoolwindow">aide::core::ToolWindowManager::onUserHidesToolWindow</a></p>
-<h3 id="function-ontoolwindowfocused">function onToolWindowFocused<a class="headerlink" href="#function-ontoolwindowfocused" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onToolWindowFocused</span><span class="p">(</span>
+<h3 id="function-onusertogglestoolwindow">function onUserTogglesToolWindow<a class="headerlink" href="#function-onusertogglestoolwindow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserTogglesToolWindow</span><span class="p">(</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>The user clicked the Tool Window Bar button of <code>id</code>. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-onusertogglestoolwindow">aide::core::ToolWindowManager::onUserTogglesToolWindow</a></p>
+<h3 id="function-ontoolwindowfocused">function onToolWindowFocused<a class="headerlink" href="#function-ontoolwindowfocused" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onToolWindowFocused</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>Keyboard focus moved into <code>id</code>. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-ontoolwindowfocused">aide::core::ToolWindowManager::onToolWindowFocused</a></p>
 <hr />
-<p>Updated on 2026-12-07 at 14:31:18 +0000</p>
+<p>Updated on 2026-12-07 at 17:18:05 +0000</p>
 
 
 

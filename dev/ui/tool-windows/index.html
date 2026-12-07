@@ -1290,6 +1290,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-window-bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Window Bars
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#activating-showing-and-hiding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1879,6 +1890,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tool-window-bars" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Window Bars
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#activating-showing-and-hiding" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2081,7 +2103,7 @@
 <tr>
 <td><code>setIcon()</code></td>
 <td>none</td>
-<td>Icon of the activate action (and, in later versions, of the Tool Window Bar button).</td>
+<td>Icon of the activate action and of the Tool Window Bar button. Without one, the button shows the title's first letter.</td>
 </tr>
 <tr>
 <td><code>setDefaultPlace()</code></td>
@@ -2121,6 +2143,11 @@
 <hr />
 <h2 id="the-title-bar">The title bar<a class="headerlink" href="#the-title-bar" title="Permanent link">&para;</a></h2>
 <p>Each Tool Window has a title bar with its title and a "—" hide button. The button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap. Dragging the title bar does nothing yet.</p>
+<hr />
+<h2 id="tool-window-bars">Tool Window Bars<a class="headerlink" href="#tool-window-bars" title="Permanent link">&para;</a></h2>
+<p>aIDE puts a <strong>Tool Window Bar</strong> along the left, right and bottom edge of the main window, around the docking area. Each bar has a button for every Tool Window on its Anchor: the Primary Split's buttons first (top, or left on the bottom bar), then a separator, then the Secondary Split's. The separator shows only when both Splits have buttons, and a bar only when it has any. Buttons follow registration order within a Split, and appear and disappear as you register and unregister Tool Windows.</p>
+<p>A button shows the descriptor's icon, or the title's first letter. Its tooltip is the title plus the activate action's current shortcut ("Project (Alt+1)"), and it follows Keymap changes. The button is highlighted (checked) while its Tool Window is visible, however that came about: a click, the shortcut, the hide button or a call from code.</p>
+<p>A left click toggles the Tool Window: a hidden one is activated (shown and focused), a visible one is hidden. Bar buttons never take the keyboard focus. A right click does nothing; bars have no context menu.</p>
 <hr />
 <h2 id="activating-showing-and-hiding">Activating, showing and hiding<a class="headerlink" href="#activating-showing-and-hiding" title="Permanent link">&para;</a></h2>
 <p>Every registered Tool Window gets an <strong>activate action</strong> in the ActionRegistry, so it appears in the Keymap. Its ID is the Tool Window ID under <code>CONSTANTS().WINDOW_TOOL_WINDOWS</code>: Tool Window ID <code>Project</code> gets <code>Main Menu/Window/Tool Windows/Project</code>. The Keymap shows the ID's levels, so choose levels that read well there. The action's shortcut works anywhere in the main window.</p>

@@ -1800,6 +1800,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-settoolwindowplace" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setToolWindowPlace
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-showtoolwindow" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1919,7 +1930,7 @@
 <tbody>
 <tr>
 <td></td>
-<td><strong><a href="./#function-dockingtoolwindowview">DockingToolWindowView</a></strong>(QMainWindow &amp; mainWindow, ads::CDockManager &amp; dockManager)</td>
+<td><strong><a href="./#function-dockingtoolwindowview">DockingToolWindowView</a></strong>(QMainWindow &amp; mainWindow, ads::CDockManager &amp; dockManager, <a href="../structaide_1_1gui_1_1ToolWindowBars/">ToolWindowBars</a> bars)</td>
 </tr>
 <tr>
 <td></td>
@@ -1956,6 +1967,10 @@
 <tr>
 <td>virtual void</td>
 <td><strong><a href="./#function-removetoolwindow">removeToolWindow</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) override<br>Removes the Tool Window and destroys its content.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-settoolwindowplace">setToolWindowPlace</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, <a href="../structaide_1_1core_1_1ToolWindowPlace/">core::ToolWindowPlace</a> place) override<br>Tells the view where a Tool Window lives while it is hidden, so its Tool Window Bar button sits at <code>place</code>.</td>
 </tr>
 <tr>
 <td>virtual void</td>
@@ -2022,13 +2037,15 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">gui</span><span class="o">::</span><span class="n">DockingToolWindowView</span><span class="p">;</span>
 </code></pre></div>
 <p>Presents Tool Windows as ADS dock widgets around the central area (ADR 0002, 0003). </p>
-<p>All Tool Windows at one place share one ADS dock area; the Tool Window Manager keeps at most one of them open. A dock area for a place is created next to the central area (Left, Right) or below everything (Bottom), or next to the dock area of the same Anchor's other Split. Dock widgets can't be dragged, floated or closed through ADS; the title bar's hide button reports to the listener instead. </p>
+<p>All Tool Windows at one place share one ADS dock area; the Tool Window Manager keeps at most one of them open. A dock area for a place is created next to the central area (Left, Right) or below everything (Bottom), or next to the dock area of the same Anchor's other Split. Dock widgets can't be dragged, floated or closed through ADS; the title bar's hide button reports to the listener instead.</p>
+<p>Every Tool Window also has a button on the Tool Window Bar of its Anchor, checked while the Tool Window is visible; clicking it reports a toggle to the listener. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-dockingtoolwindowview">function DockingToolWindowView<a class="headerlink" href="#function-dockingtoolwindowview" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">DockingToolWindowView</span><span class="p">(</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">QMainWindow</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mainWindow</span><span class="p">,</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">ads</span><span class="o">::</span><span class="n">CDockManager</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dockManager</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">ads</span><span class="o">::</span><span class="n">CDockManager</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dockManager</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">ToolWindowBars</span><span class="w"> </span><span class="n">bars</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-dockingtoolwindowview_1">function ~DockingToolWindowView<a class="headerlink" href="#function-dockingtoolwindowview_1" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">~</span><span class="n">DockingToolWindowView</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
@@ -2084,42 +2101,51 @@
 </code></pre></div>
 <p>Removes the Tool Window and destroys its content. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-removetoolwindow">aide::core::ToolWindowView::removeToolWindow</a></p>
-<h3 id="function-showtoolwindow">function showToolWindow<a class="headerlink" href="#function-showtoolwindow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">showToolWindow</span><span class="p">(</span>
+<h3 id="function-settoolwindowplace">function setToolWindowPlace<a class="headerlink" href="#function-settoolwindowplace" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setToolWindowPlace</span><span class="p">(</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">place</span>
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
+<p>Tells the view where a Tool Window lives while it is hidden, so its Tool Window Bar button sits at <code>place</code>. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-settoolwindowplace">aide::core::ToolWindowView::setToolWindowPlace</a></p>
+<p>A newly added Tool Window lives at its descriptor's default place. </p>
+<h3 id="function-showtoolwindow">function showToolWindow<a class="headerlink" href="#function-showtoolwindow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">showToolWindow</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">place</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
 <p>Shows the Tool Window at <code>place</code>, moving it there if needed. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-showtoolwindow">aide::core::ToolWindowView::showToolWindow</a></p>
 <h3 id="function-hidetoolwindow">function hideToolWindow<a class="headerlink" href="#function-hidetoolwindow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">hideToolWindow</span><span class="p">(</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">hideToolWindow</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-hidetoolwindow">aide::core::ToolWindowView::hideToolWindow</a></p>
 <h3 id="function-focustoolwindow">function focusToolWindow<a class="headerlink" href="#function-focustoolwindow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">focusToolWindow</span><span class="p">(</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">focusToolWindow</span><span class="p">(</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Moves keyboard focus into a shown Tool Window. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-focustoolwindow">aide::core::ToolWindowView::focusToolWindow</a></p>
 <h3 id="function-hasfocus">function hasFocus<a class="headerlink" href="#function-hasfocus" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">hasFocus</span><span class="p">(</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">hasFocus</span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-hasfocus">aide::core::ToolWindowView::hasFocus</a></p>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-eventfilter">function eventFilter<a class="headerlink" href="#function-eventfilter" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">eventFilter</span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">watched</span><span class="p">,</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="n">QEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">eventFilter</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">watched</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="n">QEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-07 at 14:31:18 +0000</p>
+<p>Updated on 2026-12-07 at 17:18:05 +0000</p>
 
 
 

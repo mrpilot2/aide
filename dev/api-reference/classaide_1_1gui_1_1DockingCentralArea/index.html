@@ -1908,7 +1908,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">gui</span><span class="o">::</span><span class="n">DockingCentralArea</span><span class="p">;</span>
 </code></pre></div>
 <p>The central area of the Tool Windows docking layout. </p>
-<p>Makes an ADS dock manager the main window's central widget and puts the client's content into the dock manager's central dock widget. The content sits in a host widget of its own: ADS keeps a plain pointer to its dock widget's widget, which would dangle if the client deleted its central widget, while the host's layout tracks such a deletion.</p>
+<p>Makes an ADS dock manager, framed by the three Tool Window Bars, the main window's central widget and puts the client's content into the dock manager's central dock widget. The content sits in a host widget of its own: ADS keeps a plain pointer to its dock widget's widget, which would dangle if the client deleted its central widget, while the host's layout tracks such a deletion.</p>
 <p>Only this adapter (and later ones in toolwindows/) talks to ADS (ADR 0003). </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-dockingcentralarea">function DockingCentralArea<a class="headerlink" href="#function-dockingcentralarea" title="Permanent link">&para;</a></h3>
@@ -1959,7 +1959,7 @@
 <p>Where Tool Windows are shown; null without Tool Windows. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1gui_1_1CentralArea/#function-toolwindowview">aide::gui::CentralArea::toolWindowView</a></p>
 <hr />
-<p>Updated on 2026-12-07 at 14:31:18 +0000</p>
+<p>Updated on 2026-12-07 at 17:18:05 +0000</p>
 
 
 
