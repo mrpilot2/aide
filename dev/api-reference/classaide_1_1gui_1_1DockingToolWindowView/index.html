@@ -2037,7 +2037,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">gui</span><span class="o">::</span><span class="n">DockingToolWindowView</span><span class="p">;</span>
 </code></pre></div>
 <p>Presents Tool Windows as ADS dock widgets around the central area (ADR 0002, 0003). </p>
-<p>All Tool Windows at one place share one ADS dock area; the Tool Window Manager keeps at most one of them open. A dock area for a place is created next to the central area (Left, Right) or below everything (Bottom), or next to the dock area of the same Anchor's other Split. Dock widgets can't be dragged, floated or closed through ADS; the title bar's hide button reports to the listener instead.</p>
+<p>All Tool Windows at one place share one ADS dock area; the Tool Window Manager keeps at most one of them open. A dock area for a place is created next to the central area (Left, Right) or below everything (Bottom), or next to the dock area of the same Anchor's other Split. Dock widgets can't be dragged, floated or closed through ADS; the title bar's hide button reports to the listener instead, and a <a href="../classaide_1_1gui_1_1ToolWindowDragController/">ToolWindowDragController</a> drags them by their title bars onto the six places only.</p>
 <p>Every Tool Window also has a button on the Tool Window Bar of its Anchor, checked while the Tool Window is visible; clicking it reports a toggle to the listener. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-dockingtoolwindowview">function DockingToolWindowView<a class="headerlink" href="#function-dockingtoolwindowview" title="Permanent link">&para;</a></h3>
@@ -2145,7 +2145,7 @@
 <a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-07 at 17:18:05 +0000</p>
+<p>Updated on 2026-12-07 at 22:18:47 +0000</p>
 
 
 

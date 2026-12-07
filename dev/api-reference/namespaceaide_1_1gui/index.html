@@ -1783,6 +1783,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-dropplaceat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function dropPlaceAt
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-droprect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function dropRect
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1906,6 +1928,10 @@
 <td>struct</td>
 <td><strong><a href="../structaide_1_1gui_1_1ToolWindowBars/">aide::gui::ToolWindowBars</a></strong> <br>The three Tool Window Bars, owned by their parent widget.</td>
 </tr>
+<tr>
+<td>class</td>
+<td><strong><a href="../classaide_1_1gui_1_1ToolWindowDragController/">aide::gui::ToolWindowDragController</a></strong> <br>Drags Tool Windows by their title bars onto the six places (ADR 0002).</td>
+</tr>
 </tbody>
 </table>
 <h2 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h2>
@@ -1960,6 +1986,14 @@
 <td>void</td>
 <td><strong><a href="./#function-uninstallchangedetector">unInstallChangeDetector</a></strong>(const QObject * widget, const <a href="./#using-settingsdialogcontrollerptr">SettingsDialogControllerPtr</a> &amp; controller)</td>
 </tr>
+<tr>
+<td>std::optional&lt; <a href="../structaide_1_1core_1_1ToolWindowPlace/">core::ToolWindowPlace</a> &gt;</td>
+<td><strong><a href="./#function-dropplaceat">dropPlaceAt</a></strong>(QSize size, QPoint pos)<br>The place a drop at <code>pos</code> in an area of <code>size</code> goes to, if any.</td>
+</tr>
+<tr>
+<td>QRect</td>
+<td><strong><a href="./#function-droprect">dropRect</a></strong>(QSize size, <a href="../structaide_1_1core_1_1ToolWindowPlace/">core::ToolWindowPlace</a> place)<br>The part of an area of <code>size</code> highlighted while aiming at <code>place</code>.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="types-documentation">Types Documentation<a class="headerlink" href="#types-documentation" title="Permanent link">&para;</a></h2>
@@ -2001,8 +2035,22 @@
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SettingsDialogControllerPtr</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">controller</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span>
 </code></pre></div>
+<h3 id="function-dropplaceat">function dropPlaceAt<a class="headerlink" href="#function-dropplaceat" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dropPlaceAt</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">QSize</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">QPoint</span><span class="w"> </span><span class="n">pos</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span>
+</code></pre></div>
+<p>The place a drop at <code>pos</code> in an area of <code>size</code> goes to, if any. </p>
+<h3 id="function-droprect">function dropRect<a class="headerlink" href="#function-droprect" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">QRect</span><span class="w"> </span><span class="n">dropRect</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">QSize</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">place</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span>
+</code></pre></div>
+<p>The part of an area of <code>size</code> highlighted while aiming at <code>place</code>. </p>
 <hr />
-<p>Updated on 2026-12-07 at 17:18:04 +0000</p>
+<p>Updated on 2026-12-07 at 22:18:47 +0000</p>
 
 
 
