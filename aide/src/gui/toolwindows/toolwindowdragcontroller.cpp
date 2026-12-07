@@ -9,9 +9,6 @@
 #include <QTimer>
 #include <QWidget>
 
-using aide::HierarchicalId;
-using aide::ToolWindowAnchor;
-using aide::ToolWindowSplit;
 using aide::core::ToolWindowPlace;
 using aide::gui::ToolWindowDragController;
 
