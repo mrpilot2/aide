@@ -1,108 +1,52 @@
-#include <array>
-#include <map>
-#include <optional>
+#include <memory>
+#include <vector>
 
 #include <catch2/catch_test_macros.hpp>
 
 #include <QKeySequence>
 #include <QList>
 
-#include <aide/actionregistryinterface.hpp>
 #include <aide/hierarchicalid.hpp>
 
+#include "actionregistry.hpp"
+#include "mocksettings.hpp"
+#include "nulllogger.hpp"
 #include "settings/keymap/pendingkeymapstate.hpp"
 
-using aide::Action;
-using aide::ActionRegistryInterface;
-using aide::ActionRegistryInterfacePtr;
+using aide::ActionRegistry;
 using aide::HierarchicalId;
-using aide::MenuContainerInterface;
-using aide::MenuContainerInterfacePtr;
 using aide::core::PendingKeymapState;
+using aide::test::MockSettings;
+using aide::test::NullLogger;
 
 namespace
 {
-    class StubRegistry : public ActionRegistryInterface
+    // The registry keeps a reference to the settings, so both live together.
+    struct RegistryFixture
     {
-    public:
+        MockSettings settings;
+        std::shared_ptr<ActionRegistry> registry{
+            std::make_shared<ActionRegistry>(settings,
+                                             std::make_shared<NullLogger>())};
+
         void addAction(const HierarchicalId& id,
-                       const QList<QKeySequence>& defaultSequences = {})
+                       const std::vector<QKeySequence>& defaultSequences = {})
         {
-            Action act;
-            act.defaultKeySequences = defaultSequences;
-            m_actions[id]           = act;
+            registry->registerAction(nullptr, id, defaultSequences);
         }
 
-        void unregisterAction(const HierarchicalId& uniqueId) override
+        [[nodiscard]] QList<QKeySequence> currentShortcuts(
+            const HierarchicalId& id) const
         {
-            m_actions.erase(uniqueId);
+            return registry->actions().at(id).keySequences;
         }
-
-        void modifyShortcutsForAction(
-            HierarchicalId id, const QList<QKeySequence>& shortcuts) override
-        {
-            m_actions[id].keySequences = shortcuts;
-        }
-
-        [[nodiscard]] const std::map<HierarchicalId, Action>& actions()
-            const override
-        {
-            return m_actions;
-        }
-
-        void registerAction(QAction* /*action*/,
-                            const HierarchicalId& /*uniqueId*/) override
-        {}
-        void registerAction(QAction* /*action*/,
-                            const HierarchicalId& /*uniqueId*/,
-                            std::string /*description*/) override
-        {}
-        void registerAction(
-            QAction* /*action*/, const HierarchicalId& /*uniqueId*/,
-            const std::vector<QKeySequence>& /*defaultKeySequences*/) override
-        {}
-        void registerAction(
-            QAction* /*action*/, const HierarchicalId& /*uniqueId*/,
-            std::string /*description*/,
-            const std::vector<QKeySequence>& /*defaultKeySequences*/) override
-        {}
-        [[nodiscard]] std::optional<QAction*> action(
-            const HierarchicalId& /*id*/) const override
-        {
-            return {};
-        }
-        MenuContainerInterface* createMenu(
-            const HierarchicalId& /*uniqueId*/) override
-        {
-            return nullptr;
-        }
-        MenuContainerInterface* createMenu(const HierarchicalId& /*uniqueId*/,
-                                           QWidget* /*parent*/) override
-        {
-            return nullptr;
-        }
-        [[nodiscard]] auto getMenuContainer(const HierarchicalId& /*uniqueId*/)
-            const -> std::optional<MenuContainerInterface*> override
-        {
-            return {};
-        }
-
-        [[nodiscard]] const std::map<HierarchicalId, MenuContainerInterfacePtr>&
-        menus() const override
-        {
-            return m_menus;
-        }
-
-    private:
-        std::map<HierarchicalId, Action> m_actions;
-        std::map<HierarchicalId, MenuContainerInterfacePtr> m_menus;
     };
 } // namespace
 
 TEST_CASE("A new PendingKeymapState with no actions")
 {
-    auto registry = std::make_shared<StubRegistry>();
-    const PendingKeymapState state(registry);
+    const RegistryFixture fixture;
+    const PendingKeymapState state(fixture.registry);
 
     SECTION("is not dirty")
     {
@@ -114,10 +58,10 @@ TEST_CASE("PendingKeymapState with one registered action")
 {
     const auto saveId = HierarchicalId("file")("save");
 
-    auto registry = std::make_shared<StubRegistry>();
-    registry->addAction(saveId, {QKeySequence("Ctrl+S")});
+    RegistryFixture fixture;
+    fixture.addAction(saveId, {QKeySequence("Ctrl+S")});
 
-    PendingKeymapState state(registry);
+    PendingKeymapState state(fixture.registry);
 
     SECTION("is not dirty initially")
     {
@@ -173,7 +117,7 @@ TEST_CASE("PendingKeymapState with one registered action")
         state.commitToRegistry();
 
         REQUIRE_FALSE(state.isAnyDirty());
-        REQUIRE(registry->actions().at(saveId).keySequences ==
+        REQUIRE(fixture.currentShortcuts(saveId) ==
                 QList<QKeySequence>{QKeySequence("Ctrl+W")});
     }
 
@@ -181,7 +125,7 @@ TEST_CASE("PendingKeymapState with one registered action")
     {
         state.commitToRegistry();
 
-        REQUIRE(registry->actions().at(saveId).keySequences.isEmpty());
+        REQUIRE(fixture.currentShortcuts(saveId).isEmpty());
     }
 
     SECTION("pendingShortcuts returns empty list for an unregistered id")
