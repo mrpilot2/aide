@@ -1248,6 +1248,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../ui/tool-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1261,10 +1289,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
@@ -1282,8 +1310,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1813,7 +1841,7 @@
 
 
 <h1 id="building-the-help-site">Building the Help Site<a class="headerlink" href="#building-the-help-site" title="Permanent link">&para;</a></h1>
-<p>Your End-User Help is your own mkdocs-material site, served at your <a href="../#turning-help-on">Help Base URL</a>. aIDE ships the pages for its <a href="../#built-in-help-topics">built-in Help Topics</a> (<code>appearance.md</code>, <code>keymap.md</code>, <code>notifications.md</code>); you pull them into your site with small <strong>stub</strong> pages that include them through <code>pymdownx.snippets</code>. The text then appears under your application's name, theme and URLs, and it always matches the aIDE version you link against.</p>
+<p>Your End-User Help is your own mkdocs-material site, served at your <a href="../#turning-help-on">Help Base URL</a>. aIDE ships the pages for its <a href="../#built-in-help-topics">built-in Help Topics</a> (<code>appearance.md</code>, <code>keymap.md</code>, <code>notifications.md</code>), plus <code>tool-windows.md</code> for applications with <a href="../../ui/tool-windows/">Tool Windows</a>; you pull them into your site with small <strong>stub</strong> pages that include them through <code>pymdownx.snippets</code>. The text then appears under your application's name, theme and URLs, and it always matches the aIDE version you link against.</p>
 <p>The demo application's help site in <a href="https://github.com/mrpilot2/aide/tree/develop/demo/help"><code>demo/help/</code></a> is the reference for this recipe: copy its <code>mkdocs.yml</code>, <code>requirements.txt</code> and stubs as a starting point.</p>
 <hr />
 <h2 id="step-1-get-aides-help-directory-from-cmake">Step 1: get aIDE's help directory from CMake<a class="headerlink" href="#step-1-get-aides-help-directory-from-cmake" title="Permanent link">&para;</a></h2>

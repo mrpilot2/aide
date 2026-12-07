@@ -1153,6 +1153,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../ui/tool-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1166,10 +1194,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
@@ -1187,8 +1215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1843,6 +1871,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-toolwindowview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function toolWindowView
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2020,6 +2059,10 @@
 <td>virtual <a href="../classaide_1_1widgets_1_1NotificationView/">aide::widgets::NotificationView</a> *</td>
 <td><strong><a href="./#function-notificationlogview">notificationLogView</a></strong>() const override<br>The aIDE-owned notification log view (#155), already wired so its "Notification Settings..." overflow entries open the Settings dialog on the built-in Notifications page. Not added to any layout by aIDE itself &ndash; the consumer embeds it wherever they want (e.g. a side panel).</td>
 </tr>
+<tr>
+<td><a href="../classaide_1_1core_1_1ToolWindowView/">core::ToolWindowView</a> *</td>
+<td><strong><a href="./#function-toolwindowview">toolWindowView</a></strong>() const<br>Where Tool Windows are shown; null with Tool Windows off.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="protected-functions">Protected Functions<a class="headerlink" href="#protected-functions" title="Permanent link">&para;</a></h2>
@@ -2178,31 +2221,35 @@
 </code></pre></div>
 <p>The aIDE-owned notification log view (#155), already wired so its "Notification Settings..." overflow entries open the Settings dialog on the built-in Notifications page. Not added to any layout by aIDE itself &ndash; the consumer embeds it wherever they want (e.g. a side panel). </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-notificationlogview">aide::core::MainWindowInterface::notificationLogView</a></p>
+<h3 id="function-toolwindowview">function toolWindowView<a class="headerlink" href="#function-toolwindowview" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowView</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">toolWindowView</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>Where Tool Windows are shown; null with Tool Windows off. </p>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-changeevent">function changeEvent<a class="headerlink" href="#function-changeevent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">changeEvent</span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">QEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">changeEvent</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">QEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <h3 id="function-setcentralcontent">function setCentralContent<a class="headerlink" href="#function-setcentralcontent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setCentralContent</span><span class="p">(</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setCentralContent</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Implements <a href="">setCentralWidget()</a>; defaults to QMainWindow's. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-setcentralcontent">aide::core::MainWindowInterface::setCentralContent</a></p>
 <h3 id="function-centralcontent">function centralContent<a class="headerlink" href="#function-centralcontent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">centralContent</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">centralContent</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Implements <a href="">centralWidget()</a>; defaults to QMainWindow's. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-centralcontent">aide::core::MainWindowInterface::centralContent</a></p>
 <h3 id="function-takecentralcontent">function takeCentralContent<a class="headerlink" href="#function-takecentralcontent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">takeCentralContent</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">takeCentralContent</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Implements <a href="">takeCentralWidget()</a>; defaults to QMainWindow's. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-takecentralcontent">aide::core::MainWindowInterface::takeCentralContent</a></p>
 <hr />
-<p>Updated on 2026-12-07 at 13:02:08 +0000</p>
+<p>Updated on 2026-12-07 at 14:31:18 +0000</p>
 
 
 

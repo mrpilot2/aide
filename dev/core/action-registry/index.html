@@ -709,6 +709,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Registering actions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unregistering-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unregistering actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1287,6 +1304,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../ui/tool-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1300,10 +1345,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
@@ -1321,8 +1366,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1748,6 +1793,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Registering actions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#unregistering-actions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unregistering actions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1928,6 +1990,8 @@
 <p class="admonition-title">Note</p>
 <p>The <code>QAction</code> is stored as a <code>weak_ptr</code>. You are responsible for keeping the <code>shared_ptr</code> alive for as long as the action should be active. Attaching the action as a child of a menu or widget (via <code>setParent</code>) is a common pattern.</p>
 </div>
+<h3 id="unregistering-actions">Unregistering actions<a class="headerlink" href="#unregistering-actions" title="Permanent link">&para;</a></h3>
+<p><code>unregisterAction(id)</code> removes an action from the registry (and so from the Keymap), for example when a plugin is turned off. It leaves the <code>QAction</code> alone. A shortcut the user assigned stays stored, so registering the same ID again restores it. Registering an ID that is still registered is ignored with a warning, so unregister first.</p>
 <hr />
 <h2 id="looking-up-actions">Looking up actions<a class="headerlink" href="#looking-up-actions" title="Permanent link">&para;</a></h2>
 <p><code>action()</code> returns a <code>std::optional&lt;QAction*&gt;</code>:</p>

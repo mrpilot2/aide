@@ -97,6 +97,14 @@
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1ToolWindowDescriptor/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1ToolWindowManagerInterface/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1UrlLauncherInterface/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
@@ -257,6 +265,22 @@
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1ToolWindowManager/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1ToolWindowModel/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1ToolWindowView/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1ToolWindowViewListener/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1TreeItem/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
@@ -290,6 +314,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1gui_1_1DockingCentralArea/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1gui_1_1DockingToolWindowView/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
@@ -509,6 +537,18 @@
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowManager_1_1Entry/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowModel_1_1State/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowPlace/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1settings_1_1Keys/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
@@ -518,6 +558,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1settings_1_1Keys_1_1Ui/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1gui_1_1DockingToolWindowView_1_1Entry/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>
@@ -594,6 +638,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/ui/main-window/</loc>
+         <lastmod>2026-12-07</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/ui/tool-windows/</loc>
          <lastmod>2026-12-07</lastmod>
     </url>
     <url>

@@ -1153,6 +1153,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../ui/tool-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1166,10 +1194,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
@@ -1187,8 +1215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1750,6 +1778,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-toolwindowmanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function toolWindowManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-showhelp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1913,6 +1952,10 @@
 <td><strong><a href="./#function-config">config</a></strong>() const</td>
 </tr>
 <tr>
+<td><a href="../classaide_1_1ToolWindowManagerInterface/">ToolWindowManagerInterface</a> &amp;</td>
+<td><strong><a href="./#function-toolwindowmanager">toolWindowManager</a></strong>() const<br>The Tool Window Manager, through which Tool Windows are registered. Refuses every registration unless <a href="">ApplicationConfig::Feature::ToolWindows</a> is on.</td>
+</tr>
+<tr>
 <td>bool</td>
 <td><strong><a href="./#function-showhelp">showHelp</a></strong>(const <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &amp; id)<br>Opens the Help Page of a Help Topic in the browser.</td>
 </tr>
@@ -1986,44 +2029,48 @@
 <h3 id="function-config">function config<a class="headerlink" href="#function-config" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">const</span><span class="w"> </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
+<h3 id="function-toolwindowmanager">function toolWindowManager<a class="headerlink" href="#function-toolwindowmanager" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">toolWindowManager</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The Tool Window Manager, through which Tool Windows are registered. Refuses every registration unless <a href="">ApplicationConfig::Feature::ToolWindows</a> is on. </p>
 <h3 id="function-showhelp">function showHelp<a class="headerlink" href="#function-showhelp" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelp</span><span class="p">(</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelp</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Opens the Help Page of a Help Topic in the browser. </p>
 <p><strong>Return</strong>: false, launching nothing, when <a href="./#function-ishelpavailable">isHelpAvailable()</a> is false; otherwise whether the launcher reported success. </p>
 <p>The topic resolves to <code>&lt;Help Base URL&gt;/&lt;topic-id&gt;/</code> after any remap from the <a href="../classaide_1_1ApplicationConfig/">ApplicationConfig</a>, and is opened through the config's <a href="../classaide_1_1UrlLauncherInterface/">UrlLauncherInterface</a> (the OS launcher if none was set). </p>
 <h3 id="function-ishelpavailable">function isHelpAvailable<a class="headerlink" href="#function-ishelpavailable" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpAvailable</span><span class="p">(</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpAvailable</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Whether <a href="./#function-showhelp">showHelp()</a> would open a page for <code>id</code>. </p>
 <p><strong>Return</strong>: true when help is active (Feature::Help enabled and a Help Base URL set) and the topic is non-empty and not disabled. </p>
 <h3 id="function-showhelpcontents">function showHelpContents<a class="headerlink" href="#function-showhelpcontents" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelpContents</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelpContents</span><span class="p">()</span>
 </code></pre></div>
 <p>Opens Help Contents, the page at the Help Base URL itself. </p>
 <p><strong>Return</strong>: false, launching nothing, when help is inactive; otherwise whether the launcher reported success. </p>
 <h3 id="function-declaredhelptopics">function declaredHelpTopics<a class="headerlink" href="#function-declaredhelptopics" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredHelpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredHelpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Every Help Topic the application can open, so a test can check each one has a Help Page. </p>
 <p>Collects the registered settings pages' topics and those declared with <a href="../classaide_1_1ApplicationConfig/#function-declarehelptopic">ApplicationConfig::declareHelpTopic()</a>, drops disabled ones (checked against the declared ID), applies remaps one step, and returns the result sorted and de-duplicated. Independent of whether help is active (Feature::Help or a Help Base URL). </p>
 <h3 id="function-logger">function logger<a class="headerlink" href="#function-logger" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">static</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">static</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="function-logger_1">function logger<a class="headerlink" href="#function-logger_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">static</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">(</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">loggerName</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">static</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">loggerName</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-disableloggingtoconsole">function disableLoggingToConsole<a class="headerlink" href="#function-disableloggingtoconsole" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">disableLoggingToConsole</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">disableLoggingToConsole</span><span class="p">()</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-07 at 13:02:07 +0000</p>
+<p>Updated on 2026-12-07 at 14:31:18 +0000</p>
 
 
 

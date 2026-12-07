@@ -18,7 +18,7 @@
         <link rel="prev" href="../../help/versioning/">
       
       
-        <link rel="next" href="../widgets/aidetreeview/">
+        <link rel="next" href="../tool-windows/">
       
       
         
@@ -1259,6 +1259,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../tool-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1272,10 +1300,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
@@ -1293,8 +1321,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1847,7 +1875,7 @@
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">mainWindow</span><span class="o">-&gt;</span><span class="n">setCentralWidget</span><span class="p">(</span><span class="n">myWidget</span><span class="p">);</span>
 </code></pre></div>
 <p>The central widget is the primary content area. It is <code>nullptr</code> by default, so calling <code>setCentralWidget</code> is required to show any content.</p>
-<p><code>MainWindowInterface::setCentralWidget()</code>, <code>centralWidget()</code> and <code>takeCentralWidget()</code> hide the <code>QMainWindow</code> functions of the same names and behave like them. With <code>ApplicationConfig::Feature::ToolWindows</code> on, they act on the central area of the Tool Windows docking layout instead of <code>QMainWindow</code>'s own central slot, so call them through <code>MainWindowInterface</code> (the type <code>app.mainWindow()</code> returns), not through a <code>QMainWindow</code> pointer. Tool Windows are an optional build component under the LGPL-2.1 Qt-Advanced-Docking-System; see <a href="../../getting-started/installation/#tool-windows-component">Installation</a> for the component and the static-linking option.</p>
+<p><code>MainWindowInterface::setCentralWidget()</code>, <code>centralWidget()</code> and <code>takeCentralWidget()</code> hide the <code>QMainWindow</code> functions of the same names and behave like them. With <code>ApplicationConfig::Feature::ToolWindows</code> on, they act on the central area of the Tool Windows docking layout instead of <code>QMainWindow</code>'s own central slot, so call them through <code>MainWindowInterface</code> (the type <code>app.mainWindow()</code> returns), not through a <code>QMainWindow</code> pointer. Tool Windows are an optional build component under the LGPL-2.1 Qt-Advanced-Docking-System; see <a href="../../getting-started/installation/#tool-windows-component">Installation</a> for the component and the static-linking option, and <a href="../tool-windows/">Tool Windows</a> for registering them.</p>
 <hr />
 <h2 id="pre-built-menu-bar">Pre-built menu bar<a class="headerlink" href="#pre-built-menu-bar" title="Permanent link">&para;</a></h2>
 <p>The main window's menu bar is populated during <code>Application</code> construction with:</p>

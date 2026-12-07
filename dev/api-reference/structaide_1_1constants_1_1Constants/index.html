@@ -1153,6 +1153,34 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../../ui/tool-windows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Windows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
     
     
     
@@ -1166,10 +1194,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_3" >
         
           
-          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
             
   
   
@@ -1187,8 +1215,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6_2">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1662,6 +1690,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-menu_window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable MENU_WINDOW
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-menu_help" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1699,6 +1738,17 @@
     <span class="md-ellipsis">
       
         variable VIEW_FULLSCREEN
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-window_tool_windows" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable WINDOW_TOOL_WINDOWS
       
     </span>
   </a>
@@ -1840,6 +1890,10 @@
 </tr>
 <tr>
 <td>const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a></td>
+<td><strong><a href="./#variable-menu-window">MENU_WINDOW</a></strong></td>
+</tr>
+<tr>
+<td>const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a></td>
 <td><strong><a href="./#variable-menu-help">MENU_HELP</a></strong></td>
 </tr>
 <tr>
@@ -1853,6 +1907,10 @@
 <tr>
 <td>const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a></td>
 <td><strong><a href="./#variable-view-fullscreen">VIEW_FULLSCREEN</a></strong></td>
+</tr>
+<tr>
+<td>const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a></td>
+<td><strong><a href="./#variable-window-tool-windows">WINDOW_TOOL_WINDOWS</a></strong></td>
 </tr>
 <tr>
 <td>const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a></td>
@@ -1894,45 +1952,52 @@
 <h3 id="variable-menu_view">variable MENU_VIEW<a class="headerlink" href="#variable-menu_view" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">MENU_VIEW</span><span class="w"> </span><span class="p">{</span><span class="n">MAIN_MENU</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"View"</span><span class="p">)};</span>
 </code></pre></div>
+<h3 id="variable-menu_window">variable MENU_WINDOW<a class="headerlink" href="#variable-menu_window" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">MENU_WINDOW</span><span class="w"> </span><span class="p">{</span><span class="n">MAIN_MENU</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Window"</span><span class="p">)};</span>
+</code></pre></div>
 <h3 id="variable-menu_help">variable MENU_HELP<a class="headerlink" href="#variable-menu_help" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">MENU_HELP</span><span class="w"> </span><span class="p">{</span><span class="n">MAIN_MENU</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Help"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">MENU_HELP</span><span class="w"> </span><span class="p">{</span><span class="n">MAIN_MENU</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Help"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-file_settings">variable FILE_SETTINGS<a class="headerlink" href="#variable-file_settings" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">FILE_SETTINGS</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_FILE</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Settings"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">FILE_SETTINGS</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_FILE</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Settings"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-file_quit">variable FILE_QUIT<a class="headerlink" href="#variable-file_quit" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">FILE_QUIT</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_FILE</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Quit"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">FILE_QUIT</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_FILE</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Quit"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-view_fullscreen">variable VIEW_FULLSCREEN<a class="headerlink" href="#variable-view_fullscreen" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">VIEW_FULLSCREEN</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_VIEW</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Full Screen"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">VIEW_FULLSCREEN</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_VIEW</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Full Screen"</span><span class="p">)};</span>
+</code></pre></div>
+<h3 id="variable-window_tool_windows">variable WINDOW_TOOL_WINDOWS<a class="headerlink" href="#variable-window_tool_windows" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">WINDOW_TOOL_WINDOWS</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">            </span><span class="n">MENU_WINDOW</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Tool Windows"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-help_contents">variable HELP_CONTENTS<a class="headerlink" href="#variable-help_contents" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_CONTENTS</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Help Contents"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_CONTENTS</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Help Contents"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-help_context_help">variable HELP_CONTEXT_HELP<a class="headerlink" href="#variable-help_context_help" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_CONTEXT_HELP</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">            </span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Context Help"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_CONTEXT_HELP</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">            </span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Context Help"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-help_show_log_in_file_manager">variable HELP_SHOW_LOG_IN_FILE_MANAGER<a class="headerlink" href="#variable-help_show_log_in_file_manager" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_SHOW_LOG_IN_FILE_MANAGER</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">            </span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Show Log in File Manager"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_SHOW_LOG_IN_FILE_MANAGER</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">            </span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Show Log in File Manager"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-help_report_bug">variable HELP_REPORT_BUG<a class="headerlink" href="#variable-help_report_bug" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_REPORT_BUG</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">            </span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Report Bug in aIDE"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_REPORT_BUG</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">            </span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"Report Bug in aIDE"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-help_about_aide">variable HELP_ABOUT_AIDE<a class="headerlink" href="#variable-help_about_aide" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_ABOUT_AIDE</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"About Aide"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_ABOUT_AIDE</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"About Aide"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-help_about_qt">variable HELP_ABOUT_QT<a class="headerlink" href="#variable-help_about_qt" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_ABOUT_QT</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"About Qt"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">HELP_ABOUT_QT</span><span class="w"> </span><span class="p">{</span><span class="n">MENU_HELP</span><span class="p">.</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"About Qt"</span><span class="p">)};</span>
 </code></pre></div>
 <h3 id="variable-settings_notifications">variable SETTINGS_NOTIFICATIONS<a class="headerlink" href="#variable-settings_notifications" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">SETTINGS_NOTIFICATIONS</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">            </span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Appearance &amp; Behavior"</span><span class="p">)(</span><span class="s">"Notifications"</span><span class="p">)};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">SETTINGS_NOTIFICATIONS</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">            </span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Appearance &amp; Behavior"</span><span class="p">)(</span><span class="s">"Notifications"</span><span class="p">)};</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-07 at 13:02:07 +0000</p>
+<p>Updated on 2026-12-07 at 14:31:18 +0000</p>
 
 
 
