@@ -114,10 +114,15 @@ namespace
             QString("aide_toolWindowOptions/%1").arg(id.name().c_str()));
     }
 
+    // ADS elides a tab title that does not fit (e.g. "Proj…", depending on
+    // the platform's font) and keeps the full title in its tooltip.
     QLabel* visibleLabelWithText(const QWidget& window, const QString& text)
     {
         for (auto* label : window.findChildren<QLabel*>()) {
-            if (label->isVisible() && label->text() == text) { return label; }
+            if (label->isVisible() &&
+                (label->text() == text || label->toolTip() == text)) {
+                return label;
+            }
         }
         return nullptr;
     }
