@@ -129,6 +129,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       builtinhelptopicstest.cpp
       changedetectortest.cpp
       contexthelptopictest.cpp
+      deferredsavetest.cpp
       desktopentrynameresolvertest.cpp
       diagnostictextbuildertest.cpp
       keymapcontextmenuprovidertest.cpp

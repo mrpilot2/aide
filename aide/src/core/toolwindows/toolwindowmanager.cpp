@@ -36,7 +36,10 @@ ToolWindowManager::ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
 ToolWindowManager::~ToolWindowManager()
 {
     // The view belongs to the main window, which can outlive the manager.
-    if (m_view != nullptr) { m_view->setListener(nullptr); }
+    if (m_view != nullptr) {
+        m_arrangementSave.flush();
+        m_view->setListener(nullptr);
+    }
 }
 
 HierarchicalId ToolWindowManager::activateActionId(const HierarchicalId& id)
@@ -159,6 +162,7 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
     if (content != nullptr) { m_view->setContent(descriptor.id(), content); }
     m_view->setToolWindowPlace(descriptor.id(), initial.place);
     if (initial.visible) { show(entry.descriptor.id()); }
+    m_arrangementSave.request();
     return true;
 }
 
@@ -196,6 +200,7 @@ bool ToolWindowManager::unregisterToolWindow(const HierarchicalId& id)
     m_actionRegistry->unregisterAction(activateActionId(id));
     delete it->second.activateAction;
     m_entries.erase(it);
+    m_arrangementSave.request();
 
     if (wasVisible) { emit toolWindowHidden(id); }
     if (wasActive) { emit activeToolWindowChanged(); }
@@ -248,6 +253,7 @@ void ToolWindowManager::show(const HierarchicalId& id)
         m_view->hideToolWindow(m_entries.at(other).descriptor.id());
     }
     m_view->showToolWindow(id, state->place);
+    m_arrangementSave.request();
 
     for (const auto& other : replaced) {
         emit toolWindowHidden(m_entries.at(other).descriptor.id());
@@ -268,6 +274,7 @@ void ToolWindowManager::hide(const HierarchicalId& id)
     if (!m_model.hide(name)) { return; }
 
     m_view->hideToolWindow(id);
+    m_arrangementSave.request();
     emit toolWindowHidden(toolWindow->descriptor.id());
     if (wasActive) { emit activeToolWindowChanged(); }
 }
@@ -333,6 +340,7 @@ void ToolWindowManager::move(const HierarchicalId& id, ToolWindowPlace place)
     if (!state || state->place == place) { return; }
 
     m_model.setPlace(name, place);
+    m_arrangementSave.request();
     // A hidden Tool Window goes to its new place when it is shown next; only
     // its Tool Window Bar button moves now.
     if (!state->visible) {
@@ -359,6 +367,11 @@ void ToolWindowManager::move(const HierarchicalId& id, ToolWindowPlace place)
 void ToolWindowManager::onToolWindowFocused(const HierarchicalId& id)
 {
     setActive(id.name());
+}
+
+void ToolWindowManager::onToolWindowResized(const HierarchicalId& /*id*/)
+{
+    m_arrangementSave.request();
 }
 
 void ToolWindowManager::createContentIfNeeded(Entry& entry)

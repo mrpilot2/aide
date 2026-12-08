@@ -40,8 +40,7 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                           m_mainWindow->toolWindowView(),
                           *(AideSettingsProvider::unversionableSettings()))
     , m_mainWindowGeometryAndState(
-          m_mainWindow, *(AideSettingsProvider::unversionableSettings()),
-          &m_toolWindowManager)
+          m_mainWindow, *(AideSettingsProvider::unversionableSettings()))
     , m_showSettingsDialog(m_settingsDialog, m_settingsPageRegistry,
                            *(AideSettingsProvider::unversionableSettings()),
                            m_logger, &m_showHelpUseCase, m_actionRegistry)

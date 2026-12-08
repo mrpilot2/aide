@@ -47,6 +47,9 @@ namespace aide::core
 
         /// Keyboard focus moved into @p id.
         virtual void onToolWindowFocused(const HierarchicalId& id) = 0;
+
+        /// The shown Tool Window @p id changed its size.
+        virtual void onToolWindowResized(const HierarchicalId& id) = 0;
     };
 
     /**

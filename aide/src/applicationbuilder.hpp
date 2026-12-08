@@ -85,7 +85,8 @@ namespace aide
 
         aide::core::ApplicationClose m_applicationClose;
 
-        // Before m_mainWindowGeometryAndState, which saves its arrangement.
+        // After m_mainWindow: saves a pending arrangement from the main
+        // window's Tool Window view when it is destroyed.
         aide::core::ToolWindowManager m_toolWindowManager;
 
         aide::core::MainWindowGeometryAndState m_mainWindowGeometryAndState;

@@ -70,9 +70,9 @@ in it.
 
 ## Your arrangement is kept
 
-When you exit, the application saves where each tool window is, whether it
-is open and how wide or high it is. The next start restores this
-arrangement. A tool window that disappears and comes back, for example
+The application saves where each tool window is, whether it is open and
+how wide or high it is, as you change it. The next start restores this
+arrangement, even if the application ended unexpectedly. A tool window that disappears and comes back, for example
 because a feature was turned off and on again, returns to its place, even
 after a restart.
 
