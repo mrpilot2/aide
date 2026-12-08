@@ -557,41 +557,52 @@ std::optional<int> DockingToolWindowView::shownSize(const Entry& entry)
 
 bool DockingToolWindowView::eventFilter(QObject* watched, QEvent* event)
 {
-    if (event->type() == QEvent::ContextMenu) {
-        const auto* contextEvent = dynamic_cast<QContextMenuEvent*>(event);
-        if (const auto* toolWindow = entryForContextMenu(watched);
-            contextEvent != nullptr && toolWindow != nullptr &&
-            toolWindow->optionsAction != nullptr) {
-            toolWindow->optionsAction->menu()->popup(contextEvent->globalPos());
-            return true;
-        }
+    if (event->type() == QEvent::ContextMenu &&
+        showOptionsMenuFor(watched, event)) {
+        return true;
     }
-    if (event->type() == QEvent::Resize) {
-        for (auto& [name, toolWindow] : m_entries) {
-            if (toolWindow.dockWidget == watched && toolWindow.visible) {
-                // Kept for when the main window hides on exit, when the
-                // shown size can't be read any more.
-                if (const auto size = shownSize(toolWindow); size.has_value()) {
-                    toolWindow.lastSize = size;
-                }
-                if (m_listener != nullptr) {
-                    m_listener->onToolWindowResized(toolWindow.id);
-                }
-            }
-            if (toolWindow.dockWidget == watched &&
-                toolWindow.pendingSize.has_value() &&
-                toolWindow.place.has_value()) {
-                // Resize the splitter once the current layout pass is done.
-                QTimer::singleShot(0, this, [this, key = name] {
-                    if (const auto it = m_entries.find(key);
-                        it != m_entries.end()) {
-                        applyPendingSize(it->second);
-                    }
-                });
-            }
-        }
-    }
+    if (event->type() == QEvent::Resize) { onDockWidgetResized(watched); }
     return QObject::eventFilter(watched, event);
+}
+
+bool DockingToolWindowView::showOptionsMenuFor(QObject* watched,
+                                               const QEvent* event) const
+{
+    const auto* contextEvent = dynamic_cast<const QContextMenuEvent*>(event);
+    const auto* toolWindow   = entryForContextMenu(watched);
+    if (contextEvent == nullptr || toolWindow == nullptr ||
+        toolWindow->optionsAction == nullptr) {
+        return false;
+    }
+    toolWindow->optionsAction->menu()->popup(contextEvent->globalPos());
+    return true;
+}
+
+void DockingToolWindowView::onDockWidgetResized(const QObject* watched)
+{
+    for (auto& [name, toolWindow] : m_entries) {
+        if (toolWindow.dockWidget != watched) { continue; }
+        if (toolWindow.visible) {
+            // Kept for when the main window hides on exit, when the
+            // shown size can't be read any more.
+            if (const auto size = shownSize(toolWindow); size.has_value()) {
+                toolWindow.lastSize = size;
+            }
+            if (m_listener != nullptr) {
+                m_listener->onToolWindowResized(toolWindow.id);
+            }
+        }
+        if (toolWindow.pendingSize.has_value() &&
+            toolWindow.place.has_value()) {
+            // Resize the splitter once the current layout pass is done.
+            QTimer::singleShot(0, this, [this, key = name] {
+                if (const auto it = m_entries.find(key);
+                    it != m_entries.end()) {
+                    applyPendingSize(it->second);
+                }
+            });
+        }
+    }
 }
 
 const DockingToolWindowView::Entry* DockingToolWindowView::entryForContextMenu(

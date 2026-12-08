@@ -128,6 +128,8 @@ namespace aide::gui
         static void updateTitleBarActions(const Entry& entry);
         [[nodiscard]] static QString placeName(core::ToolWindowPlace place);
         [[nodiscard]] const Entry* entryForContextMenu(QObject* watched) const;
+        bool showOptionsMenuFor(QObject* watched, const QEvent* event) const;
+        void onDockWidgetResized(const QObject* watched);
         void watchTitleBar(const Entry& entry);
         static void updateBarButtonToolTip(const Entry& entry);
         QToolButton* createBarButton(const ToolWindowDescriptor& descriptor);
