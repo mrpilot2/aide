@@ -4,18 +4,15 @@
 
 #include "commonsettingskeys.hpp"
 #include "settingsinterface.hpp"
-#include "toolwindows/toolwindowmanager.hpp"
 
 using aide::core::MainWindowGeometryAndState;
 using aide::core::MainWindowInterfaceWeakPtr;
 using aide::core::settings::KEYS;
 
 MainWindowGeometryAndState::MainWindowGeometryAndState(
-    MainWindowInterfaceWeakPtr v, SettingsInterface& unversionableSettings,
-    ToolWindowManager* toolWindows)
+    MainWindowInterfaceWeakPtr v, SettingsInterface& unversionableSettings)
     : view{std::move(v)}
     , settings{unversionableSettings}
-    , m_toolWindows{toolWindows}
 {}
 
 void MainWindowGeometryAndState::saveGeometryAndState(
@@ -23,7 +20,6 @@ void MainWindowGeometryAndState::saveGeometryAndState(
 {
     settings.setValue(KEYS().UI.MAIN_WINDOW_GEOMETRY_KEY, geometry);
     settings.setValue(KEYS().UI.MAIN_WINDOW_STATE_KEY, state);
-    if (m_toolWindows != nullptr) { m_toolWindows->saveArrangement(); }
 }
 
 void MainWindowGeometryAndState::restoreGeometryAndState()

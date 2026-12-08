@@ -15,6 +15,7 @@
 #include <QMouseEvent>
 #include <QPoint>
 #include <QSettings>
+#include <QSize>
 #include <QSplitterHandle>
 #include <QString>
 #include <QTest>
@@ -61,6 +62,11 @@ namespace
             ORGANIZATION, versionable
                               ? QString(APPLICATION)
                               : QString(APPLICATION) + "_unversionable");
+    }
+
+    QVariant storedValue(const char* key)
+    {
+        return openSettings(false)->value(key);
     }
 
     // Restarts share real settings: lets the main window close without the
@@ -472,4 +478,40 @@ TEST_CASE("Without Tool Windows the main window state survives a restart",
 
     REQUIRE(second.mainWindow().dockWidgetArea(dock) ==
             Qt::RightDockWidgetArea);
+}
+
+TEST_CASE("The arrangement is saved shortly after a change, without an exit",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const StoredSettingsGuard guard;
+    const Run run;
+    run.manager().registerToolWindow(project(), new QLabel("project"));
+    REQUIRE(QTest::qWaitFor(
+        [] { return storedValue("State/ToolWindows").isValid(); }));
+    const auto beforeShow = storedValue("State/ToolWindows");
+
+    run.manager().show(PROJECT);
+
+    REQUIRE(QTest::qWaitFor([&beforeShow] {
+        return storedValue("State/ToolWindows") != beforeShow;
+    }));
+}
+
+TEST_CASE("The main window geometry is saved shortly after a change",
+          "[Application]")
+{
+    constexpr QSize resized{640, 480};
+    const StoredSettingsGuard guard;
+    const Run run;
+    run.showMainWindow();
+
+    run.mainWindow().resize(resized);
+
+    REQUIRE(QTest::qWaitFor([&run] {
+        return storedValue("Geometry/MainWindow").toByteArray() ==
+               run.mainWindow().saveGeometry();
+    }));
 }

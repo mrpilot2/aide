@@ -4,6 +4,8 @@
 
 #include <QApplication>
 #include <QMenu>
+#include <QSize>
+#include <QTest>
 #include <QToolButton>
 
 #include <aide/aideconstants.hpp>
@@ -380,4 +382,37 @@ TEST_CASE(
         actions, [](const auto* action) { return action->isSeparator(); });
 
     REQUIRE(separatorCount == 1);
+}
+
+TEST_CASE("A main window saving its geometry")
+{
+    QApplication::setApplicationName("aide_test");
+    QApplication::setOrganizationName("aide_company");
+
+    MockSettings settings;
+    const auto registry = std::make_shared<ActionRegistry>(
+        settings, std::make_shared<NullLogger>());
+
+    SpyMainWindowControllerSet controllers;
+    MainWindow mainWindow(std::make_shared<NullLogger>(), ApplicationConfig{},
+                          nullptr);
+    mainWindow.setMainWindowController(controllers.controller, registry);
+    mainWindow.show();
+    REQUIRE(QTest::qWaitForWindowExposed(&mainWindow));
+    // Showing moves and resizes it, which is saved too.
+    REQUIRE(QTest::qWaitFor([&controllers] {
+        return controllers.geometryAndStateController.saveCalled;
+    }));
+
+    SECTION("saves it shortly after it was resized, without being closed")
+    {
+        constexpr QSize resized{640, 480};
+        auto& spy      = controllers.geometryAndStateController;
+        spy.saveCalled = false;
+
+        mainWindow.resize(resized);
+
+        REQUIRE(QTest::qWaitFor([&spy] { return spy.saveCalled; }));
+        REQUIRE(spy.lastGeometry == mainWindow.saveGeometry());
+    }
 }

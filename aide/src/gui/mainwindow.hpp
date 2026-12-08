@@ -11,6 +11,7 @@
 #include <aide/notificationtype.hpp>
 
 #include "applicationclose.hpp"
+#include "deferredsave.hpp"
 #include "loggerinterface.hpp"
 #include "mainwindowcontroller.hpp"
 
@@ -111,6 +112,8 @@ namespace aide::gui
 
     protected:
         void changeEvent(QEvent* event) override;
+        void moveEvent(QMoveEvent* event) override;
+        void resizeEvent(QResizeEvent* event) override;
 
         void setCentralContent(QWidget* widget) override;
         [[nodiscard]] QWidget* centralContent() const override;
@@ -140,6 +143,8 @@ namespace aide::gui
         void ensureBannerHost();
         void rebuildBannerHostLayout();
 
+        void saveGeometryAndState() const;
+
         LoggerPtr logger;
 
         ApplicationConfig m_config;
@@ -165,6 +170,10 @@ namespace aide::gui
         std::vector<aide::widgets::Banner*> m_banners;
 
         aide::widgets::NotificationView* m_notificationLogView{nullptr};
+
+        core::DeferredSave m_geometrySave{[this] {
+            saveGeometryAndState();
+        }};
     };
 
 } // namespace aide::gui

@@ -52,6 +52,12 @@ void MainWindowController::onUserWantsToQuitApplication(
     }
 }
 
+void MainWindowController::onMainWindowGeometryChanged(
+    const QByteArray& geometry, const QByteArray& state) const
+{
+    saveGeometryAndStateInteractor.saveGeometryAndState(geometry, state);
+}
+
 void MainWindowController::onUserWantsToShowSettingsDialog() const
 {
     showSettingsDialogInteractor.showSettingsDialog();

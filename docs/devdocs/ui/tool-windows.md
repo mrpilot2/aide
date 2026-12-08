@@ -156,7 +156,7 @@ The manager remembers the Tool Window's Anchor, Split, visibility and size. Regi
 
 ## Saving the arrangement
 
-aIDE saves the working Tool Window arrangement on exit, when the main window closes, and restores it on the next start. No code is required. For each Tool Window ID it stores the Anchor, Split, visibility and size (width at Left and Right, height at Bottom). The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.
+aIDE saves the working Tool Window arrangement shortly after every change (half a second after the last one, so a drag is written once) and when the application quits, and restores it on the next start. A crash loses at most that last half second. No code is required. For each Tool Window ID it stores the Anchor, Split, visibility and size (width at Left and Right, height at Bottom). The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.
 
 - IDs that aren't registered in a session keep their stored state, so a Tool Window of a disabled plugin returns to its place when the plugin comes back. Keep Tool Window IDs stable across releases for this.
 - The data is versioned. Unreadable or incompatible data is ignored with a warning in the log, and every Tool Window starts with its descriptor's defaults (the Default arrangement).

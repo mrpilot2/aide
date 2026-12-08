@@ -39,6 +39,11 @@ namespace aide::gui
                                           const QByteArray& geometry,
                                           const QByteArray& state) const;
 
+        // The main window moved, was resized or changed its window state;
+        // it calls this shortly after the last such change.
+        void onMainWindowGeometryChanged(const QByteArray& geometry,
+                                         const QByteArray& state) const;
+
         // Not a member of the instance's state, so it is a plain static
         // method rather than an instance slot; it is still connected via
         // the new-style pointer-based connect() with the controller

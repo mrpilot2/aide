@@ -18,6 +18,7 @@ target_sources(
     # :/aide/icons regardless of whether the GUI layer is linked.
     ../gui/res/icons/icon_themes.qrc
     applicationclose.cpp
+    deferredsave.cpp
     desktopentrynameresolver.cpp
     diagnostictextbuilder.cpp
     helptopicid.cpp

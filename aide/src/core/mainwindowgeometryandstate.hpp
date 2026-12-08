@@ -12,20 +12,12 @@ namespace aide
 
 namespace aide::core
 {
-    class ToolWindowManager;
-
-    /**
-     * @brief Saves the main window's geometry and state on exit and restores
-     * them on start. With Tool Windows on it also saves their arrangement
-     * through @p toolWindows; the Tool Window Manager restores that itself.
-     */
     class MainWindowGeometryAndState
         : public MainWindowGeometryAndStateController
     {
     public:
         MainWindowGeometryAndState(MainWindowInterfaceWeakPtr v,
-                                   SettingsInterface& unversionableSettings,
-                                   ToolWindowManager* toolWindows = nullptr);
+                                   SettingsInterface& unversionableSettings);
 
         void saveGeometryAndState(const QByteArray& geometry,
                                   const QByteArray& state) override;
@@ -35,7 +27,6 @@ namespace aide::core
     private:
         MainWindowInterfaceWeakPtr view;
         SettingsInterface& settings;
-        ToolWindowManager* m_toolWindows{nullptr};
     };
 } // namespace aide::core
 

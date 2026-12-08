@@ -12,8 +12,10 @@
 #include <QLayout>
 #include <QMenu>
 #include <QMessageBox>
+#include <QMoveEvent>
 #include <QObject>
 #include <QPushButton>
+#include <QResizeEvent>
 #include <QString>
 #include <QVBoxLayout>
 #include <QWidget>
@@ -273,7 +275,29 @@ void MainWindow::changeEvent(QEvent* event)
         m_actionFullScreen->setChecked(
             windowState().testFlag(Qt::WindowFullScreen));
     }
+    if (event->type() == QEvent::WindowStateChange) {
+        m_geometrySave.request();
+    }
     MainWindowInterface::changeEvent(event);
+}
+
+void MainWindow::moveEvent(QMoveEvent* event)
+{
+    m_geometrySave.request();
+    MainWindowInterface::moveEvent(event);
+}
+
+void MainWindow::resizeEvent(QResizeEvent* event)
+{
+    m_geometrySave.request();
+    MainWindowInterface::resizeEvent(event);
+}
+
+void MainWindow::saveGeometryAndState() const
+{
+    if (m_controller != nullptr) {
+        m_controller->onMainWindowGeometryChanged(saveGeometry(), saveState());
+    }
 }
 
 std::shared_ptr<TranslatorInterface> MainWindow::translator() const

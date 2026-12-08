@@ -8,6 +8,7 @@
 #include <aide/loggerinterface.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "deferredsave.hpp"
 #include "toolwindowmodel.hpp"
 #include "toolwindowview.hpp"
 
@@ -28,7 +29,8 @@ namespace aide::core
      * a view (Tool Windows off) every registration is refused.
      *
      * The working arrangement is read from @p settings on construction and
-     * written by saveArrangement(). A Tool Window ID's stored state is
+     * written shortly after every change, on quit and when the manager is
+     * destroyed. A Tool Window ID's stored state is
      * applied when that ID is registered, whenever that is, and states of
      * IDs not registered in a session are kept.
      */
@@ -49,9 +51,6 @@ namespace aide::core
 
         /// The ActionRegistry ID of the activate action of Tool Window @p id.
         static HierarchicalId activateActionId(const HierarchicalId& id);
-
-        /// Writes the working arrangement to the settings (on exit).
-        void saveArrangement();
 
         bool registerToolWindow(const ToolWindowDescriptor& descriptor,
                                 ToolWindowFactory factory) override;
@@ -80,6 +79,7 @@ namespace aide::core
         void onUserMovesToolWindow(const HierarchicalId& id,
                                    ToolWindowPlace place) override;
         void onToolWindowFocused(const HierarchicalId& id) override;
+        void onToolWindowResized(const HierarchicalId& id) override;
 
     private:
         struct Entry
@@ -99,6 +99,7 @@ namespace aide::core
         void createContentIfNeeded(Entry& entry);
         void setActive(const std::string& name);
         void restoreArrangement();
+        void saveArrangement();
 
         [[nodiscard]] Entry* entry(const HierarchicalId& id);
         [[nodiscard]] const Entry* entry(const HierarchicalId& id) const;
@@ -109,6 +110,9 @@ namespace aide::core
         SettingsInterface& m_settings;
         ToolWindowModel m_model;
         std::map<std::string, Entry> m_entries;
+        DeferredSave m_arrangementSave{[this] {
+            saveArrangement();
+        }};
     };
 } // namespace aide::core
 

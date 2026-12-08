@@ -83,6 +83,37 @@ TEST_CASE("A main window controller handling a close request")
     }
 }
 
+TEST_CASE("A main window controller told the main window geometry changed")
+{
+    QApplication::setApplicationName("aide_test");
+    QApplication::setOrganizationName("aide_company");
+
+    const auto mainWindow = std::make_shared<MainWindow>(
+        std::make_shared<NullLogger>(), ApplicationConfig{}, nullptr);
+
+    const SpyApplicationCloseController closeController;
+    SpyMainWindowGeometryAndStateController saveController;
+    SpyShowSettingsDialogController settingsController;
+
+    const auto showHelpUseCase = inactiveHelp();
+
+    const MainWindowController controller(
+        mainWindow, closeController, saveController, settingsController,
+        std::make_shared<MockUrlLauncher>(), showHelpUseCase);
+
+    const QByteArray geometry("geometry-bytes");
+    const QByteArray state("state-bytes");
+
+    SECTION("saves geometry and state")
+    {
+        controller.onMainWindowGeometryChanged(geometry, state);
+
+        REQUIRE(saveController.saveCalled);
+        REQUIRE(saveController.lastGeometry == geometry);
+        REQUIRE(saveController.lastState == state);
+    }
+}
+
 TEST_CASE(
     "A main window controller handling a request to show the settings "
     "dialog")

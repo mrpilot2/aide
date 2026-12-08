@@ -394,6 +394,16 @@ bool DockingToolWindowView::eventFilter(QObject* watched, QEvent* event)
 {
     if (event->type() == QEvent::Resize) {
         for (auto& [name, toolWindow] : m_entries) {
+            if (toolWindow.dockWidget == watched && toolWindow.visible) {
+                // Kept for when the main window hides on exit, when the
+                // shown size can't be read any more.
+                if (const auto size = shownSize(toolWindow); size.has_value()) {
+                    toolWindow.lastSize = size;
+                }
+                if (m_listener != nullptr) {
+                    m_listener->onToolWindowResized(toolWindow.id);
+                }
+            }
             if (toolWindow.dockWidget == watched &&
                 toolWindow.pendingSize.has_value() &&
                 toolWindow.place.has_value()) {
