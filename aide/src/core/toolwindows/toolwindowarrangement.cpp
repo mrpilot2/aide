@@ -1,5 +1,6 @@
 #include "toolwindowarrangement.hpp"
 
+#include <algorithm>
 #include <array>
 #include <utility>
 
@@ -38,10 +39,9 @@ namespace
     QString nameOf(const std::array<std::pair<Enum, const char*>, N>& names,
                    Enum value)
     {
-        for (const auto& [candidate, name] : names) {
-            if (candidate == value) { return QString::fromLatin1(name); }
-        }
-        return {};
+        const auto it = std::ranges::find(names, value,
+                                          &std::pair<Enum, const char*>::first);
+        return it != names.end() ? QString::fromLatin1(it->second) : QString{};
     }
 
     template <typename Enum, std::size_t N>
@@ -49,10 +49,11 @@ namespace
         const std::array<std::pair<Enum, const char*>, N>& names,
         const QJsonValue& json)
     {
-        for (const auto& [value, name] : names) {
-            if (json.toString() == QLatin1String(name)) { return value; }
-        }
-        return {};
+        const auto text = json.toString();
+        const auto it = std::ranges::find_if(names, [&text](const auto& entry) {
+            return text == QLatin1String(entry.second);
+        });
+        return it != names.end() ? std::optional{it->first} : std::nullopt;
     }
 
     std::optional<ToolWindowModel::State> stateFrom(const QJsonValue& json)
