@@ -1911,6 +1911,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-moveevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function moveEvent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-resizeevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function resizeEvent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-setcentralcontent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2079,6 +2101,14 @@
 <td><strong><a href="./#function-changeevent">changeEvent</a></strong>(QEvent * event) override</td>
 </tr>
 <tr>
+<td>void</td>
+<td><strong><a href="./#function-moveevent">moveEvent</a></strong>(QMoveEvent * event) override</td>
+</tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#function-resizeevent">resizeEvent</a></strong>(QResizeEvent * event) override</td>
+</tr>
+<tr>
 <td>virtual void</td>
 <td><strong><a href="./#function-setcentralcontent">setCentralContent</a></strong>(QWidget * widget) override<br>Implements <a href="">setCentralWidget()</a>; defaults to QMainWindow's.</td>
 </tr>
@@ -2231,25 +2261,35 @@
 <a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">QEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
-<h3 id="function-setcentralcontent">function setCentralContent<a class="headerlink" href="#function-setcentralcontent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setCentralContent</span><span class="p">(</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
+<h3 id="function-moveevent">function moveEvent<a class="headerlink" href="#function-moveevent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">moveEvent</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="n">QMoveEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<h3 id="function-resizeevent">function resizeEvent<a class="headerlink" href="#function-resizeevent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">resizeEvent</span><span class="p">(</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="n">QResizeEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<h3 id="function-setcentralcontent">function setCentralContent<a class="headerlink" href="#function-setcentralcontent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setCentralContent</span><span class="p">(</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Implements <a href="">setCentralWidget()</a>; defaults to QMainWindow's. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-setcentralcontent">aide::core::MainWindowInterface::setCentralContent</a></p>
 <h3 id="function-centralcontent">function centralContent<a class="headerlink" href="#function-centralcontent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">centralContent</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">centralContent</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Implements <a href="">centralWidget()</a>; defaults to QMainWindow's. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-centralcontent">aide::core::MainWindowInterface::centralContent</a></p>
 <h3 id="function-takecentralcontent">function takeCentralContent<a class="headerlink" href="#function-takecentralcontent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">takeCentralContent</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">takeCentralContent</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Implements <a href="">takeCentralWidget()</a>; defaults to QMainWindow's. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-takecentralcontent">aide::core::MainWindowInterface::takeCentralContent</a></p>
 <hr />
-<p>Updated on 2026-12-07 at 22:18:47 +0000</p>
+<p>Updated on 2026-12-08 at 12:13:55 +0000</p>
 
 
 

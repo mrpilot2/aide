@@ -1921,6 +1921,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-ontoolwindowresized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function onToolWindowResized
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-activateactionid" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1979,7 +1990,7 @@
 <tbody>
 <tr>
 <td></td>
-<td><strong><a href="./#function-toolwindowmanager">ToolWindowManager</a></strong>(<a href="../namespaceaide/#using-actionregistryinterfaceptr">ActionRegistryInterfacePtr</a> actionRegistry, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger, <a href="../classaide_1_1core_1_1ToolWindowView/">ToolWindowView</a> * view)</td>
+<td><strong><a href="./#function-toolwindowmanager">ToolWindowManager</a></strong>(<a href="../namespaceaide/#using-actionregistryinterfaceptr">ActionRegistryInterfacePtr</a> actionRegistry, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger, <a href="../classaide_1_1core_1_1ToolWindowView/">ToolWindowView</a> * view, <a href="../classaide_1_1SettingsInterface/">SettingsInterface</a> &amp; settings)</td>
 </tr>
 <tr>
 <td></td>
@@ -2066,6 +2077,10 @@
 <td><strong><a href="./#function-ontoolwindowfocused">onToolWindowFocused</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) override<br>Keyboard focus moved into <code>id</code>.</td>
 </tr>
 <tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-ontoolwindowresized">onToolWindowResized</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) override<br>The shown Tool Window <code>id</code> changed its size.</td>
+</tr>
+<tr>
 <td><a href="../classaide_1_1HierarchicalId/">HierarchicalId</a></td>
 <td><strong><a href="./#function-activateactionid">activateActionId</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id)<br>The <a href="../classaide_1_1ActionRegistry/">ActionRegistry</a> ID of the activate action of Tool Window <code>id</code>.</td>
 </tr>
@@ -2141,14 +2156,16 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowManager</span><span class="p">;</span>
 </code></pre></div>
 <p>The Tool Window Manager behind <a href="../classaide_1_1Application/#function-toolwindowmanager">Application::toolWindowManager()</a>. </p>
-<p>Keeps the rules in a <a href="../classaide_1_1core_1_1ToolWindowModel/">ToolWindowModel</a>, the content factories and the activate actions, and mirrors every change to a <a href="../classaide_1_1core_1_1ToolWindowView/">ToolWindowView</a>. Without a view (Tool Windows off) every registration is refused. </p>
+<p>Keeps the rules in a <a href="../classaide_1_1core_1_1ToolWindowModel/">ToolWindowModel</a>, the content factories and the activate actions, and mirrors every change to a <a href="../classaide_1_1core_1_1ToolWindowView/">ToolWindowView</a>. Without a view (Tool Windows off) every registration is refused.</p>
+<p>The working arrangement is read from <code>settings</code> on construction and written shortly after every change, on quit and when the manager is destroyed. A Tool Window ID's stored state is applied when that ID is registered, whenever that is, and states of IDs not registered in a session are kept. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-toolwindowmanager">function ToolWindowManager<a class="headerlink" href="#function-toolwindowmanager" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ToolWindowManager</span><span class="p">(</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">ActionRegistryInterfacePtr</span><span class="w"> </span><span class="n">actionRegistry</span><span class="p">,</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">,</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">ToolWindowView</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">view</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">ToolWindowView</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">view</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">settings</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-toolwindowmanager_1">function ~ToolWindowManager<a class="headerlink" href="#function-toolwindowmanager_1" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="o">~</span><span class="n">ToolWindowManager</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
@@ -2284,14 +2301,21 @@
 </code></pre></div>
 <p>Keyboard focus moved into <code>id</code>. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowViewListener/#function-ontoolwindowfocused">aide::core::ToolWindowViewListener::onToolWindowFocused</a></p>
-<h3 id="function-activateactionid">function activateActionId<a class="headerlink" href="#function-activateactionid" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">static</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">activateActionId</span><span class="p">(</span>
+<h3 id="function-ontoolwindowresized">function onToolWindowResized<a class="headerlink" href="#function-ontoolwindowresized" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onToolWindowResized</span><span class="p">(</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="p">)</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>The shown Tool Window <code>id</code> changed its size. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowViewListener/#function-ontoolwindowresized">aide::core::ToolWindowViewListener::onToolWindowResized</a></p>
+<h3 id="function-activateactionid">function activateActionId<a class="headerlink" href="#function-activateactionid" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">static</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">activateActionId</span><span class="p">(</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>The <a href="../classaide_1_1ActionRegistry/">ActionRegistry</a> ID of the activate action of Tool Window <code>id</code>. </p>
 <hr />
-<p>Updated on 2026-12-07 at 22:18:47 +0000</p>
+<p>Updated on 2026-12-08 at 12:13:55 +0000</p>
 
 
 

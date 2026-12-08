@@ -1766,6 +1766,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-ontoolwindowresized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function onToolWindowResized
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1856,6 +1867,10 @@ summary: What the Tool Window view reports back to the Tool Window Manager: thin
 <td>virtual void</td>
 <td><strong><a href="./#function-ontoolwindowfocused">onToolWindowFocused</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>Keyboard focus moved into <code>id</code>.</td>
 </tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-ontoolwindowresized">onToolWindowResized</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>The shown Tool Window <code>id</code> changed its size.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
@@ -1914,8 +1929,15 @@ summary: What the Tool Window view reports back to the Tool Window Manager: thin
 </code></pre></div>
 <p>Keyboard focus moved into <code>id</code>. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-ontoolwindowfocused">aide::core::ToolWindowManager::onToolWindowFocused</a></p>
+<h3 id="function-ontoolwindowresized">function onToolWindowResized<a class="headerlink" href="#function-ontoolwindowresized" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onToolWindowResized</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>The shown Tool Window <code>id</code> changed its size. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-ontoolwindowresized">aide::core::ToolWindowManager::onToolWindowResized</a></p>
 <hr />
-<p>Updated on 2026-12-07 at 22:18:47 +0000</p>
+<p>Updated on 2026-12-08 at 12:13:55 +0000</p>
 
 
 

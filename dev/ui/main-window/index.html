@@ -1906,7 +1906,7 @@
 <p>After inserting menus or actions programmatically, call <code>mainWindow-&gt;menuBar()-&gt;update()</code> to repaint.</p>
 <hr />
 <h2 id="window-geometry-persistence">Window geometry persistence<a class="headerlink" href="#window-geometry-persistence" title="Permanent link">&para;</a></h2>
-<p>aIDE automatically saves and restores the main window's size, position, and state (docked widgets, toolbars) to the versionable settings store. This happens transparently — no code is required.</p>
+<p>aIDE automatically saves and restores the main window's size, position, and state (docked widgets, toolbars) to the unversionable settings store. It saves them shortly after the window is moved, resized or maximized, and when it closes, so a crash doesn't lose them. This happens transparently — no code is required. With Tool Windows on, their arrangement is saved and restored alongside; see <a href="../tool-windows/#saving-the-arrangement">Tool Windows</a>.</p>
 
 
 

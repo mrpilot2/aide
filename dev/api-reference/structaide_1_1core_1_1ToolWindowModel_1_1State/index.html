@@ -1678,6 +1678,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#variable-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable size
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1712,7 +1723,7 @@
 
 
 <h1 id="aidecoretoolwindowmodelstate">aide::core::ToolWindowModel::State<a class="headerlink" href="#aidecoretoolwindowmodelstate" title="Permanent link">&para;</a></h1>
-<p>Where a Tool Window is and whether it is shown. </p>
+<p>Where a Tool Window is, whether it is shown, and its size. </p>
 <p><code>#include &lt;toolwindowmodel.hpp&gt;</code></p>
 <h2 id="public-attributes">Public Attributes<a class="headerlink" href="#public-attributes" title="Permanent link">&para;</a></h2>
 <table>
@@ -1731,6 +1742,10 @@
 <td>bool</td>
 <td><strong><a href="./#variable-visible">visible</a></strong></td>
 </tr>
+<tr>
+<td>std::optional&lt; int &gt;</td>
+<td><strong><a href="./#variable-size">size</a></strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
@@ -1740,8 +1755,12 @@
 <h3 id="variable-visible">variable visible<a class="headerlink" href="#variable-visible" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">visible</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
 </code></pre></div>
+<h3 id="variable-size">variable size<a class="headerlink" href="#variable-size" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
+</code></pre></div>
+<p>The last known size (width at Left and Right, height at Bottom); the manager refreshes it from the view. </p>
 <hr />
-<p>Updated on 2026-12-07 at 22:18:47 +0000</p>
+<p>Updated on 2026-12-08 at 12:13:55 +0000</p>
 
 
 

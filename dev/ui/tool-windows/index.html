@@ -1340,6 +1340,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#saving-the-arrangement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving the arrangement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#help" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1940,6 +1951,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#saving-the-arrangement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Saving the arrangement
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#help" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2198,7 +2220,15 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">().</span><span class="n">unregisterToolWindow</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Project"</span><span class="p">));</span>
 </code></pre></div>
 <p>Unregistering hides the Tool Window (emitting <code>toolWindowHidden</code> if it was visible), destroys its content and removes its activate action. A shortcut the user assigned stays in the Keymap settings.</p>
-<p>The manager remembers the Tool Window's Anchor, Split and visibility for the rest of the session. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults.</p>
+<p>The manager remembers the Tool Window's Anchor, Split, visibility and size. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults, in this session or a later one (see below).</p>
+<hr />
+<h2 id="saving-the-arrangement">Saving the arrangement<a class="headerlink" href="#saving-the-arrangement" title="Permanent link">&para;</a></h2>
+<p>aIDE saves the working Tool Window arrangement shortly after every change (half a second after the last one, so a drag is written once) and when the application quits, and restores it on the next start. A crash loses at most that last half second. No code is required. For each Tool Window ID it stores the Anchor, Split, visibility and size (width at Left and Right, height at Bottom). The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.</p>
+<ul>
+<li>IDs that aren't registered in a session keep their stored state, so a Tool Window of a disabled plugin returns to its place when the plugin comes back. Keep Tool Window IDs stable across releases for this.</li>
+<li>The data is versioned. Unreadable or incompatible data is ignored with a warning in the log, and every Tool Window starts with its descriptor's defaults (the Default arrangement).</li>
+<li>It lives in the unversionable settings store under <code>State/ToolWindows</code>, next to the main window's geometry. ADS's own <code>saveState()</code> is not used.</li>
+</ul>
 <hr />
 <h2 id="help">Help<a class="headerlink" href="#help" title="Permanent link">&para;</a></h2>
 <p>The End-User Help page <code>tool-windows.md</code> explains opening and hiding Tool Windows to your users. Add a stub for it to your help site like for the other aIDE pages; see <a href="../../help/help-site/">Building the Help Site</a>.</p>
