@@ -39,8 +39,14 @@ namespace
             ads::CDockManager::DefaultDockAreaButtons |
             ads::CDockManager::ActiveTabHasCloseButton |
             ads::CDockManager::DoubleClickUndocksWidget};
+        // Floating Tool Windows (Float and Window View Modes) are moved by
+        // their native title bar, never by ADS's own one.
+        flags |= ads::CDockManager::FloatingContainerForceNativeTitleBar;
         ads::CDockManager::setConfigFlags(flags);
-        ads::CDockManager::setAutoHideConfigFlags({});
+        // Dock Unpinned Tool Windows are ADS auto-hide overlays, opened and
+        // closed only by aIDE: no ADS buttons, no closing on outside clicks.
+        ads::CDockManager::setAutoHideConfigFlags(
+            {ads::CDockManager::AutoHideFeatureEnabled});
 
         auto* dockManager = new ads::CDockManager(&frame);
         dockManager->setObjectName("aide_dockManager");

@@ -48,11 +48,19 @@ namespace aide::gui
      * ToolWindowDragController drags them by their title bars onto the six
      * places only.
      *
+     * A Tool Window's View Mode decides how it is placed: docked (Dock
+     * Pinned), as an ADS auto-hide overlay from its Anchor's edge (Dock
+     * Unpinned; ADS's own side bars stay hidden, the Tool Window Bars take
+     * their part), or in an ADS floating window that is parented to the
+     * dock manager and so stays above it (Float) or parentless (Window).
+     * Floating windows can't be docked by moving them, and closing one is
+     * reported as a hide.
+     *
      * The title bar shows the client's title actions, the options button
      * and the hide button. The options button and a right-click on the
      * title bar open the same options menu, which is filled each time it
-     * opens: the client's entries, a separator, Move To, Resize, Remove from
-     * Sidebar and Help.
+     * opens: the client's entries, a separator, View Mode, Move To,
+     * Resize, Remove from Sidebar and Help.
      * Every Tool Window also has a button on the Tool Window Bar of its
      * Anchor, checked while the Tool Window is visible; clicking it reports
      * a toggle to the listener. A Tool Window removed from its bar has no
@@ -82,6 +90,8 @@ namespace aide::gui
         void setToolWindowPlace(const HierarchicalId& id,
                                 core::ToolWindowPlace place) override;
         void setToolWindowOnBar(const HierarchicalId& id, bool onBar) override;
+        void setViewMode(const HierarchicalId& id,
+                         ToolWindowViewMode mode) override;
         void showToolWindow(const HierarchicalId& id,
                             core::ToolWindowPlace place) override;
         void hideToolWindow(const HierarchicalId& id) override;
@@ -124,6 +134,7 @@ namespace aide::gui
             std::vector<QPointer<QAction>> titleActions;
             QPointer<QAction> optionsAction;
             QPointer<QAction> helpAction;
+            QPointer<QMenu> viewModeMenu;
             QPointer<QMenu> moveToMenu;
             // Its entries are in the order of core::ToolWindowStretch.
             QPointer<QMenu> resizeMenu;
@@ -131,6 +142,9 @@ namespace aide::gui
             // The client's part of the options menu.
             std::unique_ptr<MenuContainer> clientMenu;
             bool helpEnabled{false};
+            ToolWindowViewMode viewMode{ToolWindowViewMode::DockPinned};
+            // How it is placed in ADS while place is set.
+            ToolWindowViewMode placedMode{ToolWindowViewMode::DockPinned};
         };
 
         // A maximized Tool Window: the splitter sizes it had before,
@@ -144,6 +158,15 @@ namespace aide::gui
 
         void restoreMaximized(const std::string& name);
         void placeDockWidget(Entry& entry, core::ToolWindowPlace place);
+        void detach(Entry& entry);
+        void placeUnpinned(Entry& entry, core::ToolWindowPlace place);
+        void placeFloating(Entry& entry);
+        void showFloatingWindow(const Entry& entry) const;
+        void hideAutoHideSideBars() const;
+        [[nodiscard]] QList<QAction*> shortcutActions() const;
+        [[nodiscard]] const Entry* entryOfFloatingWindow(
+            const QObject* window) const;
+        void hideUnpinnedLeftBy(QWidget* old, QWidget* now);
         void placeAndWatch(Entry& entry, core::ToolWindowPlace place);
         void placeAllAgain();
         void takeSizeToShow(Entry& entry, core::ToolWindowPlace place);
@@ -157,16 +180,19 @@ namespace aide::gui
         [[nodiscard]] static std::optional<int> shownSize(const Entry& entry);
         static void forgetSizeIfTurned(Entry& entry,
                                        core::ToolWindowPlace place);
-        void onFocusChanged(QWidget* now);
+        void onFocusChanged(QWidget* old, QWidget* now);
         void updateHideToolTip(const Entry& entry) const;
         void createOptionsMenu(Entry& entry);
         void fillOptionsMenu(const std::string& name);
+        void fillViewModeMenu(const Entry& entry);
         void fillMoveToMenu(const Entry& entry);
         void createResizeMenu(Entry& entry);
         void fillResizeMenu(const Entry& entry) const;
         static void updateTitleBarActions(const Entry& entry);
         [[nodiscard]] static QString placeName(core::ToolWindowPlace place);
+        [[nodiscard]] static QString viewModeName(ToolWindowViewMode mode);
         [[nodiscard]] const Entry* entryForContextMenu(QObject* watched) const;
+        bool handleFloatingWindowEvent(QObject* watched, QEvent* event);
         bool showOptionsMenuFor(QObject* watched, const QEvent* event) const;
         void onDockWidgetResized(const QObject* watched);
         void watchTitleBar(const Entry& entry);
@@ -197,6 +223,9 @@ namespace aide::gui
         static constexpr std::size_t STRETCH_COUNT{4};
         std::array<QPointer<QAction>, STRETCH_COUNT> m_stretchActions;
         QPointer<QMenu> m_moreMenu;
+        // Set while the view itself moves the focus or re-places a Tool
+        // Window, so a Dock Unpinned one doesn't hide itself.
+        bool m_movingFocus{false};
         // Its shortcut is in every hide button's tooltip.
         QPointer<QAction> m_hideActiveAction;
     };
