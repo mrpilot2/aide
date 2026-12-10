@@ -288,6 +288,42 @@
         <source>Hide (%1)</source>
         <translation>Ocultar (%1)</translation>
     </message>
+    <message>
+        <source>Options</source>
+        <translation>Opciones</translation>
+    </message>
+    <message>
+        <source>Move To</source>
+        <translation>Mover a</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ayuda</translation>
+    </message>
+    <message>
+        <source>Left Top</source>
+        <translation>Izquierda arriba</translation>
+    </message>
+    <message>
+        <source>Left Bottom</source>
+        <translation>Izquierda abajo</translation>
+    </message>
+    <message>
+        <source>Right Top</source>
+        <translation>Derecha arriba</translation>
+    </message>
+    <message>
+        <source>Right Bottom</source>
+        <translation>Derecha abajo</translation>
+    </message>
+    <message>
+        <source>Bottom Left</source>
+        <translation>Abajo a la izquierda</translation>
+    </message>
+    <message>
+        <source>Bottom Right</source>
+        <translation>Abajo a la derecha</translation>
+    </message>
 </context>
 <context>
     <name>aide::gui::MainWindow</name>
