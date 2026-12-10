@@ -70,6 +70,11 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     if (auto* view = m_mainWindow->toolWindowView(); view != nullptr) {
         m_toolWindowCommands = std::make_unique<core::ToolWindowCommands>(
             m_actionRegistry, m_toolWindowManager, *view);
+        m_layoutNameDialog = std::make_unique<gui::ToolWindowLayoutNameDialog>(
+            m_mainWindow.get());
+        m_toolWindowLayoutCommands =
+            std::make_unique<core::ToolWindowLayoutCommands>(
+                m_actionRegistry, m_toolWindowManager, *m_layoutNameDialog);
     }
     m_mainWindow->createNotificationLogView(
         *m_notificationManager, *(AideSettingsProvider::versionableSettings()));

@@ -528,6 +528,10 @@
 <context>
     <name>aide::gui::MainWindow</name>
     <message>
+        <source>Layouts</source>
+        <translation>التخطيطات</translation>
+    </message>
+    <message>
         <source>Quit</source>
         <translation>Beenden</translation>
     </message>
@@ -673,6 +677,56 @@
     <message>
         <source>Yesterday %1</source>
         <translation>Gestern %1</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>افتراضي</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>حفظ التخطيط الحالي كتخطيط جديد…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>حفظ التخطيط الحالي كتخطيط جديد</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>إعادة تسمية التخطيط</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>أدخل اسمًا للتخطيط.</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>يوجد تخطيط بهذا الاسم بالفعل.</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>لا توجد تخطيطات محفوظة</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>إعادة تسمية</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>اسم التخطيط:</translation>
     </message>
 </context>
 </TS>
