@@ -134,14 +134,18 @@ namespace
         return nullptr;
     }
 
-    // The tooltips of the visible buttons on @p anchor's bar, sorted.
+    // The tooltips of the visible Tool Window buttons on @p anchor's bar,
+    // sorted; the More Tool Windows button doesn't count.
     QStringList buttonsOn(const QWidget& window, ToolWindowAnchor anchor)
     {
         QStringList names;
         const auto* const anchorBar = bar(window, anchor);
         if (anchorBar == nullptr) { return names; }
         for (const auto* button : anchorBar->findChildren<QAbstractButton*>()) {
-            if (button->isVisible()) { names << button->toolTip(); }
+            if (button->isVisible() &&
+                button->objectName().startsWith("aide_toolWindowBarButton/")) {
+                names << button->toolTip();
+            }
         }
         names.sort();
         return names;

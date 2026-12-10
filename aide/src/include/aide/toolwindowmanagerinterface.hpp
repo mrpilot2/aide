@@ -116,6 +116,18 @@ namespace aide
             const HierarchicalId& id) const = 0;
 
         /**
+         * @brief Whether the user removed Tool Window @p id from its Tool
+         * Window Bar ("Remove from Sidebar" in its options menu).
+         *
+         * A removed Tool Window has no bar button and is listed by the More
+         * Tool Windows button instead. Activating it (see activate()) puts
+         * it back on the bar of its Anchor, in its Split. The removed state
+         * is saved with the arrangement.
+         */
+        [[nodiscard]] virtual bool isRemovedFromBar(
+            const HierarchicalId& id) const = 0;
+
+        /**
          * @brief Moves a Tool Window to the place @p anchor and @p split.
          *
          * A visible Tool Window stays visible and hides the one visible at
