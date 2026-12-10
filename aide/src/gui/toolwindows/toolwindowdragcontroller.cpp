@@ -9,6 +9,7 @@
 #include <QTimer>
 #include <QWidget>
 
+using aide::ToolWindowAnchor;
 using aide::core::ToolWindowPlace;
 using aide::gui::ToolWindowDragController;
 
@@ -30,6 +31,15 @@ namespace
         return size.height() / BAND_DIVISOR;
     }
 
+    bool isSideBySide(ToolWindowAnchor anchor,
+                      const aide::core::ToolWindowAppearance& appearance)
+    {
+        return (anchor == ToolWindowAnchor::Left &&
+                appearance.sideBySideLeft) ||
+               (anchor == ToolWindowAnchor::Right &&
+                appearance.sideBySideRight);
+    }
+
 } // namespace
 
 namespace aide::gui
@@ -48,10 +58,12 @@ namespace aide::gui
             hide();
         }
 
-        void setPlace(std::optional<ToolWindowPlace> place)
+        void setPlace(std::optional<ToolWindowPlace> place,
+                      const core::ToolWindowAppearance& appearance)
         {
-            if (place == m_place) { return; }
-            m_place = place;
+            if (place == m_place && appearance == m_appearance) { return; }
+            m_place      = place;
+            m_appearance = appearance;
             update();
         }
 
@@ -65,7 +77,7 @@ namespace aide::gui
             fill.setAlpha(HIGHLIGHT_FILL_ALPHA);
             painter.setPen(QPen(border, HIGHLIGHT_BORDER_WIDTH));
             painter.setBrush(fill);
-            painter.drawRect(dropRect(size(), *m_place)
+            painter.drawRect(dropRect(size(), *m_place, m_appearance)
                                  .adjusted(HIGHLIGHT_BORDER_WIDTH,
                                            HIGHLIGHT_BORDER_WIDTH,
                                            -HIGHLIGHT_BORDER_WIDTH,
@@ -74,10 +86,12 @@ namespace aide::gui
 
     private:
         std::optional<ToolWindowPlace> m_place;
+        core::ToolWindowAppearance m_appearance;
     };
 } // namespace aide::gui
 
-std::optional<ToolWindowPlace> aide::gui::dropPlaceAt(QSize size, QPoint pos)
+std::optional<ToolWindowPlace> aide::gui::dropPlaceAt(
+    QSize size, QPoint pos, const core::ToolWindowAppearance& appearance)
 {
     const int width  = bandWidth(size);
     const int height = bandHeight(size);
@@ -108,19 +122,35 @@ std::optional<ToolWindowPlace> aide::gui::dropPlaceAt(QSize size, QPoint pos)
     }
     if (nearest == nullptr) { return {}; }
 
-    const bool firstHalf = nearest->anchor == ToolWindowAnchor::Bottom
-                               ? pos.x() < size.width() / 2
-                               : pos.y() < size.height() / 2;
+    bool firstHalf = nearest->anchor == ToolWindowAnchor::Bottom
+                         ? pos.x() < size.width() / 2
+                         : pos.y() < size.height() / 2;
+    if (isSideBySide(nearest->anchor, appearance)) {
+        // The outer half of the band, at the edge, is Primary.
+        firstHalf = nearest->depth < 1.0 / 2;
+    }
     return ToolWindowPlace{.anchor = nearest->anchor,
                            .split  = firstHalf ? ToolWindowSplit::Primary
                                                : ToolWindowSplit::Secondary};
 }
 
-QRect aide::gui::dropRect(QSize size, ToolWindowPlace place)
+QRect aide::gui::dropRect(QSize size, ToolWindowPlace place,
+                          const core::ToolWindowAppearance& appearance)
 {
     const bool primary   = place.split == ToolWindowSplit::Primary;
     const int halfWidth  = size.width() / 2;
     const int halfHeight = size.height() / 2;
+
+    if (isSideBySide(place.anchor, appearance)) {
+        const int band      = bandWidth(size);
+        const int outer     = band / 2;
+        const bool atLeft   = place.anchor == ToolWindowAnchor::Left;
+        const int bandStart = atLeft ? 0 : size.width() - band;
+        // Primary is the half at the edge.
+        const bool firstPart = primary == atLeft;
+        return {firstPart ? bandStart : bandStart + outer, 0,
+                firstPart ? outer : band - outer, size.height()};
+    }
 
     switch (place.anchor) {
     case ToolWindowAnchor::Left:
@@ -147,6 +177,12 @@ ToolWindowDragController::ToolWindowDragController(QWidget& target,
 {}
 
 ToolWindowDragController::~ToolWindowDragController() = default;
+
+void ToolWindowDragController::setAppearance(
+    const core::ToolWindowAppearance& appearance)
+{
+    m_appearance = appearance;
+}
 
 void ToolWindowDragController::addHandle(QWidget* handle)
 {
@@ -198,7 +234,7 @@ bool ToolWindowDragController::move(const QMouseEvent& event)
         m_overlay->raise();
         m_overlay->show();
     }
-    m_overlay->setPlace(placeUnder(event));
+    m_overlay->setPlace(placeUnder(event), m_appearance);
     return true;
 }
 
@@ -224,7 +260,7 @@ void ToolWindowDragController::finish()
     m_dragged.reset();
     m_dragging = false;
     if (m_overlay != nullptr) {
-        m_overlay->setPlace({});
+        m_overlay->setPlace({}, m_appearance);
         m_overlay->hide();
     }
 }
@@ -232,6 +268,7 @@ void ToolWindowDragController::finish()
 std::optional<ToolWindowPlace> ToolWindowDragController::placeUnder(
     const QMouseEvent& event) const
 {
-    return dropPlaceAt(m_target.size(), m_target.mapFromGlobal(
-                                            event.globalPosition().toPoint()));
+    return dropPlaceAt(m_target.size(),
+                       m_target.mapFromGlobal(event.globalPosition().toPoint()),
+                       m_appearance);
 }

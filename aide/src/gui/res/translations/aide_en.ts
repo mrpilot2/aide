@@ -282,6 +282,34 @@
         <source>Appearance</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>aide::core::ToolWindowCommands</name>
