@@ -189,8 +189,6 @@ namespace aide::gui
         void createResizeMenu(Entry& entry);
         void fillResizeMenu(const Entry& entry) const;
         static void updateTitleBarActions(const Entry& entry);
-        [[nodiscard]] static QString placeName(core::ToolWindowPlace place);
-        [[nodiscard]] static QString viewModeName(ToolWindowViewMode mode);
         [[nodiscard]] const Entry* entryForContextMenu(QObject* watched) const;
         bool handleFloatingWindowEvent(QObject* watched, QEvent* event);
         bool showOptionsMenuFor(QObject* watched, const QEvent* event) const;
