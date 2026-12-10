@@ -16,7 +16,8 @@
         "static",
         "release",
         "test-on-ci",
-        "platform-unix"
+        "platform-unix",
+        "tool-windows"
       ],
       "cacheVariables": {
         "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/../conan_provider.cmake"
@@ -29,7 +30,8 @@
         "shared",
         "release",
         "test-on-ci",
-        "platform-unix"
+        "platform-unix",
+        "tool-windows"
       ],
       "cacheVariables": {
         "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/../conan_provider.cmake"
