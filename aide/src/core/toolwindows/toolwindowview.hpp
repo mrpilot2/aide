@@ -140,6 +140,14 @@ namespace aide::core
         virtual void enableHelp(const HierarchicalId& id) = 0;
 
         /**
+         * @brief The Window menu's Hide Active Tool Window action: every
+         * title bar's hide button names its current shortcut in its tooltip.
+         *
+         * @p action may be null. The view doesn't take ownership.
+         */
+        virtual void setHideActiveToolWindowAction(QAction* action) = 0;
+
+        /**
          * @brief The size of the Tool Window's place (width at Left and
          * Right, height at Bottom): its current one while shown, otherwise
          * the last one it had or the one it is to get. Nothing if unknown.

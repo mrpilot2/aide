@@ -9,6 +9,7 @@
 #include <QIcon>
 #include <QLabel>
 #include <QMenu>
+#include <QMenuBar>
 #include <QPixmap>
 #include <QPointer>
 #include <QStringList>
@@ -304,6 +305,80 @@ TEST_CASE("A removed Tool Window's shortcut puts it back on its bar",
     }));
 
     QTest::keyClick(&fixture.mainWindow(), Qt::Key_1, Qt::AltModifier);
+
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+    REQUIRE_FALSE(fixture.manager().isRemovedFromBar(PROJECT));
+    REQUIRE(barButton(fixture.mainWindow(), PROJECT_NAME) != nullptr);
+}
+
+namespace
+{
+    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
+    const HierarchicalId JUMP_TO_LAST{
+        CONSTANTS()
+            .MENU_WINDOW.addLevel("Active Tool Window")
+            .addLevel("Jump to Last Tool Window")};
+
+    // The Window menu's Tool Windows submenu, brought up to date by opening
+    // it as a popup.
+    QMenu* toolWindowsSubmenu(const aide::core::MainWindowInterface& window)
+    {
+        for (const auto* menuAction : window.menuBar()->actions()) {
+            if (menuAction->text() != "&Window") { continue; }
+            const auto* const windowMenu = menuAction->menu();
+            REQUIRE(windowMenu != nullptr);
+            auto* const submenu =
+                actionWithText(*windowMenu, "Tool Windows")->menu();
+            REQUIRE(submenu != nullptr);
+            submenu->popup(QPoint{});
+            submenu->close();
+            return submenu;
+        }
+        return nullptr;
+    }
+} // namespace
+
+TEST_CASE("The Window menu's Tool Windows submenu restores a removed one",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const BarRemovalApplication fixture;
+    fixture.add(project().setInitiallyVisible(true));
+    fixture.add(structure());
+    fixture.showMainWindow();
+    removeFromBar(fixture.mainWindow(), PROJECT);
+    auto* const toolWindows = toolWindowsSubmenu(fixture.mainWindow());
+    REQUIRE(toolWindows != nullptr);
+    auto* const entry = actionWithText(*toolWindows, PROJECT_NAME);
+    REQUIRE(entry != nullptr);
+
+    entry->trigger();
+
+    REQUIRE(fixture.manager().isVisible(PROJECT));
+    REQUIRE_FALSE(fixture.manager().isRemovedFromBar(PROJECT));
+    REQUIRE(barButton(fixture.mainWindow(), PROJECT_NAME) != nullptr);
+}
+
+TEST_CASE("Jump to Last Tool Window puts a removed one back on its bar",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const BarRemovalApplication fixture;
+    fixture.add(project().setInitiallyVisible(true));
+    fixture.showMainWindow();
+    fixture.activateAction(PROJECT_NAME)->trigger();
+    REQUIRE(fixture.manager().activeToolWindow() == PROJECT);
+    removeFromBar(fixture.mainWindow(), PROJECT);
+    auto* const jump =
+        fixture.app.actionRegistry()->action(JUMP_TO_LAST).value_or(nullptr);
+    REQUIRE(jump != nullptr);
+    REQUIRE(jump->isEnabled());
+
+    jump->trigger();
 
     REQUIRE(fixture.manager().isVisible(PROJECT));
     REQUIRE_FALSE(fixture.manager().isRemovedFromBar(PROJECT));

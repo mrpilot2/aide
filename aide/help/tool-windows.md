@@ -46,8 +46,11 @@ after a restart.
 
 ## Open a tool window
 
-Besides its button, every tool window has its own action, which you can find on the **Keymap**
-page of the Settings dialog under **Main Menu**, **Window**, **Tool Windows**.
+Besides its button, every tool window has its own action. You find it in the
+menu **Window**, **Tool Windows**, which lists every tool window, even when
+the tool window bars are hidden or a tool window has no button. The same
+actions are on the **Keymap** page of the Settings dialog under **Main Menu**,
+**Window**, **Tool Windows**.
 Many applications give these actions a shortcut. The Keymap shows which one,
 and you can assign your own there.
 
@@ -55,7 +58,8 @@ The action of a tool window does what you most likely want next:
 
 - If the tool window is hidden, it opens and gets the keyboard focus.
 - If it is open but you are working elsewhere, it gets the keyboard focus.
-- If you are working in it, it is hidden again.
+- If you are working in it, it is hidden again, and the keyboard focus goes
+  back to the main area.
 
 So the same shortcut takes you into a tool window and back out of it.
 
@@ -105,8 +109,38 @@ half shows one tool window at a time.
 ## Hide a tool window
 
 Click the hide button at the right end of the tool window's title bar. Its
-tooltip shows the shortcut that hides the tool window while you are working
-in it.
+tooltip shows the shortcut of **Hide Active Tool Window**, which hides the
+tool window you are working in (see below). Hiding the tool window you are
+working in, either way, moves the keyboard focus back to the main area.
+
+## The Window menu
+
+The **Window** menu lets you work with tool windows from the keyboard. Its
+**Active Tool Window** submenu acts on the active tool window: the one you are
+working in, or the one you worked in last.
+
+- **Hide Active Tool Window**: hides the active tool window.
+- **Hide Side Tool Windows**: hides all open tool windows at the left and
+  right edges.
+- **Hide Bottom Tool Windows**: hides all open tool windows at the bottom
+  edge.
+- **Hide All Windows**: hides all open tool windows.
+- **Jump to Last Tool Window**: takes you back into the tool window you worked
+  in last, opening it again if it was hidden. Use it to return to a tool
+  window after you worked in the main area.
+- **Move To**: moves the active tool window to one of the six places, like
+  **Move To** in its options menu.
+
+A command is greyed out when it can't do anything, for example **Hide Active
+Tool Window** when no tool window is active, or the current place of the
+active tool window in **Move To**.
+
+The **Tool Windows** submenu lists every tool window. Choose one to open it
+and move the keyboard focus into it.
+
+All these commands are on the **Keymap** page of the Settings dialog under
+**Main Menu**, **Window**. Many of them have a shortcut; the Keymap shows
+which one, and you can assign your own there.
 
 ## Your arrangement is kept
 
