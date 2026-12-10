@@ -36,6 +36,12 @@ Version: 6.9.2
 
 License: [(L)GPL](https://www.qt.io/development/qt-framework/qt-licensing)
 
+### [Qt-Advanced-Docking-System](https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System)
+
+Version: 5.1.1
+
+License: [LGPL-2.1-or-later](https://github.com/githubuser0xFFFF/Qt-Advanced-Docking-System/blob/v5.1.1/LICENSE)
+
 ### [spdlog](https://github.com/gabime/spdlog/)
 
 Version: v1.17.0
