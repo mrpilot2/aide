@@ -69,3 +69,10 @@ TEST_CASE(
     REQUIRE(aide::notificationsToolWindowHelpTopic() ==
             HelpTopicId{"notifications-tool-window"});
 }
+
+TEST_CASE("The built-in Log Tool Window has a stable ID and Help Topic",
+          "[HelpTopicId]")
+{
+    REQUIRE(aide::logToolWindowId().name() == "Log");
+    REQUIRE(aide::logToolWindowHelpTopic() == HelpTopicId{"log-tool-window"});
+}

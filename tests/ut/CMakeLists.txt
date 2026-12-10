@@ -250,6 +250,7 @@ target_sources(
   ut.aide.application
   PRIVATE
     applicationtest.cpp
+    logtoolwindowapplicationtest.cpp
     notificationstoolwindowapplicationtest.cpp
     toolwindowbarremovalapplicationtest.cpp
     toolwindowbarsapplicationtest.cpp
