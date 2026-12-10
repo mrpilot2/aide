@@ -29,57 +29,17 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
-    constexpr const char* ORGANIZATION{"aide_company"};
-    constexpr const char* APPLICATION{"aide_test"};
-    constexpr const char* LAYOUTS_KEY{"State/ToolWindowLayouts"};
-
-    // These tests make aIDE store layouts in the real settings: starts each
-    // test without layouts and puts the key back as it was afterwards.
-    class StoredLayoutsGuard
-    {
-    public:
-        StoredLayoutsGuard()
-        {
-            const auto settings = openSettings();
-            if (settings->contains(LAYOUTS_KEY)) {
-                m_previous = settings->value(LAYOUTS_KEY);
-            }
-            settings->remove(LAYOUTS_KEY);
-        }
-
-        ~StoredLayoutsGuard()
-        {
-            const auto settings = openSettings();
-            if (m_previous.isValid()) {
-                settings->setValue(LAYOUTS_KEY, m_previous);
-            } else {
-                settings->remove(LAYOUTS_KEY);
-            }
-        }
-
-        StoredLayoutsGuard(const StoredLayoutsGuard&)            = delete;
-        StoredLayoutsGuard& operator=(const StoredLayoutsGuard&) = delete;
-        StoredLayoutsGuard(StoredLayoutsGuard&&)                 = delete;
-        StoredLayoutsGuard& operator=(StoredLayoutsGuard&&)      = delete;
-
-    private:
-        static std::unique_ptr<QSettings> openSettings()
-        {
-            return std::make_unique<QSettings>(
-                ORGANIZATION, QString(APPLICATION) + "_unversionable");
-        }
-
-        QVariant m_previous;
-    };
+    using aide::test::entries;
 
     // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
     const HierarchicalId PROJECT{HierarchicalId("Test Project")};
@@ -93,39 +53,17 @@ namespace
         LAYOUTS.addLevel("Save Current Layout as New")};
 
     // An Application with Tool Windows on and a visible Project Tool Window
-    // at Left/Primary.
-    struct LayoutsApplication
+    // at Left/Primary. Starts without stored layouts.
+    struct LayoutsApplication : aide::test::ToolWindowTestApplication
     {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName(APPLICATION);
-            aide::Application::setOrganizationName(ORGANIZATION);
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
-
         LayoutsApplication()
-            : app{numberOfArgs, appName.data(), prepare()}
+            : ToolWindowTestApplication{prepare(), {.emptySettings = true}}
         {
             app.mainWindow()->setCentralWidget(new QLineEdit("central"));
             manager().registerToolWindow(
                 ToolWindowDescriptor{PROJECT, "Project"}.setInitiallyVisible(
                     true),
                 new QLabel("project"));
-        }
-
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] QAction* action(const HierarchicalId& id) const
-        {
-            auto* const found =
-                app.actionRegistry()->action(id).value_or(nullptr);
-            REQUIRE(found != nullptr);
-            return found;
         }
 
         [[nodiscard]] QMenu* layoutsMenu() const
@@ -138,22 +76,7 @@ namespace
             }
             return nullptr;
         }
-
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>(APPLICATION)}};
-        const StoredLayoutsGuard guard;
-        aide::Application app;
     };
-
-    QStringList entries(const QMenu& menu)
-    {
-        QStringList texts;
-        for (const auto* action : menu.actions()) {
-            texts << (action->isSeparator() ? QString{} : action->text());
-        }
-        return texts;
-    }
 
     // Lets @p menu bring itself up to date, as it does before it opens.
     void update(QMenu& menu)
@@ -228,9 +151,7 @@ namespace
 
 TEST_CASE("The Window menu starts with Layouts", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LayoutsApplication fixture;
     auto* const layouts = fixture.layoutsMenu();
     REQUIRE(layouts != nullptr);
@@ -244,9 +165,7 @@ TEST_CASE("The Window menu starts with Layouts", "[Application]")
 TEST_CASE("Default and Save Current Layout as New are in the Keymap",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LayoutsApplication fixture;
     const auto& actions = fixture.app.actionRegistry()->actions();
 
@@ -257,9 +176,7 @@ TEST_CASE("Default and Save Current Layout as New are in the Keymap",
 TEST_CASE("Save Current Layout as New saves under the name the user gives",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LayoutsApplication fixture;
     fixture.manager().moveTo(PROJECT, ToolWindowAnchor::Right,
                              ToolWindowSplit::Primary);
@@ -277,9 +194,7 @@ TEST_CASE("Save Current Layout as New saves under the name the user gives",
 
 TEST_CASE("The name dialog accepts no empty or taken name", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LayoutsApplication fixture;
     REQUIRE(fixture.manager().saveLayoutAs("Taken"));
     auto* const save = fixture.action(SAVE_AS_NEW);
@@ -298,9 +213,7 @@ TEST_CASE("The name dialog accepts no empty or taken name", "[Application]")
 TEST_CASE("Custom lists the saved layouts and applies the chosen one",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LayoutsApplication fixture;
     REQUIRE(fixture.manager().saveLayoutAs("Visible"));
     fixture.manager().hide(PROJECT);
@@ -319,9 +232,7 @@ TEST_CASE("Custom lists the saved layouts and applies the chosen one",
 
 TEST_CASE("Custom says so when there are no saved layouts", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LayoutsApplication fixture;
     auto* const custom = submenu(*fixture.layoutsMenu(), "Custom");
     REQUIRE(custom != nullptr);
@@ -335,9 +246,7 @@ TEST_CASE("Custom says so when there are no saved layouts", "[Application]")
 
 TEST_CASE("The last applied layout is checked", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LayoutsApplication fixture;
     REQUIRE(fixture.manager().saveLayoutAs("First"));
     REQUIRE(fixture.manager().saveLayoutAs("Second"));
@@ -362,9 +271,7 @@ TEST_CASE("The last applied layout is checked", "[Application]")
 
 TEST_CASE("Rename in Custom renames the chosen layout", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LayoutsApplication fixture;
     REQUIRE(fixture.manager().saveLayoutAs("First"));
     REQUIRE(fixture.manager().saveLayoutAs("Second"));
@@ -384,9 +291,7 @@ TEST_CASE("Rename in Custom renames the chosen layout", "[Application]")
 
 TEST_CASE("Delete in Custom deletes the chosen layout", "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const LayoutsApplication fixture;
     REQUIRE(fixture.manager().saveLayoutAs("First"));
     REQUIRE(fixture.manager().saveLayoutAs("Second"));

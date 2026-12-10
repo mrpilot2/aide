@@ -24,47 +24,29 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
+#include "toolwindowtestfixture.hpp"
+
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
-using Feature = aide::ApplicationConfig::Feature;
 
 namespace
 {
-    // An Application with Tool Windows on and a central widget.
-    struct BarRemovalApplication
-    {
-        static aide::ApplicationConfig prepare()
-        {
-            aide::Application::disableLoggingToConsole();
-            aide::Application::setApplicationName("aide_test");
-            aide::Application::setOrganizationName("aide_company");
-            return aide::ApplicationConfig{}.setEnabled(Feature::ToolWindows,
-                                                        true);
-        }
+    using aide::test::barButton;
+    using aide::test::entry;
+    using aide::test::OpenedMenu;
+    using aide::test::openMenu;
+    using aide::test::removeFromBar;
+    using aide::test::visibleButton;
 
+    // An Application with Tool Windows on and a central widget.
+    struct BarRemovalApplication : aide::test::ToolWindowTestApplication
+    {
         BarRemovalApplication()
         {
             app.mainWindow()->setCentralWidget(new QLabel("central"));
-        }
-
-        [[nodiscard]] aide::ToolWindowManagerInterface& manager() const
-        {
-            return app.toolWindowManager();
-        }
-
-        [[nodiscard]] aide::core::MainWindowInterface& mainWindow() const
-        {
-            return *app.mainWindow();
-        }
-
-        void showMainWindow() const
-        {
-            mainWindow().show();
-            mainWindow().activateWindow();
-            REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
         }
 
         void add(const ToolWindowDescriptor& descriptor) const
@@ -82,11 +64,6 @@ namespace
             REQUIRE(action != nullptr);
             return action;
         }
-
-        int numberOfArgs{1};
-        // NOLINTNEXTLINE
-        std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
-        aide::Application app{numberOfArgs, appName.data(), prepare()};
     };
 
     constexpr const char* PROJECT_NAME{"Project"};
@@ -108,79 +85,9 @@ namespace
         return ToolWindowDescriptor{STRUCTURE, STRUCTURE_NAME};
     }
 
-    QAbstractButton* visibleButton(const QWidget& window, const QString& name)
-    {
-        for (auto* button : window.findChildren<QAbstractButton*>(name)) {
-            if (button->isVisible()) { return button; }
-        }
-        return nullptr;
-    }
-
-    QAbstractButton* barButton(const QWidget& window, const char* name)
-    {
-        return visibleButton(window,
-                             QString("aide_toolWindowBarButton/%1").arg(name));
-    }
-
     QAbstractButton* moreButton(const QWidget& window)
     {
         return visibleButton(window, "aide_moreToolWindows");
-    }
-
-    // What a popup menu showed when it was opened.
-    struct OpenedMenu
-    {
-        QPointer<QMenu> menu;
-        QStringList entries;
-    };
-
-    // Records and closes the popup menu @p open opens.
-    OpenedMenu openMenu(const std::function<void()>& open)
-    {
-        OpenedMenu opened;
-        bool seen{false};
-        QTimer timer;
-        timer.setInterval(0);
-        QObject::connect(&timer, &QTimer::timeout, &timer, [&] {
-            auto* menu =
-                qobject_cast<QMenu*>(QApplication::activePopupWidget());
-            if (menu == nullptr) { return; }
-            opened.menu = menu;
-            for (const auto* action : menu->actions()) {
-                opened.entries
-                    << (action->isSeparator() ? QString{} : action->text());
-            }
-            seen = true;
-            timer.stop();
-            menu->close();
-        });
-        timer.start();
-        open();
-        REQUIRE(QTest::qWaitFor([&] { return seen; }));
-        return opened;
-    }
-
-    QAction* actionWithText(const QMenu& menu, const QString& text)
-    {
-        for (auto* action : menu.actions()) {
-            if (action->text() == text) { return action; }
-        }
-        return nullptr;
-    }
-
-    // Triggers "Remove from Sidebar" in the options menu of @p id.
-    void removeFromBar(const QWidget& window, const HierarchicalId& id)
-    {
-        auto* const button = visibleButton(
-            window,
-            QString("aide_toolWindowOptions/%1").arg(id.name().c_str()));
-        REQUIRE(button != nullptr);
-        const auto opened = openMenu([button] { button->click(); });
-        REQUIRE(opened.menu != nullptr);
-        auto* const action =
-            actionWithText(*opened.menu, "Remove from Sidebar");
-        REQUIRE(action != nullptr);
-        action->trigger();
     }
 
     OpenedMenu openMoreMenu(const QWidget& window)
@@ -194,9 +101,7 @@ namespace
 TEST_CASE("Remove from Sidebar hides the Tool Window and removes its button",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const BarRemovalApplication fixture;
     fixture.add(project().setInitiallyVisible(true));
     fixture.showMainWindow();
@@ -212,9 +117,7 @@ TEST_CASE("Remove from Sidebar hides the Tool Window and removes its button",
 TEST_CASE("More Tool Windows shows a disabled placeholder when none is removed",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const BarRemovalApplication fixture;
     fixture.showMainWindow();
 
@@ -232,9 +135,7 @@ TEST_CASE("More Tool Windows shows a disabled placeholder when none is removed",
 TEST_CASE("More Tool Windows lists the removed Tool Windows only",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     constexpr int iconSize{16};
     const BarRemovalApplication fixture;
     QPixmap pixmap{iconSize, iconSize};
@@ -260,9 +161,7 @@ TEST_CASE("More Tool Windows lists the removed Tool Windows only",
 TEST_CASE("Choosing a removed Tool Window in More Tool Windows restores it",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const BarRemovalApplication fixture;
     fixture.add(project()
                     .setDefaultPlace(ToolWindowAnchor::Right,
@@ -273,9 +172,9 @@ TEST_CASE("Choosing a removed Tool Window in More Tool Windows restores it",
 
     const auto opened = openMoreMenu(fixture.mainWindow());
     REQUIRE(opened.menu != nullptr);
-    auto* const entry = actionWithText(*opened.menu, PROJECT_NAME);
-    REQUIRE(entry != nullptr);
-    entry->trigger();
+    auto* const found = entry(*opened.menu, PROJECT_NAME);
+    REQUIRE(found != nullptr);
+    found->trigger();
 
     REQUIRE(fixture.manager().isVisible(PROJECT));
     REQUIRE_FALSE(fixture.manager().isRemovedFromBar(PROJECT));
@@ -291,9 +190,7 @@ TEST_CASE("Choosing a removed Tool Window in More Tool Windows restores it",
 TEST_CASE("A removed Tool Window's shortcut puts it back on its bar",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const BarRemovalApplication fixture;
     fixture.add(project().setDefaultShortcut(ALT_1).setInitiallyVisible(true));
     fixture.showMainWindow();
@@ -327,8 +224,7 @@ namespace
             if (menuAction->text() != "&Window") { continue; }
             const auto* const windowMenu = menuAction->menu();
             REQUIRE(windowMenu != nullptr);
-            auto* const submenu =
-                actionWithText(*windowMenu, "Tool Windows")->menu();
+            auto* const submenu = entry(*windowMenu, "Tool Windows")->menu();
             REQUIRE(submenu != nullptr);
             submenu->popup(QPoint{});
             submenu->close();
@@ -341,9 +237,7 @@ namespace
 TEST_CASE("The Window menu's Tool Windows submenu restores a removed one",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const BarRemovalApplication fixture;
     fixture.add(project().setInitiallyVisible(true));
     fixture.add(structure());
@@ -351,10 +245,10 @@ TEST_CASE("The Window menu's Tool Windows submenu restores a removed one",
     removeFromBar(fixture.mainWindow(), PROJECT);
     auto* const toolWindows = toolWindowsSubmenu(fixture.mainWindow());
     REQUIRE(toolWindows != nullptr);
-    auto* const entry = actionWithText(*toolWindows, PROJECT_NAME);
-    REQUIRE(entry != nullptr);
+    auto* const found = entry(*toolWindows, PROJECT_NAME);
+    REQUIRE(found != nullptr);
 
-    entry->trigger();
+    found->trigger();
 
     REQUIRE(fixture.manager().isVisible(PROJECT));
     REQUIRE_FALSE(fixture.manager().isRemovedFromBar(PROJECT));
@@ -364,9 +258,7 @@ TEST_CASE("The Window menu's Tool Windows submenu restores a removed one",
 TEST_CASE("Jump to Last Tool Window puts a removed one back on its bar",
           "[Application]")
 {
-#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
-    SKIP("aIDE is built without the Tool Windows component");
-#endif
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const BarRemovalApplication fixture;
     fixture.add(project().setInitiallyVisible(true));
     fixture.showMainWindow();
