@@ -1690,6 +1690,50 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-qtsettings_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function QtSettings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function operator=
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-qtsettings_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function QtSettings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-operator_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function operator=
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-setvalue" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1809,6 +1853,22 @@
 <td><strong><a href="./#function-~qtsettings">~QtSettings</a></strong>() override</td>
 </tr>
 <tr>
+<td></td>
+<td><strong><a href="./#function-qtsettings">QtSettings</a></strong>(const QtSettings &amp; ) =delete</td>
+</tr>
+<tr>
+<td><a href="./#function-qtsettings">QtSettings</a> &amp;</td>
+<td><strong><a href="./#function-operator=">operator=</a></strong>(const <a href="./#function-qtsettings">QtSettings</a> &amp; ) =delete</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="./#function-qtsettings">QtSettings</a></strong>(QtSettings &amp;&amp; ) =delete</td>
+</tr>
+<tr>
+<td><a href="./#function-qtsettings">QtSettings</a> &amp;</td>
+<td><strong><a href="./#function-operator=">operator=</a></strong>(<a href="./#function-qtsettings">QtSettings</a> &amp;&amp; ) =delete</td>
+</tr>
+<tr>
 <td>virtual void</td>
 <td><strong><a href="./#function-setvalue">setValue</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; groupAndKey, const QVariant &amp; value) override</td>
 </tr>
@@ -1850,6 +1910,29 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Protected Functions inherited from <a href="../classaide_1_1SettingsInterface/">aide::SettingsInterface</a></strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1SettingsInterface/#function-settingsinterface">SettingsInterface</a></strong>() =default</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1SettingsInterface/#function-settingsinterface">SettingsInterface</a></strong>(const SettingsInterface &amp; ) =default</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1SettingsInterface/#function-settingsinterface">SettingsInterface</a></strong>(SettingsInterface &amp;&amp; ) =default</td>
+</tr>
+</tbody>
+</table>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-qtsettings">function QtSettings<a class="headerlink" href="#function-qtsettings" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">QtSettings</span><span class="p">(</span>
@@ -1859,42 +1942,62 @@
 <h3 id="function-qtsettings_1">function ~QtSettings<a class="headerlink" href="#function-qtsettings_1" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">~</span><span class="n">QtSettings</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
+<h3 id="function-qtsettings_2">function QtSettings<a class="headerlink" href="#function-qtsettings_2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QtSettings</span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QtSettings</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
+</code></pre></div>
+<h3 id="function-operator">function operator=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QtSettings</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QtSettings</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
+</code></pre></div>
+<h3 id="function-qtsettings_3">function QtSettings<a class="headerlink" href="#function-qtsettings_3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QtSettings</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">QtSettings</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
+</code></pre></div>
+<h3 id="function-operator_1">function operator=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QtSettings</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">QtSettings</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
+</code></pre></div>
 <h3 id="function-setvalue">function setValue<a class="headerlink" href="#function-setvalue" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setValue</span><span class="p">(</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupAndKey</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">value</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setValue</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupAndKey</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">value</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1SettingsInterface/#function-setvalue">aide::SettingsInterface::setValue</a></p>
 <h3 id="function-value">function value<a class="headerlink" href="#function-value" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="n">value</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupAndKey</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="n">value</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupAndKey</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1SettingsInterface/#function-value">aide::SettingsInterface::value</a></p>
 <h3 id="function-value_1">function value<a class="headerlink" href="#function-value_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="n">value</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupAndKey</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">defaultValue</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="n">value</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupAndKey</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QVariant</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">defaultValue</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1SettingsInterface/#function-value">aide::SettingsInterface::value</a></p>
 <h3 id="function-removekey">function removeKey<a class="headerlink" href="#function-removekey" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">removeKey</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupAndKey</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">removeKey</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupAndKey</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1SettingsInterface/#function-removekey">aide::SettingsInterface::removeKey</a></p>
 <h3 id="function-save">function save<a class="headerlink" href="#function-save" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">save</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">save</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1SettingsInterface/#function-save">aide::SettingsInterface::save</a></p>
 <h3 id="function-load">function load<a class="headerlink" href="#function-load" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">load</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">load</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1SettingsInterface/#function-load">aide::SettingsInterface::load</a></p>
 <hr />
-<p>Updated on 2026-12-13 at 16:37:36 +0000</p>
+<p>Updated on 2026-12-13 at 20:36:17 +0000</p>
 
 
 
