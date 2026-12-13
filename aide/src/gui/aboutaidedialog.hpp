@@ -29,6 +29,11 @@ namespace aide::gui
 
         ~AboutAideDialog() override;
 
+        AboutAideDialog(const AboutAideDialog&)            = delete;
+        AboutAideDialog& operator=(const AboutAideDialog&) = delete;
+        AboutAideDialog(AboutAideDialog&&)                 = delete;
+        AboutAideDialog& operator=(AboutAideDialog&&)      = delete;
+
         void showAboutInformation(const core::AideInformation& info) override;
 
         void copySystemInfoToClipBoard() const;

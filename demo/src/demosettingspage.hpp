@@ -27,6 +27,11 @@ public:
 
     ~DemoSettingsPage() override;
 
+    DemoSettingsPage(const DemoSettingsPage&)            = delete;
+    DemoSettingsPage& operator=(const DemoSettingsPage&) = delete;
+    DemoSettingsPage(DemoSettingsPage&&)                 = delete;
+    DemoSettingsPage& operator=(DemoSettingsPage&&)      = delete;
+
     [[nodiscard]] QWidget* widget() override;
 
     [[nodiscard]] bool isModified() const override;
@@ -52,7 +57,7 @@ private:
     std::shared_ptr<aide::SettingsInterface> m_settings;
 
     std::unique_ptr<QTimer> m_tableInsertTimer;
-    QWidget* m_widget;
+    QWidget* m_widget{nullptr};
 };
 
 #endif // AIDE_DEMO_SETTINGS_PAGE_HPP

@@ -19,7 +19,7 @@ SettingsPageGroupTreeModel::SettingsPageGroupTreeModel(
                             std::vector<QVariant>({{"Group"}}), nullptr))
     , m_registry(registry)
 {
-    setupModelData(m_rootItem);
+    setupModelData(root());
 }
 
 std::optional<TreeItemPtr> SettingsPageGroupTreeModel::existingTreeItemForGroup(
@@ -125,7 +125,7 @@ qsizetype SettingsPageGroupTreeModel::depthOf(const TreeItem* item) const
 {
     qsizetype depth = 0;
     for (auto parent = item->parent().lock();
-         parent != nullptr && parent != m_rootItem;
+         parent != nullptr && parent != root();
          parent = parent->parent().lock()) {
         ++depth;
     }

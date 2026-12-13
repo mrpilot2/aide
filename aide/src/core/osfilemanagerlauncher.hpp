@@ -21,7 +21,8 @@ namespace aide::core
     public:
         [[nodiscard]] std::string displayName() const override;
 
-        bool openDirectory(const std::string& path) const override;
+        [[nodiscard]] bool openDirectory(
+            const std::string& path) const override;
 
     private:
         mutable std::optional<std::string> m_cachedDisplayName;

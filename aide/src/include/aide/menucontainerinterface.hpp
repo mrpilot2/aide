@@ -15,7 +15,14 @@ namespace aide
     {
         Q_OBJECT
     public:
+        MenuContainerInterface() = default;
         ~MenuContainerInterface() override;
+
+        MenuContainerInterface(const MenuContainerInterface&) = delete;
+        MenuContainerInterface& operator=(const MenuContainerInterface&) =
+            delete;
+        MenuContainerInterface(MenuContainerInterface&&)            = delete;
+        MenuContainerInterface& operator=(MenuContainerInterface&&) = delete;
 
         [[nodiscard]] virtual QMenu* menu() const = 0;
     };

@@ -55,7 +55,7 @@ KeyMapTreeModel::KeyMapTreeModel(ActionRegistryInterfacePtr registry,
 void KeyMapTreeModel::setupModelData()
 {
     for (const auto& [key, action] : actionRegistry->actions()) {
-        TreeItemPtr current    = m_rootItem;
+        TreeItemPtr current    = root();
         const auto& completeId = key;
 
         for (auto iterator = completeId.begin(); iterator != completeId.end();
@@ -259,7 +259,7 @@ void KeyMapTreeModel::notifyShortcutsChangedForId(
 std::optional<TreeItemPtr> KeyMapTreeModel::findItemForActionId(
     const HierarchicalId& id) const
 {
-    return recursivelyFindItemForActionId(m_rootItem, id);
+    return recursivelyFindItemForActionId(root(), id);
 }
 
 std::optional<TreeItemPtr> KeyMapTreeModel::recursivelyFindItemForActionId(

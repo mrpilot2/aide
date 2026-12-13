@@ -14,7 +14,7 @@ namespace aide::test
         bool openUrlReturnValue{true};
         mutable std::optional<std::string> lastRequestedUrl;
 
-        bool openUrl(const std::string& url) const override;
+        [[nodiscard]] bool openUrl(const std::string& url) const override;
     };
 } // namespace aide::test
 

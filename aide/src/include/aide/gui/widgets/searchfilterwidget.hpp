@@ -39,11 +39,16 @@ namespace aide::widgets
 
         ~SearchFilterWidget() override;
 
+        SearchFilterWidget(const SearchFilterWidget&)            = delete;
+        SearchFilterWidget& operator=(const SearchFilterWidget&) = delete;
+        SearchFilterWidget(SearchFilterWidget&&)                 = delete;
+        SearchFilterWidget& operator=(SearchFilterWidget&&)      = delete;
+
         void setSearchIcon(const QIcon& icon) const;
 
         void setSourceModel(QAbstractItemModel* model) const;
 
-        QSortFilterProxyModel* getFilterModel() const;
+        [[nodiscard]] QSortFilterProxyModel* getFilterModel() const;
 
         QAbstractItemDelegate* getItemDelegate();
 

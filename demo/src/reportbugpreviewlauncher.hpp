@@ -18,7 +18,7 @@ namespace demo
     public:
         explicit ReportBugPreviewLauncher(aide::UrlLauncherPtr browser);
 
-        bool openUrl(const std::string& url) const override;
+        [[nodiscard]] bool openUrl(const std::string& url) const override;
 
     private:
         aide::UrlLauncherPtr m_browser;

@@ -15,6 +15,11 @@ namespace aide
         explicit QtSettings(bool versionable);
         ~QtSettings() override;
 
+        QtSettings(const QtSettings&)            = delete;
+        QtSettings& operator=(const QtSettings&) = delete;
+        QtSettings(QtSettings&&)                 = delete;
+        QtSettings& operator=(QtSettings&&)      = delete;
+
         void setValue(const HierarchicalId& groupAndKey,
                       const QVariant& value) override;
 

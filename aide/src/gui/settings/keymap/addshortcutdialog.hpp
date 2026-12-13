@@ -19,9 +19,14 @@ namespace aide::gui
         explicit AddShortcutDialog(QWidget* parent = nullptr);
         ~AddShortcutDialog() override;
 
+        AddShortcutDialog(const AddShortcutDialog&)            = delete;
+        AddShortcutDialog& operator=(const AddShortcutDialog&) = delete;
+        AddShortcutDialog(AddShortcutDialog&&)                 = delete;
+        AddShortcutDialog& operator=(AddShortcutDialog&&)      = delete;
+
         void setAssignedActionDescription(const QString& text) const;
 
-        QKeySequence userSelectedKeySequence() const;
+        [[nodiscard]] QKeySequence userSelectedKeySequence() const;
 
     private:
         std::unique_ptr<Ui::AddShortcutDialog> ui;

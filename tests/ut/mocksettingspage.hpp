@@ -24,6 +24,11 @@ namespace aide::test
 
         ~MockSettingsPage() override;
 
+        MockSettingsPage(const MockSettingsPage&)            = delete;
+        MockSettingsPage& operator=(const MockSettingsPage&) = delete;
+        MockSettingsPage(MockSettingsPage&&)                 = delete;
+        MockSettingsPage& operator=(MockSettingsPage&&)      = delete;
+
         QWidget* widget() override;
 
         void simulateModified(bool modified);

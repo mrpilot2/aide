@@ -10,6 +10,11 @@ TreeModel::TreeModel(QObject* parent, TreeItemPtr rootItem)
     , m_rootItem(std::move(rootItem))
 {}
 
+const aide::core::TreeItemPtr& TreeModel::root() const
+{
+    return m_rootItem;
+}
+
 // NOLINTNEXTLINE
 QModelIndex TreeModel::index(const int row, const int column,
                              const QModelIndex& parent) const

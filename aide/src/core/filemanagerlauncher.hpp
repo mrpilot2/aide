@@ -25,7 +25,8 @@ namespace aide::core
 
         // Opens the given directory in the platform's file manager. Returns
         // whether the OS reported success.
-        virtual bool openDirectory(const std::string& path) const = 0;
+        [[nodiscard]] virtual bool openDirectory(
+            const std::string& path) const = 0;
     };
 
     using FileManagerLauncherPtr = std::shared_ptr<FileManagerLauncher>;

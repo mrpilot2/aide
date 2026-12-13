@@ -59,7 +59,7 @@ pre-commit run clang-format         # C++ formatting only
 pre-commit run gersemi              # CMake formatting only
 ```
 
-clang-tidy/cppcheck run at build time in `dev`/`ci-static` presets. For fast clang-tidy feedback while iterating on the `client` preset, run `tools/tidy-changed.sh [base-ref]` (changed `.cpp` files only, dev-preset options; needs `build/dev-unix-static-debug` configured once) before the full dev workflow.
+clang-tidy/cppcheck run at build time in `dev`/`ci-static` presets. For fast clang-tidy feedback while iterating on the `client` preset, run `tools/tidy-changed.sh [base-ref]` (changed `.cpp` files and the `.cpp` files including changed headers, dev-preset options; needs `build/dev-unix-static-debug` configured once) before the full dev workflow.
 
 ## Architecture
 

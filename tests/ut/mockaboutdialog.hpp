@@ -13,7 +13,7 @@ namespace aide::test
     public:
         void showAboutInformation(const core::AideInformation& info) override;
 
-        const core::AideInformation& getInfo() const;
+        [[nodiscard]] const core::AideInformation& getInfo() const;
 
     private:
         core::AideInformation m_info;

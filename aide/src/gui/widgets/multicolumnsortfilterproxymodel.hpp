@@ -26,11 +26,11 @@ namespace aide::widgets
 
         void clearFilterForAllColumns();
 
-        QRegularExpression getRegexForColumn(int column) const;
+        [[nodiscard]] QRegularExpression getRegexForColumn(int column) const;
 
     protected:
-        bool filterAcceptsRow(int source_row,
-                              const QModelIndex& source_parent) const override;
+        [[nodiscard]] bool filterAcceptsRow(
+            int source_row, const QModelIndex& source_parent) const override;
 
     private:
         void invalidateColumnFilter();

@@ -4,12 +4,6 @@
 #include <aide/hierarchicalid.hpp>
 #include <aide/logger/log_helper_macros.hpp>
 
-#if defined(_MSC_VER)
-#define ALIGNMENT(size) __declspec(align(size))
-#elif defined(__GNUC__)
-#define ALIGNMENT(size) __attribute__((aligned(size)))
-#endif
-
 namespace aide::core::settings
 {
     struct Keys
@@ -18,7 +12,7 @@ namespace aide::core::settings
         {
             const HierarchicalId ASK_EXIT_CONFIRMATION =
                 HierarchicalId("System")("Behavior")("AskExitConfirmation");
-        } ALIGNMENT(32);
+        };
 
         struct Ui
         {
@@ -41,16 +35,16 @@ namespace aide::core::settings
                     "SelectedItem")};
             const HierarchicalId SETTINGS_DIALOG_SEARCH_HISTORY_KEY{
                 HierarchicalId("State")("SettingsDialog")("SearchHistory")};
-        } ALIGNMENT(128);
+        };
 
         const Ui UI{};
         const System SYSTEM{};
-    } ALIGNMENT(128);
+    };
 
     const static Keys& KEYS()
     {
         try {
-            static Keys keys;
+            static const Keys keys;
             return keys;
         }
         catch (...) {

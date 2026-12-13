@@ -57,7 +57,8 @@ namespace aide::widgets
 
         QSet<QString> m_tags;
 
-        QColor m_highlightColor{0, 96, 100, 150};
+        static constexpr QRgb HIGHLIGHT_COLOR{0x96006064}; // #AARRGGBB
+        QColor m_highlightColor{QColor::fromRgba(HIGHLIGHT_COLOR)};
 
         QAction* m_historyAction{nullptr};
         QCompleter* m_historyCompleter{nullptr};

@@ -15,8 +15,8 @@ namespace aide
     // wrong, not just less deep.
     struct PlatformIconBaseline
     {
-        QString themeName{};
-        QStringList searchPaths{};
+        QString themeName;
+        QStringList searchPaths;
     };
 
     const PlatformIconBaseline& platformIconBaseline();

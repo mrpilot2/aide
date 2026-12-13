@@ -11,7 +11,7 @@ namespace demo
     class DesktopUrlLauncher : public aide::UrlLauncherInterface
     {
     public:
-        bool openUrl(const std::string& url) const override;
+        [[nodiscard]] bool openUrl(const std::string& url) const override;
     };
 } // namespace demo
 

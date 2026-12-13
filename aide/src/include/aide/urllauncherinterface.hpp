@@ -16,7 +16,7 @@ namespace aide
 
         // Opens the given URL with the OS's default handler. Returns
         // whether the OS reported success.
-        virtual bool openUrl(const std::string& url) const = 0;
+        [[nodiscard]] virtual bool openUrl(const std::string& url) const = 0;
     };
 
     using UrlLauncherPtr = std::shared_ptr<UrlLauncherInterface>;

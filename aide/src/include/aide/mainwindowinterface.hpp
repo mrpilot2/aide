@@ -23,7 +23,12 @@ namespace aide::core
     public:
         explicit MainWindowInterface(QWidget* parent = nullptr);
 
-        virtual ~MainWindowInterface();
+        ~MainWindowInterface() override;
+
+        MainWindowInterface(const MainWindowInterface&)            = delete;
+        MainWindowInterface& operator=(const MainWindowInterface&) = delete;
+        MainWindowInterface(MainWindowInterface&&)                 = delete;
+        MainWindowInterface& operator=(MainWindowInterface&&)      = delete;
 
         /**
          * @brief Sets the client's central widget, taking ownership of it.

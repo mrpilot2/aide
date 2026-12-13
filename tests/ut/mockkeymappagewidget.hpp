@@ -37,7 +37,10 @@ namespace aide::test
         bool treeModelWasSet{false};
 
         bool contextMenuWasSet{false};
-        size_t numberOfSetContextMenuEntries{99};
+
+        // Differs from any real entry count, so tests notice a missing call.
+        static constexpr size_t ENTRIES_NEVER_SET{99};
+        size_t numberOfSetContextMenuEntries{ENTRIES_NEVER_SET};
     };
 } // namespace aide::test
 
