@@ -173,7 +173,8 @@ QAction* ToolWindowManager::createActivateAction(
     action->setIcon(descriptor.icon());
 
     const auto& id = descriptor.id();
-    connect(action, &QAction::triggered, this, [this, id] { activate(id); });
+    connect(action, &QAction::triggered, this,
+            [this, id = id] { activate(id); });
 
     std::vector<QKeySequence> defaultShortcuts;
     if (!descriptor.defaultShortcut().isEmpty()) {

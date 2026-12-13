@@ -144,7 +144,7 @@ void DockingToolWindowView::addToolWindow(
 
     auto* hideAction = new QAction(QString{emDash}, dockWidget);
     hideAction->setObjectName(hideActionName(id));
-    connect(hideAction, &QAction::triggered, this, [this, id] {
+    connect(hideAction, &QAction::triggered, this, [this, id = id] {
         if (m_listener != nullptr) { m_listener->onUserHidesToolWindow(id); }
     });
     dockWidget->setTitleBarActions({hideAction});

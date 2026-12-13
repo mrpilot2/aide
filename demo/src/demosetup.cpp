@@ -349,7 +349,8 @@ namespace demo
         QObject::connect(
             actionNotificationLog, &QAction::toggled, notificationView,
             [notificationView, demoSettings,
-             notificationLogVisibleKey](bool checked) {
+             notificationLogVisibleKey =
+                 notificationLogVisibleKey](bool checked) {
                 notificationView->setVisible(checked);
                 demoSettings->setValue(notificationLogVisibleKey, checked);
                 demoSettings->save();
@@ -358,7 +359,8 @@ namespace demo
         if (centralSplitter != nullptr) {
             QObject::connect(
                 centralSplitter, &QSplitter::splitterMoved, centralSplitter,
-                [centralSplitter, demoSettings, notificationLogSplitterKey]() {
+                [centralSplitter, demoSettings,
+                 notificationLogSplitterKey = notificationLogSplitterKey]() {
                     demoSettings->setValue(notificationLogSplitterKey,
                                            centralSplitter->saveState());
                     demoSettings->save();
@@ -403,15 +405,16 @@ namespace demo
             actionNotifications,
             aide::HierarchicalId("Main Menu")("Demo")("Notifications"));
 
-        QObject::connect(actionNotifications, &QAction::triggered,
-                         [&notificationManager, mainWindow, demoBalloonGroupId,
-                          demoStickyBalloonGroupId]() {
-                             demo::NotificationLauncherDialog dialog(
-                                 notificationManager, *mainWindow,
-                                 demoBalloonGroupId, demoStickyBalloonGroupId,
-                                 mainWindow.get());
-                             dialog.exec();
-                         });
+        QObject::connect(
+            actionNotifications, &QAction::triggered,
+            [&notificationManager, mainWindow,
+             demoBalloonGroupId       = demoBalloonGroupId,
+             demoStickyBalloonGroupId = demoStickyBalloonGroupId]() {
+                demo::NotificationLauncherDialog dialog(
+                    notificationManager, *mainWindow, demoBalloonGroupId,
+                    demoStickyBalloonGroupId, mainWindow.get());
+                dialog.exec();
+            });
 
         // clang-format off
         mainWindow->menuBar()->insertMenu(

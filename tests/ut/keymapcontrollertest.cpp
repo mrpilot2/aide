@@ -29,8 +29,9 @@ namespace
             std::make_shared<ActionRegistry>(settings,
                                              std::make_shared<NullLogger>())};
 
-        void addAction(const HierarchicalId& id,
-                       const std::vector<QKeySequence>& defaultSequences = {})
+        void addAction(
+            const HierarchicalId& id,
+            const std::vector<QKeySequence>& defaultSequences = {}) const
         {
             registry->registerAction(nullptr, id, defaultSequences);
         }
@@ -63,7 +64,7 @@ TEST_CASE("KeymapController with one registered action")
 {
     const auto saveId = HierarchicalId("file")("save");
 
-    RegistryFixture fixture;
+    const RegistryFixture fixture;
     fixture.addAction(saveId, {QKeySequence("Ctrl+S")});
 
     KeymapController controller(fixture.registry);
