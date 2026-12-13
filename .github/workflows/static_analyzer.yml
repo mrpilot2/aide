@@ -40,6 +40,24 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt install cppcheck
 
+      # macOS runners ship neither cppcheck nor clang-tidy (AppleClang has no
+      # clang-tidy). Put only clang-tidy from Homebrew's LLVM on PATH, so the
+      # build keeps compiling with AppleClang. Pin the LLVM major version to
+      # the one on the Linux runner: each release adds checks, and both jobs
+      # must report the same ones.
+      - name: Install Homebrew dependencies
+        if: runner.os == 'macOS'
+        run: |
+          brew install cppcheck llvm@21
+          mkdir -p "$RUNNER_TEMP/analyzers"
+          ln -sf "$(brew --prefix llvm@21)/bin/clang-tidy" "$RUNNER_TEMP/analyzers/clang-tidy"
+          echo "$RUNNER_TEMP/analyzers" >> "$GITHUB_PATH"
+
+      - name: Print static analyzer versions
+        run: |
+          clang-tidy --version
+          cppcheck --version
+
       # Static Debug
       - name: "Static Debug: Static analysis"
         run: cmake --workflow --preset=workflow-ci-static-unix-static-debug

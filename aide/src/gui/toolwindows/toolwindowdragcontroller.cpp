@@ -213,8 +213,8 @@ bool ToolWindowDragController::release(const QMouseEvent& event)
 
     if (place.has_value()) {
         // The move can destroy the handle that is receiving this event.
-        QTimer::singleShot(0, this,
-                           [this, id, place = *place] { m_onDrop(id, place); });
+        QTimer::singleShot(
+            0, this, [this, id = id, place = *place] { m_onDrop(id, place); });
     }
     return true;
 }

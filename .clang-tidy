@@ -3,6 +3,11 @@
 # recent clang-tidy) flags every operator[], even right after a range check.
 # Bounds checking is covered by _GLIBCXX_ASSERTIONS (Hardening) and the
 # sanitizers, so the check only adds noise.
+# cert-err58-cpp misreads libc++'s noexcept(std::invoke(...)) variable
+# templates as throwing static initialization, for every std::ranges
+# algorithm given a lambda; aIDE does not use exceptions in its API.
+# zircon-* only aliases fuchsia-* checks (disabled) and is deprecated in
+# newer clang-tidy, which reports enabling it as an error.
 Checks:          '*,
                   -android-*,
                   -abseil-*,
@@ -11,6 +16,7 @@ Checks:          '*,
                   -fuchsia-*,
                   -clang-analyzer-*,
                   -bugprone-easily-swappable-parameters,
+                  -cert-err58-cpp,
                   -cppcoreguidelines-owning-memory,
                   -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access,
                   -llvm-header-guard,
@@ -18,7 +24,8 @@ Checks:          '*,
                   -llvmlibc-*,
                   -misc-no-recursion,
                   -misc-include-cleaner,
-                  -modernize-use-trailing-return-type'
+                  -modernize-use-trailing-return-type,
+                  -zircon-*'
 HeaderFilterRegex: '^((?!ui_).)*$'
 FormatStyle:     none
 CheckOptions:

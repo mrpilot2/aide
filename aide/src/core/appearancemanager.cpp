@@ -147,9 +147,10 @@ AppearanceManager::AppearanceManager(
 
 void AppearanceManager::registerTheme(Theme theme)
 {
-    const auto isDuplicate = std::ranges::any_of(
-        m_themes,
-        [&theme](const auto& existing) { return existing.name == theme.name; });
+    const auto isDuplicate =
+        std::ranges::any_of(m_themes, [&theme](const auto& existing) noexcept {
+            return existing.name == theme.name;
+        });
     if (isDuplicate) {
         throw std::invalid_argument(
             "AppearanceManager: duplicate theme name '" +
@@ -399,7 +400,8 @@ void AppearanceManager::applyIconSettings(const Theme& theme)
 Theme& AppearanceManager::findTheme(const QString& name)
 {
     const auto it = std::ranges::find_if(
-        m_themes, [&name](const auto& thm) { return thm.name == name; });
+        m_themes,
+        [&name](const auto& thm) noexcept { return thm.name == name; });
     if (it == m_themes.end()) {
         throw std::invalid_argument("AppearanceManager: unknown theme '" +
                                     name.toStdString() + "'");
@@ -410,7 +412,8 @@ Theme& AppearanceManager::findTheme(const QString& name)
 const Theme& AppearanceManager::findTheme(const QString& name) const
 {
     const auto it = std::ranges::find_if(
-        m_themes, [&name](const auto& thm) { return thm.name == name; });
+        m_themes,
+        [&name](const auto& thm) noexcept { return thm.name == name; });
     if (it == m_themes.end()) {
         throw std::invalid_argument("AppearanceManager: unknown theme '" +
                                     name.toStdString() + "'");
@@ -430,9 +433,10 @@ void AppearanceManager::restoreFromSettings()
     const int size =
         m_settings->value(settingsKeys().fontSize, appFont.pointSize()).toInt();
 
-    const auto it = std::ranges::find_if(
-        m_themes,
-        [&savedTheme](const auto& thm) { return thm.name == savedTheme; });
+    const auto it =
+        std::ranges::find_if(m_themes, [&savedTheme](const auto& thm) noexcept {
+            return thm.name == savedTheme;
+        });
     const auto& theme = (it != m_themes.end()) ? *it : m_themes.front();
 
     m_activeThemeName = theme.name;

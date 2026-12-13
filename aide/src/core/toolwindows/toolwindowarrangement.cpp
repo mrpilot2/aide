@@ -50,9 +50,10 @@ namespace
         const QJsonValue& json)
     {
         const auto text = json.toString();
-        const auto it = std::ranges::find_if(names, [&text](const auto& entry) {
-            return text == QLatin1String(entry.second);
-        });
+        const auto it =
+            std::ranges::find_if(names, [&text](const auto& entry) noexcept {
+                return text == QLatin1String(entry.second);
+            });
         return it != names.end() ? std::optional{it->first} : std::nullopt;
     }
 

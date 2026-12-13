@@ -1,3 +1,11 @@
+# A requested analyzer that is missing must fail CI: otherwise the job passes
+# without analyzing anything.
+if(AIDE_UNIT_TESTS_RUN_ON_CI)
+  set(WARNING_MESSAGE FATAL_ERROR)
+else()
+  set(WARNING_MESSAGE WARNING)
+endif()
+
 macro(aide_enable_cppcheck WARNINGS_AS_ERRORS CPPCHECK_OPTIONS)
   find_program(CPPCHECK cppcheck)
   if(CPPCHECK)
