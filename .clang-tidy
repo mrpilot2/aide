@@ -6,6 +6,15 @@
 # cert-err58-cpp misreads libc++'s noexcept(std::invoke(...)) variable
 # templates as throwing static initialization, for every std::ranges
 # algorithm given a lambda; aIDE does not use exceptions in its API.
+# cppcoreguidelines-avoid-const-or-ref-data-members rejects two patterns aIDE
+# uses on purpose: dependencies injected as references, and the const members
+# of the HierarchicalId tables (Constants, Keys).
+# google-default-arguments rejects the "parent = QModelIndex()" default that
+# overrides of Qt's item model functions repeat from the base class.
+# performance-enum-size would change the size of public enums, which breaks
+# the ABI and saves nothing measurable.
+# readability-redundant-access-specifiers does not see Qt's "slots" macro and
+# flags "public slots:" after "public:", which moc needs.
 # zircon-* only aliases fuchsia-* checks (disabled) and is deprecated in
 # newer clang-tidy, which reports enabling it as an error.
 Checks:          '*,
@@ -17,18 +26,32 @@ Checks:          '*,
                   -clang-analyzer-*,
                   -bugprone-easily-swappable-parameters,
                   -cert-err58-cpp,
+                  -cppcoreguidelines-avoid-const-or-ref-data-members,
                   -cppcoreguidelines-owning-memory,
                   -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access,
+                  -google-default-arguments,
                   -llvm-header-guard,
                   -llvm-prefer-static-over-anonymous-namespace,
                   -llvmlibc-*,
                   -misc-no-recursion,
                   -misc-include-cleaner,
                   -modernize-use-trailing-return-type,
+                  -performance-enum-size,
+                  -readability-redundant-access-specifiers,
                   -zircon-*'
-HeaderFilterRegex: '^((?!ui_).)*$'
+# LLVM regexes have no lookahead, so exclude uic's ui_*.h separately.
+HeaderFilterRegex: '.*'
+ExcludeHeaderFilterRegex: '.*/ui_[^/]*\.h'
 FormatStyle:     none
 CheckOptions:
+  # Interfaces only declare a defaulted virtual destructor.
+  - key: cppcoreguidelines-special-member-functions.AllowSoleDefaultDtor
+    value: true
+  - key: hicpp-special-member-functions.AllowSoleDefaultDtor
+    value: true
+  # Item model roles and columns are used as int.
+  - key: cppcoreguidelines-use-enum-class.IgnoreUnscopedEnumsInClasses
+    value: true
   - key: readability-identifier-length.IgnoredVariableNames
     value: 'i|id|c|g|p|d'
   - key: readability-identifier-length.IgnoredParameterNames

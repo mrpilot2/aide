@@ -44,7 +44,8 @@ namespace aide
         [[nodiscard]] const std::map<HierarchicalId, Action>& actions()
             const override;
 
-        std::optional<QAction*> action(const HierarchicalId& id) const override;
+        [[nodiscard]] std::optional<QAction*> action(
+            const HierarchicalId& id) const override;
 
         MenuContainerInterface* createMenu(
             const aide::HierarchicalId& uniqueId) override;
@@ -62,7 +63,7 @@ namespace aide
         static std::string printKeySequences(
             const std::vector<QKeySequence>& keySequences);
 
-        QList<QKeySequence> loadUserKeySequences(
+        [[nodiscard]] QList<QKeySequence> loadUserKeySequences(
             const HierarchicalId& uniqueId) const;
 
         SettingsInterface& settings;

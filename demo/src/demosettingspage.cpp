@@ -180,7 +180,6 @@ DemoSettingsPage::DemoSettingsPage(
     , m_ui{std::make_unique<Ui::DemoSettingsPage>()}
     , m_settings{std::move(settings)}
     , m_tableInsertTimer{std::make_unique<QTimer>()}
-    , m_widget(nullptr)
 {
     qRegisterMetaType<WidgetState>("WidgetState");
     m_tableInsertTimer->setInterval(1000);

@@ -21,6 +21,13 @@ namespace aide::gui
 
         ~ThirdPartyLicensesDialog() override;
 
+        ThirdPartyLicensesDialog(const ThirdPartyLicensesDialog&) = delete;
+        ThirdPartyLicensesDialog& operator=(const ThirdPartyLicensesDialog&) =
+            delete;
+        ThirdPartyLicensesDialog(ThirdPartyLicensesDialog&&) = delete;
+        ThirdPartyLicensesDialog& operator=(ThirdPartyLicensesDialog&&) =
+            delete;
+
         void setLicensesText(const QString& text) const;
 
     private:

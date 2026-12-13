@@ -21,6 +21,11 @@ namespace aide
 
         ~MenuContainer() override;
 
+        MenuContainer(const MenuContainer&)            = delete;
+        MenuContainer& operator=(const MenuContainer&) = delete;
+        MenuContainer(MenuContainer&&)                 = delete;
+        MenuContainer& operator=(MenuContainer&&)      = delete;
+
         [[nodiscard]] QMenu* menu() const override;
 
     private:

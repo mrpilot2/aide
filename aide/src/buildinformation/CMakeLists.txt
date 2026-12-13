@@ -34,6 +34,9 @@ add_custom_command(
     -DCMAKE_BUILD_TYPE="${CMAKE_BUILD_TYPE}" -DGIT_HASH="${GIT_HASH}"
     -DAPP_COMPILE_FLAGS="${APP_COMPILE_FLAGS}" -P
     "${CMAKE_CURRENT_LIST_DIR}/GenerateBuildInformation.cmake"
+  DEPENDS
+    "${CMAKE_CURRENT_LIST_DIR}/buildinformation.hpp.in"
+    "${CMAKE_CURRENT_LIST_DIR}/GenerateBuildInformation.cmake"
   COMMENT "Generate Build information"
 )
 

@@ -33,6 +33,9 @@ namespace aide::core
             const QModelIndex& parent = QModelIndex()) const override;
 
     protected:
+        [[nodiscard]] const TreeItemPtr& root() const;
+
+    private:
         TreeItemPtr m_rootItem;
     };
 

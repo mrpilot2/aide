@@ -11,7 +11,7 @@ namespace aide::core
     class OsUrlLauncher : public UrlLauncherInterface
     {
     public:
-        bool openUrl(const std::string& url) const override;
+        [[nodiscard]] bool openUrl(const std::string& url) const override;
     };
 } // namespace aide::core
 

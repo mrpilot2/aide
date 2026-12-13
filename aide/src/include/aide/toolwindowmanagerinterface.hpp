@@ -39,7 +39,15 @@ namespace aide
     {
         Q_OBJECT
     public:
+        ToolWindowManagerInterface() = default;
         ~ToolWindowManagerInterface() override;
+
+        ToolWindowManagerInterface(const ToolWindowManagerInterface&) = delete;
+        ToolWindowManagerInterface& operator=(
+            const ToolWindowManagerInterface&)                   = delete;
+        ToolWindowManagerInterface(ToolWindowManagerInterface&&) = delete;
+        ToolWindowManagerInterface& operator=(ToolWindowManagerInterface&&) =
+            delete;
 
         /**
          * @brief Registers a Tool Window whose content @p factory creates

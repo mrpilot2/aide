@@ -24,6 +24,13 @@ namespace aide
 
         virtual void save() = 0;
         virtual void load() = 0;
+
+    protected:
+        SettingsInterface()                                    = default;
+        SettingsInterface(const SettingsInterface&)            = default;
+        SettingsInterface& operator=(const SettingsInterface&) = default;
+        SettingsInterface(SettingsInterface&&)                 = default;
+        SettingsInterface& operator=(SettingsInterface&&)      = default;
     };
 } // namespace aide
 

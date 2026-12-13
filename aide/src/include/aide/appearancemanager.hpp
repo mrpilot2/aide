@@ -52,7 +52,7 @@ namespace aide
         static void applyIconSettings(const Theme& theme);
 
         Theme& findTheme(const QString& name);
-        const Theme& findTheme(const QString& name) const;
+        [[nodiscard]] const Theme& findTheme(const QString& name) const;
         void restoreFromSettings();
         void honorPersistedThemeIfPending(const QString& themeName);
         void reapplySystemTheme();
