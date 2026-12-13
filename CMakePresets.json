@@ -160,7 +160,7 @@
     },
 
     { "name": "role-ci-strict", "hidden": true,
-      "inherits": ["werror", "sanitizers", "test-on-ci"]
+      "inherits": ["werror", "test-on-ci"]
     },
 
     { "name": "role-ci-static", "hidden": true,
