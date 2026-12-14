@@ -85,7 +85,8 @@ namespace aide
         /**
          * @brief Registers aIDE's built-in Notifications Tool Window, which
          * shows the notification log: the Notification view that
-         * mainWindow()->notificationLogView() returns.
+         * mainWindow()->notificationLogView() returns. The Tool Window's
+         * options menu offers the view's "Notification Settings…" action.
          *
          * Its Tool Window ID is notificationsToolWindowId() and its Help
          * Topic notificationsToolWindowHelpTopic(). Unless @p options say
@@ -98,6 +99,8 @@ namespace aide
          *         (ApplicationConfig::Feature::ToolWindows) or it is already
          *         registered.
          */
+        // Clients that turn Tool Windows on may ignore the result.
+        // NOLINTNEXTLINE(modernize-use-nodiscard)
         bool enableNotificationsToolWindow(
             const BuiltInToolWindowOptions& options = {}) const;
 

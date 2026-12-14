@@ -81,10 +81,6 @@
         <translation></translation>
     </message>
     <message>
-        <source>Notifications</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Notification Settings…</source>
         <translation></translation>
     </message>

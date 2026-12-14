@@ -126,6 +126,8 @@ You don't have to create one yourself. aIDE creates a hidden view, already wired
 - With Tool Windows on, `app.enableNotificationsToolWindow()` shows it as the built-in Notifications Tool Window; see [Tool Windows](../ui/tool-windows.md#built-in-tool-windows).
 - Without Tool Windows, add the view to a layout of your own and show it.
 
+The view shows only the log, without a title bar. How to present it is up to you: add a header that fits your layout and put `view->settingsAction()` (**Notification Settings…**) in its menu. In the Notifications Tool Window, the title bar and options menu play that part.
+
 ---
 
 ## Banners

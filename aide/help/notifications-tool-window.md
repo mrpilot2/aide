@@ -23,16 +23,15 @@ Until the first notification arrives, the tool window shows "No notifications
 yet".
 
 - **Clear all** removes every notification from the log.
-- The options button (**⋮**) inside the log opens **Notification Settings…**,
-  which opens the **Notifications** page of the Settings dialog.
 - A notification's own menu can open the settings of its notification group,
   or turn off balloons for that group.
 
 How each kind of notification is shown, as a balloon or only in the log, is
-set on the **Notifications** page of the Settings dialog.
+set on the **Notifications** page of the Settings dialog. To open that page,
+choose **Notification Settings…** in the menu of the options button (**⋮**) in
+the tool window's title bar.
 
 ## Tool window commands
 
 The Notifications tool window is a tool window like any other: you can hide
-it, move it to another place and open its help from the options button
-(**⋮**) in its title bar. See the help page on tool windows.
+it, move it to another place and open its help from the same options button. See the help page on tool windows.

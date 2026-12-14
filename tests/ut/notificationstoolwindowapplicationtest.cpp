@@ -16,6 +16,7 @@
 #include <QPointer>
 #include <QTest>
 #include <QTimer>
+#include <QToolButton>
 #include <QTreeView>
 #include <QUrl>
 
@@ -138,6 +139,24 @@ namespace
         return opened;
     }
 
+    // The menu the "⋮" button in the Tool Window's title bar opens.
+    QPointer<QMenu> openOptionsMenu(const QWidget& window)
+    {
+        QAbstractButton* options{nullptr};
+        // A new title bar shows its buttons only in the next event loop run.
+        const bool shown = QTest::qWaitFor([&] {
+            const auto buttons = window.findChildren<QAbstractButton*>(
+                "aide_toolWindowOptions/Notifications");
+            const auto it = std::ranges::find_if(
+                buttons,
+                [](const auto* button) { return button->isVisible(); });
+            if (it != buttons.end()) { options = *it; }
+            return options != nullptr;
+        });
+        REQUIRE(shown);
+        return openMenu([options] { options->click(); });
+    }
+
     QAction* findAction(const QList<QAction*>& actions, const QString& text)
     {
         const auto it = std::ranges::find_if(
@@ -250,9 +269,22 @@ TEST_CASE("The Notifications Tool Window is enabled only once", "[Application]")
     REQUIRE_FALSE(fixture.app.enableNotificationsToolWindow());
 }
 
+TEST_CASE("The Notifications Tool Window has only the Tool Window's title bar",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const NotificationsApplication fixture;
+    REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
+    fixture.showMainWindow();
+
+    REQUIRE(fixture.shownView()->findChildren<QToolButton*>().isEmpty());
+}
+
 TEST_CASE(
-    "Settings links in the Notifications Tool Window open the "
-    "Notifications settings page",
+    "Notification Settings in the Notifications Tool Window's options menu "
+    "opens the Notifications settings page",
     "[Application]")
 {
 #ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
@@ -261,9 +293,11 @@ TEST_CASE(
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
+    const auto menu = openOptionsMenu(fixture.mainWindow());
+    REQUIRE(menu != nullptr);
+    REQUIRE(findAction(menu->actions(), "Help") != nullptr);
     auto* const settingsLink =
-        findAction(fixture.shownView()->findChildren<QAction*>(),
-                   "Notification Settings…");
+        findAction(menu->actions(), "Notification Settings…");
     REQUIRE(settingsLink != nullptr);
 
     REQUIRE(settingsPageOpenedBy(*settingsLink) == "Notifications");
@@ -296,14 +330,8 @@ TEST_CASE(
     const NotificationsApplication fixture;
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     fixture.showMainWindow();
-    QAbstractButton* options{nullptr};
-    for (auto* button : fixture.mainWindow().findChildren<QAbstractButton*>(
-             "aide_toolWindowOptions/Notifications")) {
-        if (button->isVisible()) { options = button; }
-    }
-    REQUIRE(options != nullptr);
 
-    const auto menu = openMenu([options] { options->click(); });
+    const auto menu = openOptionsMenu(fixture.mainWindow());
     REQUIRE(menu != nullptr);
     auto* const help = findAction(menu->actions(), "Help");
     REQUIRE(help != nullptr);
@@ -364,4 +392,25 @@ TEST_CASE(
 
     REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
     REQUIRE(fixture.shownView() != nullptr);
+}
+
+TEST_CASE(
+    "The Notifications Tool Window's options menu keeps Notification "
+    "Settings when it is enabled again",
+    "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const NotificationsApplication fixture;
+    REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
+    fixture.showMainWindow();
+    REQUIRE(fixture.manager().unregisterToolWindow(notifications()));
+
+    REQUIRE(fixture.app.enableNotificationsToolWindow(visible()));
+
+    REQUIRE(fixture.shownView() != nullptr);
+    const auto menu = openOptionsMenu(fixture.mainWindow());
+    REQUIRE(menu != nullptr);
+    REQUIRE(findAction(menu->actions(), "Notification Settings…") != nullptr);
 }

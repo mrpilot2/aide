@@ -81,10 +81,6 @@
         <translation>لا توجد إشعارات بعد</translation>
     </message>
     <message>
-        <source>Notifications</source>
-        <translation>الإشعارات</translation>
-    </message>
-    <message>
         <source>Notification Settings…</source>
         <translation>إعدادات الإشعارات…</translation>
     </message>
