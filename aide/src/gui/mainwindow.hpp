@@ -171,7 +171,7 @@ namespace aide::gui
         QVBoxLayout* m_bannerHostLayout{nullptr};
         std::vector<aide::widgets::Banner*> m_banners;
 
-                QPointer<aide::widgets::NotificationView> m_notificationLogView;
+        QPointer<aide::widgets::NotificationView> m_notificationLogView;
 
         core::DeferredSave m_geometrySave{[this] {
             saveGeometryAndState();
