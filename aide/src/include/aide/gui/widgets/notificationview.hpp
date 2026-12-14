@@ -12,10 +12,10 @@ namespace aide
     class SettingsInterface;
 } // namespace aide
 
+class QAction;
 class QLabel;
 class QListView;
 class QShowEvent;
-class QToolButton;
 
 namespace aide::core
 {
@@ -28,9 +28,14 @@ namespace aide::widgets
 
     /**
      * @brief Plain embeddable QWidget showing the notification log (#155):
-     * a JetBrains Notifications-timeline equivalent, NOT a docked tool
-     * window. Flat, newest-first list backed by NotificationLogModel and
-     * painted by NotificationLogItemDelegate.
+     * a JetBrains Notifications-timeline equivalent. Flat, newest-first
+     * list backed by NotificationLogModel and painted by
+     * NotificationLogItemDelegate.
+     *
+     * It shows only the log, without a title bar: the client decides how to
+     * present the view and adds its own header, with settingsAction() in its
+     * menu. In the built-in Notifications Tool Window, the Tool Window's
+     * title bar and options menu do that.
      *
      * Read state is a boolean, not a count (#148's amendment to #145):
      * post() sets the manager's unread flag; this view clears it via the
@@ -52,8 +57,15 @@ namespace aide::widgets
                          aide::SettingsInterface& settings,
                          QWidget* parent = nullptr);
 
+        /**
+         * @brief The "Notification Settings..." action, for the client to
+         * show in a menu or header of its own. Triggering it emits
+         * settingsRequested(). Owned by the view.
+         */
+        [[nodiscard]] QAction* settingsAction() const;
+
     signals:
-        // Header overflow menu's "Notification Settings..." entry.
+        // settingsAction() was triggered.
         void settingsRequested();
 
         // Per-item overflow menu's "Settings" entry -- jump to groupId's
@@ -66,12 +78,10 @@ namespace aide::widgets
 
     private:
         void updateEmptyState();
-        void toggleCollapsed();
 
         aide::NotificationManagerInterface& m_manager;
 
-        QWidget* m_body{nullptr};
-        QToolButton* m_collapseButton{nullptr};
+        QAction* m_settingsAction{nullptr};
         QListView* m_listView{nullptr};
         QLabel* m_emptyLabel{nullptr};
         aide::core::NotificationLogModel* m_model{nullptr};

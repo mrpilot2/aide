@@ -1,8 +1,10 @@
 #include "notificationstoolwindow.hpp"
 
 #include <QCoreApplication>
+#include <QMenu>
 
 #include <aide/gui/widgets/notificationview.hpp>
+#include <aide/menucontainerinterface.hpp>
 
 #include "mainwindow.hpp"
 
@@ -20,13 +22,19 @@ bool aide::gui::enableNotificationsToolWindow(
             .setHelpTopic(notificationsToolWindowHelpTopic()));
 
     return toolWindows.registerToolWindow(
-        descriptor, [&mainWindow, &notifications, &settings]() -> QWidget* {
+        descriptor,
+        [&toolWindows, &mainWindow, &notifications, &settings]() -> QWidget* {
             // Still parented to the main window: it was never handed to the
             // Tool Window, so it is the view clients already know.
             auto* view = mainWindow.notificationLogView();
             if (view == nullptr || view->parentWidget() != &mainWindow) {
                 mainWindow.createNotificationLogView(notifications, settings);
                 view = mainWindow.notificationLogView();
+            }
+            if (const auto* options =
+                    toolWindows.optionsMenu(notificationsToolWindowId());
+                options != nullptr) {
+                options->menu()->addAction(view->settingsAction());
             }
             // The main window hides the view explicitly, and a reparented
             // widget keeps that; the Tool Window shows its content with it.

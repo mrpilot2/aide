@@ -1,5 +1,8 @@
+#include <algorithm>
+
 #include <catch2/catch_test_macros.hpp>
 
+#include <QAction>
 #include <QApplication>
 #include <QLabel>
 #include <QListView>
@@ -45,14 +48,6 @@ namespace
     {
         for (auto* button : view.findChildren<QPushButton*>()) {
             if (button->text() == QObject::tr("Clear all")) { return button; }
-        }
-        return nullptr;
-    }
-
-    QToolButton* collapseButton(const NotificationView& view)
-    {
-        for (auto* button : view.findChildren<QToolButton*>()) {
-            if (button->text() == QStringLiteral("—")) { return button; }
         }
         return nullptr;
     }
@@ -137,28 +132,30 @@ TEST_CASE("NotificationView read state", "[NotificationView]")
     }
 }
 
-TEST_CASE("NotificationView collapse control", "[NotificationView]")
+TEST_CASE("The NotificationView has no header of its own", "[NotificationView]")
 {
     MockSettings settings;
     NotificationManager manager{settings};
+    const NotificationView view{manager, settings};
 
-    NotificationView view{manager, settings};
-    view.show();
-    QApplication::processEvents();
+    REQUIRE(view.findChildren<QToolButton*>().isEmpty());
+    const auto labels = view.findChildren<QLabel*>();
+    REQUIRE(std::ranges::none_of(labels, [](const auto* label) {
+        return label->text() == "Notifications";
+    }));
+}
 
-    SECTION("toggles the body's visibility")
-    {
-        auto* collapse = collapseButton(view);
-        REQUIRE(collapse != nullptr);
+TEST_CASE("The NotificationView's settings action requests the settings",
+          "[NotificationView]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    const NotificationView view{manager, settings};
+    int requests{0};
+    QObject::connect(&view, &NotificationView::settingsRequested, &view,
+                     [&requests] { ++requests; });
 
-        auto* listView = view.findChild<QListView*>();
-        REQUIRE(listView != nullptr);
-        auto* body = listView->parentWidget();
-        REQUIRE(body != nullptr);
-        REQUIRE(body->isVisible());
+    view.settingsAction()->trigger();
 
-        collapse->click();
-
-        REQUIRE_FALSE(body->isVisible());
-    }
+    REQUIRE(requests == 1);
 }

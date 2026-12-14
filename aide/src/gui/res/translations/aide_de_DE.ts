@@ -115,10 +115,6 @@
         <translation>Noch keine Benachrichtigungen</translation>
     </message>
     <message>
-        <source>Notifications</source>
-        <translation>Benachrichtigungen</translation>
-    </message>
-    <message>
         <source>Notification Settings…</source>
         <translation>Benachrichtigungseinstellungen…</translation>
     </message>

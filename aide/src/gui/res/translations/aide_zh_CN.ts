@@ -81,10 +81,6 @@
         <translation>暂无通知</translation>
     </message>
     <message>
-        <source>Notifications</source>
-        <translation>通知</translation>
-    </message>
-    <message>
         <source>Notification Settings…</source>
         <translation>通知设置…</translation>
     </message>

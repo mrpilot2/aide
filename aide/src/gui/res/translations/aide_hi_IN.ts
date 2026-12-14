@@ -81,10 +81,6 @@
         <translation>अभी तक कोई सूचना नहीं</translation>
     </message>
     <message>
-        <source>Notifications</source>
-        <translation>सूचनाएं</translation>
-    </message>
-    <message>
         <source>Notification Settings…</source>
         <translation>सूचना सेटिंग्स…</translation>
     </message>

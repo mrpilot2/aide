@@ -14,9 +14,10 @@ namespace aide::gui
      * @brief Registers the built-in Notifications Tool Window with
      * @p toolWindows; see Application::enableNotificationsToolWindow().
      *
-     * Its content is the main window's Notification view. If that view was
-     * handed to the Tool Window before (it was then destroyed when the
-     * Tool Window was unregistered), the main window creates a new one.
+     * Its content is the main window's Notification view, whose settings
+     * action is added to the options menu. If that view was handed to the
+     * Tool Window before (it was then destroyed when the Tool Window was
+     * unregistered), the main window creates a new one.
      */
     bool enableNotificationsToolWindow(
         ToolWindowManagerInterface& toolWindows, MainWindow& mainWindow,

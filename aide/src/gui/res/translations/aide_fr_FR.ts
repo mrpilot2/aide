@@ -81,10 +81,6 @@
         <translation>Aucune notification pour le moment</translation>
     </message>
     <message>
-        <source>Notifications</source>
-        <translation>Notifications</translation>
-    </message>
-    <message>
         <source>Notification Settings…</source>
         <translation>Paramètres de notification…</translation>
     </message>
