@@ -1711,6 +1711,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#signal-toolwindowmoved" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        signal toolWindowMoved
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1926,6 +1937,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-moveto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function moveTo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-addtitleaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function addTitleAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-optionsmenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function optionsMenu
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1988,6 +2032,10 @@ summary: The Tool Window Manager: registers Tool Windows and knows where each on
 <tr>
 <td>void</td>
 <td><strong><a href="./#signal-activetoolwindowchanged">activeToolWindowChanged</a></strong>()<br><a href="./#function-activetoolwindow">activeToolWindow()</a> changed.</td>
+</tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#signal-toolwindowmoved">toolWindowMoved</a></strong>(const <a href="../classaide_1_1HierarchicalId/">aide::HierarchicalId</a> &amp; id)<br>A Tool Window's Anchor or Split changed, by the user or from code.</td>
 </tr>
 </tbody>
 </table>
@@ -2072,6 +2120,18 @@ summary: The Tool Window Manager: registers Tool Windows and knows where each on
 <td>virtual std::optional&lt; <a href="../namespaceaide/#enum-toolwindowsplit">ToolWindowSplit</a> &gt;</td>
 <td><strong><a href="./#function-split">split</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) const =0</td>
 </tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-moveto">moveTo</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, <a href="../namespaceaide/#enum-toolwindowanchor">ToolWindowAnchor</a> anchor, <a href="../namespaceaide/#enum-toolwindowsplit">ToolWindowSplit</a> split) =0<br>Moves a Tool Window to the place <code>anchor</code> and <code>split</code>.</td>
+</tr>
+<tr>
+<td>virtual bool</td>
+<td><strong><a href="./#function-addtitleaction">addTitleAction</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, QAction * action) =0<br>Adds <code>action</code> as a button to the title bar of Tool Window <code>id</code>, after the title actions added before and before the options button ("⋮").</td>
+</tr>
+<tr>
+<td>virtual <a href="../classaide_1_1MenuContainerInterface/">MenuContainerInterface</a> *</td>
+<td><strong><a href="./#function-optionsmenu">optionsMenu</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>The client's part of the options menu of Tool Window <code>id:</code> the menu the "⋮" button and a right-click on the title bar open.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
@@ -2098,117 +2158,152 @@ summary: The Tool Window Manager: registers Tool Windows and knows where each on
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">activeToolWindowChanged</span><span class="p">()</span>
 </code></pre></div>
 <p><a href="./#function-activetoolwindow">activeToolWindow()</a> changed. </p>
+<h3 id="signal-toolwindowmoved">signal toolWindowMoved<a class="headerlink" href="#signal-toolwindowmoved" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">toolWindowMoved</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>A Tool Window's Anchor or Split changed, by the user or from code. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-toolwindowmanagerinterface">function ToolWindowManagerInterface<a class="headerlink" href="#function-toolwindowmanagerinterface" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">ToolWindowManagerInterface</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="k">default</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ToolWindowManagerInterface</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="k">default</span>
 </code></pre></div>
 <h3 id="function-toolwindowmanagerinterface_1">function ~ToolWindowManagerInterface<a class="headerlink" href="#function-toolwindowmanagerinterface_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="o">~</span><span class="n">ToolWindowManagerInterface</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="o">~</span><span class="n">ToolWindowManagerInterface</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <h3 id="function-toolwindowmanagerinterface_2">function ToolWindowManagerInterface<a class="headerlink" href="#function-toolwindowmanagerinterface_2" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">ToolWindowManagerInterface</span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
-</code></pre></div>
-<h3 id="function-operator">function operator=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">ToolWindowManagerInterface</span><span class="p">(</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
 </code></pre></div>
-<h3 id="function-toolwindowmanagerinterface_3">function ToolWindowManagerInterface<a class="headerlink" href="#function-toolwindowmanagerinterface_3" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">ToolWindowManagerInterface</span><span class="p">(</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<h3 id="function-operator">function operator=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
 </code></pre></div>
-<h3 id="function-operator_1">function operator=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<h3 id="function-toolwindowmanagerinterface_3">function ToolWindowManagerInterface<a class="headerlink" href="#function-toolwindowmanagerinterface_3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">ToolWindowManagerInterface</span><span class="p">(</span>
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
 </code></pre></div>
+<h3 id="function-operator_1">function operator=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
+</code></pre></div>
 <h3 id="function-registertoolwindow">function registerToolWindow<a class="headerlink" href="#function-registertoolwindow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">registerToolWindow</span><span class="p">(</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowDescriptor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">descriptor</span><span class="p">,</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">ToolWindowFactory</span><span class="w"> </span><span class="n">factory</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">registerToolWindow</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowDescriptor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">descriptor</span><span class="p">,</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="n">ToolWindowFactory</span><span class="w"> </span><span class="n">factory</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>Registers a Tool Window whose content <code>factory</code> creates the first time the window is shown. </p>
 <p><strong>Return</strong>: false, registering nothing, when Tool Windows are off, the ID is already registered or <code>factory</code> is empty. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-registertoolwindow">aide::core::ToolWindowManager::registerToolWindow</a></p>
 <p>Also registers the window's activate action (see <a href="./#function-activate">activate()</a>) in the <a href="../classaide_1_1ActionRegistry/">ActionRegistry</a>, with the descriptor's default shortcut, so it appears in the Keymap. If the ID was registered before in this session, its last Anchor, Split and visibility are restored instead of the descriptor's defaults.</p>
 <h3 id="function-registertoolwindow_1">function registerToolWindow<a class="headerlink" href="#function-registertoolwindow_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">registerToolWindow</span><span class="p">(</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowDescriptor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">descriptor</span><span class="p">,</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">content</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">registerToolWindow</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowDescriptor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">descriptor</span><span class="p">,</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">content</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>Registers a Tool Window with finished <code>content</code>, taking ownership of it; see the factory overload. </p>
 <p><strong>Return</strong>: false when the registration is refused; <code>content</code> is then deleted. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-registertoolwindow">aide::core::ToolWindowManager::registerToolWindow</a></p>
 <h3 id="function-unregistertoolwindow">function unregisterToolWindow<a class="headerlink" href="#function-unregistertoolwindow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">unregisterToolWindow</span><span class="p">(</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">unregisterToolWindow</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>Removes a Tool Window and its activate action, and destroys its content. </p>
 <p><strong>Return</strong>: false when <code>id</code> is not registered. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-unregistertoolwindow">aide::core::ToolWindowManager::unregisterToolWindow</a></p>
 <p>Its Anchor, Split and visibility are remembered for the rest of the session, so registering the same ID again restores them. </p>
 <h3 id="function-isregistered">function isRegistered<a class="headerlink" href="#function-isregistered" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isRegistered</span><span class="p">(</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isRegistered</span><span class="p">(</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-isregistered">aide::core::ToolWindowManager::isRegistered</a></p>
 <h3 id="function-toolwindows">function toolWindows<a class="headerlink" href="#function-toolwindows" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindows</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindows</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>The registered Tool Window IDs, in registration order. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-toolwindows">aide::core::ToolWindowManager::toolWindows</a></p>
 <h3 id="function-activate">function activate<a class="headerlink" href="#function-activate" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">activate</span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">activate</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>What the activate action and its shortcut do: shows and focuses a hidden Tool Window, focuses a visible one without focus, and hides a focused one. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-activate">aide::core::ToolWindowManager::activate</a></p>
 <h3 id="function-show">function show<a class="headerlink" href="#function-show" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">(</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">show</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>Shows a Tool Window without focusing it. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-show">aide::core::ToolWindowManager::show</a></p>
 <h3 id="function-hide">function hide<a class="headerlink" href="#function-hide" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">hide</span><span class="p">(</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">hide</span><span class="p">(</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-hide">aide::core::ToolWindowManager::hide</a></p>
 <h3 id="function-isvisible">function isVisible<a class="headerlink" href="#function-isvisible" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isVisible</span><span class="p">(</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isVisible</span><span class="p">(</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-isvisible">aide::core::ToolWindowManager::isVisible</a></p>
 <h3 id="function-activetoolwindow">function activeToolWindow<a class="headerlink" href="#function-activetoolwindow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">activeToolWindow</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">activeToolWindow</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>The Active Tool Window: the visible Tool Window that has keyboard focus, or last had it. Empty when there is none, which includes after the Active Tool Window was hidden. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-activetoolwindow">aide::core::ToolWindowManager::activeToolWindow</a></p>
 <h3 id="function-anchor">function anchor<a class="headerlink" href="#function-anchor" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ToolWindowAnchor</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">anchor</span><span class="p">(</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
-</code></pre></div>
-<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-anchor">aide::core::ToolWindowManager::anchor</a></p>
-<h3 id="function-split">function split<a class="headerlink" href="#function-split" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ToolWindowSplit</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">split</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ToolWindowAnchor</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">anchor</span><span class="p">(</span>
 <a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
 <a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-anchor">aide::core::ToolWindowManager::anchor</a></p>
+<h3 id="function-split">function split<a class="headerlink" href="#function-split" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ToolWindowSplit</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">split</span><span class="p">(</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-split">aide::core::ToolWindowManager::split</a></p>
+<h3 id="function-moveto">function moveTo<a class="headerlink" href="#function-moveto" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">moveTo</span><span class="p">(</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="n">ToolWindowAnchor</span><span class="w"> </span><span class="n">anchor</span><span class="p">,</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">    </span><span class="n">ToolWindowSplit</span><span class="w"> </span><span class="n">split</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Moves a Tool Window to the place <code>anchor</code> and <code>split</code>. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-moveto">aide::core::ToolWindowManager::moveTo</a></p>
+<p>A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and shows there next time. This is what the options menu's Move To does. </p>
+<h3 id="function-addtitleaction">function addTitleAction<a class="headerlink" href="#function-addtitleaction" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">addTitleAction</span><span class="p">(</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="n">QAction</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">action</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Adds <code>action</code> as a button to the title bar of Tool Window <code>id</code>, after the title actions added before and before the options button ("⋮"). </p>
+<p><strong>Return</strong>: false when <code>id</code> is not registered; <code>action</code> is then deleted. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-addtitleaction">aide::core::ToolWindowManager::addTitleAction</a></p>
+<p>The button shows the action's icon (its text when it has none) and its tooltip. The Tool Window takes ownership of <code>action</code> and destroys it when it is unregistered.</p>
+<h3 id="function-optionsmenu">function optionsMenu<a class="headerlink" href="#function-optionsmenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuContainerInterface</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">optionsMenu</span><span class="p">(</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>The client's part of the options menu of Tool Window <code>id:</code> the menu the "⋮" button and a right-click on the title bar open. </p>
+<p><strong>Return</strong>: nullptr when <code>id</code> is not registered. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ToolWindowManager/#function-optionsmenu">aide::core::ToolWindowManager::optionsMenu</a></p>
+<p>Entries added to its menu() come first in the options menu, above a separator and aIDE's own entries. The container belongs to the Tool Window and lives until it is unregistered.</p>
 <hr />
-<p>Updated on 2026-12-13 at 20:36:17 +0000</p>
+<p>Updated on 2026-12-14 at 22:54:56 +0000</p>
 
 
 

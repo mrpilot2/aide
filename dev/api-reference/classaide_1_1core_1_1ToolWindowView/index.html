@@ -1833,6 +1833,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-addtitleaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function addTitleAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-optionsmenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function optionsMenu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-enablehelp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function enableHelp
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-toolwindowsize" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1950,6 +1983,18 @@
 <td><strong><a href="./#function-hasfocus">hasFocus</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) const =0</td>
 </tr>
 <tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-addtitleaction">addTitleAction</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, QAction * action) =0<br>Adds a client title action to the title bar, before the options button, taking ownership of it.</td>
+</tr>
+<tr>
+<td>virtual <a href="../classaide_1_1MenuContainerInterface/">MenuContainerInterface</a> *</td>
+<td><strong><a href="./#function-optionsmenu">optionsMenu</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>The client's part of the Tool Window's options menu.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-enablehelp">enableHelp</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>Offers Help in the Tool Window's options menu.</td>
+</tr>
+<tr>
 <td>virtual std::optional&lt; int &gt;</td>
 <td><strong><a href="./#function-toolwindowsize">toolWindowSize</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) const =0<br>The size of the Tool Window's place (width at Left and Right, height at Bottom): its current one while shown, otherwise the last one it had or the one it is to get. Nothing if unknown.</td>
 </tr>
@@ -2054,15 +2099,37 @@
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-hasfocus">aide::gui::DockingToolWindowView::hasFocus</a></p>
+<h3 id="function-addtitleaction">function addTitleAction<a class="headerlink" href="#function-addtitleaction" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">addTitleAction</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="n">QAction</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">action</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Adds a client title action to the title bar, before the options button, taking ownership of it. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-addtitleaction">aide::gui::DockingToolWindowView::addTitleAction</a></p>
+<h3 id="function-optionsmenu">function optionsMenu<a class="headerlink" href="#function-optionsmenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuContainerInterface</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">optionsMenu</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>The client's part of the Tool Window's options menu. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-optionsmenu">aide::gui::DockingToolWindowView::optionsMenu</a></p>
+<h3 id="function-enablehelp">function enableHelp<a class="headerlink" href="#function-enablehelp" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">enableHelp</span><span class="p">(</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Offers Help in the Tool Window's options menu. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-enablehelp">aide::gui::DockingToolWindowView::enableHelp</a></p>
 <h3 id="function-toolwindowsize">function toolWindowSize<a class="headerlink" href="#function-toolwindowsize" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindowSize</span><span class="p">(</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindowSize</span><span class="p">(</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>The size of the Tool Window's place (width at Left and Right, height at Bottom): its current one while shown, otherwise the last one it had or the one it is to get. Nothing if unknown. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-toolwindowsize">aide::gui::DockingToolWindowView::toolWindowSize</a></p>
 <hr />
-<p>Updated on 2026-12-13 at 20:36:17 +0000</p>
+<p>Updated on 2026-12-14 at 22:54:56 +0000</p>
 
 
 

@@ -1287,6 +1287,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The title bar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extending-the-title-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extending the title bar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-from-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving from code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1898,6 +1926,34 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="The title bar">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#extending-the-title-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Extending the title bar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#moving-from-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Moving from code
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2164,8 +2220,31 @@
 <p>The Tool Window Manager owns the content: the widget a factory returns, or the one you pass in. Don't give it a parent and don't delete it. It is destroyed when the Tool Window is unregistered or the main window goes away. If a registration is refused, a passed-in widget is deleted right away.</p>
 <hr />
 <h2 id="the-title-bar">The title bar<a class="headerlink" href="#the-title-bar" title="Permanent link">&para;</a></h2>
-<p>Each Tool Window has a title bar with its title and a "—" hide button. The button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap.</p>
+<p>Each Tool Window has a title bar with, from left to right: its title, your <strong>title actions</strong>, the "⋮" <strong>options button</strong> and the "—" hide button. The hide button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap.</p>
+<p>The options button and a right-click on the title bar open the same <strong>options menu</strong>: your entries first, then a separator, then aIDE's entries, <strong>Move To</strong> (the other five places) and <strong>Help</strong> (only when the Tool Window has a Help Topic and help is available, see <a href="#help">Help</a>).</p>
 <p>The user can drag a Tool Window by its title bar, but only onto the six places (ADR 0002). ADS's own dragging, floating and docking stay off, so a Tool Window can never end up in the central area or in a free-form split. A drop near the left, right or bottom edge of the docking area moves the Tool Window to that Anchor; which half of the edge decides the Split. A drop anywhere else does nothing. After a drop, <code>anchor()</code> and <code>split()</code> report the new place, the Tool Window stays visible and becomes the Active Tool Window, and the one that was visible at the target place is hidden (<code>toolWindowHidden</code>).</p>
+<h3 id="extending-the-title-bar">Extending the title bar<a class="headerlink" href="#extending-the-title-bar" title="Permanent link">&para;</a></h3>
+<p>Both extension points take a registered Tool Window ID; register the Tool Window first.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">manager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">();</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">project</span><span class="p">{</span><span class="s">"Project"</span><span class="p">};</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1">// A button before the options button. The Tool Window takes ownership.</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">refresh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QAction</span><span class="p">(</span><span class="n">QIcon</span><span class="o">::</span><span class="n">fromTheme</span><span class="p">(</span><span class="s">"view-refresh"</span><span class="p">),</span><span class="w"> </span><span class="n">tr</span><span class="p">(</span><span class="s">"Refresh"</span><span class="p">));</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span><span class="n">refresh</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">QAction</span><span class="o">::</span><span class="n">triggered</span><span class="p">,</span><span class="w"> </span><span class="n">projectTree</span><span class="p">,</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">                 </span><span class="o">&amp;</span><span class="n">ProjectTree</span><span class="o">::</span><span class="n">reload</span><span class="p">);</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">manager</span><span class="p">.</span><span class="n">addTitleAction</span><span class="p">(</span><span class="n">project</span><span class="p">,</span><span class="w"> </span><span class="n">refresh</span><span class="p">);</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="c1">// Entries at the top of the options menu.</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">manager</span><span class="p">.</span><span class="n">optionsMenu</span><span class="p">(</span><span class="n">project</span><span class="p">);</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="n">options</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAction</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">"Collapse All"</span><span class="p">),</span><span class="w"> </span><span class="n">projectTree</span><span class="p">,</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">                           </span><span class="o">&amp;</span><span class="n">ProjectTree</span><span class="o">::</span><span class="n">collapseAll</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><code>addTitleAction(id, action)</code> adds a button that shows the action's icon (its text without one) and its tooltip, which is the text unless you set one. Title actions appear in the order you add them. The Tool Window owns the action and destroys it when it is unregistered. For an unregistered ID it returns <code>false</code> and deletes the action.</li>
+<li><code>optionsMenu(id)</code> returns a <code>MenuContainerInterface*</code>, like the ActionRegistry's menus. Add actions or submenus to its <code>menu()</code>; they show above aIDE's entries every time the options menu opens. The container belongs to the Tool Window and is gone after unregistering. For an unregistered ID it returns <code>nullptr</code>.</li>
+</ul>
+<h3 id="moving-from-code">Moving from code<a class="headerlink" href="#moving-from-code" title="Permanent link">&para;</a></h3>
+<p><code>moveTo(id, anchor, split)</code> moves a Tool Window like a drop or Move To does, except that it doesn't move the keyboard focus. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits <code>toolWindowMoved(aide::HierarchicalId)</code>, whether the user or your code moved it.</p>
 <hr />
 <h2 id="tool-window-bars">Tool Window Bars<a class="headerlink" href="#tool-window-bars" title="Permanent link">&para;</a></h2>
 <p>aIDE puts a <strong>Tool Window Bar</strong> along the left, right and bottom edge of the main window, around the docking area. Each bar has a button for every Tool Window on its Anchor: the Primary Split's buttons first (top, or left on the bottom bar), then a separator, then the Secondary Split's. The separator shows only when both Splits have buttons, and a bar only when it has any. Buttons follow registration order within a Split, and appear and disappear as you register and unregister Tool Windows.</p>
@@ -2209,15 +2288,15 @@
 </tr>
 </tbody>
 </table>
-<p>The manager emits <code>toolWindowShown(aide::HierarchicalId)</code>, <code>toolWindowHidden(aide::HierarchicalId)</code> and <code>activeToolWindowChanged()</code> for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">(),</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">                 </span><span class="n">SIGNAL</span><span class="p">(</span><span class="n">toolWindowShown</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">)),</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">                 </span><span class="n">myReceiver</span><span class="p">,</span><span class="w"> </span><span class="n">SLOT</span><span class="p">(</span><span class="n">onToolWindowShown</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">)));</span>
+<p>The manager emits <code>toolWindowShown(aide::HierarchicalId)</code>, <code>toolWindowHidden(aide::HierarchicalId)</code>, <code>activeToolWindowChanged()</code> and <code>toolWindowMoved(aide::HierarchicalId)</code> for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">(),</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">                 </span><span class="n">SIGNAL</span><span class="p">(</span><span class="n">toolWindowShown</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">)),</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">                 </span><span class="n">myReceiver</span><span class="p">,</span><span class="w"> </span><span class="n">SLOT</span><span class="p">(</span><span class="n">onToolWindowShown</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">)));</span>
 </code></pre></div>
 <p><code>HierarchicalId</code> has no default constructor, so <code>QVariant::value&lt;aide::HierarchicalId&gt;()</code> does not compile; in a <code>QSignalSpy</code>, read the argument through <code>QVariant::constData()</code>.</p>
 <hr />
 <h2 id="unregistering">Unregistering<a class="headerlink" href="#unregistering" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">().</span><span class="n">unregisterToolWindow</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Project"</span><span class="p">));</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">().</span><span class="n">unregisterToolWindow</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Project"</span><span class="p">));</span>
 </code></pre></div>
 <p>Unregistering hides the Tool Window (emitting <code>toolWindowHidden</code> if it was visible), destroys its content and removes its activate action. A shortcut the user assigned stays in the Keymap settings.</p>
 <p>The manager remembers the Tool Window's Anchor, Split, visibility and size. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults, in this session or a later one (see below).</p>
@@ -2231,6 +2310,12 @@
 </ul>
 <hr />
 <h2 id="help">Help<a class="headerlink" href="#help" title="Permanent link">&para;</a></h2>
+<p>A Tool Window's Help Topic (<code>setHelpTopic()</code>) is used in three places:</p>
+<ul>
+<li><strong>Help</strong> in its options menu opens the topic's page. The entry appears only when help is active and the topic is not disabled.</li>
+<li><strong>Context Help</strong> with the focus anywhere in the Tool Window opens the topic, unless a widget inside the content has a topic of its own (<code>aide::setHelpTopic()</code> on a child wins, as everywhere).</li>
+<li><code>Application::declaredHelpTopics()</code> lists the topics of all registered Tool Windows, so your <a href="../../help/coverage-test/">help coverage test</a> catches a missing page. Register your Tool Windows before you collect the list.</li>
+</ul>
 <p>The End-User Help page <code>tool-windows.md</code> explains opening and hiding Tool Windows to your users. Add a stub for it to your help site like for the other aIDE pages; see <a href="../../help/help-site/">Building the Help Site</a>.</p>
 
 
