@@ -1,6 +1,7 @@
 #include "notificationstoolwindow.hpp"
 
 #include <QCoreApplication>
+#include <QIcon>
 #include <QMenu>
 
 #include <aide/gui/widgets/notificationview.hpp>
@@ -18,6 +19,7 @@ bool aide::gui::enableNotificationsToolWindow(
             notificationsToolWindowId(),
             QCoreApplication::translate("aide::gui::NotificationsToolWindow",
                                         "Notifications")}
+            .setIcon(QIcon::fromTheme(QStringLiteral("notifications")))
             .setDefaultPlace(ToolWindowAnchor::Right, ToolWindowSplit::Primary)
             .setHelpTopic(notificationsToolWindowHelpTopic()));
 

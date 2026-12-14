@@ -10,6 +10,7 @@
 #include <QAction>
 #include <QApplication>
 #include <QDialog>
+#include <QIcon>
 #include <QKeySequence>
 #include <QLineEdit>
 #include <QMenu>
@@ -256,6 +257,22 @@ TEST_CASE(
     const auto* const action = activateAction(fixture.app);
     REQUIRE(action != nullptr);
     REQUIRE(action->defaultKeySequences == QList<QKeySequence>{alt2});
+}
+
+TEST_CASE("The Notifications Tool Window has an icon", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const NotificationsApplication fixture;
+    REQUIRE(fixture.app.enableNotificationsToolWindow());
+
+    const auto* const button = fixture.mainWindow().findChild<QToolButton*>(
+        "aide_toolWindowBarButton/Notifications");
+    REQUIRE(button != nullptr);
+    REQUIRE(button->icon().name() == "notifications");
+    REQUIRE_FALSE(button->icon().isNull());
+    REQUIRE(button->toolButtonStyle() == Qt::ToolButtonIconOnly);
 }
 
 TEST_CASE("The Notifications Tool Window is enabled only once", "[Application]")
