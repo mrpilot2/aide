@@ -1877,6 +1877,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-sethideactivetoolwindowaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setHideActiveToolWindowAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-toolwindowsize" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2008,6 +2019,10 @@
 <tr>
 <td>virtual void</td>
 <td><strong><a href="./#function-enablehelp">enableHelp</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>Offers Help in the Tool Window's options menu.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-sethideactivetoolwindowaction">setHideActiveToolWindowAction</a></strong>(QAction * action) =0<br>The Window menu's Hide Active Tool Window action: every title bar's hide button names its current shortcut in its tooltip.</td>
 </tr>
 <tr>
 <td>virtual std::optional&lt; int &gt;</td>
@@ -2144,15 +2159,23 @@
 </code></pre></div>
 <p>Offers Help in the Tool Window's options menu. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-enablehelp">aide::gui::DockingToolWindowView::enableHelp</a></p>
+<h3 id="function-sethideactivetoolwindowaction">function setHideActiveToolWindowAction<a class="headerlink" href="#function-sethideactivetoolwindowaction" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setHideActiveToolWindowAction</span><span class="p">(</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="n">QAction</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">action</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>The Window menu's Hide Active Tool Window action: every title bar's hide button names its current shortcut in its tooltip. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-sethideactivetoolwindowaction">aide::gui::DockingToolWindowView::setHideActiveToolWindowAction</a></p>
+<p><code>action</code> may be null. The view doesn't take ownership. </p>
 <h3 id="function-toolwindowsize">function toolWindowSize<a class="headerlink" href="#function-toolwindowsize" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindowSize</span><span class="p">(</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindowSize</span><span class="p">(</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>The size of the Tool Window's place (width at Left and Right, height at Bottom): its current one while shown, otherwise the last one it had or the one it is to get. Nothing if unknown. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-toolwindowsize">aide::gui::DockingToolWindowView::toolWindowSize</a></p>
 <hr />
-<p>Updated on 2026-12-15 at 20:33:20 +0000</p>
+<p>Updated on 2026-12-15 at 22:41:59 +0000</p>
 
 
 

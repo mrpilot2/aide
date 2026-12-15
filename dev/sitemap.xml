@@ -273,6 +273,10 @@
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1ToolWindowCommands/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1ToolWindowManager/</loc>
          <lastmod>2026-12-15</lastmod>
     </url>
@@ -546,6 +550,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowArrangement/</loc>
+         <lastmod>2026-12-15</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowCommands_1_1MoveToCommand/</loc>
          <lastmod>2026-12-15</lastmod>
     </url>
     <url>

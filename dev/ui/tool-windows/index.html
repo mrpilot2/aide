@@ -1358,6 +1358,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#the-window-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Window menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#queries-and-signals" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2042,6 +2053,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#the-window-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Window menu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#queries-and-signals" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2310,7 +2332,7 @@
 <p>The Tool Window Manager owns the content: the widget a factory returns, or the one you pass in. Don't give it a parent and don't delete it. It is destroyed when the Tool Window is unregistered or the main window goes away. If a registration is refused, a passed-in widget is deleted right away.</p>
 <hr />
 <h2 id="the-title-bar">The title bar<a class="headerlink" href="#the-title-bar" title="Permanent link">&para;</a></h2>
-<p>Each Tool Window has a title bar with, from left to right: its title, your <strong>title actions</strong>, the "⋮" <strong>options button</strong> and the "—" hide button. The hide button's tooltip names the activate action's current shortcut ("Hide (Alt+1)") and follows changes in the Keymap.</p>
+<p>Each Tool Window has a title bar with, from left to right: its title, your <strong>title actions</strong>, the "⋮" <strong>options button</strong> and the "—" hide button. The hide button's tooltip names the current shortcut of Hide Active Tool Window ("Hide (Shift+Escape)", see <a href="#the-window-menu">The Window menu</a>) and follows changes in the Keymap.</p>
 <p>The options button and a right-click on the title bar open the same <strong>options menu</strong>: your entries first, then a separator, then aIDE's entries, <strong>Move To</strong> (the other five places), <strong>Remove from Sidebar</strong> (see <a href="#removing-from-the-bar">Removing from the bar</a>) and <strong>Help</strong> (only when the Tool Window has a Help Topic and help is available, see <a href="#help">Help</a>).</p>
 <p>The user can drag a Tool Window by its title bar, but only onto the six places (ADR 0002). ADS's own dragging, floating and docking stay off, so a Tool Window can never end up in the central area or in a free-form split. A drop near the left, right or bottom edge of the docking area moves the Tool Window to that Anchor; which half of the edge decides the Split. A drop anywhere else does nothing. After a drop, <code>anchor()</code> and <code>split()</code> report the new place, the Tool Window stays visible and becomes the Active Tool Window, and the one that was visible at the target place is hidden (<code>toolWindowHidden</code>).</p>
 <h3 id="extending-the-title-bar">Extending the title bar<a class="headerlink" href="#extending-the-title-bar" title="Permanent link">&para;</a></h3>
@@ -2352,8 +2374,65 @@
 <li>visible but without focus: move the focus into it;</li>
 <li>focused: hide it.</li>
 </ul>
-<p>The focus goes to the content if it accepts focus, otherwise to its first child that does.</p>
+<p>The focus goes to the content if it accepts focus, otherwise to its first child that does. Hiding a Tool Window that has the focus, in any way, moves the focus to the central widget (or its first child that accepts focus), so it doesn't land in another Tool Window.</p>
 <p>From code you can also call <code>show()</code> (show without focusing) and <code>hide()</code>. Every function taking a Tool Window ID ignores IDs that are not registered.</p>
+<h3 id="the-window-menu">The Window menu<a class="headerlink" href="#the-window-menu" title="Permanent link">&para;</a></h3>
+<p>With the feature on, aIDE adds a <strong>Window</strong> menu between View and Help. Its entries are registered actions, so they appear in the Keymap, and each one is disabled while it doesn't apply:</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Action ID</th>
+<th>Default shortcut</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active Tool Window ▸ Hide Active Tool Window</td>
+<td><code>CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE</code></td>
+<td>Shift+Escape</td>
+<td>hides <code>activeToolWindow()</code></td>
+</tr>
+<tr>
+<td>Active Tool Window ▸ Hide Side Tool Windows</td>
+<td><code>CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_SIDE</code></td>
+<td>none</td>
+<td>hides the visible Left and Right Tool Windows</td>
+</tr>
+<tr>
+<td>Active Tool Window ▸ Hide Bottom Tool Windows</td>
+<td><code>CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_BOTTOM</code></td>
+<td>none</td>
+<td>hides the visible Bottom Tool Windows</td>
+</tr>
+<tr>
+<td>Active Tool Window ▸ Hide All Windows</td>
+<td><code>CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE_ALL</code></td>
+<td>Ctrl+Shift+F12</td>
+<td>hides every visible Tool Window</td>
+</tr>
+<tr>
+<td>Active Tool Window ▸ Jump to Last Tool Window</td>
+<td><code>CONSTANTS().ACTIVE_TOOL_WINDOW_JUMP_TO_LAST</code></td>
+<td>F12</td>
+<td>activates the last Active Tool Window, even after it was hidden; leaves a focused one as it is</td>
+</tr>
+<tr>
+<td>Active Tool Window ▸ Move To ▸ Left Top … Bottom Right</td>
+<td><code>CONSTANTS().ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP</code> … <code>_BOTTOM_RIGHT</code></td>
+<td>none</td>
+<td><code>moveTo()</code> for the Active Tool Window; its current place is disabled</td>
+</tr>
+<tr>
+<td>Tool Windows ▸ <em>title</em></td>
+<td>the Tool Window's activate action</td>
+<td>the descriptor's</td>
+<td><code>activate()</code>; lists every registered Tool Window, in registration order</td>
+</tr>
+</tbody>
+</table>
+<p>The hide button's tooltip in every title bar shows the shortcut of Hide Active Tool Window, which hides the Tool Window the user is working in. The Window menu is not created with the feature off, so it leaves no trace in the menu bar or the Keymap.</p>
 <h3 id="queries-and-signals">Queries and signals<a class="headerlink" href="#queries-and-signals" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
