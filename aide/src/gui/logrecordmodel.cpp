@@ -2,11 +2,57 @@
 
 #include <chrono>
 
+#include <QColor>
 #include <QDateTime>
+#include <QGuiApplication>
+#include <QPalette>
 
 using aide::LogLevel;
 using aide::LogRecord;
 using aide::gui::LogRecordModel;
+
+namespace
+{
+    // Below this QColor lightness (0-255), the view's background counts as
+    // dark - the threshold Banner and NotificationBalloon use as well.
+    constexpr int DARK_THEME_LIGHTNESS_THRESHOLD{128};
+
+    bool hasDarkBackground()
+    {
+        return QGuiApplication::palette().color(QPalette::Base).lightness() <
+               DARK_THEME_LIGHTNESS_THRESHOLD;
+    }
+
+    // The level colors of spdlog's qt_color_sink: bright ones on a dark
+    // background, their dark variants on a light one.
+    QVariant levelForeground(LogLevel level)
+    {
+        const bool dark = hasDarkBackground();
+        switch (level) {
+        case LogLevel::Trace:
+            return QColor(dark ? Qt::gray : Qt::darkGray);
+        case LogLevel::Debug:
+            return QColor(dark ? Qt::cyan : Qt::darkCyan);
+        case LogLevel::Info:
+            return QColor(dark ? Qt::green : Qt::darkGreen);
+        case LogLevel::Warn:
+            return QColor(dark ? Qt::yellow : Qt::darkYellow);
+        case LogLevel::Error:
+            return QColor(Qt::red);
+        case LogLevel::Critical:
+            return QColor(Qt::white);
+        case LogLevel::Off:
+            break;
+        }
+        return {};
+    }
+
+    QVariant levelBackground(LogLevel level)
+    {
+        if (level == LogLevel::Critical) { return QColor(Qt::red); }
+        return {};
+    }
+} // namespace
 
 void LogRecordModel::append(const LogRecord& record)
 {
@@ -37,6 +83,14 @@ QVariant LogRecordModel::data(const QModelIndex& index, int role) const
     const auto& record = m_records.at(static_cast<std::size_t>(index.row()));
 
     if (role == LevelRole) { return static_cast<int>(record.level); }
+    if (index.column() == LevelColumn) {
+        if (role == Qt::ForegroundRole) {
+            return levelForeground(record.level);
+        }
+        if (role == Qt::BackgroundRole) {
+            return levelBackground(record.level);
+        }
+    }
     if (role != Qt::DisplayRole) { return {}; }
 
     switch (index.column()) {

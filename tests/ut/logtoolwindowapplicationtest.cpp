@@ -12,17 +12,20 @@
 #include <QAction>
 #include <QApplication>
 #include <QCheckBox>
+#include <QColor>
 #include <QComboBox>
 #include <QKeySequence>
 #include <QLineEdit>
 #include <QList>
 #include <QMenu>
+#include <QPalette>
 #include <QPointer>
 #include <QScrollBar>
 #include <QString>
 #include <QStringList>
 #include <QTest>
 #include <QTimer>
+#include <QToolButton>
 #include <QTreeView>
 #include <QUrl>
 
@@ -116,9 +119,46 @@ namespace
         return messages;
     }
 
+    // The level cell of the row showing @p message, or an invalid index.
+    QModelIndex levelCell(const QWidget& window, const QString& message)
+    {
+        const auto* view = recordsView(window);
+        if (view == nullptr) { return {}; }
+        const auto* model = view->model();
+        const int messageColumn{model->columnCount() - 1};
+        for (int row = 0; row < model->rowCount(); ++row) {
+            if (model->index(row, messageColumn).data().toString() == message) {
+                return model->index(row, 1);
+            }
+        }
+        return {};
+    }
+
+    QColor foreground(const QModelIndex& index)
+    {
+        return index.data(Qt::ForegroundRole).value<QColor>();
+    }
+
     const HierarchicalId& logId()
     {
         return aide::logToolWindowId();
+    }
+
+    // Opens the Log, logs one record per level from Info up and waits until
+    // the last one shows.
+    void showOneRecordPerLevel(const auto& fixture)
+    {
+        fixture.app.enableLogToolWindow();
+        fixture.showMainWindow();
+        fixture.manager().show(logId());
+        aide::Application::logger()->info("colored info");
+        aide::Application::logger()->warn("colored warning");
+        aide::Application::logger()->error("colored error");
+        aide::Application::logger()->critical("colored critical");
+        REQUIRE(QTest::qWaitFor([&] {
+            return shownMessages(fixture.mainWindow())
+                .contains("colored critical");
+        }));
     }
 } // namespace
 
@@ -364,6 +404,84 @@ namespace
         return it == actions.end() ? nullptr : *it;
     }
 } // namespace
+
+TEST_CASE("The Log Tool Window has an icon", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const LogApplication fixture;
+    REQUIRE(fixture.app.enableLogToolWindow());
+
+    const auto* const button = fixture.mainWindow().findChild<QToolButton*>(
+        "aide_toolWindowBarButton/Log");
+    REQUIRE(button != nullptr);
+    REQUIRE(button->icon().name() == "log");
+    REQUIRE_FALSE(button->icon().isNull());
+}
+
+TEST_CASE("The Log Tool Window colors each level differently", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const LogApplication fixture;
+    showOneRecordPerLevel(fixture);
+    const auto& window = fixture.mainWindow();
+
+    const QList<QColor> colors{foreground(levelCell(window, "colored info")),
+                               foreground(levelCell(window, "colored warning")),
+                               foreground(levelCell(window, "colored error"))};
+
+    for (const auto& color : colors) {
+        REQUIRE(color.isValid());
+        REQUIRE(colors.count(color) == 1);
+    }
+}
+
+TEST_CASE("The Log Tool Window highlights critical records", "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const LogApplication fixture;
+    showOneRecordPerLevel(fixture);
+    const auto& window = fixture.mainWindow();
+
+    REQUIRE(levelCell(window, "colored critical")
+                .data(Qt::BackgroundRole)
+                .value<QColor>()
+                .isValid());
+    REQUIRE_FALSE(levelCell(window, "colored error")
+                      .data(Qt::BackgroundRole)
+                      .value<QColor>()
+                      .isValid());
+}
+
+TEST_CASE("The Log Tool Window uses lighter level colors on a dark palette",
+          "[Application]")
+{
+#ifndef AIDE_TEST_TOOL_WINDOWS_BUILT
+    SKIP("aIDE is built without the Tool Windows component");
+#endif
+    const LogApplication fixture;
+    showOneRecordPerLevel(fixture);
+    const auto& window  = fixture.mainWindow();
+    const auto original = QApplication::palette();
+
+    auto light = original;
+    light.setColor(QPalette::Base, Qt::white);
+    QApplication::setPalette(light);
+    const auto onLight = foreground(levelCell(window, "colored info"));
+
+    auto dark = original;
+    dark.setColor(QPalette::Base, Qt::black);
+    QApplication::setPalette(dark);
+    const auto onDark = foreground(levelCell(window, "colored info"));
+    QApplication::setPalette(original);
+
+    REQUIRE(onDark.lightness() > onLight.lightness());
+}
 
 TEST_CASE("The Log Tool Window has no default shortcut", "[Application]")
 {
