@@ -3,6 +3,7 @@
     <file alias="aide-dark/index.theme">themes/aide-dark/index.theme</file>
     <file alias="aide-dark/scalable/actions/application-exit.svg">themes/aide-dark/scalable/actions/application-exit.svg</file>
     <file alias="aide-dark/scalable/actions/edit-find.svg">themes/aide-dark/scalable/actions/edit-find.svg</file>
+    <file alias="aide-dark/scalable/actions/log.svg">themes/aide-dark/scalable/actions/log.svg</file>
     <file alias="aide-dark/scalable/actions/notifications.svg">themes/aide-dark/scalable/actions/notifications.svg</file>
     <file alias="aide-dark/scalable/places/folder.svg">themes/aide-dark/scalable/places/folder.svg</file>
     <file alias="aide-dark/scalable/status/dialog-information.svg">themes/aide-dark/scalable/status/dialog-information.svg</file>
@@ -12,6 +13,7 @@
     <file alias="aide-light/index.theme">themes/aide-light/index.theme</file>
     <file alias="aide-light/scalable/actions/application-exit.svg">themes/aide-light/scalable/actions/application-exit.svg</file>
     <file alias="aide-light/scalable/actions/edit-find.svg">themes/aide-light/scalable/actions/edit-find.svg</file>
+    <file alias="aide-light/scalable/actions/log.svg">themes/aide-light/scalable/actions/log.svg</file>
     <file alias="aide-light/scalable/actions/notifications.svg">themes/aide-light/scalable/actions/notifications.svg</file>
     <file alias="aide-light/scalable/places/folder.svg">themes/aide-light/scalable/places/folder.svg</file>
     <file alias="aide-light/scalable/status/dialog-information.svg">themes/aide-light/scalable/status/dialog-information.svg</file>

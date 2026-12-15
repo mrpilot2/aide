@@ -1,6 +1,7 @@
 #include "logtoolwindow.hpp"
 
 #include <QCoreApplication>
+#include <QIcon>
 
 #include <aide/logger/loggerfactory.hpp>
 
@@ -13,6 +14,7 @@ bool aide::gui::enableLogToolWindow(ToolWindowManagerInterface& toolWindows,
         ToolWindowDescriptor{
             logToolWindowId(),
             QCoreApplication::translate("aide::gui::LogToolWindow", "Log")}
+            .setIcon(QIcon::fromTheme(QStringLiteral("log")))
             .setDefaultPlace(ToolWindowAnchor::Bottom, ToolWindowSplit::Primary)
             .setHelpTopic(logToolWindowHelpTopic()));
 
