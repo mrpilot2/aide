@@ -522,6 +522,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-window-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Window menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#your-arrangement-is-kept" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -644,6 +655,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-window-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Window menu
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#your-arrangement-is-kept" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -706,15 +728,19 @@ the tool window was before.</p>
 and puts its button back on its bar, too. Removed tool windows stay removed
 after a restart.</p>
 <h2 id="open-a-tool-window">Open a tool window</h2>
-<p>Besides its button, every tool window has its own action, which you can find on the <strong>Keymap</strong>
-page of the Settings dialog under <strong>Main Menu</strong>, <strong>Window</strong>, <strong>Tool Windows</strong>.
+<p>Besides its button, every tool window has its own action. You find it in the
+menu <strong>Window</strong>, <strong>Tool Windows</strong>, which lists every tool window, even when
+the tool window bars are hidden or a tool window has no button. The same
+actions are on the <strong>Keymap</strong> page of the Settings dialog under <strong>Main Menu</strong>,
+<strong>Window</strong>, <strong>Tool Windows</strong>.
 Many applications give these actions a shortcut. The Keymap shows which one,
 and you can assign your own there.</p>
 <p>The action of a tool window does what you most likely want next:</p>
 <ul>
 <li>If the tool window is hidden, it opens and gets the keyboard focus.</li>
 <li>If it is open but you are working elsewhere, it gets the keyboard focus.</li>
-<li>If you are working in it, it is hidden again.</li>
+<li>If you are working in it, it is hidden again, and the keyboard focus goes
+  back to the main area.</li>
 </ul>
 <p>So the same shortcut takes you into a tool window and back out of it.</p>
 <h2 id="the-options-menu">The options menu</h2>
@@ -754,8 +780,34 @@ focus. If another tool window was open in that half, it is hidden, because a
 half shows one tool window at a time.</p>
 <h2 id="hide-a-tool-window">Hide a tool window</h2>
 <p>Click the hide button at the right end of the tool window's title bar. Its
-tooltip shows the shortcut that hides the tool window while you are working
-in it.</p>
+tooltip shows the shortcut of <strong>Hide Active Tool Window</strong>, which hides the
+tool window you are working in (see below). Hiding the tool window you are
+working in, either way, moves the keyboard focus back to the main area.</p>
+<h2 id="the-window-menu">The Window menu</h2>
+<p>The <strong>Window</strong> menu lets you work with tool windows from the keyboard. Its
+<strong>Active Tool Window</strong> submenu acts on the active tool window: the one you are
+working in, or the one you worked in last.</p>
+<ul>
+<li><strong>Hide Active Tool Window</strong>: hides the active tool window.</li>
+<li><strong>Hide Side Tool Windows</strong>: hides all open tool windows at the left and
+  right edges.</li>
+<li><strong>Hide Bottom Tool Windows</strong>: hides all open tool windows at the bottom
+  edge.</li>
+<li><strong>Hide All Windows</strong>: hides all open tool windows.</li>
+<li><strong>Jump to Last Tool Window</strong>: takes you back into the tool window you worked
+  in last, opening it again if it was hidden. Use it to return to a tool
+  window after you worked in the main area.</li>
+<li><strong>Move To</strong>: moves the active tool window to one of the six places, like
+  <strong>Move To</strong> in its options menu.</li>
+</ul>
+<p>A command is greyed out when it can't do anything, for example <strong>Hide Active
+Tool Window</strong> when no tool window is active, or the current place of the
+active tool window in <strong>Move To</strong>.</p>
+<p>The <strong>Tool Windows</strong> submenu lists every tool window. Choose one to open it
+and move the keyboard focus into it.</p>
+<p>All these commands are on the <strong>Keymap</strong> page of the Settings dialog under
+<strong>Main Menu</strong>, <strong>Window</strong>. Many of them have a shortcut; the Keymap shows
+which one, and you can assign your own there.</p>
 <h2 id="your-arrangement-is-kept">Your arrangement is kept</h2>
 <p>The application saves where each tool window is, whether it is open,
 whether you removed it from its bar and how wide or high it is, as you
