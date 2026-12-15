@@ -1817,7 +1817,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowArrangement</span><span class="p">;</span>
 </code></pre></div>
 <p>A Tool Window arrangement in its stored, versioned form. </p>
-<p>Holds the state of every Tool Window ID it knows, registered or not, keyed by the ID's name(). Stored as JSON: <code>{"version": 1, "[toolWindows](structaide_1_1core_1_1ToolWindowArrangement.md#variable-toolwindows)": {"&lt;id&gt;": {"anchor": "left", "split": "primary", "visible": true, "size": 250}}}</code>; "size" is optional. Later features add fields to an entry; a reader ignores fields it doesn't know. </p>
+<p>Holds the state of every Tool Window ID it knows, registered or not, keyed by the ID's name(). Stored as JSON: <code>{"version": 1, "[toolWindows](structaide_1_1core_1_1ToolWindowArrangement.md#variable-toolwindows)": {"&lt;id&gt;": {"anchor": "left", "split": "primary", "visible": true, "size": 250, "removedFromBar": true}}}</code>; "size" and "removedFromBar" (false when missing) are optional. Later features add fields to an entry; a reader ignores fields it doesn't know. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-tojson">function toJson<a class="headerlink" href="#function-tojson" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QByteArray</span><span class="w"> </span><span class="n">toJson</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
@@ -1838,7 +1838,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">ToolWindowModel</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindows</span><span class="p">;</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-15 at 19:08:11 +0000</p>
+<p>Updated on 2026-12-15 at 20:33:20 +0000</p>
 
 
 

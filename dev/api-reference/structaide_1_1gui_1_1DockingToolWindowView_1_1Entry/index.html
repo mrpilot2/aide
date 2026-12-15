@@ -1723,6 +1723,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-onbar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable onBar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-visible" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1804,6 +1815,17 @@
     <span class="md-ellipsis">
       
         variable moveToMenu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-removefrombaraction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable removeFromBarAction
       
     </span>
   </a>
@@ -1901,6 +1923,10 @@
 </tr>
 <tr>
 <td>bool</td>
+<td><strong><a href="./#variable-onbar">onBar</a></strong></td>
+</tr>
+<tr>
+<td>bool</td>
 <td><strong><a href="./#variable-visible">visible</a></strong></td>
 </tr>
 <tr>
@@ -1932,6 +1958,10 @@
 <td><strong><a href="./#variable-movetomenu">moveToMenu</a></strong></td>
 </tr>
 <tr>
+<td>QPointer&lt; QAction &gt;</td>
+<td><strong><a href="./#variable-removefrombaraction">removeFromBarAction</a></strong></td>
+</tr>
+<tr>
 <td>std::unique_ptr&lt; <a href="../classaide_1_1MenuContainer/">MenuContainer</a> &gt;</td>
 <td><strong><a href="./#variable-clientmenu">clientMenu</a></strong></td>
 </tr>
@@ -1960,38 +1990,44 @@
 <h3 id="variable-barplace">variable barPlace<a class="headerlink" href="#variable-barplace" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">barPlace</span><span class="p">;</span>
 </code></pre></div>
+<h3 id="variable-onbar">variable onBar<a class="headerlink" href="#variable-onbar" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">onBar</span><span class="w"> </span><span class="p">{</span><span class="nb">true</span><span class="p">};</span>
+</code></pre></div>
 <h3 id="variable-visible">variable visible<a class="headerlink" href="#variable-visible" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">visible</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">visible</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
 </code></pre></div>
 <h3 id="variable-place">variable place<a class="headerlink" href="#variable-place" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">place</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">place</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-pendingsize">variable pendingSize<a class="headerlink" href="#variable-pendingsize" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">pendingSize</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">pendingSize</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-lastsize">variable lastSize<a class="headerlink" href="#variable-lastsize" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">lastSize</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">lastSize</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-titleactions">variable titleActions<a class="headerlink" href="#variable-titleactions" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">titleActions</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">titleActions</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-optionsaction">variable optionsAction<a class="headerlink" href="#variable-optionsaction" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">optionsAction</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">optionsAction</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-helpaction">variable helpAction<a class="headerlink" href="#variable-helpaction" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">helpAction</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">helpAction</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-movetomenu">variable moveToMenu<a class="headerlink" href="#variable-movetomenu" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QMenu</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">moveToMenu</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QMenu</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">moveToMenu</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-removefrombaraction">variable removeFromBarAction<a class="headerlink" href="#variable-removefrombaraction" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">removeFromBarAction</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-clientmenu">variable clientMenu<a class="headerlink" href="#variable-clientmenu" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">MenuContainer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">clientMenu</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">MenuContainer</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">clientMenu</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-helpenabled">variable helpEnabled<a class="headerlink" href="#variable-helpenabled" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">helpEnabled</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">helpEnabled</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-15 at 19:08:11 +0000</p>
+<p>Updated on 2026-12-15 at 20:33:20 +0000</p>
 
 
 
