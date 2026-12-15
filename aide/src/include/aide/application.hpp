@@ -118,6 +118,8 @@ namespace aide
          *         (ApplicationConfig::Feature::ToolWindows) or it is already
          *         registered.
          */
+        // Clients that turn Tool Windows on may ignore the result.
+        // NOLINTNEXTLINE(modernize-use-nodiscard)
         bool enableLogToolWindow(
             const BuiltInToolWindowOptions& options = {}) const;
 
