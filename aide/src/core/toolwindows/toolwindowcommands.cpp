@@ -15,7 +15,6 @@
 
 using aide::HierarchicalId;
 using aide::ToolWindowAnchor;
-using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
 using aide::core::ToolWindowCommands;
 using aide::core::ToolWindowPlace;
