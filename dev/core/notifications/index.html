@@ -2137,7 +2137,7 @@
 <p>You never construct <code>NotificationBalloon</code> directly — it's created and owned exclusively by <code>NotificationBalloonHost</code>.</p>
 <hr />
 <h2 id="notification-log-view">Notification log view<a class="headerlink" href="#notification-log-view" title="Permanent link">&para;</a></h2>
-<p><code>aide::widgets::NotificationView</code> is a plain embeddable <code>QWidget</code> showing the notification log — a flat, newest-first timeline (JetBrains Notifications-style), <strong>not</strong> a docked tool window. It is in-memory and session-only: nothing is persisted, and the timeline starts empty on every launch.</p>
+<p><code>aide::widgets::NotificationView</code> is a plain embeddable <code>QWidget</code> showing the notification log — a flat, newest-first timeline (JetBrains Notifications-style). It is in-memory and session-only: nothing is persisted, and the timeline starts empty on every launch.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">NotificationView</span><span class="p">(</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">app</span><span class="p">.</span><span class="n">notificationManager</span><span class="p">(),</span><span class="w"> </span><span class="o">*</span><span class="n">app</span><span class="p">.</span><span class="n">settingsProvider</span><span class="p">(),</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
@@ -2145,6 +2145,12 @@
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">connect</span><span class="p">(</span><span class="n">view</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">NotificationView</span><span class="o">::</span><span class="n">groupSettingsRequested</span><span class="p">,</span><span class="w"> </span><span class="p">...);</span><span class="w"> </span><span class="c1">// jump to a group's settings row</span>
 </code></pre></div>
 <p>Bind an unread indicator on whatever opener button toggles this view to <code>NotificationManagerInterface::hasUnread()</code>; cards render uniform, with no per-entry read/unread styling.</p>
+<p>You don't have to create one yourself. aIDE creates a hidden view, already wired so its settings links open the Notifications settings page, and returns it from <code>app.mainWindow()-&gt;notificationLogView()</code>:</p>
+<ul>
+<li>With Tool Windows on, <code>app.enableNotificationsToolWindow()</code> shows it as the built-in Notifications Tool Window; see <a href="../../ui/tool-windows/#built-in-tool-windows">Tool Windows</a>.</li>
+<li>Without Tool Windows, add the view to a layout of your own and show it.</li>
+</ul>
+<p>The view shows only the log, without a title bar. How to present it is up to you: add a header that fits your layout and put <code>view-&gt;settingsAction()</code> (<strong>Notification Settings…</strong>) in its menu. In the Notifications Tool Window, the title bar and options menu play that part.</p>
 <hr />
 <h2 id="banners">Banners<a class="headerlink" href="#banners" title="Permanent link">&para;</a></h2>
 <p><code>aide::widgets::Banner</code> is a severity-tinted inline strip (coloured left stripe, type icon, message, optional action links, close button) for embedding directly in a window — e.g. a dialog banner or an editor banner. It reuses <code>NotificationType</code>/<code>NotificationAction</code> but never goes through <code>post()</code> and is never logged.</p>

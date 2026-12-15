@@ -2012,13 +2012,14 @@ The demo has two Help Topics of its own:</p>
 <ul>
 <li><code>demo-settings</code>, returned by <code>DemoSettingsPage::helpTopicId()</code>, opened by
   the Settings dialog's <strong>Help</strong> button;</li>
-<li><code>demo-workspace</code>, bound to the central splitter with <code>aide::setHelpTopic()</code>
+<li><code>demo-workspace</code>, bound to the central widget with <code>aide::setHelpTopic()</code>
   and declared with <code>ApplicationConfig::declareHelpTopic()</code>, opened by
   Context Help anywhere in the workspace.</li>
 </ul>
 <p>The site lives in <code>demo/help/</code>: an index page, a page per demo topic, and
 <code>pymdownx.snippets</code> stubs that include aIDE's own pages for <code>appearance</code>,
-<code>keymap</code> and <code>notifications</code> (the recipe is described in
+<code>keymap</code>, <code>notifications</code>, <code>tool-windows</code> and <code>notifications-tool-window</code>
+(the recipe is described in
 <a href="../../help/help-site/">Building the Help Site</a>). Build it from the repository
 root with:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>build/help-venv

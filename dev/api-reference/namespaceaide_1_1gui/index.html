@@ -1762,6 +1762,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-enablenotificationstoolwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function enableNotificationsToolWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-installchangedetector" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1979,6 +1990,10 @@
 <td><strong><a href="./#function-focusedcontexthelptopic">focusedContextHelpTopic</a></strong>()</td>
 </tr>
 <tr>
+<td>bool</td>
+<td><strong><a href="./#function-enablenotificationstoolwindow">enableNotificationsToolWindow</a></strong>(<a href="../classaide_1_1ToolWindowManagerInterface/">ToolWindowManagerInterface</a> &amp; toolWindows, <a href="../classaide_1_1gui_1_1MainWindow/">MainWindow</a> &amp; mainWindow, <a href="../classaide_1_1NotificationManagerInterface/">NotificationManagerInterface</a> &amp; notifications, <a href="../classaide_1_1SettingsInterface/">SettingsInterface</a> &amp; settings, const <a href="../classaide_1_1BuiltInToolWindowOptions/">BuiltInToolWindowOptions</a> &amp; options)<br>Registers the built-in Notifications Tool Window with <code>toolWindows</code>; see <a href="../classaide_1_1Application/#function-enablenotificationstoolwindow">Application::enableNotificationsToolWindow()</a>.</td>
+</tr>
+<tr>
 <td>void</td>
 <td><strong><a href="./#function-installchangedetector">installChangeDetector</a></strong>(const QObject * widget, const <a href="./#using-settingsdialogcontrollerptr">SettingsDialogControllerPtr</a> &amp; controller)</td>
 </tr>
@@ -2023,34 +2038,45 @@
 <h3 id="function-focusedcontexthelptopic">function focusedContextHelpTopic<a class="headerlink" href="#function-focusedcontexthelptopic" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">focusedContextHelpTopic</span><span class="p">()</span>
 </code></pre></div>
-<h3 id="function-installchangedetector">function installChangeDetector<a class="headerlink" href="#function-installchangedetector" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">installChangeDetector</span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SettingsDialogControllerPtr</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">controller</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span>
+<h3 id="function-enablenotificationstoolwindow">function enableNotificationsToolWindow<a class="headerlink" href="#function-enablenotificationstoolwindow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">enableNotificationsToolWindow</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">toolWindows</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">MainWindow</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mainWindow</span><span class="p">,</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="n">NotificationManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notifications</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">settings</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">BuiltInToolWindowOptions</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">options</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="p">)</span>
 </code></pre></div>
-<h3 id="function-uninstallchangedetector">function unInstallChangeDetector<a class="headerlink" href="#function-uninstallchangedetector" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">unInstallChangeDetector</span><span class="p">(</span>
+<p>Registers the built-in Notifications Tool Window with <code>toolWindows</code>; see <a href="../classaide_1_1Application/#function-enablenotificationstoolwindow">Application::enableNotificationsToolWindow()</a>. </p>
+<p>Its content is the main window's <a href="../classaide_1_1Notification/">Notification</a> view, whose settings action is added to the options menu. If that view was handed to the Tool Window before (it was then destroyed when the Tool Window was unregistered), the main window creates a new one. </p>
+<h3 id="function-installchangedetector">function installChangeDetector<a class="headerlink" href="#function-installchangedetector" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">installChangeDetector</span><span class="p">(</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SettingsDialogControllerPtr</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">controller</span>
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span>
 </code></pre></div>
-<h3 id="function-dropplaceat">function dropPlaceAt<a class="headerlink" href="#function-dropplaceat" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dropPlaceAt</span><span class="p">(</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">QSize</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="n">QPoint</span><span class="w"> </span><span class="n">pos</span>
+<h3 id="function-uninstallchangedetector">function unInstallChangeDetector<a class="headerlink" href="#function-uninstallchangedetector" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">unInstallChangeDetector</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">SettingsDialogControllerPtr</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">controller</span>
 <a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span>
+</code></pre></div>
+<h3 id="function-dropplaceat">function dropPlaceAt<a class="headerlink" href="#function-dropplaceat" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dropPlaceAt</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">QSize</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">QPoint</span><span class="w"> </span><span class="n">pos</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>The place a drop at <code>pos</code> in an area of <code>size</code> goes to, if any. </p>
 <h3 id="function-droprect">function dropRect<a class="headerlink" href="#function-droprect" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">QRect</span><span class="w"> </span><span class="n">dropRect</span><span class="p">(</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">QSize</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">place</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">QRect</span><span class="w"> </span><span class="n">dropRect</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">QSize</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">place</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>The part of an area of <code>size</code> highlighted while aiming at <code>place</code>. </p>
 <hr />
-<p>Updated on 2026-12-14 at 22:54:56 +0000</p>
+<p>Updated on 2026-12-15 at 19:08:11 +0000</p>
 
 
 

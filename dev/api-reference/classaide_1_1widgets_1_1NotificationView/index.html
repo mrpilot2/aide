@@ -1739,6 +1739,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-settingsaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function settingsAction
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1802,10 +1813,10 @@
 
 <hr />
 <p>title: aide::widgets::NotificationView
-summary: Plain embeddable QWidget showing the notification log (#155): a JetBrains Notifications-timeline equivalent, NOT a docked tool window. Flat, newest-first list backed by NotificationLogModel and painted by NotificationLogItemDelegate. </p>
+summary: Plain embeddable QWidget showing the notification log (#155): a JetBrains Notifications-timeline equivalent. Flat, newest-first list backed by NotificationLogModel and painted by NotificationLogItemDelegate. </p>
 <hr />
 <h1 id="aidewidgetsnotificationview">aide::widgets::NotificationView<a class="headerlink" href="#aidewidgetsnotificationview" title="Permanent link">&para;</a></h1>
-<p>Plain embeddable QWidget showing the notification log (#155): a JetBrains Notifications-timeline equivalent, NOT a docked tool window. Flat, newest-first list backed by NotificationLogModel and painted by <a href="">NotificationLogItemDelegate</a>.  <a href="#detailed-description">More...</a></p>
+<p>Plain embeddable QWidget showing the notification log (#155): a JetBrains Notifications-timeline equivalent. Flat, newest-first list backed by NotificationLogModel and painted by <a href="">NotificationLogItemDelegate</a>.  <a href="#detailed-description">More...</a></p>
 <p><code>#include &lt;notificationview.hpp&gt;</code></p>
 <p>Inherits from QWidget</p>
 <h2 id="public-signals">Public Signals<a class="headerlink" href="#public-signals" title="Permanent link">&para;</a></h2>
@@ -1840,6 +1851,10 @@ summary: Plain embeddable QWidget showing the notification log (#155): a JetBrai
 <td></td>
 <td><strong><a href="./#function-notificationview">NotificationView</a></strong>(<a href="../classaide_1_1NotificationManagerInterface/">aide::NotificationManagerInterface</a> &amp; manager, <a href="../classaide_1_1SettingsInterface/">aide::SettingsInterface</a> &amp; settings, QWidget * parent =nullptr)</td>
 </tr>
+<tr>
+<td>QAction *</td>
+<td><strong><a href="./#function-settingsaction">settingsAction</a></strong>() const<br>The "Notification Settings..." action, for the client to show in a menu or header of its own. Triggering it emits <a href="">settingsRequested()</a>. Owned by the view.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="protected-functions">Protected Functions<a class="headerlink" href="#protected-functions" title="Permanent link">&para;</a></h2>
@@ -1860,7 +1875,8 @@ summary: Plain embeddable QWidget showing the notification log (#155): a JetBrai
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">NotificationView</span><span class="p">;</span>
 </code></pre></div>
-<p>Plain embeddable QWidget showing the notification log (#155): a JetBrains Notifications-timeline equivalent, NOT a docked tool window. Flat, newest-first list backed by NotificationLogModel and painted by <a href="">NotificationLogItemDelegate</a>. </p>
+<p>Plain embeddable QWidget showing the notification log (#155): a JetBrains Notifications-timeline equivalent. Flat, newest-first list backed by NotificationLogModel and painted by <a href="">NotificationLogItemDelegate</a>. </p>
+<p>It shows only the log, without a title bar: the client decides how to present the view and adds its own header, with <a href="./#function-settingsaction">settingsAction()</a> in its menu. In the built-in Notifications Tool Window, the Tool Window's title bar and options menu do that.</p>
 <p>Read state is a boolean, not a count (#148's amendment to #145): post() sets the manager's unread flag; this view clears it via the global markRead() whenever it becomes visible, and again on every post() that arrives while still visible. Consumers bind an unread dot on whatever opener button toggles this view to <a href="../classaide_1_1NotificationManagerInterface/#function-hasunread">NotificationManagerInterface::hasUnread()</a>; cards render uniform, with no per-entry read/unread styling.</p>
 <p>The log is in-memory and session-only: nothing here is persisted, and the timeline starts empty on every application launch. </p>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
@@ -1880,14 +1896,18 @@ summary: Plain embeddable QWidget showing the notification log (#155): a JetBrai
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="nb">nullptr</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">)</span>
 </code></pre></div>
+<h3 id="function-settingsaction">function settingsAction<a class="headerlink" href="#function-settingsaction" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QAction</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">settingsAction</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The "Notification Settings..." action, for the client to show in a menu or header of its own. Triggering it emits <a href="">settingsRequested()</a>. Owned by the view. </p>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-showevent">function showEvent<a class="headerlink" href="#function-showevent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">showEvent</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">QShowEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">showEvent</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">QShowEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-14 at 22:54:56 +0000</p>
+<p>Updated on 2026-12-15 at 19:08:11 +0000</p>
 
 
 
