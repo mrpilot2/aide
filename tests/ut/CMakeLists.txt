@@ -145,6 +145,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       platformiconbaselinetest.cpp
       loggertest.cpp
       loggerfactorytest.cpp
+      logrecordmodeltest.cpp
       mainwindowcontrollertest.cpp
       mainwindowgeometryandstatetest.cpp
       mainwindowtest.cpp
