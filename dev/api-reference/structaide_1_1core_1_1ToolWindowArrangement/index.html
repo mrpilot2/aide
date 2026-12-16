@@ -1690,10 +1690,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-tojsonobject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function toJsonObject
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-fromjson" class="md-nav__link">
     <span class="md-ellipsis">
       
         function fromJson
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-fromjsonobject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function fromJsonObject
       
     </span>
   </a>
@@ -1789,8 +1811,16 @@
 <td><strong><a href="./#function-tojson">toJson</a></strong>() const</td>
 </tr>
 <tr>
+<td>QJsonObject</td>
+<td><strong><a href="./#function-tojsonobject">toJsonObject</a></strong>() const<br>The JSON object <a href="./#function-tojson">toJson()</a> writes, for embedding in other JSON.</td>
+</tr>
+<tr>
 <td>std::optional&lt; <a href="./">ToolWindowArrangement</a> &gt;</td>
 <td><strong><a href="./#function-fromjson">fromJson</a></strong>(const QByteArray &amp; json, std::string &amp; error)<br>Reads an arrangement written by <a href="./#function-tojson">toJson()</a>.</td>
+</tr>
+<tr>
+<td>std::optional&lt; <a href="./">ToolWindowArrangement</a> &gt;</td>
+<td><strong><a href="./#function-fromjsonobject">fromJsonObject</a></strong>(const QJsonObject &amp; root, std::string &amp; error)<br>Reads an object written by <a href="./#function-tojsonobject">toJsonObject()</a>; see <a href="./#function-fromjson">fromJson()</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -1822,23 +1852,34 @@
 <h3 id="function-tojson">function toJson<a class="headerlink" href="#function-tojson" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QByteArray</span><span class="w"> </span><span class="n">toJson</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
+<h3 id="function-tojsonobject">function toJsonObject<a class="headerlink" href="#function-tojsonobject" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QJsonObject</span><span class="w"> </span><span class="n">toJsonObject</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The JSON object <a href="./#function-tojson">toJson()</a> writes, for embedding in other JSON. </p>
 <h3 id="function-fromjson">function fromJson<a class="headerlink" href="#function-fromjson" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ToolWindowArrangement</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">fromJson</span><span class="p">(</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QByteArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">json</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">error</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ToolWindowArrangement</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">fromJson</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QByteArray</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">json</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">error</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>Reads an arrangement written by <a href="./#function-tojson">toJson()</a>. </p>
 <p><strong>Return</strong>: nothing if <code>json</code> is unreadable or of another version; <code>error</code> then says why. </p>
+<h3 id="function-fromjsonobject">function fromJsonObject<a class="headerlink" href="#function-fromjsonobject" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ToolWindowArrangement</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">fromJsonObject</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QJsonObject</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">root</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">error</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span>
+</code></pre></div>
+<p>Reads an object written by <a href="./#function-tojsonobject">toJsonObject()</a>; see <a href="./#function-fromjson">fromJson()</a>. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-version">variable VERSION<a class="headerlink" href="#variable-version" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">VERSION</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">VERSION</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">};</span>
 </code></pre></div>
 <h3 id="variable-toolwindows">variable toolWindows<a class="headerlink" href="#variable-toolwindows" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">ToolWindowModel</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindows</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">ToolWindowModel</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindows</span><span class="p">;</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-16 at 19:19:28 +0000</p>
+<p>Updated on 2026-12-16 at 20:32:15 +0000</p>
 
 
 

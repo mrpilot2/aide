@@ -1921,6 +1921,94 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function layouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-savelayoutas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function saveLayoutAs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-applylayout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function applyLayout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-applydefaultlayout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function applyDefaultLayout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-appliedlayout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function appliedLayout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-isdefaultlayoutapplied" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function isDefaultLayoutApplied
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-renamelayout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function renameLayout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-deletelayout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function deleteLayout
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-helptopics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2154,6 +2242,38 @@
 <td><strong><a href="./#function-optionsmenu">optionsMenu</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) override<br>The client's part of the options menu of Tool Window <code>id:</code> the menu the "⋮" button and a right-click on the title bar open.</td>
 </tr>
 <tr>
+<td>virtual QStringList</td>
+<td><strong><a href="./#function-layouts">layouts</a></strong>() const override<br>The names of the saved layouts, in the order they were saved.</td>
+</tr>
+<tr>
+<td>virtual bool</td>
+<td><strong><a href="./#function-savelayoutas">saveLayoutAs</a></strong>(const QString &amp; name) override<br>Saves the current arrangement as a new layout ("Save Current Layout as New…").</td>
+</tr>
+<tr>
+<td>virtual bool</td>
+<td><strong><a href="./#function-applylayout">applyLayout</a></strong>(const QString &amp; name) override<br>Arranges every Tool Window as layout <code>name</code> says; Tool Windows the layout doesn't know get their registration defaults.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-applydefaultlayout">applyDefaultLayout</a></strong>() override<br>Arranges every Tool Window as its registration defaults say.</td>
+</tr>
+<tr>
+<td>virtual std::optional&lt; QString &gt;</td>
+<td><strong><a href="./#function-appliedlayout">appliedLayout</a></strong>() const override<br>The name of the layout applied last, if that was a saved one; empty after <a href="./#function-applydefaultlayout">applyDefaultLayout()</a> and before any layout was applied.</td>
+</tr>
+<tr>
+<td>virtual bool</td>
+<td><strong><a href="./#function-isdefaultlayoutapplied">isDefaultLayoutApplied</a></strong>() const override<br>Whether the layout applied last was the Default one.</td>
+</tr>
+<tr>
+<td>virtual bool</td>
+<td><strong><a href="./#function-renamelayout">renameLayout</a></strong>(const QString &amp; name, const QString &amp; newName) override</td>
+</tr>
+<tr>
+<td>virtual bool</td>
+<td><strong><a href="./#function-deletelayout">deleteLayout</a></strong>(const QString &amp; name) override</td>
+</tr>
+<tr>
 <td>std::vector&lt; <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &gt;</td>
 <td><strong><a href="./#function-helptopics">helpTopics</a></strong>() const<br>The Help Topics of the registered Tool Windows that have one.</td>
 </tr>
@@ -2278,7 +2398,7 @@
 </code></pre></div>
 <p>The Tool Window Manager behind <a href="../classaide_1_1Application/#function-toolwindowmanager">Application::toolWindowManager()</a>. </p>
 <p>Keeps the rules in a <a href="../classaide_1_1core_1_1ToolWindowModel/">ToolWindowModel</a>, the content factories and the activate actions, and mirrors every change to a <a href="../classaide_1_1core_1_1ToolWindowView/">ToolWindowView</a>. Without a view (Tool Windows off) every registration is refused.</p>
-<p>The working arrangement is read from <code>settings</code> on construction and written shortly after every change, on quit and when the manager is destroyed. A Tool Window ID's stored state is applied when that ID is registered, whenever that is, and states of IDs not registered in a session are kept. </p>
+<p>The working arrangement is read from <code>settings</code> on construction and written shortly after every change, on quit and when the manager is destroyed. A Tool Window ID's stored state is applied when that ID is registered, whenever that is, and states of IDs not registered in a session are kept. The saved Tool Window Layouts are read from and written to <code>settings</code> in the same way. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-toolwindowmanager">function ToolWindowManager<a class="headerlink" href="#function-toolwindowmanager" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ToolWindowManager</span><span class="p">(</span>
@@ -2432,68 +2552,120 @@
 <p><strong>Return</strong>: nullptr when <code>id</code> is not registered. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1ToolWindowManagerInterface/#function-optionsmenu">aide::ToolWindowManagerInterface::optionsMenu</a></p>
 <p>Entries added to its menu() come first in the options menu, above a separator and aIDE's own entries. The container belongs to the Tool Window and lives until it is unregistered.</p>
+<h3 id="function-layouts">function layouts<a class="headerlink" href="#function-layouts" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="n">layouts</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>The names of the saved layouts, in the order they were saved. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ToolWindowManagerInterface/#function-layouts">aide::ToolWindowManagerInterface::layouts</a></p>
+<h3 id="function-savelayoutas">function saveLayoutAs<a class="headerlink" href="#function-savelayoutas" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">saveLayoutAs</span><span class="p">(</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Saves the current arrangement as a new layout ("Save Current Layout as New…"). </p>
+<p><strong>Return</strong>: false when the name is refused. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ToolWindowManagerInterface/#function-savelayoutas">aide::ToolWindowManagerInterface::saveLayoutAs</a></p>
+<p>Later changes to the arrangement don't change the layout. </p>
+<h3 id="function-applylayout">function applyLayout<a class="headerlink" href="#function-applylayout" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">applyLayout</span><span class="p">(</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Arranges every Tool Window as layout <code>name</code> says; Tool Windows the layout doesn't know get their registration defaults. </p>
+<p><strong>Return</strong>: false when there is no layout <code>name</code>. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ToolWindowManagerInterface/#function-applylayout">aide::ToolWindowManagerInterface::applyLayout</a></p>
+<h3 id="function-applydefaultlayout">function applyDefaultLayout<a class="headerlink" href="#function-applydefaultlayout" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">applyDefaultLayout</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Arranges every Tool Window as its registration defaults say. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ToolWindowManagerInterface/#function-applydefaultlayout">aide::ToolWindowManagerInterface::applyDefaultLayout</a></p>
+<h3 id="function-appliedlayout">function appliedLayout<a class="headerlink" href="#function-appliedlayout" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">appliedLayout</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>The name of the layout applied last, if that was a saved one; empty after <a href="./#function-applydefaultlayout">applyDefaultLayout()</a> and before any layout was applied. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ToolWindowManagerInterface/#function-appliedlayout">aide::ToolWindowManagerInterface::appliedLayout</a></p>
+<h3 id="function-isdefaultlayoutapplied">function isDefaultLayoutApplied<a class="headerlink" href="#function-isdefaultlayoutapplied" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isDefaultLayoutApplied</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Whether the layout applied last was the Default one. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ToolWindowManagerInterface/#function-isdefaultlayoutapplied">aide::ToolWindowManagerInterface::isDefaultLayoutApplied</a></p>
+<h3 id="function-renamelayout">function renameLayout<a class="headerlink" href="#function-renamelayout" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">renameLayout</span><span class="p">(</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">newName</span>
+<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p><strong>Return</strong>: false when there is no layout <code>name</code> or <code>newName</code> is refused. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ToolWindowManagerInterface/#function-renamelayout">aide::ToolWindowManagerInterface::renameLayout</a></p>
+<h3 id="function-deletelayout">function deleteLayout<a class="headerlink" href="#function-deletelayout" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">deleteLayout</span><span class="p">(</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p><strong>Return</strong>: false when there is no layout <code>name</code>. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ToolWindowManagerInterface/#function-deletelayout">aide::ToolWindowManagerInterface::deleteLayout</a></p>
 <h3 id="function-helptopics">function helpTopics<a class="headerlink" href="#function-helptopics" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">helpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">helpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>The Help Topics of the registered Tool Windows that have one. </p>
 <h3 id="function-onuserhidestoolwindow">function onUserHidesToolWindow<a class="headerlink" href="#function-onuserhidestoolwindow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserHidesToolWindow</span><span class="p">(</span>
-<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserHidesToolWindow</span><span class="p">(</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The user asked to hide <code>id</code> (its title bar's hide button). </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowViewListener/#function-onuserhidestoolwindow">aide::core::ToolWindowViewListener::onUserHidesToolWindow</a></p>
 <h3 id="function-onusertogglestoolwindow">function onUserTogglesToolWindow<a class="headerlink" href="#function-onusertogglestoolwindow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserTogglesToolWindow</span><span class="p">(</span>
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserTogglesToolWindow</span><span class="p">(</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The user clicked the Tool Window Bar button of <code>id</code>. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowViewListener/#function-onusertogglestoolwindow">aide::core::ToolWindowViewListener::onUserTogglesToolWindow</a></p>
 <h3 id="function-onusermovestoolwindow">function onUserMovesToolWindow<a class="headerlink" href="#function-onusermovestoolwindow" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserMovesToolWindow</span><span class="p">(</span>
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
-<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">place</span>
-<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserMovesToolWindow</span><span class="p">(</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">place</span>
+<a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowViewListener/#function-onusermovestoolwindow">aide::core::ToolWindowViewListener::onUserMovesToolWindow</a></p>
 <p>The user dropped <code>id</code> at <code>place</code> (dragging its title bar) or picked <code>place</code> in the options menu's Move To. </p>
 <h3 id="function-ontoolwindowfocused">function onToolWindowFocused<a class="headerlink" href="#function-ontoolwindowfocused" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onToolWindowFocused</span><span class="p">(</span>
-<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onToolWindowFocused</span><span class="p">(</span>
+<a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Keyboard focus moved into <code>id</code>. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowViewListener/#function-ontoolwindowfocused">aide::core::ToolWindowViewListener::onToolWindowFocused</a></p>
 <h3 id="function-ontoolwindowresized">function onToolWindowResized<a class="headerlink" href="#function-ontoolwindowresized" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onToolWindowResized</span><span class="p">(</span>
-<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onToolWindowResized</span><span class="p">(</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The shown Tool Window <code>id</code> changed its size. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowViewListener/#function-ontoolwindowresized">aide::core::ToolWindowViewListener::onToolWindowResized</a></p>
 <h3 id="function-onuserwantshelp">function onUserWantsHelp<a class="headerlink" href="#function-onuserwantshelp" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserWantsHelp</span><span class="p">(</span>
-<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserWantsHelp</span><span class="p">(</span>
+<a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The user picked Help in the options menu. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowViewListener/#function-onuserwantshelp">aide::core::ToolWindowViewListener::onUserWantsHelp</a></p>
 <h3 id="function-onuserremovesfrombar">function onUserRemovesFromBar<a class="headerlink" href="#function-onuserremovesfrombar" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserRemovesFromBar</span><span class="p">(</span>
-<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">onUserRemovesFromBar</span><span class="p">(</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The user picked Remove from Sidebar in the options menu. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowViewListener/#function-onuserremovesfrombar">aide::core::ToolWindowViewListener::onUserRemovesFromBar</a></p>
 <h3 id="function-activateactionid">function activateActionId<a class="headerlink" href="#function-activateactionid" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">static</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">activateActionId</span><span class="p">(</span>
-<a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="k">static</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">activateActionId</span><span class="p">(</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>The <a href="../classaide_1_1ActionRegistry/">ActionRegistry</a> ID of the activate action of Tool Window <code>id</code>. </p>
 <hr />
-<p>Updated on 2026-12-16 at 19:19:28 +0000</p>
+<p>Updated on 2026-12-16 at 20:32:15 +0000</p>
 
 
 

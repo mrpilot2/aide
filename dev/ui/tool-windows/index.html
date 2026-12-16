@@ -1404,6 +1404,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Saving the arrangement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tool-window-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Window Layouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2121,6 +2138,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Saving the arrangement">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tool-window-layouts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tool Window Layouts
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2433,6 +2467,24 @@
 </thead>
 <tbody>
 <tr>
+<td>Layouts ▸ Default</td>
+<td><code>CONSTANTS().LAYOUTS_DEFAULT</code></td>
+<td>none</td>
+<td><code>applyDefaultLayout()</code>; checked when it was applied last</td>
+</tr>
+<tr>
+<td>Layouts ▸ Custom ▸ <em>name</em>, Rename ▸ <em>name</em>, Delete ▸ <em>name</em></td>
+<td>none (menu <code>CONSTANTS().LAYOUTS_CUSTOM</code>)</td>
+<td>none</td>
+<td><code>applyLayout()</code>, <code>renameLayout()</code> (asks for the new name), <code>deleteLayout()</code>; the applied layout is checked</td>
+</tr>
+<tr>
+<td>Layouts ▸ Save Current Layout as New…</td>
+<td><code>CONSTANTS().LAYOUTS_SAVE_AS_NEW</code></td>
+<td>none</td>
+<td>asks for a name, then <code>saveLayoutAs()</code></td>
+</tr>
+<tr>
 <td>Active Tool Window ▸ Hide Active Tool Window</td>
 <td><code>CONSTANTS().ACTIVE_TOOL_WINDOW_HIDE</code></td>
 <td>Shift+Escape</td>
@@ -2528,6 +2580,24 @@
 <li>The data is versioned. Unreadable or incompatible data is ignored with a warning in the log, and every Tool Window starts with its descriptor's defaults (the Default arrangement).</li>
 <li>It lives in the unversionable settings store under <code>State/ToolWindows</code>, next to the main window's geometry. ADS's own <code>saveState()</code> is not used.</li>
 </ul>
+<h3 id="tool-window-layouts">Tool Window Layouts<a class="headerlink" href="#tool-window-layouts" title="Permanent link">&para;</a></h3>
+<p>The user saves and applies named Tool Window Layouts in Window ▸ Layouts. The same operations are on the manager:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">toolWindows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">();</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">toolWindows</span><span class="p">.</span><span class="n">saveLayoutAs</span><span class="p">(</span><span class="s">"Debugging"</span><span class="p">);</span><span class="w">   </span><span class="c1">// false for an empty or taken name</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">toolWindows</span><span class="p">.</span><span class="n">applyLayout</span><span class="p">(</span><span class="s">"Debugging"</span><span class="p">);</span><span class="w">    </span><span class="c1">// false if there is no such layout</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">toolWindows</span><span class="p">.</span><span class="n">applyDefaultLayout</span><span class="p">();</span><span class="w">        </span><span class="c1">// every Tool Window's descriptor defaults</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">toolWindows</span><span class="p">.</span><span class="n">renameLayout</span><span class="p">(</span><span class="s">"Debugging"</span><span class="p">,</span><span class="w"> </span><span class="s">"Debug"</span><span class="p">);</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">toolWindows</span><span class="p">.</span><span class="n">deleteLayout</span><span class="p">(</span><span class="s">"Debug"</span><span class="p">);</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">toolWindows</span><span class="p">.</span><span class="n">layouts</span><span class="p">();</span><span class="w">                   </span><span class="c1">// names, in the order they were saved</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="n">toolWindows</span><span class="p">.</span><span class="n">appliedLayout</span><span class="p">();</span><span class="w">             </span><span class="c1">// the saved layout applied last, if any</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="n">toolWindows</span><span class="p">.</span><span class="n">isDefaultLayoutApplied</span><span class="p">();</span>
+</code></pre></div>
+<ul>
+<li>A layout stores the same per-ID state as the working arrangement, including the entries of IDs that aren't registered. Applying it gives every Tool Window the layout's state, and its descriptor's defaults when the layout doesn't know it; unregistered IDs get the layout's state when they are registered.</li>
+<li>Applying a layout doesn't bind later changes to it; only <code>saveLayoutAs()</code> stores an arrangement.</li>
+<li>Names are trimmed and must be unique. The Custom menu entries are not registered actions, since their IDs would depend on the user's names.</li>
+<li>Layouts are saved right away, as versioned JSON, in the unversionable settings store under <code>State/ToolWindowLayouts</code>. Unreadable data is ignored with a warning, which starts without saved layouts.</li>
+</ul>
 <hr />
 <h2 id="appearance-settings">Appearance settings<a class="headerlink" href="#appearance-settings" title="Permanent link">&para;</a></h2>
 <p>With the feature on, the built-in Appearance settings page gets a <strong>Tool Windows</strong> section. The end user tunes the bars and the docking layout there; no client code is involved. The options take effect when the page is applied, also on the Tool Windows shown at that moment, and are stored in the versionable settings store under <code>Appearance/ToolWindows/</code>:</p>
@@ -2592,14 +2662,14 @@
 <hr />
 <h2 id="built-in-tool-windows">Built-in Tool Windows<a class="headerlink" href="#built-in-tool-windows" title="Permanent link">&para;</a></h2>
 <p>aIDE ships ready-made Tool Windows. Each is turned on with one call on <code>Application</code>, which returns <code>false</code> (registering nothing) when Tool Windows are off or the window is already registered. Built-in Tool Windows have <strong>no default shortcut</strong>, so you pick one that doesn't clash with your own; pass it, and any other placement, as <code>aide::BuiltInToolWindowOptions</code> (<code>&lt;aide/builtintoolwindows.hpp&gt;</code>). Options you leave unset keep the built-in's defaults:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/builtintoolwindows.hpp&gt;</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">app</span><span class="p">.</span><span class="n">enableNotificationsToolWindow</span><span class="p">(</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">BuiltInToolWindowOptions</span><span class="p">{}</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">        </span><span class="p">.</span><span class="n">setDefaultPlace</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">ToolWindowAnchor</span><span class="o">::</span><span class="n">Right</span><span class="p">,</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">                         </span><span class="n">aide</span><span class="o">::</span><span class="n">ToolWindowSplit</span><span class="o">::</span><span class="n">Primary</span><span class="p">)</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">        </span><span class="p">.</span><span class="n">setInitiallyVisible</span><span class="p">(</span><span class="nb">false</span><span class="p">)</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">        </span><span class="p">.</span><span class="n">setDefaultShortcut</span><span class="p">(</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">ALT</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_2</span><span class="p">)));</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/builtintoolwindows.hpp&gt;</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">app</span><span class="p">.</span><span class="n">enableNotificationsToolWindow</span><span class="p">(</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">BuiltInToolWindowOptions</span><span class="p">{}</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">        </span><span class="p">.</span><span class="n">setDefaultPlace</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">ToolWindowAnchor</span><span class="o">::</span><span class="n">Right</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">                         </span><span class="n">aide</span><span class="o">::</span><span class="n">ToolWindowSplit</span><span class="o">::</span><span class="n">Primary</span><span class="p">)</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">        </span><span class="p">.</span><span class="n">setInitiallyVisible</span><span class="p">(</span><span class="nb">false</span><span class="p">)</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">        </span><span class="p">.</span><span class="n">setDefaultShortcut</span><span class="p">(</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">ALT</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_2</span><span class="p">)));</span>
 </code></pre></div>
 <p><code>BuiltInToolWindowOptions</code> offers <code>setDefaultPlace()</code>, <code>setInitiallyVisible()</code>, <code>setInitialSize()</code> and <code>setDefaultShortcut()</code>, with the same meaning as on <code>ToolWindowDescriptor</code>. The title, icon, Tool Window ID and Help Topic are aIDE's. The IDs and Help Topics are stable public API, so don't register a Tool Window of your own under them:</p>
 <table>
@@ -2636,10 +2706,10 @@
 <h3 id="log">Log<a class="headerlink" href="#log" title="Permanent link">&para;</a></h3>
 <p>The Log Tool Window shows the application log live, from the process-wide <a href="../../core/logging/#showing-log-records-in-qt-widgets">Qt log sink</a> that aIDE attaches to every logger <code>LoggerFactory</code> creates (the application logger and those from <code>Application::logger(name)</code>). When it is first shown it lists every record the sink has buffered since startup (the last 10,000), then appends new ones as they are logged, from any thread. It keeps at most 10,000 records itself and drops the oldest first. Records of an spdlog logger that aIDE didn't create appear only if you attach <code>LoggerFactory::logSink().spdlogSink()</code> to it; the log file of earlier sessions is never read.</p>
 <p>Each row shows the time, level, logger name and message. The user can pick a minimum level (Trace to Critical), and an <strong>Auto-scroll</strong> check box keeps the newest record in view. Scrolling away from the end turns auto-scroll off, so the rows stay put while the user reads; scrolling back to the end, or checking the box, turns it on again.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">app</span><span class="p">.</span><span class="n">enableLogToolWindow</span><span class="p">(</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">BuiltInToolWindowOptions</span><span class="p">{}</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span><span class="p">.</span><span class="n">setInitiallyVisible</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">        </span><span class="p">.</span><span class="n">setDefaultShortcut</span><span class="p">(</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">ALT</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_3</span><span class="p">)));</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">app</span><span class="p">.</span><span class="n">enableLogToolWindow</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">BuiltInToolWindowOptions</span><span class="p">{}</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">        </span><span class="p">.</span><span class="n">setInitiallyVisible</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">        </span><span class="p">.</span><span class="n">setDefaultShortcut</span><span class="p">(</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">ALT</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_3</span><span class="p">)));</span>
 </code></pre></div>
 
 
