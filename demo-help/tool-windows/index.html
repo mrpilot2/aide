@@ -538,6 +538,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#resize-a-tool-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resize a tool window
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hide-a-tool-window" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -693,6 +704,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#resize-a-tool-window" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Resize a tool window
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#hide-a-tool-window" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -825,6 +847,8 @@ what it does.</p>
 <p>Below the separator you find:</p>
 <ul>
 <li><strong>Move To</strong>: moves the tool window to another place (see below).</li>
+<li><strong>Resize</strong>: makes the tool window wider, narrower, higher or lower (see
+  below).</li>
 <li><strong>Remove from Sidebar</strong>: hides the tool window and removes its button from
   the bar (see above).</li>
 <li><strong>Help</strong>: opens the help page of the tool window. It appears only when the
@@ -849,6 +873,29 @@ near the top edge leaves the tool window where it was.</p>
 <p>Either way, the tool window stays open at its new place and gets the keyboard
 focus. If another tool window was open in that half, it is hidden, because a
 half shows one tool window at a time.</p>
+<h2 id="resize-a-tool-window">Resize a tool window</h2>
+<p>Drag the edge between a tool window and the main area to change its size. To
+resize it from the keyboard, use the <strong>Resize</strong> submenu, either in the tool
+window's options menu or in <strong>Window</strong>, <strong>Active Tool Window</strong>. Each command
+moves an edge of the tool window a little in the direction it names:</p>
+<ul>
+<li><strong>Stretch to Left</strong> and <strong>Stretch to Right</strong> move the edge of a tool window
+  at the left or right edge that faces the main area. A tool window at the
+  left edge gets wider with <strong>Stretch to Right</strong>, one at the right edge with
+  <strong>Stretch to Left</strong>. At the bottom edge, they move the edge between the left
+  and the right half.</li>
+<li><strong>Stretch to Top</strong> and <strong>Stretch to Bottom</strong> move the upper edge of a tool
+  window at the bottom edge, so <strong>Stretch to Top</strong> makes it higher. At the
+  left and right edges, they move the edge between the upper and the lower
+  half.</li>
+</ul>
+<p>A command does nothing when there is no such edge to move, for example
+<strong>Stretch to Top</strong> for a tool window at the left edge whose other half is
+empty.</p>
+<p><strong>Maximize Tool Window</strong> in <strong>Window</strong>, <strong>Active Tool Window</strong> gives the
+active tool window most of the main window. Choose it again to give the tool
+window back the size it had before. Hiding the tool window gives it back that
+size, too.</p>
 <h2 id="hide-a-tool-window">Hide a tool window</h2>
 <p>Click the hide button at the right end of the tool window's title bar. Its
 tooltip shows the shortcut of <strong>Hide Active Tool Window</strong>, which hides the
@@ -869,8 +916,12 @@ working in, or the one you worked in last.</p>
 <li><strong>Jump to Last Tool Window</strong>: takes you back into the tool window you worked
   in last, opening it again if it was hidden. Use it to return to a tool
   window after you worked in the main area.</li>
+<li><strong>Maximize Tool Window</strong>: gives the active tool window most of the main
+  window, or its previous size back (see above).</li>
 <li><strong>Move To</strong>: moves the active tool window to one of the six places, like
   <strong>Move To</strong> in its options menu.</li>
+<li><strong>Resize</strong>: resizes the active tool window, like <strong>Resize</strong> in its options
+  menu (see above).</li>
 </ul>
 <p>A command is greyed out when it can't do anything, for example <strong>Hide Active
 Tool Window</strong> when no tool window is active, or the current place of the
@@ -882,9 +933,10 @@ and move the keyboard focus into it.</p>
 which one, and you can assign your own there.</p>
 <h2 id="your-arrangement-is-kept">Your arrangement is kept</h2>
 <p>The application saves where each tool window is, whether it is open,
-whether you removed it from its bar and how wide or high it is, as you
-change it. The next start restores this arrangement, even if the
-application ended unexpectedly. A tool window that disappears and comes back, for example
+whether you removed it from its bar and how wide or high it is, including a
+size you gave it with <strong>Resize</strong>, as you change it. A maximized tool window
+keeps the size it had before you maximized it. The next start restores this
+arrangement, even if the application ended unexpectedly. A tool window that disappears and comes back, for example
 because a feature was turned off and on again, returns to its place, even
 after a restart.</p>
 <p>If the saved arrangement can't be read, for example after an update that
