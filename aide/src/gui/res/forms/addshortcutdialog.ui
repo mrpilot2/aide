@@ -18,7 +18,7 @@
     <widget class="QKeySequenceEdit" name="keySequenceEdit"/>
    </item>
    <item row="2" column="0">
-    <widget class="QGroupBox" name="duplicateAssingmentGroupBox">
+    <widget class="aide::widgets::AideGroupBox" name="duplicateAssingmentGroupBox">
      <property name="title">
       <string>Already assigned to:</string>
      </property>
@@ -56,6 +56,14 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>aide::widgets::AideGroupBox</class>
+   <extends>QGroupBox</extends>
+   <header location="global">aide/gui/widgets/aidegroupbox.hpp</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections>
   <connection>

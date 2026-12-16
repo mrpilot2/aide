@@ -92,6 +92,7 @@ add_executable(ut.aide)
 target_sources(
   ut.aide
   PRIVATE
+    aidegroupboxtest.cpp
     aidetableviewtest.cpp
     aidetreeviewtest.cpp
     appearancemanagertest.cpp
