@@ -6,7 +6,6 @@
 #include <QApplication>
 #include <QComboBox>
 #include <QDialogButtonBox>
-#include <QGroupBox>
 #include <QHBoxLayout>
 #include <QMessageBox>
 #include <QPushButton>
@@ -15,6 +14,7 @@
 #include <QVariant>
 
 #include <aide/aidesettingsprovider.hpp>
+#include <aide/gui/widgets/aidegroupbox.hpp>
 #include <aide/gui/widgets/banner.hpp>
 #include <aide/gui/widgets/gotittooltip.hpp>
 #include <aide/mainwindowinterface.hpp>
@@ -84,7 +84,7 @@ NotificationLauncherDialog::NotificationLauncherDialog(
 QWidget* NotificationLauncherDialog::createBalloonSection()
 {
     // NOLINTNEXTLINE(cppcoreguidelines-owning-memory)
-    auto* group       = new QGroupBox(tr("Balloon"));
+    auto* group       = new aide::widgets::AideGroupBox(tr("Balloon"));
     auto* groupLayout = new QVBoxLayout(group);
 
     auto* transientRow = new QHBoxLayout;
@@ -139,7 +139,7 @@ QWidget* NotificationLauncherDialog::createBalloonSection()
 QWidget* NotificationLauncherDialog::createGotItSection()
 {
     // NOLINTNEXTLINE(cppcoreguidelines-owning-memory)
-    auto* group       = new QGroupBox(tr("Got it"));
+    auto* group       = new aide::widgets::AideGroupBox(tr("Got it"));
     auto* groupLayout = new QVBoxLayout(group);
 
     auto* anchorRow     = new QHBoxLayout;
@@ -182,7 +182,7 @@ QWidget* NotificationLauncherDialog::createGotItSection()
 QWidget* NotificationLauncherDialog::createDialogBannerSection()
 {
     // NOLINTNEXTLINE(cppcoreguidelines-owning-memory)
-    auto* group       = new QGroupBox(tr("Dialog banner"));
+    auto* group       = new aide::widgets::AideGroupBox(tr("Dialog banner"));
     auto* groupLayout = new QVBoxLayout(group);
 
     auto* openButton = new QPushButton(tr("Open dialog banner demo"), group);
@@ -199,7 +199,7 @@ QWidget* NotificationLauncherDialog::createDialogBannerSection()
 QWidget* NotificationLauncherDialog::createEditorBannerSection()
 {
     // NOLINTNEXTLINE(cppcoreguidelines-owning-memory)
-    auto* group       = new QGroupBox(tr("Editor banner"));
+    auto* group       = new aide::widgets::AideGroupBox(tr("Editor banner"));
     auto* groupLayout = new QVBoxLayout(group);
 
     auto* severityRow = new QHBoxLayout;

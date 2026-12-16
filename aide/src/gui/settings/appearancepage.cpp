@@ -4,12 +4,12 @@
 #include <QComboBox>
 #include <QFontComboBox>
 #include <QFormLayout>
-#include <QGroupBox>
 #include <QSignalBlocker>
 #include <QSpinBox>
 #include <QVBoxLayout>
 
 #include "aide/appearancemanager.hpp"
+#include "aide/gui/widgets/aidegroupbox.hpp"
 #include "aide/hierarchicalid.hpp"
 
 namespace
@@ -48,7 +48,7 @@ AppearancePage::AppearancePage(aide::AppearanceManager& manager,
 
 void AppearancePage::addToolWindowsSection()
 {
-    auto* section = new QGroupBox(tr("Tool Windows"), this);
+    auto* section = new widgets::AideGroupBox(tr("Tool Windows"), this);
     section->setObjectName("aide_toolWindowsSection");
     auto* sectionLayout = new QVBoxLayout(section);
 
