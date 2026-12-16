@@ -1440,6 +1440,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2135,6 +2146,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Log
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2524,12 +2546,27 @@
 <td><code>aide::notificationsToolWindowHelpTopic()</code> (<code>notifications-tool-window</code>)</td>
 <td>Right, Primary, hidden</td>
 </tr>
+<tr>
+<td>Log</td>
+<td><code>enableLogToolWindow()</code></td>
+<td><code>aide::logToolWindowId()</code> (<code>Log</code>)</td>
+<td><code>aide::logToolWindowHelpTopic()</code> (<code>log-tool-window</code>)</td>
+<td>Bottom, Primary, hidden</td>
+</tr>
 </tbody>
 </table>
-<p>Like any Tool Window, a built-in one is moved, shown, hidden and unregistered through <code>app.toolWindowManager()</code> with its ID, and its Help Topic appears in <code>declaredHelpTopics()</code>. Add a stub for its End-User Help page (<code>notifications-tool-window.md</code>) to your help site.</p>
+<p>Like any Tool Window, a built-in one is moved, shown, hidden and unregistered through <code>app.toolWindowManager()</code> with its ID, and its Help Topic appears in <code>declaredHelpTopics()</code>. Add a stub for its End-User Help page (<code>notifications-tool-window.md</code>, <code>log-tool-window.md</code>) to your help site.</p>
 <h3 id="notifications">Notifications<a class="headerlink" href="#notifications" title="Permanent link">&para;</a></h3>
 <p>The Notifications Tool Window shows the notification log. Its bell icon is the icon theme's <code>notifications</code> icon; an icon theme of your own should provide one, like <a href="../../core/appearance/#icons">demo-blue does</a>. Its content is the Notification view that <code>mainWindow()-&gt;notificationLogView()</code> returns, so the view's settings links still open the built-in Notifications settings page. The view's <strong>Notification Settings…</strong> action is in the options menu. Without Tool Windows the accessor works as before: the view stays hidden until you place it yourself (see <a href="../../core/notifications/#notification-log-view">Notifications</a>).</p>
 <p>The view moves into the Tool Window the first time the window is shown. Unregistering the Tool Window destroys it, and <code>notificationLogView()</code> returns <code>nullptr</code> until the Notifications Tool Window is enabled and shown again, which creates a new view.</p>
+<h3 id="log">Log<a class="headerlink" href="#log" title="Permanent link">&para;</a></h3>
+<p>The Log Tool Window shows the application log live, from the process-wide <a href="../../core/logging/#showing-log-records-in-qt-widgets">Qt log sink</a> that aIDE attaches to every logger <code>LoggerFactory</code> creates (the application logger and those from <code>Application::logger(name)</code>). When it is first shown it lists every record the sink has buffered since startup (the last 10,000), then appends new ones as they are logged, from any thread. It keeps at most 10,000 records itself and drops the oldest first. Records of an spdlog logger that aIDE didn't create appear only if you attach <code>LoggerFactory::logSink().spdlogSink()</code> to it; the log file of earlier sessions is never read.</p>
+<p>Each row shows the time, level, logger name and message. The user can pick a minimum level (Trace to Critical), and an <strong>Auto-scroll</strong> check box keeps the newest record in view. Scrolling away from the end turns auto-scroll off, so the rows stay put while the user reads; scrolling back to the end, or checking the box, turns it on again.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">app</span><span class="p">.</span><span class="n">enableLogToolWindow</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">BuiltInToolWindowOptions</span><span class="p">{}</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span><span class="p">.</span><span class="n">setInitiallyVisible</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">        </span><span class="p">.</span><span class="n">setDefaultShortcut</span><span class="p">(</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">ALT</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_3</span><span class="p">)));</span>
+</code></pre></div>
 
 
 

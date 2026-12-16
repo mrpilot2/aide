@@ -1872,6 +1872,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-logtoolwindowid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function logToolWindowId
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-logtoolwindowhelptopic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function logToolWindowHelpTopic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-sethelptopic" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2179,6 +2201,14 @@
 <td><strong><a href="./#function-notificationstoolwindowhelptopic">notificationsToolWindowHelpTopic</a></strong>()<br>Help Topic of the built-in Notifications Tool Window (<code>notifications-tool-window</code>). Stable public API.</td>
 </tr>
 <tr>
+<td>const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp;</td>
+<td><strong><a href="./#function-logtoolwindowid">logToolWindowId</a></strong>()<br>Tool Window ID of the built-in Log Tool Window (<code>Log</code>). Stable public API: layouts and the Keymap refer to it, so clients must not register a Tool Window of their own under it.</td>
+</tr>
+<tr>
+<td>const <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &amp;</td>
+<td><strong><a href="./#function-logtoolwindowhelptopic">logToolWindowHelpTopic</a></strong>()<br>Help Topic of the built-in Log Tool Window (<code>log-tool-window</code>). Stable public API.</td>
+</tr>
+<tr>
 <td>void</td>
 <td><strong><a href="./#function-sethelptopic">setHelpTopic</a></strong>(QWidget * widget, const <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &amp; id)<br>Binds a Help Topic to a widget, for Context Help.</td>
 </tr>
@@ -2434,27 +2464,35 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notificationsToolWindowHelpTopic</span><span class="p">()</span>
 </code></pre></div>
 <p>Help Topic of the built-in Notifications Tool Window (<code>notifications-tool-window</code>). Stable public API. </p>
+<h3 id="function-logtoolwindowid">function logToolWindowId<a class="headerlink" href="#function-logtoolwindowid" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">logToolWindowId</span><span class="p">()</span>
+</code></pre></div>
+<p>Tool Window ID of the built-in Log Tool Window (<code>Log</code>). Stable public API: layouts and the Keymap refer to it, so clients must not register a Tool Window of their own under it. </p>
+<h3 id="function-logtoolwindowhelptopic">function logToolWindowHelpTopic<a class="headerlink" href="#function-logtoolwindowhelptopic" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">logToolWindowHelpTopic</span><span class="p">()</span>
+</code></pre></div>
+<p>Help Topic of the built-in Log Tool Window (<code>log-tool-window</code>). Stable public API. </p>
 <h3 id="function-sethelptopic">function setHelpTopic<a class="headerlink" href="#function-sethelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">setHelpTopic</span><span class="p">(</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">setHelpTopic</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>Binds a Help Topic to a widget, for Context Help. </p>
 <p>Works on any widget, including stock Qt ones. Calling it again replaces the topic; an empty ID clears it. A null widget is ignored.</p>
 <p>Context Help resolves the focused widget's topic by walking up the parent chain to the first widget with a topic, stopping at the focused widget's window, so a topic on a container covers its children. </p>
 <h3 id="function-helptopic">function helpTopic<a class="headerlink" href="#function-helptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">helpTopic</span><span class="p">(</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">helpTopic</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>The Help Topic bound to this widget itself, or an empty ID. </p>
 <p>Parents are not consulted. </p>
 <h3 id="function-platformiconbaseline">function platformIconBaseline<a class="headerlink" href="#function-platformiconbaseline" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">const</span><span class="w"> </span><span class="n">PlatformIconBaseline</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">platformIconBaseline</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">const</span><span class="w"> </span><span class="n">PlatformIconBaseline</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">platformIconBaseline</span><span class="p">()</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-15 at 22:41:58 +0000</p>
+<p>Updated on 2026-12-16 at 00:29:36 +0000</p>
 
 
 
