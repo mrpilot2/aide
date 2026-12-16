@@ -1407,6 +1407,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#appearance-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appearance settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#help" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2113,6 +2124,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#appearance-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Appearance settings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#help" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2506,6 +2528,58 @@
 <li>The data is versioned. Unreadable or incompatible data is ignored with a warning in the log, and every Tool Window starts with its descriptor's defaults (the Default arrangement).</li>
 <li>It lives in the unversionable settings store under <code>State/ToolWindows</code>, next to the main window's geometry. ADS's own <code>saveState()</code> is not used.</li>
 </ul>
+<hr />
+<h2 id="appearance-settings">Appearance settings<a class="headerlink" href="#appearance-settings" title="Permanent link">&para;</a></h2>
+<p>With the feature on, the built-in Appearance settings page gets a <strong>Tool Windows</strong> section. The end user tunes the bars and the docking layout there; no client code is involved. The options take effect when the page is applied, also on the Tool Windows shown at that moment, and are stored in the versionable settings store under <code>Appearance/ToolWindows/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show tool window bars</td>
+<td><code>ShowBars</code></td>
+<td>on</td>
+<td>Off hides all three Tool Window Bars. Activate actions, their shortcuts and the Window menu keep working.</td>
+</tr>
+<tr>
+<td>Show tool window names</td>
+<td><code>ShowNames</code></td>
+<td>off</td>
+<td>Bar buttons show the title under the icon (the full title instead of the first letter without an icon).</td>
+</tr>
+<tr>
+<td>Side-by-side layout on the left</td>
+<td><code>SideBySideLeft</code></td>
+<td>off</td>
+<td>Left's Splits sit next to each other, Primary at the window edge, instead of stacked.</td>
+</tr>
+<tr>
+<td>Side-by-side layout on the right</td>
+<td><code>SideBySideRight</code></td>
+<td>off</td>
+<td>The same for Right.</td>
+</tr>
+<tr>
+<td>Widescreen tool window layout</td>
+<td><code>Widescreen</code></td>
+<td>off</td>
+<td>Left and Right span the full height and Bottom sits between them, instead of Bottom spanning the full width.</td>
+</tr>
+<tr>
+<td>Remember size for each tool window</td>
+<td><code>RememberSizePerToolWindow</code></td>
+<td>on</td>
+<td>Off makes the Tool Windows of a place share one size: a Tool Window shows at the size the last one shown there had.</td>
+</tr>
+</tbody>
+</table>
+<p>Anchors and Splits don't change with these options: a Tool Window at Left/Secondary stays there, only where that place is drawn changes.</p>
 <hr />
 <h2 id="help">Help<a class="headerlink" href="#help" title="Permanent link">&para;</a></h2>
 <p>A Tool Window's Help Topic (<code>setHelpTopic()</code>) is used in three places:</p>

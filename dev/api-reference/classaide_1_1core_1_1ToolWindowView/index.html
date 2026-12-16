@@ -1898,6 +1898,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-setappearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setAppearance
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2027,6 +2038,10 @@
 <tr>
 <td>virtual std::optional&lt; int &gt;</td>
 <td><strong><a href="./#function-toolwindowsize">toolWindowSize</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) const =0<br>The size of the Tool Window's place (width at Left and Right, height at Bottom): its current one while shown, otherwise the last one it had or the one it is to get. Nothing if unknown.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-setappearance">setAppearance</a></strong>(const <a href="../structaide_1_1core_1_1ToolWindowAppearance/">ToolWindowAppearance</a> &amp; appearance) =0<br>Applies the look of the Tool Window Bars and the layout of the six places, also to the Tool Windows shown right now.</td>
 </tr>
 </tbody>
 </table>
@@ -2174,8 +2189,15 @@
 </code></pre></div>
 <p>The size of the Tool Window's place (width at Left and Right, height at Bottom): its current one while shown, otherwise the last one it had or the one it is to get. Nothing if unknown. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-toolwindowsize">aide::gui::DockingToolWindowView::toolWindowSize</a></p>
+<h3 id="function-setappearance">function setAppearance<a class="headerlink" href="#function-setappearance" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setAppearance</span><span class="p">(</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowAppearance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Applies the look of the Tool Window Bars and the layout of the six places, also to the Tool Windows shown right now. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-setappearance">aide::gui::DockingToolWindowView::setAppearance</a></p>
 <hr />
-<p>Updated on 2026-12-16 at 00:29:36 +0000</p>
+<p>Updated on 2026-12-16 at 19:19:28 +0000</p>
 
 
 

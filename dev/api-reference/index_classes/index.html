@@ -1798,6 +1798,8 @@
 <li><strong>class <a href="../classaide_1_1core_1_1ShowSettingsDialog/">ShowSettingsDialog</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ShowSettingsDialogController/">ShowSettingsDialogController</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1TextMatcher/">TextMatcher</a></strong> <br>Pure exactness scoring of text against search words. </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1ToolWindowAppearance/">ToolWindowAppearance</a></strong> <br>How the Tool Window Bars look and how the six places are laid out: the options of the Appearance page's Tool Windows section. </li>
+<li><strong>class <a href="../classaide_1_1core_1_1ToolWindowAppearanceSettings/">ToolWindowAppearanceSettings</a></strong> <br>Keeps the <a href="../structaide_1_1core_1_1ToolWindowAppearance/">ToolWindowAppearance</a> in the settings and in effect on the Tool Window view. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1ToolWindowArrangement/">ToolWindowArrangement</a></strong> <br>A Tool Window arrangement in its stored, versioned form. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ToolWindowCommands/">ToolWindowCommands</a></strong> <br>The Window menu's Tool Window commands: the Active Tool Window submenu and the Tool Windows submenu. <ul>
 <li><strong>struct <a href="../structaide_1_1core_1_1ToolWindowCommands_1_1MoveToCommand/">MoveToCommand</a></strong> </li>
@@ -1830,7 +1832,10 @@
 <li><strong>namespace <a href="../namespaceaide_1_1gui/">gui</a></strong> <ul>
 <li><strong>class <a href="../classaide_1_1gui_1_1AboutAideDialog/">AboutAideDialog</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1gui_1_1AddShortcutDialog/">AddShortcutDialog</a></strong> </li>
-<li><strong>class <a href="../classaide_1_1gui_1_1AppearancePage/">AppearancePage</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1gui_1_1AppearancePage/">AppearancePage</a></strong> <ul>
+<li><strong>struct <a href="../structaide_1_1gui_1_1AppearancePage_1_1ToolWindowControls/">ToolWindowControls</a></strong> </li>
+</ul>
+</li>
 <li><strong>class <a href="../classaide_1_1gui_1_1ApplicationTranslator/">ApplicationTranslator</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1gui_1_1CentralArea/">CentralArea</a></strong> <br>Where the main window keeps the client's central widget. </li>
 <li><strong>class <a href="../classaide_1_1gui_1_1DockingCentralArea/">DockingCentralArea</a></strong> <br>The central area of the Tool Windows docking layout. </li>
@@ -1862,6 +1867,7 @@
 </li>
 <li><strong>namespace <a href="../namespaceaide_1_1widgets/">widgets</a></strong> <ul>
 <li><strong>class <a href="../classaide_1_1widgets_1_1AideDialog/">AideDialog</a></strong> <br>Styled QDialog base exposing a banner slot between the title bar and the content, above the button box. Subclasses add their own content and button box to <a href="">contentLayout()</a>; <a href="">showBanner()</a>/clearBanner() manage the shared <a href="">Banner</a> widget in the slot above it (see #146). New dialogs only - existing dialogs are not retrofitted onto this base. </li>
+<li><strong>class <a href="../classaide_1_1widgets_1_1AideGroupBox/">AideGroupBox</a></strong> <br>QGroupBox drawn as a titled separator: a bold title followed by a thin horizontal line, without the surrounding frame. </li>
 <li><strong>class <a href="../classaide_1_1widgets_1_1AideTableView/">AideTableView</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1widgets_1_1AideTreeView/">AideTreeView</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1widgets_1_1Banner/">Banner</a></strong> <br>Severity-tinted inline strip: coloured left stripe, type icon, message, optional action links, and a trailing close button. </li>
@@ -1884,7 +1890,7 @@
 </li>
 </ul>
 <hr />
-<p>Updated on 2026-12-16 at 00:29:36 +0000</p>
+<p>Updated on 2026-12-16 at 19:19:28 +0000</p>
 
 
 

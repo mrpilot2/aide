@@ -1711,6 +1711,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-setshown" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setShown
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1777,13 +1788,17 @@ summary: A Tool Window Bar: the buttons of the Tool Windows on one Anchor, along
 <td>void</td>
 <td><strong><a href="./#function-setmorebutton">setMoreButton</a></strong>(QAbstractButton * button)<br>Puts the More Tool Windows button <code>button</code> after the Tool Window buttons, taking ownership of it. The bar then stays visible even without Tool Window buttons.</td>
 </tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#function-setshown">setShown</a></strong>(bool shown)<br>Whether the bar may show at all ("Show tool window bars"); a hidden bar stays hidden however many buttons it gets.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">gui</span><span class="o">::</span><span class="n">ToolWindowBar</span><span class="p">;</span>
 </code></pre></div>
 <p>A Tool Window Bar: the buttons of the Tool Windows on one Anchor, along that edge of the main window. </p>
-<p>The Primary Split's buttons come first (top, or left at Bottom), then a separator, then the Secondary Split's. The separator shows only while both Splits have buttons, the bar only while it has any or holds the More Tool Windows button, which never hides. The bar lays the buttons out and owns them; the docking view creates and updates them. </p>
+<p>The Primary Split's buttons come first (top, or left at Bottom), then a separator, then the Secondary Split's. The separator shows only while both Splits have buttons, the bar only while it has any or holds the More Tool Windows button, which never hides; <a href="./#function-setshown">setShown()</a> turns the bar off as a whole. The bar lays the buttons out and owns them; the docking view creates and updates them. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-toolwindowbar">function ToolWindowBar<a class="headerlink" href="#function-toolwindowbar" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">ToolWindowBar</span><span class="p">(</span>
@@ -1810,8 +1825,14 @@ summary: A Tool Window Bar: the buttons of the Tool Windows on one Anchor, along
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Puts the More Tool Windows button <code>button</code> after the Tool Window buttons, taking ownership of it. The bar then stays visible even without Tool Window buttons. </p>
+<h3 id="function-setshown">function setShown<a class="headerlink" href="#function-setshown" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">setShown</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">shown</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Whether the bar may show at all ("Show tool window bars"); a hidden bar stays hidden however many buttons it gets. </p>
 <hr />
-<p>Updated on 2026-12-16 at 00:29:36 +0000</p>
+<p>Updated on 2026-12-16 at 19:19:28 +0000</p>
 
 
 

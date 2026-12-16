@@ -1791,7 +1791,7 @@
 <tbody>
 <tr>
 <td></td>
-<td><strong><a href="./#function-appearancepage">AppearancePage</a></strong>(<a href="../classaide_1_1AppearanceManager/">aide::AppearanceManager</a> &amp; manager, QWidget * parent =nullptr)</td>
+<td><strong><a href="./#function-appearancepage">AppearancePage</a></strong>(<a href="../classaide_1_1AppearanceManager/">aide::AppearanceManager</a> &amp; manager, <a href="../classaide_1_1core_1_1ToolWindowAppearanceSettings/">core::ToolWindowAppearanceSettings</a> * toolWindows =nullptr, QWidget * parent =nullptr)</td>
 </tr>
 <tr>
 <td>virtual QWidget *</td>
@@ -1875,9 +1875,11 @@
 <h3 id="function-appearancepage">function AppearancePage<a class="headerlink" href="#function-appearancepage" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">AppearancePage</span><span class="p">(</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">AppearanceManager</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">manager</span><span class="p">,</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="nb">nullptr</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowAppearanceSettings</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">toolWindows</span><span class="w"> </span><span class="o">=</span><span class="nb">nullptr</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="nb">nullptr</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
 </code></pre></div>
+<p><code>toolWindows</code> adds the Tool Windows section; pass it only with Tool Windows on. It must outlive the page. </p>
 <h3 id="function-widget">function widget<a class="headerlink" href="#function-widget" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
@@ -1907,7 +1909,7 @@
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1SettingsPage/#function-apply">aide::core::SettingsPage::apply</a></p>
 <hr />
-<p>Updated on 2026-12-16 at 00:29:36 +0000</p>
+<p>Updated on 2026-12-16 at 19:19:28 +0000</p>
 
 
 

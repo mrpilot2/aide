@@ -273,6 +273,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1ToolWindowAppearanceSettings/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1ToolWindowCommands/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -398,6 +402,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1widgets_1_1AideDialog/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1widgets_1_1AideGroupBox/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -557,6 +565,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowAppearance/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowArrangement/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -586,6 +598,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1settings_1_1Keys_1_1Ui/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1gui_1_1AppearancePage_1_1ToolWindowControls/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>

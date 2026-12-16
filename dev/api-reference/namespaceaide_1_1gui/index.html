@@ -2026,11 +2026,11 @@
 </tr>
 <tr>
 <td>std::optional&lt; <a href="../structaide_1_1core_1_1ToolWindowPlace/">core::ToolWindowPlace</a> &gt;</td>
-<td><strong><a href="./#function-dropplaceat">dropPlaceAt</a></strong>(QSize size, QPoint pos)<br>The place a drop at <code>pos</code> in an area of <code>size</code> goes to, if any.</td>
+<td><strong><a href="./#function-dropplaceat">dropPlaceAt</a></strong>(QSize size, QPoint pos, const <a href="../structaide_1_1core_1_1ToolWindowAppearance/">core::ToolWindowAppearance</a> &amp; appearance ={})<br>The place a drop at <code>pos</code> in an area of <code>size</code> goes to, if any. A side laid out side by side in <code>appearance</code> halves its band across instead of along the edge, Primary at the edge.</td>
 </tr>
 <tr>
 <td>QRect</td>
-<td><strong><a href="./#function-droprect">dropRect</a></strong>(QSize size, <a href="../structaide_1_1core_1_1ToolWindowPlace/">core::ToolWindowPlace</a> place)<br>The part of an area of <code>size</code> highlighted while aiming at <code>place</code>.</td>
+<td><strong><a href="./#function-droprect">dropRect</a></strong>(QSize size, <a href="../structaide_1_1core_1_1ToolWindowPlace/">core::ToolWindowPlace</a> place, const <a href="../structaide_1_1core_1_1ToolWindowAppearance/">core::ToolWindowAppearance</a> &amp; appearance ={})<br>The part of an area of <code>size</code> highlighted while aiming at <code>place</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -2094,19 +2094,21 @@
 <h3 id="function-dropplaceat">function dropPlaceAt<a class="headerlink" href="#function-dropplaceat" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dropPlaceAt</span><span class="p">(</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">QSize</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">QPoint</span><span class="w"> </span><span class="n">pos</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">)</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">QPoint</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowAppearance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="w"> </span><span class="o">=</span><span class="p">{}</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">)</span>
 </code></pre></div>
-<p>The place a drop at <code>pos</code> in an area of <code>size</code> goes to, if any. </p>
+<p>The place a drop at <code>pos</code> in an area of <code>size</code> goes to, if any. A side laid out side by side in <code>appearance</code> halves its band across instead of along the edge, Primary at the edge. </p>
 <h3 id="function-droprect">function dropRect<a class="headerlink" href="#function-droprect" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">QRect</span><span class="w"> </span><span class="n">dropRect</span><span class="p">(</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">QSize</span><span class="w"> </span><span class="n">size</span><span class="p">,</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">place</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">)</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="n">place</span><span class="p">,</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowAppearance</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="w"> </span><span class="o">=</span><span class="p">{}</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="p">)</span>
 </code></pre></div>
 <p>The part of an area of <code>size</code> highlighted while aiming at <code>place</code>. </p>
 <hr />
-<p>Updated on 2026-12-16 at 00:29:36 +0000</p>
+<p>Updated on 2026-12-16 at 19:19:28 +0000</p>
 
 
 
