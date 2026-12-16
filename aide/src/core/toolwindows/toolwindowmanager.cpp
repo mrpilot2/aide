@@ -18,7 +18,6 @@ using aide::ToolWindowAnchor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
 using aide::core::ToolWindowArrangement;
-using aide::core::ToolWindowLayouts;
 using aide::core::ToolWindowManager;
 using aide::core::settings::KEYS;
 
