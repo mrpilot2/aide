@@ -13,9 +13,11 @@
 #include <QMenu>
 #include <QMenuBar>
 #include <QPointer>
+#include <QSettings>
 #include <QStringList>
 #include <QTest>
 #include <QTimer>
+#include <QVariant>
 
 #include <aide/aideconstants.hpp>
 #include <aide/application.hpp>
@@ -32,6 +34,47 @@ using Feature  = aide::ApplicationConfig::Feature;
 
 namespace
 {
+    // The stored Tool Window arrangement holds each View Mode. Without it
+    // every Application starts with its Tool Windows Dock Pinned, not in the
+    // View Mode the previous test left; the guard puts it back afterwards.
+    class StoredArrangementGuard
+    {
+    public:
+        StoredArrangementGuard()
+        {
+            const auto settings = openSettings();
+            m_previous          = settings->value(KEY);
+            settings->remove(KEY);
+        }
+
+        ~StoredArrangementGuard()
+        {
+            const auto settings = openSettings();
+            if (m_previous.isValid()) {
+                settings->setValue(KEY, m_previous);
+            } else {
+                settings->remove(KEY);
+            }
+        }
+
+        StoredArrangementGuard(const StoredArrangementGuard&) = delete;
+        StoredArrangementGuard& operator=(const StoredArrangementGuard&) =
+            delete;
+        StoredArrangementGuard(StoredArrangementGuard&&)            = delete;
+        StoredArrangementGuard& operator=(StoredArrangementGuard&&) = delete;
+
+    private:
+        static constexpr const char* KEY{"State/ToolWindows"};
+
+        static std::unique_ptr<QSettings> openSettings()
+        {
+            return std::make_unique<QSettings>("aide_company",
+                                               "aide_test_unversionable");
+        }
+
+        QVariant m_previous;
+    };
+
     // An Application with Tool Windows on and a focusable central widget.
     struct ViewModeApplication
     {
@@ -67,6 +110,9 @@ namespace
             REQUIRE(QTest::qWaitForWindowActive(&mainWindow()));
         }
 
+        // Before app: clears the stored arrangement before it starts and
+        // restores it after it is gone.
+        StoredArrangementGuard storedArrangement;
         int numberOfArgs{1};
         // NOLINTNEXTLINE
         std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
