@@ -1920,6 +1920,39 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-stretchtoolwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function stretchToolWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-togglemaximized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function toggleMaximized
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-setstretchaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setStretchAction
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2057,6 +2090,18 @@
 <tr>
 <td>virtual void</td>
 <td><strong><a href="./#function-setappearance">setAppearance</a></strong>(const <a href="../structaide_1_1core_1_1ToolWindowAppearance/">ToolWindowAppearance</a> &amp; appearance) =0<br>Applies the look of the Tool Window Bars and the layout of the six places, also to the Tool Windows shown right now.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-stretchtoolwindow">stretchToolWindow</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, <a href="../namespaceaide_1_1core/#enum-toolwindowstretch">ToolWindowStretch</a> direction) =0<br>Moves an edge of a shown Tool Window a step towards <code>direction</code>.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-togglemaximized">toggleMaximized</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>Gives a shown Tool Window most of the main window, or, if it has it, its previous size back.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-setstretchaction">setStretchAction</a></strong>(<a href="../namespaceaide_1_1core/#enum-toolwindowstretch">ToolWindowStretch</a> direction, QAction * action) =0<br>The Window menu's Resize command for <code>direction:</code> the options menu's Resize entries show its current shortcut.</td>
 </tr>
 </tbody>
 </table>
@@ -2219,8 +2264,34 @@
 </code></pre></div>
 <p>Applies the look of the Tool Window Bars and the layout of the six places, also to the Tool Windows shown right now. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-setappearance">aide::gui::DockingToolWindowView::setAppearance</a></p>
+<h3 id="function-stretchtoolwindow">function stretchToolWindow<a class="headerlink" href="#function-stretchtoolwindow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">stretchToolWindow</span><span class="p">(</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="n">ToolWindowStretch</span><span class="w"> </span><span class="n">direction</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Moves an edge of a shown Tool Window a step towards <code>direction</code>. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-stretchtoolwindow">aide::gui::DockingToolWindowView::stretchToolWindow</a></p>
+<p>Across its Anchor (Left and Right at a side, Top and Bottom at Bottom) that is the edge facing the central area; along it, the edge to the other Split. Does nothing without such an edge. </p>
+<h3 id="function-togglemaximized">function toggleMaximized<a class="headerlink" href="#function-togglemaximized" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">toggleMaximized</span><span class="p">(</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Gives a shown Tool Window most of the main window, or, if it has it, its previous size back. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-togglemaximized">aide::gui::DockingToolWindowView::toggleMaximized</a></p>
+<p>Maximizing one Tool Window gives a maximized other one its size back. Hiding or moving the maximized Tool Window does, too, and <a href="./#function-toolwindowsize">toolWindowSize()</a> reports its previous size while it is maximized. </p>
+<h3 id="function-setstretchaction">function setStretchAction<a class="headerlink" href="#function-setstretchaction" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setStretchAction</span><span class="p">(</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="n">ToolWindowStretch</span><span class="w"> </span><span class="n">direction</span><span class="p">,</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span><span class="n">QAction</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">action</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>The Window menu's Resize command for <code>direction:</code> the options menu's Resize entries show its current shortcut. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1DockingToolWindowView/#function-setstretchaction">aide::gui::DockingToolWindowView::setStretchAction</a></p>
+<p><code>action</code> may be null. The view doesn't take ownership. </p>
 <hr />
-<p>Updated on 2026-12-16 at 20:32:15 +0000</p>
+<p>Updated on 2026-12-16 at 23:16:19 +0000</p>
 
 
 

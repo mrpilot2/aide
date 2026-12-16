@@ -593,6 +593,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowCommands_1_1StretchCommand/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowLayouts_1_1Layout/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -626,6 +630,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1gui_1_1DockingToolWindowView_1_1Entry/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1gui_1_1DockingToolWindowView_1_1Maximized/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
