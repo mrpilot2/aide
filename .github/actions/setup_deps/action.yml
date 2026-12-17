@@ -52,6 +52,15 @@ runs:
       shell: bash
       run: cmake --version
 
+    # The test presets pass CTEST_PARALLEL_LEVEL through via $penv. Set it to
+    # the core count explicitly: CMake < 3.29 runs serially when it is empty.
+    - name: Run tests in parallel, one per core
+      shell: bash
+      run: |
+        cores="${NUMBER_OF_PROCESSORS:-$(getconf _NPROCESSORS_ONLN 2>/dev/null || sysctl -n hw.ncpu)}"
+        echo "CTEST_PARALLEL_LEVEL=${cores}" >> "$GITHUB_ENV"
+        echo "CTEST_PARALLEL_LEVEL=${cores}"
+
     - name: Install Qt
       uses: jurplel/install-qt-action@v4
       with:
