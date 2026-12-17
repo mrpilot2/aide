@@ -246,68 +246,6 @@
     </message>
 </context>
 <context>
-    <name>aide::gui::AboutAideDialog</name>
-    <message>
-        <source>built on</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>What&apos;s new</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::AppearancePage</name>
-    <message>
-        <source>Theme:</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Font:</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Size:</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Appearance &amp; Behavior</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Tool Windows</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Show tool window bars</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Show tool window names</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the left</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the right</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Widescreen tool window layout</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Remember size for each tool window</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
     <name>aide::core::ToolWindowCommands</name>
     <message>
         <source>Hide Active Tool Window</source>
@@ -402,6 +340,111 @@
     </message>
     <message>
         <source>Stretch to Bottom</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AboutAideDialog</name>
+    <message>
+        <source>built on</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>What&apos;s new</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AppearancePage</name>
+    <message>
+        <source>Theme:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Size:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Appearance &amp; Behavior</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
         <translation></translation>
     </message>
 </context>
@@ -639,6 +682,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationLogItemDelegate</name>
     <message>
         <source>More ▾</source>
@@ -657,56 +707,6 @@
     <name>aide::widgets::NotificationTimestampFormatter</name>
     <message>
         <source>Yesterday %1</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>aide::core::ToolWindowLayoutCommands</name>
-    <message>
-        <source>Default</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New…</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Rename Layout</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Enter a name for the layout.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>A layout with this name already exists.</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>No saved layouts</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation></translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::ToolWindowLayoutNameDialog</name>
-    <message>
-        <source>Layout name:</source>
         <translation></translation>
     </message>
 </context>
