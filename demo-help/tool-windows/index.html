@@ -527,6 +527,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#view-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#move-a-tool-window" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -693,6 +704,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#view-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#move-a-tool-window" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -846,6 +868,7 @@ into the title bar, left of the options button; hover over a button to see
 what it does.</p>
 <p>Below the separator you find:</p>
 <ul>
+<li><strong>View Mode</strong>: changes how the tool window is shown (see below).</li>
 <li><strong>Move To</strong>: moves the tool window to another place (see below).</li>
 <li><strong>Resize</strong>: makes the tool window wider, narrower, higher or lower (see
   below).</li>
@@ -854,6 +877,32 @@ what it does.</p>
 <li><strong>Help</strong>: opens the help page of the tool window. It appears only when the
   tool window has one.</li>
 </ul>
+<h2 id="view-modes">View modes</h2>
+<p>A tool window's view mode decides how it appears. Choose one in the <strong>View
+Mode</strong> submenu of its options menu, or in <strong>Window</strong>, <strong>Active Tool Window</strong>,
+<strong>View Mode</strong> for the tool window you are working in. The current view mode
+is checked.</p>
+<ul>
+<li><strong>Dock Pinned</strong>: the tool window sits in its half of the edge and stays
+  open while you work elsewhere. This is how tool windows start.</li>
+<li><strong>Dock Unpinned</strong>: the tool window slides out over the main area when you
+  open it and hides itself as soon as you click or work somewhere else. Its
+  button stays on the bar, so you open it again from there.</li>
+<li><strong>Float</strong>: the tool window is a separate window that stays above the main
+  window. Move it wherever you like, for example next to the main window.</li>
+<li><strong>Window</strong>: the tool window is an ordinary window of its own. Put it on
+  another monitor, or behind the main window, like any other window.</li>
+</ul>
+<p>In every view mode the tool window keeps its place, so its button stays on
+the bar of its edge, and a half still shows one tool window at a time:
+opening another tool window of the same half hides it, even when it floats.
+Its action and its button open, focus and hide it as described above.
+Hiding a floating tool window or closing its window hides the tool window;
+the next time you open it, it appears where it was. The view mode is kept
+after a restart.</p>
+<p><strong>Resize</strong> and <strong>Maximize Tool Window</strong> act on a tool window in <strong>Dock
+Pinned</strong> mode. Resize a floating tool window like any other window, by
+dragging its border.</p>
 <h2 id="move-a-tool-window">Move a tool window</h2>
 <p>You can move a tool window in two ways.</p>
 <p><strong>With the options menu:</strong> choose <strong>Move To</strong> and then one of the other five
@@ -918,6 +967,8 @@ working in, or the one you worked in last.</p>
   window after you worked in the main area.</li>
 <li><strong>Maximize Tool Window</strong>: gives the active tool window most of the main
   window, or its previous size back (see above).</li>
+<li><strong>View Mode</strong>: changes the view mode of the active tool window, like
+  <strong>View Mode</strong> in its options menu.</li>
 <li><strong>Move To</strong>: moves the active tool window to one of the six places, like
   <strong>Move To</strong> in its options menu.</li>
 <li><strong>Resize</strong>: resizes the active tool window, like <strong>Resize</strong> in its options
@@ -932,7 +983,7 @@ and move the keyboard focus into it.</p>
 <strong>Main Menu</strong>, <strong>Window</strong>. Many of them have a shortcut; the Keymap shows
 which one, and you can assign your own there.</p>
 <h2 id="your-arrangement-is-kept">Your arrangement is kept</h2>
-<p>The application saves where each tool window is, whether it is open,
+<p>The application saves where each tool window is, whether it is open, its view mode,
 whether you removed it from its bar and how wide or high it is, including a
 size you gave it with <strong>Resize</strong>, as you change it. A maximized tool window
 keeps the size it had before you maximized it. The next start restores this
