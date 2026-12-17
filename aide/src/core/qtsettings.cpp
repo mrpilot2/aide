@@ -14,7 +14,12 @@ QtSettings::QtSettings(const bool versionable)
     if (versionable) {
         m_settings = std::make_unique<QSettings>();
     } else {
+        // The format argument makes this store follow
+        // QSettings::setDefaultFormat() as the versionable one does; the
+        // (organization, application) constructor would always use
+        // NativeFormat.
         m_settings = std::make_unique<QSettings>(
+            QSettings::defaultFormat(), QSettings::UserScope,
             QApplication::organizationName(),
             QApplication::applicationName() + "_unversionable");
     }
