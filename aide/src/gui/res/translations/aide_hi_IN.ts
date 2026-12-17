@@ -246,68 +246,6 @@
     </message>
 </context>
 <context>
-    <name>aide::gui::AboutAideDialog</name>
-    <message>
-        <source>built on</source>
-        <translation>निर्मित तिथि</translation>
-    </message>
-    <message>
-        <source>What&apos;s new</source>
-        <translation>नया क्या है</translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::AppearancePage</name>
-    <message>
-        <source>Theme:</source>
-        <translation>थीम:</translation>
-    </message>
-    <message>
-        <source>Font:</source>
-        <translation>फ़ॉन्ट:</translation>
-    </message>
-    <message>
-        <source>Size:</source>
-        <translation>आकार:</translation>
-    </message>
-    <message>
-        <source>Appearance &amp; Behavior</source>
-        <translation>रूप और व्यवहार</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>रूप</translation>
-    </message>
-    <message>
-        <source>Tool Windows</source>
-        <translation>टूल विंडो</translation>
-    </message>
-    <message>
-        <source>Show tool window bars</source>
-        <translation>टूल विंडो बार दिखाएँ</translation>
-    </message>
-    <message>
-        <source>Show tool window names</source>
-        <translation>टूल विंडो के नाम दिखाएँ</translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the left</source>
-        <translation>बाईं ओर साथ-साथ लेआउट</translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the right</source>
-        <translation>दाईं ओर साथ-साथ लेआउट</translation>
-    </message>
-    <message>
-        <source>Widescreen tool window layout</source>
-        <translation>वाइडस्क्रीन टूल विंडो लेआउट</translation>
-    </message>
-    <message>
-        <source>Remember size for each tool window</source>
-        <translation>हर टूल विंडो का आकार याद रखें</translation>
-    </message>
-</context>
-<context>
     <name>aide::core::ToolWindowCommands</name>
     <message>
         <source>Hide Active Tool Window</source>
@@ -403,6 +341,111 @@
     <message>
         <source>Stretch to Bottom</source>
         <translation>नीचे की ओर फैलाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>डिफ़ॉल्ट</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>कस्टम</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>वर्तमान लेआउट को नए के रूप में सहेजें…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>वर्तमान लेआउट को नए के रूप में सहेजें</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>लेआउट का नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>लेआउट के लिए एक नाम दर्ज करें।</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>इस नाम का लेआउट पहले से मौजूद है।</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>कोई सहेजा गया लेआउट नहीं</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>नाम बदलें</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>हटाएँ</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AboutAideDialog</name>
+    <message>
+        <source>built on</source>
+        <translation>निर्मित तिथि</translation>
+    </message>
+    <message>
+        <source>What&apos;s new</source>
+        <translation>नया क्या है</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AppearancePage</name>
+    <message>
+        <source>Theme:</source>
+        <translation>थीम:</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>फ़ॉन्ट:</translation>
+    </message>
+    <message>
+        <source>Size:</source>
+        <translation>आकार:</translation>
+    </message>
+    <message>
+        <source>Appearance &amp; Behavior</source>
+        <translation>रूप और व्यवहार</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>रूप</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>टूल विंडो</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>टूल विंडो बार दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>टूल विंडो के नाम दिखाएँ</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>बाईं ओर साथ-साथ लेआउट</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>दाईं ओर साथ-साथ लेआउट</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>वाइडस्क्रीन टूल विंडो लेआउट</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>हर टूल विंडो का आकार याद रखें</translation>
     </message>
 </context>
 <context>
@@ -639,6 +682,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>लेआउट का नाम:</translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationBalloon</name>
     <message>
         <source>Close</source>
@@ -665,56 +715,6 @@
     <message>
         <source>Yesterday %1</source>
         <translation>कल %1</translation>
-    </message>
-</context>
-<context>
-    <name>aide::core::ToolWindowLayoutCommands</name>
-    <message>
-        <source>Default</source>
-        <translation>डिफ़ॉल्ट</translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <translation>कस्टम</translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New…</source>
-        <translation>वर्तमान लेआउट को नए के रूप में सहेजें…</translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New</source>
-        <translation>वर्तमान लेआउट को नए के रूप में सहेजें</translation>
-    </message>
-    <message>
-        <source>Rename Layout</source>
-        <translation>लेआउट का नाम बदलें</translation>
-    </message>
-    <message>
-        <source>Enter a name for the layout.</source>
-        <translation>लेआउट के लिए एक नाम दर्ज करें।</translation>
-    </message>
-    <message>
-        <source>A layout with this name already exists.</source>
-        <translation>इस नाम का लेआउट पहले से मौजूद है।</translation>
-    </message>
-    <message>
-        <source>No saved layouts</source>
-        <translation>कोई सहेजा गया लेआउट नहीं</translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation>नाम बदलें</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>हटाएँ</translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::ToolWindowLayoutNameDialog</name>
-    <message>
-        <source>Layout name:</source>
-        <translation>लेआउट का नाम:</translation>
     </message>
 </context>
 </TS>

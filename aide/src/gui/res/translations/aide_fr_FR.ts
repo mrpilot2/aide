@@ -246,68 +246,6 @@
     </message>
 </context>
 <context>
-    <name>aide::gui::AboutAideDialog</name>
-    <message>
-        <source>built on</source>
-        <translation>compilé le</translation>
-    </message>
-    <message>
-        <source>What&apos;s new</source>
-        <translation>Nouveautés</translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::AppearancePage</name>
-    <message>
-        <source>Theme:</source>
-        <translation>Thème :</translation>
-    </message>
-    <message>
-        <source>Font:</source>
-        <translation>Police :</translation>
-    </message>
-    <message>
-        <source>Size:</source>
-        <translation>Taille :</translation>
-    </message>
-    <message>
-        <source>Appearance &amp; Behavior</source>
-        <translation>Apparence et comportement</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>Apparence</translation>
-    </message>
-    <message>
-        <source>Tool Windows</source>
-        <translation>Fenêtres d&apos;outils</translation>
-    </message>
-    <message>
-        <source>Show tool window bars</source>
-        <translation>Afficher les barres des fenêtres d&apos;outils</translation>
-    </message>
-    <message>
-        <source>Show tool window names</source>
-        <translation>Afficher les noms des fenêtres d&apos;outils</translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the left</source>
-        <translation>Disposition côte à côte à gauche</translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the right</source>
-        <translation>Disposition côte à côte à droite</translation>
-    </message>
-    <message>
-        <source>Widescreen tool window layout</source>
-        <translation>Disposition grand écran des fenêtres d&apos;outils</translation>
-    </message>
-    <message>
-        <source>Remember size for each tool window</source>
-        <translation>Mémoriser la taille de chaque fenêtre d&apos;outils</translation>
-    </message>
-</context>
-<context>
     <name>aide::core::ToolWindowCommands</name>
     <message>
         <source>Hide Active Tool Window</source>
@@ -403,6 +341,111 @@
     <message>
         <source>Stretch to Bottom</source>
         <translation>Étirer vers le bas</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>Par défaut</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>Personnalisées</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>Enregistrer la disposition actuelle comme nouvelle…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>Enregistrer la disposition actuelle comme nouvelle</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>Renommer la disposition</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>Saisissez un nom pour la disposition.</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>Une disposition portant ce nom existe déjà.</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>Aucune disposition enregistrée</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>Renommer</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Supprimer</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AboutAideDialog</name>
+    <message>
+        <source>built on</source>
+        <translation>compilé le</translation>
+    </message>
+    <message>
+        <source>What&apos;s new</source>
+        <translation>Nouveautés</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AppearancePage</name>
+    <message>
+        <source>Theme:</source>
+        <translation>Thème :</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>Police :</translation>
+    </message>
+    <message>
+        <source>Size:</source>
+        <translation>Taille :</translation>
+    </message>
+    <message>
+        <source>Appearance &amp; Behavior</source>
+        <translation>Apparence et comportement</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Apparence</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>Fenêtres d&apos;outils</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>Afficher les barres des fenêtres d&apos;outils</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>Afficher les noms des fenêtres d&apos;outils</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>Disposition côte à côte à gauche</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>Disposition côte à côte à droite</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>Disposition grand écran des fenêtres d&apos;outils</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>Mémoriser la taille de chaque fenêtre d&apos;outils</translation>
     </message>
 </context>
 <context>
@@ -510,7 +553,7 @@
     </message>
     <message>
         <source>Scroll to each new record as it arrives</source>
-        <translation>Faire défiler jusqu'à chaque nouvel enregistrement à son arrivée</translation>
+        <translation>Faire défiler jusqu&apos;à chaque nouvel enregistrement à son arrivée</translation>
     </message>
 </context>
 <context>
@@ -639,6 +682,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>Nom de la disposition :</translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationBalloon</name>
     <message>
         <source>Close</source>
@@ -665,56 +715,6 @@
     <message>
         <source>Yesterday %1</source>
         <translation>Hier %1</translation>
-    </message>
-</context>
-<context>
-    <name>aide::core::ToolWindowLayoutCommands</name>
-    <message>
-        <source>Default</source>
-        <translation>Par défaut</translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <translation>Personnalisées</translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New…</source>
-        <translation>Enregistrer la disposition actuelle comme nouvelle…</translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New</source>
-        <translation>Enregistrer la disposition actuelle comme nouvelle</translation>
-    </message>
-    <message>
-        <source>Rename Layout</source>
-        <translation>Renommer la disposition</translation>
-    </message>
-    <message>
-        <source>Enter a name for the layout.</source>
-        <translation>Saisissez un nom pour la disposition.</translation>
-    </message>
-    <message>
-        <source>A layout with this name already exists.</source>
-        <translation>Une disposition portant ce nom existe déjà.</translation>
-    </message>
-    <message>
-        <source>No saved layouts</source>
-        <translation>Aucune disposition enregistrée</translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation>Renommer</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>Supprimer</translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::ToolWindowLayoutNameDialog</name>
-    <message>
-        <source>Layout name:</source>
-        <translation>Nom de la disposition :</translation>
     </message>
 </context>
 </TS>

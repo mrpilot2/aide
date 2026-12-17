@@ -246,68 +246,6 @@
     </message>
 </context>
 <context>
-    <name>aide::gui::AboutAideDialog</name>
-    <message>
-        <source>built on</source>
-        <translation>构建于</translation>
-    </message>
-    <message>
-        <source>What&apos;s new</source>
-        <translation>新特性</translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::AppearancePage</name>
-    <message>
-        <source>Theme:</source>
-        <translation>主题:</translation>
-    </message>
-    <message>
-        <source>Font:</source>
-        <translation>字体:</translation>
-    </message>
-    <message>
-        <source>Size:</source>
-        <translation>大小:</translation>
-    </message>
-    <message>
-        <source>Appearance &amp; Behavior</source>
-        <translation>外观和行为</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>外观</translation>
-    </message>
-    <message>
-        <source>Tool Windows</source>
-        <translation>工具窗口</translation>
-    </message>
-    <message>
-        <source>Show tool window bars</source>
-        <translation>显示工具窗口栏</translation>
-    </message>
-    <message>
-        <source>Show tool window names</source>
-        <translation>显示工具窗口名称</translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the left</source>
-        <translation>左侧并排布局</translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the right</source>
-        <translation>右侧并排布局</translation>
-    </message>
-    <message>
-        <source>Widescreen tool window layout</source>
-        <translation>宽屏工具窗口布局</translation>
-    </message>
-    <message>
-        <source>Remember size for each tool window</source>
-        <translation>记住每个工具窗口的大小</translation>
-    </message>
-</context>
-<context>
     <name>aide::core::ToolWindowCommands</name>
     <message>
         <source>Hide Active Tool Window</source>
@@ -403,6 +341,111 @@
     <message>
         <source>Stretch to Bottom</source>
         <translation>向下拉伸</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>将当前布局另存为新布局…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>将当前布局另存为新布局</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>重命名布局</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>请输入布局名称。</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>已存在同名布局。</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>没有已保存的布局</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>重命名</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AboutAideDialog</name>
+    <message>
+        <source>built on</source>
+        <translation>构建于</translation>
+    </message>
+    <message>
+        <source>What&apos;s new</source>
+        <translation>新特性</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AppearancePage</name>
+    <message>
+        <source>Theme:</source>
+        <translation>主题:</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>字体:</translation>
+    </message>
+    <message>
+        <source>Size:</source>
+        <translation>大小:</translation>
+    </message>
+    <message>
+        <source>Appearance &amp; Behavior</source>
+        <translation>外观和行为</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>外观</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>工具窗口</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>显示工具窗口栏</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>显示工具窗口名称</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>左侧并排布局</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>右侧并排布局</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>宽屏工具窗口布局</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>记住每个工具窗口的大小</translation>
     </message>
 </context>
 <context>
@@ -639,6 +682,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>布局名称：</translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationBalloon</name>
     <message>
         <source>Close</source>
@@ -665,56 +715,6 @@
     <message>
         <source>Yesterday %1</source>
         <translation>昨天 %1</translation>
-    </message>
-</context>
-<context>
-    <name>aide::core::ToolWindowLayoutCommands</name>
-    <message>
-        <source>Default</source>
-        <translation>默认</translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <translation>自定义</translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New…</source>
-        <translation>将当前布局另存为新布局…</translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New</source>
-        <translation>将当前布局另存为新布局</translation>
-    </message>
-    <message>
-        <source>Rename Layout</source>
-        <translation>重命名布局</translation>
-    </message>
-    <message>
-        <source>Enter a name for the layout.</source>
-        <translation>请输入布局名称。</translation>
-    </message>
-    <message>
-        <source>A layout with this name already exists.</source>
-        <translation>已存在同名布局。</translation>
-    </message>
-    <message>
-        <source>No saved layouts</source>
-        <translation>没有已保存的布局</translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation>重命名</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>删除</translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::ToolWindowLayoutNameDialog</name>
-    <message>
-        <source>Layout name:</source>
-        <translation>布局名称：</translation>
     </message>
 </context>
 </TS>

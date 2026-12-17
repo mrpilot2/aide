@@ -285,68 +285,6 @@
     </message>
 </context>
 <context>
-    <name>aide::gui::AboutAideDialog</name>
-    <message>
-        <source>built on</source>
-        <translation>gebaut am</translation>
-    </message>
-    <message>
-        <source>What&apos;s new</source>
-        <translation>Was ist neu</translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::AppearancePage</name>
-    <message>
-        <source>Theme:</source>
-        <translation>Design:</translation>
-    </message>
-    <message>
-        <source>Font:</source>
-        <translation>Schriftart:</translation>
-    </message>
-    <message>
-        <source>Size:</source>
-        <translation>Größe:</translation>
-    </message>
-    <message>
-        <source>Appearance &amp; Behavior</source>
-        <translation>Erscheinungsbild &amp; Verhalten</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <translation>Erscheinungsbild</translation>
-    </message>
-    <message>
-        <source>Tool Windows</source>
-        <translation>Werkzeugfenster</translation>
-    </message>
-    <message>
-        <source>Show tool window bars</source>
-        <translation>Werkzeugfensterleisten anzeigen</translation>
-    </message>
-    <message>
-        <source>Show tool window names</source>
-        <translation>Namen der Werkzeugfenster anzeigen</translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the left</source>
-        <translation>Links nebeneinander anordnen</translation>
-    </message>
-    <message>
-        <source>Side-by-side layout on the right</source>
-        <translation>Rechts nebeneinander anordnen</translation>
-    </message>
-    <message>
-        <source>Widescreen tool window layout</source>
-        <translation>Breitbild-Anordnung der Werkzeugfenster</translation>
-    </message>
-    <message>
-        <source>Remember size for each tool window</source>
-        <translation>Größe für jedes Werkzeugfenster merken</translation>
-    </message>
-</context>
-<context>
     <name>aide::core::ToolWindowCommands</name>
     <message>
         <source>Hide Active Tool Window</source>
@@ -442,6 +380,111 @@
     <message>
         <source>Stretch to Bottom</source>
         <translation>Nach unten strecken</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::ToolWindowLayoutCommands</name>
+    <message>
+        <source>Default</source>
+        <translation>افتراضي</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <translation>مخصص</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New…</source>
+        <translation>حفظ التخطيط الحالي كتخطيط جديد…</translation>
+    </message>
+    <message>
+        <source>Save Current Layout as New</source>
+        <translation>حفظ التخطيط الحالي كتخطيط جديد</translation>
+    </message>
+    <message>
+        <source>Rename Layout</source>
+        <translation>إعادة تسمية التخطيط</translation>
+    </message>
+    <message>
+        <source>Enter a name for the layout.</source>
+        <translation>أدخل اسمًا للتخطيط.</translation>
+    </message>
+    <message>
+        <source>A layout with this name already exists.</source>
+        <translation>يوجد تخطيط بهذا الاسم بالفعل.</translation>
+    </message>
+    <message>
+        <source>No saved layouts</source>
+        <translation>لا توجد تخطيطات محفوظة</translation>
+    </message>
+    <message>
+        <source>Rename</source>
+        <translation>إعادة تسمية</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>حذف</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AboutAideDialog</name>
+    <message>
+        <source>built on</source>
+        <translation>gebaut am</translation>
+    </message>
+    <message>
+        <source>What&apos;s new</source>
+        <translation>Was ist neu</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::AppearancePage</name>
+    <message>
+        <source>Theme:</source>
+        <translation>Design:</translation>
+    </message>
+    <message>
+        <source>Font:</source>
+        <translation>Schriftart:</translation>
+    </message>
+    <message>
+        <source>Size:</source>
+        <translation>Größe:</translation>
+    </message>
+    <message>
+        <source>Appearance &amp; Behavior</source>
+        <translation>Erscheinungsbild &amp; Verhalten</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <translation>Erscheinungsbild</translation>
+    </message>
+    <message>
+        <source>Tool Windows</source>
+        <translation>Werkzeugfenster</translation>
+    </message>
+    <message>
+        <source>Show tool window bars</source>
+        <translation>Werkzeugfensterleisten anzeigen</translation>
+    </message>
+    <message>
+        <source>Show tool window names</source>
+        <translation>Namen der Werkzeugfenster anzeigen</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the left</source>
+        <translation>Links nebeneinander anordnen</translation>
+    </message>
+    <message>
+        <source>Side-by-side layout on the right</source>
+        <translation>Rechts nebeneinander anordnen</translation>
+    </message>
+    <message>
+        <source>Widescreen tool window layout</source>
+        <translation>Breitbild-Anordnung der Werkzeugfenster</translation>
+    </message>
+    <message>
+        <source>Remember size for each tool window</source>
+        <translation>Größe für jedes Werkzeugfenster merken</translation>
     </message>
 </context>
 <context>
@@ -678,6 +721,13 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::ToolWindowLayoutNameDialog</name>
+    <message>
+        <source>Layout name:</source>
+        <translation>اسم التخطيط:</translation>
+    </message>
+</context>
+<context>
     <name>aide::widgets::NotificationBalloon</name>
     <message>
         <source>Close</source>
@@ -704,56 +754,6 @@
     <message>
         <source>Yesterday %1</source>
         <translation>Gestern %1</translation>
-    </message>
-</context>
-<context>
-    <name>aide::core::ToolWindowLayoutCommands</name>
-    <message>
-        <source>Default</source>
-        <translation>افتراضي</translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <translation>مخصص</translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New…</source>
-        <translation>حفظ التخطيط الحالي كتخطيط جديد…</translation>
-    </message>
-    <message>
-        <source>Save Current Layout as New</source>
-        <translation>حفظ التخطيط الحالي كتخطيط جديد</translation>
-    </message>
-    <message>
-        <source>Rename Layout</source>
-        <translation>إعادة تسمية التخطيط</translation>
-    </message>
-    <message>
-        <source>Enter a name for the layout.</source>
-        <translation>أدخل اسمًا للتخطيط.</translation>
-    </message>
-    <message>
-        <source>A layout with this name already exists.</source>
-        <translation>يوجد تخطيط بهذا الاسم بالفعل.</translation>
-    </message>
-    <message>
-        <source>No saved layouts</source>
-        <translation>لا توجد تخطيطات محفوظة</translation>
-    </message>
-    <message>
-        <source>Rename</source>
-        <translation>إعادة تسمية</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <translation>حذف</translation>
-    </message>
-</context>
-<context>
-    <name>aide::gui::ToolWindowLayoutNameDialog</name>
-    <message>
-        <source>Layout name:</source>
-        <translation>اسم التخطيط:</translation>
     </message>
 </context>
 </TS>
