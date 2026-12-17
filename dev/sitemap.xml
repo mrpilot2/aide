@@ -505,6 +505,10 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/namespaceaide_1_1core_1_1toolwindowlabels/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/namespaceaide_1_1gui/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
@@ -601,6 +605,10 @@
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowLayoutCommands_1_1LayoutEntry/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ToolWindowLayouts_1_1Layout/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
@@ -626,6 +634,18 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1settings_1_1Keys_1_1Ui/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1toolwindowlabels_1_1PlaceLabel/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1toolwindowlabels_1_1StretchLabel/</loc>
+         <lastmod>2026-12-17</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1toolwindowlabels_1_1ViewModeLabel/</loc>
          <lastmod>2026-12-17</lastmod>
     </url>
     <url>
