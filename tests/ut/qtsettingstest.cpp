@@ -99,6 +99,7 @@ TEST_CASE("Un-Versionable Qt Settings")
         REQUIRE(settings.value(group, "Position") == geom);
 
         const QSettings qsettings(
+            QSettings::defaultFormat(), QSettings::UserScope,
             QApplication::organizationName(),
             QApplication::applicationName() + "_unversionable");
 
