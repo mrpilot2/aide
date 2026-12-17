@@ -28,9 +28,10 @@ namespace
         {
             constexpr std::array keys{"Geometry/MainWindow", "State/MainWindow",
                                       "State/ToolWindows"};
-            QSettings settings{"aide_company", "aide_test_unversionable"};
+            const auto settings = aide::test::SettingsSandbox::openSettings(
+                "aide_company", "aide_test_unversionable");
             for (const auto* key : keys) {
-                settings.remove(key);
+                settings->remove(key);
             }
         }
     };

@@ -7,6 +7,8 @@
 #include <QString>
 #include <QVariant>
 
+#include "settingssandbox.hpp"
+
 namespace aide::test
 {
     /// The organization and application name the [Application] tests use.
@@ -44,7 +46,7 @@ namespace aide::test
         /// as aIDE stores them through QSettings.
         static std::unique_ptr<QSettings> openSettings(bool versionable)
         {
-            return std::make_unique<QSettings>(
+            return SettingsSandbox::openSettings(
                 TEST_ORGANIZATION,
                 versionable ? QString(TEST_APPLICATION)
                             : QString(TEST_APPLICATION) + "_unversionable");
