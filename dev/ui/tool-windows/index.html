@@ -1312,6 +1312,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#view-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2046,6 +2057,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#view-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        View Modes
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2435,6 +2457,36 @@
 </ul>
 <h3 id="moving-from-code">Moving from code<a class="headerlink" href="#moving-from-code" title="Permanent link">&para;</a></h3>
 <p><code>moveTo(id, anchor, split)</code> moves a Tool Window like a drop or Move To does, except that it doesn't move the keyboard focus. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits <code>toolWindowMoved(aide::HierarchicalId)</code>, whether the user or your code moved it.</p>
+<h3 id="view-modes">View Modes<a class="headerlink" href="#view-modes" title="Permanent link">&para;</a></h3>
+<p>A Tool Window's <strong>View Mode</strong> (<code>aide::ToolWindowViewMode</code> in <code>&lt;aide/toolwindowdescriptor.hpp&gt;</code>) decides how it is presented. Users pick it in the options menu's View Mode submenu or in Window ▸ Active Tool Window ▸ View Mode; code calls <code>setViewMode(id, mode)</code> and reads <code>viewMode(id)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Presentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DockPinned</code></td>
+<td>docked at its place, the default</td>
+</tr>
+<tr>
+<td><code>DockUnpinned</code></td>
+<td>slides over the central area from its edge and hides itself when the keyboard focus leaves it; its bar button stays and toggles it</td>
+</tr>
+<tr>
+<td><code>Float</code></td>
+<td>a separate window that stays above the main window</td>
+</tr>
+<tr>
+<td><code>Window</code></td>
+<td>an ordinary top-level window, which can go behind the main window</td>
+</tr>
+</tbody>
+</table>
+<p>A Tool Window keeps its Anchor and Split in every mode, so its bar button, Move To and the one-visible-per-Split rule work as for a docked one: showing another Tool Window of the same Split hides a floating one. Changing the mode of a visible Tool Window presents it the new way at once and keeps its focus; a hidden one gets the new mode the next time it is shown. The manager emits <code>toolWindowViewModeChanged(aide::HierarchicalId)</code>. The mode is saved with the arrangement and remembered across unregistering.</p>
+<p>Floating windows (<code>Float</code>, <code>Window</code>) can't be docked by dragging them; closing one hides the Tool Window. They carry the main window's shortcuts, including Context Help and the activate actions. Resize and Maximize Tool Window act on <code>DockPinned</code> Tool Windows only; switching the View Mode of a maximized one restores its size first.</p>
 <hr />
 <h2 id="tool-window-bars">Tool Window Bars<a class="headerlink" href="#tool-window-bars" title="Permanent link">&para;</a></h2>
 <p>aIDE puts a <strong>Tool Window Bar</strong> along the left, right and bottom edge of the main window, around the docking area. Each bar has a button for every Tool Window on its Anchor: the Primary Split's buttons first (top, or left on the bottom bar), then a separator, then the Secondary Split's. The separator shows only when both Splits have buttons, and a bar only when it has any. Buttons follow registration order within a Split, and appear and disappear as you register and unregister Tool Windows.</p>
@@ -2521,6 +2573,12 @@
 <td>gives the Active Tool Window most of the main window; again, or hiding it, restores its previous size</td>
 </tr>
 <tr>
+<td>Active Tool Window ▸ View Mode ▸ Dock Pinned … Window</td>
+<td><code>CONSTANTS().ACTIVE_TOOL_WINDOW_VIEW_MODE_DOCK_PINNED</code>, <code>_DOCK_UNPINNED</code>, <code>_FLOAT</code>, <code>_WINDOW</code></td>
+<td>none</td>
+<td><code>setViewMode()</code> for the Active Tool Window; its current mode is checked</td>
+</tr>
+<tr>
 <td>Active Tool Window ▸ Move To ▸ Left Top … Bottom Right</td>
 <td><code>CONSTANTS().ACTIVE_TOOL_WINDOW_MOVE_TO_LEFT_TOP</code> … <code>_BOTTOM_RIGHT</code></td>
 <td>none</td>
@@ -2567,12 +2625,16 @@
 <td>its current place</td>
 </tr>
 <tr>
+<td><code>viewMode(id)</code></td>
+<td>its View Mode</td>
+</tr>
+<tr>
 <td><code>isRemovedFromBar(id)</code></td>
 <td>whether the user removed it from its Tool Window Bar</td>
 </tr>
 </tbody>
 </table>
-<p>The manager emits <code>toolWindowShown(aide::HierarchicalId)</code>, <code>toolWindowHidden(aide::HierarchicalId)</code>, <code>activeToolWindowChanged()</code> and <code>toolWindowMoved(aide::HierarchicalId)</code> for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:</p>
+<p>The manager emits <code>toolWindowShown(aide::HierarchicalId)</code>, <code>toolWindowHidden(aide::HierarchicalId)</code>, <code>activeToolWindowChanged()</code>, <code>toolWindowMoved(aide::HierarchicalId)</code> and <code>toolWindowViewModeChanged(aide::HierarchicalId)</code> for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">(),</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">                 </span><span class="n">SIGNAL</span><span class="p">(</span><span class="n">toolWindowShown</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">)),</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">                 </span><span class="n">myReceiver</span><span class="p">,</span><span class="w"> </span><span class="n">SLOT</span><span class="p">(</span><span class="n">onToolWindowShown</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">)));</span>

@@ -1767,6 +1767,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#enum-toolwindowviewmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        enum ToolWindowViewMode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#using-actionregistryinterfaceptr" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2158,6 +2169,10 @@
 <td><strong><a href="./#enum-toolwindowsplit">ToolWindowSplit</a></strong> { Primary, Secondary}<br>The half of an Anchor a Tool Window lives in.</td>
 </tr>
 <tr>
+<td>enum class</td>
+<td><strong><a href="./#enum-toolwindowviewmode">ToolWindowViewMode</a></strong> { DockPinned, DockUnpinned, Float, Window}<br>How a Tool Window is presented relative to the central area.</td>
+</tr>
+<tr>
 <td>using std::shared_ptr&lt; <a href="../classaide_1_1ActionRegistryInterface/">ActionRegistryInterface</a> &gt;</td>
 <td><strong><a href="./#using-actionregistryinterfaceptr">ActionRegistryInterfacePtr</a></strong></td>
 </tr>
@@ -2435,6 +2450,40 @@
 </table>
 <p>The half of an Anchor a Tool Window lives in. </p>
 <p>Primary is the top half of the Left and Right Anchors and the left half of the Bottom Anchor; Secondary is the other half. </p>
+<h3 id="enum-toolwindowviewmode">enum ToolWindowViewMode<a class="headerlink" href="#enum-toolwindowviewmode" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Enumerator</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DockPinned</td>
+<td></td>
+<td>Docked at its place; stays open while the user works elsewhere.</td>
+</tr>
+<tr>
+<td>DockUnpinned</td>
+<td></td>
+<td>Slides over the central area from its Anchor's edge and hides itself when the keyboard focus leaves it.</td>
+</tr>
+<tr>
+<td>Float</td>
+<td></td>
+<td>A separate window that stays above the main window.</td>
+</tr>
+<tr>
+<td>Window</td>
+<td></td>
+<td>An ordinary top-level window.</td>
+</tr>
+</tbody>
+</table>
+<p>How a Tool Window is presented relative to the central area. </p>
+<p>In every View Mode the Tool Window keeps its Anchor and Split: its Tool Window Bar button stays there, and it counts as the visible Tool Window of its place. </p>
 <h3 id="using-actionregistryinterfaceptr">using ActionRegistryInterfacePtr<a class="headerlink" href="#using-actionregistryinterfaceptr" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ActionRegistryInterfacePtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">ActionRegistryInterface</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
@@ -2492,7 +2541,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">const</span><span class="w"> </span><span class="n">PlatformIconBaseline</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">platformIconBaseline</span><span class="p">()</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-16 at 23:16:18 +0000</p>
+<p>Updated on 2026-12-17 at 16:38:35 +0000</p>
 
 
 
