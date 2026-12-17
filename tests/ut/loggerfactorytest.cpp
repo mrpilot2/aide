@@ -1,4 +1,3 @@
-#include <cstdio>
 #include <filesystem>
 #include <fstream>
 #include <optional>
@@ -15,6 +14,7 @@
 #include <QTemporaryDir>
 
 #include <aide/logger/loggerfactory.hpp>
+#include <system_error>
 
 #include "outputcaptureguards.hpp"
 #include "standardpathstestguards.hpp"
@@ -125,9 +125,13 @@ TEST_CASE(
     // rotating sink writes relative to the current working directory - see
     // "Logger constructor variants" in loggertest.cpp for the same
     // technique applied to Logger's default constructor directly.
+    const std::filesystem::path workingDir{
+        std::filesystem::path{TEST_LOG_FILE_LOCATION} /
+        "logger_factory_fallback"};
+    std::filesystem::create_directories(workingDir);
     const std::filesystem::path previousWorkingDir{
         std::filesystem::current_path()};
-    std::filesystem::current_path(TEST_LOG_FILE_LOCATION);
+    std::filesystem::current_path(workingDir);
 
     aide::LoggerPtr logger;
     const auto diagnostics = captureCerr([&logger] {
@@ -141,8 +145,6 @@ TEST_CASE(
     REQUIRE_NOTHROW(logger->flush());
 
     std::filesystem::current_path(previousWorkingDir);
-    [[maybe_unused]] auto res =
-        std::remove((std::filesystem::path{TEST_LOG_FILE_LOCATION} / "aide.log")
-                        .string()
-                        .c_str());
+    std::error_code ignored;
+    std::filesystem::remove_all(workingDir, ignored);
 }

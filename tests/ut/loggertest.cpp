@@ -7,6 +7,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
 
+#include <system_error>
+
 #include "application.hpp"
 #include "logger.hpp"
 #include "outputcaptureguards.hpp"
@@ -120,7 +122,7 @@ TEST_CASE("Test log macros", "[Logger]")
 {
     LoggerMacros::dropAllLoggers();
     const std::string logFileNameStr =
-        TEST_LOG_FILE_LOCATION + std::string("/aide_test.log");
+        TEST_LOG_FILE_LOCATION + std::string("/aide_macros_test.log");
     const char* logFileName{logFileNameStr.c_str()};
 
     [[maybe_unused]] auto res = std::remove(logFileName);
@@ -417,10 +419,15 @@ TEST_CASE("Logger constructor variants", "[Logger]")
 {
     // The default and LoggerName constructors hardcode FileName("aide.log"),
     // which the rotating sink writes relative to the current working directory.
-    // Run from the build dir so the stray file never lands in the repo root.
+    // Run from a directory of its own in the build dir so the stray file never
+    // lands in the repo root and no test running in parallel shares it.
+    const std::filesystem::path workingDir{
+        std::filesystem::path{TEST_LOG_FILE_LOCATION} /
+        "logger_constructor_variants"};
+    std::filesystem::create_directories(workingDir);
     const std::filesystem::path previousWorkingDir{
         std::filesystem::current_path()};
-    std::filesystem::current_path(TEST_LOG_FILE_LOCATION);
+    std::filesystem::current_path(workingDir);
 
     SECTION("default constructor constructs without crash")
     {
@@ -439,10 +446,8 @@ TEST_CASE("Logger constructor variants", "[Logger]")
     }
 
     std::filesystem::current_path(previousWorkingDir);
-    [[maybe_unused]] auto res =
-        std::remove((std::filesystem::path{TEST_LOG_FILE_LOCATION} / "aide.log")
-                        .string()
-                        .c_str());
+    std::error_code ignored;
+    std::filesystem::remove_all(workingDir, ignored);
 }
 
 #if SPDLOG_ACTIVE_LEVEL <= SPDLOG_LEVEL_INFO
