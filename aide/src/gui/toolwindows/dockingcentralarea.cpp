@@ -42,6 +42,12 @@ namespace
         // Floating Tool Windows (Float and Window View Modes) are moved by
         // their native title bar, never by ADS's own one.
         flags |= ads::CDockManager::FloatingContainerForceNativeTitleBar;
+        // ADS gives every auto-hide overlay its pin button, which would dock
+        // the Tool Window behind the Tool Window Manager's back. Tool Window
+        // dock widgets are not pinnable, so ADS disables that button; this
+        // hides it. (CTitleBarButton::setShowInTitleBar is not exported from
+        // the ADS DLL, so a Windows shared ADS cannot link against it.)
+        flags |= ads::CDockManager::DockAreaHideDisabledButtons;
         ads::CDockManager::setConfigFlags(flags);
         // Dock Unpinned Tool Windows are ADS auto-hide overlays, opened and
         // closed only by aIDE: no ADS buttons, no closing on outside clicks.

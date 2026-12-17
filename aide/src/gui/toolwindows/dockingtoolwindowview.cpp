@@ -1410,13 +1410,6 @@ void DockingToolWindowView::placeUnpinned(Entry& entry, ToolWindowPlace place)
     if (container != nullptr) {
         container->setSize(entry.pendingSize.value_or(
             entry.lastSize.value_or(defaultUnpinnedSize)));
-        // ADS gives every overlay its pin button, which would dock the
-        // Tool Window behind the Tool Window Manager's back.
-        if (auto* area = container->dockAreaWidget(); area != nullptr) {
-            area->titleBar()
-                ->button(ads::TitleBarButtonAutoHide)
-                ->setShowInTitleBar(false);
-        }
     }
     entry.pendingSize.reset();
     hideAutoHideSideBars();
