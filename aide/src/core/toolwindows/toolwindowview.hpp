@@ -142,6 +142,11 @@ namespace aide::core
         /// Moves keyboard focus into a shown Tool Window.
         virtual void focusToolWindow(const HierarchicalId& id) = 0;
 
+        /// Highlights the Tool Window Bar button of the Active Tool Window
+        /// @p id, and no other; none without an ID.
+        virtual void setActiveToolWindow(
+            const std::optional<HierarchicalId>& id) = 0;
+
         [[nodiscard]] virtual bool hasFocus(const HierarchicalId& id) const = 0;
 
         /**

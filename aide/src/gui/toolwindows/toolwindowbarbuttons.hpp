@@ -11,6 +11,7 @@
 #include <aide/toolwindowdescriptor.hpp>
 
 #include "toolwindowbar.hpp"
+#include "toolwindowbarbutton.hpp"
 #include "toolwindowentry.hpp"
 
 class QAction;
@@ -23,8 +24,9 @@ namespace aide::gui
      * @brief The Tool Window buttons on the three Tool Window Bars, and the
      * More Tool Windows button ("⋯") on the Left bar.
      *
-     * A button is checked while its Tool Window is visible and shows its
-     * icon (or first letter) and, optionally, its title. A Tool Window
+     * A button is checked while its Tool Window is visible, stands out more
+     * while it is the Active Tool Window, and shows its icon (or first
+     * letter) and, optionally, its title. A Tool Window
      * removed from its bar has no button there; the More Tool Windows button
      * lists it with its activate action instead.
      */
@@ -39,7 +41,7 @@ namespace aide::gui
             std::function<std::vector<QAction*>()> removedActions);
 
         /// A new button for @p descriptor, on no bar yet; see move().
-        [[nodiscard]] static QToolButton* create(
+        [[nodiscard]] static ToolWindowBarButton* create(
             const ToolWindowDescriptor& descriptor, bool showName);
         /// Puts @p bar's button on the bar of @p place, or hides it if it
         /// was removed from its bar.
@@ -50,6 +52,8 @@ namespace aide::gui
         void setBarsShown(bool shown) const;
 
         static void setChecked(const ToolWindowEntry::Bar& bar, bool checked);
+        /// Whether @p bar's Tool Window is the Active Tool Window.
+        static void setActive(const ToolWindowEntry::Bar& bar, bool active);
         static void style(QToolButton& button, const QString& title,
                           bool showName);
         /// The title and current shortcut of @p activateAction.

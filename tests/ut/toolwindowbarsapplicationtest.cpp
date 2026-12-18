@@ -266,6 +266,68 @@ TEST_CASE("A bar button is highlighted however its Tool Window is shown",
     REQUIRE_FALSE(fixture.manager().isVisible(PROJECT));
 }
 
+TEST_CASE("Only the Active Tool Window's bar button has the active highlight",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const ToolWindowBarsApplication fixture;
+    fixture.add("Project", ToolWindowAnchor::Left);
+    fixture.add("Log", ToolWindowAnchor::Bottom);
+    fixture.showMainWindow();
+    const auto* const project = barButton(fixture.mainWindow(), "Project");
+    const auto* const log     = barButton(fixture.mainWindow(), "Log");
+    const auto isActive       = [](const QAbstractButton* button) {
+        return button->property("activeToolWindow").toBool();
+    };
+
+    fixture.manager().show(PROJECT);
+    const bool activeWhenOnlyShown = isActive(project);
+    fixture.activateAction("Project")->trigger();
+    const bool activeWhenActivated = isActive(project);
+    fixture.activateAction("Log")->trigger();
+    const bool projectActiveAfterLog = isActive(project);
+    const bool logActive             = isActive(log);
+    fixture.manager().hide(HierarchicalId("Log"));
+
+    REQUIRE_FALSE(activeWhenOnlyShown);
+    REQUIRE(activeWhenActivated);
+    REQUIRE_FALSE(projectActiveAfterLog);
+    REQUIRE(logActive);
+    REQUIRE_FALSE(isActive(log));
+    // Still visible, so still highlighted as such.
+    REQUIRE(project->isChecked());
+}
+
+TEST_CASE("Bar buttons are equally large and centered in their bar",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const ToolWindowBarsApplication fixture;
+    constexpr int pixmapSize{64};
+    QPixmap pixmap{pixmapSize, pixmapSize};
+    pixmap.fill(Qt::red);
+    fixture.add(
+        ToolWindowDescriptor{PROJECT, "Project"}.setIcon(QIcon{pixmap}));
+    fixture.add("Structure", ToolWindowAnchor::Left);
+    fixture.add("Log", ToolWindowAnchor::Bottom);
+    fixture.showMainWindow();
+    const auto& window          = fixture.mainWindow();
+    const auto* const withIcon  = barButton(window, "Project");
+    const auto* const letter    = barButton(window, "Structure");
+    const auto* const onBottom  = barButton(window, "Log");
+    const auto* const leftBar   = bar(window, ToolWindowAnchor::Left);
+    const auto* const bottomBar = bar(window, ToolWindowAnchor::Bottom);
+
+    REQUIRE(withIcon->size() == letter->size());
+    REQUIRE(withIcon->width() == withIcon->height());
+    REQUIRE(rectIn(*withIcon, *leftBar).center().x() ==
+            leftBar->rect().center().x());
+    REQUIRE(rectIn(*letter, *leftBar).center().x() ==
+            leftBar->rect().center().x());
+    REQUIRE(rectIn(*onBottom, *bottomBar).center().y() ==
+            bottomBar->rect().center().y());
+}
+
 TEST_CASE("Right-clicking a Tool Window Bar button does nothing",
           "[Application]")
 {
@@ -346,6 +408,33 @@ TEST_CASE("A bar button shows the icon, else the title's first letter",
     REQUIRE(withIcon->text().isEmpty());
     REQUIRE(withoutIcon->icon().isNull());
     REQUIRE(withoutIcon->text() == "S");
+}
+
+TEST_CASE("The icon is large on the bar button and absent from the title bar",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const ToolWindowBarsApplication fixture;
+    constexpr int pixmapSize{64};
+    constexpr int barIconSize{22};
+    QPixmap pixmap{pixmapSize, pixmapSize};
+    pixmap.fill(Qt::red);
+    fixture.add(ToolWindowDescriptor{PROJECT, "Project"}
+                    .setIcon(QIcon{pixmap})
+                    .setInitiallyVisible(true));
+    fixture.showMainWindow();
+    const auto* const button = barButton(fixture.mainWindow(), "Project");
+    const auto* const title =
+        aide::test::titleBar(fixture.mainWindow(), PROJECT);
+    REQUIRE(button != nullptr);
+    REQUIRE(title != nullptr);
+
+    REQUIRE(button->iconSize() == QSize{barIconSize, barIconSize});
+    const auto labels = title->findChildren<QLabel*>();
+    REQUIRE_FALSE(labels.isEmpty());
+    for (const auto* label : labels) {
+        REQUIRE(label->pixmap().isNull());
+    }
 }
 
 TEST_CASE(

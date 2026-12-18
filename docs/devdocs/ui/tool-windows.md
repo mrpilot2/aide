@@ -64,7 +64,7 @@ Only the **Tool Window ID** and the title are required:
 |---|---|---|
 | ID (constructor) | — | A `HierarchicalId`, stable across releases: it names the activate action in the Keymap and the remembered placement. |
 | title (constructor) | — | The translated title shown in the title bar and as the activate action's name. |
-| `setIcon()` | none | Icon of the activate action and of the Tool Window Bar button. Without one, the button shows the title's first letter. |
+| `setIcon()` | none | Icon of the activate action and of the Tool Window Bar button. Without one, the button shows the title's first letter. The title bar doesn't show the icon. |
 | `setDefaultPlace()` | Left, Primary | Anchor and Split the first time the ID is registered. |
 | `setInitiallyVisible()` | `false` | Whether the Tool Window is shown when it is registered. |
 | `setInitialSize()` | none | Pixels across the Anchor: the width at Left and Right, the height at Bottom. |
@@ -145,7 +145,7 @@ Floating windows (`Float`, `Window`) can't be docked by dragging them; closing o
 
 aIDE puts a **Tool Window Bar** along the left, right and bottom edge of the main window, around the docking area. Each bar has a button for every Tool Window on its Anchor: the Primary Split's buttons first (top, or left on the bottom bar), then a separator, then the Secondary Split's. The separator shows only when both Splits have buttons, and a bar only when it has any. Buttons follow registration order within a Split, and appear and disappear as you register and unregister Tool Windows.
 
-A button shows the descriptor's icon, or the title's first letter. Its tooltip is the title plus the activate action's current shortcut ("Project (Alt+1)"), and it follows Keymap changes. The button is highlighted (checked) while its Tool Window is visible, however that came about: a click, the shortcut, the hide button or a call from code.
+A button shows the descriptor's icon at 22×22 pixels, or the title's first letter. Its tooltip is the title plus the activate action's current shortcut ("Project (Alt+1)"), and it follows Keymap changes. Buttons are flat and centered in the bar. A button is highlighted (checked) in a neutral tone while its Tool Window is visible, however that came about: a click, the shortcut, the hide button or a call from code. The Active Tool Window's button uses the palette's highlight colour instead.
 
 A left click toggles the Tool Window: a hidden one is activated (shown and focused), a visible one is hidden. Bar buttons never take the keyboard focus. A right click does nothing; bars have no context menu.
 

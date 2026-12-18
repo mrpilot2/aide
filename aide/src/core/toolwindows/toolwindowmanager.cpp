@@ -34,6 +34,10 @@ ToolWindowManager::ToolWindowManager(ActionRegistryInterfacePtr actionRegistry,
 {
     if (m_view != nullptr) {
         m_view->setListener(this);
+        // Connected first, so clients' slots find the view up to date.
+        connect(this, &ToolWindowManagerInterface::activeToolWindowChanged,
+                this,
+                [this] { m_view->setActiveToolWindow(activeToolWindow()); });
         restoreArrangement();
         restoreLayouts();
     }

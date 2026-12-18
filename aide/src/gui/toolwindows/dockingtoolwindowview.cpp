@@ -37,6 +37,7 @@ using aide::ToolWindowViewMode;
 using aide::core::ToolWindowPlace;
 using aide::core::ToolWindowStretch;
 using aide::gui::DockingToolWindowView;
+using aide::gui::ToolWindowBarButton;
 using aide::gui::ToolWindowEntry;
 using aide::gui::ToolWindowOptionsMenu;
 
@@ -198,7 +199,7 @@ void DockingToolWindowView::addToolWindow(
     const auto& id   = descriptor.id();
     auto* dockWidget = new ads::CDockWidget(&m_dockManager, descriptor.title());
     dockWidget->setObjectName(QString::fromStdString(id.name()));
-    dockWidget->setIcon(descriptor.icon());
+    // No icon on the dock widget, so the title bar doesn't show it.
     // Dragging the title bar, floating and ADS's own closing stay off; the
     // hide button below goes through the Tool Window Manager.
     dockWidget->setFeatures(ads::CDockWidget::NoDockWidgetFeatures);
@@ -244,7 +245,7 @@ void DockingToolWindowView::addToolWindow(
     });
 }
 
-QToolButton* DockingToolWindowView::createBarButton(
+ToolWindowBarButton* DockingToolWindowView::createBarButton(
     const ToolWindowDescriptor& descriptor)
 {
     auto* button =
@@ -547,6 +548,15 @@ void DockingToolWindowView::focusToolWindow(const HierarchicalId& id)
             window->activateWindow();
         }
         focusTarget(*toolWindow->dockWidget)->setFocus(Qt::OtherFocusReason);
+    }
+}
+
+void DockingToolWindowView::setActiveToolWindow(
+    const std::optional<HierarchicalId>& id)
+{
+    for (const auto& [name, entry] : m_entries) {
+        ToolWindowBarButtons::setActive(entry.bar,
+                                        id.has_value() && id->name() == name);
     }
 }
 

@@ -12,11 +12,11 @@
 #include <aide/hierarchicalid.hpp>
 #include <aide/toolwindowdescriptor.hpp>
 
+#include "toolwindowbarbutton.hpp"
 #include "toolwindowoptionsmenu.hpp"
 #include "toolwindows/toolwindowview.hpp"
 
 class QAction;
-class QToolButton;
 
 namespace aide::gui
 {
@@ -37,7 +37,7 @@ namespace aide::gui
         /// The Tool Window's button on a Tool Window Bar.
         struct Bar
         {
-            QPointer<QToolButton> button;
+            QPointer<ToolWindowBarButton> button;
             /// The place whose bar shows the button.
             core::ToolWindowPlace place;
             /// False after "Remove from Sidebar".
