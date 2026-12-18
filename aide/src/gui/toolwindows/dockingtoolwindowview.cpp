@@ -333,13 +333,12 @@ void DockingToolWindowView::updateHideToolTip(const Entry& entry) const
 
 void DockingToolWindowView::createOptionsMenu(Entry& entry)
 {
-    const auto id   = entry.id;
-    const auto name = id.name();
-    entry.options   = std::make_unique<ToolWindowOptionsMenu>(
+    const auto id = entry.id;
+    entry.options = std::make_unique<ToolWindowOptionsMenu>(
         id, *entry.dockWidget,
         ToolWindowOptionsMenu::Handlers{
-              .state =
-                [this, name] {
+            .state =
+                [this, name = id.name()] {
                     ToolWindowOptionsMenu::State state;
                     if (const auto it = m_entries.find(name);
                         it != m_entries.end()) {
@@ -354,30 +353,30 @@ void DockingToolWindowView::createOptionsMenu(Entry& entry)
                     }
                     return state;
                 },
-              .changeViewMode =
-                [this, id](ToolWindowViewMode mode) {
+            .changeViewMode =
+                [this, id = id](ToolWindowViewMode mode) {
                     if (m_listener != nullptr) {
                         m_listener->onUserChangesViewMode(id, mode);
                     }
                 },
-              .moveTo =
-                [this, id](ToolWindowPlace place) {
+            .moveTo =
+                [this, id = id](ToolWindowPlace place) {
                     if (m_listener != nullptr) {
                         m_listener->onUserMovesToolWindow(id, place);
                     }
                 },
-              .stretch =
-                [this, id](ToolWindowStretch direction) {
+            .stretch =
+                [this, id = id](ToolWindowStretch direction) {
                     stretchToolWindow(id, direction);
                 },
-              .removeFromBar =
-                [this, id] {
+            .removeFromBar =
+                [this, id = id] {
                     if (m_listener != nullptr) {
                         m_listener->onUserRemovesFromBar(id);
                     }
                 },
-              .help =
-                [this, id] {
+            .help =
+                [this, id = id] {
                     if (m_listener != nullptr) {
                         m_listener->onUserWantsHelp(id);
                     }
@@ -509,7 +508,7 @@ void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
 
 void DockingToolWindowView::applyPendingSizeLater(const std::string& name)
 {
-    QTimer::singleShot(0, this, [this, name] {
+    QTimer::singleShot(0, this, [this, name = name] {
         if (const auto it = m_entries.find(name); it != m_entries.end()) {
             ToolWindowSizing::applyPendingSize(it->second);
         }
