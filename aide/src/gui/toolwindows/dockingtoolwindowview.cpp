@@ -37,6 +37,7 @@ using aide::ToolWindowViewMode;
 using aide::core::ToolWindowPlace;
 using aide::core::ToolWindowStretch;
 using aide::gui::DockingToolWindowView;
+using aide::gui::ToolWindowBarButton;
 using aide::gui::ToolWindowEntry;
 using aide::gui::ToolWindowOptionsMenu;
 
@@ -244,7 +245,7 @@ void DockingToolWindowView::addToolWindow(
     });
 }
 
-QToolButton* DockingToolWindowView::createBarButton(
+ToolWindowBarButton* DockingToolWindowView::createBarButton(
     const ToolWindowDescriptor& descriptor)
 {
     auto* button =
@@ -547,6 +548,15 @@ void DockingToolWindowView::focusToolWindow(const HierarchicalId& id)
             window->activateWindow();
         }
         focusTarget(*toolWindow->dockWidget)->setFocus(Qt::OtherFocusReason);
+    }
+}
+
+void DockingToolWindowView::setActiveToolWindow(
+    const std::optional<HierarchicalId>& id)
+{
+    for (const auto& [name, entry] : m_entries) {
+        ToolWindowBarButtons::setActive(entry.bar,
+                                        id.has_value() && id->name() == name);
     }
 }
 

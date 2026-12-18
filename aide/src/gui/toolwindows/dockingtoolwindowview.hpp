@@ -20,7 +20,6 @@
 
 class QAction;
 class QMainWindow;
-class QToolButton;
 
 namespace ads
 {
@@ -90,6 +89,8 @@ namespace aide::gui
                             core::ToolWindowPlace place) override;
         void hideToolWindow(const HierarchicalId& id) override;
         void focusToolWindow(const HierarchicalId& id) override;
+        void setActiveToolWindow(
+            const std::optional<HierarchicalId>& id) override;
         [[nodiscard]] bool hasFocus(const HierarchicalId& id) const override;
         void addTitleAction(const HierarchicalId& id, QAction* action) override;
         [[nodiscard]] MenuContainerInterface* optionsMenu(
@@ -140,7 +141,8 @@ namespace aide::gui
         bool showOptionsMenuFor(QObject* watched, const QEvent* event) const;
         void onDockWidgetResized(const QObject* watched);
         void watchTitleBar(const Entry& entry);
-        QToolButton* createBarButton(const ToolWindowDescriptor& descriptor);
+        ToolWindowBarButton* createBarButton(
+            const ToolWindowDescriptor& descriptor);
         static void setVisibleState(Entry& entry, bool visible);
         [[nodiscard]] std::vector<QAction*> removedFromBars() const;
 

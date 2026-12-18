@@ -10,6 +10,9 @@ using aide::gui::ToolWindowBar;
 
 namespace
 {
+    constexpr int barMargin{4};
+    constexpr int barSpacing{4};
+
     QString barName(ToolWindowAnchor anchor)
     {
         switch (anchor) {
@@ -33,13 +36,25 @@ namespace
     {
         auto* group = new QBoxLayout(direction(anchor));
         group->setContentsMargins(0, 0, 0, 0);
-        group->setSpacing(0);
+        group->setSpacing(barSpacing);
         return group;
+    }
+
+    // Across the bar every button is as wide as the bar, so they line up and
+    // their icons and texts are centered; along it each takes what it needs.
+    void fitToBar(QAbstractButton& button, ToolWindowAnchor anchor)
+    {
+        if (anchor == ToolWindowAnchor::Bottom) {
+            button.setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Preferred);
+        } else {
+            button.setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
+        }
     }
 } // namespace
 
 ToolWindowBar::ToolWindowBar(ToolWindowAnchor anchor, QWidget* parent)
     : QWidget(parent)
+    , m_anchor{anchor}
     , m_primary{createGroup(anchor)}
     , m_separator{new QFrame(this)}
     , m_secondary{createGroup(anchor)}
@@ -53,11 +68,12 @@ ToolWindowBar::ToolWindowBar(ToolWindowAnchor anchor, QWidget* parent)
     m_separator->setObjectName("aide_toolWindowBarSeparator");
     m_separator->setFrameShape(
         anchor == ToolWindowAnchor::Bottom ? QFrame::VLine : QFrame::HLine);
-    m_separator->setFrameShadow(QFrame::Sunken);
+    m_separator->setFrameShadow(QFrame::Plain);
+    m_separator->setForegroundRole(QPalette::Mid);
 
     auto* layout = new QBoxLayout(direction(anchor), this);
-    layout->setContentsMargins(0, 0, 0, 0);
-    layout->setSpacing(0);
+    layout->setContentsMargins(barMargin, barMargin, barMargin, barMargin);
+    layout->setSpacing(barSpacing);
     layout->addLayout(m_primary);
     layout->addWidget(m_separator);
     layout->addLayout(m_secondary);
@@ -70,11 +86,7 @@ ToolWindowBar::ToolWindowBar(ToolWindowAnchor anchor, QWidget* parent)
 void ToolWindowBar::addButton(QAbstractButton* button, ToolWindowSplit split)
 {
     removeButton(button);
-    button->setParent(this);
-    button->setContextMenuPolicy(Qt::PreventContextMenu);
-    group(split)->addWidget(button);
-    button->show();
-    updateVisibility();
+    place(*button, *group(split));
 }
 
 void ToolWindowBar::removeButton(QAbstractButton* button)
@@ -86,10 +98,16 @@ void ToolWindowBar::removeButton(QAbstractButton* button)
 
 void ToolWindowBar::setMoreButton(QAbstractButton* button)
 {
-    button->setParent(this);
-    button->setContextMenuPolicy(Qt::PreventContextMenu);
-    m_more->addWidget(button);
-    button->show();
+    place(*button, *m_more);
+}
+
+void ToolWindowBar::place(QAbstractButton& button, QBoxLayout& buttons)
+{
+    button.setParent(this);
+    button.setContextMenuPolicy(Qt::PreventContextMenu);
+    fitToBar(button, m_anchor);
+    buttons.addWidget(&button);
+    button.show();
     updateVisibility();
 }
 
