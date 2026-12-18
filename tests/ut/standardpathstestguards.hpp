@@ -5,12 +5,14 @@
 #include <utility>
 
 #include <QByteArray>
+#include <QCoreApplication>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QIODevice>
 #include <QStandardPaths>
 #include <QString>
+#include <QUuid>
 
 namespace aide::test
 {
@@ -54,12 +56,19 @@ namespace aide::test
 
     // Qt's standard-paths test mode redirects CacheLocation (and friends)
     // under a sandbox so tests never touch the real user cache directory.
+    // That sandbox is shared by all test processes of the user, so the guard
+    // also gives the process an application name of its own: CacheLocation
+    // ends in it, and tests ctest runs in parallel don't share a directory.
     class StandardPathsTestModeGuard
     {
     public:
         StandardPathsTestModeGuard()
+            : m_previousApplicationName{QCoreApplication::applicationName()}
         {
             QStandardPaths::setTestModeEnabled(true);
+            QCoreApplication::setApplicationName(
+                QStringLiteral("aide_test_") +
+                QUuid::createUuid().toString(QUuid::WithoutBraces));
         }
 
         StandardPathsTestModeGuard(const StandardPathsTestModeGuard&) = delete;
@@ -71,37 +80,38 @@ namespace aide::test
 
         ~StandardPathsTestModeGuard()
         {
+            QCoreApplication::setApplicationName(m_previousApplicationName);
             QStandardPaths::setTestModeEnabled(false);
         }
+
+    private:
+        QString m_previousApplicationName;
     };
 
     namespace detail
     {
-        // Creates an empty regular file at the shallowest path segment of
-        // targetPath that doesn't yet exist, and returns that file's path
-        // (or an empty string if targetPath already fully exists, or the
-        // file couldn't be created). A later QDir::mkpath(targetPath) call
-        // is then guaranteed to fail: a directory can never be created
+        // Creates an empty regular file at targetPath itself, and returns
+        // that file's path (or an empty string if targetPath already exists,
+        // or the file couldn't be created). A later QDir::mkpath(targetPath)
+        // call is then guaranteed to fail: a directory can never be created
         // where a file already sits, regardless of platform-specific
         // permission semantics - unlike removing the owner-write bit,
         // which is a POSIX concept that doesn't reliably stop directory
         // content creation on Windows (a folder's read-only attribute is
         // cosmetic there, not an access control restriction).
+        //
+        // Missing parent directories are created rather than blocked: other
+        // test processes may share them, and would lose their own block when
+        // this one is removed.
         inline QString blockPathWithFile(const QString& targetPath)
         {
-            QString path = QDir::cleanPath(targetPath);
-            QString shallowestMissing;
-            while (!path.isEmpty() && !QFileInfo::exists(path)) {
-                shallowestMissing = path;
-                const auto parent = QFileInfo(path).path();
-                if (parent == path) { break; }
-                path = parent;
-            }
-            if (shallowestMissing.isEmpty()) { return {}; }
-            QFile blocker(shallowestMissing);
+            auto path = QDir::cleanPath(targetPath);
+            if (path.isEmpty() || QFileInfo::exists(path)) { return {}; }
+            if (!QDir().mkpath(QFileInfo(path).path())) { return {}; }
+            QFile blocker(path);
             if (!blocker.open(QIODevice::WriteOnly)) { return {}; }
             blocker.close();
-            return shallowestMissing;
+            return path;
         }
     } // namespace detail
 
@@ -113,7 +123,8 @@ namespace aide::test
     // SHGetKnownFolderPath (ignores env vars entirely) and macOS's
     // NSSearchPathForDirectoriesInDomains-based resolution silently skips
     // its own test-mode substitution once HOME no longer matches what
-    // Foundation actually resolved.
+    // Foundation actually resolved. Create a StandardPathsTestModeGuard first,
+    // so that the blocked CacheLocation belongs to this process alone.
     class BlockedStandardLocationGuard
     {
     public:
