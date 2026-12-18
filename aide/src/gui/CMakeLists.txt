@@ -101,6 +101,7 @@ if(AIDE_ENABLE_TOOL_WINDOWS)
       toolwindows/dockingcentralarea.cpp
       toolwindows/dockingtoolwindowview.cpp
       toolwindows/toolwindowbar.cpp
+      toolwindows/toolwindowbarbutton.cpp
       toolwindows/toolwindowbarbuttons.cpp
       toolwindows/toolwindowdragcontroller.cpp
       toolwindows/toolwindowoptionsmenu.cpp

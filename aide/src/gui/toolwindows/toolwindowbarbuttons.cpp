@@ -5,8 +5,8 @@
 
 #include <QAction>
 #include <QMenu>
-#include <QToolButton>
 
+using aide::gui::ToolWindowBarButton;
 using aide::gui::ToolWindowBarButtons;
 
 namespace
@@ -33,16 +33,11 @@ ToolWindowBarButtons::ToolWindowBarButtons(
 
 void ToolWindowBarButtons::createMoreButton()
 {
-    auto* button = new QToolButton;
+    auto* button = new ToolWindowBarButton;
     button->setObjectName("aide_moreToolWindows");
-    button->setAutoRaise(true);
-    button->setFocusPolicy(Qt::NoFocus);
     button->setText(QString{midlineEllipsis});
     button->setToolTip(tr("More Tool Windows"));
     button->setPopupMode(QToolButton::InstantPopup);
-    // No menu indicator: the button only ever opens its menu.
-    button->setStyleSheet(
-        QStringLiteral("QToolButton::menu-indicator { image: none; }"));
 
     m_moreMenu = new QMenu(button);
     connect(m_moreMenu, &QMenu::aboutToShow, this,
@@ -72,16 +67,12 @@ void ToolWindowBarButtons::fillMoreMenu()
     }
 }
 
-QToolButton* ToolWindowBarButtons::create(
+ToolWindowBarButton* ToolWindowBarButtons::create(
     const ToolWindowDescriptor& descriptor, bool showName)
 {
-    auto* button = new QToolButton;
+    auto* button = new ToolWindowBarButton;
     button->setObjectName(barButtonName(descriptor.id()));
-    button->setAutoRaise(true);
     button->setCheckable(true);
-    // Clicking a bar button leaves the focus where it is, so a click on the
-    // button of a focused Tool Window hides it.
-    button->setFocusPolicy(Qt::NoFocus);
     button->setIcon(descriptor.icon());
     button->setIconSize({barIconSize, barIconSize});
     style(*button, descriptor.title(), showName);
@@ -141,6 +132,12 @@ void ToolWindowBarButtons::setChecked(const ToolWindowEntry::Bar& bar,
                                       bool checked)
 {
     if (bar.button != nullptr) { bar.button->setChecked(checked); }
+}
+
+void ToolWindowBarButtons::setActive(const ToolWindowEntry::Bar& bar,
+                                     bool active)
+{
+    if (bar.button != nullptr) { bar.button->setActiveToolWindow(active); }
 }
 
 void ToolWindowBarButtons::updateToolTip(const ToolWindowEntry::Bar& bar,

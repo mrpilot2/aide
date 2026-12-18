@@ -50,9 +50,12 @@ namespace aide::gui
         void setShown(bool shown);
 
     private:
+        /// Puts @p button at the end of @p buttons, one of the bar's groups.
+        void place(QAbstractButton& button, QBoxLayout& buttons);
         void updateVisibility();
         [[nodiscard]] QBoxLayout* group(ToolWindowSplit split) const;
 
+        ToolWindowAnchor m_anchor;
         QBoxLayout* m_primary{nullptr};
         QFrame* m_separator{nullptr};
         QBoxLayout* m_secondary{nullptr};
