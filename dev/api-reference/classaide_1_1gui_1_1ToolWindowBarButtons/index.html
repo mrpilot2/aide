@@ -1734,6 +1734,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-setactive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setActive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-style" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1818,12 +1829,16 @@
 <td><strong><a href="./#function-setbarsshown">setBarsShown</a></strong>(bool shown) const<br>Shows or hides all three bars.</td>
 </tr>
 <tr>
-<td>QToolButton *</td>
+<td><a href="../classaide_1_1gui_1_1ToolWindowBarButton/">ToolWindowBarButton</a> *</td>
 <td><strong><a href="./#function-create">create</a></strong>(const <a href="../classaide_1_1ToolWindowDescriptor/">ToolWindowDescriptor</a> &amp; descriptor, bool showName)<br>A new button for <code>descriptor</code>, on no bar yet; see <a href="./#function-move">move()</a>.</td>
 </tr>
 <tr>
 <td>void</td>
 <td><strong><a href="./#function-setchecked">setChecked</a></strong>(const <a href="../structaide_1_1gui_1_1ToolWindowEntry_1_1Bar/">ToolWindowEntry::Bar</a> &amp; bar, bool checked)</td>
+</tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#function-setactive">setActive</a></strong>(const <a href="../structaide_1_1gui_1_1ToolWindowEntry_1_1Bar/">ToolWindowEntry::Bar</a> &amp; bar, bool active)<br>Whether <code>bar's</code> Tool Window is the Active Tool Window.</td>
 </tr>
 <tr>
 <td>void</td>
@@ -1839,7 +1854,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">gui</span><span class="o">::</span><span class="n">ToolWindowBarButtons</span><span class="p">;</span>
 </code></pre></div>
 <p>The Tool Window buttons on the three Tool Window Bars, and the More Tool Windows button ("⋯") on the Left bar. </p>
-<p>A button is checked while its Tool Window is visible and shows its icon (or first letter) and, optionally, its title. A Tool Window removed from its bar has no button there; the More Tool Windows button lists it with its activate action instead. </p>
+<p>A button is checked while its Tool Window is visible, stands out more while it is the Active Tool Window, and shows its icon (or first letter) and, optionally, its title. A Tool Window removed from its bar has no button there; the More Tool Windows button lists it with its activate action instead. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-toolwindowbarbuttons">function ToolWindowBarButtons<a class="headerlink" href="#function-toolwindowbarbuttons" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ToolWindowBarButtons</span><span class="p">(</span>
@@ -1868,7 +1883,7 @@
 </code></pre></div>
 <p>Shows or hides all three bars. </p>
 <h3 id="function-create">function create<a class="headerlink" href="#function-create" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">static</span><span class="w"> </span><span class="n">QToolButton</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">create</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">static</span><span class="w"> </span><span class="n">ToolWindowBarButton</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">create</span><span class="p">(</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowDescriptor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">descriptor</span><span class="p">,</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">showName</span>
 <a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
@@ -1880,22 +1895,29 @@
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">checked</span>
 <a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span>
 </code></pre></div>
+<h3 id="function-setactive">function setActive<a class="headerlink" href="#function-setactive" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setActive</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowEntry</span><span class="o">::</span><span class="n">Bar</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">bar</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">active</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span>
+</code></pre></div>
+<p>Whether <code>bar's</code> Tool Window is the Active Tool Window. </p>
 <h3 id="function-style">function style<a class="headerlink" href="#function-style" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">style</span><span class="p">(</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">QToolButton</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">button</span><span class="p">,</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">title</span><span class="p">,</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">showName</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">style</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">QToolButton</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">button</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">title</span><span class="p">,</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">showName</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-updatetooltip">function updateToolTip<a class="headerlink" href="#function-updatetooltip" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">updateToolTip</span><span class="p">(</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowEntry</span><span class="o">::</span><span class="n">Bar</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">bar</span><span class="p">,</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">activateAction</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">updateToolTip</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowEntry</span><span class="o">::</span><span class="n">Bar</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">bar</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">activateAction</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>The title and current shortcut of <code>activateAction</code>. </p>
 <hr />
-<p>Updated on 2026-12-18 at 16:18:54 +0000</p>
+<p>Updated on 2026-12-18 at 18:02:55 +0000</p>
 
 
 
