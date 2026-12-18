@@ -2102,7 +2102,7 @@
 </tr>
 <tr>
 <td>virtual void</td>
-<td><strong><a href="./#function-settoolwindowplace">setToolWindowPlace</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, <a href="../structaide_1_1core_1_1ToolWindowPlace/">core::ToolWindowPlace</a> place) override<br>Tells the view where a Tool Window lives while it is hidden, so its Tool Window Bar button sits at <code>place</code>.</td>
+<td><strong><a href="./#function-settoolwindowplace">setToolWindowPlace</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, <a href="../structaide_1_1ToolWindowPlace/">core::ToolWindowPlace</a> place) override<br>Tells the view where a Tool Window lives while it is hidden, so its Tool Window Bar button sits at <code>place</code>.</td>
 </tr>
 <tr>
 <td>virtual void</td>
@@ -2114,7 +2114,7 @@
 </tr>
 <tr>
 <td>virtual void</td>
-<td><strong><a href="./#function-showtoolwindow">showToolWindow</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, <a href="../structaide_1_1core_1_1ToolWindowPlace/">core::ToolWindowPlace</a> place) override<br>Shows the Tool Window at <code>place</code>, moving it there if needed.</td>
+<td><strong><a href="./#function-showtoolwindow">showToolWindow</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, <a href="../structaide_1_1ToolWindowPlace/">core::ToolWindowPlace</a> place) override<br>Shows the Tool Window at <code>place</code>, moving it there if needed.</td>
 </tr>
 <tr>
 <td>virtual void</td>
@@ -2219,7 +2219,7 @@
 <p>Presents Tool Windows as ADS dock widgets around the central area (ADR 0002, 0003). </p>
 <p>All Tool Windows at one place share one ADS dock area; the Tool Window Manager keeps at most one of them open. A dock area for a place is created next to the central area (Left, Right) or below everything (Bottom), or next to the dock area of the same Anchor's other Split. Dock widgets can't be dragged, floated or closed through ADS; the title bar's hide button reports to the listener instead, and a <a href="../classaide_1_1gui_1_1ToolWindowDragController/">ToolWindowDragController</a> drags them by their title bars onto the six places only.</p>
 <p>A Tool Window's View Mode decides how it is placed: docked (Dock Pinned), as an ADS auto-hide overlay from its Anchor's edge (Dock Unpinned; ADS's own side bars stay hidden, the Tool Window Bars take their part), or in an ADS floating window that is parented to the dock manager and so stays above it (Float) or parentless (Window). Floating windows can't be docked by moving them, and closing one is reported as a hide.</p>
-<p>The title bar shows the client's title actions, the options button and the hide button. The options button and a right-click on the title bar open the same options menu, which is filled each time it opens: the client's entries, a separator, View Mode, Move To, Resize, Remove from Sidebar and Help. Every Tool Window also has a button on the Tool Window Bar of its Anchor, checked while the Tool Window is visible; clicking it reports a toggle to the listener. A Tool Window removed from its bar has no button; the More Tool Windows button ("⋯") on the Left bar lists it with its activate action instead. </p>
+<p>The title bar shows the client's title actions, the options button and the hide button; the options button and a right-click on the title bar open the Tool Window's <a href="../classaide_1_1gui_1_1ToolWindowOptionsMenu/">ToolWindowOptionsMenu</a>. Every Tool Window also has a button on the Tool Window Bar of its Anchor (<a href="../classaide_1_1gui_1_1ToolWindowBarButtons/">ToolWindowBarButtons</a>); clicking it reports a toggle to the listener. Sizes, Resize and Maximize are <a href="../classaide_1_1gui_1_1ToolWindowSizing/">ToolWindowSizing</a>'s. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-dockingtoolwindowview">function DockingToolWindowView<a class="headerlink" href="#function-dockingtoolwindowview" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">DockingToolWindowView</span><span class="p">(</span>
@@ -2421,7 +2421,7 @@
 <a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-17 at 23:12:57 +0000</p>
+<p>Updated on 2026-12-18 at 16:18:54 +0000</p>
 
 
 

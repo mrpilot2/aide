@@ -2324,7 +2324,7 @@
 <p>With the feature off, <code>app.toolWindowManager()</code> still exists, but it refuses every registration (it returns <code>false</code> and logs a warning), so code that registers Tool Windows needs no extra checks.</p>
 <hr />
 <h2 id="anchors-and-splits">Anchors and Splits<a class="headerlink" href="#anchors-and-splits" title="Permanent link">&para;</a></h2>
-<p>Every Tool Window lives at one of six places: an <strong>Anchor</strong> (<code>ToolWindowAnchor::Left</code>, <code>Right</code> or <code>Bottom</code>) combined with a <strong>Split</strong> (<code>ToolWindowSplit::Primary</code> or <code>Secondary</code>).</p>
+<p>Every Tool Window lives at one of six places: an <strong>Anchor</strong> (<code>ToolWindowAnchor::Left</code>, <code>Right</code> or <code>Bottom</code>) combined with a <strong>Split</strong> (<code>ToolWindowSplit::Primary</code> or <code>Secondary</code>). <code>aide::ToolWindowPlace</code> holds both as one value.</p>
 <table>
 <thead>
 <tr>
@@ -2456,7 +2456,7 @@
 <li><code>optionsMenu(id)</code> returns a <code>MenuContainerInterface*</code>, like the ActionRegistry's menus. Add actions or submenus to its <code>menu()</code>; they show above aIDE's entries every time the options menu opens. The container belongs to the Tool Window and is gone after unregistering. For an unregistered ID it returns <code>nullptr</code>.</li>
 </ul>
 <h3 id="moving-from-code">Moving from code<a class="headerlink" href="#moving-from-code" title="Permanent link">&para;</a></h3>
-<p><code>moveTo(id, anchor, split)</code> moves a Tool Window like a drop or Move To does, except that it doesn't move the keyboard focus. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits <code>toolWindowMoved(aide::HierarchicalId)</code>, whether the user or your code moved it.</p>
+<p><code>moveTo(id, anchor, split)</code>, or <code>moveTo(id, place)</code> with a <code>ToolWindowPlace</code>, moves a Tool Window like a drop or Move To does, except that it doesn't move the keyboard focus. A visible Tool Window stays visible and hides the one visible at its new place; a hidden one stays hidden and appears at the new place the next time it is shown. The manager emits <code>toolWindowMoved(aide::HierarchicalId)</code>, whether the user or your code moved it.</p>
 <h3 id="view-modes">View Modes<a class="headerlink" href="#view-modes" title="Permanent link">&para;</a></h3>
 <p>A Tool Window's <strong>View Mode</strong> (<code>aide::ToolWindowViewMode</code> in <code>&lt;aide/toolwindowdescriptor.hpp&gt;</code>) decides how it is presented. Users pick it in the options menu's View Mode submenu or in Window ▸ Active Tool Window ▸ View Mode; code calls <code>setViewMode(id, mode)</code> and reads <code>viewMode(id)</code>.</p>
 <table>
@@ -2621,7 +2621,7 @@
 <td>the <strong>Active Tool Window</strong>: the visible Tool Window that has the keyboard focus or last had it; empty after it was hidden</td>
 </tr>
 <tr>
-<td><code>anchor(id)</code>, <code>split(id)</code></td>
+<td><code>place(id)</code>, or <code>anchor(id)</code> and <code>split(id)</code></td>
 <td>its current place</td>
 </tr>
 <tr>

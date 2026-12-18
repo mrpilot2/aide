@@ -12,7 +12,7 @@
         <meta name="author" content="Markus Reitböck">
       
       
-        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1gui_1_1DockingToolWindowView_1_1Maximized/">
+        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1gui_1_1ToolWindowEntry/">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>aide::gui::DockingToolWindowView::Maximized - aIDE Developer Guide</title>
+        <title>structaide 1 1gui 1 1ToolWindowEntry - aIDE Developer Guide</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#aideguidockingtoolwindowviewmaximized" class="md-skip">
+        <a href="#aideguitoolwindowentry" class="md-skip">
           Skip to content
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              aide::gui::DockingToolWindowView::Maximized
+              structaide 1 1gui 1 1ToolWindowEntry
             
           </span>
         </div>
@@ -1634,6 +1634,28 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#public-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1641,6 +1663,89 @@
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-functions-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Functions Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Functions Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-toolwindowentry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function ToolWindowEntry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-toolwindowentry_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function ~ToolWindowEntry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-toolwindowentry_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function ToolWindowEntry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-operator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function operator=
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-toolwindowentry_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function ToolWindowEntry
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-operator_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function operator=
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1657,10 +1762,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#variable-name" class="md-nav__link">
+  <a href="#variable-id" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable name
+        variable id
       
     </span>
   </a>
@@ -1668,10 +1773,65 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-sizes" class="md-nav__link">
+  <a href="#variable-dockwidget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable sizes
+        variable dockWidget
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-activateaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable activateAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-hideaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable hideAction
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-titleactions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable titleActions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-bar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable bar
       
     </span>
   </a>
@@ -1683,6 +1843,50 @@
     <span class="md-ellipsis">
       
         variable size
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-visible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable visible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-place" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable place
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-viewmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable viewMode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-placedmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable placedMode
       
     </span>
   </a>
@@ -1722,7 +1926,67 @@
   
 
 
-<h1 id="aideguidockingtoolwindowviewmaximized">aide::gui::DockingToolWindowView::Maximized<a class="headerlink" href="#aideguidockingtoolwindowviewmaximized" title="Permanent link">&para;</a></h1>
+<hr />
+<p>title: aide::gui::ToolWindowEntry
+summary: What DockingToolWindowView keeps for one registered Tool Window: its ADS dock widget, title bar, bar button, sizes and how it is placed. gui-private; the pieces of the view share it. </p>
+<hr />
+<h1 id="aideguitoolwindowentry">aide::gui::ToolWindowEntry<a class="headerlink" href="#aideguitoolwindowentry" title="Permanent link">&para;</a></h1>
+<p>What <a href="../classaide_1_1gui_1_1DockingToolWindowView/">DockingToolWindowView</a> keeps for one registered Tool Window: its ADS dock widget, title bar, bar button, sizes and how it is placed. gui-private; the pieces of the view share it. </p>
+<p><code>#include &lt;toolwindowentry.hpp&gt;</code></p>
+<h2 id="public-classes">Public Classes<a class="headerlink" href="#public-classes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>struct</td>
+<td><strong><a href="../structaide_1_1gui_1_1ToolWindowEntry_1_1Bar/">Bar</a></strong> <br>The Tool Window's button on a Tool Window <a href="">Bar</a>.</td>
+</tr>
+<tr>
+<td>struct</td>
+<td><strong><a href="../structaide_1_1gui_1_1ToolWindowEntry_1_1Sizes/">Sizes</a></strong> <br><a href="">Sizes</a> across the Anchor (width at the sides, height at Bottom).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong><a href="./#function-toolwindowentry">ToolWindowEntry</a></strong>(<a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> toolWindowId, ads::CDockWidget * widget)</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="./#function-~toolwindowentry">~ToolWindowEntry</a></strong>() =default</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="./#function-toolwindowentry">ToolWindowEntry</a></strong>(const ToolWindowEntry &amp; ) =delete</td>
+</tr>
+<tr>
+<td><a href="./#function-toolwindowentry">ToolWindowEntry</a> &amp;</td>
+<td><strong><a href="./#function-operator=">operator=</a></strong>(const <a href="./#function-toolwindowentry">ToolWindowEntry</a> &amp; ) =delete</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="./#function-toolwindowentry">ToolWindowEntry</a></strong>(ToolWindowEntry &amp;&amp; ) =default</td>
+</tr>
+<tr>
+<td><a href="./#function-toolwindowentry">ToolWindowEntry</a> &amp;</td>
+<td><strong><a href="./#function-operator=">operator=</a></strong>(<a href="./#function-toolwindowentry">ToolWindowEntry</a> &amp;&amp; ) =default</td>
+</tr>
+</tbody>
+</table>
 <h2 id="public-attributes">Public Attributes<a class="headerlink" href="#public-attributes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1733,40 +1997,132 @@
 </thead>
 <tbody>
 <tr>
-<td>std::string</td>
-<td><strong><a href="./#variable-name">name</a></strong></td>
+<td><a href="../classaide_1_1HierarchicalId/">HierarchicalId</a></td>
+<td><strong><a href="./#variable-id">id</a></strong></td>
 </tr>
 <tr>
-<td>std::vector&lt; std::pair&lt; QPointer&lt; QSplitter &gt;, QList&lt; int &gt; &gt; &gt;</td>
-<td><strong><a href="./#variable-sizes">sizes</a></strong></td>
+<td>QPointer&lt; ads::CDockWidget &gt;</td>
+<td><strong><a href="./#variable-dockwidget">dockWidget</a></strong></td>
 </tr>
 <tr>
-<td>std::optional&lt; int &gt;</td>
+<td>QPointer&lt; QAction &gt;</td>
+<td><strong><a href="./#variable-activateaction">activateAction</a></strong></td>
+</tr>
+<tr>
+<td>QPointer&lt; QAction &gt;</td>
+<td><strong><a href="./#variable-hideaction">hideAction</a></strong></td>
+</tr>
+<tr>
+<td>std::vector&lt; QPointer&lt; QAction &gt; &gt;</td>
+<td><strong><a href="./#variable-titleactions">titleActions</a></strong></td>
+</tr>
+<tr>
+<td>std::unique_ptr&lt; <a href="../classaide_1_1gui_1_1ToolWindowOptionsMenu/">ToolWindowOptionsMenu</a> &gt;</td>
+<td><strong><a href="./#variable-options">options</a></strong></td>
+</tr>
+<tr>
+<td><a href="../structaide_1_1gui_1_1ToolWindowEntry_1_1Bar/">Bar</a></td>
+<td><strong><a href="./#variable-bar">bar</a></strong></td>
+</tr>
+<tr>
+<td><a href="../structaide_1_1gui_1_1ToolWindowEntry_1_1Sizes/">Sizes</a></td>
 <td><strong><a href="./#variable-size">size</a></strong></td>
+</tr>
+<tr>
+<td>bool</td>
+<td><strong><a href="./#variable-visible">visible</a></strong></td>
+</tr>
+<tr>
+<td>std::optional&lt; <a href="../structaide_1_1ToolWindowPlace/">core::ToolWindowPlace</a> &gt;</td>
+<td><strong><a href="./#variable-place">place</a></strong> <br>Where it is placed in ADS; empty while it isn't.</td>
+</tr>
+<tr>
+<td><a href="../namespaceaide/#enum-toolwindowviewmode">ToolWindowViewMode</a></td>
+<td><strong><a href="./#variable-viewmode">viewMode</a></strong></td>
+</tr>
+<tr>
+<td><a href="../namespaceaide/#enum-toolwindowviewmode">ToolWindowViewMode</a></td>
+<td><strong><a href="./#variable-placedmode">placedMode</a></strong> <br>How it is placed in ADS while place is set.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="variable-name">variable name<a class="headerlink" href="#variable-name" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-toolwindowentry">function ToolWindowEntry<a class="headerlink" href="#function-toolwindowentry" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ToolWindowEntry</span><span class="p">(</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">toolWindowId</span><span class="p">,</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">ads</span><span class="o">::</span><span class="n">CDockWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">)</span>
 </code></pre></div>
-<h3 id="variable-sizes">variable sizes<a class="headerlink" href="#variable-sizes" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QSplitter</span><span class="w"> </span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">QList</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">sizes</span><span class="p">;</span>
+<h3 id="function-toolwindowentry_1">function ~ToolWindowEntry<a class="headerlink" href="#function-toolwindowentry_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">~</span><span class="n">ToolWindowEntry</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="k">default</span>
+</code></pre></div>
+<h3 id="function-toolwindowentry_2">function ToolWindowEntry<a class="headerlink" href="#function-toolwindowentry_2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ToolWindowEntry</span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowEntry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
+</code></pre></div>
+<h3 id="function-operator">function operator=<a class="headerlink" href="#function-operator" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ToolWindowEntry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ToolWindowEntry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
+</code></pre></div>
+<h3 id="function-toolwindowentry_3">function ToolWindowEntry<a class="headerlink" href="#function-toolwindowentry_3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">ToolWindowEntry</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">ToolWindowEntry</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">default</span>
+</code></pre></div>
+<h3 id="function-operator_1">function operator=<a class="headerlink" href="#function-operator_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">ToolWindowEntry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="k">operator</span><span class="o">=</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">ToolWindowEntry</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">default</span>
+</code></pre></div>
+<h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="variable-id">variable id<a class="headerlink" href="#variable-id" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-dockwidget">variable dockWidget<a class="headerlink" href="#variable-dockwidget" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ads</span><span class="o">::</span><span class="n">CDockWidget</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dockWidget</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-activateaction">variable activateAction<a class="headerlink" href="#variable-activateaction" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">activateAction</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-hideaction">variable hideAction<a class="headerlink" href="#variable-hideaction" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">hideAction</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-titleactions">variable titleActions<a class="headerlink" href="#variable-titleactions" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QAction</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">titleActions</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-options">variable options<a class="headerlink" href="#variable-options" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ToolWindowOptionsMenu</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">options</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-bar">variable bar<a class="headerlink" href="#variable-bar" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">Bar</span><span class="w"> </span><span class="n">bar</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-size">variable size<a class="headerlink" href="#variable-size" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">Sizes</span><span class="w"> </span><span class="n">size</span><span class="p">;</span>
 </code></pre></div>
+<h3 id="variable-visible">variable visible<a class="headerlink" href="#variable-visible" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">visible</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
+</code></pre></div>
+<h3 id="variable-place">variable place<a class="headerlink" href="#variable-place" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowPlace</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">place</span><span class="p">;</span>
+</code></pre></div>
+<p>Where it is placed in ADS; empty while it isn't. </p>
+<h3 id="variable-viewmode">variable viewMode<a class="headerlink" href="#variable-viewmode" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">ToolWindowViewMode</span><span class="w"> </span><span class="n">viewMode</span><span class="w"> </span><span class="p">{</span><span class="n">ToolWindowViewMode</span><span class="o">::</span><span class="n">DockPinned</span><span class="p">};</span>
+</code></pre></div>
+<h3 id="variable-placedmode">variable placedMode<a class="headerlink" href="#variable-placedmode" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">ToolWindowViewMode</span><span class="w"> </span><span class="n">placedMode</span><span class="w"> </span><span class="p">{</span><span class="n">ToolWindowViewMode</span><span class="o">::</span><span class="n">DockPinned</span><span class="p">};</span>
+</code></pre></div>
+<p>How it is placed in ADS while place is set. </p>
 <hr />
-<p>Updated on 2026-12-17 at 23:12:57 +0000</p>
+<p>Updated on 2026-12-18 at 16:18:54 +0000</p>
 
 
 
 
 
 
-
-  
-  
 
 
 
