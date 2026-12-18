@@ -348,6 +348,33 @@ TEST_CASE("A bar button shows the icon, else the title's first letter",
     REQUIRE(withoutIcon->text() == "S");
 }
 
+TEST_CASE("The icon is large on the bar button and absent from the title bar",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const ToolWindowBarsApplication fixture;
+    constexpr int pixmapSize{64};
+    constexpr int barIconSize{24};
+    QPixmap pixmap{pixmapSize, pixmapSize};
+    pixmap.fill(Qt::red);
+    fixture.add(ToolWindowDescriptor{PROJECT, "Project"}
+                    .setIcon(QIcon{pixmap})
+                    .setInitiallyVisible(true));
+    fixture.showMainWindow();
+    const auto* const button = barButton(fixture.mainWindow(), "Project");
+    const auto* const title =
+        aide::test::titleBar(fixture.mainWindow(), PROJECT);
+    REQUIRE(button != nullptr);
+    REQUIRE(title != nullptr);
+
+    REQUIRE(button->iconSize() == QSize{barIconSize, barIconSize});
+    const auto labels = title->findChildren<QLabel*>();
+    REQUIRE_FALSE(labels.isEmpty());
+    for (const auto* label : labels) {
+        REQUIRE(label->pixmap().isNull());
+    }
+}
+
 TEST_CASE(
     "Registering and unregistering at runtime adds and removes the "
     "bar button",

@@ -198,7 +198,7 @@ void DockingToolWindowView::addToolWindow(
     const auto& id   = descriptor.id();
     auto* dockWidget = new ads::CDockWidget(&m_dockManager, descriptor.title());
     dockWidget->setObjectName(QString::fromStdString(id.name()));
-    dockWidget->setIcon(descriptor.icon());
+    // No icon on the dock widget, so the title bar doesn't show it.
     // Dragging the title bar, floating and ADS's own closing stay off; the
     // hide button below goes through the Tool Window Manager.
     dockWidget->setFeatures(ads::CDockWidget::NoDockWidgetFeatures);

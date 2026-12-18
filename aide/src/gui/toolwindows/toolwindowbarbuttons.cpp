@@ -12,6 +12,9 @@ using aide::gui::ToolWindowBarButtons;
 namespace
 {
     constexpr char16_t midlineEllipsis{u'⋯'};
+    // Larger than the style's default, as the bar is the only place that
+    // shows the icon permanently.
+    constexpr int barIconSize{22};
 
     QString barButtonName(const aide::HierarchicalId& id)
     {
@@ -37,7 +40,7 @@ void ToolWindowBarButtons::createMoreButton()
     button->setText(QString{midlineEllipsis});
     button->setToolTip(tr("More Tool Windows"));
     button->setPopupMode(QToolButton::InstantPopup);
-    // No menu indicator: the button is as small as the Tool Window buttons.
+    // No menu indicator: the button only ever opens its menu.
     button->setStyleSheet(
         QStringLiteral("QToolButton::menu-indicator { image: none; }"));
 
@@ -80,6 +83,7 @@ QToolButton* ToolWindowBarButtons::create(
     // button of a focused Tool Window hides it.
     button->setFocusPolicy(Qt::NoFocus);
     button->setIcon(descriptor.icon());
+    button->setIconSize({barIconSize, barIconSize});
     style(*button, descriptor.title(), showName);
     return button;
 }
