@@ -12,6 +12,10 @@ namespace aide::gui
      * button is checked (its Tool Window is visible) or hovered, in the
      * palette's highlight colour while its Tool Window is the Active Tool
      * Window. Never takes the keyboard focus.
+     *
+     * Unless it shows its Tool Window's name, it is a square of the same
+     * size whatever the style would make of its icon or letter, so all
+     * buttons on a bar line up.
      */
     class ToolWindowBarButton : public QToolButton
     {
@@ -25,7 +29,12 @@ namespace aide::gui
         [[nodiscard]] bool isActiveToolWindow() const;
         void setActiveToolWindow(bool active);
 
-        /// At least a square that is the same for every button.
+        /// Whether the button shows its Tool Window's name, and so takes
+        /// the size its label needs.
+        void setShowsName(bool showsName);
+
+        /// The same square for every button that shows no name; else at
+        /// least that square.
         [[nodiscard]] QSize sizeHint() const override;
 
     protected:
@@ -33,6 +42,7 @@ namespace aide::gui
 
     private:
         bool m_activeToolWindow{false};
+        bool m_showsName{false};
     };
 } // namespace aide::gui
 

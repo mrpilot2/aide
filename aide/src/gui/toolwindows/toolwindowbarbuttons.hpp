@@ -54,7 +54,7 @@ namespace aide::gui
         static void setChecked(const ToolWindowEntry::Bar& bar, bool checked);
         /// Whether @p bar's Tool Window is the Active Tool Window.
         static void setActive(const ToolWindowEntry::Bar& bar, bool active);
-        static void style(QToolButton& button, const QString& title,
+        static void style(ToolWindowBarButton& button, const QString& title,
                           bool showName);
         /// The title and current shortcut of @p activateAction.
         static void updateToolTip(const ToolWindowEntry::Bar& bar,

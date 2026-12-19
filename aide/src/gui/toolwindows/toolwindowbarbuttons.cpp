@@ -79,9 +79,10 @@ ToolWindowBarButton* ToolWindowBarButtons::create(
     return button;
 }
 
-void ToolWindowBarButtons::style(QToolButton& button, const QString& title,
-                                 bool showName)
+void ToolWindowBarButtons::style(ToolWindowBarButton& button,
+                                 const QString& title, bool showName)
 {
+    button.setShowsName(showName);
     // Without an icon the first letter stands in for it.
     if (button.icon().isNull()) {
         button.setText(showName ? title : title.left(1));

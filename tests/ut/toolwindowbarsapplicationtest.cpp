@@ -311,14 +311,19 @@ TEST_CASE("Bar buttons are equally large and centered in their bar",
     fixture.add("Structure", ToolWindowAnchor::Left);
     fixture.add("Log", ToolWindowAnchor::Bottom);
     fixture.showMainWindow();
-    const auto& window          = fixture.mainWindow();
-    const auto* const withIcon  = barButton(window, "Project");
-    const auto* const letter    = barButton(window, "Structure");
-    const auto* const onBottom  = barButton(window, "Log");
+    const auto& window         = fixture.mainWindow();
+    const auto* const withIcon = barButton(window, "Project");
+    const auto* const letter   = barButton(window, "Structure");
+    const auto* const onBottom = barButton(window, "Log");
+    const auto* const more =
+        window.findChild<QAbstractButton*>("aide_moreToolWindows");
     const auto* const leftBar   = bar(window, ToolWindowAnchor::Left);
     const auto* const bottomBar = bar(window, ToolWindowAnchor::Bottom);
 
     REQUIRE(withIcon->size() == letter->size());
+    // Some styles pad a button with a menu; the "⋯" button must not widen
+    // the bar, and with it every button on it.
+    REQUIRE(more->size() == withIcon->size());
     REQUIRE(withIcon->width() == withIcon->height());
     REQUIRE(rectIn(*withIcon, *leftBar).center().x() ==
             leftBar->rect().center().x());

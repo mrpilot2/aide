@@ -47,9 +47,20 @@ void ToolWindowBarButton::setActiveToolWindow(bool active)
     update();
 }
 
+void ToolWindowBarButton::setShowsName(bool showsName)
+{
+    if (m_showsName == showsName) { return; }
+    m_showsName = showsName;
+    updateGeometry();
+}
+
 QSize ToolWindowBarButton::sizeHint() const
 {
-    return QToolButton::sizeHint().expandedTo({minimumSide, minimumSide});
+    const QSize square{minimumSide, minimumSide};
+    if (m_showsName) { return QToolButton::sizeHint().expandedTo(square); }
+    // Not the style's hint: some styles add padding, or room for the menu
+    // indicator, that would make a button wider than the others.
+    return square.expandedTo(iconSize());
 }
 
 void ToolWindowBarButton::paintEvent(QPaintEvent* /*event*/)
