@@ -119,7 +119,8 @@ namespace aide::design
                           QPalette::ButtonText, QPalette::PlaceholderText}) {
             pal.setColor(QPalette::Disabled, role, QColor(tokens.textDisabled));
         }
-        pal.setColor(QPalette::Disabled, QPalette::Highlight, QColor(tokens.border));
+        pal.setColor(QPalette::Disabled, QPalette::Highlight,
+                     QColor(tokens.border));
         return pal;
     }
 
