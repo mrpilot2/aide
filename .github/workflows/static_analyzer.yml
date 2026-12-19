@@ -59,8 +59,32 @@ jobs:
           clang-tidy --version
           cppcheck --version
 
+      # Files whose last clang-tidy run was clean and whose inputs did not change
+      # are skipped, see aide_clang_tidy_cache_launcher() in StaticAnalyzers.cmake.
+      - name: Restore clang-tidy cache
+        uses: actions/cache/restore@v5
+        with:
+          path: .ctcache
+          key: ctcache-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ctcache-${{ matrix.os }}-
+
       # Static Debug
       - name: "Static Debug: Static analysis"
         run: cmake --workflow --preset=workflow-ci-static-unix-static-debug
         env:
           QT_QPA_PLATFORM: offscreen
+          CTCACHE_STATS_DIR: ${{ runner.temp }}/ctcache-stats
+
+      - name: Print clang-tidy cache statistics
+        if: always()
+        run: python3 build/ci-static-unix-static-debug/ctcache/clang_tidy_cache.py --show-stats | grep local || true
+        env:
+          CTCACHE_STATS_DIR: ${{ runner.temp }}/ctcache-stats
+
+      # Also after a failure: the files that were clean need no second analysis.
+      - name: Save clang-tidy cache
+        if: always()
+        uses: actions/cache/save@v5
+        with:
+          path: .ctcache
+          key: ctcache-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}

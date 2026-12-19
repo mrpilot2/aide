@@ -233,6 +233,7 @@ The following CMake options are available (most are set automatically by presets
 | `AIDE_ENABLE_SANITIZER_ADDRESS`   | platform-dependent          | Enable AddressSanitizer           |
 | `AIDE_ENABLE_SANITIZER_UNDEFINED` | platform-dependent          | Enable UndefinedBehaviorSanitizer |
 | `AIDE_ENABLE_CLANG_TIDY`          | `OFF` (client) / `ON` (dev) | Enable clang-tidy                 |
+| `AIDE_ENABLE_CLANG_TIDY_CACHE`    | `OFF` (client) / `ON` (dev) | Cache clean clang-tidy results in `.ctcache/` |
 | `AIDE_ENABLE_CPPCHECK`            | `OFF` (client) / `ON` (dev) | Enable cppcheck                   |
 | `AIDE_ENABLE_CACHE`               | `OFF` (client) / `ON` (dev) | Enable ccache                     |
 | `AIDE_ENABLE_IPO`                 | `OFF`                       | Enable link-time optimization     |

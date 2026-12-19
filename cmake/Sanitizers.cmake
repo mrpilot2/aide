@@ -89,9 +89,15 @@ function(
             "Using MSVC sanitizers requires setting the MSVC environment before building the project. Please manually open the MSVC command prompt and rebuild the project."
           )
         endif()
+        # The address sanitizer needs debug info. Debug and RelWithDebInfo get it
+        # from CMAKE_MSVC_DEBUG_INFORMATION_FORMAT; an explicit /Zi here would
+        # override that and make the objects uncacheable for ccache.
         target_compile_options(
           ${project_name}
-          INTERFACE /fsanitize=${LIST_OF_SANITIZERS} /Zi /INCREMENTAL:NO
+          INTERFACE
+            /fsanitize=${LIST_OF_SANITIZERS}
+            $<$<NOT:$<CONFIG:Debug,RelWithDebInfo>>:/Z7>
+            /INCREMENTAL:NO
         )
         target_compile_definitions(
           ${project_name}

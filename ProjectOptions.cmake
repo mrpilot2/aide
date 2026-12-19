@@ -59,6 +59,7 @@ macro(aide_setup_options)
     option(AIDE_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
     option(AIDE_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
     option(AIDE_ENABLE_CLANG_TIDY "Enable clang-tidy" OFF)
+    option(AIDE_ENABLE_CLANG_TIDY_CACHE "Cache clang-tidy results" OFF)
     option(AIDE_ENABLE_CPPCHECK "Enable cpp-check analysis" OFF)
     option(AIDE_ENABLE_PCH "Enable precompiled headers" OFF)
     option(AIDE_ENABLE_CACHE "Enable ccache" OFF)
@@ -82,6 +83,7 @@ macro(aide_setup_options)
     option(AIDE_ENABLE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
     option(AIDE_ENABLE_UNITY_BUILD "Enable unity builds" OFF)
     option(AIDE_ENABLE_CLANG_TIDY "Enable clang-tidy" ON)
+    option(AIDE_ENABLE_CLANG_TIDY_CACHE "Cache clang-tidy results" ON)
     option(AIDE_ENABLE_CPPCHECK "Enable cpp-check analysis" ON)
     option(AIDE_ENABLE_PCH "Enable precompiled headers" OFF)
     option(AIDE_ENABLE_CACHE "Enable ccache" ON)
@@ -151,6 +153,11 @@ macro(aide_setup_options)
     "Enable clang-tidy"
   )
   add_feature_info(
+    AIDE_ENABLE_CLANG_TIDY_CACHE
+    AIDE_ENABLE_CLANG_TIDY_CACHE
+    "Cache clang-tidy results"
+  )
+  add_feature_info(
     AIDE_ENABLE_CPPCHECK
     AIDE_ENABLE_CPPCHECK
     "Enable cpp-check analysis"
@@ -175,6 +182,7 @@ macro(aide_setup_options)
       AIDE_ENABLE_SANITIZER_MEMORY
       AIDE_ENABLE_UNITY_BUILD
       AIDE_ENABLE_CLANG_TIDY
+      AIDE_ENABLE_CLANG_TIDY_CACHE
       AIDE_ENABLE_CPPCHECK
       AIDE_ENABLE_COVERAGE
       AIDE_ENABLE_PCH

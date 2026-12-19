@@ -71,6 +71,77 @@ macro(aide_enable_cppcheck WARNINGS_AS_ERRORS CPPCHECK_OPTIONS)
   endif()
 endmacro()
 
+# Sets out_launcher to the command that runs clang-tidy through ctcache
+# (https://github.com/matus-chochlik/ctcache), which skips files whose last
+# analysis was clean and whose inputs did not change. Empty when unavailable:
+# clang-tidy then runs uncached.
+function(aide_clang_tidy_cache_launcher clang_tidy out_launcher)
+  set(${out_launcher} "" PARENT_SCOPE)
+
+  find_package(Python3 COMPONENTS Interpreter QUIET)
+  if(NOT Python3_Interpreter_FOUND)
+    message(WARNING "clang-tidy cache requested but Python 3 not found")
+    return()
+  endif()
+
+  # A commit after release 1.2.0, the first with CTCACHE_HASH_INCLUDED_FILES.
+  set(_commit 311a479de1ef92d7f5547181c31fd856f8c6e7cd)
+  set(_sha256 c56963d2ae8fc38d9790dac324ecbc637f7e5f3771c1df69a1e0d91c0c5da30e)
+  set(_script "${CMAKE_BINARY_DIR}/ctcache/clang_tidy_cache.py")
+  set(_script_hash "")
+  if(EXISTS "${_script}")
+    file(SHA256 "${_script}" _script_hash)
+  endif()
+  if(NOT _script_hash STREQUAL _sha256)
+    file(
+      DOWNLOAD
+        "https://raw.githubusercontent.com/matus-chochlik/ctcache/${_commit}/src/ctcache/clang_tidy_cache.py"
+      "${_script}"
+      STATUS _status
+      TIMEOUT 30
+    )
+    if(EXISTS "${_script}")
+      file(SHA256 "${_script}" _script_hash)
+    endif()
+    if(NOT _script_hash STREQUAL _sha256)
+      file(REMOVE "${_script}")
+      message(WARNING "Could not download the clang-tidy cache: ${_status}")
+      return()
+    endif()
+  endif()
+
+  # ctcache does not hash the clang-tidy version, so keep one cache per version.
+  execute_process(
+    COMMAND "${clang_tidy}" --version
+    OUTPUT_VARIABLE _version
+    ERROR_QUIET
+  )
+  string(SHA256 _version_hash "${_version}")
+  string(SUBSTRING "${_version_hash}" 0 12 _version_hash)
+
+  set(
+    AIDE_CLANG_TIDY_CACHE_DIR
+    "${CMAKE_SOURCE_DIR}/.ctcache"
+    CACHE PATH
+    "Directory of the clang-tidy cache"
+  )
+
+  # CTCACHE_HASH_INCLUDED_FILES: hash the sources themselves, not only the
+  # preprocessed output, which lacks NOLINT comments and macro definitions.
+  set(
+    ${out_launcher}
+    ${CMAKE_COMMAND}
+    -E
+    env
+    CTCACHE_DIR=${AIDE_CLANG_TIDY_CACHE_DIR}/${_version_hash}
+    CTCACHE_HASH_INCLUDED_FILES=1
+    ${Python3_EXECUTABLE}
+    ${_script}
+    PARENT_SCOPE
+  )
+  message(STATUS "clang-tidy cache enabled in ${AIDE_CLANG_TIDY_CACHE_DIR}")
+endfunction()
+
 macro(aide_enable_clang_tidy target WARNINGS_AS_ERRORS)
   find_program(CLANGTIDY clang-tidy)
   if(CLANGTIDY)
@@ -121,7 +192,11 @@ macro(aide_enable_clang_tidy target WARNINGS_AS_ERRORS)
     endif()
 
     message("Also setting clang-tidy globally")
-    set(CMAKE_CXX_CLANG_TIDY ${CLANG_TIDY_OPTIONS})
+    set(CLANG_TIDY_LAUNCHER "")
+    if(AIDE_ENABLE_CLANG_TIDY_CACHE)
+      aide_clang_tidy_cache_launcher("${CLANGTIDY}" CLANG_TIDY_LAUNCHER)
+    endif()
+    set(CMAKE_CXX_CLANG_TIDY ${CLANG_TIDY_LAUNCHER} ${CLANG_TIDY_OPTIONS})
   else()
     message(${WARNING_MESSAGE} "clang-tidy requested but executable not found")
   endif()
