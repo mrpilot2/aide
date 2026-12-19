@@ -34,6 +34,20 @@ function(aide_enable_cache)
       CACHE FILEPATH
       "C compiler cache used"
     )
+    # ccache cannot cache MSVC objects whose debug info goes to a shared PDB
+    # (/Zi, CMake's default), so embed it in the objects (/Z7). Visual Studio
+    # generators ignore compiler launchers and keep the default.
+    if(
+      MSVC
+      AND CMAKE_GENERATOR MATCHES "Ninja|Makefiles"
+      AND NOT DEFINED CMAKE_MSVC_DEBUG_INFORMATION_FORMAT
+    )
+      set(
+        CMAKE_MSVC_DEBUG_INFORMATION_FORMAT
+        "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>"
+        PARENT_SCOPE
+      )
+    endif()
   else()
     message(
       WARNING

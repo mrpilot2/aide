@@ -6,4 +6,5 @@ docs/devdocs/api-reference/*
 !docs/devdocs/api-reference/index.md
 .idea
 .ccache/
+.ctcache/
 graphify-out
