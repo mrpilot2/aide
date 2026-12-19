@@ -19,6 +19,8 @@ jobs:
 
       - id: setup_deps
         uses: ./.github/actions/setup_deps
+        with:
+          cache_key: header-sets
 
       # Static Debug
       - name: "Static Debug: Configure"

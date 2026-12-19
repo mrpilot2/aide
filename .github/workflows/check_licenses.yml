@@ -20,6 +20,8 @@ jobs:
 
       - id: setup_deps
         uses: ./.github/actions/setup_deps
+        with:
+          cache_key: licenses
 
       - name: Check third party licenses
         run: cmake --workflow --preset workflow-ci-license-check-unix

@@ -44,6 +44,8 @@ jobs:
 
       - id: setup_deps
         uses: ./.github/actions/setup_deps
+        with:
+          cache_key: help-site
 
       - name: Build demo help test
         run: |

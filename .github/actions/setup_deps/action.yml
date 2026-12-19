@@ -7,8 +7,8 @@ inputs:
   qt_version:
     description: "Version of Qt to install"
     default: 6.9.2
-  ccache_key:
-    description: "Cache key for ccache"
+  cache_key:
+    description: "Scope of the Conan and ccache caches; use a distinct one per job and matrix entry"
     default: "default"
 runs:
   using: "composite"
@@ -33,15 +33,39 @@ runs:
         sudo apt-get update
         sudo apt-get install --yes libxcb1-dev
 
+    # Not cache_packages: its key holds only the Conan version and the OS. Caches
+    # are immutable, so the first job to save one would fix the packages for all
+    # jobs, and those with another compiler or build type would rebuild theirs
+    # on every run.
     - name: Install Conan
+      id: setup_conan
       uses: conan-io/setup-conan@v1.4.0
+
+    # Conan's package ids depend on the compiler, which changes with the runner
+    # image. VCToolsVersion is set by the Windows environment step above.
+    - name: Identify compilers
+      id: compilers
+      shell: bash
+      run: |
+        hash=$({
+          echo "${ImageOS:-} ${VCToolsVersion:-}"
+          cc --version 2>/dev/null || true
+          clang --version 2>/dev/null || true
+        } | git hash-object --stdin)
+        echo "hash=${hash}" >> "$GITHUB_OUTPUT"
+
+    # The Qt version is part of the key because Qt-Advanced-Docking-System is
+    # built against it, but its package id does not encode it.
+    - name: Cache Conan packages
+      uses: actions/cache@v5
       with:
-        cache_packages: true
+        path: ${{ steps.setup_conan.outputs.conan-home }}/p
+        key: conan-${{ steps.setup_conan.outputs.conan-version }}-${{ runner.os }}-${{ inputs.cache_key }}-qt${{ inputs.qt_version }}-${{ steps.compilers.outputs.hash }}-${{ hashFiles('conanfile.py', 'conan_provider.cmake', 'conan/recipes/**') }}
 
     - name: Setup ccache
       uses: hendrikmuhs/ccache-action@v1.2.28
       with:
-          key: ${{ inputs.ccache_key }}-${{ runner.os }}
+          key: ${{ inputs.cache_key }}-${{ runner.os }}
     
     - name: Setup cmake
       uses: jwlawson/actions-setup-cmake@v2

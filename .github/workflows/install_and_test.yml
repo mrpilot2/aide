@@ -25,6 +25,7 @@ jobs:
       - id: setup_deps
         uses: ./.github/actions/setup_deps
         with:
+          cache_key: install
           qt_version: ${{ matrix.qt }}
 
       # The install presets build aIDE with the Tool Windows component (on in
