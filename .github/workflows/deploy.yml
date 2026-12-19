@@ -17,6 +17,8 @@ jobs:
 
       - id: setup_deps
         uses: ./.github/actions/setup_deps
+        with:
+          cache_key: deploy
 
       # Shared Release with packaging
       - name: "Shared Release: Configure and build with preset"

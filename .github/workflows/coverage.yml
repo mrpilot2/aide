@@ -41,6 +41,7 @@ jobs:
       - id: setup_deps
         uses: ./.github/actions/setup_deps
         with:
+          cache_key: coverage
           cmake_version: ${{matrix.cmake}}
           qt_version: ${{ matrix.qt }}
 

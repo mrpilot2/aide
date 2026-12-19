@@ -12,18 +12,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-2022, macos-latest, ubuntu-24.04, ubuntu-26.04]
-        cmake: [3.26, 4.x]
-        qt: [6.9.2]
-
+        # The CMake version hardly affects the compiled code, so only one entry
+        # uses the minimum supported version instead of crossing it with every OS.
         include:
-          - cmake: 3.26
-            cmake_name: CMake 3.26
-          - cmake: 4.x
-            cmake_name: CMake Latest
-
-          - qt: 6.9.2
-            qt_name: Qt6
+          - {os: windows-2022, cmake: "4.x", cmake_name: CMake Latest, qt: 6.9.2, qt_name: Qt6}
+          - {os: macos-latest, cmake: "4.x", cmake_name: CMake Latest, qt: 6.9.2, qt_name: Qt6}
+          - {os: ubuntu-24.04, cmake: "3.26", cmake_name: CMake 3.26, qt: 6.9.2, qt_name: Qt6}
+          - {os: ubuntu-26.04, cmake: "4.x", cmake_name: CMake Latest, qt: 6.9.2, qt_name: Qt6,}
 
     runs-on: ${{ matrix.os }}
     defaults:
@@ -40,7 +35,7 @@ jobs:
         with:
           cmake_version: ${{matrix.cmake}}
           qt_version: ${{ matrix.qt }}
-          ccache_key: build-${{ matrix.os }}-${{ matrix.cmake }}
+          cache_key: build-${{ matrix.os }}
 
       - name: Select preset
         id: preset
