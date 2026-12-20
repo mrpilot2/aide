@@ -19,9 +19,9 @@ aide::AppearanceManager& appearance = app.appearanceManager();
 
 On construction it:
 
-1. Registers the three built-in themes (`System`, `Light`, `Dark`).
+1. Registers the three built-in themes (`System`, `Light`, `Dark`), then the Client Tokens, client QSS and Themes passed to the `ApplicationConfig` (see [Registering a custom theme](#registering-a-custom-theme)).
 2. Restores the last-used theme, font family, and font size from the settings store (defaulting to `System` and the current application font).
-3. Applies that palette, icon theme, and font to the running `QApplication`.
+3. Applies that palette, style sheet, icon theme, and font to the running `QApplication`, once.
 
 The builder also registers the [Appearance settings page](#the-appearance-settings-page) and connects the manager's `appearanceChanged()` signal to the main window's icon refresh, so theme changes made by the user take effect immediately.
 
@@ -57,24 +57,31 @@ A Theme declares its Color Scheme and overrides only the colour Design Tokens it
 
 ### Registering a custom theme
 
-Add your own theme before the user opens the settings dialog (typically right after constructing the `Application`):
+Register your Themes, Client Tokens and client QSS on the `ApplicationConfig` you build the `Application` from. They are all in place at the first apply, so a persisted choice of a custom Theme is applied once at startup, without first showing another Theme:
 
 ```cpp
 constexpr QRgb blueWindow{0xDCEBFF};
 constexpr QRgb blueSurface{0xC8DCFF};
 
-app.appearanceManager().registerTheme(
-    {.name            = "Demo Blue",
-     .colorScheme     = aide::ColorScheme::Light,
-     .colors          = aide::ThemeColors{.window  = QColor(blueWindow),
-                                          .surface = QColor(blueSurface)},
-     .iconThemeName   = "",
-     .iconSearchPaths = {}});
+const aide::Application app(
+    argc, argv,
+    aide::ApplicationConfig{}
+        .defineToken("dps-bar", QColor(lightDpsBar), QColor(darkDpsBar))
+        .addStyleSheet("QLabel#dps { background: ${dps-bar}; }")
+        .registerTheme(
+            {.name            = "Demo Blue",
+             .colorScheme     = aide::ColorScheme::Light,
+             .colors          = aide::ThemeColors{.window  = QColor(blueWindow),
+                                                  .surface = QColor(blueSurface)},
+             .iconThemeName   = "",
+             .iconSearchPaths = {}}));
 ```
+
+The same calls exist on `app.appearanceManager()` (`defineToken()`, `addStyleSheet()`, `registerTheme()`) for contributions made later, e.g. by plugins: each takes effect immediately. A Theme registered there after startup is still applied if it is the persisted choice.
 
 The active Theme's token values can be read with `color("accent")` (an invalid `QColor` for an unknown name) and `metric("radius-control")` (0 for an unknown name); `severityColor()` returns the `severity-*` tokens.
 
-Registered themes appear automatically in the Appearance settings page combo box. Registering a theme whose `name` already exists throws `std::invalid_argument`.
+Registered themes appear automatically in the Appearance settings page combo box. Registering a theme whose `name` already exists logs a warning and keeps the first one.
 
 !!! warning "Magic numbers"
     `dev` and `ci-static` builds treat `readability-magic-numbers` as an error. Extract every `QColor` component into a named `constexpr` before it appears in source. See *Common pitfalls* in `CLAUDE.md`.
