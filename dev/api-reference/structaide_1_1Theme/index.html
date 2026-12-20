@@ -1690,6 +1690,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-clientcolors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable clientColors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-metrics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1784,6 +1795,10 @@ summary: A named look: a declared Color Scheme, the colour Design Tokens that di
 <td><strong><a href="./#variable-colors">colors</a></strong> <br>Colour token overrides; unset tokens use the Color Scheme's values.</td>
 </tr>
 <tr>
+<td>QHash&lt; QString, QColor &gt;</td>
+<td><strong><a href="./#variable-clientcolors">clientColors</a></strong></td>
+</tr>
+<tr>
 <td><a href="../namespaceaide/#using-thememetrics">ThemeMetrics</a></td>
 <td><strong><a href="./#variable-metrics">metrics</a></strong> <br>Metric token overrides; unset tokens use the shared defaults.</td>
 </tr>
@@ -1809,19 +1824,23 @@ summary: A named look: a declared Color Scheme, the colour Design Tokens that di
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ThemeColors</span><span class="w"> </span><span class="n">colors</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <p>Colour token overrides; unset tokens use the Color Scheme's values. </p>
+<h3 id="variable-clientcolors">variable clientColors<a class="headerlink" href="#variable-clientcolors" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QHash</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QString</span><span class="p">,</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">clientColors</span><span class="w"> </span><span class="p">{};</span>
+</code></pre></div>
+<p>Client Token overrides by token name; Client Tokens not listed use the value defined for colorScheme. </p>
 <h3 id="variable-metrics">variable metrics<a class="headerlink" href="#variable-metrics" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">ThemeMetrics</span><span class="w"> </span><span class="n">metrics</span><span class="w"> </span><span class="p">{};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">ThemeMetrics</span><span class="w"> </span><span class="n">metrics</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <p>Metric token overrides; unset tokens use the shared defaults. </p>
 <h3 id="variable-iconthemename">variable iconThemeName<a class="headerlink" href="#variable-iconthemename" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">iconThemeName</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">iconThemeName</span><span class="p">;</span>
 </code></pre></div>
 <p>Icon theme to activate. Empty selects aIDE's bundled icon set matching colorScheme. </p>
 <h3 id="variable-iconsearchpaths">variable iconSearchPaths<a class="headerlink" href="#variable-iconsearchpaths" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">iconSearchPaths</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">iconSearchPaths</span><span class="p">;</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-20 at 11:26:57 +0000</p>
+<p>Updated on 2026-12-20 at 12:02:36 +0000</p>
 
 
 

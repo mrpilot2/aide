@@ -1827,6 +1827,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-definetoken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function defineToken
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1935,6 +1946,10 @@
 <td>void</td>
 <td><strong><a href="./#function-applyappearance">applyAppearance</a></strong>(const QString &amp; themeName, const QString &amp; fontFamily, int fontSizePoints)</td>
 </tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#function-definetoken">defineToken</a></strong>(const QString &amp; name, const QColor &amp; lightValue, const QColor &amp; darkValue)<br>Defines the Client Token <code>name</code> with one value per Color Scheme.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
@@ -2004,8 +2019,17 @@
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">fontSizePoints</span>
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">)</span>
 </code></pre></div>
+<h3 id="function-definetoken">function defineToken<a class="headerlink" href="#function-definetoken" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">defineToken</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">lightValue</span><span class="p">,</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">darkValue</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">)</span>
+</code></pre></div>
+<p>Defines the Client Token <code>name</code> with one value per Color Scheme. </p>
+<p>Every <a href="../structaide_1_1Theme/">Theme</a> resolves the token by its Color Scheme (the System <a href="../structaide_1_1Theme/">Theme</a> by the OS preference) unless it overrides it in <a href="../structaide_1_1Theme/#variable-clientcolors">Theme::clientColors</a>; <a href="./#function-color">color()</a> returns the active value. Re-applies the active <a href="../structaide_1_1Theme/">Theme</a> and emits <a href="./#signal-appearancechanged">appearanceChanged()</a>. A name that is already an aIDE Design Token or a defined Client Token logs a warning and is ignored. </p>
 <hr />
-<p>Updated on 2026-12-20 at 11:26:57 +0000</p>
+<p>Updated on 2026-12-20 at 12:02:36 +0000</p>
 
 
 
