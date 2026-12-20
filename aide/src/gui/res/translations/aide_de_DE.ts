@@ -386,43 +386,43 @@
     <name>aide::core::ToolWindowLayoutCommands</name>
     <message>
         <source>Default</source>
-        <translation>افتراضي</translation>
+        <translation>Standard</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation>مخصص</translation>
+        <translation>Benutzerdefiniert</translation>
     </message>
     <message>
         <source>Save Current Layout as New…</source>
-        <translation>حفظ التخطيط الحالي كتخطيط جديد…</translation>
+        <translation>Aktuelles Layout als neues speichern…</translation>
     </message>
     <message>
         <source>Save Current Layout as New</source>
-        <translation>حفظ التخطيط الحالي كتخطيط جديد</translation>
+        <translation>Aktuelles Layout als neues speichern</translation>
     </message>
     <message>
         <source>Rename Layout</source>
-        <translation>إعادة تسمية التخطيط</translation>
+        <translation>Layout umbenennen</translation>
     </message>
     <message>
         <source>Enter a name for the layout.</source>
-        <translation>أدخل اسمًا للتخطيط.</translation>
+        <translation>Geben Sie einen Namen für das Layout ein.</translation>
     </message>
     <message>
         <source>A layout with this name already exists.</source>
-        <translation>يوجد تخطيط بهذا الاسم بالفعل.</translation>
+        <translation>Ein Layout mit diesem Namen ist bereits vorhanden.</translation>
     </message>
     <message>
         <source>No saved layouts</source>
-        <translation>لا توجد تخطيطات محفوظة</translation>
+        <translation>Keine gespeicherten Layouts</translation>
     </message>
     <message>
         <source>Rename</source>
-        <translation>إعادة تسمية</translation>
+        <translation>Umbenennen</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation>حذف</translation>
+        <translation>Löschen</translation>
     </message>
 </context>
 <context>
@@ -567,7 +567,7 @@
     <name>aide::gui::MainWindow</name>
     <message>
         <source>Layouts</source>
-        <translation>التخطيطات</translation>
+        <translation>Layouts</translation>
     </message>
     <message>
         <source>Quit</source>
@@ -703,7 +703,7 @@
     <name>aide::gui::ToolWindowLayoutNameDialog</name>
     <message>
         <source>Layout name:</source>
-        <translation>اسم التخطيط:</translation>
+        <translation>Layoutname:</translation>
     </message>
 </context>
 <context>

@@ -119,7 +119,7 @@
     </message>
     <message>
         <source>Notification Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Journal des notifications</translation>
     </message>
 </context>
 <context>

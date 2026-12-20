@@ -119,7 +119,7 @@
     </message>
     <message>
         <source>Notification Log</source>
-        <translation type="unfinished"></translation>
+        <translation>सूचना लॉग</translation>
     </message>
 </context>
 <context>
