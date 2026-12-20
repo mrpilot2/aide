@@ -79,6 +79,9 @@ namespace aide::test
         void userClicksBarButton(const HierarchicalId& id) const;
         void userDropsAt(const HierarchicalId& id, ToolWindowPlace place) const;
         void userRemovesFromBar(const HierarchicalId& id) const;
+        /// Picks @p direction in the options menu's Resize.
+        void userStretches(const HierarchicalId& id,
+                           core::ToolWindowStretch direction) const;
         /// Drags the edge of the shown @p id until it has the size @p size.
         void userResizes(const HierarchicalId& id, int size);
         void userFocuses(const HierarchicalId& id);
@@ -107,6 +110,9 @@ namespace aide::test
         {
             explicit Window(const ToolWindowDescriptor& descriptor);
 
+            /// Only a shown Dock Pinned one can be maximized and stretched.
+            [[nodiscard]] bool isDocked() const;
+
             HierarchicalId id;
             ToolWindowPlace place;
             std::optional<int> size;
@@ -125,7 +131,7 @@ namespace aide::test
         void present(Window& window, ToolWindowPlace place);
         void moveFocus(const std::optional<std::string>& target);
         void loseFocus(const std::string& name);
-        void restoreSize(const std::string& name);
+        void clearMaximized(const std::string& name);
 
         core::ToolWindowViewListener* m_listener{nullptr};
         std::map<std::string, Window> m_windows;

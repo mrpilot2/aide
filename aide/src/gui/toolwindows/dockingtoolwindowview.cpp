@@ -371,7 +371,9 @@ void DockingToolWindowView::createOptionsMenu(Entry& entry)
                 },
             .stretch =
                 [this, id = id](ToolWindowStretch direction) {
-                    stretchToolWindow(id, direction);
+                    if (m_listener != nullptr) {
+                        m_listener->onUserStretchesToolWindow(id, direction);
+                    }
                 },
             .removeFromBar =
                 [this, id = id] {

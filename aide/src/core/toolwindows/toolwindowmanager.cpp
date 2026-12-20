@@ -532,6 +532,12 @@ void ToolWindowManager::onUserChangesViewMode(const HierarchicalId& id,
     setViewMode(id, mode);
 }
 
+void ToolWindowManager::onUserStretchesToolWindow(const HierarchicalId& id,
+                                                  ToolWindowStretch direction)
+{
+    stretch(id, direction);
+}
+
 void ToolWindowManager::setRemovedFromBar(const HierarchicalId& id,
                                           bool removed)
 {

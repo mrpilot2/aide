@@ -131,6 +131,8 @@ namespace aide::core
         void onUserRemovesFromBar(const HierarchicalId& id) override;
         void onUserChangesViewMode(const HierarchicalId& id,
                                    ToolWindowViewMode mode) override;
+        void onUserStretchesToolWindow(const HierarchicalId& id,
+                                       ToolWindowStretch direction) override;
 
     private:
         struct Entry

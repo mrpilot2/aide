@@ -331,6 +331,18 @@ TEST_CASE("A shown Tool Window can be maximized and stretched",
     REQUIRE_FALSE(session.view.isMaximized(PROJECT));
 }
 
+TEST_CASE("Resize in the options menu stretches the Tool Window",
+          "[ToolWindowManager]")
+{
+    ThreeToolWindows session;
+    session.manager.show(PROJECT);
+
+    session.view.userStretches(PROJECT, ToolWindowStretch::Left);
+
+    REQUIRE(session.view.stretchesOf(PROJECT) ==
+            std::vector{ToolWindowStretch::Left});
+}
+
 TEST_CASE("Without a view the Tool Window Manager ignores every command",
           "[ToolWindowManager]")
 {
