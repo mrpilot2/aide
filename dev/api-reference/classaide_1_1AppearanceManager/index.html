@@ -1893,7 +1893,7 @@
 <tbody>
 <tr>
 <td></td>
-<td><strong><a href="./#function-appearancemanager">AppearanceManager</a></strong>(std::shared_ptr&lt; <a href="../classaide_1_1SettingsInterface/">SettingsInterface</a> &gt; settings, QObject * parent =nullptr)</td>
+<td><strong><a href="./#function-appearancemanager">AppearanceManager</a></strong>(std::shared_ptr&lt; <a href="../classaide_1_1SettingsInterface/">SettingsInterface</a> &gt; settings, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger =nullptr, QObject * parent =nullptr)</td>
 </tr>
 <tr>
 <td>void</td>
@@ -1950,9 +1950,11 @@
 <h3 id="function-appearancemanager">function AppearanceManager<a class="headerlink" href="#function-appearancemanager" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">AppearanceManager</span><span class="p">(</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">settings</span><span class="p">,</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="nb">nullptr</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="w"> </span><span class="o">=</span><span class="nb">nullptr</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">parent</span><span class="w"> </span><span class="o">=</span><span class="nb">nullptr</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span>
 </code></pre></div>
+<p>Misuse of the API (duplicate or unknown <a href="../structaide_1_1Theme/">Theme</a> names, unknown token names) never throws: it logs a warning through <code>logger</code> and degrades gracefully. A null <code>logger</code> drops the warnings. </p>
 <h3 id="function-registertheme">function registerTheme<a class="headerlink" href="#function-registertheme" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">registerTheme</span><span class="p">(</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">Theme</span><span class="w"> </span><span class="n">theme</span>
@@ -1987,14 +1989,14 @@
 <a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>The active <a href="">Theme</a>'s value of the colour Design Token <code>tokenName</code> (kebab-case, e.g. <code>"accent"</code>, <code>"severity-error"</code>). </p>
-<p>Returns an invalid QColor for an unknown token name. </p>
+<p>Logs a warning and returns an invalid QColor for an unknown token name. </p>
 <h3 id="function-metric">function metric<a class="headerlink" href="#function-metric" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">metric</span><span class="p">(</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tokenName</span>
 <a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>The active <a href="">Theme</a>'s value, in pixels, of the metric Design Token <code>tokenName</code> (e.g. <code>"radius-control"</code>, <code>"space-md"</code>). </p>
-<p>Returns 0 for an unknown token name. </p>
+<p>Logs a warning and returns 0 for an unknown token name. </p>
 <h3 id="function-applyappearance">function applyAppearance<a class="headerlink" href="#function-applyappearance" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">applyAppearance</span><span class="p">(</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">themeName</span><span class="p">,</span>
@@ -2003,7 +2005,7 @@
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">)</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-20 at 10:23:21 +0000</p>
+<p>Updated on 2026-12-20 at 11:26:57 +0000</p>
 
 
 
