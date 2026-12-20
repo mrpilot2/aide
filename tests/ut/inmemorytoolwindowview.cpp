@@ -16,6 +16,11 @@ InMemoryToolWindowView::Window::Window(const ToolWindowDescriptor& descriptor)
     , options{std::make_unique<MenuContainer>(nullptr)}
 {}
 
+bool InMemoryToolWindowView::Window::isDocked() const
+{
+    return shown && viewMode == ToolWindowViewMode::DockPinned;
+}
+
 InMemoryToolWindowView::InMemoryToolWindowView()  = default;
 InMemoryToolWindowView::~InMemoryToolWindowView() = default;
 
@@ -42,7 +47,7 @@ void InMemoryToolWindowView::setContent(const HierarchicalId& id,
 void InMemoryToolWindowView::removeToolWindow(const HierarchicalId& id)
 {
     loseFocus(id.name());
-    restoreSize(id.name());
+    clearMaximized(id.name());
     m_windows.erase(id.name());
 }
 
@@ -68,7 +73,10 @@ void InMemoryToolWindowView::setViewMode(const HierarchicalId& id,
     auto* toolWindow = find(id);
     if (toolWindow == nullptr || toolWindow->viewMode == mode) { return; }
     toolWindow->viewMode = mode;
-    if (toolWindow->shown) { loseFocus(id.name()); }
+    if (toolWindow->shown) {
+        clearMaximized(id.name());
+        loseFocus(id.name());
+    }
 }
 
 void InMemoryToolWindowView::showToolWindow(const HierarchicalId& id,
@@ -83,7 +91,7 @@ void InMemoryToolWindowView::showToolWindow(const HierarchicalId& id,
 void InMemoryToolWindowView::hideToolWindow(const HierarchicalId& id)
 {
     if (auto* toolWindow = find(id); toolWindow != nullptr) {
-        restoreSize(id.name());
+        clearMaximized(id.name());
         loseFocus(id.name());
         toolWindow->shown = false;
     }
@@ -149,6 +157,7 @@ void InMemoryToolWindowView::setToolWindowSize(const HierarchicalId& id,
                                                std::optional<int> size)
 {
     if (auto* toolWindow = find(id); toolWindow != nullptr) {
+        clearMaximized(id.name());
         toolWindow->size = size;
     }
 }
@@ -163,7 +172,7 @@ void InMemoryToolWindowView::stretchToolWindow(const HierarchicalId& id,
                                                ToolWindowStretch direction)
 {
     if (auto* toolWindow = find(id);
-        toolWindow != nullptr && toolWindow->shown) {
+        toolWindow != nullptr && toolWindow->isDocked()) {
         toolWindow->stretches.push_back(direction);
     }
 }
@@ -173,7 +182,7 @@ void InMemoryToolWindowView::toggleMaximized(const HierarchicalId& id)
     const bool wasMaximized = m_maximized == id.name();
     m_maximized.reset();
     if (const auto* toolWindow = find(id);
-        !wasMaximized && toolWindow != nullptr && toolWindow->shown) {
+        !wasMaximized && toolWindow != nullptr && toolWindow->isDocked()) {
         m_maximized = id.name();
     }
 }
@@ -192,6 +201,14 @@ void InMemoryToolWindowView::userDropsAt(const HierarchicalId& id,
 void InMemoryToolWindowView::userRemovesFromBar(const HierarchicalId& id) const
 {
     if (m_listener != nullptr) { m_listener->onUserRemovesFromBar(id); }
+}
+
+void InMemoryToolWindowView::userStretches(const HierarchicalId& id,
+                                           ToolWindowStretch direction) const
+{
+    if (m_listener != nullptr) {
+        m_listener->onUserStretchesToolWindow(id, direction);
+    }
 }
 
 void InMemoryToolWindowView::userResizes(const HierarchicalId& id, int size)
@@ -280,7 +297,7 @@ const InMemoryToolWindowView::Window& InMemoryToolWindowView::window(
 void InMemoryToolWindowView::present(Window& window, ToolWindowPlace place)
 {
     if (window.place == place) { return; }
-    restoreSize(window.id.name());
+    clearMaximized(window.id.name());
     // A width is no height: the size is only kept along the same edge.
     const bool wasBottom = window.place.anchor == ToolWindowAnchor::Bottom;
     const bool isBottom  = place.anchor == ToolWindowAnchor::Bottom;
@@ -316,7 +333,7 @@ void InMemoryToolWindowView::loseFocus(const std::string& name)
     if (m_focused == name) { m_focused.reset(); }
 }
 
-void InMemoryToolWindowView::restoreSize(const std::string& name)
+void InMemoryToolWindowView::clearMaximized(const std::string& name)
 {
     if (m_maximized == name) { m_maximized.reset(); }
 }

@@ -84,6 +84,10 @@ namespace aide::core
         /// The user picked @p mode in the options menu's View Mode.
         virtual void onUserChangesViewMode(const HierarchicalId& id,
                                            ToolWindowViewMode mode) = 0;
+
+        /// The user picked @p direction in the options menu's Resize.
+        virtual void onUserStretchesToolWindow(const HierarchicalId& id,
+                                               ToolWindowStretch direction) = 0;
     };
 
     /**
