@@ -1838,6 +1838,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-addstylesheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function addStyleSheet
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1950,6 +1961,10 @@
 <td>void</td>
 <td><strong><a href="./#function-definetoken">defineToken</a></strong>(const QString &amp; name, const QColor &amp; lightValue, const QColor &amp; darkValue)<br>Defines the Client Token <code>name</code> with one value per Color Scheme.</td>
 </tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#function-addstylesheet">addStyleSheet</a></strong>(const QString &amp; qss)<br>Appends the client QSS <code>qss</code> after aIDE's style sheet, for every <a href="">Theme</a>, so client rules win at equal specificity.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="public-signals-documentation">Public Signals Documentation<a class="headerlink" href="#public-signals-documentation" title="Permanent link">&para;</a></h2>
@@ -2028,8 +2043,15 @@
 </code></pre></div>
 <p>Defines the Client Token <code>name</code> with one value per Color Scheme. </p>
 <p>Every <a href="../structaide_1_1Theme/">Theme</a> resolves the token by its Color Scheme (the System <a href="../structaide_1_1Theme/">Theme</a> by the OS preference) unless it overrides it in <a href="../structaide_1_1Theme/#variable-clientcolors">Theme::clientColors</a>; <a href="./#function-color">color()</a> returns the active value. Re-applies the active <a href="../structaide_1_1Theme/">Theme</a> and emits <a href="./#signal-appearancechanged">appearanceChanged()</a>. A name that is already an aIDE Design Token or a defined Client Token logs a warning and is ignored. </p>
+<h3 id="function-addstylesheet">function addStyleSheet<a class="headerlink" href="#function-addstylesheet" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">addStyleSheet</span><span class="p">(</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">qss</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Appends the client QSS <code>qss</code> after aIDE's style sheet, for every <a href="">Theme</a>, so client rules win at equal specificity. </p>
+<p><code>${token-name}</code> placeholders resolve against the active <a href="../structaide_1_1Theme/">Theme</a>'s aIDE Design Tokens and Client Tokens and re-resolve on every <a href="../structaide_1_1Theme/">Theme</a> switch. An unknown placeholder logs a warning and is left as it is. Style sheets apply in registration order. Re-applies the active <a href="../structaide_1_1Theme/">Theme</a> and emits <a href="./#signal-appearancechanged">appearanceChanged()</a>. </p>
 <hr />
-<p>Updated on 2026-12-20 at 12:02:36 +0000</p>
+<p>Updated on 2026-12-20 at 13:32:08 +0000</p>
 
 
 
