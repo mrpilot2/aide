@@ -234,8 +234,8 @@ QProgressBar#aideNotificationCountdown::chunk { background-color: ${text-muted};
   (`QLabel#demoDescription`) a `demo-accent` left border and `text-muted`
   text, using the `space-xs` and `space-md` metrics.
 
-Switch between System, Light, Dark and Demo Blue in **Settings → Appearance** to
-see the token and the style sheet follow the Theme. The
+Switch between System, Light, Dark and Demo Blue in **Settings → Appearance &
+Behavior → Appearance** to see the token and the style sheet follow the Theme. The
 `ut.aide.demo.application` tests check the same through the public API.
 
 ---

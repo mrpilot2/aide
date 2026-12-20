@@ -4,7 +4,7 @@ aIDE's help system opens **Help Pages** from your application's own web help in 
 
 - the Help menu's **Help Contents** action, a **Context Help** action (F1 by default) and a **Help** button in the Settings dialog;
 - C++ calls to bind **Help Topics** to settings pages and widgets, and to remap or disable them;
-- End-User Help pages for its own Settings dialog pages, to include in your site (see [Building the Help Site](help-site.md));
+- End-User Help pages for its own Settings dialog pages and Tool Windows, to include in your site (see [Building the Help Site](help-site.md));
 - `Application::declaredHelpTopics()`, so a test can check that every topic has a page (see [Help Coverage Test](coverage-test.md)).
 
 aIDE never checks at runtime that a page exists, and never adds a version to a URL. Versioning and fallback for unknown topics are your docs server's job (see [Versioned Help](versioning.md)).

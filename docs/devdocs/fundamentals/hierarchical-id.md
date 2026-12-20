@@ -24,6 +24,9 @@ aide::HierarchicalId fileNew2 =
     aide::HierarchicalId("Main Menu").addLevel("File").addLevel("New");
 ```
 
+!!! warning "Pass strings that outlive the ID"
+    A `HierarchicalId` stores the `const char*` of each level, not a copy. Use string literals, or keep the strings alive as long as any copy of the ID.
+
 ### Chaining modes
 
 `operator()` and `addLevel()` have two overloads each:
@@ -109,8 +112,18 @@ auto fileQuitAction     = actionRegistry->action(CONSTANTS().FILE_QUIT);
 |---|---|
 | `CONSTANTS().MAIN_MENU` | `"Main Menu"` |
 | `CONSTANTS().MENU_FILE` | `"Main Menu.File"` |
+| `CONSTANTS().MENU_VIEW` | `"Main Menu.View"` |
+| `CONSTANTS().MENU_WINDOW` | `"Main Menu.Window"` |
 | `CONSTANTS().MENU_HELP` | `"Main Menu.Help"` |
 | `CONSTANTS().FILE_SETTINGS` | `"Main Menu.File.Settings"` |
 | `CONSTANTS().FILE_QUIT` | `"Main Menu.File.Quit"` |
+| `CONSTANTS().VIEW_FULLSCREEN` | `"Main Menu.View.Full Screen"` |
+| `CONSTANTS().HELP_CONTENTS` | `"Main Menu.Help.Help Contents"` |
+| `CONSTANTS().HELP_CONTEXT_HELP` | `"Main Menu.Help.Context Help"` |
+| `CONSTANTS().HELP_SHOW_LOG_IN_FILE_MANAGER` | `"Main Menu.Help.Show Log in File Manager"` |
+| `CONSTANTS().HELP_REPORT_BUG` | `"Main Menu.Help.Report Bug in aIDE"` |
 | `CONSTANTS().HELP_ABOUT_AIDE` | `"Main Menu.Help.About Aide"` |
 | `CONSTANTS().HELP_ABOUT_QT` | `"Main Menu.Help.About Qt"` |
+| `CONSTANTS().SETTINGS_NOTIFICATIONS` | `"Appearance & Behavior.Notifications"` (settings page) |
+
+The IDs of the Window menu's actions are listed in [Tool Windows](../ui/tool-windows.md#the-window-menu). An ID being defined doesn't mean its action is registered: several depend on an [ApplicationConfig feature](application-config.md#available-features).

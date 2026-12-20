@@ -96,6 +96,8 @@ nav:
     - Widgets:
       - AideTreeView: ui/widgets/aidetreeview.md
       - AideTableView: ui/widgets/aidetableview.md
+      - AideGroupBox: ui/widgets/aidegroupbox.md
+      - AideDialog: ui/widgets/aidedialog.md
       - SearchFilterWidget: ui/widgets/search-filter-widget.md
       - SearchLineEdit: ui/widgets/search-line-edit.md
     - Translations: ui/translations.md

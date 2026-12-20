@@ -23,29 +23,30 @@ int main(int argc, char* argv[])
 ```
 
 !!! warning
-    Constructing `aide::Application` without setting `OrganizationName` and `ApplicationName` first will cause a runtime assertion failure.
+    Constructing `aide::Application` without an organization name throws `std::runtime_error`. Without an application name, Qt falls back to the executable's name, so set both.
 
 ---
 
 ## 2. Access the main window
 
-`app.mainWindow()` returns a `shared_ptr<QMainWindow>`. Set your central widget on it:
+`app.mainWindow()` returns a `shared_ptr<aide::core::MainWindowInterface>`, a `QMainWindow`. Set your central widget on it:
 
 ```cpp
 #include <QLabel>
+#include <aide/mainwindowinterface.hpp>
 
 auto mainWindow = app.mainWindow();
 mainWindow->setCentralWidget(
     new QLabel("Hello from aIDE!", mainWindow.get()));
 ```
 
-The main window already has a `File` and `Help` menu. You do not need to create them.
+The main window already has `File`, `View` and `Help` menus. You do not need to create them.
 
 ---
 
 ## 3. Add a settings page
 
-Subclass `aide::core::SettingsPage`, implement the four required methods, then register it:
+Subclass `aide::core::SettingsPage`, implement the four required methods, then register it with the application's registry:
 
 ```cpp
 #include <aide/settings/settingspage.hpp>
@@ -53,10 +54,9 @@ Subclass `aide::core::SettingsPage`, implement the four required methods, then r
 #include <aide/aidesettingsprovider.hpp>
 #include <aide/hierarchicalid.hpp>
 
-aide::core::SettingsPageRegistry::addPage(
-    std::make_unique<MySettingsPage>(
-        aide::HierarchicalId("My App")("Preferences"),
-        aide::AideSettingsProvider::unversionableSettings()));
+app.settingsPageRegistry().addPage(std::make_unique<MySettingsPage>(
+    aide::HierarchicalId("My App")("Preferences"),
+    aide::AideSettingsProvider::versionableSettings()));
 ```
 
 The `HierarchicalId` controls where the page appears in the settings tree. See [Adding Settings Pages](../core/settings/adding-settings-pages.md) for details on implementing `SettingsPage`.
@@ -68,25 +68,26 @@ The `HierarchicalId` controls where the page appears in the settings tree. See [
 Use the action registry to look up an existing menu and insert an action:
 
 ```cpp
+#include <QAction>
+#include <QMenu>
 #include <aide/aideconstants.hpp>
 #include <aide/menucontainerinterface.hpp>
 
 using aide::constants::CONSTANTS;
 
 auto actionRegistry = app.actionRegistry();
-auto fileMenuContainer = actionRegistry->getMenuContainer(
-    aide::HierarchicalId("Main Menu")("File"));
-
-auto actionNew = std::make_shared<QAction>(QObject::tr("New Project..."));
+auto fileMenuContainer =
+    actionRegistry->getMenuContainer(CONSTANTS().MENU_FILE);
 
 if (fileMenuContainer.has_value()) {
     auto* fileMenu = fileMenuContainer.value()->menu();
-    actionNew->setParent(fileMenu);
+    auto* actionNew =
+        new QAction(QObject::tr("New Project..."), fileMenu);
 
     // Insert before the Settings action
     fileMenu->insertAction(
         actionRegistry->action(CONSTANTS().FILE_SETTINGS).value(),
-        actionNew.get());
+        actionNew);
 
     // Register so it appears in the keymap settings page
     actionRegistry->registerAction(
@@ -110,11 +111,8 @@ return aide::Application::exec();
 ```cpp
 #include <QLabel>
 
-#include <aide/aideconstants.hpp>
-#include <aide/aidesettingsprovider.hpp>
 #include <aide/application.hpp>
-#include <aide/menucontainerinterface.hpp>
-#include <aide/settings/settingspageregistry.hpp>
+#include <aide/mainwindowinterface.hpp>
 
 int main(int argc, char* argv[])
 {

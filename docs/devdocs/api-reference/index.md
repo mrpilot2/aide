@@ -32,10 +32,10 @@ The entire aIDE public API lives under the `aide` namespace:
 
 | Namespace | Description |
 |---|---|
-| `aide` | Core types: `Application`, `HierarchicalId`, `ActionRegistryInterface`, `SettingsInterface` |
-| `aide::core` | Settings pages, `SettingsPageRegistry`, `LoggerFactory` |
+| `aide` | Core types: `Application`, `ApplicationConfig`, `HierarchicalId`, `ActionRegistryInterface`, `SettingsInterface`, `AppearanceManager`, `Theme`, `NotificationManagerInterface`, `ToolWindowManagerInterface`, `HelpTopicId` |
+| `aide::core` | `MainWindowInterface`, `SettingsPage`, `SettingsPageRegistry`, `LoggerFactory` |
 | `aide::gui` | `TranslatorInterface` |
-| `aide::widgets` | `AideTreeView`, `AideTableView`, `SearchFilterWidget`, `SearchLineEdit` |
+| `aide::widgets` | `AideTreeView`, `AideTableView`, `AideGroupBox`, `AideDialog`, `SearchFilterWidget`, `SearchLineEdit`, `Banner`, `GotItTooltip`, `NotificationView` |
 | `aide::constants` | `CONSTANTS()` — well-known `HierarchicalId` values |
 
 ---
@@ -45,22 +45,52 @@ The entire aIDE public API lives under the `aide` namespace:
 All public headers are installed under the `aide/` prefix:
 
 ```
-aide/application.hpp
 aide/actionregistryinterface.hpp
-aide/aidesettingsprovider.hpp
 aide/aideconstants.hpp
-aide/hierarchicalid.hpp
-aide/loggerinterface.hpp
-aide/logger/loggerfactory.hpp
-aide/logger/log_helper_macros.hpp
-aide/menucontainerinterface.hpp
-aide/settingsinterface.hpp
-aide/settings/settingspage.hpp
-aide/settings/settingspageregistry.hpp
+aide/aidesettingsprovider.hpp
+aide/appearancemanager.hpp
+aide/appearanceregistrations.hpp
+aide/application.hpp
+aide/applicationconfig.hpp
+aide/builtintoolwindows.hpp
+aide/colorscheme.hpp
+aide/githubrepository.hpp
 aide/gui/translatorinterface.hpp
+aide/gui/widgets/aidedialog.hpp
+aide/gui/widgets/aidegroupbox.hpp
 aide/gui/widgets/aidetableview.hpp
 aide/gui/widgets/aidetreeview.hpp
+aide/gui/widgets/banner.hpp
+aide/gui/widgets/gotittooltip.hpp
+aide/gui/widgets/notificationballoon.hpp
+aide/gui/widgets/notificationview.hpp
 aide/gui/widgets/searchfilterwidget.hpp
 aide/gui/widgets/searchlineedit.hpp
+aide/helptopicid.hpp
+aide/hierarchicalid.hpp
+aide/logger/log_helper_macros.hpp
+aide/logger/loggerfactory.hpp
+aide/logger/qtlogsink.hpp
+aide/loggerinterface.hpp
+aide/mainwindowinterface.hpp
+aide/menucontainerinterface.hpp
+aide/notification.hpp
+aide/notificationaction.hpp
+aide/notificationballoonplacement.hpp
+aide/notificationdisplaytype.hpp
+aide/notificationgroup.hpp
+aide/notificationid.hpp
+aide/notificationmanager.hpp
+aide/notificationmanagerinterface.hpp
+aide/notificationtype.hpp
+aide/settings/settingspage.hpp
+aide/settings/settingspageregistry.hpp
+aide/settingsinterface.hpp
+aide/theme.hpp
+aide/themetokens.hpp
+aide/toolwindowdescriptor.hpp
+aide/toolwindowmanagerinterface.hpp
+aide/urllauncherinterface.hpp
 aide/utils/systemmemory.hpp
+aide/widgethelptopic.hpp
 ```

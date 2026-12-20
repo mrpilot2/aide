@@ -175,7 +175,7 @@ where `<qrc-prefix>` matches the path passed to `addIconSearchPath()`. When the 
 
 ## The Appearance settings page
 
-`ApplicationBuilder` registers `aide::gui::AppearancePage` into the [settings dialog](settings/adding-settings-pages.md) automatically — it appears under **Appearance**. The page lets the user choose:
+`ApplicationBuilder` registers `aide::gui::AppearancePage` into the [settings dialog](settings/adding-settings-pages.md) automatically — it appears under **Appearance & Behavior → Appearance**. The page lets the user choose:
 
 - the **theme** (any registered theme, including custom ones),
 - the **font family** (via a `QFontComboBox`),

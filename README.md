@@ -31,12 +31,17 @@ Think of it as the [IntelliJ Platform](https://www.jetbrains.com/opensource/idea
 ## Features
 
 - **Action Registry** — register `QAction`s under a `HierarchicalId` (e.g. `"Main Menu"/"File"/"New"`) and look them up or bind them to menus anywhere in your application
-- **Settings Dialog** — a tree-structured settings UI; add your own pages with a single `SettingsPageRegistry::addPage()` call
-- **Configurable Keybindings** — per-action key sequences stored in `QSettings`, editable through the built-in keybinding settings page
+- **Settings Dialog** — a searchable, tree-structured settings UI; add your own pages with a single `app.settingsPageRegistry().addPage()` call
+- **Configurable Keybindings** — per-action key sequences stored in `QSettings`, editable through the built-in Keymap settings page
+- **Appearance** — System, Light and Dark Themes that follow the OS, plus your own Themes, colour tokens and style sheets built on aIDE's Design Tokens
+- **Notifications** — balloons, a notification log, banners and "Got it" tooltips, with per-group settings and Do Not Disturb
+- **Tool Windows** *(optional build component)* — JetBrains-style dockable panels with bars, View Modes and saved layouts, including ready-made Notifications and Log Tool Windows
+- **End-User Help** — Help menu, Context Help (F1) and a Help button in the Settings dialog that open pages of your own web help
 - **Structured Logging** — [spdlog](https://github.com/gabime/spdlog)-based logging behind a `LoggerInterface`, so your components stay decoupled from the logging backend
-- **Translation Support** — `TranslatorInterface` integrates Qt's `QTranslator` with an easy hook for loading additional translation files
-- **Qt6** — built and shipped against Qt 6.5+
-- **C++20** — modern, interface-driven design with no exceptions in public API
+- **Translation Support** — aIDE's UI ships translated, and `TranslatorInterface` loads your application's own translation files
+- **Qt6 and C++20** — built against Qt 6.5+, with an interface-driven design
+
+The [Developer Guide](https://mrpilot2.github.io/aide) covers each of these in detail.
 
 ---
 
@@ -44,10 +49,8 @@ Think of it as the [IntelliJ Platform](https://www.jetbrains.com/opensource/idea
 
 The following features are planned for future releases:
 
-- Notification system
 - Background task management
 - Version control integration
-- Appearance settings (fonts, themes, color schemes)
 - Additional settings infrastructure
 
 ---
@@ -56,8 +59,8 @@ The following features are planned for future releases:
 
 | Dependency | Minimum version |
 |------------|----------------|
-| CMake      | 3.25            |
-| C++ compiler | C++20 (GCC 10+, Clang 12+, MSVC 2019 16.11+) |
+| CMake      | 3.26            |
+| C++ compiler | C++20 with `<format>` (e.g. GCC 13+, Clang 17+, Visual Studio 2022) |
 | Qt         | Qt 6.5+ |
 | Conan      | 2.x *(recommended for dependency management)* |
 
@@ -73,16 +76,15 @@ The recommended way to consume aIDE is via CMake's `FetchContent`.
 
 ### Step 1 — Set up Conan (recommended)
 
-aIDE requires `fmt` and `spdlog`. The easiest way to provide them is to use the same `conan_provider.cmake` hook that aIDE uses internally:
+aIDE needs `fmt` and `spdlog`. The easiest way to provide them is the `conan_provider.cmake` hook aIDE uses itself. Copy [`conan_provider.cmake`](conan_provider.cmake) into your project's root directory and reference it in your top-level `CMakeLists.txt` **before the `project()` call**:
 
 ```cmake
-# In your top-level CMakeLists.txt, before project()
 set(CMAKE_PROJECT_TOP_LEVEL_INCLUDES
-    "${CMAKE_SOURCE_DIR}/cmake/conan_provider.cmake"
+    "${CMAKE_SOURCE_DIR}/conan_provider.cmake"
 )
 ```
 
-Copy [`conan_provider.cmake`](cmake/conan_provider.cmake) into your project's `cmake/` directory, then create a `conanfile.txt` that includes at minimum:
+Create a `conanfile.txt` **in the same directory as `conan_provider.cmake`** (the provider looks for the conanfile next to itself) that includes at minimum:
 
 ```ini
 [requires]
@@ -103,12 +105,16 @@ include(FetchContent)
 FetchContent_Declare(
     aide
     GIT_REPOSITORY https://github.com/mrpilot2/aide.git
-    GIT_TAG        v0.3.0
+    GIT_TAG        main   # better: pin a commit hash
 )
 FetchContent_MakeAvailable(aide)
 
 target_link_libraries(my_app PRIVATE Aide::AideApplication)
 ```
+
+> **Note:** This README describes `main`. The last tagged version, `v0.3.1`, has an older, incompatible API and was still licensed under the GPLv3.
+
+Tool Windows are off by default when you consume aIDE this way. See [Installation](docs/devdocs/getting-started/installation.md) for turning them on and for all consumer options.
 
 ---
 
@@ -117,12 +123,16 @@ target_link_libraries(my_app PRIVATE Aide::AideApplication)
 A minimal aIDE application:
 
 ```cpp
-#include <aide/application.hpp>
-#include <aide/settings/settingspageregistry.hpp>
-#include <aide/menucontainerinterface.hpp>
-#include <aide/aideconstants.hpp>
-
+#include <QAction>
 #include <QLabel>
+#include <QMenu>
+
+#include <aide/aideconstants.hpp>
+#include <aide/application.hpp>
+#include <aide/mainwindowinterface.hpp>
+#include <aide/menucontainerinterface.hpp>
+
+using aide::constants::CONSTANTS;
 
 int main(int argc, char* argv[])
 {
@@ -134,30 +144,33 @@ int main(int argc, char* argv[])
     const aide::Application app(argc, argv);
 
     // Access the main window provided by aIDE
-    auto mainWindow = app.mainWindow();
-    mainWindow->setCentralWidget(new QLabel("Hello from aIDE!"));
-
-    // Register a custom settings page
-    aide::core::SettingsPageRegistry::addPage(
-        std::make_unique<MySettingsPage>(
-            aide::HierarchicalId("My App")("Preferences"),
-            aide::AideSettingsProvider::unversionableSettings()));
+    app.mainWindow()->setCentralWidget(new QLabel("Hello from aIDE!"));
 
     // Extend an existing menu
-    auto actionRegistry = app.actionRegistry();
-    auto fileMenu = actionRegistry->getMenuContainer(
-        aide::HierarchicalId("Main Menu")("File"));
+    const auto actionRegistry = app.actionRegistry();
 
-    if (fileMenu.has_value()) {
-        auto* action = new QAction(QObject::tr("New Project..."));
-        fileMenu.value()->menu()->addAction(action);
+    if (const auto fileMenu =
+            actionRegistry->getMenuContainer(CONSTANTS().MENU_FILE);
+        fileMenu.has_value()) {
+        auto* menu   = fileMenu.value()->menu();
+        auto* action = new QAction(QObject::tr("New Project..."), menu);
+        menu->addAction(action);
+
+        // Registered actions appear in the Keymap
         actionRegistry->registerAction(
-            std::shared_ptr<QAction>(action),
-            aide::HierarchicalId("Main Menu")("File")("New Project"));
+            action, aide::HierarchicalId("Main Menu")("File")("New Project"));
     }
 
     return aide::Application::exec();
 }
+```
+
+To add a page to the settings dialog, subclass `aide::core::SettingsPage` and register it (see [Adding Settings Pages](docs/devdocs/core/settings/adding-settings-pages.md)):
+
+```cpp
+app.settingsPageRegistry().addPage(std::make_unique<MySettingsPage>(
+    aide::HierarchicalId("My App")("Preferences"),
+    aide::AideSettingsProvider::versionableSettings()));
 ```
 
 A fully working example is available in the [`demo/`](demo/) directory.
@@ -167,8 +180,9 @@ A fully working example is available in the [`demo/`](demo/) directory.
 | Concept | Description |
 |---------|-------------|
 | `aide::Application` | Derives from `QApplication`; owns the main window, logger, settings, and action registry |
-| `aide::HierarchicalId` | Dot-separated ID used to address actions and settings (e.g. `"Main Menu"/"File"/"New"`) |
-| `aide::core::SettingsPageRegistry` | Static registry; call `addPage()` to add your own pages to the settings dialog |
+| `aide::ApplicationConfig` | Passed to `Application` at construction: feature toggles, help setup, Themes and style sheets |
+| `aide::HierarchicalId` | Multi-level ID used to address actions and settings (e.g. `"Main Menu"/"File"/"New"`) |
+| `aide::core::SettingsPageRegistry` | Holds the settings pages; reach it with `app.settingsPageRegistry()` and call `addPage()` to add your own |
 | `ActionRegistryInterface` | Look up menus and actions by `HierarchicalId`; register new actions for keybinding support |
 | `LoggerInterface` | Inject into your components for structured, spdlog-backed logging |
 
@@ -180,9 +194,10 @@ aIDE uses CMake presets for all build configurations.
 
 ### Prerequisites
 
-- CMake 3.25+
+- CMake 3.26+
 - Conan 2.x (`pip install conan`)
-- Clang or GCC (recommended for the `dev` preset)
+- Clang (the `dev`, `client` and `ci-*` Unix presets select it), plus clang-tidy and cppcheck for the `dev` presets
+- For Tool Windows, which every preset turns on: an installed `qtadvanceddocking-qt6`, or on Linux the Qt private GUI headers and libxcb headers to build it (see [Installation](docs/devdocs/getting-started/installation.md#tool-windows-component))
 - Qt 6.5+
 
 ### Quick start (developer build)
@@ -216,30 +231,32 @@ Presets follow the naming pattern `{role}-{platform}-{linkage}-{build_type}`, e.
 Tests use [Catch2 3.x](https://github.com/catchorg/Catch2):
 
 ```bash
-./build/client-unix-static-debug/tests/ut/ut.aide "test name or pattern"
-./build/client-unix-static-debug/tests/ut/ut.aide --list-tests
-./build/client-unix-static-debug/tests/ut/ut.aide "[tag]"
+./build/client-unix-static-debug/bin/ut.aide "test name or pattern"
+./build/client-unix-static-debug/bin/ut.aide --list-tests
+./build/client-unix-static-debug/bin/ut.aide "[tag]"
+./build/client-unix-static-debug/bin/ut.aide.application   # tests that construct their own aide::Application
 ```
 
 ### Build options
 
-The following CMake options are available (most are set automatically by presets):
+The most useful CMake options. Presets set most of them; the Default column is what you get without a preset when aIDE is the top-level project. (Consumed through `FetchContent`, the developer options default to `OFF`.)
 
-| Option                            | Default                     | Description                       |
-|-----------------------------------|-----------------------------|-----------------------------------|
-| `AIDE_ENABLE_DEMO`                | `ON`                        | Build the demo application        |
-| `AIDE_ENABLE_COVERAGE`            | `OFF`                       | Enable coverage reporting         |
-| `AIDE_ENABLE_HARDENING`           | `ON`                        | Enable compiler hardening flags   |
-| `AIDE_ENABLE_SANITIZER_ADDRESS`   | platform-dependent          | Enable AddressSanitizer           |
-| `AIDE_ENABLE_SANITIZER_UNDEFINED` | platform-dependent          | Enable UndefinedBehaviorSanitizer |
-| `AIDE_ENABLE_CLANG_TIDY`          | `OFF` (client) / `ON` (dev) | Enable clang-tidy                 |
-| `AIDE_ENABLE_CLANG_TIDY_CACHE`    | `OFF` (client) / `ON` (dev) | Cache clean clang-tidy results in `~/.cache/aide/ctcache` (`AIDE_CLANG_TIDY_CACHE_DIR`), shared by all git worktrees |
-| `AIDE_ENABLE_CPPCHECK`            | `OFF` (client) / `ON` (dev) | Enable cppcheck                   |
-| `AIDE_ENABLE_CACHE`               | `OFF` (client) / `ON` (dev) | Enable ccache                     |
-| `AIDE_ENABLE_IPO`                 | `OFF`                       | Enable link-time optimization     |
-| `AIDE_WARNINGS_AS_ERRORS`         | `OFF` (client) / `ON` (dev) | Treat warnings as errors          |
-| `AIDE_ENABLE_TOOL_WINDOWS`        | `OFF` (`ON` in all presets)         | Build the Tool Windows component (Qt-Advanced-Docking-System) |
-| `AIDE_ALLOW_STATIC_ADS`           | `OFF`                       | Allow a static Qt-Advanced-Docking-System |
+| Option | Default | In the presets | Description |
+|---|---|---|---|
+| `AIDE_ENABLE_DEMO` | `ON` | – | Build the demo application (top-level builds only) |
+| `AIDE_ENABLE_TOOL_WINDOWS` | `OFF` | `ON` | Build the Tool Windows component (Qt-Advanced-Docking-System) |
+| `AIDE_ALLOW_STATIC_QT` | `OFF` | – | Allow a static Qt |
+| `AIDE_ALLOW_STATIC_ADS` | `OFF` | – | Allow a static Qt-Advanced-Docking-System |
+| `AIDE_ENABLE_HARDENING` | `ON` | – | Enable compiler hardening flags |
+| `AIDE_ENABLE_IPO` | `OFF` | `OFF` | Enable link-time optimization |
+| `AIDE_WARNINGS_AS_ERRORS` | `ON` | `OFF` in `client`, `ON` in `dev` and `ci-strict`/`ci-static` | Treat warnings as errors |
+| `AIDE_ENABLE_SANITIZER_ADDRESS` | platform-dependent | `ON` in `dev` and `ci-strict` | Enable AddressSanitizer |
+| `AIDE_ENABLE_SANITIZER_UNDEFINED` | platform-dependent | `ON` in `dev` and `ci-strict` | Enable UndefinedBehaviorSanitizer |
+| `AIDE_ENABLE_COVERAGE` | `OFF` | `ON` in `dev` | Enable coverage reporting |
+| `AIDE_ENABLE_CLANG_TIDY` | `ON` | `ON` in `dev` and `ci-static` | Enable clang-tidy |
+| `AIDE_ENABLE_CLANG_TIDY_CACHE` | `ON` | – | Cache clean clang-tidy results in `~/.cache/aide/ctcache` (`AIDE_CLANG_TIDY_CACHE_DIR`), shared by all git worktrees |
+| `AIDE_ENABLE_CPPCHECK` | `ON` | `ON` in `dev` and `ci-static` | Enable cppcheck |
+| `AIDE_ENABLE_CACHE` | `ON` | `ON` | Enable ccache |
 
 ---
 
