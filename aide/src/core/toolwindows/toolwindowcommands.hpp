@@ -11,7 +11,7 @@
 
 #include <aide/actionregistryinterface.hpp>
 #include <aide/hierarchicalid.hpp>
-#include <aide/toolwindowmanagerinterface.hpp>
+#include <aide/toolwindowdescriptor.hpp>
 
 #include "toolwindowview.hpp"
 
@@ -20,6 +20,8 @@ class QMenu;
 
 namespace aide::core
 {
+    class ToolWindowManager;
+
     /**
      * @brief The Window menu's Tool Window commands: the Active Tool Window
      * submenu and the Tool Windows submenu.
@@ -38,10 +40,9 @@ namespace aide::core
     {
         Q_OBJECT
     public:
-        /// @p manager and @p view must outlive the commands.
+        /// @p manager must outlive the commands.
         ToolWindowCommands(ActionRegistryInterfacePtr actionRegistry,
-                           ToolWindowManagerInterface& manager,
-                           ToolWindowView& view);
+                           ToolWindowManager& manager);
         ~ToolWindowCommands() override;
         ToolWindowCommands(const ToolWindowCommands&)            = delete;
         ToolWindowCommands& operator=(const ToolWindowCommands&) = delete;
@@ -88,8 +89,7 @@ namespace aide::core
         void fillToolWindowsMenu(QMenu* menu) const;
 
         ActionRegistryInterfacePtr m_actionRegistry;
-        ToolWindowManagerInterface& m_manager;
-        ToolWindowView& m_view;
+        ToolWindowManager& m_manager;
         // The name() of the last Active Tool Window; a name, because a
         // Tool Window ID's levels may not outlive its registration.
         std::optional<std::string> m_lastToolWindow;

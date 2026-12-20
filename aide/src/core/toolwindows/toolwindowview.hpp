@@ -1,6 +1,8 @@
 #ifndef AIDE_TOOL_WINDOW_VIEW_HPP
 #define AIDE_TOOL_WINDOW_VIEW_HPP
 
+#include <array>
+#include <cstddef>
 #include <optional>
 
 #include <aide/hierarchicalid.hpp>
@@ -23,6 +25,22 @@ namespace aide::core
         Right,
         Top,
         Bottom
+    };
+
+    /// The number of ToolWindowStretch directions.
+    inline constexpr std::size_t TOOL_WINDOW_STRETCH_COUNT{4};
+
+    /**
+     * @brief The Window menu's commands whose current shortcuts the view
+     * shows. Any of them may be null.
+     */
+    struct ToolWindowCommandActions
+    {
+        /// Hide Active Tool Window: in the tooltip of every hide button.
+        QAction* hideActive{nullptr};
+        /// The Resize commands, in the order of ToolWindowStretch: in the
+        /// options menus' Resize entries.
+        std::array<QAction*, TOOL_WINDOW_STRETCH_COUNT> stretch{};
     };
 
     /**
@@ -71,7 +89,7 @@ namespace aide::core
     /**
      * @brief How the Tool Window Manager presents Tool Windows; implemented
      * by the docking adapter in gui/toolwindows/, the only code that talks to
-     * ADS (ADR 0003).
+     * ADS (ADR 0003), and by an in-memory adapter for the tests.
      *
      * The view only renders: the manager decides which Tool Window is shown
      * where, and the view reports user actions through the listener.
@@ -164,12 +182,11 @@ namespace aide::core
         virtual void enableHelp(const HierarchicalId& id) = 0;
 
         /**
-         * @brief The Window menu's Hide Active Tool Window action: every
-         * title bar's hide button names its current shortcut in its tooltip.
-         *
-         * @p action may be null. The view doesn't take ownership.
+         * @brief The Window menu's commands whose shortcuts the view shows
+         * from now on. It doesn't take ownership.
          */
-        virtual void setHideActiveToolWindowAction(QAction* action) = 0;
+        virtual void setCommandActions(
+            const ToolWindowCommandActions& actions) = 0;
 
         /**
          * @brief The size of the Tool Window's place (width at Left and
@@ -213,15 +230,6 @@ namespace aide::core
          * toolWindowSize() reports its previous size while it is maximized.
          */
         virtual void toggleMaximized(const HierarchicalId& id) = 0;
-
-        /**
-         * @brief The Window menu's Resize command for @p direction: the
-         * options menu's Resize entries show its current shortcut.
-         *
-         * @p action may be null. The view doesn't take ownership.
-         */
-        virtual void setStretchAction(ToolWindowStretch direction,
-                                      QAction* action) = 0;
     };
 } // namespace aide::core
 

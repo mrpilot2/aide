@@ -261,6 +261,29 @@ void ToolWindowManager::activate(const HierarchicalId& id)
     setActive(name);
 }
 
+void ToolWindowManager::focus(const HierarchicalId& id)
+{
+    if (isVisible(id) && m_view->hasFocus(id)) { return; }
+    activate(id);
+}
+
+void ToolWindowManager::stretch(const HierarchicalId& id,
+                                ToolWindowStretch direction)
+{
+    if (isVisible(id)) { m_view->stretchToolWindow(id, direction); }
+}
+
+void ToolWindowManager::toggleMaximized(const HierarchicalId& id)
+{
+    if (isVisible(id)) { m_view->toggleMaximized(id); }
+}
+
+void ToolWindowManager::setCommandActions(
+    const ToolWindowCommandActions& actions)
+{
+    if (m_view != nullptr) { m_view->setCommandActions(actions); }
+}
+
 void ToolWindowManager::show(const HierarchicalId& id)
 {
     auto* const toolWindow = entry(id);

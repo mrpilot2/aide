@@ -106,6 +106,18 @@ namespace aide::core
         bool renameLayout(const QString& name, const QString& newName) override;
         bool deleteLayout(const QString& name) override;
 
+        /// Shows and focuses a Tool Window; unlike activate(), it leaves one
+        /// that has the focus alone instead of hiding it.
+        void focus(const HierarchicalId& id);
+        /// Moves an edge of a shown Tool Window a step towards @p direction.
+        void stretch(const HierarchicalId& id, ToolWindowStretch direction);
+        /// Gives a shown Tool Window most of the main window, or its previous
+        /// size back.
+        void toggleMaximized(const HierarchicalId& id);
+        /// The Window menu's commands whose shortcuts the view shows; the
+        /// caller keeps owning them and withdraws them before they go away.
+        void setCommandActions(const ToolWindowCommandActions& actions);
+
         /// The Help Topics of the registered Tool Windows that have one.
         [[nodiscard]] std::vector<HelpTopicId> helpTopics() const;
 

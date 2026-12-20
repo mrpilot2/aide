@@ -35,8 +35,6 @@ namespace aide::gui
     {
         Q_OBJECT
     public:
-        static constexpr std::size_t STRETCH_COUNT{4};
-
         /// What the menu shows checked, left out or as shortcuts.
         struct State
         {
@@ -45,7 +43,8 @@ namespace aide::gui
             std::optional<core::ToolWindowPlace> place;
             /// The Window menu's Resize shortcuts, in the order of
             /// core::ToolWindowStretch; shown only.
-            std::array<QKeySequence, STRETCH_COUNT> stretchShortcuts;
+            std::array<QKeySequence, core::TOOL_WINDOW_STRETCH_COUNT>
+                stretchShortcuts;
         };
 
         struct Handlers

@@ -96,7 +96,8 @@ namespace aide::gui
         [[nodiscard]] MenuContainerInterface* optionsMenu(
             const HierarchicalId& id) override;
         void enableHelp(const HierarchicalId& id) override;
-        void setHideActiveToolWindowAction(QAction* action) override;
+        void setCommandActions(
+            const core::ToolWindowCommandActions& actions) override;
         [[nodiscard]] std::optional<int> toolWindowSize(
             const HierarchicalId& id) const override;
         void setToolWindowSize(const HierarchicalId& id,
@@ -106,8 +107,6 @@ namespace aide::gui
         void stretchToolWindow(const HierarchicalId& id,
                                core::ToolWindowStretch direction) override;
         void toggleMaximized(const HierarchicalId& id) override;
-        void setStretchAction(core::ToolWindowStretch direction,
-                              QAction* action) override;
 
     protected:
         bool eventFilter(QObject* watched, QEvent* event) override;
@@ -159,8 +158,8 @@ namespace aide::gui
         core::ToolWindowAppearance m_appearance;
         // The Window menu's Resize commands, in the order of
         // core::ToolWindowStretch; their shortcuts are in the options menus.
-        static constexpr std::size_t STRETCH_COUNT{4};
-        std::array<QPointer<QAction>, STRETCH_COUNT> m_stretchActions;
+        std::array<QPointer<QAction>, core::TOOL_WINDOW_STRETCH_COUNT>
+            m_stretchActions;
         // Set while the view itself moves the focus or re-places a Tool
         // Window, so a Dock Unpinned one doesn't hide itself.
         bool m_movingFocus{false};

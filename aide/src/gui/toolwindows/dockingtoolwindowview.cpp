@@ -299,15 +299,18 @@ void DockingToolWindowView::setVisibleState(Entry& entry, bool visible)
     ToolWindowBarButtons::setChecked(entry.bar, visible);
 }
 
-void DockingToolWindowView::setHideActiveToolWindowAction(QAction* action)
+void DockingToolWindowView::setCommandActions(
+    const core::ToolWindowCommandActions& actions)
 {
+    std::ranges::copy(actions.stretch, m_stretchActions.begin());
+
     if (m_hideActiveAction != nullptr) {
         disconnect(m_hideActiveAction, nullptr, this, nullptr);
     }
-    m_hideActiveAction = action;
+    m_hideActiveAction = actions.hideActive;
     // Keeps the tooltips in step with Keymap changes to the shortcut.
-    if (action != nullptr) {
-        connect(action, &QAction::changed, this, [this] {
+    if (m_hideActiveAction != nullptr) {
+        connect(m_hideActiveAction, &QAction::changed, this, [this] {
             for (const auto& [name, entry] : m_entries) {
                 updateHideToolTip(entry);
             }
@@ -382,12 +385,6 @@ void DockingToolWindowView::createOptionsMenu(Entry& entry)
                         m_listener->onUserWantsHelp(id);
                     }
                 }});
-}
-
-void DockingToolWindowView::setStretchAction(ToolWindowStretch direction,
-                                             QAction* action)
-{
-    m_stretchActions.at(static_cast<std::size_t>(direction)) = action;
 }
 
 void DockingToolWindowView::updateTitleBarActions(const Entry& entry)
