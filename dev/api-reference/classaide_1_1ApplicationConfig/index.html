@@ -1915,6 +1915,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-definetoken" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function defineToken
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-addstylesheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function addStyleSheet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-registertheme" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function registerTheme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-appearanceregistrations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function appearanceRegistrations
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2050,6 +2094,22 @@
 <tr>
 <td>std::vector&lt; <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &gt;</td>
 <td><strong><a href="./#function-declaredwidgethelptopics">declaredWidgetHelpTopics</a></strong>() const<br>The widget Help Topics passed to <a href="./#function-declarehelptopic">declareHelpTopic()</a>, sorted, as declared: before any disable or remap.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-definetoken">defineToken</a></strong>(const QString &amp; name, const QColor &amp; lightValue, const QColor &amp; darkValue)<br>Defines the Client Token <code>name</code> with one value per Color Scheme, in effect from the first apply at startup.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-addstylesheet">addStyleSheet</a></strong>(const QString &amp; qss)<br>Appends the client QSS <code>qss</code> after aIDE's style sheet, in effect from the first apply at startup.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-registertheme">registerTheme</a></strong>(<a href="../structaide_1_1Theme/">Theme</a> theme)<br>Registers the <a href="">Theme</a><code>theme</code> before the first apply, so a persisted choice of it is restored at startup without first applying another <a href="">Theme</a>.</td>
+</tr>
+<tr>
+<td>const <a href="../structaide_1_1AppearanceRegistrations/">AppearanceRegistrations</a> &amp;</td>
+<td><strong><a href="./#function-appearanceregistrations">appearanceRegistrations</a></strong>() const<br>Everything passed to <a href="./#function-definetoken">defineToken()</a>, <a href="./#function-addstylesheet">addStyleSheet()</a> and <a href="./#function-registertheme">registerTheme()</a>, in registration order.</td>
 </tr>
 </tbody>
 </table>
@@ -2215,8 +2275,38 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredWidgetHelpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>The widget Help Topics passed to <a href="./#function-declarehelptopic">declareHelpTopic()</a>, sorted, as declared: before any disable or remap. </p>
+<h3 id="function-definetoken">function defineToken<a class="headerlink" href="#function-definetoken" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">defineToken</span><span class="p">(</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">lightValue</span><span class="p">,</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">darkValue</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="p">)</span>
+</code></pre></div>
+<p>Defines the Client Token <code>name</code> with one value per Color Scheme, in effect from the first apply at startup. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p>Same rules as <a href="../classaide_1_1AppearanceManager/#function-definetoken">AppearanceManager::defineToken()</a>; a colliding or duplicate name logs a warning when the <a href="../classaide_1_1Application/">Application</a> is built. </p>
+<h3 id="function-addstylesheet">function addStyleSheet<a class="headerlink" href="#function-addstylesheet" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">addStyleSheet</span><span class="p">(</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">qss</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Appends the client QSS <code>qss</code> after aIDE's style sheet, in effect from the first apply at startup. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p>Same rules as <a href="../classaide_1_1AppearanceManager/#function-addstylesheet">AppearanceManager::addStyleSheet()</a>. </p>
+<h3 id="function-registertheme">function registerTheme<a class="headerlink" href="#function-registertheme" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">registerTheme</span><span class="p">(</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">Theme</span><span class="w"> </span><span class="n">theme</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Registers the <a href="">Theme</a><code>theme</code> before the first apply, so a persisted choice of it is restored at startup without first applying another <a href="">Theme</a>. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p>Same rules as <a href="../classaide_1_1AppearanceManager/#function-registertheme">AppearanceManager::registerTheme()</a>. </p>
+<h3 id="function-appearanceregistrations">function appearanceRegistrations<a class="headerlink" href="#function-appearanceregistrations" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">const</span><span class="w"> </span><span class="n">AppearanceRegistrations</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearanceRegistrations</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>Everything passed to <a href="./#function-definetoken">defineToken()</a>, <a href="./#function-addstylesheet">addStyleSheet()</a> and <a href="./#function-registertheme">registerTheme()</a>, in registration order. </p>
 <hr />
-<p>Updated on 2026-12-20 at 13:32:08 +0000</p>
+<p>Updated on 2026-12-20 at 15:53:28 +0000</p>
 
 
 

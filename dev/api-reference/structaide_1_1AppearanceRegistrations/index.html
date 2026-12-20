@@ -12,7 +12,7 @@
         <meta name="author" content="Markus Reitböck">
       
       
-        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1AppearanceManager_1_1ClientToken/">
+        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1AppearanceRegistrations/">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>aide::AppearanceManager::ClientToken - aIDE Developer Guide</title>
+        <title>aide::AppearanceRegistrations - aIDE Developer Guide</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#aideappearancemanagerclienttoken" class="md-skip">
+        <a href="#aideappearanceregistrations" class="md-skip">
           Skip to content
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              aide::AppearanceManager::ClientToken
+              aide::AppearanceRegistrations
             
           </span>
         </div>
@@ -1645,6 +1645,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#detailed-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-attributes-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1657,10 +1668,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#variable-name" class="md-nav__link">
+  <a href="#variable-clienttokens" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable name
+        variable clientTokens
       
     </span>
   </a>
@@ -1668,10 +1679,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-light" class="md-nav__link">
+  <a href="#variable-stylesheets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable light
+        variable styleSheets
       
     </span>
   </a>
@@ -1679,10 +1690,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-dark" class="md-nav__link">
+  <a href="#variable-themes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable dark
+        variable themes
       
     </span>
   </a>
@@ -1722,7 +1733,9 @@
   
 
 
-<h1 id="aideappearancemanagerclienttoken">aide::AppearanceManager::ClientToken<a class="headerlink" href="#aideappearancemanagerclienttoken" title="Permanent link">&para;</a></h1>
+<h1 id="aideappearanceregistrations">aide::AppearanceRegistrations<a class="headerlink" href="#aideappearanceregistrations" title="Permanent link">&para;</a></h1>
+<p>Client Tokens, client QSS and Themes a client registers before the <a href="../classaide_1_1AppearanceManager/">AppearanceManager</a> first applies a <a href="">Theme</a>.  <a href="#detailed-description">More...</a></p>
+<p><code>#include &lt;appearanceregistrations.hpp&gt;</code></p>
 <h2 id="public-attributes">Public Attributes<a class="headerlink" href="#public-attributes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1733,31 +1746,36 @@
 </thead>
 <tbody>
 <tr>
-<td>QString</td>
-<td><strong><a href="./#variable-name">name</a></strong></td>
+<td>std::vector&lt; <a href="../structaide_1_1ClientTokenDefinition/">ClientTokenDefinition</a> &gt;</td>
+<td><strong><a href="./#variable-clienttokens">clientTokens</a></strong></td>
 </tr>
 <tr>
-<td>QColor</td>
-<td><strong><a href="./#variable-light">light</a></strong></td>
+<td>QStringList</td>
+<td><strong><a href="./#variable-stylesheets">styleSheets</a></strong></td>
 </tr>
 <tr>
-<td>QColor</td>
-<td><strong><a href="./#variable-dark">dark</a></strong></td>
+<td>std::vector&lt; <a href="../structaide_1_1Theme/">Theme</a> &gt;</td>
+<td><strong><a href="./#variable-themes">themes</a></strong></td>
 </tr>
 </tbody>
 </table>
+<h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">AppearanceRegistrations</span><span class="p">;</span>
+</code></pre></div>
+<p>Client Tokens, client QSS and Themes a client registers before the <a href="../classaide_1_1AppearanceManager/">AppearanceManager</a> first applies a <a href="">Theme</a>. </p>
+<p>Filled through <a href="../classaide_1_1ApplicationConfig/#function-definetoken">ApplicationConfig::defineToken()</a>, addStyleSheet() and registerTheme(). Each list keeps registration order. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="variable-name">variable name<a class="headerlink" href="#variable-name" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+<h3 id="variable-clienttokens">variable clientTokens<a class="headerlink" href="#variable-clienttokens" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">ClientTokenDefinition</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">clientTokens</span><span class="p">;</span>
 </code></pre></div>
-<h3 id="variable-light">variable light<a class="headerlink" href="#variable-light" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">light</span><span class="p">;</span>
+<h3 id="variable-stylesheets">variable styleSheets<a class="headerlink" href="#variable-stylesheets" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">styleSheets</span><span class="p">;</span>
 </code></pre></div>
-<h3 id="variable-dark">variable dark<a class="headerlink" href="#variable-dark" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">dark</span><span class="p">;</span>
+<h3 id="variable-themes">variable themes<a class="headerlink" href="#variable-themes" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Theme</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">themes</span><span class="p">;</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-20 at 13:32:08 +0000</p>
+<p>Updated on 2026-12-20 at 15:53:28 +0000</p>
 
 
 
