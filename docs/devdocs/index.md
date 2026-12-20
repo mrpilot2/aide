@@ -1,6 +1,6 @@
 # aIDE Developer Guide
 
-**aIDE** is a C++20/Qt framework library for building Qt-based desktop applications. It eliminates the boilerplate of a Qt desktop application — giving you a pre-wired action registry, settings dialog, configurable keybindings, and structured logging out of the box, so you can focus on your application's unique functionality.
+**aIDE** is a C++20/Qt framework library for building Qt-based desktop applications. It eliminates the boilerplate of a Qt desktop application — giving you a pre-wired action registry, settings dialog, configurable keybindings, themes, notifications, and structured logging out of the box, so you can focus on your application's unique functionality.
 
 Think of it as the [IntelliJ Platform](https://www.jetbrains.com/opensource/idea/), but for C++20 and Qt.
 
@@ -11,12 +11,15 @@ Think of it as the [IntelliJ Platform](https://www.jetbrains.com/opensource/idea
 | Feature | Description |
 |---|---|
 | **Action Registry** | Register `QAction`s under a `HierarchicalId` and look them up or bind them to menus anywhere in your application |
-| **Settings Dialog** | A tree-structured settings UI; add your own pages with a single `SettingsPageRegistry::addPage()` call |
+| **Settings Dialog** | A tree-structured settings UI; add your own pages with a single `app.settingsPageRegistry().addPage()` call |
 | **Configurable Keybindings** | Per-action key sequences stored in `QSettings`, editable through the built-in keymap settings page |
-| **Appearance** | Built-in System/Light/Dark themes with custom theme support, an Appearance settings page, and automatic OS dark/light mode following |
+| **Appearance** | Built-in System/Light/Dark themes, custom themes, Design Tokens and client style sheets, an Appearance settings page, and automatic OS dark/light mode following |
+| **Notifications** | Balloons, a notification log, banners and "Got it" tooltips, with a settings page for per-group display and Do Not Disturb |
+| **Tool Windows** | Optional build component: JetBrains-style dockable panels with bars, View Modes and saved layouts, plus built-in Notifications and Log Tool Windows |
+| **End-User Help** | Help Contents, Context Help and a Settings dialog Help button that open your own web help |
 | **Structured Logging** | spdlog-based logging behind a `LoggerInterface`, keeping components decoupled from the logging backend |
 | **Translation Support** | `TranslatorInterface` integrates Qt's `QTranslator` with a hook for loading additional translation files |
-| **Qt Widgets** | Ready-made `AideTreeView`, `AideTableView`, `SearchFilterWidget`, and `SearchLineEdit` with placeholder text and tag highlighting |
+| **Qt Widgets** | Ready-made `AideTreeView`, `AideTableView`, `AideGroupBox`, `AideDialog`, `SearchFilterWidget`, and `SearchLineEdit` |
 
 ---
 
@@ -34,9 +37,9 @@ New to aIDE? Start here:
 
 | Dependency | Minimum version |
 |---|---|
-| CMake | 3.25 |
-| C++ compiler | C++20 (GCC 10+, Clang 12+, MSVC 2019 16.11+) |
-| Qt | 5.15 LTS or 6.5+ |
+| CMake | 3.26 |
+| C++ compiler | C++20 with `<format>` (e.g. GCC 13+, Clang 17+, Visual Studio 2022) |
+| Qt | 6.5+ |
 | Conan | 2.x *(recommended)* |
 
 **Platforms:** Linux, macOS, Windows.

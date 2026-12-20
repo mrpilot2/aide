@@ -19,7 +19,8 @@ The Keymap settings page is automatically added to the settings dialog — you d
 ## Registering an action with a default shortcut
 
 ```cpp
-auto actionSave = std::make_shared<QAction>(QObject::tr("Save"));
+auto* actionSave =
+    new QAction(QObject::tr("Save"), app.mainWindow().get());
 
 app.actionRegistry()->registerAction(
     actionSave,
@@ -78,7 +79,7 @@ app.actionRegistry()->modifyShortcutsForAction(
     {QKeySequence(Qt::CTRL | Qt::Key_S)});
 ```
 
-This persists the new shortcut to the user's settings file. Pass an empty list to reset to the registered default.
+This persists the new shortcut to the user's settings file. Pass the registered default sequences to remove the override again.
 
 ---
 

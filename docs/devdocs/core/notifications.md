@@ -113,7 +113,8 @@ You never construct `NotificationBalloon` directly — it's created and owned ex
 
 ```cpp
 auto* view = new aide::widgets::NotificationView(
-    app.notificationManager(), *app.settingsProvider(), parent);
+    app.notificationManager(),
+    *aide::AideSettingsProvider::versionableSettings(), parent);
 
 connect(view, &aide::widgets::NotificationView::settingsRequested, ...);      // "Notification Settings..." entry
 connect(view, &aide::widgets::NotificationView::groupSettingsRequested, ...); // jump to a group's settings row
@@ -152,7 +153,8 @@ Use banners for state tied to a specific window or editor, not for events that b
 
 ```cpp
 auto* tip = new aide::widgets::GotItTooltip(
-    *app.settingsProvider(), "myapp.newFeatureButton", "Click here to try the new feature", parent);
+    *aide::AideSettingsProvider::versionableSettings(), "myapp.newFeatureButton",
+    "Click here to try the new feature", parent);
 tip->withHeader("New!")
    .withLink("Learn more", [] { /* ... */ });
 
@@ -171,9 +173,9 @@ tip->showGotIt(targetButton, aide::widgets::GotItPosition::Below);
 
 ## Settings page
 
-`aide::gui::NotificationsSettingsPage` is the built-in settings page (registered automatically by `ApplicationBuilder`): Do Not Disturb + balloon placement controls above a flat table with one row per registered `NotificationGroup`, letting users override each group's display type.
+`aide::gui::NotificationsSettingsPage` is the built-in settings page (registered automatically by `ApplicationBuilder` under **Appearance & Behavior → Notifications**): Do Not Disturb + balloon placement controls above a flat table with one row per registered `NotificationGroup`, letting users override each group's display type.
 
-Settings keys (see `aide/core/settings/notifications/notificationsettingskeys.hpp`):
+Settings keys (see `aide/src/core/settings/notifications/notificationsettingskeys.hpp`):
 
 | Key | Meaning |
 |---|---|

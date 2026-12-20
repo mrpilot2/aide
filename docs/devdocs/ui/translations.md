@@ -9,7 +9,7 @@ aIDE integrates Qt's `QTranslator` system and provides a `TranslatorInterface` t
 
 ## How translations work
 
-aIDE loads translations automatically based on the system locale at startup. Your application can add its own `.qm` files by registering additional translation file paths before `exec()`.
+aIDE loads Qt's and its own translations automatically based on the system locale at startup; it ships with about 30 languages (`aide/src/gui/res/translations/`). Your application can add its own `.qm` files by registering additional translation file paths. Register them before you create translated widgets: text already passed through `tr()` is not translated again.
 
 ---
 
@@ -24,7 +24,7 @@ app.translator()->addAdditionalTranslationFilePath(
     QString("my_app"));         // base file name (without locale suffix and .qm extension)
 ```
 
-aIDE will look for files of the form `<fileName>_<locale>.qm` in the given directory and load the one matching the current system locale.
+aIDE will look for files of the form `<fileName>_<locale>.qm` in the given directory and load the one matching the default locale (`QLocale()`).
 
 ### Using Qt resources
 
@@ -56,9 +56,11 @@ To retrieve the set of locales for which translations are available (useful for 
 ```cpp
 std::set<std::string> available = app.translator()->getAvailableTranslations();
 for (const auto& locale : available) {
-    // e.g. "en", "de", "fr"
+    // e.g. "German (Germany)"
 }
 ```
+
+Each entry is a display name, "Language (Territory)", built from the locale in the file name. The set covers the translation files you registered; if none are found, it lists aIDE's own.
 
 ---
 
@@ -72,7 +74,7 @@ Qt translation follows the standard workflow:
 4. Run `lrelease` to compile the `.ts` file to a `.qm` file
 5. Embed the `.qm` file in a Qt resource file
 
-See the demo application's `demo/src/res/` directory for a complete example with `demo_en.ts` and `demo_de.ts`.
+See the demo application's `demo/src/res/` directory for a complete example with several languages, and `demo/src/CMakeLists.txt` for running lupdate and lrelease as part of the build.
 
 ---
 
@@ -84,4 +86,4 @@ app.translator()->addAdditionalTranslationFilePath(
     QDir(":/demo_translations"), QString("demo"));
 ```
 
-The demo embeds `demo_en.qm` and `demo_de.qm` in the `:/demo_translations` resource path. aIDE picks the correct one based on the system locale.
+The demo embeds its `demo_<locale>.qm` files (English, German, Spanish, French, Arabic, Hindi, Chinese) in the `:/demo_translations` resource path. aIDE picks the correct one based on the system locale.

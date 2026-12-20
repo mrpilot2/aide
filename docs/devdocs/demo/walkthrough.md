@@ -1,143 +1,122 @@
 # Demo Application Walkthrough
 
-The [`demo/`](https://github.com/mrpilot2/aide/tree/main/demo) directory contains a fully working application that exercises every major aIDE feature. This page walks through `demo/src/main.cpp` section by section.
+The [`demo/`](https://github.com/mrpilot2/aide/tree/main/demo) directory contains a fully working application that exercises every major aIDE feature. `main()` in `demo/src/main.cpp` is short; the configuration and setup live in `demo/src/demosetup.cpp`, so the demo's tests build the application exactly as `main()` does.
 
 ---
 
-## Setting up application identity
+## main()
 
 ```cpp
-aide::Application::setOrganizationName("aide_company");
-aide::Application::setApplicationName("Fancy_Aide_Demo");
-aide::Application::setApplicationDisplayName("Fancy Aide Demo");
+int main(int argc, char* argv[])
+{
+    aide::Application::setOrganizationName("aide_company");
+    aide::Application::setApplicationName("Fancy_Aide_Demo");
+    aide::Application::setApplicationDisplayName("Fancy Aide Demo");
+
+    const aide::Application app(argc, argv, demo::demoConfig());
+
+    app.translator()->addAdditionalTranslationFilePath(
+        QDir(":/demo_translations"), QString("demo"));
+
+    const auto colorSchemeReactor = demo::setUpDemo(app);
+
+    return aide::Application::exec();
+}
 ```
 
-These three static calls must happen before constructing `aide::Application`. Qt uses them as the root keys for `QSettings`. See [Application Lifecycle](../fundamentals/application-lifecycle.md) for details.
+- The three static calls come before constructing `aide::Application`, because Qt derives the locations of the settings and the log file from them. See [Application Lifecycle](../fundamentals/application-lifecycle.md).
+- `demo::demoConfig()` returns the [`ApplicationConfig`](../fundamentals/application-config.md).
+- The translation files are registered before `setUpDemo()` creates any translated widgets. See [Translations](../ui/translations.md).
+- `setUpDemo()` adds everything else and returns the object that swaps the demo's icons when the Color Scheme changes (see [Reacting to appearance changes](../core/appearance.md#reacting-to-appearance-changes)).
 
 ---
 
-## Constructing the application
+## The configuration
 
-```cpp
-const aide::Application app(argc, argv);
-```
+`demo::demoConfig()`:
 
-This single line creates the main window, sets up the logger, initialises the two settings stores, populates the `File` and `Help` menus, and wires the settings dialog with its built-in Keymap page.
-
----
-
-## Adding a translation file
-
-```cpp
-app.translator()->addAdditionalTranslationFilePath(
-    QDir(":/demo_translations"), QString("demo"));
-```
-
-The demo embeds `demo_en.qm` and `demo_de.qm` in a Qt resource. aIDE loads the file matching the system locale. See [Translations](../ui/translations.md).
+- enables `ShowLogInFileManagerAction` and `ReportBugAction`, which are off by default;
+- sets a URL launcher that shows a preview of the bug report instead of opening a real issue, and passes all other URLs to the browser;
+- sets the Help Base URL and declares the workspace's Help Topic (see [End-User Help](#end-user-help));
+- registers the demo's Theme, Client Token and QSS (see [Appearance](#appearance));
+- enables `Feature::ToolWindows` if this aIDE build has the Tool Windows component.
 
 ---
 
-## Setting the central widget
+## Central widget
+
+`buildCentralWidget()` sets a `QLabel` with translated text as the central widget. Without Tool Windows, it puts the label into a splitter together with aIDE's notification log view (`mainWindow()->notificationLogView()`), and `addNotificationLogToggle()` adds a checkable **Notification Log** action to the View menu. See [Main Window](../ui/main-window.md) and [Notifications](../core/notifications.md#notification-log-view).
+
+---
+
+## Tool Windows
+
+With the component built in, `registerToolWindows()` registers a **Project** Tool Window with a fake file tree and enables aIDE's built-in Notifications and Log Tool Windows, each with a shortcut of the demo's choosing (Alt+1 to Alt+3):
 
 ```cpp
-auto mainWindow = app.mainWindow();
-auto* description = new QLabel(
-    QApplication::translate("", "This text uses the translation system ..."),
-    mainWindow.get());
-mainWindow->setCentralWidget(description);
+app.enableLogToolWindow(
+    aide::BuiltInToolWindowOptions{}
+        .setDefaultPlace(aide::ToolWindowAnchor::Bottom,
+                         aide::ToolWindowSplit::Primary)
+        .setInitiallyVisible(true)
+        .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_3)));
 ```
 
-`app.mainWindow()` returns a `shared_ptr<QMainWindow>`. The demo sets a `QLabel` as the central widget to show how the translation system works.
+See [Tool Windows](../ui/tool-windows.md).
 
 ---
 
 ## Registering settings pages
 
 ```cpp
-aide::core::SettingsPageRegistry::addPage(
-    std::make_unique<DemoSettingsPage>(
-        aide::HierarchicalId("Demo Page 1")("Demo Subpage 1")("Demo Subpage 1.1"),
-        aide::AideSettingsProvider::unversionableSettings()));
-
-aide::core::SettingsPageRegistry::addPage(
-    std::make_unique<DemoSettingsPage>(
-        aide::HierarchicalId("Demo Page 1")("Demo Subpage 1")("Demo Subpage 1.2"),
-        aide::AideSettingsProvider::unversionableSettings()));
+app.settingsPageRegistry().addPage(std::make_unique<DemoSettingsPage>(
+    aide::HierarchicalId("Demo Page 1")("Demo Subpage 1")("Demo Subpage 1.1"),
+    aide::AideSettingsProvider::unversionableSettings()));
+app.settingsPageRegistry().addPage(std::make_unique<DemoSettingsPage>(
+    aide::HierarchicalId("Demo Page 1")("Demo Subpage 1")("Demo Subpage 1.2"),
+    aide::AideSettingsProvider::unversionableSettings()));
 ```
 
-Two settings pages are added under the same parent node (`Demo Page 1 > Demo Subpage 1`). Both share the same `DemoSettingsPage` class but have different `HierarchicalId`s, so they appear as separate leaves in the settings tree.
+Two settings pages are added under the same parent node (`Demo Page 1 > Demo Subpage 1`). Both use the `DemoSettingsPage` class but have different `HierarchicalId`s, so they appear as separate leaves in the settings tree.
 
-`AideSettingsProvider::unversionableSettings()` provides the settings store that persists across application versions. See [SettingsInterface](../core/settings/settings-interface.md).
+`DemoSettingsPage` (in `demo/src/demosettingspage.hpp/.cpp`) demonstrates a full settings page implementation:
+
+- It builds its UI from a `.ui` file (`demosettingspage.ui`).
+- `isModified()` compares the state of the controls with the stored settings.
+- `reset()` creates the widget if needed and reloads the stored values; `apply()` persists them.
+- `groupTitles()` returns translated titles for the tree.
+- `helpTopicId()` binds the page to the demo's `demo-settings` Help Topic.
+
+See [Adding Settings Pages](../core/settings/adding-settings-pages.md).
 
 ---
 
 ## Extending the File menu
 
-```cpp
-auto actionRegistry = app.actionRegistry();
-auto menuFileContainer = actionRegistry->getMenuContainer(
-    aide::HierarchicalId("Main Menu")("File"));
-
-auto actionNewProject =
-    std::make_shared<QAction>(QApplication::tr("New project ..."));
-```
-
-`getMenuContainer()` looks up the pre-registered `File` menu by its `HierarchicalId`. The return type is `std::optional<MenuContainerInterface*>`.
+`extendFileMenu()` looks up the pre-built File menu, inserts **New project ...** and a separator before the Settings action, and registers the action so it appears in the Keymap:
 
 ```cpp
-if (menuFileContainer.has_value()) {
-    auto* menuFile = menuFileContainer.value()->menu();
-    actionNewProject->setParent(menuFile);
+auto* menuFile{menuFileContainer.value()->menu()};
+auto* actionNewProject =
+    new QAction(QApplication::tr("New project ..."), menuFile);
 
-    QObject::connect(
-        actionNewProject.get(), &QAction::triggered, [mainWindow]() {
-            QMessageBox::information(
-                mainWindow.get(), QApplication::tr("Menu Extension"),
-                QApplication::tr("This shows the menu extension capabilities."));
-        });
+menuFile->insertAction(
+    actionRegistry->action(CONSTANTS().FILE_SETTINGS).value(),
+    actionNewProject);
+menuFile->insertSeparator(
+    actionRegistry->action(CONSTANTS().FILE_SETTINGS).value());
 
-    menuFile->insertAction(
-        actionRegistry->action(CONSTANTS().FILE_SETTINGS).value(),
-        actionNewProject.get());
-    menuFile->insertSeparator(
-        actionRegistry->action(CONSTANTS().FILE_SETTINGS).value());
-    mainWindow->menuBar()->update();
+actionRegistry->registerAction(
+    actionNewProject, aide::HierarchicalId("Main Menu")("File")("New"));
 ```
 
-The demo inserts `New project ...` before the `Settings` action and adds a separator between them. `actionRegistry->action(CONSTANTS().FILE_SETTINGS)` looks up the pre-registered Settings action by its well-known constant.
-
-```cpp
-    actionRegistry->registerAction(
-        actionNewProject,
-        aide::HierarchicalId("Main Menu")("File")("New"));
-}
-```
-
-After inserting the action into the menu, it is registered with the action registry so that it appears in the Keymap settings page.
+See [Action Registry](../core/action-registry.md).
 
 ---
 
-## Starting the event loop
+## The Demo menu
 
-```cpp
-return aide::Application::exec();
-```
-
-Standard Qt event loop entry. The application runs until the user closes the window or selects File → Quit.
-
----
-
-## DemoSettingsPage
-
-`DemoSettingsPage` (in `demo/src/demosettingspage.hpp/.cpp`) demonstrates a full settings page implementation:
-
-- Constructs a UI from a `.ui` file (`demosettingspage.ui`)
-- Loads a `QTableWidget` and periodically inserts rows via a `QTimer`
-- Implements `isModified()` by tracking whether the widget has been touched
-- Implements `reset()` to reload values from the settings store
-- Implements `apply()` to persist values to the settings store
-
-It is the recommended reference for implementing your own settings pages. See [Adding Settings Pages](../core/settings/adding-settings-pages.md).
+`buildDemoMenu()` creates a menu of its own with `createMenu()` and places it before Help. Its **Notifications** action opens a launcher dialog that triggers balloons, "Got it" tooltips, dialog banners and editor banners, using two notification groups registered at startup. See [Notifications](../core/notifications.md).
 
 ---
 
@@ -157,13 +136,15 @@ See [Themes and Styling](../core/themes.md) for the API. The `[Appearance]` test
 
 `demo::demoConfig()` (in `demo/src/demosetup.cpp`) points help at the demo's
 own End-User Help site, published to `https://mrpilot2.github.io/aide/demo-help/`.
-The demo has two Help Topics of its own:
+The demo has three Help Topics of its own:
 
 - `demo-settings`, returned by `DemoSettingsPage::helpTopicId()`, opened by
   the Settings dialog's **Help** button;
 - `demo-workspace`, bound to the central widget with `aide::setHelpTopic()`
   and declared with `ApplicationConfig::declareHelpTopic()`, opened by
-  Context Help anywhere in the workspace.
+  Context Help anywhere in the workspace;
+- `demo-project`, set on the Project Tool Window's descriptor with
+  `setHelpTopic()` (only with Tool Windows).
 
 The site lives in `demo/help/`: an index page, a page per demo topic, and
 `pymdownx.snippets` stubs that include aIDE's own pages for `appearance`,

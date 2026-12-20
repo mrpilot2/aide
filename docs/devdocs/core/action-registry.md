@@ -13,7 +13,8 @@ There are four `registerAction()` overloads, giving you control over description
 
 ```cpp
 auto actionRegistry = app.actionRegistry();
-auto myAction = std::make_shared<QAction>(QObject::tr("New Project..."));
+auto* myAction =
+    new QAction(QObject::tr("New Project..."), app.mainWindow().get());
 
 // Minimal — no description, no default shortcut
 actionRegistry->registerAction(
@@ -41,7 +42,7 @@ actionRegistry->registerAction(
 ```
 
 !!! note
-    The `QAction` is stored as a `weak_ptr`. You are responsible for keeping the `shared_ptr` alive for as long as the action should be active. Attaching the action as a child of a menu or widget (via `setParent`) is a common pattern.
+    The registry does not take ownership: it tracks the action through a `QPointer`. Give the action a parent, such as the menu or main window it belongs to. These four calls are alternatives; registering the same ID twice is ignored with a warning.
 
 ### Unregistering actions
 
@@ -51,7 +52,7 @@ actionRegistry->registerAction(
 
 ## Looking up actions
 
-`action()` returns a `std::optional<QAction*>`:
+`action()` returns a `std::optional<QAction*>`, empty (with a logged warning) for an unknown ID:
 
 ```cpp
 #include <aide/aideconstants.hpp>
@@ -67,7 +68,7 @@ if (opt.has_value()) {
 
 ```cpp
 for (const auto& [id, entry] : actionRegistry->actions()) {
-    // entry.action       — weak_ptr<QAction>
+    // entry.action       — QPointer<QAction>
     // entry.description  — std::string
     // entry.defaultKeySequences
     // entry.keySequences (user-overridden)
@@ -84,14 +85,14 @@ for (const auto& [id, entry] : actionRegistry->actions()) {
 `createMenu()` creates a new `QMenu` wrapped in a `MenuContainerInterface` and registers it under the given `HierarchicalId`:
 
 ```cpp
-aide::MenuContainerInterface* viewMenu =
-    actionRegistry->createMenu(aide::HierarchicalId("Main Menu")("View"));
+aide::MenuContainerInterface* toolsMenu =
+    actionRegistry->createMenu(aide::HierarchicalId("Main Menu")("Tools"));
 
-viewMenu->menu()->addAction(myViewAction.get());
-app.mainWindow()->menuBar()->addMenu(viewMenu->menu());
+toolsMenu->menu()->setTitle(QObject::tr("&Tools"));toolsMenu->menu()->addAction(myToolsAction);
+app.mainWindow()->menuBar()->addMenu(toolsMenu->menu());
 ```
 
-An optional `QWidget* parent` overload lets you set the menu's parent widget.
+An optional `QWidget* parent` overload lets you set the menu's parent widget. If the ID already has a menu, `createMenu()` returns that one.
 
 ### Extending an existing menu
 
@@ -105,7 +106,7 @@ if (fileMenuOpt.has_value()) {
     QMenu* fileMenu = fileMenuOpt.value()->menu();
     fileMenu->insertAction(
         actionRegistry->action(CONSTANTS().FILE_SETTINGS).value(),
-        myNewAction.get());
+        myNewAction);
     fileMenu->insertSeparator(
         actionRegistry->action(CONSTANTS().FILE_SETTINGS).value());
 }
@@ -120,9 +121,14 @@ aIDE pre-registers the following menus and actions. Use `CONSTANTS()` from `aide
 | ID | Type | Description |
 |---|---|---|
 | `CONSTANTS().MENU_FILE` | Menu | `File` top-level menu |
+| `CONSTANTS().MENU_VIEW` | Menu | `View` top-level menu; not created when `Feature::ViewFullscreenAction` is disabled |
+| `CONSTANTS().MENU_WINDOW` | Menu | `Window` top-level menu; only with [Tool Windows](../ui/tool-windows.md#the-window-menu) on |
 | `CONSTANTS().MENU_HELP` | Menu | `Help` top-level menu |
 | `CONSTANTS().FILE_SETTINGS` | Action | Opens the settings dialog |
 | `CONSTANTS().FILE_QUIT` | Action | Quits the application |
+| `CONSTANTS().VIEW_FULLSCREEN` | Action | Toggles full screen (F11) |
+| `CONSTANTS().HELP_CONTENTS`, `HELP_CONTEXT_HELP` | Actions | Open your web help; only while [help is active](../help/index.md#turning-help-on) |
+| `CONSTANTS().HELP_SHOW_LOG_IN_FILE_MANAGER`, `HELP_REPORT_BUG` | Actions | Off by default; see [ApplicationConfig](../fundamentals/application-config.md#available-features) |
 | `CONSTANTS().HELP_ABOUT_AIDE` | Action | Opens the About aIDE dialog |
 | `CONSTANTS().HELP_ABOUT_QT` | Action | Opens the About Qt dialog |
 
@@ -138,4 +144,4 @@ actionRegistry->modifyShortcutsForAction(
     {QKeySequence(Qt::CTRL | Qt::Key_N), QKeySequence(Qt::CTRL | Qt::Key_T)});
 ```
 
-This persists the shortcut to the user's settings, overriding the default. Passing an empty list restores the default.
+This persists the shortcut to the user's settings, overriding the default. To restore the default, pass the action's `defaultKeySequences` (from `actions()`); the stored override is then removed. The ID must be registered, otherwise the call throws `std::out_of_range`.

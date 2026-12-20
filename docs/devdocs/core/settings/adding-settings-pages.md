@@ -1,6 +1,6 @@
 # Adding Settings Pages
 
-The aIDE settings dialog uses a tree structure where each node is a settings page. You add your own pages by subclassing `aide::core::SettingsPage` and registering them with `SettingsPageRegistry`.
+The aIDE settings dialog uses a tree structure where each node is a settings page. You add your own pages by subclassing `aide::core::SettingsPage` and registering them with the application's `SettingsPageRegistry`, `app.settingsPageRegistry()`.
 
 **Headers:**  
 - `aide/settings/settingspage.hpp`  
@@ -13,15 +13,18 @@ The aIDE settings dialog uses a tree structure where each node is a settings pag
 Subclass `aide::core::SettingsPage` and implement the four pure virtual methods:
 
 ```cpp
+#include <memory>
+#include <utility>
+
+#include <QFormLayout>
+#include <QSpinBox>
 #include <QWidget>
+
 #include <aide/settings/settingspage.hpp>
 #include <aide/settingsinterface.hpp>
 
-class MySettingsPage
-    : public QObject               // needed if you use Qt signals/slots
-    , public aide::core::SettingsPage
+class MySettingsPage : public aide::core::SettingsPage
 {
-    Q_OBJECT
 public:
     MySettingsPage(aide::HierarchicalId group,
                    std::shared_ptr<aide::SettingsInterface> settings)
@@ -29,60 +32,73 @@ public:
         , m_settings(std::move(settings))
     {}
 
-    ~MySettingsPage() override = default;
-
     // Return the widget to display in the settings dialog.
-    // Created lazily on first call.
     QWidget* widget() override
     {
-        if (!m_widget) {
-            m_widget = new QWidget();
-            // populate m_widget ...
-            reset(); // populate fields from settings
-        }
+        if (m_widget == nullptr) { createWidget(); }
         return m_widget;
     }
 
-    // Return true if the user has changed any fields since the last apply/reset.
+    // Return true if the fields differ from the stored settings.
     bool isModified() const override
     {
-        return m_widget && m_spinBox->value() != m_lastAppliedValue;
+        return m_widget != nullptr && m_spinBox->value() != storedValue();
     }
 
-    // Discard user changes and reload from settings.
+    // Discard user changes and reload from settings. The dialog calls this
+    // before widget(), so make sure the widget exists.
     void reset() override
     {
-        int value = m_settings->value(
-            aide::HierarchicalId("MyApp")("someKey"), 0).toInt();
-        m_spinBox->setValue(value);
-        m_lastAppliedValue = value;
+        if (m_widget == nullptr) { createWidget(); }
+        m_spinBox->setValue(storedValue());
     }
 
     // Persist user changes to settings.
     void apply() override
     {
-        m_settings->setValue(
-            aide::HierarchicalId("MyApp")("someKey"),
-            m_spinBox->value());
-        m_lastAppliedValue = m_spinBox->value();
+        m_settings->setValue(key(), m_spinBox->value());
     }
 
 private:
+    static aide::HierarchicalId key()
+    {
+        return aide::HierarchicalId("MyApp")("someKey");
+    }
+
+    int storedValue() const { return m_settings->value(key(), 0).toInt(); }
+
+    void createWidget()
+    {
+        m_widget     = new QWidget; // the settings dialog reparents it
+        m_spinBox    = new QSpinBox(m_widget);
+        auto* layout = new QFormLayout(m_widget);
+        layout->addRow(QObject::tr("Some value"), m_spinBox);
+    }
+
     std::shared_ptr<aide::SettingsInterface> m_settings;
-    QWidget*     m_widget{nullptr};
-    QSpinBox*    m_spinBox{nullptr};
-    int          m_lastAppliedValue{0};
+    QWidget*  m_widget{nullptr};
+    QSpinBox* m_spinBox{nullptr};
 };
 ```
+
+If the page itself needs signals, slots or `tr()`, derive from `QObject` too (first) and add `Q_OBJECT`, as the demo's page does.
 
 ### SettingsPage contract
 
 | Method | When called | Expected behaviour |
 |---|---|---|
-| `widget()` | When the user navigates to this page | Return the page widget (create it on first call) |
-| `isModified()` | On every dialog repaint | Return `true` if the user has unsaved changes |
-| `reset()` | Dialog opens; user clicks Cancel or Reset | Reload all fields from the settings store |
-| `apply()` | User clicks Apply or OK | Write all fields to the settings store |
+| `reset()` | For every page each time the dialog opens, **before** `widget()`; when the user clicks Reset; on Cancel if the page is modified | Create the widget if needed and reload all fields from the settings store |
+| `widget()` | For every page each time the dialog opens, and when the user selects the page | Return the page widget (create it on first call) |
+| `isModified()` | Whenever the user changes a control on a page, and before applying or resetting | Return `true` if the user has unsaved changes |
+| `apply()` | On Apply or OK, for modified pages only | Write all fields to the settings store |
+
+### Optional overrides
+
+| Method | Default | Override to |
+|---|---|---|
+| `groupTitles()` | the raw `HierarchicalId` levels | show translated titles in the tree: return one `tr()`'d title per level. Pages sharing a level must translate it the same way |
+| `helpTopicId()` | no topic | enable the dialog's Help button for the page (see [Help API](../../help/index.md#settings-pages)) |
+| `matches()`, `score()`, `highlight()` | search the text of the page's labels, buttons, check boxes and group boxes | make custom content findable through the dialog's search field |
 
 ---
 
@@ -105,35 +121,37 @@ My App
 You can register multiple pages under the same parent:
 
 ```cpp
-aide::HierarchicalId editorBase("My App")("Editor");
+// const, so that addLevel() returns a new ID instead of changing the base
+const auto editorBase = aide::HierarchicalId("My App")("Editor");
 
-SettingsPageRegistry::addPage(std::make_unique<FontsPage>(
-    editorBase("Fonts"), settings));
+app.settingsPageRegistry().addPage(std::make_unique<FontsPage>(
+    editorBase.addLevel("Fonts"), settings));
 
-SettingsPageRegistry::addPage(std::make_unique<ColorsPage>(
-    editorBase("Colors"), settings));
+app.settingsPageRegistry().addPage(std::make_unique<ColorsPage>(
+    editorBase.addLevel("Colors"), settings));
 ```
 
 ---
 
 ## Registering the page
 
-Call `SettingsPageRegistry::addPage()` after constructing `aide::Application` and before calling `exec()`:
+Call `addPage()` on `app.settingsPageRegistry()` after constructing `aide::Application`:
 
 ```cpp
 #include <aide/settings/settingspageregistry.hpp>
 #include <aide/aidesettingsprovider.hpp>
 
-aide::core::SettingsPageRegistry::addPage(
-    std::make_unique<MySettingsPage>(
-        aide::HierarchicalId("My App")("Preferences"),
-        aide::AideSettingsProvider::unversionableSettings()));
+app.settingsPageRegistry().addPage(std::make_unique<MySettingsPage>(
+    aide::HierarchicalId("My App")("Preferences"),
+    aide::AideSettingsProvider::versionableSettings()));
 ```
 
-!!! tip
-    Pass `AideSettingsProvider::unversionableSettings()` for user preferences that should survive version upgrades. Use `versionableSettings()` for ephemeral cached state.
+Each page needs its own `HierarchicalId`: registering a second page under the same one throws `std::invalid_argument`.
 
-The settings dialog is created lazily the first time the user opens it, so pages registered before `exec()` are always visible.
+!!! tip
+    Pass `AideSettingsProvider::versionableSettings()` for user preferences and `unversionableSettings()` for machine-specific UI state. See [The two settings stores](settings-interface.md#the-two-settings-stores).
+
+The page tree is rebuilt every time the user opens the dialog, so a page registered later, for example by a plugin, appears the next time it is opened.
 
 ---
 
@@ -144,15 +162,12 @@ The demo application uses a `.ui` file for its settings page widget. The pattern
 ```cpp
 #include "ui_mysettingspage.h"
 
-QWidget* MySettingsPage::widget()
+// Called by widget() and reset() while m_widget is null.
+void MySettingsPage::createWidget()
 {
-    if (!m_widget) {
-        m_ui = std::make_unique<Ui::MySettingsPage>();
-        m_widget = new QWidget();
-        m_ui->setupUi(m_widget);
-        reset();
-    }
-    return m_widget;
+    m_ui     = std::make_unique<Ui::MySettingsPage>();
+    m_widget = new QWidget;
+    m_ui->setupUi(m_widget);
 }
 ```
 

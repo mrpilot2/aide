@@ -15,5 +15,5 @@ Pre-commit hooks enforce formatting. Run manually with:
 ```bash
 pre-commit run --all-files     # all hooks
 pre-commit run clang-format    # C++ only
-pre-commit run cmake-format    # CMake only
+pre-commit run gersemi         # CMake only
 ```

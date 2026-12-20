@@ -3,9 +3,10 @@
 ## End-User Help
 
 aIDE ships End-User Help pages for its built-in Help Topics in
-[`aide/help/`](https://github.com/mrpilot2/aide/tree/develop/aide/help), one
+[`aide/help/`](https://github.com/mrpilot2/aide/tree/main/aide/help), one
 mkdocs-material page per topic (`appearance.md`, `keymap.md`,
-`notifications.md`). They are separate from this Developer Guide: clients
+`notifications.md`, `notifications-tool-window.md`, `log-tool-window.md`) plus
+the general `tool-windows.md`. They are separate from this Developer Guide: clients
 include them into their own help site with `pymdownx.snippets` stubs, so the
 same text appears under the client's name, theme and URLs.
 

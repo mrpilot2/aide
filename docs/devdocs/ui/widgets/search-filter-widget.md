@@ -26,7 +26,9 @@ auto* searchWidget = new aide::widgets::SearchFilterWidget(
 | `showHideShortcut` | `QKeySequence` | Keyboard shortcut that toggles the widget's visibility |
 | `parent` | `QWidget*` | Parent widget |
 
-The `id` is used to persist the user's last-used filter options (case sensitivity, regex mode) across sessions, scoped by the provided `HierarchicalId`.
+The `id` is used to persist the widget's visibility and the user's last-used filter options (case sensitivity, regex mode) across sessions, in the [versionable settings store](../../core/settings/settings-interface.md#the-two-settings-stores).
+
+The shortcut is added to `parent`. Without a parent it is unavailable, and the widget is always visible.
 
 ---
 
@@ -74,6 +76,10 @@ The widget includes the following controls, all persisted per `HierarchicalId`:
 | Match case checkbox | Toggles case-sensitive matching |
 | Regex checkbox | Toggles regular expression mode |
 | Show/hide shortcut | Toggles widget visibility (keyboard shortcut set at construction) |
+
+Regular expression mode is on by default; with it off, the text is matched as a wildcard pattern. While a filter hides rows, the widget shows how many elements match.
+
+By default the text is searched in all columns. To search one column, type its header followed by a colon and a space, then the text: `name: foo`. Recognised column names are highlighted in the search field.
 
 The 300 ms typing delay avoids filtering on every keystroke and makes the widget usable with large models.
 

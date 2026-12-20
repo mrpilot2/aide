@@ -2,7 +2,7 @@
 
 `mkdocs build --strict` with `check_paths: true` proves that every stub's include exists. It does not prove that the C++ side and the site agree: a new settings page whose `helpTopicId()` has no page, or a remap to a path where nothing is published, still builds. A **help coverage test** closes that gap. aIDE provides the list of topics (`Application::declaredHelpTopics()`); the test itself lives in your project.
 
-The reference is the demo's test, [`demo/tests/demohelptest.cpp`](https://github.com/mrpilot2/aide/blob/develop/demo/tests/demohelptest.cpp), test case *"Every demo Help Topic has a page in the demo help site"*.
+The reference is the demo's test, [`demo/tests/demohelptest.cpp`](https://github.com/mrpilot2/aide/blob/main/demo/tests/demohelptest.cpp), test case *"Every demo Help Topic has a page in the demo help site"*.
 
 ---
 

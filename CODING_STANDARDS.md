@@ -126,11 +126,11 @@ Flag: a new top-level window positioned in screen coordinates to sit next to ano
 
 **Why:** Wayland gives clients no global coordinate space, so the compositor puts such windows somewhere else. Fixed in fd4d20b3 for `NotificationBalloon` and `GotItTooltip`.
 
-### Colours come from the palette
+### Colours come from Design Tokens
 
-Foreground and background colours derive from the widget's `QPalette` roles (adjusted with `lighter()`/`darker()` depending on whether the theme is dark), or come as an explicit light/dark pair. A single fixed colour for text or a surface is not enough.
+Colours come from the active Theme's Design Tokens (`docs/design-system.md`, ADR 0004): through the application style sheet (`${token-name}` in `aide.qss`), or, when painting, through `AppearanceManager::color()` or the widget's `QPalette`, which is generated from the tokens. Widgets set no local style sheets.
 
-Flag: a hard-coded `QColor` used as a background or text colour without a dark-theme counterpart.
+Flag: a hard-coded `QColor` used as a background or text colour, or a `setStyleSheet()` call on a widget.
 
 **Why:** in c0bc8730 a fixed pastel balloon background stayed light under a dark theme while the text followed the theme, making it unreadable.
 

@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## Project Overview
 
-**aIDE** — C++20/Qt6 (min 6.5) framework library for Qt desktop apps. Provides action registry, settings management, key binding UI, logging infrastructure. Client applications embed it as a CMake dependency and compose an `Application` via `ApplicationBuilder`.
+**aIDE** — C++20/Qt6 (min 6.5) framework library for Qt desktop apps. Provides action registry, settings management, key binding UI, themes, notifications, Tool Windows, End-User Help, logging infrastructure. Client applications embed it as a CMake dependency and construct an `aide::Application`, optionally with an `ApplicationConfig`.
 
 ## Build System
 
@@ -64,8 +64,8 @@ clang-tidy/cppcheck run at build time in `dev`/`ci-static` presets. For fast cla
 ## Architecture
 
 ```
-ApplicationBuilder  ←  client entry point
-    └── Application  (lifecycle, owns logger + settings + main window)
+Application  ←  client entry point (derives from QApplication, takes an ApplicationConfig)
+    └── ApplicationBuilder  (internal: creates, wires and owns logger, settings, main window, …)
          ├── core/   (business logic, no Qt GUI dependency)
          │    ├── UseCase classes  (ShowKeymap, ShowSettingsDialog, …)
          │    ├── ActionRegistry   (maps HierarchicalId → QAction)
@@ -80,7 +80,7 @@ ApplicationBuilder  ←  client entry point
 
 Key interfaces (`aide/include/aide/`): `LoggerInterface`, `SettingsInterface`, `ActionRegistryInterface`, `MenuContainerInterface`, `TranslatorInterface` — decouple core/gui from concrete Qt/spdlog dependencies for testability.
 
-`demo/` is a runnable example app — reference for `ApplicationBuilder` usage.
+`demo/` is a runnable example app — reference for `Application` / `ApplicationConfig` usage (`demo/src/demosetup.cpp`).
 
 ## Conventions
 

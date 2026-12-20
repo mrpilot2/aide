@@ -93,7 +93,7 @@ The Tool Window Manager owns the content: the widget a factory returns, or the o
 
 Each Tool Window has a title bar with, from left to right: its title, your **title actions**, the "⋮" **options button** and the "—" hide button. The hide button's tooltip names the current shortcut of Hide Active Tool Window ("Hide (Shift+Escape)", see [The Window menu](#the-window-menu)) and follows changes in the Keymap.
 
-The options button and a right-click on the title bar open the same **options menu**: your entries first, then a separator, then aIDE's entries, **Move To** (the other five places), **Resize** (the four Stretch commands, acting on this Tool Window and showing the Window menu's shortcuts), **Remove from Sidebar** (see [Removing from the bar](#removing-from-the-bar)) and **Help** (only when the Tool Window has a Help Topic and help is available, see [Help](#help)).
+The options button and a right-click on the title bar open the same **options menu**: your entries first, then a separator, then aIDE's entries, **View Mode** (see [View Modes](#view-modes)), **Move To** (the other five places), **Resize** (the four Stretch commands, acting on this Tool Window and showing the Window menu's shortcuts), **Remove from Sidebar** (see [Removing from the bar](#removing-from-the-bar)) and **Help** (only when the Tool Window has a Help Topic and help is available, see [Help](#help)).
 
 The user can drag a Tool Window by its title bar, but only onto the six places (ADR 0002). ADS's own dragging, floating and docking stay off, so a Tool Window can never end up in the central area or in a free-form split. A drop near the left, right or bottom edge of the docking area moves the Tool Window to that Anchor; which half of the edge decides the Split. A drop anywhere else does nothing. After a drop, `anchor()` and `split()` report the new place, the Tool Window stays visible and becomes the Active Tool Window, and the one that was visible at the target place is hidden (`toolWindowHidden`).
 
@@ -224,13 +224,13 @@ app.toolWindowManager().unregisterToolWindow(aide::HierarchicalId("Project"));
 
 Unregistering hides the Tool Window (emitting `toolWindowHidden` if it was visible), destroys its content and removes its activate action. A shortcut the user assigned stays in the Keymap settings.
 
-The manager remembers the Tool Window's Anchor, Split, visibility and size. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults, in this session or a later one (see below).
+The manager remembers the Tool Window's Anchor, Split, View Mode, visibility, size and whether it was removed from its bar. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults, in this session or a later one (see below).
 
 ---
 
 ## Saving the arrangement
 
-aIDE saves the working Tool Window arrangement shortly after every change (half a second after the last one, so a drag is written once) and when the application quits, and restores it on the next start. A crash loses at most that last half second. No code is required. For each Tool Window ID it stores the Anchor, Split, visibility and size (width at Left and Right, height at Bottom). The size includes the user's Resize commands; a maximized Tool Window is stored with its size from before Maximize. The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.
+aIDE saves the working Tool Window arrangement shortly after every change (half a second after the last one, so a drag is written once) and when the application quits, and restores it on the next start. A crash loses at most that last half second. No code is required. For each Tool Window ID it stores the Anchor, Split, View Mode, visibility, whether it was removed from its bar, and size (width at Left and Right, height at Bottom). The size includes the user's Resize commands; a maximized Tool Window is stored with its size from before Maximize. The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.
 
 - IDs that aren't registered in a session keep their stored state, so a Tool Window of a disabled plugin returns to its place when the plugin comes back. Keep Tool Window IDs stable across releases for this.
 - The data is versioned. Unreadable or incompatible data is ignored with a warning in the log, and every Tool Window starts with its descriptor's defaults (the Default arrangement).

@@ -23,7 +23,7 @@ log->debug("Loading config from {}", configPath);
 
 ## Named loggers
 
-Named loggers write to a separate log sink, making it easier to filter output by module:
+Named loggers write to the same log file as the default logger. Every line carries the logger's name, so you can filter the output by module:
 
 ```cpp
 auto log = aide::Application::logger("my_module");
@@ -67,7 +67,7 @@ log->setLevel(aide::LogLevel::Warn);  // suppress Trace, Debug, Info
 
 ## Disabling console output
 
-By default, log messages go to both the console and a log file. To suppress the console sink:
+Log messages always go to the log file. Debug builds of aIDE also log to the console; builds with `NDEBUG` defined don't. To suppress the console sink in debug builds:
 
 ```cpp
 aide::Application::disableLoggingToConsole();
@@ -170,12 +170,12 @@ auto logger = std::make_shared<spdlog::logger>("my_backend", sink->spdlogSink())
 
 ## Log file location
 
-Log files are written to the platform's standard application data directory:
+The log file is written to the platform's cache directory (`QStandardPaths::CacheLocation`):
 
 | Platform | Path |
 |---|---|
-| Linux | `~/.local/share/<OrgName>/<AppName>/` |
-| macOS | `~/Library/Application Support/<OrgName>/<AppName>/` |
-| Windows | `%APPDATA%\<OrgName>\<AppName>\` |
+| Linux | `~/.cache/<OrgName>/<AppName>/` |
+| macOS | `~/Library/Caches/<OrgName>/<AppName>/` |
+| Windows | `%LOCALAPPDATA%\<OrgName>\<AppName>\cache\` |
 
-The file name is `<AppName>.log`. Old logs are rotated automatically.
+If that directory can't be created, aIDE falls back to the temp directory. The file name is `<AppName>.log`, and it is rotated by size. `aide::core::LoggerFactory::logFilePath()` returns the resolved path, and `Feature::ShowLogInFileManagerAction` adds a Help menu action that opens it in the file manager.

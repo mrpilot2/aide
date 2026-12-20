@@ -4,7 +4,7 @@
 
 **Header:** `aide/applicationconfig.hpp`
 
-Every feature defaults to enabled, so a zero-configuration application behaves exactly like plain aIDE — with two exceptions (see below) that default to disabled.
+Every feature defaults to enabled, so a zero-configuration application behaves exactly like plain aIDE — with three exceptions (see below) that default to disabled.
 
 ---
 
@@ -33,7 +33,7 @@ The active config is readable back via `app.config()`.
 
 | `Feature` | Default | Description |
 |---|---|---|
-| `ViewFullscreenAction` | enabled | Checkable View → Full Screen action bound to F11 |
+| `ViewFullscreenAction` | enabled | View menu with a checkable Full Screen action bound to F11; without the feature aIDE creates no View menu |
 | `ShowLogInFileManagerAction` | **disabled** | Help → "Show Log in \<File Manager\>" action |
 | `ReportBugAction` | **disabled** | Help → "Report Bug in aIDE" action |
 | `Help` | enabled | Web-based End-User Help; only active once a Help Base URL is set (see [Help API](../help/index.md)) |

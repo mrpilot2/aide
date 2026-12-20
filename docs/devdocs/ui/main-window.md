@@ -7,10 +7,12 @@ aIDE provides a pre-built `QMainWindow` with a standard menu bar. You access it 
 ## Accessing the main window
 
 ```cpp
-auto mainWindow = app.mainWindow();  // shared_ptr<QMainWindow>
+#include <aide/mainwindowinterface.hpp>
+
+auto mainWindow = app.mainWindow();  // shared_ptr<aide::core::MainWindowInterface>
 ```
 
-The returned `shared_ptr` is owned by `aide::Application`. Do not delete it; the application manages its lifetime.
+`MainWindowInterface` derives from `QMainWindow` and adds Banners (`addBanner()`, `removeBanner()`) and the notification log view (`notificationLogView()`); see [Notifications](../core/notifications.md). The application manages the window's lifetime; do not delete it.
 
 ---
 
@@ -34,9 +36,11 @@ The main window's menu bar is populated during `Application` construction with:
 | Menu | Items |
 |---|---|
 | **File** | Settings, *(separator)*, Quit |
-| **Help** | About Aide, About Qt |
+| **View** | Full Screen; the menu is not created when `Feature::ViewFullscreenAction` is disabled |
+| **Window** | Layouts, Active Tool Window, Tool Windows; only with [Tool Windows](tool-windows.md#the-window-menu) on |
+| **Help** | Help Contents *(while [help is active](../help/index.md#turning-help-on))*, Show Log in *file manager* and Report Bug in aIDE *(both off by default)*, About aIDE, About Qt |
 
-You can extend either menu using the action registry. See [Action Registry](../core/action-registry.md) for details on inserting and separating actions.
+Which optional items appear is set with [ApplicationConfig](../fundamentals/application-config.md#available-features). You can extend any menu using the action registry. See [Action Registry](../core/action-registry.md) for details on inserting and separating actions.
 
 ---
 
