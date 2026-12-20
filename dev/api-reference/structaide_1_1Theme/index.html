@@ -25,7 +25,7 @@
     
     
       
-        <title>aide::Theme - aIDE Developer Guide</title>
+        <title>structaide 1 1Theme - aIDE Developer Guide</title>
       
     
     
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              aide::Theme
+              structaide 1 1Theme
             
           </span>
         </div>
@@ -1668,10 +1668,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-palette" class="md-nav__link">
+  <a href="#variable-colorscheme" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable palette
+        variable colorScheme
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable colors
       
     </span>
   </a>
@@ -1733,7 +1744,12 @@
   
 
 
+<hr />
+<p>title: aide::Theme
+summary: A named look: a declared Color Scheme, the colour Design Tokens that differ from that scheme's built-in set, and an icon theme. </p>
+<hr />
 <h1 id="aidetheme">aide::Theme<a class="headerlink" href="#aidetheme" title="Permanent link">&para;</a></h1>
+<p>A named look: a declared Color Scheme, the colour Design Tokens that differ from that scheme's built-in set, and an icon theme. </p>
 <p><code>#include &lt;theme.hpp&gt;</code></p>
 <h2 id="public-attributes">Public Attributes<a class="headerlink" href="#public-attributes" title="Permanent link">&para;</a></h2>
 <table>
@@ -1749,8 +1765,12 @@
 <td><strong><a href="./#variable-name">name</a></strong></td>
 </tr>
 <tr>
-<td>QPalette</td>
-<td><strong><a href="./#variable-palette">palette</a></strong></td>
+<td><a href="../namespaceaide/#enum-colorscheme">ColorScheme</a></td>
+<td><strong><a href="./#variable-colorscheme">colorScheme</a></strong></td>
+</tr>
+<tr>
+<td><a href="../namespaceaide/#using-themecolors">ThemeColors</a></td>
+<td><strong><a href="./#variable-colors">colors</a></strong> <br>Colour token overrides; unset tokens use the Color Scheme's values.</td>
 </tr>
 <tr>
 <td>QString</td>
@@ -1766,26 +1786,29 @@
 <h3 id="variable-name">variable name<a class="headerlink" href="#variable-name" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
 </code></pre></div>
-<h3 id="variable-palette">variable palette<a class="headerlink" href="#variable-palette" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QPalette</span><span class="w"> </span><span class="n">palette</span><span class="p">;</span>
+<h3 id="variable-colorscheme">variable colorScheme<a class="headerlink" href="#variable-colorscheme" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ColorScheme</span><span class="w"> </span><span class="n">colorScheme</span><span class="w"> </span><span class="p">{</span><span class="n">ColorScheme</span><span class="o">::</span><span class="n">Light</span><span class="p">};</span>
 </code></pre></div>
+<p>Selects the fallback tokens and the icon set, and is what <a href="../classaide_1_1AppearanceManager/#function-colorscheme">AppearanceManager::colorScheme()</a> reports while the <a href="./">Theme</a> is active. </p>
+<h3 id="variable-colors">variable colors<a class="headerlink" href="#variable-colors" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ThemeColors</span><span class="w"> </span><span class="n">colors</span><span class="w"> </span><span class="p">{};</span>
+</code></pre></div>
+<p>Colour token overrides; unset tokens use the Color Scheme's values. </p>
 <h3 id="variable-iconthemename">variable iconThemeName<a class="headerlink" href="#variable-iconthemename" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">iconThemeName</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">iconThemeName</span><span class="p">;</span>
 </code></pre></div>
+<p>Icon theme to activate. Empty selects aIDE's bundled icon set matching colorScheme. </p>
 <h3 id="variable-iconsearchpaths">variable iconSearchPaths<a class="headerlink" href="#variable-iconsearchpaths" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">iconSearchPaths</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">iconSearchPaths</span><span class="p">;</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-19 at 23:15:55 +0000</p>
+<p>Updated on 2026-12-20 at 09:12:51 +0000</p>
 
 
 
 
 
 
-
-  
-  
 
 
 

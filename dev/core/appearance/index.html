@@ -2030,17 +2030,19 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Theme</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="p">{</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">QString</span><span class="w">     </span><span class="n">name</span><span class="p">;</span><span class="w">            </span><span class="c1">// unique, shown in the settings combo box</span>
-<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">QPalette</span><span class="w">    </span><span class="n">palette</span><span class="p">;</span><span class="w">         </span><span class="c1">// applied via QApplication::setPalette()</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">QString</span><span class="w">     </span><span class="n">iconThemeName</span><span class="p">;</span><span class="w">   </span><span class="c1">// QIcon::setThemeName() value</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">QStringList</span><span class="w"> </span><span class="n">iconSearchPaths</span><span class="p">;</span><span class="w"> </span><span class="c1">// QIcon::setThemeSearchPaths() value</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">};</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">ColorScheme</span><span class="w"> </span><span class="n">colorScheme</span><span class="p">;</span><span class="w">     </span><span class="c1">// declared Light or Dark</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">ThemeColors</span><span class="w"> </span><span class="n">colors</span><span class="p">;</span><span class="w">          </span><span class="c1">// colour Design Token overrides</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">QString</span><span class="w">     </span><span class="n">iconThemeName</span><span class="p">;</span><span class="w">   </span><span class="c1">// QIcon::setThemeName() value; empty = bundled set</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="n">QStringList</span><span class="w"> </span><span class="n">iconSearchPaths</span><span class="p">;</span><span class="w"> </span><span class="c1">// QIcon::setThemeSearchPaths() value</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">};</span>
 </code></pre></div>
+<p>A Theme declares its Color Scheme and overrides only the colour Design Tokens it wants (<code>aide::ThemeColors</code>, one <code>std::optional&lt;QColor&gt;</code> per token, see <code>&lt;aide/themetokens.hpp&gt;</code>). Every token it leaves unset falls back to aIDE's built-in value for the declared Color Scheme. From the effective tokens aIDE generates both the application palette and the application style sheet. An empty <code>iconThemeName</code> selects the bundled icon set matching the Color Scheme.</p>
 <h3 id="built-in-themes">Built-in themes<a class="headerlink" href="#built-in-themes" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th>Name</th>
-<th>Palette</th>
+<th>Design Tokens</th>
 <th>Icon theme</th>
 <th>Behaviour</th>
 </tr>
@@ -2048,19 +2050,19 @@
 <tbody>
 <tr>
 <td><strong>System</strong></td>
-<td>Qt default (<code>QPalette{}</code>)</td>
-<td>chosen automatically from the OS color scheme</td>
+<td>Light or Dark tokens per OS preference (Light when the OS reports none)</td>
+<td>follows the resolved Color Scheme</td>
 <td>Follows the OS and reacts to runtime dark/light switches</td>
 </tr>
 <tr>
 <td><strong>Light</strong></td>
-<td>bundled light palette</td>
+<td>Light tokens</td>
 <td><code>aide-dark</code> (dark icons on light background)</td>
 <td>Fixed light appearance</td>
 </tr>
 <tr>
 <td><strong>Dark</strong></td>
-<td>bundled dark palette</td>
+<td>Dark tokens</td>
 <td><code>aide-light</code> (light icons on dark background)</td>
 <td>Fixed dark appearance</td>
 </tr>
@@ -2068,19 +2070,22 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The icon theme is intentionally the <em>opposite</em> tone of the palette: a light UI needs dark icons for contrast, and vice versa. For the <strong>System</strong> theme aIDE measures the perceived luminance of the active window background and picks <code>aide-dark</code> or <code>aide-light</code> accordingly.</p>
+<p>The icon theme is intentionally the <em>opposite</em> tone of the Color Scheme: a light UI needs dark icons for contrast, and vice versa. The Color Scheme is always declared (for <strong>System</strong>: the OS preference), never guessed from colours.</p>
 </div>
 <h3 id="registering-a-custom-theme">Registering a custom theme<a class="headerlink" href="#registering-a-custom-theme" title="Permanent link">&para;</a></h3>
 <p>Add your own theme before the user opens the settings dialog (typically right after constructing the <code>Application</code>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QPalette</span><span class="w"> </span><span class="n">bluePalette</span><span class="p">;</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">bluePalette</span><span class="p">.</span><span class="n">setColor</span><span class="p">(</span><span class="n">QPalette</span><span class="o">::</span><span class="n">Window</span><span class="p">,</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span><span class="w"> </span><span class="mi">220</span><span class="p">,</span><span class="w"> </span><span class="mi">255</span><span class="p">));</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">bluePalette</span><span class="p">.</span><span class="n">setColor</span><span class="p">(</span><span class="n">QPalette</span><span class="o">::</span><span class="n">WindowText</span><span class="p">,</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">black</span><span class="p">);</span>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">bluePalette</span><span class="p">.</span><span class="n">setColor</span><span class="p">(</span><span class="n">QPalette</span><span class="o">::</span><span class="n">Base</span><span class="p">,</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">white</span><span class="p">);</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1">// ... fill in the remaining roles ...</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">().</span><span class="n">registerTheme</span><span class="p">(</span>
-<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p">{</span><span class="s">"Demo Blue"</span><span class="p">,</span><span class="w"> </span><span class="n">bluePalette</span><span class="p">,</span><span class="w"> </span><span class="s">"aide-dark"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="s">":/aide/icons"</span><span class="p">}});</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">QRgb</span><span class="w"> </span><span class="n">blueWindow</span><span class="p">{</span><span class="mh">0xDCEBFF</span><span class="p">};</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">QRgb</span><span class="w"> </span><span class="n">blueSurface</span><span class="p">{</span><span class="mh">0xC8DCFF</span><span class="p">};</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">().</span><span class="n">registerTheme</span><span class="p">(</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="p">{.</span><span class="n">name</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="s">"Demo Blue"</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">     </span><span class="p">.</span><span class="n">colorScheme</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ColorScheme</span><span class="o">::</span><span class="n">Light</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">     </span><span class="p">.</span><span class="n">colors</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ThemeColors</span><span class="p">{.</span><span class="n">window</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">blueWindow</span><span class="p">),</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">                                          </span><span class="p">.</span><span class="n">surface</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">blueSurface</span><span class="p">)},</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">     </span><span class="p">.</span><span class="n">iconThemeName</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="w">     </span><span class="p">.</span><span class="n">iconSearchPaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}});</span>
 </code></pre></div>
+<p>The active Theme's token values can be read with <code>color("accent")</code> (an invalid <code>QColor</code> for an unknown name) and <code>metric("radius-control")</code> (0 for an unknown name); <code>severityColor()</code> returns the <code>severity-*</code> tokens.</p>
 <p>Registered themes appear automatically in the Appearance settings page combo box. Registering a theme whose <code>name</code> already exists throws <code>std::invalid_argument</code>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Magic numbers</p>

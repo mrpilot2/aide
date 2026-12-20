@@ -1634,10 +1634,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#classes" class="md-nav__link">
+  <a href="#types" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Classes
+        Types
       
     </span>
   </a>
@@ -1667,6 +1667,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#types-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Types Documentation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-colors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        using Colors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-colortokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        using ColorTokens
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#functions-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1679,10 +1718,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#function-palettefor" class="md-nav__link">
+  <a href="#function-colortokenfields" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function paletteFor
+        function colorTokenFields
       
     </span>
   </a>
@@ -1690,10 +1729,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-colorsfrompalette" class="md-nav__link">
+  <a href="#function-resolvecolors" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function colorsFromPalette
+        function resolveColors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-palettefor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function paletteFor
       
     </span>
   </a>
@@ -1927,6 +1977,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-metric_tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable METRIC_TOKENS
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-dark" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1982,7 +2043,7 @@
 
 
 <h1 id="aidedesign">aide::design<a class="headerlink" href="#aidedesign" title="Permanent link">&para;</a></h1>
-<h2 id="classes">Classes<a class="headerlink" href="#classes" title="Permanent link">&para;</a></h2>
+<h2 id="types">Types<a class="headerlink" href="#types" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1992,8 +2053,12 @@
 </thead>
 <tbody>
 <tr>
-<td>struct</td>
-<td><strong><a href="../structaide_1_1design_1_1Colors/">aide::design::Colors</a></strong> <br>Colour tokens of one scheme. Order and names match the design doc.</td>
+<td>using <a href="../structaide_1_1ColorTokenSet/">ColorTokenSet</a>&lt; QRgb &gt;</td>
+<td><strong><a href="./#using-colors">Colors</a></strong> <br>Built-in colour token values of one Color Scheme (0xRRGGBB).</td>
+</tr>
+<tr>
+<td>using <a href="../structaide_1_1ColorTokenSet/">ColorTokenSet</a>&lt; QColor &gt;</td>
+<td><strong><a href="./#using-colortokens">ColorTokens</a></strong> <br>Effective colour tokens of the active <a href="../structaide_1_1Theme/">Theme</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -2007,12 +2072,16 @@
 </thead>
 <tbody>
 <tr>
-<td>QPalette</td>
-<td><strong><a href="./#function-palettefor">paletteFor</a></strong>(const <a href="../structaide_1_1design_1_1Colors/">Colors</a> &amp; tokens)<br>Builds the application palette for one scheme.</td>
+<td>template &lt;typename T &gt; <br>auto</td>
+<td><strong><a href="./#function-colortokenfields">colorTokenFields</a></strong>()<br>Kebab-case name and field of every colour token, in the order of <a href="../structaide_1_1ColorTokenSet/">ColorTokenSet</a>.</td>
 </tr>
 <tr>
-<td><a href="../structaide_1_1design_1_1Colors/">Colors</a></td>
-<td><strong><a href="./#function-colorsfrompalette">colorsFromPalette</a></strong>(const QPalette &amp; pal)<br>Colour tokens read back from a palette-defined <a href="../structaide_1_1Theme/">Theme</a>.</td>
+<td><a href="./#using-colortokens">ColorTokens</a></td>
+<td><strong><a href="./#function-resolvecolors">resolveColors</a></strong>(<a href="../namespaceaide/#enum-colorscheme">ColorScheme</a> scheme, const <a href="../namespaceaide/#using-themecolors">ThemeColors</a> &amp; overrides)<br>Effective colour tokens of a <a href="../structaide_1_1Theme/">Theme</a>: its <code>overrides</code> on top of the built-in set for <code>scheme</code>.</td>
+</tr>
+<tr>
+<td>QPalette</td>
+<td><strong><a href="./#function-palettefor">paletteFor</a></strong>(const <a href="./#using-colortokens">ColorTokens</a> &amp; tokens)<br>Builds the application palette from the effective colour tokens.</td>
 </tr>
 <tr>
 <td>QColor</td>
@@ -2032,7 +2101,7 @@
 </tr>
 <tr>
 <td>QString</td>
-<td><strong><a href="./#function-applicationstylesheet">applicationStyleSheet</a></strong>(const <a href="../structaide_1_1design_1_1Colors/">Colors</a> &amp; colors)<br>Application-wide Qt style sheet implementing the design system (flat surfaces, hairline borders, visible focus, data font for numbers).</td>
+<td><strong><a href="./#function-applicationstylesheet">applicationStyleSheet</a></strong>(const <a href="./#using-colortokens">ColorTokens</a> &amp; colors)<br>Application-wide Qt style sheet implementing the design system (flat surfaces, hairline borders, visible focus, data font for numbers).</td>
 </tr>
 </tbody>
 </table>
@@ -2102,139 +2171,183 @@
 <td><strong><a href="./#variable-heading-weight">HEADING_WEIGHT</a></strong></td>
 </tr>
 <tr>
-<td><a href="../structaide_1_1design_1_1Colors/">Colors</a></td>
+<td>auto</td>
+<td><strong><a href="./#variable-metric-tokens">METRIC_TOKENS</a></strong> <br>Metric tokens by kebab-case name; one shared set for every <a href="../structaide_1_1Theme/">Theme</a>.</td>
+</tr>
+<tr>
+<td><a href="./#using-colors">Colors</a></td>
 <td><strong><a href="./#variable-dark">DARK</a></strong></td>
 </tr>
 <tr>
-<td><a href="../structaide_1_1design_1_1Colors/">Colors</a></td>
+<td><a href="./#using-colors">Colors</a></td>
 <td><strong><a href="./#variable-light">LIGHT</a></strong></td>
 </tr>
 </tbody>
 </table>
+<h2 id="types-documentation">Types Documentation<a class="headerlink" href="#types-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="using-colors">using Colors<a class="headerlink" href="#using-colors" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">design</span><span class="o">::</span><span class="n">Colors</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">ColorTokenSet</span><span class="o">&lt;</span><span class="n">QRgb</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Built-in colour token values of one Color Scheme (0xRRGGBB). </p>
+<h3 id="using-colortokens">using ColorTokens<a class="headerlink" href="#using-colortokens" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">design</span><span class="o">::</span><span class="n">ColorTokens</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">ColorTokenSet</span><span class="o">&lt;</span><span class="n">QColor</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Effective colour tokens of the active <a href="../structaide_1_1Theme/">Theme</a>. </p>
 <h2 id="functions-documentation">Functions Documentation<a class="headerlink" href="#functions-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="function-colortokenfields">function colorTokenFields<a class="headerlink" href="#function-colortokenfields" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">&gt;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">colorTokenFields</span><span class="p">()</span>
+</code></pre></div>
+<p>Kebab-case name and field of every colour token, in the order of <a href="../structaide_1_1ColorTokenSet/">ColorTokenSet</a>. </p>
+<p>One table for every value type, so the built-in sets, a <a href="../structaide_1_1Theme/">Theme</a>'s overrides and the effective tokens are always walked in step. </p>
+<h3 id="function-resolvecolors">function resolveColors<a class="headerlink" href="#function-resolvecolors" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">ColorTokens</span><span class="w"> </span><span class="n">resolveColors</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">ColorScheme</span><span class="w"> </span><span class="n">scheme</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ThemeColors</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">overrides</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span>
+</code></pre></div>
+<p>Effective colour tokens of a <a href="../structaide_1_1Theme/">Theme</a>: its <code>overrides</code> on top of the built-in set for <code>scheme</code>. </p>
 <h3 id="function-palettefor">function paletteFor<a class="headerlink" href="#function-palettefor" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QPalette</span><span class="w"> </span><span class="n">paletteFor</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Colors</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tokens</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QPalette</span><span class="w"> </span><span class="n">paletteFor</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ColorTokens</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tokens</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span>
 </code></pre></div>
-<p>Builds the application palette for one scheme. </p>
-<h3 id="function-colorsfrompalette">function colorsFromPalette<a class="headerlink" href="#function-colorsfrompalette" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">Colors</span><span class="w"> </span><span class="n">colorsFromPalette</span><span class="p">(</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QPalette</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">pal</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span>
-</code></pre></div>
-<p>Colour tokens read back from a palette-defined <a href="../structaide_1_1Theme/">Theme</a>. </p>
-<p>Transitional adapter for Themes that still carry a QPalette (client Themes, System when the OS reports no colour scheme): it inverts the role mapping of <a href="./#function-palettefor">paletteFor()</a> so the style sheet can be resolved from tokens for them, too. </p>
+<p>Builds the application palette from the effective colour tokens. </p>
 <h3 id="function-modifiedmarkercolor">function modifiedMarkerColor<a class="headerlink" href="#function-modifiedmarkercolor" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="n">modifiedMarkerColor</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="n">modifiedMarkerColor</span><span class="p">()</span>
 </code></pre></div>
 <p>Colour marking "modified / user-changed" entries (accent, never pure blue, so it stays readable on dark surfaces). </p>
 <h3 id="function-datafont">function dataFont<a class="headerlink" href="#function-datafont" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QFont</span><span class="w"> </span><span class="n">dataFont</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QFont</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">base</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QFont</span><span class="w"> </span><span class="n">dataFont</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QFont</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">base</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Font for numbers, key sequences, timestamps and other small data text. </p>
 <h3 id="function-preferredbodyfamily">function preferredBodyFamily<a class="headerlink" href="#function-preferredbodyfamily" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">preferredBodyFamily</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fallback</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">preferredBodyFamily</span><span class="p">(</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fallback</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Preferred UI font family if installed, otherwise <code>fallback</code>. </p>
 <h3 id="function-resolveplaceholders">function resolvePlaceholders<a class="headerlink" href="#function-resolveplaceholders" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">resolvePlaceholders</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">qss</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QHash</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QString</span><span class="p">,</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">values</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">resolvePlaceholders</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">qss</span><span class="p">,</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QHash</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QString</span><span class="p">,</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">values</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>Replaces every <code>${name}</code> in <code>qss</code> with <code>values</code>[name]. </p>
 <p>Placeholders are matched by their full name, so names sharing a prefix (<code>text</code> / <code>text-muted</code>) never collide. Unknown placeholders are left as they are. </p>
 <h3 id="function-applicationstylesheet">function applicationStyleSheet<a class="headerlink" href="#function-applicationstylesheet" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">applicationStyleSheet</span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Colors</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">colors</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">applicationStyleSheet</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ColorTokens</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">colors</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Application-wide Qt style sheet implementing the design system (flat surfaces, hairline borders, visible focus, data font for numbers). </p>
-<p>Loads aIDE's QSS resource (<code>:/aide/style/aide.qss</code>) and resolves its <code>${token-name}</code> placeholders from the Design Tokens <code>colors</code> and the shared metric tokens. </p>
+<p>Loads aIDE's QSS resource (<code>:/aide/style/aide.qss</code>) and resolves its <code>${token-name}</code> placeholders from the effective colour tokens <code>colors</code> and the shared metric tokens. </p>
 <h2 id="attributes-documentation">Attributes Documentation<a class="headerlink" href="#attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-space_xs">variable SPACE_XS<a class="headerlink" href="#variable-space_xs" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_XS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_XS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-space_sm">variable SPACE_SM<a class="headerlink" href="#variable-space_sm" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_SM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_SM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-space_md">variable SPACE_MD<a class="headerlink" href="#variable-space_md" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_MD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_MD</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-space_lg">variable SPACE_LG<a class="headerlink" href="#variable-space_lg" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_LG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_LG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-space_xl">variable SPACE_XL<a class="headerlink" href="#variable-space_xl" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_XL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_XL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-space_2xl">variable SPACE_2XL<a class="headerlink" href="#variable-space_2xl" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_2XL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">24</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_2XL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">24</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-space_3xl">variable SPACE_3XL<a class="headerlink" href="#variable-space_3xl" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_3XL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">SPACE_3XL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-radius_control">variable RADIUS_CONTROL<a class="headerlink" href="#variable-radius_control" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">RADIUS_CONTROL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">RADIUS_CONTROL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-radius_popup">variable RADIUS_POPUP<a class="headerlink" href="#variable-radius_popup" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">RADIUS_POPUP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">RADIUS_POPUP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-control_height">variable CONTROL_HEIGHT<a class="headerlink" href="#variable-control_height" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">CONTROL_HEIGHT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">28</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">CONTROL_HEIGHT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">28</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-focus_width">variable FOCUS_WIDTH<a class="headerlink" href="#variable-focus_width" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">FOCUS_WIDTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">FOCUS_WIDTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-body_font_family">variable BODY_FONT_FAMILY<a class="headerlink" href="#variable-body_font_family" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">BODY_FONT_FAMILY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"IBM Plex Sans"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">BODY_FONT_FAMILY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"IBM Plex Sans"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-data_font_family">variable DATA_FONT_FAMILY<a class="headerlink" href="#variable-data_font_family" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">DATA_FONT_FAMILY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"JetBrains Mono"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">DATA_FONT_FAMILY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"JetBrains Mono"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-heading_weight">variable HEADING_WEIGHT<a class="headerlink" href="#variable-heading_weight" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">HEADING_WEIGHT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QFont</span><span class="o">::</span><span class="n">DemiBold</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">HEADING_WEIGHT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QFont</span><span class="o">::</span><span class="n">DemiBold</span><span class="p">;</span>
 </code></pre></div>
+<h3 id="variable-metric_tokens">variable METRIC_TOKENS<a class="headerlink" href="#variable-metric_tokens" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">METRIC_TOKENS</span><span class="w"> </span><span class="o">=</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">to_array</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">pair</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="p">({</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">            </span><span class="p">{</span><span class="s">"space-xs"</span><span class="p">,</span><span class="w"> </span><span class="n">SPACE_XS</span><span class="p">},</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">            </span><span class="p">{</span><span class="s">"space-sm"</span><span class="p">,</span><span class="w"> </span><span class="n">SPACE_SM</span><span class="p">},</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">            </span><span class="p">{</span><span class="s">"space-md"</span><span class="p">,</span><span class="w"> </span><span class="n">SPACE_MD</span><span class="p">},</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">            </span><span class="p">{</span><span class="s">"space-lg"</span><span class="p">,</span><span class="w"> </span><span class="n">SPACE_LG</span><span class="p">},</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="w">            </span><span class="p">{</span><span class="s">"space-xl"</span><span class="p">,</span><span class="w"> </span><span class="n">SPACE_XL</span><span class="p">},</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="w">            </span><span class="p">{</span><span class="s">"space-2xl"</span><span class="p">,</span><span class="w"> </span><span class="n">SPACE_2XL</span><span class="p">},</span>
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="w">            </span><span class="p">{</span><span class="s">"space-3xl"</span><span class="p">,</span><span class="w"> </span><span class="n">SPACE_3XL</span><span class="p">},</span>
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="w">            </span><span class="p">{</span><span class="s">"radius-control"</span><span class="p">,</span><span class="w"> </span><span class="n">RADIUS_CONTROL</span><span class="p">},</span>
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="w">            </span><span class="p">{</span><span class="s">"radius-popup"</span><span class="p">,</span><span class="w"> </span><span class="n">RADIUS_POPUP</span><span class="p">},</span>
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="w">            </span><span class="p">{</span><span class="s">"control-height"</span><span class="p">,</span><span class="w"> </span><span class="n">CONTROL_HEIGHT</span><span class="p">},</span>
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="w">            </span><span class="p">{</span><span class="s">"focus-width"</span><span class="p">,</span><span class="w"> </span><span class="n">FOCUS_WIDTH</span><span class="p">},</span>
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="w">        </span><span class="p">});</span>
+</code></pre></div>
+<p>Metric tokens by kebab-case name; one shared set for every <a href="../structaide_1_1Theme/">Theme</a>. </p>
 <h3 id="variable-dark">variable DARK<a class="headerlink" href="#variable-dark" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">Colors</span><span class="w"> </span><span class="n">DARK</span><span class="w"> </span><span class="p">{.</span><span class="n">window</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1B1F27</span><span class="p">,</span>
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">                          </span><span class="p">.</span><span class="n">base</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x14171D</span><span class="p">,</span>
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">                          </span><span class="p">.</span><span class="n">altBase</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1F242D</span><span class="p">,</span>
-<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">                          </span><span class="p">.</span><span class="n">surface</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0x232833</span><span class="p">,</span>
-<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">                          </span><span class="p">.</span><span class="n">surfaceHover</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x2C3442</span><span class="p">,</span>
-<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">                          </span><span class="p">.</span><span class="n">border</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x343B49</span><span class="p">,</span>
-<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">                          </span><span class="p">.</span><span class="n">controlBorder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x5B6577</span><span class="p">,</span>
-<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">                          </span><span class="p">.</span><span class="n">text</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0xE6E9EF</span><span class="p">,</span>
-<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">                          </span><span class="p">.</span><span class="n">textMuted</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA3ADBD</span><span class="p">,</span>
-<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">                          </span><span class="p">.</span><span class="n">textDisabled</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x6F7A8C</span><span class="p">,</span>
-<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">                          </span><span class="p">.</span><span class="n">accent</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7FB0E8</span><span class="p">,</span>
-<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">                          </span><span class="p">.</span><span class="n">selection</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mh">0x3A6EA5</span><span class="p">,</span>
-<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">                          </span><span class="p">.</span><span class="n">onSelection</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0xF4F7FB</span><span class="p">,</span>
-<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w">                          </span><span class="p">.</span><span class="n">tooltip</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0x2C3442</span><span class="p">,</span>
-<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="w">                          </span><span class="p">.</span><span class="n">onAccent</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0F1420</span><span class="p">};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">Colors</span><span class="w"> </span><span class="n">DARK</span><span class="w"> </span><span class="p">{.</span><span class="n">window</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1B1F27</span><span class="p">,</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">                          </span><span class="p">.</span><span class="n">base</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x14171D</span><span class="p">,</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">                          </span><span class="p">.</span><span class="n">altBase</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1F242D</span><span class="p">,</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">                          </span><span class="p">.</span><span class="n">surface</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0x232833</span><span class="p">,</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">                          </span><span class="p">.</span><span class="n">surfaceHover</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x2C3442</span><span class="p">,</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">                          </span><span class="p">.</span><span class="n">border</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x343B49</span><span class="p">,</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">                          </span><span class="p">.</span><span class="n">controlBorder</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0x5B6577</span><span class="p">,</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">                          </span><span class="p">.</span><span class="n">text</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0xE6E9EF</span><span class="p">,</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="w">                          </span><span class="p">.</span><span class="n">textMuted</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0xA3ADBD</span><span class="p">,</span>
+<a id="__codelineno-25-10" name="__codelineno-25-10" href="#__codelineno-25-10"></a><span class="w">                          </span><span class="p">.</span><span class="n">textDisabled</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x6F7A8C</span><span class="p">,</span>
+<a id="__codelineno-25-11" name="__codelineno-25-11" href="#__codelineno-25-11"></a><span class="w">                          </span><span class="p">.</span><span class="n">accent</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7FB0E8</span><span class="p">,</span>
+<a id="__codelineno-25-12" name="__codelineno-25-12" href="#__codelineno-25-12"></a><span class="w">                          </span><span class="p">.</span><span class="n">selection</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0x3A6EA5</span><span class="p">,</span>
+<a id="__codelineno-25-13" name="__codelineno-25-13" href="#__codelineno-25-13"></a><span class="w">                          </span><span class="p">.</span><span class="n">onSelection</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mh">0xF4F7FB</span><span class="p">,</span>
+<a id="__codelineno-25-14" name="__codelineno-25-14" href="#__codelineno-25-14"></a><span class="w">                          </span><span class="p">.</span><span class="n">tooltip</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0x2C3442</span><span class="p">,</span>
+<a id="__codelineno-25-15" name="__codelineno-25-15" href="#__codelineno-25-15"></a><span class="w">                          </span><span class="p">.</span><span class="n">onAccent</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0F1420</span><span class="p">,</span>
+<a id="__codelineno-25-16" name="__codelineno-25-16" href="#__codelineno-25-16"></a><span class="w">                          </span><span class="p">.</span><span class="n">severityInfo</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x548AF7</span><span class="p">,</span>
+<a id="__codelineno-25-17" name="__codelineno-25-17" href="#__codelineno-25-17"></a><span class="w">                          </span><span class="p">.</span><span class="n">severitySuccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x5FAD65</span><span class="p">,</span>
+<a id="__codelineno-25-18" name="__codelineno-25-18" href="#__codelineno-25-18"></a><span class="w">                          </span><span class="p">.</span><span class="n">severityWarning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xCBA64D</span><span class="p">,</span>
+<a id="__codelineno-25-19" name="__codelineno-25-19" href="#__codelineno-25-19"></a><span class="w">                          </span><span class="p">.</span><span class="n">severityError</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0xE0707A</span><span class="p">};</span>
 </code></pre></div>
 <h3 id="variable-light">variable LIGHT<a class="headerlink" href="#variable-light" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">Colors</span><span class="w"> </span><span class="n">LIGHT</span><span class="w"> </span><span class="p">{.</span><span class="n">window</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0xF3F4F7</span><span class="p">,</span>
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">                           </span><span class="p">.</span><span class="n">base</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFFFF</span><span class="p">,</span>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">                           </span><span class="p">.</span><span class="n">altBase</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0xF6F7FA</span><span class="p">,</span>
-<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">                           </span><span class="p">.</span><span class="n">surface</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0xE9ECF1</span><span class="p">,</span>
-<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">                           </span><span class="p">.</span><span class="n">surfaceHover</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0xDDE2EA</span><span class="p">,</span>
-<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">                           </span><span class="p">.</span><span class="n">border</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0xCBD1DB</span><span class="p">,</span>
-<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">                           </span><span class="p">.</span><span class="n">controlBorder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x8791A1</span><span class="p">,</span>
-<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">                           </span><span class="p">.</span><span class="n">text</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1F2430</span><span class="p">,</span>
-<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="w">                           </span><span class="p">.</span><span class="n">textMuted</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mh">0x566073</span><span class="p">,</span>
-<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="w">                           </span><span class="p">.</span><span class="n">textDisabled</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7B8494</span><span class="p">,</span>
-<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="w">                           </span><span class="p">.</span><span class="n">accent</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0x2A62A6</span><span class="p">,</span>
-<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="w">                           </span><span class="p">.</span><span class="n">selection</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mh">0x2A62A6</span><span class="p">,</span>
-<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="w">                           </span><span class="p">.</span><span class="n">onSelection</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFFFF</span><span class="p">,</span>
-<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="w">                           </span><span class="p">.</span><span class="n">tooltip</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFBE6</span><span class="p">,</span>
-<a id="__codelineno-22-15" name="__codelineno-22-15" href="#__codelineno-22-15"></a><span class="w">                           </span><span class="p">.</span><span class="n">onAccent</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFFFF</span><span class="p">};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">Colors</span><span class="w"> </span><span class="n">LIGHT</span><span class="w"> </span><span class="p">{.</span><span class="n">window</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0xF3F4F7</span><span class="p">,</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">                           </span><span class="p">.</span><span class="n">base</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFFFF</span><span class="p">,</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">                           </span><span class="p">.</span><span class="n">altBase</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0xF6F7FA</span><span class="p">,</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">                           </span><span class="p">.</span><span class="n">surface</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0xE9ECF1</span><span class="p">,</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">                           </span><span class="p">.</span><span class="n">surfaceHover</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0xDDE2EA</span><span class="p">,</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="w">                           </span><span class="p">.</span><span class="n">border</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0xCBD1DB</span><span class="p">,</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="w">                           </span><span class="p">.</span><span class="n">controlBorder</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0x8791A1</span><span class="p">,</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="w">                           </span><span class="p">.</span><span class="n">text</span><span class="w">            </span><span class="o">=</span><span class="w"> </span><span class="mh">0x1F2430</span><span class="p">,</span>
+<a id="__codelineno-26-9" name="__codelineno-26-9" href="#__codelineno-26-9"></a><span class="w">                           </span><span class="p">.</span><span class="n">textMuted</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0x566073</span><span class="p">,</span>
+<a id="__codelineno-26-10" name="__codelineno-26-10" href="#__codelineno-26-10"></a><span class="w">                           </span><span class="p">.</span><span class="n">textDisabled</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x7B8494</span><span class="p">,</span>
+<a id="__codelineno-26-11" name="__codelineno-26-11" href="#__codelineno-26-11"></a><span class="w">                           </span><span class="p">.</span><span class="n">accent</span><span class="w">          </span><span class="o">=</span><span class="w"> </span><span class="mh">0x2A62A6</span><span class="p">,</span>
+<a id="__codelineno-26-12" name="__codelineno-26-12" href="#__codelineno-26-12"></a><span class="w">                           </span><span class="p">.</span><span class="n">selection</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mh">0x2A62A6</span><span class="p">,</span>
+<a id="__codelineno-26-13" name="__codelineno-26-13" href="#__codelineno-26-13"></a><span class="w">                           </span><span class="p">.</span><span class="n">onSelection</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFFFF</span><span class="p">,</span>
+<a id="__codelineno-26-14" name="__codelineno-26-14" href="#__codelineno-26-14"></a><span class="w">                           </span><span class="p">.</span><span class="n">tooltip</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFBE6</span><span class="p">,</span>
+<a id="__codelineno-26-15" name="__codelineno-26-15" href="#__codelineno-26-15"></a><span class="w">                           </span><span class="p">.</span><span class="n">onAccent</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="mh">0xFFFFFF</span><span class="p">,</span>
+<a id="__codelineno-26-16" name="__codelineno-26-16" href="#__codelineno-26-16"></a><span class="w">                           </span><span class="p">.</span><span class="n">severityInfo</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="mh">0x3574F0</span><span class="p">,</span>
+<a id="__codelineno-26-17" name="__codelineno-26-17" href="#__codelineno-26-17"></a><span class="w">                           </span><span class="p">.</span><span class="n">severitySuccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x369650</span><span class="p">,</span>
+<a id="__codelineno-26-18" name="__codelineno-26-18" href="#__codelineno-26-18"></a><span class="w">                           </span><span class="p">.</span><span class="n">severityWarning</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0xB88400</span><span class="p">,</span>
+<a id="__codelineno-26-19" name="__codelineno-26-19" href="#__codelineno-26-19"></a><span class="w">                           </span><span class="p">.</span><span class="n">severityError</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mh">0xDB5860</span><span class="p">};</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-19 at 23:15:56 +0000</p>
+<p>Updated on 2026-12-20 at 09:12:52 +0000</p>
 
 
 

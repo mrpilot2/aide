@@ -1795,6 +1795,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-color" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function color
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-metric" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function metric
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-applyappearance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1902,6 +1924,14 @@
 <td><strong><a href="./#function-severitycolor">severityColor</a></strong>(<a href="../namespaceaide/#enum-notificationtype">NotificationType</a> type) const</td>
 </tr>
 <tr>
+<td>QColor</td>
+<td><strong><a href="./#function-color">color</a></strong>(const QString &amp; tokenName) const<br>The active <a href="">Theme</a>'s value of the colour Design Token <code>tokenName</code> (kebab-case, e.g. <code>"accent"</code>, <code>"severity-error"</code>).</td>
+</tr>
+<tr>
+<td>int</td>
+<td><strong><a href="./#function-metric">metric</a></strong>(const QString &amp; tokenName) const<br>The active <a href="">Theme</a>'s value, in pixels, of the metric Design Token <code>tokenName</code> (e.g. <code>"radius-control"</code>, <code>"space-md"</code>).</td>
+</tr>
+<tr>
 <td>void</td>
 <td><strong><a href="./#function-applyappearance">applyAppearance</a></strong>(const QString &amp; themeName, const QString &amp; fontFamily, int fontSizePoints)</td>
 </tr>
@@ -1951,15 +1981,29 @@
 <a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="n">NotificationType</span><span class="w"> </span><span class="n">type</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
+<h3 id="function-color">function color<a class="headerlink" href="#function-color" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">color</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tokenName</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The active <a href="">Theme</a>'s value of the colour Design Token <code>tokenName</code> (kebab-case, e.g. <code>"accent"</code>, <code>"severity-error"</code>). </p>
+<p>Returns an invalid QColor for an unknown token name. </p>
+<h3 id="function-metric">function metric<a class="headerlink" href="#function-metric" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">metric</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tokenName</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The active <a href="">Theme</a>'s value, in pixels, of the metric Design Token <code>tokenName</code> (e.g. <code>"radius-control"</code>, <code>"space-md"</code>). </p>
+<p>Returns 0 for an unknown token name. </p>
 <h3 id="function-applyappearance">function applyAppearance<a class="headerlink" href="#function-applyappearance" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">applyAppearance</span><span class="p">(</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">themeName</span><span class="p">,</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fontFamily</span><span class="p">,</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">fontSizePoints</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">applyAppearance</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">themeName</span><span class="p">,</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fontFamily</span><span class="p">,</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">fontSizePoints</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">)</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-19 at 23:15:55 +0000</p>
+<p>Updated on 2026-12-20 at 09:12:51 +0000</p>
 
 
 

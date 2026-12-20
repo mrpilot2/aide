@@ -12,7 +12,7 @@
         <meta name="author" content="Markus Reitböck">
       
       
-        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1design_1_1Colors/">
+        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1ColorTokenSet/">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>aide::design::Colors - aIDE Developer Guide</title>
+        <title>aide::ColorTokenSet - aIDE Developer Guide</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#aidedesigncolors" class="md-skip">
+        <a href="#aidecolortokenset" class="md-skip">
           Skip to content
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              aide::design::Colors
+              aide::ColorTokenSet
             
           </span>
         </div>
@@ -1645,6 +1645,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#detailed-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Detailed Description
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-attributes-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1821,6 +1832,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#variable-severityinfo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable severityInfo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-severitysuccess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable severitySuccess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-severitywarning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable severityWarning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-severityerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable severityError
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1854,9 +1909,9 @@
   
 
 
-<h1 id="aidedesigncolors">aide::design::Colors<a class="headerlink" href="#aidedesigncolors" title="Permanent link">&para;</a></h1>
-<p>Colour tokens of one scheme. Order and names match the design doc. </p>
-<p><code>#include &lt;designtokens.hpp&gt;</code></p>
+<h1 id="aidecolortokenset">aide::ColorTokenSet<a class="headerlink" href="#aidecolortokenset" title="Permanent link">&para;</a></h1>
+<p>aIDE's colour Design Tokens, one field per token.  <a href="#detailed-description">More...</a></p>
+<p><code>#include &lt;themetokens.hpp&gt;</code></p>
 <h2 id="public-attributes">Public Attributes<a class="headerlink" href="#public-attributes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1867,115 +1922,153 @@
 </thead>
 <tbody>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-window">window</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-base">base</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-altbase">altBase</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-surface">surface</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-surfacehover">surfaceHover</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-border">border</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-controlborder">controlBorder</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-text">text</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-textmuted">textMuted</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-textdisabled">textDisabled</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-accent">accent</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-selection">selection</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-onselection">onSelection</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-tooltip">tooltip</a></strong></td>
 </tr>
 <tr>
-<td>QRgb</td>
+<td>T</td>
 <td><strong><a href="./#variable-onaccent">onAccent</a></strong></td>
+</tr>
+<tr>
+<td>T</td>
+<td><strong><a href="./#variable-severityinfo">severityInfo</a></strong></td>
+</tr>
+<tr>
+<td>T</td>
+<td><strong><a href="./#variable-severitysuccess">severitySuccess</a></strong></td>
+</tr>
+<tr>
+<td>T</td>
+<td><strong><a href="./#variable-severitywarning">severityWarning</a></strong></td>
+</tr>
+<tr>
+<td>T</td>
+<td><strong><a href="./#variable-severityerror">severityError</a></strong></td>
 </tr>
 </tbody>
 </table>
+<h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">struct</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">ColorTokenSet</span><span class="p">;</span>
+</code></pre></div>
+<p>aIDE's colour Design Tokens, one field per token. </p>
+<p><strong>Template Parameters</strong>: </p>
+<ul>
+<li><strong>T</strong> The value type: <code>std::optional&lt;QColor&gt;</code> for the overrides a <a href="../structaide_1_1Theme/">Theme</a> declares (see <a href="../namespaceaide/#using-themecolors">ThemeColors</a>). </li>
+</ul>
+<p>The field order and names follow docs/design-system.md; in style sheets and in <a href="../classaide_1_1AppearanceManager/#function-color">AppearanceManager::color()</a> each token is addressed by its kebab-case name (<code>[altBase](structaide_1_1ColorTokenSet.md#variable-altbase)</code> is <code>alt-base</code>, <code>[severityError](structaide_1_1ColorTokenSet.md#variable-severityerror)</code> is <code>severity-error</code>, …).</p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-window">variable window<a class="headerlink" href="#variable-window" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">window</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">T</span><span class="w"> </span><span class="n">window</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-base">variable base<a class="headerlink" href="#variable-base" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">base</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">T</span><span class="w"> </span><span class="n">base</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-altbase">variable altBase<a class="headerlink" href="#variable-altbase" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">altBase</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">T</span><span class="w"> </span><span class="n">altBase</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-surface">variable surface<a class="headerlink" href="#variable-surface" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">surface</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">T</span><span class="w"> </span><span class="n">surface</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-surfacehover">variable surfaceHover<a class="headerlink" href="#variable-surfacehover" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">surfaceHover</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">T</span><span class="w"> </span><span class="n">surfaceHover</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-border">variable border<a class="headerlink" href="#variable-border" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">border</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">T</span><span class="w"> </span><span class="n">border</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-controlborder">variable controlBorder<a class="headerlink" href="#variable-controlborder" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">controlBorder</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">T</span><span class="w"> </span><span class="n">controlBorder</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-text">variable text<a class="headerlink" href="#variable-text" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">text</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">T</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-textmuted">variable textMuted<a class="headerlink" href="#variable-textmuted" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">textMuted</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">T</span><span class="w"> </span><span class="n">textMuted</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-textdisabled">variable textDisabled<a class="headerlink" href="#variable-textdisabled" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">textDisabled</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">T</span><span class="w"> </span><span class="n">textDisabled</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-accent">variable accent<a class="headerlink" href="#variable-accent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">accent</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">T</span><span class="w"> </span><span class="n">accent</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-selection">variable selection<a class="headerlink" href="#variable-selection" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">selection</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">T</span><span class="w"> </span><span class="n">selection</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-onselection">variable onSelection<a class="headerlink" href="#variable-onselection" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">onSelection</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">T</span><span class="w"> </span><span class="n">onSelection</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-tooltip">variable tooltip<a class="headerlink" href="#variable-tooltip" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">tooltip</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">T</span><span class="w"> </span><span class="n">tooltip</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <h3 id="variable-onaccent">variable onAccent<a class="headerlink" href="#variable-onaccent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QRgb</span><span class="w"> </span><span class="n">onAccent</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">T</span><span class="w"> </span><span class="n">onAccent</span><span class="w"> </span><span class="p">{};</span>
+</code></pre></div>
+<h3 id="variable-severityinfo">variable severityInfo<a class="headerlink" href="#variable-severityinfo" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">T</span><span class="w"> </span><span class="n">severityInfo</span><span class="w"> </span><span class="p">{};</span>
+</code></pre></div>
+<h3 id="variable-severitysuccess">variable severitySuccess<a class="headerlink" href="#variable-severitysuccess" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">T</span><span class="w"> </span><span class="n">severitySuccess</span><span class="w"> </span><span class="p">{};</span>
+</code></pre></div>
+<h3 id="variable-severitywarning">variable severityWarning<a class="headerlink" href="#variable-severitywarning" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">T</span><span class="w"> </span><span class="n">severityWarning</span><span class="w"> </span><span class="p">{};</span>
+</code></pre></div>
+<h3 id="variable-severityerror">variable severityError<a class="headerlink" href="#variable-severityerror" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">T</span><span class="w"> </span><span class="n">severityError</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-19 at 23:15:56 +0000</p>
+<p>Updated on 2026-12-20 at 09:12:51 +0000</p>
 
 
 
