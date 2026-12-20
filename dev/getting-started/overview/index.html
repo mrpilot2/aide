@@ -1401,6 +1401,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1847,28 +1903,33 @@
 
 
 <h1 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h1>
-<p>aIDE is a C++20/Qt framework library that provides the structural scaffolding every Qt desktop application needs — menus, settings, keybindings, logging — so that you can build on top of a consistent, extensible foundation rather than reinventing it.</p>
+<p>aIDE is a C++20/Qt framework library that provides the structural scaffolding every Qt desktop application needs — menus, settings, keybindings, themes, notifications, help, logging — so that you can build on top of a consistent, extensible foundation rather than reinventing it.</p>
 <p>The design is inspired by the <a href="https://plugins.jetbrains.com/docs/intellij/welcome.html">IntelliJ Platform</a>: your application is a thin layer on top of a pre-wired platform that handles the infrastructure.</p>
 <hr />
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ApplicationBuilder  ←  internal wiring (created automatically by Application)
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    └── Application  (derives from QApplication; owns all platform services)
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Application  (your entry point; derives from QApplication, takes an ApplicationConfig)
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    └── ApplicationBuilder  (internal; creates, wires and owns all platform services)
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>         ├── core/
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>         │    ├── ActionRegistry      registers and looks up QActions by HierarchicalId
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>         │    ├── Settings            QSettings wrapper behind SettingsInterface
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>         │    └── HierarchicalId      dot-separated ID for actions and settings keys
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>         ├── gui/
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>         │    ├── MainWindow          the top-level QMainWindow with pre-built menus
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>         │    ├── SettingsDialog      tree-structured settings dialog
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>         │    └── widgets/            AideTreeView, AideTableView, SearchFilterWidget, …
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>         └── logger/                  spdlog-based, implements LoggerInterface
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>         │    ├── SettingsPageRegistry  the pages shown in the settings dialog
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>         │    ├── AppearanceManager   Themes, Design Tokens, style sheet, icons
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>         │    ├── NotificationManager groups, routing and the notification log
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>         │    └── ToolWindowManager   registers and places Tool Windows
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>         ├── gui/
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>         │    ├── MainWindow          the top-level QMainWindow with pre-built menus
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>         │    ├── SettingsDialog      tree-structured settings dialog
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>         │    ├── toolwindows/        docking layout (optional build component)
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>         │    └── widgets/            AideTreeView, AideTableView, SearchFilterWidget, …
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>         └── logger/                  spdlog-based, implements LoggerInterface
 </code></pre></div>
 <p><code>aide::Application</code> is the single entry point. Constructing it wires everything together. You then compose your application on top by:</p>
 <ul>
 <li>Setting the central widget on the main window</li>
-<li>Adding settings pages to <code>SettingsPageRegistry</code></li>
+<li>Adding settings pages to <code>app.settingsPageRegistry()</code></li>
 <li>Registering actions with the action registry</li>
 <li>Extending existing menus</li>
+<li>Registering Themes, Notification groups, Tool Windows and Help Topics as you need them</li>
 </ul>
 <hr />
 <h2 id="key-abstractions">Key abstractions<a class="headerlink" href="#key-abstractions" title="Permanent link">&para;</a></h2>
@@ -1887,9 +1948,19 @@
 <td>Derives from <code>QApplication</code>; owns all platform services</td>
 </tr>
 <tr>
+<td><code>aide::ApplicationConfig</code></td>
+<td><code>aide/applicationconfig.hpp</code></td>
+<td>Feature toggles, help setup and appearance registrations, passed to <code>Application</code></td>
+</tr>
+<tr>
+<td><code>aide::core::MainWindowInterface</code></td>
+<td><code>aide/mainwindowinterface.hpp</code></td>
+<td>The main window: central widget, Banners, notification log view</td>
+</tr>
+<tr>
 <td><code>aide::HierarchicalId</code></td>
 <td><code>aide/hierarchicalid.hpp</code></td>
-<td>Dot-separated ID used to address actions, menus, and settings keys</td>
+<td>Multi-level ID used to address actions, menus, and settings keys</td>
 </tr>
 <tr>
 <td><code>aide::ActionRegistryInterface</code></td>
@@ -1914,7 +1985,27 @@
 <tr>
 <td><code>aide::core::SettingsPageRegistry</code></td>
 <td><code>aide/settings/settingspageregistry.hpp</code></td>
-<td>Static registry; call <code>addPage()</code> to add your pages</td>
+<td>The application's settings pages; call <code>addPage()</code> on <code>app.settingsPageRegistry()</code></td>
+</tr>
+<tr>
+<td><code>aide::AppearanceManager</code></td>
+<td><code>aide/appearancemanager.hpp</code></td>
+<td>Themes, Design Tokens and client style sheets</td>
+</tr>
+<tr>
+<td><code>aide::NotificationManagerInterface</code></td>
+<td><code>aide/notificationmanagerinterface.hpp</code></td>
+<td>Register notification groups, post notifications</td>
+</tr>
+<tr>
+<td><code>aide::ToolWindowManagerInterface</code></td>
+<td><code>aide/toolwindowmanagerinterface.hpp</code></td>
+<td>Register, show and move Tool Windows</td>
+</tr>
+<tr>
+<td><code>aide::HelpTopicId</code></td>
+<td><code>aide/helptopicid.hpp</code></td>
+<td>Names a page of your web help</td>
 </tr>
 <tr>
 <td><code>aide::LoggerInterface</code></td>
@@ -1930,13 +2021,14 @@
 </table>
 <hr />
 <h2 id="pre-built-menus-and-actions">Pre-built menus and actions<a class="headerlink" href="#pre-built-menus-and-actions" title="Permanent link">&para;</a></h2>
-<p>aIDE creates a <code>File</code> and <code>Help</code> menu automatically. The following actions are registered and available via <code>CONSTANTS()</code> (from <code>aide/aideconstants.hpp</code>):</p>
+<p>aIDE creates <code>File</code>, <code>View</code> and <code>Help</code> menus automatically, and a <code>Window</code> menu when Tool Windows are on. The following actions are registered and available via <code>CONSTANTS()</code> (from <code>aide/aideconstants.hpp</code>):</p>
 <table>
 <thead>
 <tr>
 <th>Constant</th>
 <th>Menu location</th>
 <th>Default behaviour</th>
+<th>Present</th>
 </tr>
 </thead>
 <tbody>
@@ -1944,24 +2036,59 @@
 <td><code>CONSTANTS().FILE_SETTINGS</code></td>
 <td>File → Settings</td>
 <td>Opens the settings dialog</td>
+<td>always</td>
 </tr>
 <tr>
 <td><code>CONSTANTS().FILE_QUIT</code></td>
 <td>File → Quit</td>
 <td>Closes the application</td>
+<td>always</td>
+</tr>
+<tr>
+<td><code>CONSTANTS().VIEW_FULLSCREEN</code></td>
+<td>View → Full Screen</td>
+<td>Toggles full screen (F11)</td>
+<td>unless <code>Feature::ViewFullscreenAction</code> is disabled (then there is no View menu)</td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_CONTENTS</code></td>
+<td>Help → Help Contents</td>
+<td>Opens your web help</td>
+<td>when <a href="../../help/#turning-help-on">help is active</a></td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_CONTEXT_HELP</code></td>
+<td>not in a menu</td>
+<td>Opens help for the focused widget (F1)</td>
+<td>when help is active</td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_SHOW_LOG_IN_FILE_MANAGER</code></td>
+<td>Help → Show Log in …</td>
+<td>Opens the log file's folder</td>
+<td>with <code>Feature::ShowLogInFileManagerAction</code></td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_REPORT_BUG</code></td>
+<td>Help → Report Bug in aIDE</td>
+<td>Opens a new aIDE issue in the browser</td>
+<td>with <code>Feature::ReportBugAction</code></td>
 </tr>
 <tr>
 <td><code>CONSTANTS().HELP_ABOUT_AIDE</code></td>
-<td>Help → About Aide</td>
+<td>Help → About aIDE</td>
 <td>Opens the About aIDE dialog</td>
+<td>always</td>
 </tr>
 <tr>
 <td><code>CONSTANTS().HELP_ABOUT_QT</code></td>
 <td>Help → About Qt</td>
 <td>Opens the Qt About dialog</td>
+<td>always</td>
 </tr>
 </tbody>
 </table>
+<p>The Window menu's actions are listed in <a href="../../ui/tool-windows/#the-window-menu">Tool Windows</a>, the features in <a href="../../fundamentals/application-config/#available-features">ApplicationConfig</a>.</p>
 <p>You can insert your own actions before or after these using <a href="../../core/action-registry/"><code>ActionRegistryInterface</code></a>.</p>
 
 

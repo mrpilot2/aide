@@ -1434,6 +1434,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1917,14 +1973,14 @@
 <p><strong>Header:</strong> <code>aide/application.hpp</code></p>
 <hr />
 <h2 id="pre-construction-requirements">Pre-construction requirements<a class="headerlink" href="#pre-construction-requirements" title="Permanent link">&para;</a></h2>
-<p>Two Qt application properties <strong>must</strong> be set before constructing <code>aide::Application</code>, because aIDE reads <code>QSettings</code> during construction and Qt uses these values as the settings root:</p>
+<p>Set the Qt application identity before constructing <code>aide::Application</code>, because aIDE opens its <code>QSettings</code> and its log file during construction and Qt derives both locations from these values:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setOrganizationName</span><span class="p">(</span><span class="s">"MyCompany"</span><span class="p">);</span><span class="w">  </span><span class="c1">// required</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setApplicationName</span><span class="p">(</span><span class="s">"MyApp"</span><span class="p">);</span><span class="w">        </span><span class="c1">// required</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setApplicationName</span><span class="p">(</span><span class="s">"MyApp"</span><span class="p">);</span><span class="w">        </span><span class="c1">// recommended; defaults to the executable name</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setApplicationDisplayName</span><span class="p">(</span><span class="s">"My Application"</span><span class="p">);</span><span class="w"> </span><span class="c1">// optional, for title bars</span>
 </code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Constructing <code>aide::Application</code> without setting organization and application name causes a runtime assertion failure.</p>
+<p>Constructing <code>aide::Application</code> without an organization name throws <code>std::runtime_error</code>.</p>
 </div>
 <hr />
 <h2 id="construction">Construction<a class="headerlink" href="#construction" title="Permanent link">&para;</a></h2>
@@ -1938,29 +1994,37 @@
 </code></pre></div>
 <p>During construction, <code>Application</code> internally creates and wires:</p>
 <ul>
-<li><strong>Logger</strong> — spdlog-backed; log files are written to the platform's standard app data location</li>
+<li><strong>Logger</strong> — spdlog-backed; the log file is written to the platform's cache location (see <a href="../../core/logging/#log-file-location">Logging</a>)</li>
 <li><strong>Settings stores</strong> — two <code>SettingsInterface</code> instances (versionable and unversionable) backed by <code>QSettings</code></li>
-<li><strong>Main window</strong> — a <code>QMainWindow</code> with pre-built <code>File</code> and <code>Help</code> menus</li>
-<li><strong>Action registry</strong> — populated with the built-in actions (<code>FILE_SETTINGS</code>, <code>FILE_QUIT</code>, <code>HELP_ABOUT_AIDE</code>, <code>HELP_ABOUT_QT</code>)</li>
-<li><strong>Settings dialog</strong> — including the built-in keymap and <a href="../../core/notifications/">notifications</a> settings pages</li>
+<li><strong>Main window</strong> — a <code>QMainWindow</code> with pre-built <code>File</code>, <code>View</code> and <code>Help</code> menus, and a <code>Window</code> menu with Tool Windows on</li>
+<li><strong>Action registry</strong> — populated with the <a href="../../getting-started/overview/#pre-built-menus-and-actions">built-in actions</a></li>
+<li><strong>Appearance manager</strong> — applies the persisted Theme; see <a href="../../core/appearance/">Appearance</a></li>
+<li><strong>Settings dialog</strong> — including the built-in Appearance, Keymap and <a href="../../core/notifications/">Notifications</a> settings pages</li>
 <li><strong>Notification manager</strong> and balloon host — see <a href="../../core/notifications/">Notifications</a></li>
+<li><strong>Tool Window Manager</strong> — refuses registrations unless Tool Windows are on; see <a href="../../ui/tool-windows/">Tool Windows</a></li>
 </ul>
 <hr />
 <h2 id="accessing-platform-services">Accessing platform services<a class="headerlink" href="#accessing-platform-services" title="Permanent link">&para;</a></h2>
 <p>All platform services are accessible via the <code>Application</code> instance:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">mainWindow</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">();</span><span class="w">       </span><span class="c1">// shared_ptr&lt;QMainWindow&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">mainWindow</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">();</span><span class="w">       </span><span class="c1">// shared_ptr&lt;core::MainWindowInterface&gt;</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">actionReg</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">actionRegistry</span><span class="p">();</span><span class="w">   </span><span class="c1">// shared_ptr&lt;ActionRegistryInterface&gt;</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">auto</span><span class="w"> </span><span class="n">settings</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">settingsProvider</span><span class="p">();</span><span class="w"> </span><span class="c1">// shared_ptr&lt;AideSettingsProvider&gt;</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">auto</span><span class="w"> </span><span class="n">translator</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">();</span><span class="w">       </span><span class="c1">// shared_ptr&lt;TranslatorInterface&gt;</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">notifManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">notificationManager</span><span class="p">();</span><span class="w"> </span><span class="c1">// NotificationManagerInterface&amp;</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">settingsPages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">settingsPageRegistry</span><span class="p">();</span><span class="w"> </span><span class="c1">// core::SettingsPageRegistry&amp;</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">notifManager</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">notificationManager</span><span class="p">();</span><span class="w">  </span><span class="c1">// NotificationManagerInterface&amp;</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">();</span><span class="w">    </span><span class="c1">// AppearanceManager&amp;</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">toolWindows</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">();</span><span class="w">    </span><span class="c1">// ToolWindowManagerInterface&amp;</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">config</span><span class="p">();</span><span class="w">               </span><span class="c1">// const ApplicationConfig&amp;</span>
 </code></pre></div>
+<p><code>application.hpp</code> only forward-declares most of these types; include the matching header (e.g. <code>aide/mainwindowinterface.hpp</code>) to use them.</p>
+<p><code>Application</code> also opens help (<code>showHelp()</code>, <code>showHelpContents()</code>, see the <a href="../../help/#opening-help-from-code">Help API</a>) and enables the built-in Tool Windows (<code>enableNotificationsToolWindow()</code>, <code>enableLogToolWindow()</code>).</p>
 <p>The logger is accessed statically (because it is also used before the app object exists):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">logger</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">logger</span><span class="p">();</span><span class="w">              </span><span class="c1">// default logger</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">named</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">logger</span><span class="p">(</span><span class="s">"my_module"</span><span class="p">);</span><span class="w">   </span><span class="c1">// named logger</span>
 </code></pre></div>
 <hr />
 <h2 id="disabling-console-logging">Disabling console logging<a class="headerlink" href="#disabling-console-logging" title="Permanent link">&para;</a></h2>
-<p>By default, log output goes to both a log file and the console. To suppress console output (useful in release builds):</p>
+<p>Log output always goes to a log file. Debug builds of aIDE also log to the console; builds with <code>NDEBUG</code> defined don't. To suppress console output in debug builds too:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">disableLoggingToConsole</span><span class="p">();</span>
 </code></pre></div>
 <p>Call this before construction so it takes effect from the first log message.</p>
@@ -1971,7 +2035,7 @@
 <p>This is the standard <code>QApplication::exec()</code> — it blocks until the application quits.</p>
 <hr />
 <h2 id="shutdown">Shutdown<a class="headerlink" href="#shutdown" title="Permanent link">&para;</a></h2>
-<p>Cleanup happens automatically when <code>Application</code> goes out of scope. There is no explicit shutdown API. Settings are saved, the main window is closed, and the logger flushes.</p>
+<p>Cleanup happens automatically when <code>Application</code> goes out of scope. There is no explicit shutdown API.</p>
 
 
 

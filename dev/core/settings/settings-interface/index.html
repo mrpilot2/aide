@@ -1429,6 +1429,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1932,37 +1988,41 @@
 <th>Store</th>
 <th>Accessor</th>
 <th>Use for</th>
+<th>aIDE stores here</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Versionable</strong></td>
 <td><code>AideSettingsProvider::versionableSettings()</code></td>
-<td>Application state that should be reset on a version upgrade (e.g. cached data, layout that changes between versions)</td>
+<td>User preferences: settings worth backing up, sharing or putting under version control</td>
+<td>Theme and font, Keymap, notification settings</td>
 </tr>
 <tr>
 <td><strong>Unversionable</strong></td>
 <td><code>AideSettingsProvider::unversionableSettings()</code></td>
-<td>User preferences that should survive version upgrades (e.g. theme, editor font size)</td>
+<td>Machine-specific UI state that is of no use elsewhere</td>
+<td>Window geometry, Tool Window arrangement and layouts, settings search history</td>
 </tr>
 </tbody>
 </table>
+<p>They are two separate <code>QSettings</code> stores: the versionable one uses your application name, the unversionable one the application name with <code>_unversionable</code> appended. aIDE never resets either of them on an upgrade.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/aidesettingsprovider.hpp&gt;</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">auto</span><span class="w"> </span><span class="n">prefs</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">unversionableSettings</span><span class="p">();</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">auto</span><span class="w"> </span><span class="n">cache</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">versionableSettings</span><span class="p">();</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">auto</span><span class="w"> </span><span class="n">prefs</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">versionableSettings</span><span class="p">();</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">auto</span><span class="w"> </span><span class="n">uiState</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">unversionableSettings</span><span class="p">();</span>
 </code></pre></div>
-<p>Both are <code>shared_ptr&lt;aide::SettingsInterface&gt;</code>.</p>
+<p>Both are <code>shared_ptr&lt;aide::SettingsInterface&gt;</code>, available once <code>aide::Application</code> is constructed.</p>
 <hr />
 <h2 id="reading-and-writing-values">Reading and writing values<a class="headerlink" href="#reading-and-writing-values" title="Permanent link">&para;</a></h2>
 <p>Keys are <code>HierarchicalId</code>s; values are <code>QVariant</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">unversionableSettings</span><span class="p">();</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">versionableSettings</span><span class="p">();</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1">// Write</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="n">settings</span><span class="o">-&gt;</span><span class="n">setValue</span><span class="p">(</span>
 <a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"MyApp"</span><span class="p">)(</span><span class="s">"Editor"</span><span class="p">)(</span><span class="s">"fontSize"</span><span class="p">),</span><span class="w"> </span><span class="mi">14</span><span class="p">);</span>
 <a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1">// Read (throws if key absent — use the defaultValue overload in practice)</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="c1">// Read (an invalid QVariant if the key is absent)</span>
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">QVariant</span><span class="w"> </span><span class="n">raw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">settings</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">(</span>
 <a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"MyApp"</span><span class="p">)(</span><span class="s">"Editor"</span><span class="p">)(</span><span class="s">"fontSize"</span><span class="p">));</span>
 <a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
@@ -1976,40 +2036,13 @@
 </code></pre></div>
 <hr />
 <h2 id="saving-and-loading">Saving and loading<a class="headerlink" href="#saving-and-loading" title="Permanent link">&para;</a></h2>
-<p>aIDE calls <code>save()</code> and <code>load()</code> automatically during the settings dialog apply/reset cycle, and on application shutdown. You generally do not need to call these manually. They are exposed on the interface in case you need explicit control:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">settings</span><span class="o">-&gt;</span><span class="n">save</span><span class="p">();</span><span class="w">  </span><span class="c1">// flush to QSettings backend</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">settings</span><span class="o">-&gt;</span><span class="n">load</span><span class="p">();</span><span class="w">  </span><span class="c1">// reload from QSettings backend</span>
+<p><code>setValue()</code> takes effect immediately for later <code>value()</code> calls, and <code>QSettings</code> writes changes to disk by itself, at the latest when the application quits. You generally do not need <code>save()</code> and <code>load()</code>; both synchronise the store with its file right away:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">settings</span><span class="o">-&gt;</span><span class="n">save</span><span class="p">();</span><span class="w">  </span><span class="c1">// e.g. after a change that must survive a crash</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">settings</span><span class="o">-&gt;</span><span class="n">load</span><span class="p">();</span><span class="w">  </span><span class="c1">// e.g. to pick up changes made by another process</span>
 </code></pre></div>
 <hr />
 <h2 id="using-settings-in-a-settingspage">Using settings in a SettingsPage<a class="headerlink" href="#using-settings-in-a-settingspage" title="Permanent link">&para;</a></h2>
-<p>The standard pattern is to accept a <code>shared_ptr&lt;SettingsInterface&gt;</code> in your <code>SettingsPage</code> constructor and use it inside <code>apply()</code> and <code>reset()</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MySettingsPage</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">SettingsPage</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="p">{</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">public</span><span class="o">:</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="n">MySettingsPage</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">group</span><span class="p">,</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">                   </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">aide</span><span class="o">::</span><span class="n">SettingsInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">settings</span><span class="p">)</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">SettingsPage</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">group</span><span class="p">))</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="p">,</span><span class="w"> </span><span class="n">m_settings</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">settings</span><span class="p">))</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="p">{}</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">apply</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">        </span><span class="n">m_settings</span><span class="o">-&gt;</span><span class="n">setValue</span><span class="p">(</span>
-<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">            </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"MyApp"</span><span class="p">)(</span><span class="s">"fontSize"</span><span class="p">),</span>
-<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">            </span><span class="n">m_ui</span><span class="o">-&gt;</span><span class="n">fontSizeSpinBox</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">());</span>
-<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>
-<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">reset</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
-<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_settings</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">(</span>
-<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="w">            </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"MyApp"</span><span class="p">)(</span><span class="s">"fontSize"</span><span class="p">),</span><span class="w"> </span><span class="mi">12</span><span class="p">).</span><span class="n">toInt</span><span class="p">();</span>
-<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="w">        </span><span class="n">m_ui</span><span class="o">-&gt;</span><span class="n">fontSizeSpinBox</span><span class="o">-&gt;</span><span class="n">setValue</span><span class="p">(</span><span class="n">size</span><span class="p">);</span>
-<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a><span class="w">    </span><span class="c1">// ...</span>
-<a id="__codelineno-4-24" name="__codelineno-4-24" href="#__codelineno-4-24"></a><span class="k">private</span><span class="o">:</span>
-<a id="__codelineno-4-25" name="__codelineno-4-25" href="#__codelineno-4-25"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">aide</span><span class="o">::</span><span class="n">SettingsInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">m_settings</span><span class="p">;</span>
-<a id="__codelineno-4-26" name="__codelineno-4-26" href="#__codelineno-4-26"></a><span class="p">};</span>
-</code></pre></div>
+<p>Accept a <code>shared_ptr&lt;SettingsInterface&gt;</code> in your <code>SettingsPage</code> constructor, read from it in <code>reset()</code> and write to it in <code>apply()</code>. <a href="../adding-settings-pages/#implementing-a-settingspage">Adding Settings Pages</a> shows a complete page.</p>
 
 
 

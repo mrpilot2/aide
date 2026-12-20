@@ -1646,6 +1646,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -2461,7 +2517,7 @@
 <hr />
 <h2 id="the-title-bar">The title bar<a class="headerlink" href="#the-title-bar" title="Permanent link">&para;</a></h2>
 <p>Each Tool Window has a title bar with, from left to right: its title, your <strong>title actions</strong>, the "⋮" <strong>options button</strong> and the "—" hide button. The hide button's tooltip names the current shortcut of Hide Active Tool Window ("Hide (Shift+Escape)", see <a href="#the-window-menu">The Window menu</a>) and follows changes in the Keymap.</p>
-<p>The options button and a right-click on the title bar open the same <strong>options menu</strong>: your entries first, then a separator, then aIDE's entries, <strong>Move To</strong> (the other five places), <strong>Resize</strong> (the four Stretch commands, acting on this Tool Window and showing the Window menu's shortcuts), <strong>Remove from Sidebar</strong> (see <a href="#removing-from-the-bar">Removing from the bar</a>) and <strong>Help</strong> (only when the Tool Window has a Help Topic and help is available, see <a href="#help">Help</a>).</p>
+<p>The options button and a right-click on the title bar open the same <strong>options menu</strong>: your entries first, then a separator, then aIDE's entries, <strong>View Mode</strong> (see <a href="#view-modes">View Modes</a>), <strong>Move To</strong> (the other five places), <strong>Resize</strong> (the four Stretch commands, acting on this Tool Window and showing the Window menu's shortcuts), <strong>Remove from Sidebar</strong> (see <a href="#removing-from-the-bar">Removing from the bar</a>) and <strong>Help</strong> (only when the Tool Window has a Help Topic and help is available, see <a href="#help">Help</a>).</p>
 <p>The user can drag a Tool Window by its title bar, but only onto the six places (ADR 0002). ADS's own dragging, floating and docking stay off, so a Tool Window can never end up in the central area or in a free-form split. A drop near the left, right or bottom edge of the docking area moves the Tool Window to that Anchor; which half of the edge decides the Split. A drop anywhere else does nothing. After a drop, <code>anchor()</code> and <code>split()</code> report the new place, the Tool Window stays visible and becomes the Active Tool Window, and the one that was visible at the target place is hidden (<code>toolWindowHidden</code>).</p>
 <h3 id="extending-the-title-bar">Extending the title bar<a class="headerlink" href="#extending-the-title-bar" title="Permanent link">&para;</a></h3>
 <p>Both extension points take a registered Tool Window ID; register the Tool Window first.</p>
@@ -2673,10 +2729,10 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">().</span><span class="n">unregisterToolWindow</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Project"</span><span class="p">));</span>
 </code></pre></div>
 <p>Unregistering hides the Tool Window (emitting <code>toolWindowHidden</code> if it was visible), destroys its content and removes its activate action. A shortcut the user assigned stays in the Keymap settings.</p>
-<p>The manager remembers the Tool Window's Anchor, Split, visibility and size. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults, in this session or a later one (see below).</p>
+<p>The manager remembers the Tool Window's Anchor, Split, View Mode, visibility, size and whether it was removed from its bar. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults, in this session or a later one (see below).</p>
 <hr />
 <h2 id="saving-the-arrangement">Saving the arrangement<a class="headerlink" href="#saving-the-arrangement" title="Permanent link">&para;</a></h2>
-<p>aIDE saves the working Tool Window arrangement shortly after every change (half a second after the last one, so a drag is written once) and when the application quits, and restores it on the next start. A crash loses at most that last half second. No code is required. For each Tool Window ID it stores the Anchor, Split, visibility and size (width at Left and Right, height at Bottom). The size includes the user's Resize commands; a maximized Tool Window is stored with its size from before Maximize. The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.</p>
+<p>aIDE saves the working Tool Window arrangement shortly after every change (half a second after the last one, so a drag is written once) and when the application quits, and restores it on the next start. A crash loses at most that last half second. No code is required. For each Tool Window ID it stores the Anchor, Split, View Mode, visibility, whether it was removed from its bar, and size (width at Left and Right, height at Bottom). The size includes the user's Resize commands; a maximized Tool Window is stored with its size from before Maximize. The stored state of an ID is applied when that ID is registered, so it doesn't matter whether you register at startup or later, and it wins over the descriptor's defaults.</p>
 <ul>
 <li>IDs that aren't registered in a session keep their stored state, so a Tool Window of a disabled plugin returns to its place when the plugin comes back. Keep Tool Window IDs stable across releases for this.</li>
 <li>The data is versioned. Unreadable or incompatible data is ignored with a warning in the log, and every Tool Window starts with its descriptor's defaults (the Default arrangement).</li>

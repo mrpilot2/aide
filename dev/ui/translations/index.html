@@ -1321,6 +1321,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1930,7 +1986,7 @@
 <strong>Access:</strong> <code>app.translator()</code> → <code>shared_ptr&lt;TranslatorInterface&gt;</code></p>
 <hr />
 <h2 id="how-translations-work">How translations work<a class="headerlink" href="#how-translations-work" title="Permanent link">&para;</a></h2>
-<p>aIDE loads translations automatically based on the system locale at startup. Your application can add its own <code>.qm</code> files by registering additional translation file paths before <code>exec()</code>.</p>
+<p>aIDE loads Qt's and its own translations automatically based on the system locale at startup; it ships with about 30 languages (<code>aide/src/gui/res/translations/</code>). Your application can add its own <code>.qm</code> files by registering additional translation file paths. Register them before you create translated widgets: text already passed through <code>tr()</code> is not translated again.</p>
 <hr />
 <h2 id="adding-your-translation-files">Adding your translation files<a class="headerlink" href="#adding-your-translation-files" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;QDir&gt;</span>
@@ -1940,7 +1996,7 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">QDir</span><span class="p">(</span><span class="s">":/my_translations"</span><span class="p">),</span><span class="w">  </span><span class="c1">// QDir pointing to the directory containing .qm files</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">QString</span><span class="p">(</span><span class="s">"my_app"</span><span class="p">));</span><span class="w">         </span><span class="c1">// base file name (without locale suffix and .qm extension)</span>
 </code></pre></div>
-<p>aIDE will look for files of the form <code>&lt;fileName&gt;_&lt;locale&gt;.qm</code> in the given directory and load the one matching the current system locale.</p>
+<p>aIDE will look for files of the form <code>&lt;fileName&gt;_&lt;locale&gt;.qm</code> in the given directory and load the one matching the default locale (<code>QLocale()</code>).</p>
 <h3 id="using-qt-resources">Using Qt resources<a class="headerlink" href="#using-qt-resources" title="Permanent link">&para;</a></h3>
 <p>The recommended approach is to embed translation files in a Qt resource file (<code>.qrc</code>):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cm">&lt;!-- my_translations.qrc --&gt;</span>
@@ -1960,9 +2016,10 @@
 <p>To retrieve the set of locales for which translations are available (useful for a language selection UI):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">getAvailableTranslations</span><span class="p">();</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">locale</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">available</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="c1">// e.g. "en", "de", "fr"</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="c1">// e.g. "German (Germany)"</span>
 <a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
 </code></pre></div>
+<p>Each entry is a display name, "Language (Territory)", built from the locale in the file name. The set covers the translation files you registered; if none are found, it lists aIDE's own.</p>
 <hr />
 <h2 id="creating-qm-files">Creating <code>.qm</code> files<a class="headerlink" href="#creating-qm-files" title="Permanent link">&para;</a></h2>
 <p>Qt translation follows the standard workflow:</p>
@@ -1973,14 +2030,14 @@
 <li>Run <code>lrelease</code> to compile the <code>.ts</code> file to a <code>.qm</code> file</li>
 <li>Embed the <code>.qm</code> file in a Qt resource file</li>
 </ol>
-<p>See the demo application's <code>demo/src/res/</code> directory for a complete example with <code>demo_en.ts</code> and <code>demo_de.ts</code>.</p>
+<p>See the demo application's <code>demo/src/res/</code> directory for a complete example with several languages, and <code>demo/src/CMakeLists.txt</code> for running lupdate and lrelease as part of the build.</p>
 <hr />
 <h2 id="demo-example">Demo example<a class="headerlink" href="#demo-example" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// From demo/src/main.cpp</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAdditionalTranslationFilePath</span><span class="p">(</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">QDir</span><span class="p">(</span><span class="s">":/demo_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"demo"</span><span class="p">));</span>
 </code></pre></div>
-<p>The demo embeds <code>demo_en.qm</code> and <code>demo_de.qm</code> in the <code>:/demo_translations</code> resource path. aIDE picks the correct one based on the system locale.</p>
+<p>The demo embeds its <code>demo_&lt;locale&gt;.qm</code> files (English, German, Spanish, French, Arabic, Hindi, Chinese) in the <code>:/demo_translations</code> resource path. aIDE picks the correct one based on the system locale.</p>
 
 
 

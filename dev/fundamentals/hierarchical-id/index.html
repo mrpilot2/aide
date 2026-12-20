@@ -1451,6 +1451,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1964,6 +2020,10 @@
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">fileNew2</span><span class="w"> </span><span class="o">=</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">).</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"File"</span><span class="p">).</span><span class="n">addLevel</span><span class="p">(</span><span class="s">"New"</span><span class="p">);</span>
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Pass strings that outlive the ID</p>
+<p>A <code>HierarchicalId</code> stores the <code>const char*</code> of each level, not a copy. Use string literals, or keep the strings alive as long as any copy of the ID.</p>
+</div>
 <h3 id="chaining-modes">Chaining modes<a class="headerlink" href="#chaining-modes" title="Permanent link">&para;</a></h3>
 <p><code>operator()</code> and <code>addLevel()</code> have two overloads each:</p>
 <ul>
@@ -2059,6 +2119,14 @@
 <td><code>"Main Menu.File"</code></td>
 </tr>
 <tr>
+<td><code>CONSTANTS().MENU_VIEW</code></td>
+<td><code>"Main Menu.View"</code></td>
+</tr>
+<tr>
+<td><code>CONSTANTS().MENU_WINDOW</code></td>
+<td><code>"Main Menu.Window"</code></td>
+</tr>
+<tr>
 <td><code>CONSTANTS().MENU_HELP</code></td>
 <td><code>"Main Menu.Help"</code></td>
 </tr>
@@ -2071,6 +2139,26 @@
 <td><code>"Main Menu.File.Quit"</code></td>
 </tr>
 <tr>
+<td><code>CONSTANTS().VIEW_FULLSCREEN</code></td>
+<td><code>"Main Menu.View.Full Screen"</code></td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_CONTENTS</code></td>
+<td><code>"Main Menu.Help.Help Contents"</code></td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_CONTEXT_HELP</code></td>
+<td><code>"Main Menu.Help.Context Help"</code></td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_SHOW_LOG_IN_FILE_MANAGER</code></td>
+<td><code>"Main Menu.Help.Show Log in File Manager"</code></td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_REPORT_BUG</code></td>
+<td><code>"Main Menu.Help.Report Bug in aIDE"</code></td>
+</tr>
+<tr>
 <td><code>CONSTANTS().HELP_ABOUT_AIDE</code></td>
 <td><code>"Main Menu.Help.About Aide"</code></td>
 </tr>
@@ -2078,8 +2166,13 @@
 <td><code>CONSTANTS().HELP_ABOUT_QT</code></td>
 <td><code>"Main Menu.Help.About Qt"</code></td>
 </tr>
+<tr>
+<td><code>CONSTANTS().SETTINGS_NOTIFICATIONS</code></td>
+<td><code>"Appearance &amp; Behavior.Notifications"</code> (settings page)</td>
+</tr>
 </tbody>
 </table>
+<p>The IDs of the Window menu's actions are listed in <a href="../../ui/tool-windows/#the-window-menu">Tool Windows</a>. An ID being defined doesn't mean its action is registered: several depend on an <a href="../application-config/#available-features">ApplicationConfig feature</a>.</p>
 
 
 

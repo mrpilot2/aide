@@ -1506,6 +1506,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -2167,10 +2223,11 @@
 <h2 id="notification-log-view">Notification log view<a class="headerlink" href="#notification-log-view" title="Permanent link">&para;</a></h2>
 <p><code>aide::widgets::NotificationView</code> is a plain embeddable <code>QWidget</code> showing the notification log — a flat, newest-first timeline (JetBrains Notifications-style). It is in-memory and session-only: nothing is persisted, and the timeline starts empty on every launch.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">NotificationView</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">app</span><span class="p">.</span><span class="n">notificationManager</span><span class="p">(),</span><span class="w"> </span><span class="o">*</span><span class="n">app</span><span class="p">.</span><span class="n">settingsProvider</span><span class="p">(),</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">connect</span><span class="p">(</span><span class="n">view</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">NotificationView</span><span class="o">::</span><span class="n">settingsRequested</span><span class="p">,</span><span class="w"> </span><span class="p">...);</span><span class="w">      </span><span class="c1">// "Notification Settings..." entry</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">connect</span><span class="p">(</span><span class="n">view</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">NotificationView</span><span class="o">::</span><span class="n">groupSettingsRequested</span><span class="p">,</span><span class="w"> </span><span class="p">...);</span><span class="w"> </span><span class="c1">// jump to a group's settings row</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">app</span><span class="p">.</span><span class="n">notificationManager</span><span class="p">(),</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="o">*</span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">versionableSettings</span><span class="p">(),</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">connect</span><span class="p">(</span><span class="n">view</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">NotificationView</span><span class="o">::</span><span class="n">settingsRequested</span><span class="p">,</span><span class="w"> </span><span class="p">...);</span><span class="w">      </span><span class="c1">// "Notification Settings..." entry</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">connect</span><span class="p">(</span><span class="n">view</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">NotificationView</span><span class="o">::</span><span class="n">groupSettingsRequested</span><span class="p">,</span><span class="w"> </span><span class="p">...);</span><span class="w"> </span><span class="c1">// jump to a group's settings row</span>
 </code></pre></div>
 <p>Bind an unread indicator on whatever opener button toggles this view to <code>NotificationManagerInterface::hasUnread()</code>; cards render uniform, with no per-entry read/unread styling.</p>
 <p>You don't have to create one yourself. aIDE creates a hidden view, already wired so its settings links open the Notifications settings page, and returns it from <code>app.mainWindow()-&gt;notificationLogView()</code>:</p>
@@ -2193,11 +2250,12 @@
 <h2 id="got-it-tooltip">"Got it" tooltip<a class="headerlink" href="#got-it-tooltip" title="Permanent link">&para;</a></h2>
 <p><code>aide::widgets::GotItTooltip</code> is a one-shot onboarding tooltip anchored to a target widget, arrow pointing at it. Caller-driven: it never posts and never reaches the log, and depends only on <code>SettingsInterface</code> and the target widget — no <code>NotificationManager</code> dependency.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">tip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">GotItTooltip</span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="o">*</span><span class="n">app</span><span class="p">.</span><span class="n">settingsProvider</span><span class="p">(),</span><span class="w"> </span><span class="s">"myapp.newFeatureButton"</span><span class="p">,</span><span class="w"> </span><span class="s">"Click here to try the new feature"</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">tip</span><span class="o">-&gt;</span><span class="n">withHeader</span><span class="p">(</span><span class="s">"New!"</span><span class="p">)</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">   </span><span class="p">.</span><span class="n">withLink</span><span class="p">(</span><span class="s">"Learn more"</span><span class="p">,</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">});</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">tip</span><span class="o">-&gt;</span><span class="n">showGotIt</span><span class="p">(</span><span class="n">targetButton</span><span class="p">,</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">GotItPosition</span><span class="o">::</span><span class="n">Below</span><span class="p">);</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="o">*</span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">versionableSettings</span><span class="p">(),</span><span class="w"> </span><span class="s">"myapp.newFeatureButton"</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="s">"Click here to try the new feature"</span><span class="p">,</span><span class="w"> </span><span class="n">parent</span><span class="p">);</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">tip</span><span class="o">-&gt;</span><span class="n">withHeader</span><span class="p">(</span><span class="s">"New!"</span><span class="p">)</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">   </span><span class="p">.</span><span class="n">withLink</span><span class="p">(</span><span class="s">"Learn more"</span><span class="p">,</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">tip</span><span class="o">-&gt;</span><span class="n">showGotIt</span><span class="p">(</span><span class="n">targetButton</span><span class="p">,</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">GotItPosition</span><span class="o">::</span><span class="n">Below</span><span class="p">);</span>
 </code></pre></div>
 <ul>
 <li>Seen state is an integer show-count stored at settings key <code>aide/gotit/&lt;id&gt;</code> (<code>canShow() == count &lt; maxCount</code>, default <code>maxCount</code> of 1). <code>withShowCount()</code> raises the limit.</li>
@@ -2209,8 +2267,8 @@
 <p><code>GotItTooltip::isFirstRunAfterUpgrade(settings)</code> is a separate static helper: it compares the stored previous-run version against <code>QCoreApplication::applicationVersion()</code>, records the current version, and reports whether this run follows an upgrade — useful for gating "what's new" tooltips.</p>
 <hr />
 <h2 id="settings-page">Settings page<a class="headerlink" href="#settings-page" title="Permanent link">&para;</a></h2>
-<p><code>aide::gui::NotificationsSettingsPage</code> is the built-in settings page (registered automatically by <code>ApplicationBuilder</code>): Do Not Disturb + balloon placement controls above a flat table with one row per registered <code>NotificationGroup</code>, letting users override each group's display type.</p>
-<p>Settings keys (see <code>aide/core/settings/notifications/notificationsettingskeys.hpp</code>):</p>
+<p><code>aide::gui::NotificationsSettingsPage</code> is the built-in settings page (registered automatically by <code>ApplicationBuilder</code> under <strong>Appearance &amp; Behavior → Notifications</strong>): Do Not Disturb + balloon placement controls above a flat table with one row per registered <code>NotificationGroup</code>, letting users override each group's display type.</p>
+<p>Settings keys (see <code>aide/src/core/settings/notifications/notificationsettingskeys.hpp</code>):</p>
 <table>
 <thead>
 <tr>

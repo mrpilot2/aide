@@ -1321,6 +1321,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1480,10 +1536,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#setting-up-application-identity" class="md-nav__link">
+  <a href="#main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setting up application identity
+        main()
       
     </span>
   </a>
@@ -1491,10 +1547,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#constructing-the-application" class="md-nav__link">
+  <a href="#the-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Constructing the application
+        The configuration
       
     </span>
   </a>
@@ -1502,10 +1558,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adding-a-translation-file" class="md-nav__link">
+  <a href="#central-widget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Adding a translation file
+        Central widget
       
     </span>
   </a>
@@ -1513,10 +1569,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#setting-the-central-widget" class="md-nav__link">
+  <a href="#tool-windows" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setting the central widget
+        Tool Windows
       
     </span>
   </a>
@@ -1546,21 +1602,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#starting-the-event-loop" class="md-nav__link">
+  <a href="#the-demo-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Starting the event loop
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#demosettingspage" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DemoSettingsPage
+        The Demo menu
       
     </span>
   </a>
@@ -1823,10 +1868,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#setting-up-application-identity" class="md-nav__link">
+  <a href="#main" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setting up application identity
+        main()
       
     </span>
   </a>
@@ -1834,10 +1879,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#constructing-the-application" class="md-nav__link">
+  <a href="#the-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Constructing the application
+        The configuration
       
     </span>
   </a>
@@ -1845,10 +1890,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#adding-a-translation-file" class="md-nav__link">
+  <a href="#central-widget" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Adding a translation file
+        Central widget
       
     </span>
   </a>
@@ -1856,10 +1901,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#setting-the-central-widget" class="md-nav__link">
+  <a href="#tool-windows" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setting the central widget
+        Tool Windows
       
     </span>
   </a>
@@ -1889,21 +1934,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#starting-the-event-loop" class="md-nav__link">
+  <a href="#the-demo-menu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Starting the event loop
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#demosettingspage" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        DemoSettingsPage
+        The Demo menu
       
     </span>
   </a>
@@ -1961,99 +1995,94 @@
 
 
 <h1 id="demo-application-walkthrough">Demo Application Walkthrough<a class="headerlink" href="#demo-application-walkthrough" title="Permanent link">&para;</a></h1>
-<p>The <a href="https://github.com/mrpilot2/aide/tree/main/demo"><code>demo/</code></a> directory contains a fully working application that exercises every major aIDE feature. This page walks through <code>demo/src/main.cpp</code> section by section.</p>
+<p>The <a href="https://github.com/mrpilot2/aide/tree/main/demo"><code>demo/</code></a> directory contains a fully working application that exercises every major aIDE feature. <code>main()</code> in <code>demo/src/main.cpp</code> is short; the configuration and setup live in <code>demo/src/demosetup.cpp</code>, so the demo's tests build the application exactly as <code>main()</code> does.</p>
 <hr />
-<h2 id="setting-up-application-identity">Setting up application identity<a class="headerlink" href="#setting-up-application-identity" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setOrganizationName</span><span class="p">(</span><span class="s">"aide_company"</span><span class="p">);</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setApplicationName</span><span class="p">(</span><span class="s">"Fancy_Aide_Demo"</span><span class="p">);</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setApplicationDisplayName</span><span class="p">(</span><span class="s">"Fancy Aide Demo"</span><span class="p">);</span>
+<h2 id="main">main()<a class="headerlink" href="#main" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="p">{</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setOrganizationName</span><span class="p">(</span><span class="s">"aide_company"</span><span class="p">);</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setApplicationName</span><span class="p">(</span><span class="s">"Fancy_Aide_Demo"</span><span class="p">);</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">setApplicationDisplayName</span><span class="p">(</span><span class="s">"Fancy Aide Demo"</span><span class="p">);</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="w"> </span><span class="n">app</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">,</span><span class="w"> </span><span class="n">demo</span><span class="o">::</span><span class="n">demoConfig</span><span class="p">());</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAdditionalTranslationFilePath</span><span class="p">(</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="n">QDir</span><span class="p">(</span><span class="s">":/demo_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"demo"</span><span class="p">));</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">colorSchemeReactor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">demo</span><span class="o">::</span><span class="n">setUpDemo</span><span class="p">(</span><span class="n">app</span><span class="p">);</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">exec</span><span class="p">();</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">}</span>
 </code></pre></div>
-<p>These three static calls must happen before constructing <code>aide::Application</code>. Qt uses them as the root keys for <code>QSettings</code>. See <a href="../../fundamentals/application-lifecycle/">Application Lifecycle</a> for details.</p>
+<ul>
+<li>The three static calls come before constructing <code>aide::Application</code>, because Qt derives the locations of the settings and the log file from them. See <a href="../../fundamentals/application-lifecycle/">Application Lifecycle</a>.</li>
+<li><code>demo::demoConfig()</code> returns the <a href="../../fundamentals/application-config/"><code>ApplicationConfig</code></a>.</li>
+<li>The translation files are registered before <code>setUpDemo()</code> creates any translated widgets. See <a href="../../ui/translations/">Translations</a>.</li>
+<li><code>setUpDemo()</code> adds everything else and returns the object that swaps the demo's icons when the Color Scheme changes (see <a href="../../core/appearance/#reacting-to-appearance-changes">Reacting to appearance changes</a>).</li>
+</ul>
 <hr />
-<h2 id="constructing-the-application">Constructing the application<a class="headerlink" href="#constructing-the-application" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="w"> </span><span class="nf">app</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
-</code></pre></div>
-<p>This single line creates the main window, sets up the logger, initialises the two settings stores, populates the <code>File</code> and <code>Help</code> menus, and wires the settings dialog with its built-in Keymap page.</p>
+<h2 id="the-configuration">The configuration<a class="headerlink" href="#the-configuration" title="Permanent link">&para;</a></h2>
+<p><code>demo::demoConfig()</code>:</p>
+<ul>
+<li>enables <code>ShowLogInFileManagerAction</code> and <code>ReportBugAction</code>, which are off by default;</li>
+<li>sets a URL launcher that shows a preview of the bug report instead of opening a real issue, and passes all other URLs to the browser;</li>
+<li>sets the Help Base URL and declares the workspace's Help Topic (see <a href="#end-user-help">End-User Help</a>);</li>
+<li>registers the demo's Theme, Client Token and QSS (see <a href="#appearance">Appearance</a>);</li>
+<li>enables <code>Feature::ToolWindows</code> if this aIDE build has the Tool Windows component.</li>
+</ul>
 <hr />
-<h2 id="adding-a-translation-file">Adding a translation file<a class="headerlink" href="#adding-a-translation-file" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAdditionalTranslationFilePath</span><span class="p">(</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">QDir</span><span class="p">(</span><span class="s">":/demo_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"demo"</span><span class="p">));</span>
-</code></pre></div>
-<p>The demo embeds <code>demo_en.qm</code> and <code>demo_de.qm</code> in a Qt resource. aIDE loads the file matching the system locale. See <a href="../../ui/translations/">Translations</a>.</p>
+<h2 id="central-widget">Central widget<a class="headerlink" href="#central-widget" title="Permanent link">&para;</a></h2>
+<p><code>buildCentralWidget()</code> sets a <code>QLabel</code> with translated text as the central widget. Without Tool Windows, it puts the label into a splitter together with aIDE's notification log view (<code>mainWindow()-&gt;notificationLogView()</code>), and <code>addNotificationLogToggle()</code> adds a checkable <strong>Notification Log</strong> action to the View menu. See <a href="../../ui/main-window/">Main Window</a> and <a href="../../core/notifications/#notification-log-view">Notifications</a>.</p>
 <hr />
-<h2 id="setting-the-central-widget">Setting the central widget<a class="headerlink" href="#setting-the-central-widget" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">mainWindow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">();</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QLabel</span><span class="p">(</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="n">QApplication</span><span class="o">::</span><span class="n">translate</span><span class="p">(</span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="s">"This text uses the translation system ..."</span><span class="p">),</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="n">mainWindow</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">mainWindow</span><span class="o">-&gt;</span><span class="n">setCentralWidget</span><span class="p">(</span><span class="n">description</span><span class="p">);</span>
+<h2 id="tool-windows">Tool Windows<a class="headerlink" href="#tool-windows" title="Permanent link">&para;</a></h2>
+<p>With the component built in, <code>registerToolWindows()</code> registers a <strong>Project</strong> Tool Window with a fake file tree and enables aIDE's built-in Notifications and Log Tool Windows, each with a shortcut of the demo's choosing (Alt+1 to Alt+3):</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">app</span><span class="p">.</span><span class="n">enableLogToolWindow</span><span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">BuiltInToolWindowOptions</span><span class="p">{}</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">        </span><span class="p">.</span><span class="n">setDefaultPlace</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">ToolWindowAnchor</span><span class="o">::</span><span class="n">Bottom</span><span class="p">,</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">                         </span><span class="n">aide</span><span class="o">::</span><span class="n">ToolWindowSplit</span><span class="o">::</span><span class="n">Primary</span><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">        </span><span class="p">.</span><span class="n">setInitiallyVisible</span><span class="p">(</span><span class="nb">true</span><span class="p">)</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="p">.</span><span class="n">setDefaultShortcut</span><span class="p">(</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">ALT</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_3</span><span class="p">)));</span>
 </code></pre></div>
-<p><code>app.mainWindow()</code> returns a <code>shared_ptr&lt;QMainWindow&gt;</code>. The demo sets a <code>QLabel</code> as the central widget to show how the translation system works.</p>
+<p>See <a href="../../ui/tool-windows/">Tool Windows</a>.</p>
 <hr />
 <h2 id="registering-settings-pages">Registering settings pages<a class="headerlink" href="#registering-settings-pages" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">SettingsPageRegistry</span><span class="o">::</span><span class="n">addPage</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">DemoSettingsPage</span><span class="o">&gt;</span><span class="p">(</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Demo Page 1"</span><span class="p">)(</span><span class="s">"Demo Subpage 1"</span><span class="p">)(</span><span class="s">"Demo Subpage 1.1"</span><span class="p">),</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">unversionableSettings</span><span class="p">()));</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">SettingsPageRegistry</span><span class="o">::</span><span class="n">addPage</span><span class="p">(</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">DemoSettingsPage</span><span class="o">&gt;</span><span class="p">(</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Demo Page 1"</span><span class="p">)(</span><span class="s">"Demo Subpage 1"</span><span class="p">)(</span><span class="s">"Demo Subpage 1.2"</span><span class="p">),</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">unversionableSettings</span><span class="p">()));</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">app</span><span class="p">.</span><span class="n">settingsPageRegistry</span><span class="p">().</span><span class="n">addPage</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">DemoSettingsPage</span><span class="o">&gt;</span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Demo Page 1"</span><span class="p">)(</span><span class="s">"Demo Subpage 1"</span><span class="p">)(</span><span class="s">"Demo Subpage 1.1"</span><span class="p">),</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">unversionableSettings</span><span class="p">()));</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">app</span><span class="p">.</span><span class="n">settingsPageRegistry</span><span class="p">().</span><span class="n">addPage</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">DemoSettingsPage</span><span class="o">&gt;</span><span class="p">(</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Demo Page 1"</span><span class="p">)(</span><span class="s">"Demo Subpage 1"</span><span class="p">)(</span><span class="s">"Demo Subpage 1.2"</span><span class="p">),</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">AideSettingsProvider</span><span class="o">::</span><span class="n">unversionableSettings</span><span class="p">()));</span>
 </code></pre></div>
-<p>Two settings pages are added under the same parent node (<code>Demo Page 1 &gt; Demo Subpage 1</code>). Both share the same <code>DemoSettingsPage</code> class but have different <code>HierarchicalId</code>s, so they appear as separate leaves in the settings tree.</p>
-<p><code>AideSettingsProvider::unversionableSettings()</code> provides the settings store that persists across application versions. See <a href="../../core/settings/settings-interface/">SettingsInterface</a>.</p>
-<hr />
-<h2 id="extending-the-file-menu">Extending the File menu<a class="headerlink" href="#extending-the-file-menu" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">actionRegistry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">actionRegistry</span><span class="p">();</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">menuFileContainer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">getMenuContainer</span><span class="p">(</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">));</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="k">auto</span><span class="w"> </span><span class="n">actionNewProject</span><span class="w"> </span><span class="o">=</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">QAction</span><span class="o">&gt;</span><span class="p">(</span><span class="n">QApplication</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"New project ..."</span><span class="p">));</span>
-</code></pre></div>
-<p><code>getMenuContainer()</code> looks up the pre-registered <code>File</code> menu by its <code>HierarchicalId</code>. The return type is <code>std::optional&lt;MenuContainerInterface*&gt;</code>.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">menuFileContainer</span><span class="p">.</span><span class="n">has_value</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">menuFile</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">menuFileContainer</span><span class="p">.</span><span class="n">value</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">();</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">actionNewProject</span><span class="o">-&gt;</span><span class="n">setParent</span><span class="p">(</span><span class="n">menuFile</span><span class="p">);</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">        </span><span class="n">actionNewProject</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">QAction</span><span class="o">::</span><span class="n">triggered</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">mainWindow</span><span class="p">]()</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">            </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">information</span><span class="p">(</span>
-<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">                </span><span class="n">mainWindow</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="n">QApplication</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"Menu Extension"</span><span class="p">),</span>
-<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">                </span><span class="n">QApplication</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"This shows the menu extension capabilities."</span><span class="p">));</span>
-<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">        </span><span class="p">});</span>
-<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>
-<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">    </span><span class="n">menuFile</span><span class="o">-&gt;</span><span class="n">insertAction</span><span class="p">(</span>
-<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">        </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">action</span><span class="p">(</span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">).</span><span class="n">value</span><span class="p">(),</span>
-<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="w">        </span><span class="n">actionNewProject</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
-<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a><span class="w">    </span><span class="n">menuFile</span><span class="o">-&gt;</span><span class="n">insertSeparator</span><span class="p">(</span>
-<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="w">        </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">action</span><span class="p">(</span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">).</span><span class="n">value</span><span class="p">());</span>
-<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="w">    </span><span class="n">mainWindow</span><span class="o">-&gt;</span><span class="n">menuBar</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">update</span><span class="p">();</span>
-</code></pre></div>
-<p>The demo inserts <code>New project ...</code> before the <code>Settings</code> action and adds a separator between them. <code>actionRegistry-&gt;action(CONSTANTS().FILE_SETTINGS)</code> looks up the pre-registered Settings action by its well-known constant.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="w">    </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">        </span><span class="n">actionNewProject</span><span class="p">,</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New"</span><span class="p">));</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">}</span>
-</code></pre></div>
-<p>After inserting the action into the menu, it is registered with the action registry so that it appears in the Keymap settings page.</p>
-<hr />
-<h2 id="starting-the-event-loop">Starting the event loop<a class="headerlink" href="#starting-the-event-loop" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">exec</span><span class="p">();</span>
-</code></pre></div>
-<p>Standard Qt event loop entry. The application runs until the user closes the window or selects File → Quit.</p>
-<hr />
-<h2 id="demosettingspage">DemoSettingsPage<a class="headerlink" href="#demosettingspage" title="Permanent link">&para;</a></h2>
+<p>Two settings pages are added under the same parent node (<code>Demo Page 1 &gt; Demo Subpage 1</code>). Both use the <code>DemoSettingsPage</code> class but have different <code>HierarchicalId</code>s, so they appear as separate leaves in the settings tree.</p>
 <p><code>DemoSettingsPage</code> (in <code>demo/src/demosettingspage.hpp/.cpp</code>) demonstrates a full settings page implementation:</p>
 <ul>
-<li>Constructs a UI from a <code>.ui</code> file (<code>demosettingspage.ui</code>)</li>
-<li>Loads a <code>QTableWidget</code> and periodically inserts rows via a <code>QTimer</code></li>
-<li>Implements <code>isModified()</code> by tracking whether the widget has been touched</li>
-<li>Implements <code>reset()</code> to reload values from the settings store</li>
-<li>Implements <code>apply()</code> to persist values to the settings store</li>
+<li>It builds its UI from a <code>.ui</code> file (<code>demosettingspage.ui</code>).</li>
+<li><code>isModified()</code> compares the state of the controls with the stored settings.</li>
+<li><code>reset()</code> creates the widget if needed and reloads the stored values; <code>apply()</code> persists them.</li>
+<li><code>groupTitles()</code> returns translated titles for the tree.</li>
+<li><code>helpTopicId()</code> binds the page to the demo's <code>demo-settings</code> Help Topic.</li>
 </ul>
-<p>It is the recommended reference for implementing your own settings pages. See <a href="../../core/settings/adding-settings-pages/">Adding Settings Pages</a>.</p>
+<p>See <a href="../../core/settings/adding-settings-pages/">Adding Settings Pages</a>.</p>
+<hr />
+<h2 id="extending-the-file-menu">Extending the File menu<a class="headerlink" href="#extending-the-file-menu" title="Permanent link">&para;</a></h2>
+<p><code>extendFileMenu()</code> looks up the pre-built File menu, inserts <strong>New project ...</strong> and a separator before the Settings action, and registers the action so it appears in the Keymap:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">menuFile</span><span class="p">{</span><span class="n">menuFileContainer</span><span class="p">.</span><span class="n">value</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">()};</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">actionNewProject</span><span class="w"> </span><span class="o">=</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">QAction</span><span class="p">(</span><span class="n">QApplication</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"New project ..."</span><span class="p">),</span><span class="w"> </span><span class="n">menuFile</span><span class="p">);</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">menuFile</span><span class="o">-&gt;</span><span class="n">insertAction</span><span class="p">(</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">action</span><span class="p">(</span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">).</span><span class="n">value</span><span class="p">(),</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="n">actionNewProject</span><span class="p">);</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="n">menuFile</span><span class="o">-&gt;</span><span class="n">insertSeparator</span><span class="p">(</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">action</span><span class="p">(</span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">).</span><span class="n">value</span><span class="p">());</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">    </span><span class="n">actionNewProject</span><span class="p">,</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New"</span><span class="p">));</span>
+</code></pre></div>
+<p>See <a href="../../core/action-registry/">Action Registry</a>.</p>
+<hr />
+<h2 id="the-demo-menu">The Demo menu<a class="headerlink" href="#the-demo-menu" title="Permanent link">&para;</a></h2>
+<p><code>buildDemoMenu()</code> creates a menu of its own with <code>createMenu()</code> and places it before Help. Its <strong>Notifications</strong> action opens a launcher dialog that triggers balloons, "Got it" tooltips, dialog banners and editor banners, using two notification groups registered at startup. See <a href="../../core/notifications/">Notifications</a>.</p>
 <hr />
 <h2 id="appearance">Appearance<a class="headerlink" href="#appearance" title="Permanent link">&para;</a></h2>
 <p><code>demo::demoConfig()</code> registers the demo's appearance on the <code>ApplicationConfig</code>, so a persisted choice is applied once at startup:</p>
@@ -2067,13 +2096,15 @@
 <h2 id="end-user-help">End-User Help<a class="headerlink" href="#end-user-help" title="Permanent link">&para;</a></h2>
 <p><code>demo::demoConfig()</code> (in <code>demo/src/demosetup.cpp</code>) points help at the demo's
 own End-User Help site, published to <code>https://mrpilot2.github.io/aide/demo-help/</code>.
-The demo has two Help Topics of its own:</p>
+The demo has three Help Topics of its own:</p>
 <ul>
 <li><code>demo-settings</code>, returned by <code>DemoSettingsPage::helpTopicId()</code>, opened by
   the Settings dialog's <strong>Help</strong> button;</li>
 <li><code>demo-workspace</code>, bound to the central widget with <code>aide::setHelpTopic()</code>
   and declared with <code>ApplicationConfig::declareHelpTopic()</code>, opened by
-  Context Help anywhere in the workspace.</li>
+  Context Help anywhere in the workspace;</li>
+<li><code>demo-project</code>, set on the Project Tool Window's descriptor with
+  <code>setHelpTopic()</code> (only with Tool Windows).</li>
 </ul>
 <p>The site lives in <code>demo/help/</code>: an index page, a page per demo topic, and
 <code>pymdownx.snippets</code> stubs that include aIDE's own pages for <code>appearance</code>,
@@ -2082,18 +2113,18 @@ The demo has two Help Topics of its own:</p>
 (the recipe is described in
 <a href="../../help/help-site/">Building the Help Site</a>). Build it from the repository
 root with:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>build/help-venv
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>build/help-venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>demo/help/requirements.txt
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nv">AIDE_HELP_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/aide/help"</span><span class="w"> </span>build/help-venv/bin/mkdocs<span class="w"> </span>build<span class="w"> </span>--strict<span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span>-f<span class="w"> </span>demo/help/mkdocs.yml<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build/demo-help-site"</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>build/help-venv
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>build/help-venv/bin/pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>demo/help/requirements.txt
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nv">AIDE_HELP_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/aide/help"</span><span class="w"> </span>build/help-venv/bin/mkdocs<span class="w"> </span>build<span class="w"> </span>--strict<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">  </span>-f<span class="w"> </span>demo/help/mkdocs.yml<span class="w"> </span>-d<span class="w"> </span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build/demo-help-site"</span>
 </code></pre></div>
 <p>The <code>ut.aide.demo.application</code> test builds the demo through <code>demoConfig()</code> and
 <code>setUpDemo()</code>, like <code>main()</code>, and checks that every ID in
 <code>declaredHelpTopics()</code> has a <code>&lt;id&gt;/index.html</code> in the site directory given by
 <code>AIDE_DEMO_HELP_SITE_DIR</code>. Without that variable the check is skipped (see
 <a href="../../help/coverage-test/">Help Coverage Test</a>):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nv">AIDE_DEMO_HELP_SITE_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build/demo-help-site"</span><span class="w"> </span><span class="se">\</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span>./build/client-unix-static-debug/bin/ut.aide.demo.application
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nv">AIDE_DEMO_HELP_SITE_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$PWD</span><span class="s2">/build/demo-help-site"</span><span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span>./build/client-unix-static-debug/bin/ut.aide.demo.application
 </code></pre></div>
 
 

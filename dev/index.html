@@ -1399,6 +1399,62 @@
   
   
     <li class="md-nav__item">
+      <a href="ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1805,7 +1861,7 @@
 
 
 <h1 id="aide-developer-guide">aIDE Developer Guide<a class="headerlink" href="#aide-developer-guide" title="Permanent link">&para;</a></h1>
-<p><strong>aIDE</strong> is a C++20/Qt framework library for building Qt-based desktop applications. It eliminates the boilerplate of a Qt desktop application — giving you a pre-wired action registry, settings dialog, configurable keybindings, and structured logging out of the box, so you can focus on your application's unique functionality.</p>
+<p><strong>aIDE</strong> is a C++20/Qt framework library for building Qt-based desktop applications. It eliminates the boilerplate of a Qt desktop application — giving you a pre-wired action registry, settings dialog, configurable keybindings, themes, notifications, and structured logging out of the box, so you can focus on your application's unique functionality.</p>
 <p>Think of it as the <a href="https://www.jetbrains.com/opensource/idea/">IntelliJ Platform</a>, but for C++20 and Qt.</p>
 <hr />
 <h2 id="what-aide-provides">What aIDE provides<a class="headerlink" href="#what-aide-provides" title="Permanent link">&para;</a></h2>
@@ -1823,7 +1879,7 @@
 </tr>
 <tr>
 <td><strong>Settings Dialog</strong></td>
-<td>A tree-structured settings UI; add your own pages with a single <code>SettingsPageRegistry::addPage()</code> call</td>
+<td>A tree-structured settings UI; add your own pages with a single <code>app.settingsPageRegistry().addPage()</code> call</td>
 </tr>
 <tr>
 <td><strong>Configurable Keybindings</strong></td>
@@ -1831,7 +1887,19 @@
 </tr>
 <tr>
 <td><strong>Appearance</strong></td>
-<td>Built-in System/Light/Dark themes with custom theme support, an Appearance settings page, and automatic OS dark/light mode following</td>
+<td>Built-in System/Light/Dark themes, custom themes, Design Tokens and client style sheets, an Appearance settings page, and automatic OS dark/light mode following</td>
+</tr>
+<tr>
+<td><strong>Notifications</strong></td>
+<td>Balloons, a notification log, banners and "Got it" tooltips, with a settings page for per-group display and Do Not Disturb</td>
+</tr>
+<tr>
+<td><strong>Tool Windows</strong></td>
+<td>Optional build component: JetBrains-style dockable panels with bars, View Modes and saved layouts, plus built-in Notifications and Log Tool Windows</td>
+</tr>
+<tr>
+<td><strong>End-User Help</strong></td>
+<td>Help Contents, Context Help and a Settings dialog Help button that open your own web help</td>
 </tr>
 <tr>
 <td><strong>Structured Logging</strong></td>
@@ -1843,7 +1911,7 @@
 </tr>
 <tr>
 <td><strong>Qt Widgets</strong></td>
-<td>Ready-made <code>AideTreeView</code>, <code>AideTableView</code>, <code>SearchFilterWidget</code>, and <code>SearchLineEdit</code> with placeholder text and tag highlighting</td>
+<td>Ready-made <code>AideTreeView</code>, <code>AideTableView</code>, <code>AideGroupBox</code>, <code>AideDialog</code>, <code>SearchFilterWidget</code>, and <code>SearchLineEdit</code></td>
 </tr>
 </tbody>
 </table>
@@ -1867,15 +1935,15 @@
 <tbody>
 <tr>
 <td>CMake</td>
-<td>3.25</td>
+<td>3.26</td>
 </tr>
 <tr>
 <td>C++ compiler</td>
-<td>C++20 (GCC 10+, Clang 12+, MSVC 2019 16.11+)</td>
+<td>C++20 with <code>&lt;format&gt;</code> (e.g. GCC 13+, Clang 17+, Visual Studio 2022)</td>
 </tr>
 <tr>
 <td>Qt</td>
-<td>5.15 LTS or 6.5+</td>
+<td>6.5+</td>
 </tr>
 <tr>
 <td>Conan</td>

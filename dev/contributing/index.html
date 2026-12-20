@@ -1321,6 +1321,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1837,13 +1893,14 @@
 <p>Pre-commit hooks enforce formatting. Run manually with:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pre-commit<span class="w"> </span>run<span class="w"> </span>--all-files<span class="w">     </span><span class="c1"># all hooks</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>pre-commit<span class="w"> </span>run<span class="w"> </span>clang-format<span class="w">    </span><span class="c1"># C++ only</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pre-commit<span class="w"> </span>run<span class="w"> </span>cmake-format<span class="w">    </span><span class="c1"># CMake only</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>pre-commit<span class="w"> </span>run<span class="w"> </span>gersemi<span class="w">         </span><span class="c1"># CMake only</span>
 </code></pre></div>
 <h2 id="end-user-help">End-User Help<a class="headerlink" href="#end-user-help" title="Permanent link">&para;</a></h2>
 <p>aIDE ships End-User Help pages for its built-in Help Topics in
-<a href="https://github.com/mrpilot2/aide/tree/develop/aide/help"><code>aide/help/</code></a>, one
+<a href="https://github.com/mrpilot2/aide/tree/main/aide/help"><code>aide/help/</code></a>, one
 mkdocs-material page per topic (<code>appearance.md</code>, <code>keymap.md</code>,
-<code>notifications.md</code>). They are separate from this Developer Guide: clients
+<code>notifications.md</code>, <code>notifications-tool-window.md</code>, <code>log-tool-window.md</code>) plus
+the general <code>tool-windows.md</code>. They are separate from this Developer Guide: clients
 include them into their own help site with <code>pymdownx.snippets</code> stubs, so the
 same text appears under the client's name, theme and URLs.</p>
 <p>Follow these authoring rules for every page in <code>aide/help/</code>:</p>

@@ -15,7 +15,7 @@
         <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/ui/widgets/search-filter-widget/">
       
       
-        <link rel="prev" href="../aidetableview/">
+        <link rel="prev" href="../aidedialog/">
       
       
         <link rel="next" href="../search-line-edit/">
@@ -1318,6 +1318,62 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1970,7 +2026,8 @@
 </tr>
 </tbody>
 </table>
-<p>The <code>id</code> is used to persist the user's last-used filter options (case sensitivity, regex mode) across sessions, scoped by the provided <code>HierarchicalId</code>.</p>
+<p>The <code>id</code> is used to persist the widget's visibility and the user's last-used filter options (case sensitivity, regex mode) across sessions, in the <a href="../../../core/settings/settings-interface/#the-two-settings-stores">versionable settings store</a>.</p>
+<p>The shortcut is added to <code>parent</code>. Without a parent it is unavailable, and the widget is always visible.</p>
 <hr />
 <h2 id="attaching-a-model">Attaching a model<a class="headerlink" href="#attaching-a-model" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">searchWidget</span><span class="o">-&gt;</span><span class="n">setSourceModel</span><span class="p">(</span><span class="n">myModel</span><span class="p">);</span>
@@ -2018,6 +2075,8 @@
 </tr>
 </tbody>
 </table>
+<p>Regular expression mode is on by default; with it off, the text is matched as a wildcard pattern. While a filter hides rows, the widget shows how many elements match.</p>
+<p>By default the text is searched in all columns. To search one column, type its header followed by a colon and a space, then the text: <code>name: foo</code>. Recognised column names are highlighted in the search field.</p>
 <p>The 300 ms typing delay avoids filtering on every keystroke and makes the widget usable with large models.</p>
 <hr />
 <h2 id="full-example">Full example<a class="headerlink" href="#full-example" title="Permanent link">&para;</a></h2>

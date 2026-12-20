@@ -1434,6 +1434,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1915,7 +1971,7 @@
 <h1 id="applicationconfig">ApplicationConfig<a class="headerlink" href="#applicationconfig" title="Permanent link">&para;</a></h1>
 <p><code>ApplicationConfig</code> is a consumer-facing set of feature toggles handed to <code>aide::Application</code> (or <code>ApplicationBuilder</code>) at construction time. It declares which of aIDE's built-in features the application uses.</p>
 <p><strong>Header:</strong> <code>aide/applicationconfig.hpp</code></p>
-<p>Every feature defaults to enabled, so a zero-configuration application behaves exactly like plain aIDE — with two exceptions (see below) that default to disabled.</p>
+<p>Every feature defaults to enabled, so a zero-configuration application behaves exactly like plain aIDE — with three exceptions (see below) that default to disabled.</p>
 <hr />
 <h2 id="passing-a-config-at-construction">Passing a config at construction<a class="headerlink" href="#passing-a-config-at-construction" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
@@ -1943,7 +1999,7 @@
 <tr>
 <td><code>ViewFullscreenAction</code></td>
 <td>enabled</td>
-<td>Checkable View → Full Screen action bound to F11</td>
+<td>View menu with a checkable Full Screen action bound to F11; without the feature aIDE creates no View menu</td>
 </tr>
 <tr>
 <td><code>ShowLogInFileManagerAction</code></td>

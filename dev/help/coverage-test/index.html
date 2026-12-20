@@ -1390,6 +1390,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1826,7 +1882,7 @@
 
 <h1 id="help-coverage-test">Help Coverage Test<a class="headerlink" href="#help-coverage-test" title="Permanent link">&para;</a></h1>
 <p><code>mkdocs build --strict</code> with <code>check_paths: true</code> proves that every stub's include exists. It does not prove that the C++ side and the site agree: a new settings page whose <code>helpTopicId()</code> has no page, or a remap to a path where nothing is published, still builds. A <strong>help coverage test</strong> closes that gap. aIDE provides the list of topics (<code>Application::declaredHelpTopics()</code>); the test itself lives in your project.</p>
-<p>The reference is the demo's test, <a href="https://github.com/mrpilot2/aide/blob/develop/demo/tests/demohelptest.cpp"><code>demo/tests/demohelptest.cpp</code></a>, test case <em>"Every demo Help Topic has a page in the demo help site"</em>.</p>
+<p>The reference is the demo's test, <a href="https://github.com/mrpilot2/aide/blob/main/demo/tests/demohelptest.cpp"><code>demo/tests/demohelptest.cpp</code></a>, test case <em>"Every demo Help Topic has a page in the demo help site"</em>.</p>
 <hr />
 <h2 id="the-recipe">The recipe<a class="headerlink" href="#the-recipe" title="Permanent link">&para;</a></h2>
 <ol>

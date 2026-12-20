@@ -1468,6 +1468,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../ui/widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ui/widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../ui/widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1988,41 +2044,42 @@
 <h2 id="registering-actions">Registering actions<a class="headerlink" href="#registering-actions" title="Permanent link">&para;</a></h2>
 <p>There are four <code>registerAction()</code> overloads, giving you control over description and default key sequences:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">actionRegistry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">actionRegistry</span><span class="p">();</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">myAction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">QAction</span><span class="o">&gt;</span><span class="p">(</span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"New Project..."</span><span class="p">));</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">// Minimal — no description, no default shortcut</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">myAction</span><span class="p">,</span>
-<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">));</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="c1">// With description (shown in the keymap settings page)</span>
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="n">myAction</span><span class="p">,</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="s">"Create a new project"</span><span class="p">);</span>
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="c1">// With default key sequence</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="n">myAction</span><span class="p">,</span>
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="p">{</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_N</span><span class="p">)});</span>
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="c1">// With both description and default key sequences</span>
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="w">    </span><span class="n">myAction</span><span class="p">,</span>
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="s">"Create a new project"</span><span class="p">,</span>
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="p">{</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_N</span><span class="p">)});</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">myAction</span><span class="w"> </span><span class="o">=</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">QAction</span><span class="p">(</span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"New Project..."</span><span class="p">),</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">().</span><span class="n">get</span><span class="p">());</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="c1">// Minimal — no description, no default shortcut</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">myAction</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">));</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1">// With description (shown in the keymap settings page)</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="n">myAction</span><span class="p">,</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">    </span><span class="s">"Create a new project"</span><span class="p">);</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="c1">// With default key sequence</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="n">myAction</span><span class="p">,</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w">    </span><span class="p">{</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_N</span><span class="p">)});</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="c1">// With both description and default key sequences</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">registerAction</span><span class="p">(</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="w">    </span><span class="n">myAction</span><span class="p">,</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a><span class="w">    </span><span class="s">"Create a new project"</span><span class="p">,</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a><span class="w">    </span><span class="p">{</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_N</span><span class="p">)});</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code>QAction</code> is stored as a <code>weak_ptr</code>. You are responsible for keeping the <code>shared_ptr</code> alive for as long as the action should be active. Attaching the action as a child of a menu or widget (via <code>setParent</code>) is a common pattern.</p>
+<p>The registry does not take ownership: it tracks the action through a <code>QPointer</code>. Give the action a parent, such as the menu or main window it belongs to. These four calls are alternatives; registering the same ID twice is ignored with a warning.</p>
 </div>
 <h3 id="unregistering-actions">Unregistering actions<a class="headerlink" href="#unregistering-actions" title="Permanent link">&para;</a></h3>
 <p><code>unregisterAction(id)</code> removes an action from the registry (and so from the Keymap), for example when a plugin is turned off. It leaves the <code>QAction</code> alone. A shortcut the user assigned stays stored, so registering the same ID again restores it. Registering an ID that is still registered is ignored with a warning, so unregister first.</p>
 <hr />
 <h2 id="looking-up-actions">Looking up actions<a class="headerlink" href="#looking-up-actions" title="Permanent link">&para;</a></h2>
-<p><code>action()</code> returns a <code>std::optional&lt;QAction*&gt;</code>:</p>
+<p><code>action()</code> returns a <code>std::optional&lt;QAction*&gt;</code>, empty (with a logged warning) for an unknown ID:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/aideconstants.hpp&gt;</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">constants</span><span class="o">::</span><span class="n">CONSTANTS</span><span class="p">;</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
@@ -2033,7 +2090,7 @@
 </code></pre></div>
 <p><code>actions()</code> returns a reference to the full <code>std::map&lt;HierarchicalId, Action&gt;</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="p">[</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">entry</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">actions</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="c1">// entry.action       — weak_ptr&lt;QAction&gt;</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="c1">// entry.action       — QPointer&lt;QAction&gt;</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="c1">// entry.description  — std::string</span>
 <a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="c1">// entry.defaultKeySequences</span>
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="c1">// entry.keySequences (user-overridden)</span>
@@ -2044,13 +2101,13 @@
 <h2 id="creating-and-extending-menus">Creating and extending menus<a class="headerlink" href="#creating-and-extending-menus" title="Permanent link">&para;</a></h2>
 <h3 id="creating-a-menu">Creating a menu<a class="headerlink" href="#creating-a-menu" title="Permanent link">&para;</a></h3>
 <p><code>createMenu()</code> creates a new <code>QMenu</code> wrapped in a <code>MenuContainerInterface</code> and registers it under the given <code>HierarchicalId</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">MenuContainerInterface</span><span class="o">*</span><span class="w"> </span><span class="n">viewMenu</span><span class="w"> </span><span class="o">=</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">createMenu</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"View"</span><span class="p">));</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">MenuContainerInterface</span><span class="o">*</span><span class="w"> </span><span class="n">toolsMenu</span><span class="w"> </span><span class="o">=</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">createMenu</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"Tools"</span><span class="p">));</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">viewMenu</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAction</span><span class="p">(</span><span class="n">myViewAction</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
-<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">menuBar</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addMenu</span><span class="p">(</span><span class="n">viewMenu</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">());</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">toolsMenu</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">setTitle</span><span class="p">(</span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"&amp;Tools"</span><span class="p">));</span><span class="n">toolsMenu</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAction</span><span class="p">(</span><span class="n">myToolsAction</span><span class="p">);</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">menuBar</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addMenu</span><span class="p">(</span><span class="n">toolsMenu</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">());</span>
 </code></pre></div>
-<p>An optional <code>QWidget* parent</code> overload lets you set the menu's parent widget.</p>
+<p>An optional <code>QWidget* parent</code> overload lets you set the menu's parent widget. If the ID already has a menu, <code>createMenu()</code> returns that one.</p>
 <h3 id="extending-an-existing-menu">Extending an existing menu<a class="headerlink" href="#extending-an-existing-menu" title="Permanent link">&para;</a></h3>
 <p><code>getMenuContainer()</code> returns a <code>std::optional&lt;MenuContainerInterface*&gt;</code> for a menu that aIDE (or your own code) already created:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">fileMenuOpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">getMenuContainer</span><span class="p">(</span>
@@ -2060,7 +2117,7 @@
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="n">QMenu</span><span class="o">*</span><span class="w"> </span><span class="n">fileMenu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fileMenuOpt</span><span class="p">.</span><span class="n">value</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">();</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="n">fileMenu</span><span class="o">-&gt;</span><span class="n">insertAction</span><span class="p">(</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">action</span><span class="p">(</span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">).</span><span class="n">value</span><span class="p">(),</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="n">myNewAction</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="n">myNewAction</span><span class="p">);</span>
 <a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">fileMenu</span><span class="o">-&gt;</span><span class="n">insertSeparator</span><span class="p">(</span>
 <a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">        </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">action</span><span class="p">(</span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">).</span><span class="n">value</span><span class="p">());</span>
 <a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">}</span>
@@ -2083,6 +2140,16 @@
 <td><code>File</code> top-level menu</td>
 </tr>
 <tr>
+<td><code>CONSTANTS().MENU_VIEW</code></td>
+<td>Menu</td>
+<td><code>View</code> top-level menu; not created when <code>Feature::ViewFullscreenAction</code> is disabled</td>
+</tr>
+<tr>
+<td><code>CONSTANTS().MENU_WINDOW</code></td>
+<td>Menu</td>
+<td><code>Window</code> top-level menu; only with <a href="../../ui/tool-windows/#the-window-menu">Tool Windows</a> on</td>
+</tr>
+<tr>
 <td><code>CONSTANTS().MENU_HELP</code></td>
 <td>Menu</td>
 <td><code>Help</code> top-level menu</td>
@@ -2096,6 +2163,21 @@
 <td><code>CONSTANTS().FILE_QUIT</code></td>
 <td>Action</td>
 <td>Quits the application</td>
+</tr>
+<tr>
+<td><code>CONSTANTS().VIEW_FULLSCREEN</code></td>
+<td>Action</td>
+<td>Toggles full screen (F11)</td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_CONTENTS</code>, <code>HELP_CONTEXT_HELP</code></td>
+<td>Actions</td>
+<td>Open your web help; only while <a href="../../help/#turning-help-on">help is active</a></td>
+</tr>
+<tr>
+<td><code>CONSTANTS().HELP_SHOW_LOG_IN_FILE_MANAGER</code>, <code>HELP_REPORT_BUG</code></td>
+<td>Actions</td>
+<td>Off by default; see <a href="../../fundamentals/application-config/#available-features">ApplicationConfig</a></td>
 </tr>
 <tr>
 <td><code>CONSTANTS().HELP_ABOUT_AIDE</code></td>
@@ -2116,7 +2198,7 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="p">{</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_N</span><span class="p">),</span><span class="w"> </span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_T</span><span class="p">)});</span>
 </code></pre></div>
-<p>This persists the shortcut to the user's settings, overriding the default. Passing an empty list restores the default.</p>
+<p>This persists the shortcut to the user's settings, overriding the default. To restore the default, pass the action's <code>defaultKeySequences</code> (from <code>actions()</code>); the stored override is then removed. The ID must be registered, otherwise the call throws <code>std::out_of_range</code>.</p>
 
 
 

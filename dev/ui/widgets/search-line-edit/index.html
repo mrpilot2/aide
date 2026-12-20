@@ -1321,6 +1321,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../search-filter-widget/" class="md-nav__link">
         
   
@@ -1436,6 +1492,28 @@
     <span class="md-ellipsis">
       
         setTags(QList&lt;QString&gt; tags)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sethistoryconst-qstringlist-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setHistory(const QStringList&amp; entries)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#showhistory-and-triggersearchconst-qstring-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        showHistory() and triggerSearch(const QString&amp; pattern)
       
     </span>
   </a>
@@ -1796,6 +1874,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#sethistoryconst-qstringlist-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        setHistory(const QStringList&amp; entries)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#showhistory-and-triggersearchconst-qstring-pattern" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        showHistory() and triggerSearch(const QString&amp; pattern)
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1899,7 +1999,7 @@
 
 
 <h1 id="searchlineedit">SearchLineEdit<a class="headerlink" href="#searchlineedit" title="Permanent link">&para;</a></h1>
-<p><code>aide::widgets::SearchLineEdit</code> is a <code>QLineEdit</code> subclass that highlights substrings within the input text. It is used internally by <a href="../search-filter-widget/"><code>SearchFilterWidget</code></a> to mark matched filter terms, but is available independently for any text input where tag-based highlighting is useful.</p>
+<p><code>aide::widgets::SearchLineEdit</code> is a <code>QLineEdit</code> subclass that highlights substrings within the input text and offers a dropdown with recent searches. <a href="../search-filter-widget/"><code>SearchFilterWidget</code></a> uses it to mark column names, but is available independently for any text input where tag-based highlighting is useful.</p>
 <p><strong>Header:</strong> <code>aide/gui/widgets/searchlineedit.hpp</code></p>
 <hr />
 <h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
@@ -1916,12 +2016,17 @@
 </code></pre></div>
 <p>The default highlight colour is a semi-transparent teal (<code>rgba(0, 96, 100, 150)</code>). This is a compile-time constant; to change it, subclass <code>SearchLineEdit</code> and override <code>paintEvent</code>.</p>
 <p>Passing an empty list removes all highlights.</p>
+<h3 id="sethistoryconst-qstringlist-entries"><code>setHistory(const QStringList&amp; entries)</code><a class="headerlink" href="#sethistoryconst-qstringlist-entries" title="Permanent link">&para;</a></h3>
+<p>Sets the entries of the history dropdown, shown in the order given (most recent first). The user opens it with the search icon at the start of the field; it never opens while typing. The widget doesn't record searches itself: call <code>setHistory()</code> again when your history changes.</p>
+<h3 id="showhistory-and-triggersearchconst-qstring-pattern"><code>showHistory()</code> and <code>triggerSearch(const QString&amp; pattern)</code><a class="headerlink" href="#showhistory-and-triggersearchconst-qstring-pattern" title="Permanent link">&para;</a></h3>
+<p>Slots. <code>showHistory()</code> opens the dropdown, unless the history is empty. <code>triggerSearch()</code> sets the text and emits <code>returnPressed()</code>, as if the user had typed the pattern and pressed Enter; picking a history entry calls it.</p>
+<p><code>historyAction()</code> and <code>historyCompleter()</code> give access to the search icon's action and the dropdown.</p>
 <hr />
 <h2 id="notes">Notes<a class="headerlink" href="#notes" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Highlighting is redrawn on every <code>paintEvent</code>. For very long strings with many tags, performance is proportional to the number of character comparisons, but this is negligible for typical line-edit lengths.</li>
 <li>The highlight uses rounded rectangles with a 5 px corner radius.</li>
-<li>Tag matching is substring-based, not regex-based.</li>
+<li>Tag matching is case-insensitive and substring-based, not regex-based.</li>
 </ul>
 
 

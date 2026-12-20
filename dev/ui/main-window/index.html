@@ -1423,6 +1423,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../widgets/aidegroupbox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideGroupBox
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../widgets/aidedialog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AideDialog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../widgets/search-filter-widget/" class="md-nav__link">
         
   
@@ -1894,9 +1950,11 @@
 <p>aIDE provides a pre-built <code>QMainWindow</code> with a standard menu bar. You access it via <code>app.mainWindow()</code> and set your application's central widget on it.</p>
 <hr />
 <h2 id="accessing-the-main-window">Accessing the main window<a class="headerlink" href="#accessing-the-main-window" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">mainWindow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">();</span><span class="w">  </span><span class="c1">// shared_ptr&lt;QMainWindow&gt;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/mainwindowinterface.hpp&gt;</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">auto</span><span class="w"> </span><span class="n">mainWindow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">();</span><span class="w">  </span><span class="c1">// shared_ptr&lt;aide::core::MainWindowInterface&gt;</span>
 </code></pre></div>
-<p>The returned <code>shared_ptr</code> is owned by <code>aide::Application</code>. Do not delete it; the application manages its lifetime.</p>
+<p><code>MainWindowInterface</code> derives from <code>QMainWindow</code> and adds Banners (<code>addBanner()</code>, <code>removeBanner()</code>) and the notification log view (<code>notificationLogView()</code>); see <a href="../../core/notifications/">Notifications</a>. The application manages the window's lifetime; do not delete it.</p>
 <hr />
 <h2 id="setting-the-central-widget">Setting the central widget<a class="headerlink" href="#setting-the-central-widget" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">myWidget</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MyMainWidget</span><span class="p">(</span><span class="n">mainWindow</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
@@ -1920,12 +1978,20 @@
 <td>Settings, <em>(separator)</em>, Quit</td>
 </tr>
 <tr>
+<td><strong>View</strong></td>
+<td>Full Screen; the menu is not created when <code>Feature::ViewFullscreenAction</code> is disabled</td>
+</tr>
+<tr>
+<td><strong>Window</strong></td>
+<td>Layouts, Active Tool Window, Tool Windows; only with <a href="../tool-windows/#the-window-menu">Tool Windows</a> on</td>
+</tr>
+<tr>
 <td><strong>Help</strong></td>
-<td>About Aide, About Qt</td>
+<td>Help Contents <em>(while <a href="../../help/#turning-help-on">help is active</a>)</em>, Show Log in <em>file manager</em> and Report Bug in aIDE <em>(both off by default)</em>, About aIDE, About Qt</td>
 </tr>
 </tbody>
 </table>
-<p>You can extend either menu using the action registry. See <a href="../../core/action-registry/">Action Registry</a> for details on inserting and separating actions.</p>
+<p>Which optional items appear is set with <a href="../../fundamentals/application-config/#available-features">ApplicationConfig</a>. You can extend any menu using the action registry. See <a href="../../core/action-registry/">Action Registry</a> for details on inserting and separating actions.</p>
 <hr />
 <h2 id="accessing-the-menu-bar">Accessing the menu bar<a class="headerlink" href="#accessing-the-menu-bar" title="Permanent link">&para;</a></h2>
 <p>The menu bar is the standard Qt <code>QMenuBar*</code>:</p>
