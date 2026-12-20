@@ -1,12 +1,9 @@
 #include <array>
-#include <optional>
 
 #include <catch2/catch_test_macros.hpp>
 
 #include <QAction>
-#include <QKeySequence>
 #include <QLineEdit>
-#include <QList>
 #include <QMenu>
 #include <QMenuBar>
 #include <QStringList>
@@ -27,7 +24,6 @@ using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
 using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
-using Shortcuts = QList<QKeySequence>;
 
 namespace
 {
@@ -93,23 +89,8 @@ namespace
     const HierarchicalId HIDE_ACTIVE{
         ACTIVE_TOOL_WINDOW.addLevel("Hide Active Tool Window")};
     // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
-    const HierarchicalId HIDE_SIDE{
-        ACTIVE_TOOL_WINDOW.addLevel("Hide Side Tool Windows")};
-    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
-    const HierarchicalId HIDE_BOTTOM{
-        ACTIVE_TOOL_WINDOW.addLevel("Hide Bottom Tool Windows")};
-    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
-    const HierarchicalId HIDE_ALL{
-        ACTIVE_TOOL_WINDOW.addLevel("Hide All Windows")};
-    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
     const HierarchicalId JUMP_TO_LAST{
         ACTIVE_TOOL_WINDOW.addLevel("Jump to Last Tool Window")};
-    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
-    const HierarchicalId MOVE_TO{ACTIVE_TOOL_WINDOW.addLevel("Move To")};
-    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
-    const HierarchicalId MOVE_TO_RIGHT_BOTTOM{MOVE_TO.addLevel("Right Bottom")};
-    // NOLINTNEXTLINE(cert-err58-cpp,bugprone-throwing-static-initialization)
-    const HierarchicalId MOVE_TO_LEFT_TOP{MOVE_TO.addLevel("Left Top")};
 
     QString name(const HierarchicalId& id)
     {
@@ -209,46 +190,6 @@ TEST_CASE("The Window menu offers Active Tool Window and Tool Windows",
                         "Stretch to Bottom"});
 }
 
-namespace
-{
-    // The default shortcuts of action @p id; nothing if it isn't registered.
-    std::optional<Shortcuts> defaultShortcuts(
-        const WindowMenuApplication& fixture, const HierarchicalId& id)
-    {
-        const auto& actions = fixture.app.actionRegistry()->actions();
-        const auto it       = actions.find(id);
-        if (it == actions.end()) { return {}; }
-        return it->second.defaultKeySequences;
-    }
-} // namespace
-
-TEST_CASE("Active Tool Window commands are in the Keymap with their shortcuts",
-          "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const WindowMenuApplication fixture;
-
-    REQUIRE(defaultShortcuts(fixture, HIDE_ACTIVE) ==
-            Shortcuts{QKeySequence(Qt::SHIFT | Qt::Key_Escape)});
-    REQUIRE(defaultShortcuts(fixture, HIDE_ALL) ==
-            Shortcuts{QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_F12)});
-    REQUIRE(defaultShortcuts(fixture, JUMP_TO_LAST) ==
-            Shortcuts{QKeySequence(Qt::Key_F12)});
-}
-
-TEST_CASE(
-    "Active Tool Window commands without a default shortcut are in the "
-    "Keymap",
-    "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const WindowMenuApplication fixture;
-
-    REQUIRE(defaultShortcuts(fixture, HIDE_SIDE) == Shortcuts{});
-    REQUIRE(defaultShortcuts(fixture, HIDE_BOTTOM) == Shortcuts{});
-    REQUIRE(defaultShortcuts(fixture, MOVE_TO_RIGHT_BOTTOM) == Shortcuts{});
-}
-
 TEST_CASE("Without Tool Windows no Active Tool Window command is registered",
           "[Application]")
 {
@@ -272,61 +213,6 @@ TEST_CASE("Hide Active Tool Window hides the Active Tool Window",
     REQUIRE(fixture.central->hasFocus());
     REQUIRE_FALSE(fixture.manager().activeToolWindow().has_value());
     REQUIRE_FALSE(fixture.action(HIDE_ACTIVE)->isEnabled());
-}
-
-TEST_CASE("Hide Active Tool Window is disabled without an Active Tool Window",
-          "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const FourToolWindows fixture;
-    REQUIRE_FALSE(fixture.action(HIDE_ACTIVE)->isEnabled());
-
-    fixture.project->setFocus();
-
-    REQUIRE(fixture.action(HIDE_ACTIVE)->isEnabled());
-}
-
-TEST_CASE("Hide Side Tool Windows hides the left and right Tool Windows",
-          "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const FourToolWindows fixture;
-    REQUIRE(fixture.action(HIDE_SIDE)->isEnabled());
-
-    fixture.trigger(HIDE_SIDE);
-
-    REQUIRE(fixture.visibleToolWindows() == QStringList{name(LOG)});
-    REQUIRE_FALSE(fixture.action(HIDE_SIDE)->isEnabled());
-    REQUIRE(fixture.action(HIDE_BOTTOM)->isEnabled());
-}
-
-TEST_CASE("Hide Bottom Tool Windows hides the bottom Tool Windows",
-          "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const FourToolWindows fixture;
-    REQUIRE(fixture.action(HIDE_BOTTOM)->isEnabled());
-
-    fixture.trigger(HIDE_BOTTOM);
-
-    REQUIRE(fixture.visibleToolWindows() ==
-            QStringList{name(PROJECT), name(STRUCTURE), name(NOTES)});
-    REQUIRE_FALSE(fixture.action(HIDE_BOTTOM)->isEnabled());
-    REQUIRE(fixture.action(HIDE_SIDE)->isEnabled());
-}
-
-TEST_CASE("Hide All Windows hides every Tool Window", "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const FourToolWindows fixture;
-    REQUIRE(fixture.action(HIDE_ALL)->isEnabled());
-
-    fixture.trigger(HIDE_ALL);
-
-    REQUIRE(fixture.visibleToolWindows().isEmpty());
-    REQUIRE_FALSE(fixture.action(HIDE_ALL)->isEnabled());
-    REQUIRE_FALSE(fixture.action(HIDE_SIDE)->isEnabled());
-    REQUIRE_FALSE(fixture.action(HIDE_BOTTOM)->isEnabled());
 }
 
 TEST_CASE(
@@ -372,61 +258,6 @@ TEST_CASE("Jump to Last Tool Window keeps a focused Tool Window open",
 
     REQUIRE(fixture.manager().isVisible(NOTES));
     REQUIRE(fixture.notes->hasFocus());
-}
-
-TEST_CASE(
-    "Jump to Last Tool Window is disabled until a Tool Window was "
-    "active",
-    "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const FourToolWindows fixture;
-    REQUIRE_FALSE(fixture.action(JUMP_TO_LAST)->isEnabled());
-
-    fixture.log->setFocus();
-    fixture.central->setFocus();
-
-    REQUIRE(fixture.action(JUMP_TO_LAST)->isEnabled());
-}
-
-TEST_CASE(
-    "Jump to Last Tool Window is disabled once the last one is "
-    "unregistered",
-    "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const FourToolWindows fixture;
-    fixture.log->setFocus();
-    fixture.central->setFocus();
-
-    fixture.manager().unregisterToolWindow(LOG);
-
-    REQUIRE_FALSE(fixture.action(JUMP_TO_LAST)->isEnabled());
-}
-
-TEST_CASE("Move To moves the Active Tool Window", "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const FourToolWindows fixture;
-    fixture.project->setFocus();
-    REQUIRE_FALSE(fixture.action(MOVE_TO_LEFT_TOP)->isEnabled());
-
-    fixture.trigger(MOVE_TO_RIGHT_BOTTOM);
-
-    REQUIRE(fixture.manager().anchor(PROJECT) == ToolWindowAnchor::Right);
-    REQUIRE(fixture.manager().split(PROJECT) == ToolWindowSplit::Secondary);
-    REQUIRE(fixture.manager().isVisible(PROJECT));
-    REQUIRE_FALSE(fixture.action(MOVE_TO_RIGHT_BOTTOM)->isEnabled());
-    REQUIRE(fixture.action(MOVE_TO_LEFT_TOP)->isEnabled());
-}
-
-TEST_CASE("Move To is disabled without an Active Tool Window", "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const FourToolWindows fixture;
-
-    REQUIRE_FALSE(fixture.action(MOVE_TO_RIGHT_BOTTOM)->isEnabled());
-    REQUIRE_FALSE(fixture.action(MOVE_TO_LEFT_TOP)->isEnabled());
 }
 
 TEST_CASE("The Tool Windows submenu lists every registered Tool Window",

@@ -139,6 +139,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       deferredsavetest.cpp
       desktopentrynameresolvertest.cpp
       diagnostictextbuildertest.cpp
+      inmemorytoolwindowview.cpp
       keymapcontextmenuprovidertest.cpp
       keymapcontrollertest.cpp
       keymaptreemodeltest.cpp
@@ -187,6 +188,8 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       showsettingsdialoghelptest.cpp
       textmatchertest.cpp
       thirdpartylicensesdialogtest.cpp
+      toolwindowcommandstest.cpp
+      toolwindowmanagertest.cpp
       systemmemorytest.cpp
       treeitemtest.cpp
       treemodeltest.cpp

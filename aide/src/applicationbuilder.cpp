@@ -67,9 +67,9 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
 {
     m_mainWindow->setMainWindowController(m_mainController, m_actionRegistry);
     // After setMainWindowController(), which creates the Window menu.
-    if (auto* view = m_mainWindow->toolWindowView(); view != nullptr) {
+    if (m_mainWindow->toolWindowView() != nullptr) {
         m_toolWindowCommands = std::make_unique<core::ToolWindowCommands>(
-            m_actionRegistry, m_toolWindowManager, *view);
+            m_actionRegistry, m_toolWindowManager);
         m_layoutNameDialog = std::make_unique<gui::ToolWindowLayoutNameDialog>(
             m_mainWindow.get());
         m_toolWindowLayoutCommands =

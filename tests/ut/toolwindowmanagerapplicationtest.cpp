@@ -94,34 +94,6 @@ namespace
     }
 } // namespace
 
-TEST_CASE("A factory creates Tool Window content only on first show",
-          "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const ToolWindowApplication fixture;
-    fixture.showMainWindow();
-    int created{0};
-    QPointer<QLabel> content;
-    const bool registered =
-        fixture.manager().registerToolWindow(project(), [&] {
-            ++created;
-            content = new QLabel("project content");
-            return content.data();
-        });
-    const int createdBeforeShow = created;
-
-    fixture.manager().show(PROJECT);
-    fixture.manager().hide(PROJECT);
-    fixture.manager().show(PROJECT);
-
-    REQUIRE(registered);
-    REQUIRE(createdBeforeShow == 0);
-    REQUIRE(created == 1);
-    REQUIRE(fixture.manager().isVisible(PROJECT));
-    REQUIRE(fixture.mainWindow().isAncestorOf(content));
-    REQUIRE(content->isVisible());
-}
-
 TEST_CASE("A Tool Window registered with a widget shows its title",
           "[Application]")
 {
@@ -266,21 +238,6 @@ TEST_CASE("Showing a Tool Window hides the other one in its Split",
     REQUIRE(signalledId(hidden, 0) == PROJECT.name());
 }
 
-TEST_CASE("A Tool Window's activate action is in the Keymap", "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const ToolWindowApplication fixture;
-    fixture.manager().registerToolWindow(project().setDefaultShortcut(ALT_1),
-                                         new QLabel("project"));
-
-    const auto& actions = fixture.app.actionRegistry()->actions();
-    const auto it       = actions.find(PROJECT_ACTIVATE);
-
-    REQUIRE(it != actions.end());
-    REQUIRE(it->second.defaultKeySequences == QList<QKeySequence>{ALT_1});
-    REQUIRE(it->second.action->text() == "Project");
-}
-
 namespace
 {
     // An application with a hidden, focusable Project Tool Window that
@@ -423,18 +380,6 @@ TEST_CASE("Registering an ID again restores its last place and visibility",
     REQUIRE(content->isVisible());
     REQUIRE(geometryIn(*content, fixture.mainWindow()).left() >
             geometryIn(*fixture.central, fixture.mainWindow()).right());
-}
-
-TEST_CASE("An ID can be registered only once", "[Application]")
-{
-    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
-    const ToolWindowApplication fixture;
-    const QPointer<QLabel> second{new QLabel("second")};
-    fixture.manager().registerToolWindow(project(), new QLabel("first"));
-
-    REQUIRE_FALSE(fixture.manager().registerToolWindow(project(), second));
-    REQUIRE(second.isNull());
-    REQUIRE(fixture.manager().toolWindows().size() == 1);
 }
 
 TEST_CASE("Without the Tool Windows feature no Tool Window is registered",

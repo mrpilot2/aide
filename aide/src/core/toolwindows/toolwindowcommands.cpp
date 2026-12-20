@@ -107,11 +107,9 @@ namespace
 } // namespace
 
 ToolWindowCommands::ToolWindowCommands(
-    ActionRegistryInterfacePtr actionRegistry,
-    ToolWindowManagerInterface& manager, ToolWindowView& view)
+    ActionRegistryInterfacePtr actionRegistry, ToolWindowManager& manager)
     : m_actionRegistry{std::move(actionRegistry)}
     , m_manager{manager}
-    , m_view{view}
 {
     // The main window created both menus; createMenu() returns them.
     auto* active =
@@ -139,20 +137,19 @@ ToolWindowCommands::ToolWindowCommands(
     connect(&m_manager, &ToolWindowManagerInterface::toolWindowViewModeChanged,
             this, &ToolWindowCommands::updateEnabledState);
 
-    m_view.setHideActiveToolWindowAction(m_hideActive);
+    ToolWindowCommandActions actions{.hideActive = m_hideActive, .stretch = {}};
     for (const auto& command : m_stretch) {
-        m_view.setStretchAction(command.direction, command.action);
+        actions.stretch.at(static_cast<std::size_t>(command.direction)) =
+            command.action;
     }
+    m_manager.setCommandActions(actions);
     updateEnabledState();
 }
 
 ToolWindowCommands::~ToolWindowCommands()
 {
     // The view belongs to the main window, which can outlive the commands.
-    m_view.setHideActiveToolWindowAction(nullptr);
-    for (const auto& command : m_stretch) {
-        m_view.setStretchAction(command.direction, nullptr);
-    }
+    m_manager.setCommandActions({});
 }
 
 QAction* ToolWindowCommands::addCommand(
@@ -195,7 +192,7 @@ void ToolWindowCommands::createActiveToolWindowCommands(QMenu* menu)
         menu, tr("Maximize Tool Window"), ids.ACTIVE_TOOL_WINDOW_MAXIMIZE,
         {QKeySequence(Qt::CTRL | Qt::SHIFT | Qt::Key_Apostrophe)}, [this] {
             if (const auto active = m_manager.activeToolWindow()) {
-                m_view.toggleMaximized(*active);
+                m_manager.toggleMaximized(*active);
             }
         });
     createViewModeCommands(menu);
@@ -295,11 +292,7 @@ bool ToolWindowCommands::anyVisible(
 
 void ToolWindowCommands::jumpToLastToolWindow()
 {
-    const auto last = lastToolWindow();
-    if (!last) { return; }
-    // Activating a focused Tool Window would hide it; jumping keeps it.
-    if (m_manager.isVisible(*last) && m_view.hasFocus(*last)) { return; }
-    m_manager.activate(*last);
+    if (const auto last = lastToolWindow()) { m_manager.focus(*last); }
 }
 
 void ToolWindowCommands::moveActiveToolWindow(ToolWindowPlace place)
@@ -312,7 +305,7 @@ void ToolWindowCommands::moveActiveToolWindow(ToolWindowPlace place)
 void ToolWindowCommands::stretchActiveToolWindow(ToolWindowStretch direction)
 {
     if (const auto active = m_manager.activeToolWindow()) {
-        m_view.stretchToolWindow(*active, direction);
+        m_manager.stretch(*active, direction);
     }
 }
 
