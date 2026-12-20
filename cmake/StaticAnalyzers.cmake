@@ -119,13 +119,26 @@ function(aide_clang_tidy_cache_launcher clang_tidy out_launcher)
   string(SHA256 _version_hash "${_version}")
   string(SUBSTRING "${_version_hash}" 0 12 _version_hash)
 
+  # In the home directory, so that all git worktrees share one cache.
+  file(REAL_PATH "~/.cache/aide/ctcache" _default_cache_dir EXPAND_TILDE)
   set(
     AIDE_CLANG_TIDY_CACHE_DIR
-    "${CMAKE_SOURCE_DIR}/.ctcache"
+    "${_default_cache_dir}"
     CACHE PATH
     "Directory of the clang-tidy cache"
   )
 
+  # CTCACHE_STRIP is a regex: let "." match the characters special to regexes
+  # instead of escaping them, as backslashes may not survive the build tool.
+  string(
+    REGEX REPLACE "[^A-Za-z0-9_/:-]"
+    "."
+    _source_dir_regex
+    "${CMAKE_SOURCE_DIR}"
+  )
+
+  # CTCACHE_STRIP, CTCACHE_STRIP_SRC: leave the source directory out of the
+  # hash, so that a file analyzed in one git worktree is a hit in the others.
   # CTCACHE_HASH_INCLUDED_FILES: hash the sources themselves, not only the
   # preprocessed output, which lacks NOLINT comments and macro definitions.
   set(
@@ -135,6 +148,8 @@ function(aide_clang_tidy_cache_launcher clang_tidy out_launcher)
     env
     CTCACHE_DIR=${AIDE_CLANG_TIDY_CACHE_DIR}/${_version_hash}
     CTCACHE_HASH_INCLUDED_FILES=1
+    CTCACHE_STRIP=${_source_dir_regex}
+    CTCACHE_STRIP_SRC=1
     ${Python3_EXECUTABLE}
     ${_script}
     PARENT_SCOPE
