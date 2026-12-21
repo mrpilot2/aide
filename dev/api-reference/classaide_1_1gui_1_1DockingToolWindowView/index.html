@@ -2005,10 +2005,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-sethideactivetoolwindowaction" class="md-nav__link">
+  <a href="#function-setcommandactions" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function setHideActiveToolWindowAction
+        function setCommandActions
       
     </span>
   </a>
@@ -2064,17 +2064,6 @@
     <span class="md-ellipsis">
       
         function toggleMaximized
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-setstretchaction" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function setStretchAction
       
     </span>
   </a>
@@ -2241,7 +2230,7 @@
 </tr>
 <tr>
 <td>virtual void</td>
-<td><strong><a href="./#function-sethideactivetoolwindowaction">setHideActiveToolWindowAction</a></strong>(QAction * action) override<br>The Window menu's Hide Active Tool Window action: every title bar's hide button names its current shortcut in its tooltip.</td>
+<td><strong><a href="./#function-setcommandactions">setCommandActions</a></strong>(const <a href="../structaide_1_1core_1_1ToolWindowCommandActions/">core::ToolWindowCommandActions</a> &amp; actions) override<br>The Window menu's commands whose shortcuts the view shows from now on. It doesn't take ownership.</td>
 </tr>
 <tr>
 <td>virtual std::optional&lt; int &gt;</td>
@@ -2262,10 +2251,6 @@
 <tr>
 <td>virtual void</td>
 <td><strong><a href="./#function-togglemaximized">toggleMaximized</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) override<br>Gives a shown Tool Window most of the main window, or, if it has it, its previous size back.</td>
-</tr>
-<tr>
-<td>virtual void</td>
-<td><strong><a href="./#function-setstretchaction">setStretchAction</a></strong>(<a href="../namespaceaide_1_1core/#enum-toolwindowstretch">core::ToolWindowStretch</a> direction, QAction * action) override<br>The Window menu's Resize command for <code>direction:</code> the options menu's Resize entries show its current shortcut.</td>
 </tr>
 </tbody>
 </table>
@@ -2463,14 +2448,13 @@
 </code></pre></div>
 <p>Offers Help in the Tool Window's options menu. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-enablehelp">aide::core::ToolWindowView::enableHelp</a></p>
-<h3 id="function-sethideactivetoolwindowaction">function setHideActiveToolWindowAction<a class="headerlink" href="#function-sethideactivetoolwindowaction" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setHideActiveToolWindowAction</span><span class="p">(</span>
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="n">QAction</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">action</span>
+<h3 id="function-setcommandactions">function setCommandActions<a class="headerlink" href="#function-setcommandactions" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setCommandActions</span><span class="p">(</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowCommandActions</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">actions</span>
 <a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
-<p>The Window menu's Hide Active Tool Window action: every title bar's hide button names its current shortcut in its tooltip. </p>
-<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-sethideactivetoolwindowaction">aide::core::ToolWindowView::setHideActiveToolWindowAction</a></p>
-<p><code>action</code> may be null. The view doesn't take ownership. </p>
+<p>The Window menu's commands whose shortcuts the view shows from now on. It doesn't take ownership. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-setcommandactions">aide::core::ToolWindowView::setCommandActions</a></p>
 <h3 id="function-toolwindowsize">function toolWindowSize<a class="headerlink" href="#function-toolwindowsize" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">toolWindowSize</span><span class="p">(</span>
 <a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
@@ -2510,24 +2494,15 @@
 <p>Gives a shown Tool Window most of the main window, or, if it has it, its previous size back. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-togglemaximized">aide::core::ToolWindowView::toggleMaximized</a></p>
 <p>Maximizing one Tool Window gives a maximized other one its size back. Hiding or moving the maximized Tool Window does, too, and <a href="./#function-toolwindowsize">toolWindowSize()</a> reports its previous size while it is maximized. </p>
-<h3 id="function-setstretchaction">function setStretchAction<a class="headerlink" href="#function-setstretchaction" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setStretchAction</span><span class="p">(</span>
-<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowStretch</span><span class="w"> </span><span class="n">direction</span><span class="p">,</span>
-<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="n">QAction</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">action</span>
-<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
-</code></pre></div>
-<p>The Window menu's Resize command for <code>direction:</code> the options menu's Resize entries show its current shortcut. </p>
-<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-setstretchaction">aide::core::ToolWindowView::setStretchAction</a></p>
-<p><code>action</code> may be null. The view doesn't take ownership. </p>
 <h2 id="protected-functions-documentation">Protected Functions Documentation<a class="headerlink" href="#protected-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-eventfilter">function eventFilter<a class="headerlink" href="#function-eventfilter" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">eventFilter</span><span class="p">(</span>
-<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">watched</span><span class="p">,</span>
-<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="w">    </span><span class="n">QEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
-<a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">eventFilter</span><span class="p">(</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="n">QObject</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">watched</span><span class="p">,</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="n">QEvent</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">event</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-20 at 18:43:48 +0000</p>
+<p>Updated on 2026-12-21 at 14:41:58 +0000</p>
 
 
 

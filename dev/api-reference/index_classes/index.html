@@ -1890,6 +1890,7 @@
 <li><strong>struct <a href="../structaide_1_1core_1_1ToolWindowAppearance/">ToolWindowAppearance</a></strong> <br>How the Tool Window Bars look and how the six places are laid out: the options of the Appearance page's Tool Windows section. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ToolWindowAppearanceSettings/">ToolWindowAppearanceSettings</a></strong> <br>Keeps the <a href="../structaide_1_1core_1_1ToolWindowAppearance/">ToolWindowAppearance</a> in the settings and in effect on the Tool Window view. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1ToolWindowArrangement/">ToolWindowArrangement</a></strong> <br>A Tool Window arrangement in its stored, versioned form. </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1ToolWindowCommandActions/">ToolWindowCommandActions</a></strong> <br>The Window menu's commands whose current shortcuts the view shows. Any of them may be null. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ToolWindowCommands/">ToolWindowCommands</a></strong> <br>The Window menu's Tool Window commands: the Active Tool Window submenu and the Tool Windows submenu. <ul>
 <li><strong>struct <a href="../structaide_1_1core_1_1ToolWindowCommands_1_1MoveToCommand/">MoveToCommand</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1ToolWindowCommands_1_1StretchCommand/">StretchCommand</a></strong> </li>
@@ -1914,7 +1915,7 @@
 </ul>
 </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1ToolWindowPlace/">ToolWindowPlace</a></strong> <br>One of the six places a Tool Window can live: an Anchor and a Split. </li>
-<li><strong>class <a href="../classaide_1_1core_1_1ToolWindowView/">ToolWindowView</a></strong> <br>How the Tool Window Manager presents Tool Windows; implemented by the docking adapter in gui/toolwindows/, the only code that talks to ADS (ADR 0003). </li>
+<li><strong>class <a href="../classaide_1_1core_1_1ToolWindowView/">ToolWindowView</a></strong> <br>How the Tool Window Manager presents Tool Windows; implemented by the docking adapter in gui/toolwindows/, the only code that talks to ADS (ADR 0003), and by an in-memory adapter for the tests. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ToolWindowViewListener/">ToolWindowViewListener</a></strong> <br>What the Tool Window view reports back to the Tool Window Manager: things the user did. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1TreeItem/">TreeItem</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1TreeModel/">TreeModel</a></strong> </li>
@@ -2014,7 +2015,7 @@
 </li>
 </ul>
 <hr />
-<p>Updated on 2026-12-20 at 18:43:48 +0000</p>
+<p>Updated on 2026-12-21 at 14:41:58 +0000</p>
 
 
 

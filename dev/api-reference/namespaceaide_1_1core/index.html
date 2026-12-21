@@ -2082,6 +2082,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#variable-tool_window_stretch_count" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable TOOL_WINDOW_STRETCH_COUNT
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2350,12 +2361,16 @@
 <td><strong><a href="../classaide_1_1core_1_1ToolWindowModel/">aide::core::ToolWindowModel</a></strong> <br>The state and rules of Tool Windows, without widgets or ADS.</td>
 </tr>
 <tr>
+<td>struct</td>
+<td><strong><a href="../structaide_1_1core_1_1ToolWindowCommandActions/">aide::core::ToolWindowCommandActions</a></strong> <br>The Window menu's commands whose current shortcuts the view shows. Any of them may be null.</td>
+</tr>
+<tr>
 <td>class</td>
 <td><strong><a href="../classaide_1_1core_1_1ToolWindowViewListener/">aide::core::ToolWindowViewListener</a></strong> <br>What the Tool Window view reports back to the Tool Window Manager: things the user did.</td>
 </tr>
 <tr>
 <td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1ToolWindowView/">aide::core::ToolWindowView</a></strong> <br>How the Tool Window Manager presents Tool Windows; implemented by the docking adapter in gui/toolwindows/, the only code that talks to ADS (ADR 0003).</td>
+<td><strong><a href="../classaide_1_1core_1_1ToolWindowView/">aide::core::ToolWindowView</a></strong> <br>How the Tool Window Manager presents Tool Windows; implemented by the docking adapter in gui/toolwindows/, the only code that talks to ADS (ADR 0003), and by an in-memory adapter for the tests.</td>
 </tr>
 <tr>
 <td>class</td>
@@ -2501,6 +2516,10 @@
 <tr>
 <td>auto *</td>
 <td><strong><a href="./#variable-notifications-display-type-key-suffix">NOTIFICATIONS_DISPLAY_TYPE_KEY_SUFFIX</a></strong></td>
+</tr>
+<tr>
+<td>std::size_t</td>
+<td><strong><a href="./#variable-tool-window-stretch-count">TOOL_WINDOW_STRETCH_COUNT</a></strong> <br>The number of <a href="./#enum-toolwindowstretch">ToolWindowStretch</a> directions.</td>
 </tr>
 </tbody>
 </table>
@@ -2675,8 +2694,12 @@
 <h3 id="variable-notifications_display_type_key_suffix">variable NOTIFICATIONS_DISPLAY_TYPE_KEY_SUFFIX<a class="headerlink" href="#variable-notifications_display_type_key_suffix" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_DISPLAY_TYPE_KEY_SUFFIX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"displayType"</span><span class="p">;</span>
 </code></pre></div>
+<h3 id="variable-tool_window_stretch_count">variable TOOL_WINDOW_STRETCH_COUNT<a class="headerlink" href="#variable-tool_window_stretch_count" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">TOOL_WINDOW_STRETCH_COUNT</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">};</span>
+</code></pre></div>
+<p>The number of <a href="./#enum-toolwindowstretch">ToolWindowStretch</a> directions. </p>
 <hr />
-<p>Updated on 2026-12-20 at 18:43:48 +0000</p>
+<p>Updated on 2026-12-21 at 14:41:58 +0000</p>
 
 
 
