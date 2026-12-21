@@ -198,6 +198,22 @@ TEST_CASE("Right Tool Windows show right of the central widget",
             ToolWindowSplit::Primary);
 }
 
+TEST_CASE("Right Tool Windows show the primary on top", "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    const PlacedToolWindows fixture;
+
+    const auto* const secondary = fixture.add(
+        "Right 2", ToolWindowAnchor::Right, ToolWindowSplit::Secondary);
+
+    REQUIRE(QTest::qWaitFor([&] {
+        return fixture.rect(fixture.right).bottom() <
+               fixture.rect(secondary).top();
+    }));
+    REQUIRE(fixture.rect(secondary).left() >
+            fixture.rect(fixture.central).right());
+}
+
 TEST_CASE("Bottom Tool Windows show below the central widget, primary left",
           "[Application]")
 {
