@@ -2301,7 +2301,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">gui</span><span class="o">::</span><span class="n">DockingToolWindowView</span><span class="p">;</span>
 </code></pre></div>
 <p>Presents Tool Windows as ADS dock widgets around the central area (ADR 0002, 0003). </p>
-<p>All Tool Windows at one place share one ADS dock area; the Tool Window Manager keeps at most one of them open. A dock area for a place is created next to the central area (Left, Right) or below everything (Bottom), or next to the dock area of the same Anchor's other Split. Dock widgets can't be dragged, floated or closed through ADS; the title bar's hide button reports to the listener instead, and a <a href="../classaide_1_1gui_1_1ToolWindowDragController/">ToolWindowDragController</a> drags them by their title bars onto the six places only.</p>
+<p>All Tool Windows at one place share one ADS dock area; the Tool Window Manager keeps at most one of them open. <a href="../classaide_1_1gui_1_1ToolWindowPlacement/">ToolWindowPlacement</a> decides where that area goes. Dock widgets can't be dragged, floated or closed through ADS; the title bar's hide button reports to the listener instead, and a <a href="../classaide_1_1gui_1_1ToolWindowDragController/">ToolWindowDragController</a> drags them by their title bars onto the six places only.</p>
 <p>A Tool Window's View Mode decides how it is placed: docked (Dock Pinned), as an ADS auto-hide overlay from its Anchor's edge (Dock Unpinned; ADS's own side bars stay hidden, the Tool Window Bars take their part), or in an ADS floating window that is parented to the dock manager and so stays above it (Float) or parentless (Window). Floating windows can't be docked by moving them, and closing one is reported as a hide.</p>
 <p>The title bar shows the client's title actions, the options button and the hide button; the options button and a right-click on the title bar open the Tool Window's <a href="../classaide_1_1gui_1_1ToolWindowOptionsMenu/">ToolWindowOptionsMenu</a>. Every Tool Window also has a button on the Tool Window Bar of its Anchor (<a href="../classaide_1_1gui_1_1ToolWindowBarButtons/">ToolWindowBarButtons</a>); clicking it reports a toggle to the listener. Sizes, Resize and Maximize are <a href="../classaide_1_1gui_1_1ToolWindowSizing/">ToolWindowSizing</a>'s. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
@@ -2502,7 +2502,7 @@
 <a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-21 at 14:41:58 +0000</p>
+<p>Updated on 2026-12-21 at 15:53:25 +0000</p>
 
 
 
