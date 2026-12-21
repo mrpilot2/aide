@@ -4,6 +4,12 @@ A C++/Qt framework library that client applications build on to get IDE-style in
 
 ## Language
 
+### Application
+
+**Close Check**:
+A question the client application or a **Plugin** has aIDE ask before the application closes, answered with "go on" or "stay open", for example because of unsaved work.
+_Avoid_: Close guard, veto, exit confirmation (aIDE's own final "Are you sure you want to exit?")
+
 ### Appearance
 
 **Theme**:
@@ -89,6 +95,10 @@ _Avoid_: Status, enabled state
 **Service**:
 An interface that the client application or a **Plugin** publishes for **Plugins** to look up and use, such as access to a CAD model.
 _Avoid_: Extension point, interaction point, plugin API
+
+**Plugin Context**:
+What a **Plugin** is given when it starts: its own **Plugin Descriptor**, log and settings, and access to everything it may contribute to or use. Whatever a **Plugin** adds through it is removed when the **Plugin** stops.
+_Avoid_: Plugin host, plugin environment, application (for what a plugin receives)
 
 **Plugin API Version**:
 The version a client application declares for what it offers to **Plugins**; a **Plugin** built for a different one is incompatible.
