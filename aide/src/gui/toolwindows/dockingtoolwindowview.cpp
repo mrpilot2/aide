@@ -1,7 +1,6 @@
 #include "dockingtoolwindowview.hpp"
 
 #include <AutoHideDockContainer.h>
-#include <AutoHideSideBar.h>
 #include <DockAreaTitleBar.h>
 #include <DockAreaWidget.h>
 #include <DockManager.h>
@@ -9,7 +8,6 @@
 #include <DockWidgetTab.h>
 #include <FloatingDockContainer.h>
 #include <algorithm>
-#include <array>
 #include <vector>
 
 #include <QAction>
@@ -27,12 +25,9 @@
 
 #include "toolwindowdragcontroller.hpp"
 #include "toolwindowoptionsmenu.hpp"
-#include "toolwindowstyle.hpp"
 
 using aide::HierarchicalId;
-using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
-using aide::ToolWindowSplit;
 using aide::ToolWindowViewMode;
 using aide::core::ToolWindowPlace;
 using aide::core::ToolWindowStretch;
@@ -44,24 +39,6 @@ using aide::gui::ToolWindowOptionsMenu;
 namespace
 {
     constexpr char16_t emDash{u'—'};
-
-    // The width or height of a Dock Unpinned Tool Window without a size.
-    constexpr int defaultUnpinnedSize{300};
-    // The smallest size a floating Tool Window opens with.
-    constexpr QSize minimumFloatingSize{400, 300};
-
-    ads::SideBarLocation sideBarOf(ToolWindowAnchor anchor)
-    {
-        switch (anchor) {
-        case ToolWindowAnchor::Left:
-            return ads::SideBarLeft;
-        case ToolWindowAnchor::Right:
-            return ads::SideBarRight;
-        case ToolWindowAnchor::Bottom:
-            return ads::SideBarBottom;
-        }
-        return ads::SideBarLeft;
-    }
 
     // Adds the shortcut-carrying actions in @p actions, and in their menus,
     // to @p collected.
@@ -107,40 +84,6 @@ namespace
         return &dockWidget;
     }
 
-    bool isSideBySide(ToolWindowAnchor anchor,
-                      const aide::core::ToolWindowAppearance& appearance)
-    {
-        switch (anchor) {
-        case ToolWindowAnchor::Left:
-            return appearance.sideBySideLeft;
-        case ToolWindowAnchor::Right:
-            return appearance.sideBySideRight;
-        case ToolWindowAnchor::Bottom:
-            break;
-        }
-        return false;
-    }
-
-    // Where a place's dock area goes relative to the area of its Anchor's
-    // other Split: Primary is above Secondary at Left and Right, and left of
-    // it at Bottom. Side by side, Primary is the one at the edge.
-    ads::DockWidgetArea sideOfSibling(
-        ToolWindowPlace place,
-        const aide::core::ToolWindowAppearance& appearance)
-    {
-        const bool primary = place.split == ToolWindowSplit::Primary;
-        if (place.anchor == ToolWindowAnchor::Bottom) {
-            return primary ? ads::LeftDockWidgetArea : ads::RightDockWidgetArea;
-        }
-        if (isSideBySide(place.anchor, appearance)) {
-            const bool towardsLeft =
-                primary == (place.anchor == ToolWindowAnchor::Left);
-            return towardsLeft ? ads::LeftDockWidgetArea
-                               : ads::RightDockWidgetArea;
-        }
-        return primary ? ads::TopDockWidgetArea : ads::BottomDockWidgetArea;
-    }
-
 } // namespace
 
 DockingToolWindowView::DockingToolWindowView(QMainWindow& mainWindow,
@@ -156,13 +99,14 @@ DockingToolWindowView::DockingToolWindowView(QMainWindow& mainWindow,
                   m_listener->onUserMovesToolWindow(id, place);
               }
           })}
+    , m_placement{mainWindow, dockManager, m_entries}
     , m_barButtons{bars, [this] {
                        return removedFromBars();
                    }}
 {
     connect(qApp, &QApplication::focusChanged, this,
             [this](QWidget* old, QWidget* now) { onFocusChanged(old, now); });
-    hideAutoHideSideBars();
+    m_placement.hideAutoHideSideBars();
 }
 
 std::vector<QAction*> DockingToolWindowView::removedFromBars() const
@@ -499,7 +443,7 @@ void DockingToolWindowView::showToolWindow(const HierarchicalId& id,
     if (isFloating(toolWindow->placedMode)) {
         showFloatingWindow(*toolWindow);
     } else if (toolWindow->placedMode == ToolWindowViewMode::DockUnpinned) {
-        hideAutoHideSideBars();
+        m_placement.hideAutoHideSideBars();
     } else if (toolWindow->size.pending.has_value()) {
         // An area shown again at its old size gets no resize event.
         applyPendingSizeLater(id.name());
@@ -604,6 +548,7 @@ void DockingToolWindowView::setAppearance(
     m_appearance = appearance;
     m_sizing.setSizePerToolWindow(appearance.sizePerToolWindow);
     m_dragController->setAppearance(appearance);
+    m_placement.setAppearance(appearance);
 
     m_barButtons.setBarsShown(appearance.showBars);
     for (const auto& [name, toolWindow] : m_entries) {
@@ -636,10 +581,7 @@ void DockingToolWindowView::placeAllAgain()
             }
             shown.push_back(&toolWindow);
         }
-        m_dockManager.removeDockWidget(dockWidget);
-        // Its dock area may be deleted; the view deletes a parentless dock
-        // widget that is never placed again.
-        dockWidget->setParent(nullptr);
+        m_placement.remove(*dockWidget);
     }
     for (auto& [name, toolWindow] : m_entries) {
         if (!toolWindow.visible &&
@@ -659,7 +601,12 @@ void DockingToolWindowView::placeAllAgain()
 
 void DockingToolWindowView::placeAndWatch(Entry& entry, ToolWindowPlace place)
 {
-    placeDockWidget(entry, place);
+    detach(entry);
+    m_placement.place(entry, place);
+    if (auto* floating = entry.dockWidget->floatingDockContainer();
+        floating != nullptr && isFloating(entry.placedMode)) {
+        floating->installEventFilter(this);
+    }
     watchTitleBar(entry);
     // The title bar's free space drags a docked Tool Window too.
     if (auto* area = entry.dockWidget->dockAreaWidget();
@@ -762,79 +709,6 @@ void DockingToolWindowView::watchTitleBar(const Entry& entry)
     }
 }
 
-void DockingToolWindowView::placeDockWidget(Entry& entry, ToolWindowPlace place)
-{
-    auto* dockWidget = entry.dockWidget.data();
-    detach(entry);
-    entry.place      = place;
-    entry.placedMode = entry.viewMode;
-    if (entry.viewMode == ToolWindowViewMode::DockUnpinned) {
-        placeUnpinned(entry, place);
-        return;
-    }
-    if (isFloating(entry.viewMode)) {
-        placeFloating(entry);
-        return;
-    }
-
-    if (auto* area = areaAt(place, entry); area != nullptr) {
-        m_dockManager.addDockWidgetTabToArea(dockWidget, area);
-        return;
-    }
-
-    const auto otherSplit = place.split == ToolWindowSplit::Primary
-                                ? ToolWindowSplit::Secondary
-                                : ToolWindowSplit::Primary;
-    if (auto* sibling =
-            areaAt(ToolWindowPlace{.anchor = place.anchor, .split = otherSplit},
-                   entry);
-        sibling != nullptr) {
-        m_dockManager.addDockWidget(sideOfSibling(place, m_appearance),
-                                    dockWidget, sibling);
-        return;
-    }
-
-    // Next to the central area, or along the whole container: the sides
-    // in the widescreen layout, so they span the full height, otherwise
-    // Bottom, so it spans the full width.
-    auto* central = m_dockManager.centralWidget() != nullptr
-                        ? m_dockManager.centralWidget()->dockAreaWidget()
-                        : nullptr;
-    const bool alongContainer =
-        (place.anchor == ToolWindowAnchor::Bottom) != m_appearance.widescreen;
-    auto* target = alongContainer ? nullptr : central;
-    switch (place.anchor) {
-    case ToolWindowAnchor::Left:
-        m_dockManager.addDockWidget(ads::LeftDockWidgetArea, dockWidget,
-                                    target);
-        break;
-    case ToolWindowAnchor::Right:
-        m_dockManager.addDockWidget(ads::RightDockWidgetArea, dockWidget,
-                                    target);
-        break;
-    case ToolWindowAnchor::Bottom:
-        m_dockManager.addDockWidget(ads::BottomDockWidgetArea, dockWidget,
-                                    target);
-        break;
-    }
-}
-
-ads::CDockAreaWidget* DockingToolWindowView::areaAt(ToolWindowPlace place,
-                                                    const Entry& except) const
-{
-    for (const auto& [name, other] : m_entries) {
-        if (&other == &except || other.place != place ||
-            other.placedMode != ToolWindowViewMode::DockPinned ||
-            other.dockWidget == nullptr) {
-            continue;
-        }
-        if (auto* area = other.dockWidget->dockAreaWidget(); area != nullptr) {
-            return area;
-        }
-    }
-    return nullptr;
-}
-
 void DockingToolWindowView::stretchToolWindow(const HierarchicalId& id,
                                               ToolWindowStretch direction)
 {
@@ -903,51 +777,8 @@ void DockingToolWindowView::detach(Entry& entry)
     const QScopedValueRollback movingFocus{m_movingFocus, true};
     // Maximizing resized the splitters around its dock area.
     m_sizing.restoreMaximized(entry.id.name());
-    // ADS lets go of an auto-hide dock widget only after docking it again.
-    if (dockWidget->isAutoHide()) { dockWidget->setAutoHide(false); }
-    m_dockManager.removeDockWidget(dockWidget);
-    // Its dock area, overlay or floating window may be deleted; the view
-    // deletes a parentless dock widget that is never placed again.
-    dockWidget->setParent(nullptr);
+    m_placement.remove(*dockWidget);
     entry.place.reset();
-}
-
-void DockingToolWindowView::placeUnpinned(Entry& entry, ToolWindowPlace place)
-{
-    auto* container = m_dockManager.addAutoHideDockWidget(
-        sideBarOf(place.anchor), entry.dockWidget);
-    if (container != nullptr) {
-        container->setSize(entry.size.pending.value_or(
-            entry.size.last.value_or(defaultUnpinnedSize)));
-    }
-    entry.size.pending.reset();
-    hideAutoHideSideBars();
-}
-
-void DockingToolWindowView::placeFloating(Entry& entry)
-{
-    auto* floating = m_dockManager.addDockWidgetFloating(entry.dockWidget);
-    if (floating == nullptr) { return; }
-    // A Window is an ordinary top-level window; a floating window parented
-    // to the dock manager stays above the main window.
-    if (entry.viewMode == ToolWindowViewMode::Window) {
-        floating->setParent(nullptr, floating->windowFlags());
-    }
-    // Closing the main window quits, whatever Tool Window floats.
-    floating->setAttribute(Qt::WA_QuitOnClose, false);
-    floating->installEventFilter(this);
-    // A Window has no parent to inherit the title bar style from.
-    if (!floating->styleSheet().contains(toolWindowTitleBarStyleSheet())) {
-        floating->setStyleSheet(floating->styleSheet() +
-                                toolWindowTitleBarStyleSheet());
-    }
-
-    const auto size =
-        entry.dockWidget->sizeHint().expandedTo(minimumFloatingSize);
-    floating->resize(size);
-    floating->move(m_mainWindow.geometry().center() -
-                   QPoint{size.width() / 2, size.height() / 2});
-    entry.size.pending.reset();
 }
 
 void DockingToolWindowView::showFloatingWindow(const Entry& entry) const
@@ -984,20 +815,6 @@ DockingToolWindowView::entryOfFloatingWindow(const QObject* window) const
         }
     }
     return nullptr;
-}
-
-void DockingToolWindowView::hideAutoHideSideBars() const
-{
-    // The Tool Window Bars show the buttons. ADS's side bars show
-    // themselves with every tab, so they never get any room.
-    for (const auto location : {ads::SideBarLeft, ads::SideBarRight,
-                                ads::SideBarBottom, ads::SideBarTop}) {
-        if (auto* bar = m_dockManager.autoHideSideBar(location);
-            bar != nullptr) {
-            bar->setMaximumSize(0, 0);
-            bar->hide();
-        }
-    }
 }
 
 std::optional<HierarchicalId> DockingToolWindowView::toolWindowOfHandle(

@@ -15,6 +15,7 @@
 #include "toolwindowbar.hpp"
 #include "toolwindowbarbuttons.hpp"
 #include "toolwindowentry.hpp"
+#include "toolwindowplacement.hpp"
 #include "toolwindows/toolwindowview.hpp"
 #include "toolwindowsizing.hpp"
 
@@ -23,7 +24,6 @@ class QMainWindow;
 
 namespace ads
 {
-    class CDockAreaWidget;
     class CDockManager;
 } // namespace ads
 
@@ -37,13 +37,11 @@ namespace aide::gui
      * area (ADR 0002, 0003).
      *
      * All Tool Windows at one place share one ADS dock area; the Tool Window
-     * Manager keeps at most one of them open. A dock area for a place is
-     * created next to the central area (Left, Right) or below everything
-     * (Bottom), or next to the dock area of the same Anchor's other Split.
-     * Dock widgets can't be dragged, floated or closed through ADS; the
-     * title bar's hide button reports to the listener instead, and a
-     * ToolWindowDragController drags them by their title bars onto the six
-     * places only.
+     * Manager keeps at most one of them open. ToolWindowPlacement decides
+     * where that area goes. Dock widgets can't be dragged, floated or closed
+     * through ADS; the title bar's hide button reports to the listener instead,
+     * and a ToolWindowDragController drags them by their title bars onto the
+     * six places only.
      *
      * A Tool Window's View Mode decides how it is placed: docked (Dock
      * Pinned), as an ADS auto-hide overlay from its Anchor's edge (Dock
@@ -114,20 +112,14 @@ namespace aide::gui
     private:
         using Entry = ToolWindowEntry;
 
-        void placeDockWidget(Entry& entry, core::ToolWindowPlace place);
         void detach(Entry& entry);
-        void placeUnpinned(Entry& entry, core::ToolWindowPlace place);
-        void placeFloating(Entry& entry);
         void showFloatingWindow(const Entry& entry) const;
-        void hideAutoHideSideBars() const;
         [[nodiscard]] QList<QAction*> shortcutActions() const;
         [[nodiscard]] const Entry* entryOfFloatingWindow(
             const QObject* window) const;
         void hideUnpinnedLeftBy(QWidget* old, QWidget* now);
         void placeAndWatch(Entry& entry, core::ToolWindowPlace place);
         void placeAllAgain();
-        [[nodiscard]] ads::CDockAreaWidget* areaAt(core::ToolWindowPlace place,
-                                                   const Entry& except) const;
         void applyPendingSizeLater(const std::string& name);
         [[nodiscard]] std::optional<HierarchicalId> toolWindowOfHandle(
             const QObject* handle) const;
@@ -153,6 +145,7 @@ namespace aide::gui
         core::ToolWindowViewListener* m_listener{nullptr};
         std::map<std::string, Entry> m_entries;
         std::unique_ptr<ToolWindowDragController> m_dragController;
+        ToolWindowPlacement m_placement;
         ToolWindowBarButtons m_barButtons;
         ToolWindowSizing m_sizing;
         core::ToolWindowAppearance m_appearance;
