@@ -105,6 +105,7 @@ if(AIDE_ENABLE_TOOL_WINDOWS)
       toolwindows/toolwindowbarbuttons.cpp
       toolwindows/toolwindowdragcontroller.cpp
       toolwindows/toolwindowoptionsmenu.cpp
+      toolwindows/toolwindowplacement.cpp
       toolwindows/toolwindowsizing.cpp
   )
   target_compile_definitions(AideGui PRIVATE AIDE_HAS_TOOL_WINDOWS)
