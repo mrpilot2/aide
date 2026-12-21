@@ -72,6 +72,10 @@ _Avoid_: Docs, help
 A separately built extension of a client application, found in one of the client's install locations, that the user can enable or disable; it contributes to aIDE's interaction points and may depend on other **Plugins**.
 _Avoid_: Extension, add-on, module
 
+**Install Location**:
+A folder the client application names, in which aIDE looks for **Plugins**, one folder per **Plugin**.
+_Avoid_: Plugin path, plugin directory, search path
+
 **Plugin Descriptor**:
 What a **Plugin** declares about itself, such as its **Plugin ID**, name, version and vendor; readable without running the **Plugin**.
 _Avoid_: Manifest, plugin metadata, plugin info
@@ -87,6 +91,10 @@ _Avoid_: Category, plugin type
 **Enabled Choice**:
 The user's saved decision whether a **Plugin** should run; kept when the **Plugin** is missing, incompatible or fails to start.
 _Avoid_: Plugin state, active flag, activation
+
+**Required Plugin**:
+A **Plugin** that the client application makes run whatever the user's **Enabled Choice** is, and that the user can't disable.
+_Avoid_: Mandatory plugin, core plugin, locked plugin
 
 **Plugin State**:
 What has become of a **Plugin** in the current session (invalid, incompatible, not running, running or failed); it can differ from the **Enabled Choice**, for example until a restart.
