@@ -112,6 +112,14 @@ _Avoid_: Subscription, hook
 The version a client application declares for what it offers to **Plugins**; a **Plugin** built for a different one is incompatible.
 _Avoid_: Application version, plugin version, Service version
 
+**Plugin Dependency**:
+Another **Plugin**, named by its **Plugin ID** and a version range, without which a **Plugin** does not run; the dependent keeps its **Enabled Choice** and runs again once the dependency does.
+_Avoid_: Requirement, prerequisite, required plugin (that is the client's lock)
+
+**Optional Dependency**:
+A **Plugin Dependency** that a **Plugin** uses when it runs and does without otherwise.
+_Avoid_: Soft dependency, weak dependency
+
 ### Tool Windows
 
 **Tool Window**:
