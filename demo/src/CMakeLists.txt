@@ -37,6 +37,7 @@ add_library(
   desktopurllauncher.cpp
   notificationdemodialog.cpp
   notificationlauncherdialog.cpp
+  prototype_pluginspage.cpp
   reportbugpreviewlauncher.cpp
 )
 

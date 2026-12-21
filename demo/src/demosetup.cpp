@@ -41,6 +41,7 @@
 #include "demosettingspage.hpp"
 #include "desktopurllauncher.hpp"
 #include "notificationlauncherdialog.hpp"
+#include "prototype_pluginspage.hpp" // PROTOTYPE #300
 #include "reportbugpreviewlauncher.hpp"
 
 using aide::constants::CONSTANTS;
@@ -333,6 +334,9 @@ namespace demo
             aide::HierarchicalId("Demo Page 1")("Demo Subpage 1")(
                 "Demo Subpage 1.2"),
             aide::AideSettingsProvider::unversionableSettings()));
+        // PROTOTYPE #300, throw away: Plugins settings page variants.
+        app.settingsPageRegistry().addPage(
+            demo::prototype::makePluginsPagePrototype());
     }
 
     QAction* extendFileMenu(const aide::Application& app)
