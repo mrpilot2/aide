@@ -95,9 +95,7 @@ DockingToolWindowView::DockingToolWindowView(QMainWindow& mainWindow,
           dockManager,
           [this](const QObject* handle) { return toolWindowOfHandle(handle); },
           [this](const HierarchicalId& id, ToolWindowPlace place) {
-              if (m_listener != nullptr) {
-                  m_listener->onUserMovesToolWindow(id, place);
-              }
+              report(&Listener::onUserMovesToolWindow, id, place);
           })}
     , m_placement{mainWindow, dockManager, m_entries}
     , m_barButtons{bars, [this] {
@@ -154,9 +152,8 @@ void DockingToolWindowView::addToolWindow(
 
     auto* hideAction = new QAction(QString{emDash}, dockWidget);
     hideAction->setObjectName(hideActionName(id));
-    connect(hideAction, &QAction::triggered, this, [this, id = id] {
-        if (m_listener != nullptr) { m_listener->onUserHidesToolWindow(id); }
-    });
+    connect(hideAction, &QAction::triggered, this,
+            [this, id = id] { report(&Listener::onUserHidesToolWindow, id); });
     // A right-click on the title opens the options menu.
     dockWidget->tabWidget()->installEventFilter(this);
     dockWidget->tabWidget()->setObjectName(titleBarName(id));
@@ -200,9 +197,7 @@ ToolWindowBarButton* DockingToolWindowView::createBarButton(
                 const auto found = m_entries.find(name);
                 if (found == m_entries.end()) { return; }
                 const auto id = found->second.id;
-                if (m_listener != nullptr) {
-                    m_listener->onUserTogglesToolWindow(id);
-                }
+                report(&Listener::onUserTogglesToolWindow, id);
                 // The listener may have refused, or unregistered the window.
                 if (auto* toolWindow = entry(id); toolWindow != nullptr) {
                     setVisibleState(*toolWindow, toolWindow->visible);
@@ -303,33 +298,23 @@ void DockingToolWindowView::createOptionsMenu(Entry& entry)
                 },
             .changeViewMode =
                 [this, id = id](ToolWindowViewMode mode) {
-                    if (m_listener != nullptr) {
-                        m_listener->onUserChangesViewMode(id, mode);
-                    }
+                    report(&Listener::onUserChangesViewMode, id, mode);
                 },
             .moveTo =
                 [this, id = id](ToolWindowPlace place) {
-                    if (m_listener != nullptr) {
-                        m_listener->onUserMovesToolWindow(id, place);
-                    }
+                    report(&Listener::onUserMovesToolWindow, id, place);
                 },
             .stretch =
                 [this, id = id](ToolWindowStretch direction) {
-                    if (m_listener != nullptr) {
-                        m_listener->onUserStretchesToolWindow(id, direction);
-                    }
+                    report(&Listener::onUserStretchesToolWindow, id, direction);
                 },
             .removeFromBar =
                 [this, id = id] {
-                    if (m_listener != nullptr) {
-                        m_listener->onUserRemovesFromBar(id);
-                    }
+                    report(&Listener::onUserRemovesFromBar, id);
                 },
             .help =
                 [this, id = id] {
-                    if (m_listener != nullptr) {
-                        m_listener->onUserWantsHelp(id);
-                    }
+                    report(&Listener::onUserWantsHelp, id);
                 }});
 }
 
@@ -634,9 +619,7 @@ bool DockingToolWindowView::handleFloatingWindowEvent(QObject* watched,
     if (event->type() == QEvent::Close) {
         // Closing the window hides the Tool Window.
         event->ignore();
-        if (m_listener != nullptr) {
-            m_listener->onUserHidesToolWindow(floating->id);
-        }
+        report(&Listener::onUserHidesToolWindow, floating->id);
         return true;
     }
     // ADS docks a floating window the user moves over the dock manager;
@@ -669,9 +652,7 @@ void DockingToolWindowView::onDockWidgetResized(const QObject* watched)
                 size.has_value()) {
                 toolWindow.size.last = size;
             }
-            if (m_listener != nullptr) {
-                m_listener->onToolWindowResized(toolWindow.id);
-            }
+            report(&Listener::onToolWindowResized, toolWindow.id);
         }
         if (toolWindow.size.pending.has_value() &&
             toolWindow.place.has_value()) {
@@ -763,7 +744,7 @@ void DockingToolWindowView::hideUnpinnedLeftBy(QWidget* old, QWidget* now)
     }
     // Hiding changes the entries, so not while iterating them.
     for (const auto& id : left) {
-        if (m_listener != nullptr) { m_listener->onUserHidesToolWindow(id); }
+        report(&Listener::onUserHidesToolWindow, id);
     }
 }
 

@@ -110,7 +110,15 @@ namespace aide::gui
         bool eventFilter(QObject* watched, QEvent* event) override;
 
     private:
-        using Entry = ToolWindowEntry;
+        using Entry    = ToolWindowEntry;
+        using Listener = core::ToolWindowViewListener;
+
+        // Calls @p event of the listener, if there is one.
+        template <typename Event, typename... Args>
+        void report(Event event, const Args&... args) const
+        {
+            if (m_listener != nullptr) { (m_listener->*event)(args...); }
+        }
 
         void detach(Entry& entry);
         void showFloatingWindow(const Entry& entry) const;
