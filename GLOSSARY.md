@@ -4,6 +4,12 @@ A C++/Qt framework library that client applications build on to get IDE-style in
 
 ## Language
 
+### Application
+
+**Close Check**:
+A question the client application or a **Plugin** has aIDE ask before the application closes, answered with "go on" or "stay open", for example because of unsaved work.
+_Avoid_: Close guard, veto, exit confirmation (aIDE's own final "Are you sure you want to exit?")
+
 ### Appearance
 
 **Theme**:
@@ -37,7 +43,7 @@ The identifier a subsystem declares for its Help Topic; a relative path that, un
 _Avoid_: Help slug, help path, help key
 
 **Help Base URL**:
-The root URL of a client application's web help, registered by the client; a Help Topic resolves to this base plus its Help Topic ID.
+The root URL of the web help of a client application or of a **Plugin**; a Help Topic resolves to its owner's base plus its Help Topic ID.
 _Avoid_: Help root, docs URL
 
 **Help Page**:
@@ -57,8 +63,82 @@ Help content written for the users of a client application, distinct from the De
 _Avoid_: User docs, manual
 
 **Developer Guide**:
-Documentation for developers building client applications on aIDE.
+Documentation for developers building client applications on aIDE, and for authors of **Plugins** for those applications.
 _Avoid_: Docs, help
+
+### Plugins
+
+**Plugin**:
+A separately built extension of a client application, found in one of the client's install locations, that the user can enable or disable; it contributes to aIDE's interaction points and may depend on other **Plugins**.
+_Avoid_: Extension, add-on, module
+
+**Install Location**:
+A folder the client application names, in which aIDE looks for **Plugins**, one folder per **Plugin**.
+_Avoid_: Plugin path, plugin directory, search path
+
+**Plugin Descriptor**:
+What a **Plugin** declares about itself, such as its **Plugin ID**, name, version and vendor; readable without running the **Plugin**.
+_Avoid_: Manifest, plugin metadata, plugin info
+
+**Plugin ID**:
+The dot-separated identifier of a **Plugin** (e.g. `com.acme.cadtools`), unique and never changed once published, so stored choices and other **Plugins** can refer to it.
+_Avoid_: Plugin name, plugin key
+
+**Plugin Group**:
+The heading under which related **Plugins** are listed together (e.g. Build Tools), named by the **Plugin** itself.
+_Avoid_: Category, plugin type
+
+**Enabled Choice**:
+The user's saved decision whether a **Plugin** should run; kept when the **Plugin** is missing, incompatible or fails to start.
+_Avoid_: Plugin state, active flag, activation
+
+**Required Plugin**:
+A **Plugin** that the client application makes run whatever the user's **Enabled Choice** is, and that the user can't disable.
+_Avoid_: Mandatory plugin, core plugin, locked plugin
+
+**Plugin State**:
+What has become of a **Plugin** in the current session (invalid, incompatible, not running, running or failed); it can differ from the **Enabled Choice**, for example until a restart.
+_Avoid_: Status, enabled state
+
+**Service**:
+An interface that the client application or a **Plugin** publishes for **Plugins** to look up and use, such as access to a CAD model.
+_Avoid_: Extension point, interaction point, plugin API
+
+**Plugin Context**:
+What a **Plugin** is given when it starts: its own **Plugin Descriptor**, log and settings, and access to everything it may contribute to or use. Whatever a **Plugin** adds through it is removed when the **Plugin** stops.
+_Avoid_: Plugin host, plugin environment, application (for what a plugin receives)
+
+**Plugin SDK**:
+What a client application ships to **Plugin** authors: the headers of its **Services**, its application ID and its **Plugin API Version**, tied to the matching aIDE and Qt.
+_Avoid_: Plugin API (for the package), devkit, headers package
+
+**Plugin Test Host**:
+A minimal application that **Plugin** authors and client applications use in automated tests to start real **Plugins** against test stand-ins for the client's **Services**, and then check their **Plugin States** and contributions.
+_Avoid_: Fake plugin context, test application, plugin harness
+
+**Registration**:
+Something a **Plugin** has added to a **Service**, such as a file importer, that is undone when the **Plugin** lets go of it, at the latest when the **Plugin** stops.
+_Avoid_: Subscription, hook
+
+**Plugin API Version**:
+The version a client application declares for what it offers to **Plugins**; a **Plugin** built for a different one is incompatible.
+_Avoid_: Application version, plugin version, Service version
+
+**Plugin Dependency**:
+Another **Plugin**, named by its **Plugin ID** and a version range, without which a **Plugin** does not run; the dependent keeps its **Enabled Choice** and runs again once the dependency does.
+_Avoid_: Requirement, prerequisite, required plugin (that is the client's lock)
+
+**Optional Dependency**:
+A **Plugin Dependency** that a **Plugin** uses when it runs and does without otherwise.
+_Avoid_: Soft dependency, weak dependency
+
+**Crash Suspect**:
+A **Plugin** whose code aIDE was running when the application last closed unexpectedly; at the next start the user decides whether to disable it, skip it once or keep it.
+_Avoid_: Faulty plugin, crashed plugin
+
+**Start Without Plugins**:
+A session in which aIDE starts no **Plugin**, **Required Plugins** included, and changes no **Enabled Choice**.
+_Avoid_: Safe mode
 
 ### Tool Windows
 
