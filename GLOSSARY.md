@@ -66,9 +66,25 @@ _Avoid_: Docs, help
 A separately built extension of a client application, found in one of the client's install locations, that the user can enable or disable; it contributes to aIDE's interaction points and may depend on other **Plugins**.
 _Avoid_: Extension, add-on, module
 
+**Plugin Descriptor**:
+What a **Plugin** declares about itself, such as its **Plugin ID**, name, version and vendor; readable without running the **Plugin**.
+_Avoid_: Manifest, plugin metadata, plugin info
+
+**Plugin ID**:
+The dot-separated identifier of a **Plugin** (e.g. `com.acme.cadtools`), unique and never changed once published, so stored choices and other **Plugins** can refer to it.
+_Avoid_: Plugin name, plugin key
+
+**Plugin Group**:
+The heading under which related **Plugins** are listed together (e.g. Build Tools), named by the **Plugin** itself.
+_Avoid_: Category, plugin type
+
 **Service**:
 An interface that the client application or a **Plugin** publishes for **Plugins** to look up and use, such as access to a CAD model.
 _Avoid_: Extension point, interaction point, plugin API
+
+**Plugin API Version**:
+The version a client application declares for what it offers to **Plugins**; a **Plugin** built for a different one is incompatible.
+_Avoid_: Application version, plugin version, Service version
 
 ### Tool Windows
 
