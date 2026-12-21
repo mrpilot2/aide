@@ -13,7 +13,9 @@
 #include <QLineEdit>
 #include <QMenu>
 #include <QMenuBar>
+#include <QPoint>
 #include <QPointer>
+#include <QSize>
 #include <QStringList>
 #include <QTest>
 #include <QTimer>
@@ -29,7 +31,9 @@
 #include "toolwindowtestfixture.hpp"
 
 using aide::HierarchicalId;
+using aide::ToolWindowAnchor;
 using aide::ToolWindowDescriptor;
+using aide::ToolWindowSplit;
 using aide::constants::CONSTANTS;
 using ViewMode = aide::ToolWindowViewMode;
 
@@ -355,6 +359,48 @@ TEST_CASE("A Dock Unpinned Tool Window slides over the central area",
     REQUIRE(fixture.project->window() == &window);
     REQUIRE(leftIn(window, *fixture.project) <
             leftIn(window, *fixture.central) + fixture.central->width());
+}
+
+TEST_CASE("A Dock Unpinned Tool Window slides in from its Anchor's edge",
+          "[Application]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+    constexpr QSize windowSize{1200, 900};
+    const auto anchor =
+        GENERATE(ToolWindowAnchor::Left, ToolWindowAnchor::Right,
+                 ToolWindowAnchor::Bottom);
+    const ViewModeApplication fixture;
+    fixture.mainWindow().resize(windowSize);
+    fixture.showMainWindow();
+    auto* const project = new QLineEdit("project content");
+    fixture.manager().registerToolWindow(
+        ToolWindowDescriptor{PROJECT, "Project"}.setDefaultPlace(
+            anchor, ToolWindowSplit::Primary),
+        project);
+    fixture.manager().setViewMode(PROJECT, ViewMode::DockUnpinned);
+
+    fixture.manager().show(PROJECT);
+
+    // Its middle is off the central area's middle, towards the edge only.
+    const auto offset = [&] {
+        const auto middleOf = [&](const QWidget& widget) {
+            return widget.mapTo(&fixture.mainWindow(), widget.rect().center());
+        };
+        return middleOf(*project) - middleOf(*fixture.central);
+    };
+    constexpr int clearly{100};
+    REQUIRE(project->isVisible());
+    REQUIRE(QTest::qWaitFor([&] {
+        switch (anchor) {
+        case ToolWindowAnchor::Left:
+            return offset().x() < -clearly;
+        case ToolWindowAnchor::Right:
+            return offset().x() > clearly;
+        case ToolWindowAnchor::Bottom:
+            return offset().y() > clearly;
+        }
+        return false;
+    }));
 }
 
 TEST_CASE("Float shows the Tool Window in a window kept above the main window",
