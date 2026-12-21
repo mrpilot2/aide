@@ -60,6 +60,16 @@ _Avoid_: User docs, manual
 Documentation for developers building client applications on aIDE.
 _Avoid_: Docs, help
 
+### Plugins
+
+**Plugin**:
+A separately built extension of a client application, found in one of the client's install locations, that the user can enable or disable; it contributes to aIDE's interaction points and may depend on other **Plugins**.
+_Avoid_: Extension, add-on, module
+
+**Service**:
+An interface that the client application or a **Plugin** publishes for **Plugins** to look up and use, such as access to a CAD model.
+_Avoid_: Extension point, interaction point, plugin API
+
 ### Tool Windows
 
 **Tool Window**:
