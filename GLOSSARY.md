@@ -78,6 +78,14 @@ _Avoid_: Plugin name, plugin key
 The heading under which related **Plugins** are listed together (e.g. Build Tools), named by the **Plugin** itself.
 _Avoid_: Category, plugin type
 
+**Enabled Choice**:
+The user's saved decision whether a **Plugin** should run; kept when the **Plugin** is missing, incompatible or fails to start.
+_Avoid_: Plugin state, active flag, activation
+
+**Plugin State**:
+What has become of a **Plugin** in the current session (invalid, incompatible, not running, running or failed); it can differ from the **Enabled Choice**, for example until a restart.
+_Avoid_: Status, enabled state
+
 **Service**:
 An interface that the client application or a **Plugin** publishes for **Plugins** to look up and use, such as access to a CAD model.
 _Avoid_: Extension point, interaction point, plugin API
