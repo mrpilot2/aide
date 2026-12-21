@@ -100,6 +100,14 @@ _Avoid_: Extension point, interaction point, plugin API
 What a **Plugin** is given when it starts: its own **Plugin Descriptor**, log and settings, and access to everything it may contribute to or use. Whatever a **Plugin** adds through it is removed when the **Plugin** stops.
 _Avoid_: Plugin host, plugin environment, application (for what a plugin receives)
 
+**Plugin SDK**:
+What a client application ships to **Plugin** authors: the headers of its **Services**, its application ID and its **Plugin API Version**, tied to the matching aIDE and Qt.
+_Avoid_: Plugin API (for the package), devkit, headers package
+
+**Registration**:
+Something a **Plugin** has added to a **Service**, such as a file importer, that is undone when the **Plugin** lets go of it, at the latest when the **Plugin** stops.
+_Avoid_: Subscription, hook
+
 **Plugin API Version**:
 The version a client application declares for what it offers to **Plugins**; a **Plugin** built for a different one is incompatible.
 _Avoid_: Application version, plugin version, Service version
