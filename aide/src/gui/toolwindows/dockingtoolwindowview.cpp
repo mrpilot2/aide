@@ -274,28 +274,30 @@ void DockingToolWindowView::updateHideToolTip(const Entry& entry) const
             : tr("Hide (%1)").arg(shortcut.toString(QKeySequence::NativeText)));
 }
 
+ToolWindowOptionsMenu::State DockingToolWindowView::optionsMenuState(
+    const std::string& name) const
+{
+    ToolWindowOptionsMenu::State state;
+    if (const auto it = m_entries.find(name); it != m_entries.end()) {
+        state.viewMode = it->second.viewMode;
+        state.place    = it->second.place;
+    }
+    for (std::size_t i = 0; i < m_stretchActions.size(); ++i) {
+        if (const auto& command = m_stretchActions.at(i); command != nullptr) {
+            state.stretchShortcuts.at(i) = command->shortcut();
+        }
+    }
+    return state;
+}
+
 void DockingToolWindowView::createOptionsMenu(Entry& entry)
 {
     const auto id = entry.id;
     entry.options = std::make_unique<ToolWindowOptionsMenu>(
         id, *entry.dockWidget,
         ToolWindowOptionsMenu::Handlers{
-            .state =
-                [this, name = id.name()] {
-                    ToolWindowOptionsMenu::State state;
-                    if (const auto it = m_entries.find(name);
-                        it != m_entries.end()) {
-                        state.viewMode = it->second.viewMode;
-                        state.place    = it->second.place;
-                    }
-                    for (std::size_t i = 0; i < m_stretchActions.size(); ++i) {
-                        if (const auto& command = m_stretchActions.at(i);
-                            command != nullptr) {
-                            state.stretchShortcuts.at(i) = command->shortcut();
-                        }
-                    }
-                    return state;
-                },
+            .state = [this,
+                      name = id.name()] { return optionsMenuState(name); },
             .changeViewMode =
                 [this, id = id](ToolWindowViewMode mode) {
                     report(&Listener::onUserChangesViewMode, id, mode);

@@ -15,6 +15,7 @@
 #include "toolwindowbar.hpp"
 #include "toolwindowbarbuttons.hpp"
 #include "toolwindowentry.hpp"
+#include "toolwindowoptionsmenu.hpp"
 #include "toolwindowplacement.hpp"
 #include "toolwindows/toolwindowview.hpp"
 #include "toolwindowsizing.hpp"
@@ -30,7 +31,6 @@ namespace ads
 namespace aide::gui
 {
     class ToolWindowDragController;
-    class ToolWindowOptionsMenu;
 
     /**
      * @brief Presents Tool Windows as ADS dock widgets around the central
@@ -134,6 +134,8 @@ namespace aide::gui
         void onFocusChanged(QWidget* old, QWidget* now);
         void updateHideToolTip(const Entry& entry) const;
         void createOptionsMenu(Entry& entry);
+        [[nodiscard]] ToolWindowOptionsMenu::State optionsMenuState(
+            const std::string& name) const;
         static void updateTitleBarActions(const Entry& entry);
         [[nodiscard]] const Entry* entryForContextMenu(QObject* watched) const;
         bool handleFloatingWindowEvent(QObject* watched, QEvent* event);
