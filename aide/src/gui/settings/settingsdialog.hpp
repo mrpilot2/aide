@@ -4,6 +4,8 @@
 #include <memory>
 
 #include <QDialog>
+#include <QList>
+#include <QStringList>
 
 #include "settings/settingsdialoginterface.hpp"
 #include "settingsdialogcontroller.hpp"
@@ -74,6 +76,20 @@ namespace aide::gui
         void installChangeDetector(QObject* widget) const;
 
         void unInstallChangeDetector(QObject* widget) const;
+
+        // A model reset collapses the tree; these keep the expanded groups,
+        // identified by their display path.
+        void rememberExpandedGroups();
+
+        void restoreExpandedGroups();
+
+        void collectExpandedGroups(const QModelIndex& parent,
+                                   const QStringList& parentPath);
+
+        void expandRememberedGroups(const QModelIndex& parent,
+                                    const QStringList& parentPath);
+
+        QList<QStringList> m_expandedGroups;
 
         std::unique_ptr<Ui::SettingsDialog> ui;
 

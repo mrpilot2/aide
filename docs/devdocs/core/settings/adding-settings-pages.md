@@ -161,7 +161,7 @@ Pages can be added at any time. If the Settings dialog is open, the new page app
 app.settingsPageRegistry().removePage(aide::HierarchicalId("My App")("Preferences"));
 ```
 
-If the Settings dialog is open, the page leaves its tree at once. If that page was selected, the dialog selects the page that followed it in the tree, or else the page before it. Unapplied changes on a removed page are dropped. If a page's `apply()` removes pages while the user presses Apply or OK, the pages that were registered when Apply started are still applied.
+If the Settings dialog is open, the page leaves its tree at once. If that page was selected, the dialog selects the page that followed it in the tree, or else the page before it. Unapplied changes on a removed page are dropped. If a page's `apply()` removes other pages while the user presses Apply or OK, those pages are skipped. Expanded groups in the page tree stay expanded.
 
 The registry emits `pageAdded` and `pageRemoved` for each change.
 

@@ -157,6 +157,51 @@ void SettingsDialog::setTreeModel(
     connect(ui->treeView->selectionModel(),
             &QItemSelectionModel::selectionChanged, settingsController.get(),
             &SettingsDialogController::onUserChangedSelectedPage);
+
+    connect(model.get(), &QAbstractItemModel::modelAboutToBeReset, this,
+            &SettingsDialog::rememberExpandedGroups);
+    connect(model.get(), &QAbstractItemModel::modelReset, this,
+            &SettingsDialog::restoreExpandedGroups);
+}
+
+void SettingsDialog::rememberExpandedGroups()
+{
+    m_expandedGroups.clear();
+    collectExpandedGroups(QModelIndex(), {});
+}
+
+void SettingsDialog::restoreExpandedGroups()
+{
+    expandRememberedGroups(QModelIndex(), {});
+    m_expandedGroups.clear();
+}
+
+void SettingsDialog::collectExpandedGroups(const QModelIndex& parent,
+                                           const QStringList& parentPath)
+{
+    const auto* model = ui->treeView->model();
+    for (int row = 0; row < model->rowCount(parent); ++row) {
+        const auto index = model->index(row, 0, parent);
+        if (!ui->treeView->isExpanded(index)) { continue; }
+
+        const auto path = parentPath + QStringList{index.data().toString()};
+        m_expandedGroups.append(path);
+        collectExpandedGroups(index, path);
+    }
+}
+
+void SettingsDialog::expandRememberedGroups(const QModelIndex& parent,
+                                            const QStringList& parentPath)
+{
+    const auto* model = ui->treeView->model();
+    for (int row = 0; row < model->rowCount(parent); ++row) {
+        const auto index = model->index(row, 0, parent);
+        const auto path  = parentPath + QStringList{index.data().toString()};
+        if (!m_expandedGroups.contains(path)) { continue; }
+
+        ui->treeView->expand(index);
+        expandRememberedGroups(index, path);
+    }
 }
 
 void SettingsDialog::setSelectedPageDisplayName(const std::string& displayName)
