@@ -5,6 +5,7 @@
 
 #include <QObject>
 
+#include <aide/aidegui_export.h>
 #include <aide/notification.hpp>
 #include <aide/notificationballoonplacement.hpp>
 #include <aide/notificationid.hpp>
@@ -41,7 +42,7 @@ namespace aide::gui
      * aIDE's GUI layer and talks to the core manager purely through
      * NotificationManagerInterface.
      */
-    class NotificationBalloonHost : public QObject
+    class AIDEGUI_EXPORT NotificationBalloonHost : public QObject
     {
         Q_OBJECT
     public:

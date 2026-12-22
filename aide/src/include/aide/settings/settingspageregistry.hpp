@@ -3,13 +3,14 @@
 
 #include <vector>
 
+#include <aide/aidecore_export.h>
 #include <aide/settings/settingspage.hpp>
 
 namespace aide::core
 {
     using SettingsPageList = std::vector<SettingsPagePtr>;
 
-    class SettingsPageRegistry
+    class AIDECORE_EXPORT SettingsPageRegistry
     {
     public:
         SettingsPageRegistry()                                       = default;

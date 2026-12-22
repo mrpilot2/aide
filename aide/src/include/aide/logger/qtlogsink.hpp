@@ -9,6 +9,7 @@
 #include <QObject>
 #include <QString>
 
+#include <aide/aidecore_export.h>
 #include <aide/loggerinterface.hpp>
 
 namespace spdlog::sinks
@@ -42,7 +43,7 @@ namespace aide
      * recordLogged() signal, which is always emitted on the thread this
      * object lives in (normally the GUI thread), whichever thread logged.
      */
-    class QtLogSink : public QObject
+    class AIDECORE_EXPORT QtLogSink : public QObject
     {
         Q_OBJECT
 

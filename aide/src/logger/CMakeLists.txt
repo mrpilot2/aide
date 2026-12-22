@@ -1,6 +1,12 @@
 add_library(AideLogger)
 add_library(Aide::AideLogger ALIAS AideLogger)
 
+aide_generate_export_header(
+  AideLogger
+  BASE_NAME AideLogger
+  HEADER aide/logger/aidelogger_export.h
+)
+
 target_sources(AideLogger PRIVATE logger.cpp loggermacros.cpp)
 
 target_sources(
@@ -10,7 +16,6 @@ target_sources(
       BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/../include
       FILES
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/loggerinterface.hpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/loggerfactory.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/log_helper_macros.hpp
 )
 
