@@ -177,6 +177,32 @@ TEST_CASE("AppearancePage follows removed themes", "[AppearancePage]")
         REQUIRE(page.isModified());
     }
 
+    SECTION("saves an unapplied choice of the fallback theme")
+    {
+        combo->setCurrentText("System");
+
+        manager.removeTheme("Demo Blue");
+
+        REQUIRE(page.isModified());
+        page.apply();
+        REQUIRE_FALSE(page.isModified());
+        manager.registerTheme(demoBlue);
+        REQUIRE(manager.activeThemeName() == "System");
+    }
+
+    SECTION("does not count a font change as choosing the fallback theme")
+    {
+        manager.removeTheme("Demo Blue");
+        spinBox->setValue(OTHER_FONT_SIZE);
+
+        page.apply();
+        REQUIRE(manager.activeFont().pointSize() == OTHER_FONT_SIZE);
+
+        manager.registerTheme(demoBlue);
+        REQUIRE(manager.activeThemeName() == "Demo Blue");
+        REQUIRE(manager.activeFont().pointSize() == OTHER_FONT_SIZE);
+    }
+
     SECTION("shows the theme again when it is back")
     {
         manager.removeTheme("Demo Blue");
