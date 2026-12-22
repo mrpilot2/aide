@@ -5,6 +5,7 @@
 
 #include <QStringList>
 
+#include <aide/aidecore_export.h>
 #include <aide/helptopicid.hpp>
 #include <aide/hierarchicalid.hpp>
 
@@ -13,7 +14,7 @@ class QWidget;
 
 namespace aide::core
 {
-    class SettingsPage
+    class AIDECORE_EXPORT SettingsPage
     {
     public:
         explicit SettingsPage(HierarchicalId group);

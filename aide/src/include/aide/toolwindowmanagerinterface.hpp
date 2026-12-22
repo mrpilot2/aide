@@ -9,6 +9,7 @@
 #include <QString>
 #include <QStringList>
 
+#include <aide/aidecore_export.h>
 #include <aide/hierarchicalid.hpp>
 #include <aide/menucontainerinterface.hpp>
 #include <aide/toolwindowdescriptor.hpp>
@@ -39,7 +40,7 @@ namespace aide
      * Every function taking a Tool Window ID ignores IDs that are not
      * registered (queries then return false or an empty optional).
      */
-    class ToolWindowManagerInterface : public QObject
+    class AIDECORE_EXPORT ToolWindowManagerInterface : public QObject
     {
         Q_OBJECT
     public:

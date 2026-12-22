@@ -10,6 +10,8 @@
 #include <QString>
 #include <QStringList>
 
+#include <aide/gui/widgets/aidewidgets_export.h>
+
 static constexpr const auto ROUNDED_RECT_RADIUS = 5;
 class QPaintEvent;
 class QAction;
@@ -18,7 +20,7 @@ class QStringListModel;
 
 namespace aide::widgets
 {
-    class SearchLineEdit : public QLineEdit
+    class AIDEWIDGETS_EXPORT SearchLineEdit : public QLineEdit
     {
         Q_OBJECT
     public:

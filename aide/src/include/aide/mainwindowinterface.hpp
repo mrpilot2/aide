@@ -5,6 +5,7 @@
 
 #include <QMainWindow>
 
+#include <aide/aidecore_export.h>
 #include <aide/notificationtype.hpp>
 
 class QString;
@@ -18,7 +19,7 @@ namespace aide::widgets
 
 namespace aide::core
 {
-    class MainWindowInterface : public QMainWindow
+    class AIDECORE_EXPORT MainWindowInterface : public QMainWindow
     {
     public:
         explicit MainWindowInterface(QWidget* parent = nullptr);

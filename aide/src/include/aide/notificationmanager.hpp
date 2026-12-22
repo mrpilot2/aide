@@ -5,6 +5,7 @@
 
 #include <QObject>
 
+#include <aide/aidecore_export.h>
 #include <aide/hierarchicalid.hpp>
 #include <aide/notificationmanagerinterface.hpp>
 
@@ -12,7 +13,7 @@ namespace aide
 {
     class SettingsInterface;
 
-    class NotificationManager
+    class AIDECORE_EXPORT NotificationManager
         : public QObject
         , public NotificationManagerInterface
     {

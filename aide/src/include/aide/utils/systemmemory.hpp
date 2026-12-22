@@ -5,9 +5,11 @@
 #include <cstdint>
 #include <optional>
 
+#include <aide/utils/aideutils_export.h>
+
 namespace aide::utils
 {
-    class SystemMemory
+    class AIDEUTILS_EXPORT SystemMemory
     {
     public:
         static std::optional<uint64_t> getAvailableRAMInBytes();

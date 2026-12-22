@@ -1,6 +1,12 @@
 add_library(AideUtils)
 add_library(Aide::AideUtils ALIAS AideUtils)
 
+aide_generate_export_header(
+  AideUtils
+  BASE_NAME AideUtils
+  HEADER aide/utils/aideutils_export.h
+)
+
 if(WIN32)
   target_sources(AideUtils PRIVATE systemmemory_win.cpp)
 elseif(UNIX AND NOT APPLE)

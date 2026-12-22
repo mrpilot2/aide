@@ -4,11 +4,13 @@
 
 #include <memory>
 
+#include <aide/aidecore_export.h>
+
 namespace aide
 {
     class SettingsInterface;
 
-    class AideSettingsProvider
+    class AIDECORE_EXPORT AideSettingsProvider
     {
     public:
         static void provideVersionableSettings(

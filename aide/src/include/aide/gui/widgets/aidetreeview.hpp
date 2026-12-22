@@ -5,11 +5,13 @@
 #include <QString>
 #include <QTreeView>
 
+#include <aide/gui/widgets/aidewidgets_export.h>
+
 class QPaintEvent;
 
 namespace aide::widgets
 {
-    class AideTreeView : public QTreeView
+    class AIDEWIDGETS_EXPORT AideTreeView : public QTreeView
     {
     public:
         explicit AideTreeView(QWidget* parent);

@@ -7,6 +7,7 @@
 #include <QApplication>
 
 #include <aide/actionregistryinterface.hpp>
+#include <aide/aideapplication_export.h>
 #include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/loggerinterface.hpp>
@@ -43,7 +44,7 @@ namespace aide
      * It creates and manages the main window and main settings.
      *
      */
-    class Application : public QApplication
+    class AIDEAPPLICATION_EXPORT Application : public QApplication
     {
     public:
         // NOLINTNEXTLINE
