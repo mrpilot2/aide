@@ -81,7 +81,7 @@ const aide::Application app(
              .iconSearchPaths = {}}));
 ```
 
-The same calls exist on `app.appearanceManager()` (`defineToken()`, `addStyleSheet()`, `registerTheme()`) for contributions made later, e.g. by plugins: each takes effect immediately. A Theme registered there after startup is still applied if it is the persisted choice.
+The same calls exist on `app.appearanceManager()` (`defineToken()`, `addStyleSheet()`, `registerTheme()`) for contributions made later, e.g. by plugins: each takes effect immediately. A Theme registered there after startup is still applied if it is the persisted choice. Each has a counterpart that removes the contribution again; see [Removing contributions](themes.md#removing-contributions).
 
 The active Theme's token values can be read with `color("accent")` (an invalid `QColor` for an unknown name) and `metric("radius-control")` (0 for an unknown name); `severityColor()` returns the `severity-*` tokens.
 
@@ -102,12 +102,13 @@ The connection is wired up only while **System** is active; selecting a fixed th
 
 ## Reacting to appearance changes
 
-`AppearanceManager` emits two signals:
+`AppearanceManager` emits these signals:
 
 | Signal | Emitted when |
 |---|---|
 | `colorSchemeChanged(aide::ColorScheme)` | the resolved light/dark scheme actually flips |
 | `appearanceChanged()` | any time the theme, font, or icon settings are applied |
+| `themesChanged()` | a Theme was registered or removed; `themeNames()` has the new list |
 
 `aide::ColorScheme` is a simple enum:
 
@@ -144,7 +145,7 @@ void applyAppearance(const QString& themeName,
 
 1. Looks up the theme (an unknown name logs a warning and keeps the active theme).
 2. Sets the application palette, style sheet, icon theme, and font.
-3. Persists the theme, font family, and font size to settings.
+3. Persists the theme, font family, and font size to settings. While the saved theme isn't registered and **System** stands in for it, applying **System** again (e.g. with another font) keeps the saved theme.
 4. Emits `colorSchemeChanged` (only if the scheme flipped) and `appearanceChanged`.
 
 You rarely call it directly — the Appearance settings page does it for you — but it is available for programmatic theme switching.

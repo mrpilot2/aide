@@ -11,7 +11,7 @@
 #include <aide/gui/widgets/aidetableview.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/notificationballoonplacement.hpp>
-#include <aide/notificationmanagerinterface.hpp>
+#include <aide/notificationmanager.hpp>
 #include <aide/settingsinterface.hpp>
 
 #include "settings/notifications/notificationgrouptablemodel.hpp"
@@ -19,7 +19,9 @@
 #include "settings/notifications/notificationsettingskeys.hpp"
 #include "settings/searchpattern.hpp"
 
+using aide::HierarchicalId;
 using aide::NotificationDisplayType;
+using aide::NotificationManager;
 using aide::NotificationManagerInterface;
 using aide::SettingsInterface;
 using aide::constants::CONSTANTS;
@@ -82,6 +84,11 @@ NotificationsSettingsPage::NotificationsSettingsPage(
     setLayout(layout);
 
     syncControlsFromSettings();
+
+    if (const auto* source = dynamic_cast<NotificationManager*>(&m_manager)) {
+        connect(source, &NotificationManager::groupRemoved, this,
+                &NotificationsSettingsPage::onGroupRemoved);
+    }
 }
 
 QWidget* NotificationsSettingsPage::widget()
@@ -143,6 +150,14 @@ void NotificationsSettingsPage::highlight(const QString& pattern)
 {
     SettingsPage::highlight(pattern);
     m_model->setSearchPattern(pattern);
+}
+
+void NotificationsSettingsPage::onGroupRemoved(const HierarchicalId& id)
+{
+    // Only the removed row goes: unapplied changes to other groups stay.
+    if (const auto row = m_model->removeGroup(id)) {
+        m_appliedDisplayTypes.erase(m_appliedDisplayTypes.begin() + *row);
+    }
 }
 
 void NotificationsSettingsPage::syncControlsFromSettings()

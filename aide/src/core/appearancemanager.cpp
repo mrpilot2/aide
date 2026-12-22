@@ -1,6 +1,7 @@
 #include "aide/appearancemanager.hpp"
 
 #include <algorithm>
+#include <array>
 
 #include <QApplication>
 #include <QColor>
@@ -17,9 +18,11 @@
 
 namespace
 {
-    constexpr auto SYSTEM_THEME_NAME        = "System";
-    constexpr auto LIGHT_THEME_NAME         = "Light";
-    constexpr auto DARK_THEME_NAME          = "Dark";
+    constexpr auto SYSTEM_THEME_NAME = "System";
+    constexpr auto LIGHT_THEME_NAME  = "Light";
+    constexpr auto DARK_THEME_NAME   = "Dark";
+    constexpr std::array BUILTIN_THEME_NAMES{SYSTEM_THEME_NAME,
+                                             LIGHT_THEME_NAME, DARK_THEME_NAME};
     constexpr auto LIGHT_ICON_THEME         = "aide-light";
     constexpr auto DARK_ICON_THEME          = "aide-dark";
     constexpr auto BUILTIN_ICON_SEARCH_PATH = ":/aide/icons";
@@ -49,6 +52,7 @@ namespace
 using aide::AppearanceManager;
 using aide::ColorScheme;
 using aide::NotificationType;
+using aide::StyleSheetHandle;
 using aide::Theme;
 
 // Forces the icon_themes.qrc resource object (compiled into AideCore) to be
@@ -98,7 +102,9 @@ AppearanceManager::AppearanceManager(
     for (const auto& token : startup.clientTokens) {
         addClientToken(token);
     }
-    m_clientStyleSheets.append(startup.styleSheets);
+    for (const auto& qss : startup.styleSheets) {
+        appendStyleSheet(qss);
+    }
     for (const auto& theme : startup.themes) {
         addTheme(theme);
     }
@@ -109,7 +115,35 @@ AppearanceManager::AppearanceManager(
 void AppearanceManager::registerTheme(Theme theme)
 {
     const auto themeName = theme.name;
-    if (addTheme(std::move(theme))) { honorPersistedThemeIfPending(themeName); }
+    if (!addTheme(std::move(theme))) { return; }
+
+    honorPersistedThemeIfPending(themeName);
+    emit themesChanged();
+}
+
+bool AppearanceManager::removeTheme(const QString& name)
+{
+    if (std::ranges::any_of(BUILTIN_THEME_NAMES, [&name](const auto* builtin) {
+            return name == builtin;
+        })) {
+        warn("built-in Theme '{}' cannot be removed", name.toStdString());
+        return false;
+    }
+    if (std::erase_if(m_themes, [&name](const auto& theme) {
+            return theme.name == name;
+        }) == 0) {
+        warn("ignoring removal of unknown Theme '{}'", name.toStdString());
+        return false;
+    }
+
+    if (m_activeThemeName == name) {
+        // Not saved: the user's choice stays the removed Theme.
+        m_activeThemeName = SYSTEM_THEME_NAME;
+        updateSystemThemeConnection();
+        refreshAppearance();
+    }
+    emit themesChanged();
+    return true;
 }
 
 bool AppearanceManager::addTheme(Theme theme)
@@ -128,9 +162,7 @@ void AppearanceManager::honorPersistedThemeIfPending(const QString& themeName)
     // existed yet (clients register themes after the manager is built), so
     // the persisted selection fell back to the default. Now that the theme is
     // available, honor the user's stored choice.
-    const QString savedTheme =
-        m_settings->value(settingsKeys().theme, QString{SYSTEM_THEME_NAME})
-            .toString();
+    const auto savedTheme = savedThemeName();
     if (savedTheme != themeName || m_activeThemeName == savedTheme) { return; }
 
     const auto appFont = QApplication::font();
@@ -218,10 +250,21 @@ void AppearanceManager::defineToken(const QString& name,
         return;
     }
 
-    if (const auto* theme = findTheme(m_activeThemeName)) {
-        applyTheme(*theme);
+    refreshAppearance();
+}
+
+bool AppearanceManager::removeToken(const QString& name)
+{
+    if (std::erase_if(m_clientTokens, [&name](const auto& token) {
+            return token.name == name;
+        }) == 0) {
+        warn("ignoring removal of '{}': not a Client Token",
+             name.toStdString());
+        return false;
     }
-    emit appearanceChanged();
+
+    refreshAppearance();
+    return true;
 }
 
 bool AppearanceManager::addClientToken(const ClientTokenDefinition& token)
@@ -250,14 +293,48 @@ bool AppearanceManager::addClientToken(const ClientTokenDefinition& token)
     return true;
 }
 
-void AppearanceManager::addStyleSheet(const QString& qss)
+StyleSheetHandle AppearanceManager::addStyleSheet(const QString& qss)
 {
-    m_clientStyleSheets.append(qss);
+    const auto handle = appendStyleSheet(qss);
+    refreshAppearance();
+    return handle;
+}
 
-    if (const auto* theme = findTheme(m_activeThemeName)) {
-        applyTheme(*theme);
+StyleSheetHandle AppearanceManager::appendStyleSheet(const QString& qss)
+{
+    const StyleSheetHandle handle{m_nextStyleSheetHandle++};
+    m_clientStyleSheets.push_back({.handle = handle, .qss = qss});
+    return handle;
+}
+
+bool AppearanceManager::removeStyleSheet(StyleSheetHandle handle)
+{
+    if (std::erase_if(m_clientStyleSheets, [&handle](const auto& sheet) {
+            return sheet.handle == handle;
+        }) == 0) {
+        warn("ignoring removal of unknown style sheet {}", handle.value);
+        return false;
     }
-    emit appearanceChanged();
+
+    refreshAppearance();
+    return true;
+}
+
+void AppearanceManager::beginBatch()
+{
+    ++m_batchDepth;
+}
+
+void AppearanceManager::endBatch()
+{
+    --m_batchDepth;
+    if (m_batchDepth == 0 && m_refreshPending) { refreshAppearance(); }
+}
+
+void AppearanceManager::refreshAppearance()
+{
+    m_refreshPending = m_batchDepth > 0;
+    if (!m_refreshPending) { applyActiveTheme(); }
 }
 
 int AppearanceManager::metric(const QString& tokenName) const
@@ -283,13 +360,20 @@ void AppearanceManager::applyAppearance(const QString& themeName,
 
     const auto oldScheme = colorScheme();
 
+    const auto keepSavedTheme = themeName == m_activeThemeName &&
+                                findTheme(savedThemeName()) == nullptr;
+
     m_activeThemeName = themeName;
     m_activeFont      = QFont{fontFamily, fontSizePoints};
 
+    // Covers whatever a surrounding batch has changed so far.
+    m_refreshPending = false;
     applyTheme(*theme);
     QApplication::setFont(m_activeFont);
 
-    m_settings->setValue(settingsKeys().theme, themeName);
+    if (!keepSavedTheme) {
+        m_settings->setValue(settingsKeys().theme, themeName);
+    }
     m_settings->setValue(settingsKeys().fontFamily, fontFamily);
     m_settings->setValue(settingsKeys().fontSize, fontSizePoints);
 
@@ -323,10 +407,17 @@ void AppearanceManager::applyTheme(const Theme& theme)
             token.name, theme.clientColors.value(token.name, schemeValue));
     }
 
+    QStringList clientStyleSheets;
+    clientStyleSheets.reserve(
+        static_cast<QStringList::size_type>(m_clientStyleSheets.size()));
+    for (const auto& sheet : m_clientStyleSheets) {
+        clientStyleSheets << sheet.qss;
+    }
+
     QApplication::setPalette(aide::design::paletteFor(m_activeColors));
     const auto styleSheet = aide::design::applicationStyleSheet(
         m_activeColors, m_activeMetrics, m_activeClientColors,
-        m_clientStyleSheets);
+        clientStyleSheets);
     for (const auto& name : styleSheet.unknownPlaceholders) {
         warn("unknown placeholder '${{{}}}' in style sheet; left unresolved",
              name.toStdString());
@@ -385,12 +476,16 @@ Theme* AppearanceManager::findTheme(const QString& name)
     return (it != m_themes.end()) ? &*it : nullptr;
 }
 
+QString AppearanceManager::savedThemeName() const
+{
+    return m_settings->value(settingsKeys().theme, QString{SYSTEM_THEME_NAME})
+        .toString();
+}
+
 void AppearanceManager::restoreFromSettings()
 {
-    const auto appFont = QApplication::font();
-    const QString savedTheme =
-        m_settings->value(settingsKeys().theme, QString{SYSTEM_THEME_NAME})
-            .toString();
+    const auto appFont    = QApplication::font();
+    const auto savedTheme = savedThemeName();
     const QString family =
         m_settings
             ->value(settingsKeys().fontFamily,
@@ -414,12 +509,12 @@ void AppearanceManager::restoreFromSettings()
     updateSystemThemeConnection();
 }
 
-void AppearanceManager::reapplySystemTheme()
+void AppearanceManager::applyActiveTheme()
 {
-    const auto oldScheme    = colorScheme();
-    const auto* systemTheme = findTheme(SYSTEM_THEME_NAME);
-    if (systemTheme == nullptr) { return; }
-    applyTheme(*systemTheme);
+    const auto oldScheme = colorScheme();
+    const auto* theme    = findTheme(m_activeThemeName);
+    if (theme == nullptr) { return; }
+    applyTheme(*theme);
     const auto newScheme = colorScheme();
     // cppcheck-suppress knownConditionTrueFalse
     if (newScheme != oldScheme) { emit colorSchemeChanged(newScheme); }
@@ -441,5 +536,5 @@ void AppearanceManager::updateSystemThemeConnection()
 
 void AppearanceManager::onOsColorSchemeChanged()
 {
-    reapplySystemTheme();
+    refreshAppearance();
 }

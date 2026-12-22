@@ -17,6 +17,7 @@ target_sources(
     aideinformationbuilder.cpp
     aidesettingsprovider.cpp
     actionregistry.cpp
+    appearancebatch.cpp
     appearancemanager.cpp
     ../applicationconfig.cpp
     # Icon theme resource lives with AppearanceManager, which activates
@@ -95,6 +96,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/actionregistryinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/aideconstants.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/aidesettingsprovider.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearancebatch.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearancemanager.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearanceregistrations.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/applicationconfig.hpp
@@ -116,6 +118,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationmanagerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationtype.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingsinterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/stylesheethandle.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/theme.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/themetokens.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowdescriptor.hpp

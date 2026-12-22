@@ -57,6 +57,7 @@ namespace aide::gui
         void highlight(const QString& pattern) override;
 
     private:
+        void onGroupRemoved(const HierarchicalId& id);
         void syncControlsFromSettings();
         [[nodiscard]] std::vector<NotificationDisplayType> currentDisplayTypes()
             const;
