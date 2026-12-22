@@ -100,7 +100,7 @@ namespace
     {
         ShownMenu shown;
         QPointer<QAction> chosen;
-        shown.entries = openMenu(open, [&](QMenu& menu) {
+        shown.entries = openMenu(open, [&](const QMenu& menu) {
                             const auto* viewMode = submenu(menu, "View Mode");
                             if (viewMode == nullptr) { return; }
                             shown.viewModes        = entries(*viewMode);

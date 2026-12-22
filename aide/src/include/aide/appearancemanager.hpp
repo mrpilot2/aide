@@ -54,6 +54,7 @@ namespace aide
                                const QString& searchPath);
 
         [[nodiscard]] QStringList themeNames() const;
+        // cppcheck-suppress returnByReference
         [[nodiscard]] QString activeThemeName() const;
         [[nodiscard]] QFont activeFont() const;
         [[nodiscard]] ColorScheme colorScheme() const;

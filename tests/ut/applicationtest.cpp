@@ -148,8 +148,6 @@ TEST_CASE("Application constructor throws an exception", "[Application]")
 
     aide::Application::disableLoggingToConsole();
 
-    [[maybe_unused]] const std::unique_ptr<aide::Application> app;
-
     SECTION(" if organization name is not set before calling")
     {
         aide::Application::setApplicationName("aide_test");
@@ -169,8 +167,6 @@ TEST_CASE("Application constructor does not throw an exception",
     std::array<char*, 1> appName{{const_cast<char*>("aide_test")}};
 
     aide::Application::disableLoggingToConsole();
-
-    [[maybe_unused]] const std::unique_ptr<aide::Application> app;
 
     SECTION(" if organization name is set before calling")
     {

@@ -371,6 +371,7 @@ TEST_CASE("Dragging the free space of a title bar moves its Tool Window",
     }
     REQUIRE(areaTitleBar != nullptr);
 
+    // cppcheck-suppress nullPointerRedundantCheck
     fixture.drag(*areaTitleBar, fixture.onRightEdge(LEFT_HALF));
 
     REQUIRE(fixture.manager().anchor(PROJECT) == ToolWindowAnchor::Right);

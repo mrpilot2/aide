@@ -292,7 +292,7 @@ namespace aide::test
     inline void removeFromBar(const QWidget& window, const HierarchicalId& id)
     {
         QPointer<QAction> remove;
-        openOptionsMenu(window, id, [&remove](QMenu& menu) {
+        openOptionsMenu(window, id, [&remove](const QMenu& menu) {
             remove = entry(menu, "Remove from Sidebar");
         });
         REQUIRE(remove != nullptr);

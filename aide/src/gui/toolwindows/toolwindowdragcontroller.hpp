@@ -82,6 +82,7 @@ namespace aide::gui
         [[nodiscard]] std::optional<core::ToolWindowPlace> placeUnder(
             const QMouseEvent& event) const;
 
+        // cppcheck-suppress uninitMemberVarPrivate
         QWidget& m_target;
         Resolver m_resolver;
         DropHandler m_onDrop;

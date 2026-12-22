@@ -187,6 +187,7 @@ namespace demo
                 true)
             .setEnabled(aide::ApplicationConfig::Feature::ReportBugAction, true)
             .setUrlLauncher(
+                // cppcheck-suppress accessMoved
                 std::make_shared<ReportBugPreviewLauncher>(std::move(browser)))
             .setHelpBaseUrl(QUrl(
                 QStringLiteral("https://mrpilot2.github.io/aide/demo-help/")))

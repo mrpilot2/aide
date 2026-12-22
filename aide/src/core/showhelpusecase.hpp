@@ -19,6 +19,7 @@ namespace aide::core
     // Help is active only when Feature::Help is enabled and a Help Base URL
     // is set. The feature being on without a URL is not an error: help just
     // stays inactive, which is logged once, at construction.
+    // cppcheck-suppress noConstructor
     class ShowHelpUseCase
     {
     public:

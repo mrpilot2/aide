@@ -28,6 +28,7 @@ namespace aide::gui
      * Dock Unpinned ones become auto-hide overlays, Float and Window ones
      * floating windows.
      */
+    // cppcheck-suppress noConstructor
     class ToolWindowPlacement
     {
     public:

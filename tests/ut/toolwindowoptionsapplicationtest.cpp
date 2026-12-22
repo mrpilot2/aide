@@ -271,7 +271,7 @@ TEST_CASE("Client options-menu entries come first, above a separator",
     const HelpToolWindowApplication fixture;
     fixture.manager().registerToolWindow(project().setInitiallyVisible(true),
                                          new QLabel("project"));
-    auto* const container = fixture.manager().optionsMenu(PROJECT);
+    const auto* const container = fixture.manager().optionsMenu(PROJECT);
     REQUIRE(container != nullptr);
     container->menu()->addAction("Collapse All");
     container->menu()->addAction("Expand All");

@@ -367,6 +367,7 @@ TEST_CASE("The Log Tool Window colors each level differently", "[Application]")
 
     for (const auto& color : colors) {
         REQUIRE(color.isValid());
+        // cppcheck-suppress knownConditionTrueFalse
         REQUIRE(colors.count(color) == 1);
     }
 }

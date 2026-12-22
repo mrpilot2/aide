@@ -32,8 +32,10 @@ macro(aide_enable_cppcheck WARNINGS_AS_ERRORS CPPCHECK_OPTIONS)
         --suppress=unmatchedSuppression
         # noisy and incorrect sometimes
         --suppress=passedByValue
-        # ignores code that cppcheck thinks is invalid C++
-        --suppress=syntaxError
+        # style opinions: range-for loops with an early return are fine, and so
+        # are locals named like a member function (-Wshadow covers variables)
+        --suppress=useStlAlgorithm
+        --suppress=shadowFunction
         --suppress=preprocessorErrorDirective
         # false positive with structured bindings (fixed in cppcheck 2.8)
         --suppress=unassignedVariable
@@ -41,9 +43,10 @@ macro(aide_enable_cppcheck WARNINGS_AS_ERRORS CPPCHECK_OPTIONS)
         --suppress=*:*_autogen/*
         --check-level=exhaustive
         --std=c++20
+        # also defines Qt's macros: a -D for one of them overrides that
+        # definition and can turn its uses into syntax errors
         --library=qt
         --inconclusive
-        -DQ_DECLARE_METATYPE
       )
     else()
       # if the user provides a CPPCHECK_OPTIONS with a template specified, it

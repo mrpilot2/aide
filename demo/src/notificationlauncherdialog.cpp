@@ -40,7 +40,7 @@ namespace
 {
     struct SeverityButton
     {
-        NotificationType type;
+        NotificationType type{};
         QString buttonLabel;
         QString title;
         QString content;
@@ -53,7 +53,7 @@ namespace
 
     struct GotItPositionOption
     {
-        GotItPosition position;
+        GotItPosition position{};
         QString label;
     };
 } // namespace

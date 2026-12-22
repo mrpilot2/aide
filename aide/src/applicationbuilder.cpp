@@ -159,6 +159,8 @@ LoggerPtr ApplicationBuilder::setupLogger(const std::string& loggerName)
     return core::LoggerFactory::createLogger(loggerName);
 }
 
+// Used by the initializer of m_logger.
+// cppcheck-suppress unusedPrivateFunction
 LoggerPtr ApplicationBuilder::setupLogger()
 {
     return core::LoggerFactory::createLogger();

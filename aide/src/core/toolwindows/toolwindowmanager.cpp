@@ -155,6 +155,7 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
 
     const auto name    = descriptor.id().name();
     auto* const action = createActivateAction(descriptor);
+    // cppcheck-suppress variableScope
     auto& entry =
         m_entries
             .try_emplace(name, Entry{.descriptor     = descriptor,
