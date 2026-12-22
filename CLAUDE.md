@@ -16,7 +16,7 @@ Preset naming: `{role}-{platform}-{linkage}-{build-type}`
 |------|----------------|
 | `client` | Plain build, no extras |
 | `dev` | clang, warnings-as-errors, sanitizers (ASAN+UBSAN), coverage, clang-tidy, cppcheck |
-| `ci-strict` | clang, warnings-as-errors, sanitizers |
+| `ci-strict` | clang (MSVC `cl` on Windows), warnings-as-errors, sanitizers |
 | `ci-static` | clang, warnings-as-errors, clang-tidy, cppcheck |
 
 ```bash
