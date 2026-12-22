@@ -119,12 +119,11 @@ Connect to `colorSchemeChanged` when your application has its own resources that
 
 ```cpp
 QObject::connect(
-    &app.appearanceManager(), SIGNAL(colorSchemeChanged(aide::ColorScheme)),
-    &reactor, SLOT(onColorSchemeChanged(aide::ColorScheme)));
+    &app.appearanceManager(), &aide::AppearanceManager::colorSchemeChanged,
+    &reactor, &ColorSchemeReactor::onColorSchemeChanged);
 ```
 
-!!! tip "Use string-based connect across DLL boundaries"
-    aIDE connects to these signals with the string-based `SIGNAL()`/`SLOT()` syntax on purpose. The pointer-to-member form references the sender's and receiver's `staticMetaObject` data symbols, which `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` does **not** export across DLL boundaries on MSVC shared builds. The string form resolves the connection at runtime through the exported virtual `metaObject()`. Prefer it when connecting to `AppearanceManager` from client code that may be built as a shared library. See `demo/src/colorschemereactor.hpp` for a worked example.
+See `demo/src/colorschemereactor.hpp` for a worked example.
 
 ---
 

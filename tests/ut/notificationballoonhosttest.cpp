@@ -57,13 +57,10 @@ TEST_CASE("A NotificationBalloonHost", "[NotificationBalloonHost]")
     MockSettings settings;
     NotificationManager manager{settings};
     QWidget anchor;
-    NotificationBalloonHost host{manager, settings, &anchor};
+    const NotificationBalloonHost host{manager, settings, &anchor};
 
-    // Mirrors the cross-DLL-safe wiring in ApplicationBuilder: a
-    // pointer-to-member connect cannot name a private slot from outside the
-    // class, and the string form is what production code uses anyway.
-    QObject::connect(&manager, SIGNAL(notificationPosted(aide::NotificationId)),
-                     &host, SLOT(onNotificationPosted(aide::NotificationId)));
+    QObject::connect(&manager, &NotificationManager::notificationPosted, &host,
+                     &NotificationBalloonHost::onNotificationPosted);
 
     const HierarchicalId groupId{"build"};
 
@@ -134,10 +131,10 @@ TEST_CASE("A NotificationBalloonHost's placement setting",
     MockSettings settings;
     NotificationManager manager{settings};
     QWidget anchor;
-    NotificationBalloonHost host{manager, settings, &anchor};
+    const NotificationBalloonHost host{manager, settings, &anchor};
 
-    QObject::connect(&manager, SIGNAL(notificationPosted(aide::NotificationId)),
-                     &host, SLOT(onNotificationPosted(aide::NotificationId)));
+    QObject::connect(&manager, &NotificationManager::notificationPosted, &host,
+                     &NotificationBalloonHost::onNotificationPosted);
 
     const HierarchicalId groupId{"build"};
     manager.registerGroup(NotificationGroup{

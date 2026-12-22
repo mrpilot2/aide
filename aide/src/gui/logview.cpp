@@ -119,14 +119,7 @@ LogView::LogView(const QtLogSink& sink, QWidget* parent)
 
     // Connect before reading the buffer so no record falls in between;
     // append() drops the ones that arrive both ways.
-    // String-based connect on purpose: QtLogSink lives in AideCore, and a
-    // pointer-to-member connect references the sender's staticMetaObject
-    // data symbol, which is not exported across DLL boundaries on MSVC
-    // (CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS exports functions, not data). The
-    // string form resolves the signal at runtime via the exported virtual
-    // metaObject(), so it links there.
-    connect(&sink, SIGNAL(recordLogged(aide::LogRecord)), this,
-            SLOT(append(aide::LogRecord)));
+    connect(&sink, &aide::QtLogSink::recordLogged, this, &LogView::append);
     for (const auto& record : sink.records()) {
         append(record);
     }

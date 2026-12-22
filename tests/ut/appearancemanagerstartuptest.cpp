@@ -150,7 +150,7 @@ TEST_CASE("AppearanceManager runtime registrations after startup still apply",
 {
     AppearanceManager manager{std::make_shared<MockSettings>(), nullptr,
                               clientAppearance()};
-    const QSignalSpy spy(&manager, SIGNAL(appearanceChanged()));
+    const QSignalSpy spy(&manager, &aide::AppearanceManager::appearanceChanged);
 
     manager.addStyleSheet("QLabel#late { margin: 1px; }");
 

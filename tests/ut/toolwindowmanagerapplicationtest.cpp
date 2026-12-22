@@ -118,8 +118,9 @@ TEST_CASE("The hide button of a Tool Window hides it", "[Application]")
     fixture.manager().registerToolWindow(
         project().setInitiallyVisible(true).setDefaultShortcut(ALT_1), content);
     fixture.showMainWindow();
-    const QSignalSpy hidden(&fixture.manager(),
-                            SIGNAL(toolWindowHidden(aide::HierarchicalId)));
+    const QSignalSpy hidden(
+        &fixture.manager(),
+        &aide::ToolWindowManagerInterface::toolWindowHidden);
 
     auto* const button = hideButton(fixture.mainWindow(), PROJECT);
     REQUIRE(button != nullptr);
@@ -241,8 +242,9 @@ TEST_CASE("Showing a Tool Window hides the other one in its Split",
     fixture.manager().registerToolWindow(
         ToolWindowDescriptor{structure, "Structure"}, structureContent);
     fixture.showMainWindow();
-    const QSignalSpy hidden(&fixture.manager(),
-                            SIGNAL(toolWindowHidden(aide::HierarchicalId)));
+    const QSignalSpy hidden(
+        &fixture.manager(),
+        &aide::ToolWindowManagerInterface::toolWindowHidden);
 
     fixture.manager().show(structure);
 
@@ -281,8 +283,9 @@ TEST_CASE("The activate shortcut shows and focuses a hidden Tool Window",
 {
     AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ActivatableProject fixture;
-    const QSignalSpy activeChanged(&fixture.manager(),
-                                   SIGNAL(activeToolWindowChanged()));
+    const QSignalSpy activeChanged(
+        &fixture.manager(),
+        &aide::ToolWindowManagerInterface::activeToolWindowChanged);
 
     fixture.pressAlt1();
 
@@ -311,8 +314,9 @@ TEST_CASE("The activate shortcut hides a focused Tool Window", "[Application]")
     AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const ActivatableProject fixture;
     fixture.pressAlt1();
-    const QSignalSpy activeChanged(&fixture.manager(),
-                                   SIGNAL(activeToolWindowChanged()));
+    const QSignalSpy activeChanged(
+        &fixture.manager(),
+        &aide::ToolWindowManagerInterface::activeToolWindowChanged);
 
     fixture.pressAlt1();
 
@@ -338,8 +342,9 @@ TEST_CASE("Focusing a Tool Window makes it the Active Tool Window",
         logContent);
     fixture.showMainWindow();
     fixture.manager().activate(PROJECT);
-    const QSignalSpy activeChanged(&fixture.manager(),
-                                   SIGNAL(activeToolWindowChanged()));
+    const QSignalSpy activeChanged(
+        &fixture.manager(),
+        &aide::ToolWindowManagerInterface::activeToolWindowChanged);
 
     logContent->setFocus();
     REQUIRE(fixture.manager().activeToolWindow() == log);
@@ -359,8 +364,9 @@ TEST_CASE("Unregistering a Tool Window destroys its content and action",
     fixture.manager().registerToolWindow(project().setInitiallyVisible(true),
                                          content);
     fixture.showMainWindow();
-    const QSignalSpy hidden(&fixture.manager(),
-                            SIGNAL(toolWindowHidden(aide::HierarchicalId)));
+    const QSignalSpy hidden(
+        &fixture.manager(),
+        &aide::ToolWindowManagerInterface::toolWindowHidden);
 
     REQUIRE(fixture.manager().unregisterToolWindow(PROJECT));
     QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);

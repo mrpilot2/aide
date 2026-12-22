@@ -155,7 +155,7 @@ TEST_CASE(
     const QtLogSink sink;
     const auto logger = loggerWithSink("qt_sink_thread_test", sink);
 
-    const QSignalSpy spy(&sink, SIGNAL(recordLogged(aide::LogRecord)));
+    const QSignalSpy spy(&sink, &aide::QtLogSink::recordLogged);
 
     logErrorOnWorkerThread(logger, "from the worker");
 
@@ -172,7 +172,7 @@ TEST_CASE(
     const QtLogSink sink;
     const auto logger = loggerWithSink("qt_sink_thread_test", sink);
 
-    QSignalSpy spy(&sink, SIGNAL(recordLogged(aide::LogRecord)));
+    QSignalSpy spy(&sink, &aide::QtLogSink::recordLogged);
 
     logErrorOnWorkerThread(logger, "from the worker");
 
@@ -192,7 +192,7 @@ TEST_CASE(
     const QtLogSink sink;
     const auto logger = loggerWithSink("qt_sink_sequence_test", sink);
 
-    QSignalSpy spy(&sink, SIGNAL(recordLogged(aide::LogRecord)));
+    QSignalSpy spy(&sink, &aide::QtLogSink::recordLogged);
 
     logger->info("first");
     logger->info("second");
