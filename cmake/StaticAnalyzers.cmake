@@ -144,6 +144,9 @@ function(aide_clang_tidy_cache_launcher clang_tidy out_launcher)
   # hash, so that a file analyzed in one git worktree is a hit in the others.
   # CTCACHE_HASH_INCLUDED_FILES: hash the sources themselves, not only the
   # preprocessed output, which lacks NOLINT comments and macro definitions.
+  # CTCACHE_EXCLUDE_HASH_REGEX: leave out the paths of the object file and its
+  # depfile. ctcache makes paths of existing files absolute, so the first build
+  # of a file would otherwise get another hash than all later ones.
   set(
     ${out_launcher}
     ${CMAKE_COMMAND}
@@ -151,6 +154,7 @@ function(aide_clang_tidy_cache_launcher clang_tidy out_launcher)
     env
     CTCACHE_DIR=${AIDE_CLANG_TIDY_CACHE_DIR}/${_version_hash}
     CTCACHE_HASH_INCLUDED_FILES=1
+    CTCACHE_EXCLUDE_HASH_REGEX=.*CMakeFiles.*[.]o
     CTCACHE_STRIP=${_source_dir_regex}
     CTCACHE_STRIP_SRC=1
     ${Python3_EXECUTABLE}

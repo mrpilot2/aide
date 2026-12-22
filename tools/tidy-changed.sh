@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs clang-tidy, with the same options the dev preset uses at build time,
+# Runs clang-tidy, with the command and the result cache of the dev preset build,
 # on only the .cpp files changed against a base ref (default: HEAD, i.e. the
 # uncommitted working tree), including untracked files. Changed headers are
 # checked through the .cpp files that include them. Much faster feedback than
@@ -73,19 +73,78 @@ fi
 
 echo "clang-tidy on ${#files[@]} file(s) affected by changes against $base_ref (build dir: $build_dir)"
 
-# clang-tidy reports every suppressed system-header warning count on stderr;
-# drop those lines but keep xargs' exit status (non-zero on any finding).
-set +e
-printf '%s\0' "${files[@]}" | xargs -0 -P "$(nproc)" -n 1 \
-    clang-tidy --quiet \
-    -p="$build_dir" \
-    -extra-arg=-Wno-unknown-warning-option \
-    -extra-arg=-Wno-ignored-optimization-argument \
-    -extra-arg=-Wno-unused-command-line-argument \
-    -extra-arg=-std=c++20 \
-    -warnings-as-errors='*' 2>&1 |
-    grep -v -E '^[0-9]+ warnings? generated\.$'
-status=${PIPESTATUS[1]}
+# Runs the clang-tidy command of the build itself, taken from build.ninja. It
+# includes the cache launcher, and the cache only finds a result again under
+# the exact same command line: that way this script and the build share results.
+# clang-tidy's summary of suppressed system-header warnings is dropped.
+python3 - "$build_dir" "${files[@]}" << 'EOF'
+import os
+import re
+import shlex
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
 
-if [[ $status -eq 0 ]]; then echo "clang-tidy: clean"; fi
-exit "$status"
+build_dir = sys.argv[1]
+wanted = {os.path.realpath(path): path for path in sys.argv[2:]}
+
+# Regenerate build.ninja first if a CMakeLists.txt changed.
+regenerate = subprocess.run(
+    ["ninja", "-C", build_dir, "build.ninja"], capture_output=True, text=True
+)
+if regenerate.returncode != 0:
+    sys.exit(f"error: configuring {build_dir} failed:\n{regenerate.stdout}{regenerate.stderr}")
+
+commands = subprocess.run(
+    ["ninja", "-C", build_dir, "-t", "commands"],
+    capture_output=True, text=True, check=True,
+).stdout
+
+# CMake compiles through
+#   cmake -E __run_co_compile --tidy=<a;b;c> ... --source=<file> -- <compiler> ...
+# and runs clang-tidy as: a b c <file> -- <compiler> ...
+jobs = []
+found = set()
+for line in commands.splitlines():
+    if "--tidy=" not in line:
+        continue
+    args = shlex.split(line)
+    separator = args.index("--")
+    options = dict(
+        arg[2:].split("=", 1) for arg in args[:separator]
+        if arg.startswith(("--tidy=", "--source="))
+    )
+    source = os.path.realpath(os.path.join(build_dir, options["source"]))
+    if source in wanted:
+        found.add(source)
+        jobs.append(options["tidy"].split(";") + [options["source"]] + args[separator:])
+
+if "--tidy=" not in commands:
+    sys.exit(f"error: {build_dir} does not run clang-tidy, use a dev preset")
+for source in sorted(wanted.keys() - found):
+    print(f"warning: {wanted[source]} is not part of the build, not checked", file=sys.stderr)
+
+
+def run(command):
+    return subprocess.run(
+        command, cwd=build_dir, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        text=True, errors="replace",
+    )
+
+
+NOISE = re.compile(
+    r"\d+ warnings? generated\.|Suppressed \d+ warnings? .*|Use -header-filter=.*"
+)
+
+failed = False
+with ThreadPoolExecutor(os.cpu_count()) as executor:
+    for result in executor.map(run, jobs):
+        failed = failed or result.returncode != 0
+        for line in result.stdout.splitlines():
+            if not NOISE.fullmatch(line):
+                print(line, flush=True)
+
+if failed:
+    sys.exit(1)
+print("clang-tidy: clean")
+EOF
