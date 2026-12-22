@@ -122,7 +122,7 @@ QWidget* AppearancePage::widget()
 
 bool AppearancePage::isModified() const
 {
-    return m_themeCombo->currentText() != m_appliedTheme ||
+    return isThemePicked() ||
            m_fontCombo->currentFont().family() != m_appliedFontFamily ||
            m_fontSizeSpinBox->value() != m_appliedFontSize ||
            isToolWindowsSectionModified();
@@ -141,10 +141,8 @@ QStringList AppearancePage::groupTitles() const
 void AppearancePage::syncControlsToManager()
 {
     const QSignalBlocker blocker(m_themeCombo);
-    m_themeCombo->clear();
-    m_themeCombo->addItems(m_manager.themeNames());
-
-    m_themeCombo->setCurrentText(m_manager.activeThemeName());
+    repopulateThemes();
+    m_pendingThemePick.clear();
     m_fontCombo->setCurrentFont(QFont{m_manager.activeFont().family()});
     m_fontSizeSpinBox->setValue(m_manager.activeFont().pointSize());
 
@@ -158,20 +156,34 @@ void AppearancePage::syncControlsToManager()
     syncToolWindowControls();
 }
 
-void AppearancePage::onThemesChanged()
+bool AppearancePage::isThemePicked() const
 {
-    const auto selected          = m_themeCombo->currentText();
-    const auto hasUnappliedTheme = selected != m_appliedTheme;
+    const auto shown = m_themeCombo->currentText();
+    return shown != m_appliedTheme || shown == m_pendingThemePick;
+}
 
-    const QSignalBlocker blocker(m_themeCombo);
+void AppearancePage::repopulateThemes()
+{
     m_themeCombo->clear();
     m_themeCombo->addItems(m_manager.themeNames());
+    m_themeCombo->setCurrentText(m_manager.activeThemeName());
+}
+
+void AppearancePage::onThemesChanged()
+{
+    const auto pick = isThemePicked() ? m_themeCombo->currentText() : QString{};
+
+    const QSignalBlocker blocker(m_themeCombo);
+    repopulateThemes();
 
     // Removing the active Theme, or registering the saved one, changes the
-    // active Theme too. An unapplied choice that still exists stays.
-    m_appliedTheme = m_manager.activeThemeName();
-    m_themeCombo->setCurrentText(m_appliedTheme);
-    if (hasUnappliedTheme) { m_themeCombo->setCurrentText(selected); }
+    // active Theme too. An unapplied pick that still exists stays.
+    m_appliedTheme = m_themeCombo->currentText();
+    m_pendingThemePick.clear();
+    if (m_themeCombo->findText(pick) != -1) {
+        m_pendingThemePick = pick;
+        m_themeCombo->setCurrentText(pick);
+    }
 }
 
 void AppearancePage::reset()
@@ -181,9 +193,15 @@ void AppearancePage::reset()
 
 void AppearancePage::apply()
 {
-    m_manager.applyAppearance(m_themeCombo->currentText(),
-                              m_fontCombo->currentFont().family(),
-                              m_fontSizeSpinBox->value());
+    const auto fontFamily = m_fontCombo->currentFont().family();
+    const auto fontSize   = m_fontSizeSpinBox->value();
+    if (isThemePicked()) {
+        m_manager.applyAppearance(m_themeCombo->currentText(), fontFamily,
+                                  fontSize);
+    } else {
+        m_manager.applyFont(fontFamily, fontSize);
+    }
+    m_pendingThemePick.clear();
 
     m_appliedTheme      = m_themeCombo->currentText();
     m_appliedFontFamily = m_fontCombo->currentFont().family();

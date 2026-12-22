@@ -139,16 +139,19 @@ ColorScheme    colorScheme();      // resolved Light/Dark of the active theme
 void applyAppearance(const QString& themeName,
                      const QString& fontFamily,
                      int fontSizePoints);
+void applyFont(const QString& fontFamily, int fontSizePoints);
 ```
 
 `applyAppearance()` is the single entry point that changes the running appearance. It:
 
 1. Looks up the theme (an unknown name logs a warning and keeps the active theme).
 2. Sets the application palette, style sheet, icon theme, and font.
-3. Persists the theme, font family, and font size to settings. While the saved theme isn't registered and **System** stands in for it, applying **System** again (e.g. with another font) keeps the saved theme.
+3. Persists the theme, font family, and font size to settings.
 4. Emits `colorSchemeChanged` (only if the scheme flipped) and `appearanceChanged`.
 
-You rarely call it directly — the Appearance settings page does it for you — but it is available for programmatic theme switching.
+`applyFont()` changes and persists only the font. It doesn't count as picking a theme: if the saved theme isn't registered at the moment and **System** stands in for it, the saved theme stays the user's choice.
+
+You rarely call these directly — the Appearance settings page does it for you — but they are available for programmatic theme switching.
 
 ---
 
@@ -181,7 +184,7 @@ where `<qrc-prefix>` matches the path passed to `addIconSearchPath()`. When the 
 - the **font family** (via a `QFontComboBox`),
 - the **font size** (via a `QSpinBox`).
 
-Clicking **Apply** or **OK** calls `applyAppearance()`, which persists the choice and updates the live application. Because the page is registered before `exec()`, it is always present — you do not need to add it yourself.
+Clicking **Apply** or **OK** calls `applyAppearance()`, or `applyFont()` if the theme wasn't changed, which persists the choice and updates the live application. Because the page is registered before `exec()`, it is always present — you do not need to add it yourself.
 
 ---
 
