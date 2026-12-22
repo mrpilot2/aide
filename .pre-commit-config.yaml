@@ -30,6 +30,12 @@ repos:
       language: script
       files: \.(cpp|hpp)$
       stages: [pre-commit]
+    - id: check-test-doubles
+      name: tests reuse shared test doubles
+      entry: tools/check-test-doubles.sh
+      language: script
+      files: ^tests/ut/.*test\.cpp$
+      stages: [pre-commit]
 
   - repo: https://github.com/compilerla/conventional-pre-commit
     rev: v4.3.0

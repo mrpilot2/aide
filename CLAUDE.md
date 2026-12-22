@@ -20,10 +20,11 @@ Preset naming: `{role}-{platform}-{linkage}-{build-type}`
 | `ci-static` | clang, warnings-as-errors, clang-tidy, cppcheck |
 
 ```bash
-# Full workflow (configure + build + test) — always use 'dev-' presets to verify changes
-cmake --workflow --preset workflow-dev-unix-static-debug
+# Verify every change with this: clang-tidy on changed files first, then the
+# dev preset build + tests; prints only errors and the test summary
+tools/verify.sh [base-ref]
 
-# Or step by step:
+# The dev preset step by step:
 cmake --preset dev-unix-static-debug
 cmake --build --preset build-dev-unix-static-debug
 ctest --preset test-dev-unix-static-debug
@@ -40,7 +41,7 @@ Tool Windows build component: `AIDE_ENABLE_TOOL_WINDOWS` (default `OFF`; `ON` in
 
 ### Run a single test
 
-Catch2 3.x, binaries in `bin/` inside the build dir: `ut.aide` for most tests, `ut.aide.application` for `[Application]` tests (each constructs its own `aide::Application`):
+Catch2 3.x. Sources and shared doubles (`Mock*`, `Spy*`) live in `tests/ut/`; add new files to `tests/ut/CMakeLists.txt`. Binaries in `bin/` inside the build dir: `ut.aide` for most tests, `ut.aide.application` for `[Application]` tests (each constructs its own `aide::Application`):
 
 ```bash
 ./build/client-unix-static-debug/bin/ut.aide "test name or pattern"
@@ -59,7 +60,7 @@ pre-commit run clang-format         # C++ formatting only
 pre-commit run gersemi              # CMake formatting only
 ```
 
-clang-tidy/cppcheck run at build time in `dev`/`ci-static` presets. For fast clang-tidy feedback while iterating on the `client` preset, run `tools/tidy-changed.sh [base-ref]` (changed `.cpp` files and the `.cpp` files including changed headers, dev-preset options; needs `build/dev-unix-static-debug` configured once) before the full dev workflow.
+clang-tidy/cppcheck run at build time in `dev`/`ci-static` presets; `tools/verify.sh` runs them, changed files first.
 
 ## Architecture
 
