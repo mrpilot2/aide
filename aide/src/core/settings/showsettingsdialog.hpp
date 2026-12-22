@@ -107,6 +107,11 @@ namespace aide::core
         // (e.g. by another page's apply()) cannot invalidate the iteration.
         [[nodiscard]] SettingsPageList pagesSnapshot() const;
 
+        [[nodiscard]] bool isRegistered(const SettingsPagePtr& page) const;
+
+        // Resets \p page and hides its widget until it is selected.
+        static void prepareForDisplay(const SettingsPagePtr& page);
+
         void updateApplyButton() const;
 
         void onPageAdded(const SettingsPagePtr& page);
