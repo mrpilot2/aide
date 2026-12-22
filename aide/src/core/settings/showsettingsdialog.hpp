@@ -7,7 +7,9 @@
 #include <QKeySequence>
 #include <QList>
 #include <QModelIndex>
+#include <QObject>
 #include <QString>
+#include <QStringList>
 
 #include <aide/actionregistryinterface.hpp>
 #include <settings/settingspage.hpp>
@@ -101,6 +103,28 @@ namespace aide::core
 
         void resetModifiedSettingsPages() const;
 
+        // A copy of the registry's pages, so a page removed while iterating
+        // (e.g. by another page's apply()) cannot invalidate the iteration.
+        [[nodiscard]] SettingsPageList pagesSnapshot() const;
+
+        void updateApplyButton() const;
+
+        void onPageAdded(const SettingsPagePtr& page);
+
+        void onPageRemoved(const SettingsPagePtr& page);
+
+        // Rebuilds the open dialog's page tree and selects
+        // \p previousSelection again or, if it is gone, its nearest
+        // remaining neighbour.
+        void refreshTree(const QString& previousSelection);
+
+        [[nodiscard]] QModelIndex selectableNeighbour(
+            const QString& previousSelection,
+            const QStringList& previousOrder) const;
+
+        [[nodiscard]] QModelIndex selectableIndexOf(
+            const QString& groupName) const;
+
         [[nodiscard]] QModelIndex mapToSourceIndex(
             const QModelIndex& index) const;
 
@@ -117,11 +141,20 @@ namespace aide::core
         const ActionRegistryInterfacePtr m_actionRegistry;
         SettingsPagePtr currentlySelectedPage{nullptr};
 
+        // Complete group name of the selected tree item; empty if none.
+        QString m_selectedGroup;
+
+        bool m_dialogIsOpen{false};
+
         QString m_currentSearchPattern;
 
         SettingsDialogGeometryAndState saveGeometryAndState;
 
         SearchHistory searchHistory;
+
+        // Context of the registry connections; declared last so they are
+        // gone before any other member is destroyed.
+        QObject m_registryConnections;
     };
 } // namespace aide::core
 

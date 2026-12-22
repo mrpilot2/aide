@@ -3,6 +3,8 @@
 
 #include <optional>
 
+#include <QStringList>
+
 #include "settings/settingspage.hpp"
 #include "settings/settingspageregistry.hpp"
 #include "treeitem.hpp"
@@ -36,7 +38,20 @@ namespace aide::core
         [[nodiscard]] QModelIndex recursivelyFindSelectedTreeItemIndex(
             const QString& groupName, const QModelIndex& parent) const;
 
+        // The complete group name of the tree item at \p index (e.g.
+        // "Appearance.Fonts"), also for items that only group other pages.
+        [[nodiscard]] static QString groupNameOf(const QModelIndex& index);
+
+        // The complete group names of all tree items, depth first.
+        [[nodiscard]] QStringList groupNamesInTreeOrder() const;
+
+        // Rebuilds the tree from the registry's current pages.
+        void rebuild();
+
     private:
+        void appendGroupNames(const QModelIndex& parent,
+                              QStringList& names) const;
+
         void setupModelData(const TreeItemPtr& parent);
 
         static std::optional<TreeItemPtr> existingTreeItemForGroup(
