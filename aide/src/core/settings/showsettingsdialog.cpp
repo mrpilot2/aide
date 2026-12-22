@@ -1,5 +1,6 @@
 #include "showsettingsdialog.hpp"
 
+#include <algorithm>
 #include <stdexcept>
 #include <utility>
 
@@ -28,7 +29,14 @@ ShowSettingsDialog::ShowSettingsDialog(
     , m_actionRegistry{std::move(actionRegistry)}
     , saveGeometryAndState(settingsDialog, settings)
     , searchHistory(settings)
-{}
+{
+    QObject::connect(
+        &m_registry, &SettingsPageRegistry::pageAdded, &m_registryConnections,
+        [this](const SettingsPagePtr& page) { onPageAdded(page); });
+    QObject::connect(
+        &m_registry, &SettingsPageRegistry::pageRemoved, &m_registryConnections,
+        [this](const SettingsPagePtr& page) { onPageRemoved(page); });
+}
 
 void ShowSettingsDialog::showSettingsDialog()
 {
@@ -49,6 +57,8 @@ void ShowSettingsDialog::showSettingsDialog(
     if (dialog == nullptr) { return; }
 
     dialog->showEmptyPageWidget();
+    currentlySelectedPage = nullptr;
+    m_selectedGroup.clear();
     dialog->setSelectedPageDisplayName("");
     dialog->showHelpButton(isHelpActive());
     dialog->enableHelpButton(false);
@@ -62,8 +72,7 @@ void ShowSettingsDialog::showSettingsDialog(
 
     saveGeometryAndState.restoreGeometryAndState();
 
-    const auto& pages = m_registry.settingsPages();
-    std::ranges::for_each(pages, [](const auto& p) {
+    std::ranges::for_each(pagesSnapshot(), [](const auto& p) {
         (*p).reset();
         p->widget()->setVisible(false);
     });
@@ -88,7 +97,9 @@ void ShowSettingsDialog::showSettingsDialog(
 
     dialog->setSearchHistory(searchHistory.entries());
 
+    m_dialogIsOpen    = true;
     const auto result = dialog->executeDialog();
+    m_dialogIsOpen    = false;
 
     saveGeometryAndState.saveGeometryAndState(dialog->currentGeometry());
 
@@ -126,6 +137,7 @@ void ShowSettingsDialog::changeSelectedPage(
     checkTreeModelIsInitialized();
 
     const auto selectedIndex = mapToSourceIndex(selected.indexes().at(0));
+    m_selectedGroup = SettingsPageGroupTreeModel::groupNameOf(selectedIndex);
 
     if (const auto view = settingsDialog.lock(); view != nullptr) {
         updateDisplayName(selectedIndex);
@@ -260,6 +272,7 @@ void ShowSettingsDialog::checkTreeModelIsInitialized() const
 void ShowSettingsDialog::clearSelectedPage()
 {
     currentlySelectedPage = nullptr;
+    m_selectedGroup.clear();
 
     if (const auto view = settingsDialog.lock(); view != nullptr) {
         showEmptyPageWidget();
@@ -357,10 +370,7 @@ void ShowSettingsDialog::anyGuiElementHasChanged()
     if (const auto d = settingsDialog.lock();
         d != nullptr && currentlySelectedPage != nullptr) {
         d->showResetLabel(currentlySelectedPage->isModified());
-        const auto& pages = m_registry.settingsPages();
-
-        d->enableApplyButton(std::ranges::any_of(
-            pages, [](const auto& p) { return p->isModified(); }));
+        updateApplyButton();
 
         // Editing a control clears the current page's search highlight and
         // dimming so stale highlighting does not linger over a page the user
@@ -378,18 +388,107 @@ void ShowSettingsDialog::resetCurrentPage()
     }
 }
 
+void ShowSettingsDialog::updateApplyButton() const
+{
+    if (const auto d = settingsDialog.lock(); d != nullptr) {
+        const auto pages = pagesSnapshot();
+        d->enableApplyButton(std::ranges::any_of(
+            pages, [](const auto& p) { return p->isModified(); }));
+    }
+}
+
+aide::core::SettingsPageList ShowSettingsDialog::pagesSnapshot() const
+{
+    return m_registry.settingsPages();
+}
+
+void ShowSettingsDialog::onPageAdded(const SettingsPagePtr& page)
+{
+    if (!m_dialogIsOpen || treeModel == nullptr) { return; }
+
+    // Same state as the pages present when the dialog opened.
+    (*page).reset();
+    page->widget()->setVisible(false);
+
+    refreshTree(m_selectedGroup);
+}
+
+void ShowSettingsDialog::onPageRemoved(const SettingsPagePtr& page)
+{
+    const auto previousSelection = m_selectedGroup;
+
+    // Releases the page's widget from the dialog, also while it is closed.
+    if (page == currentlySelectedPage) { clearSelectedPage(); }
+
+    if (!m_dialogIsOpen || treeModel == nullptr) { return; }
+
+    refreshTree(previousSelection);
+    updateApplyButton();
+}
+
+void ShowSettingsDialog::refreshTree(const QString& previousSelection)
+{
+    const auto previousOrder = treeModel->groupNamesInTreeOrder();
+
+    // Resetting the model clears the view's selection without notifying.
+    treeModel->rebuild();
+
+    if (previousSelection.isEmpty()) { return; }
+
+    const auto target = selectableNeighbour(previousSelection, previousOrder);
+    if (!target.isValid()) {
+        clearSelectedPage();
+        return;
+    }
+
+    if (const auto view = settingsDialog.lock(); view != nullptr) {
+        view->setSelectedGroupIndex(target);
+    }
+}
+
+QModelIndex ShowSettingsDialog::selectableNeighbour(
+    const QString& previousSelection, const QStringList& previousOrder) const
+{
+    if (auto index = selectableIndexOf(previousSelection); index.isValid()) {
+        return index;
+    }
+
+    const auto position = previousOrder.indexOf(previousSelection);
+    if (position < 0) { return {}; }
+
+    for (auto i = position + 1; i < previousOrder.size(); ++i) {
+        if (auto index = selectableIndexOf(previousOrder.at(i));
+            index.isValid()) {
+            return index;
+        }
+    }
+    for (auto i = position - 1; i >= 0; --i) {
+        if (auto index = selectableIndexOf(previousOrder.at(i));
+            index.isValid()) {
+            return index;
+        }
+    }
+    return {};
+}
+
+QModelIndex ShowSettingsDialog::selectableIndexOf(
+    const QString& groupName) const
+{
+    // Mapped to the proxy, so pages hidden by the search are skipped.
+    return mapFromSourceIndex(treeModel->recursivelyFindSelectedTreeItemIndex(
+        groupName, QModelIndex()));
+}
+
 void ShowSettingsDialog::resetModifiedSettingsPages() const
 {
-    const auto& pages = m_registry.settingsPages();
-    for (const auto& page : pages) {
+    for (const auto& page : pagesSnapshot()) {
         if (page->isModified()) { (*page).reset(); }
     }
 }
 
 void ShowSettingsDialog::applyModifiedSettingsPages()
 {
-    const auto& pages = m_registry.settingsPages();
-    for (const auto& page : pages) {
+    for (const auto& page : pagesSnapshot()) {
         if (page->isModified()) {
             page->apply();
             if (page == currentlySelectedPage) { anyGuiElementHasChanged(); }

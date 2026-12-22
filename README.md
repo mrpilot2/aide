@@ -182,7 +182,7 @@ A fully working example is available in the [`demo/`](demo/) directory.
 | `aide::Application` | Derives from `QApplication`; owns the main window, logger, settings, and action registry |
 | `aide::ApplicationConfig` | Passed to `Application` at construction: feature toggles, help setup, Themes and style sheets |
 | `aide::HierarchicalId` | Multi-level ID used to address actions and settings (e.g. `"Main Menu"/"File"/"New"`) |
-| `aide::core::SettingsPageRegistry` | Holds the settings pages; reach it with `app.settingsPageRegistry()` and call `addPage()` to add your own |
+| `aide::core::SettingsPageRegistry` | Holds the settings pages; reach it with `app.settingsPageRegistry()` and call `addPage()` to add your own and `removePage()` to remove one |
 | `ActionRegistryInterface` | Look up menus and actions by `HierarchicalId`; register new actions for keybinding support |
 | `LoggerInterface` | Inject into your components for structured, spdlog-backed logging |
 

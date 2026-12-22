@@ -20,6 +20,8 @@ namespace aide::core
 
         void appendChild(TreeItemPtr child);
 
+        void removeAllChildren();
+
         void setHiddenUserData(QVariant data);
 
         [[nodiscard]] QVariant getHiddenUserData() const;
