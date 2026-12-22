@@ -18,14 +18,6 @@ namespace demo
     /**
      * @brief Updates the demo's System-theme icon search path when the OS
      * color scheme changes.
-     *
-     * A dedicated QObject slot is used instead of a lambda so the connection
-     * can be made with the string-based SIGNAL/SLOT syntax. The
-     * pointer-to-member syntax would reference
-     * AppearanceManager::staticMetaObject, a data symbol that
-     * CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS does not export across DLL boundaries
-     * on MSVC shared builds. The string form resolves the signal at runtime
-     * via the exported virtual metaObject().
      */
     class ColorSchemeReactor : public QObject
     {

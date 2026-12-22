@@ -232,15 +232,13 @@ namespace demo
     std::unique_ptr<ColorSchemeReactor> watchColorScheme(
         const aide::Application& app)
     {
-        // Update demo icon search path when the OS color scheme changes. A
-        // string-based connection to a QObject slot is used on purpose; see
-        // demo::ColorSchemeReactor for the rationale.
+        // Update demo icon search path when the OS color scheme changes.
         auto reactor =
             std::make_unique<ColorSchemeReactor>(app.appearanceManager());
         QObject::connect(&app.appearanceManager(),
-                         SIGNAL(colorSchemeChanged(aide::ColorScheme)),
+                         &aide::AppearanceManager::colorSchemeChanged,
                          reactor.get(),
-                         SLOT(onColorSchemeChanged(aide::ColorScheme)));
+                         &ColorSchemeReactor::onColorSchemeChanged);
         return reactor;
     }
 

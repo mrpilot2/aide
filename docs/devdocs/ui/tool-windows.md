@@ -204,12 +204,12 @@ The hide button's tooltip in every title bar shows the shortcut of Hide Active T
 | `viewMode(id)` | its View Mode |
 | `isRemovedFromBar(id)` | whether the user removed it from its Tool Window Bar |
 
-The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)`, `activeToolWindowChanged()`, `toolWindowMoved(aide::HierarchicalId)`, `toolWindowViewModeChanged(aide::HierarchicalId)` and `layoutsChanged()` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect with the string-based form, as aIDE's own cross-library connects do:
+The manager emits `toolWindowShown(aide::HierarchicalId)`, `toolWindowHidden(aide::HierarchicalId)`, `activeToolWindowChanged()`, `toolWindowMoved(aide::HierarchicalId)`, `toolWindowViewModeChanged(aide::HierarchicalId)` and `layoutsChanged()` for user actions (hide button, shortcut, focus) and for calls from code alike. Connect to them pointer-to-member:
 
 ```cpp
 QObject::connect(&app.toolWindowManager(),
-                 SIGNAL(toolWindowShown(aide::HierarchicalId)),
-                 myReceiver, SLOT(onToolWindowShown(aide::HierarchicalId)));
+                 &aide::ToolWindowManagerInterface::toolWindowShown,
+                 myReceiver, &MyReceiver::onToolWindowShown);
 ```
 
 `HierarchicalId` has no default constructor, so `QVariant::value<aide::HierarchicalId>()` does not compile; in a `QSignalSpy`, read the argument through `QVariant::constData()`.
