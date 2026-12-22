@@ -15,6 +15,11 @@ void TreeItem::appendChild(TreeItemPtr child)
     m_childItems.push_back(std::move(child));
 }
 
+void TreeItem::removeAllChildren()
+{
+    m_childItems.clear();
+}
+
 void TreeItem::setHiddenUserData(QVariant data)
 {
     m_hiddenUserData = std::move(data);

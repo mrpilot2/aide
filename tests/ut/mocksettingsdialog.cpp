@@ -1,6 +1,10 @@
 #include "mocksettingsdialog.hpp"
 
 #include <iostream>
+#include <utility>
+
+#include <QAbstractItemModel>
+#include <QItemSelection>
 
 using aide::core::UserSelection;
 using aide::test::MockSettingsDialog;
@@ -8,6 +12,7 @@ using aide::test::MockSettingsDialog;
 UserSelection MockSettingsDialog::executeDialog()
 {
     settingsDialogWasExecuted = true;
+    if (whileOpen) { whileOpen(); }
     return userShallAcceptDialog ? UserSelection::Ok : UserSelection::Cancel;
 }
 
@@ -16,9 +21,26 @@ bool MockSettingsDialog::wasSettingsDialogExecuted() const
     return settingsDialogWasExecuted;
 }
 
-void MockSettingsDialog::setTreeModel(
-    std::shared_ptr<QAbstractItemModel> /*model*/)
-{}
+void MockSettingsDialog::setTreeModel(std::shared_ptr<QAbstractItemModel> model)
+{
+    currentTreeModel = std::move(model);
+}
+
+QAbstractItemModel* MockSettingsDialog::treeModel() const
+{
+    return currentTreeModel.get();
+}
+
+void MockSettingsDialog::simulateWhileOpen(std::function<void()> action)
+{
+    whileOpen = std::move(action);
+}
+
+void MockSettingsDialog::forwardSelectionTo(
+    core::SettingsDialogChangePageController& controller)
+{
+    selectionController = &controller;
+}
 
 void MockSettingsDialog::setSelectedPageDisplayName(
     const std::string& displayName)
@@ -36,7 +58,10 @@ void MockSettingsDialog::showSelectedPageWidget(QWidget* widget)
     settingsWidget = widget;
 }
 
-void MockSettingsDialog::showEmptyPageWidget() {}
+void MockSettingsDialog::showEmptyPageWidget()
+{
+    settingsWidget = nullptr;
+}
 
 void MockSettingsDialog::setSearchHistory(const QStringList& entries)
 {
@@ -106,6 +131,10 @@ void MockSettingsDialog::restoreGeometryAndState(
 void MockSettingsDialog::setSelectedGroupIndex(const QModelIndex& index)
 {
     selectedGroupIndex = index;
+
+    if (selectionController != nullptr && index.isValid()) {
+        selectionController->changeSelectedPage({index, index}, {});
+    }
 }
 
 const QModelIndex& MockSettingsDialog::getSelectedGroupIndex() const

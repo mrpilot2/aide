@@ -1,6 +1,9 @@
 #ifndef AIDE_MOCK_SETTINGS_DIALOG_HPP
 #define AIDE_MOCK_SETTINGS_DIALOG_HPP
 
+#include <functional>
+#include <memory>
+
 #include <QKeySequence>
 #include <QList>
 #include <QModelIndex>
@@ -8,6 +11,7 @@
 
 #include <aide/helptopicid.hpp>
 
+#include "settings/settingsdialogchangepagecontroller.hpp"
 #include "settings/settingsdialoginterface.hpp"
 #include "userselection.hpp"
 namespace aide::test
@@ -73,7 +77,24 @@ namespace aide::test
 
         void simulateUserAcceptsDialog(bool accept);
 
+        // Runs \p action inside executeDialog(), i.e. while the dialog is
+        // open.
+        void simulateWhileOpen(std::function<void()> action);
+
+        // Like the real dialog's tree view, reports each valid index passed
+        // to setSelectedGroupIndex() to \p controller as the new selection.
+        void forwardSelectionTo(
+            core::SettingsDialogChangePageController& controller);
+
+        [[nodiscard]] QAbstractItemModel* treeModel() const;
+
     private:
+        std::function<void()> whileOpen;
+
+        core::SettingsDialogChangePageController* selectionController{nullptr};
+
+        std::shared_ptr<QAbstractItemModel> currentTreeModel;
+
         bool settingsDialogWasExecuted{false};
 
         std::string currentDisplayName;

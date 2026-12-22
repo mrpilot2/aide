@@ -186,6 +186,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       showloginfilemanagerusecasetest.cpp
       showsettingsdialogtest.cpp
       showsettingsdialoghelptest.cpp
+      showsettingsdialoglivepagestest.cpp
       textmatchertest.cpp
       thirdpartylicensesdialogtest.cpp
       toolwindowcommandstest.cpp

@@ -23,6 +23,39 @@ SettingsPageGroupTreeModel::SettingsPageGroupTreeModel(
     setupModelData(root());
 }
 
+void SettingsPageGroupTreeModel::rebuild()
+{
+    beginResetModel();
+    root()->removeAllChildren();
+    setupModelData(root());
+    endResetModel();
+}
+
+QString SettingsPageGroupTreeModel::groupNameOf(const QModelIndex& index)
+{
+    if (!index.isValid()) { return {}; }
+
+    const auto* item = static_cast<TreeItem*>(index.internalPointer());
+    return item->getHiddenUserData().toString();
+}
+
+QStringList SettingsPageGroupTreeModel::groupNamesInTreeOrder() const
+{
+    QStringList names;
+    appendGroupNames(QModelIndex(), names);
+    return names;
+}
+
+void SettingsPageGroupTreeModel::appendGroupNames(const QModelIndex& parent,
+                                                  QStringList& names) const
+{
+    for (int row = 0; row < rowCount(parent); ++row) {
+        const auto child = index(row, 0, parent);
+        names << groupNameOf(child);
+        appendGroupNames(child, names);
+    }
+}
+
 std::optional<TreeItemPtr> SettingsPageGroupTreeModel::existingTreeItemForGroup(
     const TreeItemPtr& current, const char* group)
 {

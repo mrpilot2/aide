@@ -151,7 +151,19 @@ Each page needs its own `HierarchicalId`: registering a second page under the sa
 !!! tip
     Pass `AideSettingsProvider::versionableSettings()` for user preferences and `unversionableSettings()` for machine-specific UI state. See [The two settings stores](settings-interface.md#the-two-settings-stores).
 
-The page tree is rebuilt every time the user opens the dialog, so a page registered later, for example by a plugin, appears the next time it is opened.
+Pages can be added at any time. If the Settings dialog is open, the new page appears in its page tree at once.
+
+## Removing a page
+
+`removePage()` takes the page's `HierarchicalId` and returns `false` if no page is registered under it:
+
+```cpp
+app.settingsPageRegistry().removePage(aide::HierarchicalId("My App")("Preferences"));
+```
+
+If the Settings dialog is open, the page leaves its tree at once. If that page was selected, the dialog selects the page that followed it in the tree, or else the page before it. Unapplied changes on a removed page are dropped. If a page's `apply()` removes pages while the user presses Apply or OK, the pages that were registered when Apply started are still applied.
+
+The registry emits `pageAdded` and `pageRemoved` for each change.
 
 ---
 
