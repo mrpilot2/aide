@@ -1,6 +1,7 @@
 #include "notificationgrouptablemodel.hpp"
 
 #include <algorithm>
+#include <iterator>
 #include <utility>
 
 #include <QColor>
@@ -8,6 +9,7 @@
 #include "settings/searchpattern.hpp"
 #include "settings/textmatcher.hpp"
 
+using aide::HierarchicalId;
 using aide::NotificationDisplayType;
 using aide::NotificationGroup;
 using aide::core::NotificationGroupTableModel;
@@ -46,6 +48,20 @@ void NotificationGroupTableModel::setGroups(
             Row{.group = std::move(group), .displayType = defaultType});
     }
     endResetModel();
+}
+
+std::optional<int> NotificationGroupTableModel::removeGroup(
+    const HierarchicalId& id)
+{
+    const auto it = std::ranges::find_if(
+        m_rows, [&id](const Row& row) { return row.group.id == id; });
+    if (it == m_rows.end()) { return {}; }
+
+    const auto row = static_cast<int>(std::distance(m_rows.begin(), it));
+    beginRemoveRows(QModelIndex(), row, row);
+    m_rows.erase(it);
+    endRemoveRows();
+    return row;
 }
 
 // NOLINTNEXTLINE

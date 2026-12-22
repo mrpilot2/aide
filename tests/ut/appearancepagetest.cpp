@@ -125,21 +125,64 @@ TEST_CASE("AppearancePage picks up themes registered after construction",
     auto* combo = page.widget()->findChild<QComboBox*>();
     REQUIRE(combo != nullptr);
 
-    SECTION("theme is absent until the controls are refreshed")
+    SECTION("theme is offered at once")
     {
-        REQUIRE(combo->findText("Demo Blue") == -1);
-    }
-
-    SECTION("reset refreshes the theme list")
-    {
-        page.reset();
         REQUIRE(combo->findText("Demo Blue") != -1);
+        REQUIRE_FALSE(page.isModified());
     }
 
     SECTION("refreshed list keeps the active theme selected")
     {
         page.reset();
         REQUIRE(combo->currentText() == "Light");
+        REQUIRE_FALSE(page.isModified());
+    }
+}
+
+TEST_CASE("AppearancePage follows removed themes", "[AppearancePage]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+    const aide::Theme demoBlue{.name            = "Demo Blue",
+                               .colorScheme     = aide::ColorScheme::Light,
+                               .iconThemeName   = "",
+                               .iconSearchPaths = {}};
+    manager.registerTheme(demoBlue);
+    manager.applyAppearance("Demo Blue", QApplication::font().family(),
+                            TEST_FONT_SIZE);
+
+    AppearancePage page{manager};
+    auto* combo   = page.widget()->findChild<QComboBox*>();
+    auto* spinBox = page.widget()->findChild<QSpinBox*>();
+    REQUIRE(combo != nullptr);
+    REQUIRE(spinBox != nullptr);
+
+    SECTION("shows the fallback when the active theme is removed")
+    {
+        manager.removeTheme("Demo Blue");
+
+        REQUIRE(combo->findText("Demo Blue") == -1);
+        REQUIRE(combo->currentText() == "System");
+        REQUIRE_FALSE(page.isModified());
+    }
+
+    SECTION("keeps unapplied changes")
+    {
+        combo->setCurrentText("Dark");
+        spinBox->setValue(OTHER_FONT_SIZE);
+
+        manager.removeTheme("Demo Blue");
+
+        REQUIRE(combo->currentText() == "Dark");
+        REQUIRE(spinBox->value() == OTHER_FONT_SIZE);
+        REQUIRE(page.isModified());
+    }
+
+    SECTION("shows the theme again when it is back")
+    {
+        manager.removeTheme("Demo Blue");
+        manager.registerTheme(demoBlue);
+
+        REQUIRE(combo->currentText() == "Demo Blue");
         REQUIRE_FALSE(page.isModified());
     }
 }

@@ -25,6 +25,14 @@ void NotificationManager::registerGroup(NotificationGroup group)
     m_groups.insert_or_assign(id, std::move(group));
 }
 
+bool NotificationManager::removeGroup(const HierarchicalId& id)
+{
+    if (m_groups.erase(id) == 0) { return false; }
+
+    emit groupRemoved(id);
+    return true;
+}
+
 std::optional<NotificationGroup> NotificationManager::group(
     const HierarchicalId& id) const
 {

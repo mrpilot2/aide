@@ -1,5 +1,7 @@
 #include <algorithm>
 #include <memory>
+#include <string>
+#include <vector>
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -31,6 +33,13 @@ namespace
         notification.content = "Content";
         return notification;
     }
+
+    NotificationGroup makeGroup(const char* id)
+    {
+        return {.id                 = HierarchicalId(id),
+                .displayName        = id,
+                .defaultDisplayType = NotificationDisplayType::Balloon};
+    }
 } // namespace
 
 TEST_CASE("A new notification manager", "[NotificationManager]")
@@ -57,6 +66,68 @@ TEST_CASE("A new notification manager", "[NotificationManager]")
     {
         REQUIRE_FALSE(manager.group(HierarchicalId("build")).has_value());
     }
+}
+
+TEST_CASE("Removing a notification group removes only that group",
+          "[NotificationManager]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    manager.registerGroup(makeGroup("build"));
+    manager.registerGroup(makeGroup("deploy"));
+
+    REQUIRE(manager.removeGroup(HierarchicalId("build")));
+
+    REQUIRE_FALSE(manager.group(HierarchicalId("build")).has_value());
+    REQUIRE(manager.groups().size() == 1);
+    REQUIRE(manager.groups().front().displayName == "deploy");
+}
+
+TEST_CASE("Removing a notification group announces it", "[NotificationManager]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    manager.registerGroup(makeGroup("build"));
+    std::vector<std::string> removed;
+    QObject::connect(
+        &manager, &NotificationManager::groupRemoved, &manager,
+        [&removed](const HierarchicalId& id) { removed.push_back(id.name()); });
+
+    REQUIRE_FALSE(manager.removeGroup(HierarchicalId("unknown")));
+    REQUIRE(removed.empty());
+
+    manager.removeGroup(HierarchicalId("build"));
+    REQUIRE(removed == std::vector<std::string>{"build"});
+}
+
+TEST_CASE("Removing a notification group keeps its notifications in the log",
+          "[NotificationManager]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    manager.registerGroup(makeGroup("build"));
+    const auto id = manager.post(makeNotification(HierarchicalId("build")));
+
+    manager.removeGroup(HierarchicalId("build"));
+
+    REQUIRE(manager.notification(id).has_value());
+}
+
+TEST_CASE("A notification group registered again has the user's saved choice",
+          "[NotificationManager]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    manager.registerGroup(makeGroup("build"));
+    settings.setValue(HierarchicalId("notifications")("build")("displayType"),
+                      static_cast<int>(NotificationDisplayType::StickyBalloon));
+
+    manager.removeGroup(HierarchicalId("build"));
+    manager.registerGroup(makeGroup("build"));
+
+    const auto id = manager.post(makeNotification(HierarchicalId("build")));
+    REQUIRE(manager.resolvedDisplayType(id) ==
+            NotificationDisplayType::StickyBalloon);
 }
 
 TEST_CASE("Any notification manager", "[NotificationManager]")
