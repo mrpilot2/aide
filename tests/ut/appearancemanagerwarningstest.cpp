@@ -94,7 +94,7 @@ TEST_CASE(
     auto logger = std::make_shared<RecordingLogger>();
     AppearanceManager manager{std::make_shared<MockSettings>(), logger};
     applyTheme(manager, "Dark");
-    const QSignalSpy spy(&manager, SIGNAL(appearanceChanged()));
+    const QSignalSpy spy(&manager, &aide::AppearanceManager::appearanceChanged);
 
     REQUIRE_NOTHROW(applyTheme(manager, "No Such Theme"));
 

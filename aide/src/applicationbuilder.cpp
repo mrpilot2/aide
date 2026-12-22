@@ -98,21 +98,14 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
             *m_notificationManager,
             *(AideSettingsProvider::versionableSettings())));
 
-    // String-based connect on purpose: a pointer-to-member connect references
-    // the sender's and receiver's staticMetaObject data symbols, which are not
-    // exported across DLL boundaries on MSVC (CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS
-    // exports functions, not data). The string form resolves the signal/slot
-    // at runtime via the exported virtual metaObject(), so it links there.
-    QObject::connect(&m_appearanceManager, SIGNAL(appearanceChanged()),
-                     m_mainWindow.get(), SLOT(refreshIcons()));
+    QObject::connect(&m_appearanceManager,
+                     &aide::AppearanceManager::appearanceChanged,
+                     m_mainWindow.get(), &gui::MainWindow::refreshIcons);
 
-    // Same string-based-connect reasoning as above: NotificationManager
-    // (AideCore) is the sender, NotificationBalloonHost (AideGui) the
-    // receiver, so a pointer-to-member connect would not link on MSVC.
     QObject::connect(m_notificationManager.get(),
-                     SIGNAL(notificationPosted(aide::NotificationId)),
+                     &aide::NotificationManager::notificationPosted,
                      m_notificationBalloonHost.get(),
-                     SLOT(onNotificationPosted(aide::NotificationId)));
+                     &gui::NotificationBalloonHost::onNotificationPosted);
 }
 
 aide::AppearanceManager& ApplicationBuilder::appearanceManager()
