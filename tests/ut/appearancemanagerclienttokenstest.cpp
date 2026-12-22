@@ -84,7 +84,7 @@ TEST_CASE("AppearanceManager defineToken at runtime emits appearanceChanged",
 {
     AppearanceManager manager{std::make_shared<MockSettings>()};
     applyTheme(manager, "Dark");
-    const QSignalSpy spy(&manager, SIGNAL(appearanceChanged()));
+    const QSignalSpy spy(&manager, &aide::AppearanceManager::appearanceChanged);
 
     manager.defineToken("dps-bar", QColor("#112233"), QColor("#aabbcc"));
 

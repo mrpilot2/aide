@@ -3,11 +3,10 @@
 #include <algorithm>
 #include <ranges>
 
-#include <QObject>
-
-#include <aide/notificationmanagerinterface.hpp>
+#include <aide/notificationmanager.hpp>
 
 using aide::NotificationId;
+using aide::NotificationManager;
 using aide::core::NotificationLogModel;
 
 NotificationLogModel::NotificationLogModel(
@@ -20,15 +19,15 @@ NotificationLogModel::NotificationLogModel(
     // reverse once here so the model itself is newest-first throughout.
     std::ranges::reverse(m_entries);
 
-    if (const auto* source = dynamic_cast<QObject*>(&m_manager)) {
-        connect(source, SIGNAL(notificationPosted(aide::NotificationId)), this,
-                SLOT(onNotificationPosted(aide::NotificationId)));
-        connect(source, SIGNAL(notificationRemoved(aide::NotificationId)), this,
-                SLOT(onNotificationRemoved(aide::NotificationId)));
-        connect(source, SIGNAL(notificationUpdated(aide::NotificationId)), this,
-                SLOT(onNotificationUpdated(aide::NotificationId)));
-        connect(source, SIGNAL(notificationsCleared()), this,
-                SLOT(onNotificationsCleared()));
+    if (const auto* source = dynamic_cast<NotificationManager*>(&m_manager)) {
+        connect(source, &NotificationManager::notificationPosted, this,
+                &NotificationLogModel::onNotificationPosted);
+        connect(source, &NotificationManager::notificationRemoved, this,
+                &NotificationLogModel::onNotificationRemoved);
+        connect(source, &NotificationManager::notificationUpdated, this,
+                &NotificationLogModel::onNotificationUpdated);
+        connect(source, &NotificationManager::notificationsCleared, this,
+                &NotificationLogModel::onNotificationsCleared);
     }
 }
 

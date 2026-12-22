@@ -48,11 +48,11 @@ Flag: the context-less overload `connect(sender, &Sender::sig, [this] { … })` 
 
 ### String-based connect across aIDE libraries
 
-A `connect` whose sender and receiver are `QObject` classes from *different* aIDE libraries (`AideCore`, `AideGui`, `AideUtils`, `AideLogger`, the application library, or a test binary against any of them) uses the `SIGNAL()`/`SLOT()` string form, with the rationale comment copied from `aide/src/applicationbuilder.cpp`. Pointer-to-member connects are fine within one library, to Qt's own classes, and to public classes that carry their library's export macro (see "Public classes carry their library's export macro").
+A `connect` or `QSignalSpy` names signals and slots pointer-to-member. If the class is in another aIDE library, give it that library's export macro, even when its header is not public (as `MainWindow` has `AIDEGUI_EXPORT`); if the slot is private but connected from outside, make it public. The `SIGNAL()`/`SLOT()` string form is only for a sender whose class is unknown at compile time; aIDE has no such connect today.
 
-Flag: a new pointer-to-member connect between classes from two aIDE libraries where the class declaring the signal or slot has no export macro.
+Flag: a string-based connect that an export macro or a public slot would make unnecessary; or a new pointer-to-member connect to a signal or slot of an unexported class from another aIDE library.
 
-**Why:** the pointer-to-member form references `staticMetaObject`, a data symbol, and `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` exports only functions, so for a class without an export macro it fails to link on MSVC shared builds. Only the Windows shared CI job catches this; Linux builds pass.
+**Why:** the pointer-to-member form references the `staticMetaObject` of the signal's and the slot's class, a data symbol, and `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` exports only functions, so without an export macro it fails to link on MSVC shared builds. Only the Windows shared CI job catches this; Linux builds pass. The string form is checked only at run time, so it stays the exception.
 
 ### Process-global state is per module
 

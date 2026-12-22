@@ -132,7 +132,7 @@ TEST_CASE("Any notification manager", "[NotificationManager]")
     SECTION("post emits notificationPosted")
     {
         const QSignalSpy spy(&manager,
-                             SIGNAL(notificationPosted(aide::NotificationId)));
+                             &aide::NotificationManager::notificationPosted);
 
         manager.post(makeNotification(groupId));
 
@@ -141,7 +141,8 @@ TEST_CASE("Any notification manager", "[NotificationManager]")
 
     SECTION("post sets hasUnread")
     {
-        const QSignalSpy spy(&manager, SIGNAL(unreadChanged(bool)));
+        const QSignalSpy spy(&manager,
+                             &aide::NotificationManager::unreadChanged);
 
         manager.post(makeNotification(groupId));
 
@@ -164,7 +165,7 @@ TEST_CASE("Any notification manager", "[NotificationManager]")
         const auto id = manager.post(makeNotification(groupId));
 
         const QSignalSpy spy(&manager,
-                             SIGNAL(notificationUpdated(aide::NotificationId)));
+                             &aide::NotificationManager::notificationUpdated);
 
         manager.markRead(id);
 
@@ -183,7 +184,7 @@ TEST_CASE("Any notification manager", "[NotificationManager]")
         const auto id = manager.post(makeNotification(groupId));
 
         const QSignalSpy spy(&manager,
-                             SIGNAL(notificationRemoved(aide::NotificationId)));
+                             &aide::NotificationManager::notificationRemoved);
 
         manager.remove(id);
 
@@ -194,7 +195,7 @@ TEST_CASE("Any notification manager", "[NotificationManager]")
     SECTION("removing a non existing notification does not emit a signal")
     {
         const QSignalSpy spy(&manager,
-                             SIGNAL(notificationRemoved(aide::NotificationId)));
+                             &aide::NotificationManager::notificationRemoved);
 
         manager.remove(aide::NotificationId{NON_EXISTENT_NOTIFICATION_ID});
 
@@ -206,7 +207,8 @@ TEST_CASE("Any notification manager", "[NotificationManager]")
         manager.post(makeNotification(groupId));
         manager.post(makeNotification(groupId));
 
-        const QSignalSpy spy(&manager, SIGNAL(notificationsCleared()));
+        const QSignalSpy spy(&manager,
+                             &aide::NotificationManager::notificationsCleared);
 
         manager.clearAll();
 

@@ -203,8 +203,9 @@ TEST_CASE("Dropping a Tool Window hides the one visible at that place",
             .setInitiallyVisible(true),
         logContent);
     fixture.showMainWindow();
-    const QSignalSpy hidden(&fixture.manager(),
-                            SIGNAL(toolWindowHidden(aide::HierarchicalId)));
+    const QSignalSpy hidden(
+        &fixture.manager(),
+        &aide::ToolWindowManagerInterface::toolWindowHidden);
 
     // The left half of the bottom edge is Bottom/Primary.
     fixture.dragTitleBar(PROJECT, fixture.onBottomEdge(LEFT_HALF));
@@ -225,8 +226,9 @@ TEST_CASE("A Tool Window dropped outside the six places stays where it was",
     AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
     const DraggableProject fixture;
     fixture.showMainWindow();
-    const QSignalSpy hidden(&fixture.manager(),
-                            SIGNAL(toolWindowHidden(aide::HierarchicalId)));
+    const QSignalSpy hidden(
+        &fixture.manager(),
+        &aide::ToolWindowManagerInterface::toolWindowHidden);
     const auto centralRect = fixture.rect(*fixture.central);
 
     // The central area, then the top edge, which has no place.
@@ -394,8 +396,9 @@ TEST_CASE("Dropping a Tool Window onto the active one makes it active instead",
     logContent->setFocus();
     QCoreApplication::processEvents();
     REQUIRE(fixture.manager().activeToolWindow() == LOG);
-    const QSignalSpy activeChanged(&fixture.manager(),
-                                   SIGNAL(activeToolWindowChanged()));
+    const QSignalSpy activeChanged(
+        &fixture.manager(),
+        &aide::ToolWindowManagerInterface::activeToolWindowChanged);
 
     fixture.dragTitleBar(PROJECT, fixture.onBottomEdge(LEFT_HALF));
 

@@ -128,7 +128,7 @@ TEST_CASE("AppearanceManager addStyleSheet at runtime emits appearanceChanged",
 {
     AppearanceManager manager{std::make_shared<MockSettings>()};
     applyTheme(manager, "Light");
-    const QSignalSpy spy(&manager, SIGNAL(appearanceChanged()));
+    const QSignalSpy spy(&manager, &aide::AppearanceManager::appearanceChanged);
 
     manager.addStyleSheet("QLabel#client { margin: 1px; }");
 

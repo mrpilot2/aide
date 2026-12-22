@@ -19,9 +19,8 @@ namespace aide::core
     // (#155). Queries NotificationManagerInterface for the initial log, then
     // stays live by connecting to the concrete NotificationManager's signals
     // -- the interface itself carries none (#145) -- via a dynamic_cast to
-    // QObject, the same string-based-connect DLL-safety convention used at
-    // ApplicationBuilder wiring time, so this model works standalone for any
-    // consumer holding only a NotificationManagerInterface&.
+    // it, so a consumer needs only a NotificationManagerInterface&. Any other
+    // implementation shows its initial log without live updates.
     class NotificationLogModel : public QAbstractListModel
     {
         Q_OBJECT
