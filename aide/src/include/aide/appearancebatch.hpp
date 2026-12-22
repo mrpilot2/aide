@@ -17,8 +17,8 @@ namespace aide
      * changed. Until then color(), metric(), colorScheme() and the application
      * style sheet keep their previous values.
      *
-     * AppearanceManager::applyAppearance() still applies at once. The manager
-     * must outlive the batch.
+     * AppearanceManager::applyAppearance() still applies at once, and so does
+     * registering the user's saved Theme. The manager must outlive the batch.
      */
     class AIDECORE_EXPORT AppearanceBatch
     {

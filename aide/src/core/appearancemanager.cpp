@@ -158,10 +158,9 @@ bool AppearanceManager::addTheme(Theme theme)
 
 void AppearanceManager::honorPersistedThemeIfPending(const QString& themeName)
 {
-    // When the constructor ran restoreFromSettings() this theme may not have
-    // existed yet (clients register themes after the manager is built), so
-    // the persisted selection fell back to the default. Now that the theme is
-    // available, honor the user's stored choice.
+    // The saved Theme may be missing for a while: when it is registered only
+    // after the constructor ran restoreFromSettings(), or when it was removed.
+    // System stands in for it until it is (back) here.
     const auto savedTheme = savedThemeName();
     if (savedTheme != themeName || m_activeThemeName == savedTheme) { return; }
 
@@ -360,9 +359,6 @@ void AppearanceManager::applyAppearance(const QString& themeName,
 
     const auto oldScheme = colorScheme();
 
-    const auto keepSavedTheme = themeName == m_activeThemeName &&
-                                findTheme(savedThemeName()) == nullptr;
-
     m_activeThemeName = themeName;
     m_activeFont      = QFont{fontFamily, fontSizePoints};
 
@@ -371,9 +367,7 @@ void AppearanceManager::applyAppearance(const QString& themeName,
     applyTheme(*theme);
     QApplication::setFont(m_activeFont);
 
-    if (!keepSavedTheme) {
-        m_settings->setValue(settingsKeys().theme, themeName);
-    }
+    m_settings->setValue(settingsKeys().theme, themeName);
     m_settings->setValue(settingsKeys().fontFamily, fontFamily);
     m_settings->setValue(settingsKeys().fontSize, fontSizePoints);
 
@@ -383,6 +377,17 @@ void AppearanceManager::applyAppearance(const QString& themeName,
     emit appearanceChanged();
 
     updateSystemThemeConnection();
+}
+
+void AppearanceManager::applyFont(const QString& fontFamily, int fontSizePoints)
+{
+    m_activeFont = QFont{fontFamily, fontSizePoints};
+    QApplication::setFont(m_activeFont);
+
+    m_settings->setValue(settingsKeys().fontFamily, fontFamily);
+    m_settings->setValue(settingsKeys().fontSize, fontSizePoints);
+
+    emit appearanceChanged();
 }
 
 void AppearanceManager::applyTheme(const Theme& theme)

@@ -170,7 +170,7 @@ choice is applied when it is registered.
 
 ### Removing contributions
 
-Whatever was added at runtime can be removed again:
+Themes, Client Tokens and style sheets added at runtime can be removed again:
 
 ```cpp
 auto& appearance = app.appearanceManager();
@@ -201,7 +201,8 @@ Each returns `false` if there was nothing to remove. On its own, each call
 re-applies the active Theme if the change affects it. An `AppearanceBatch`
 (`aide/appearancebatch.hpp`) puts that off until the batch is destroyed, which
 also avoids warnings about a token that is removed before the style sheet using
-it. It works the same for adding tokens and style sheets.
+it. It works the same for adding tokens and style sheets; registering the
+user's saved Theme still applies at once.
 
 ### Errors
 

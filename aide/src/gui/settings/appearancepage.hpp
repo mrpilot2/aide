@@ -54,6 +54,8 @@ namespace aide
 
             void syncControlsToManager();
             void onThemesChanged();
+            void repopulateThemes();
+            [[nodiscard]] bool isThemePicked() const;
             void addToolWindowsSection();
             void syncToolWindowControls();
             [[nodiscard]] core::ToolWindowAppearance shownToolWindowAppearance()
@@ -68,6 +70,9 @@ namespace aide
             ToolWindowControls m_toolWindowControls;
 
             QString m_appliedTheme;
+            // The user's unapplied pick when the registered Themes last
+            // changed. It counts even if it is the active Theme by now.
+            QString m_pendingThemePick;
             QString m_appliedFontFamily;
             int m_appliedFontSize{0};
         };
