@@ -48,9 +48,9 @@ Flag: the context-less overload `connect(sender, &Sender::sig, [this] { … })` 
 
 ### String-based connect across aIDE libraries
 
-A `connect` or `QSignalSpy` names signals and slots pointer-to-member. If the class is in another aIDE library, give it that library's export macro, even when its header is not public (as `MainWindow` has `AIDEGUI_EXPORT`); if the slot is private but connected from outside, make it public. The `SIGNAL()`/`SLOT()` string form is only for a sender whose class is unknown at compile time; aIDE has no such connect today.
+A `connect` or `QSignalSpy` names signals and slots pointer-to-member. If the class is in another aIDE library, give it that library's export macro, even when its header is not public (as `MainWindow` has `AIDEGUI_EXPORT`); if the slot is private but connected from outside, make it public. The `SIGNAL()`/`SLOT()` string form is only for a sender whose class is unknown at compile time; aIDE has no such connect today. A string-based connect carries a `// string-connect: <reason>` comment; `tools/check-string-connects.sh` (a pre-commit hook) rejects one without it.
 
-Flag: a string-based connect that an export macro or a public slot would make unnecessary; or a new pointer-to-member connect to a signal or slot of an unexported class from another aIDE library.
+Flag: a `string-connect:` reason that an export macro or a public slot would remove; or a new pointer-to-member connect to a signal or slot of an unexported class from another aIDE library.
 
 **Why:** the pointer-to-member form references the `staticMetaObject` of the signal's and the slot's class, a data symbol, and `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` exports only functions, so without an export macro it fails to link on MSVC shared builds. Only the Windows shared CI job catches this; Linux builds pass. The string form is checked only at run time, so it stays the exception.
 
@@ -82,9 +82,9 @@ Flag: a new third-party include or a private-header include in a public header, 
 
 ### Public classes carry their library's export macro
 
-A class or free function in `aide/src/include/aide/` that is defined in an aIDE library is marked with the export macro of the library that defines it: `AIDECORE_EXPORT`, `AIDELOGGER_EXPORT`, `AIDEUTILS_EXPORT`, `AIDEWIDGETS_EXPORT`, `AIDEGUI_EXPORT` or `AIDEAPPLICATION_EXPORT`, from the generated `<aide/…_export.h>` header (`cmake/AideExportHeader.cmake`). A header that only declares types defined entirely inline (enums, aggregates, templates, interfaces whose members are all pure or inline) needs no macro.
+A class or free function in `aide/src/include/aide/` that is defined in an aIDE library is marked with the export macro of the library whose `FILE_SET HEADERS` lists the header: `AIDECORE_EXPORT`, `AIDELOGGER_EXPORT`, `AIDEUTILS_EXPORT`, `AIDEWIDGETS_EXPORT`, `AIDEGUI_EXPORT` or `AIDEAPPLICATION_EXPORT`, from the generated `<aide/…_export.h>` header (`cmake/AideExportHeader.cmake`). A header that only declares types defined entirely inline (enums, aggregates, templates, interfaces whose members are all pure or inline) needs no macro. `tools/check-public-exports.sh` (a pre-commit hook) enforces the macro on classes with `Q_OBJECT` or declared-only members and on free functions, checks it matches the owning library, and requires every public header to be in a `FILE_SET HEADERS`.
 
-Flag: a new public class with out-of-line members, a vtable or `Q_OBJECT`, or a new public free function, without the macro; or a macro from a library other than the one whose `.cpp` defines it.
+Flag: a header listed in the `FILE_SET HEADERS` of a library other than the one whose `.cpp` defines its classes, since the hook trusts the file set.
 
 **Why:** plugins use aIDE across library borders (ADR 0005). On Windows `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` exports functions only, not data such as `staticMetaObject`, and the importing side needs `__declspec(dllimport)`. In static builds the macros expand to nothing.
 
