@@ -23,26 +23,6 @@ using aide::test::NullLogger;
 
 namespace
 {
-    // Calls a hook from apply(), e.g. to remove a page while Apply runs.
-    class PageWithApplyHook : public MockSettingsPage
-    {
-    public:
-        PageWithApplyHook(const HierarchicalId& group,
-                          std::function<void()> hook)
-            : MockSettingsPage(group)
-            , m_hook(std::move(hook))
-        {}
-
-        void apply() override
-        {
-            MockSettingsPage::apply();
-            if (m_hook) { m_hook(); }
-        }
-
-    private:
-        std::function<void()> m_hook;
-    };
-
     struct Fixture
     {
         std::shared_ptr<MockSettingsDialog> view{
@@ -234,19 +214,16 @@ TEST_CASE("Removing the only modified page disables the Apply button")
     REQUIRE_FALSE(applyEnabledAfterRemoval);
 }
 
-TEST_CASE("Removing a page during Apply still applies every modified page")
+TEST_CASE("Removing a page during Apply skips the removed page")
 {
     Fixture fix;
-    auto& registry   = fix.registry;
-    const auto first = std::make_shared<PageWithApplyHook>(
-        HierarchicalId("First"), [&registry] {
-            registry.removePage(HierarchicalId("First"));
-            registry.removePage(HierarchicalId("Second"));
-        });
-    const auto second =
-        std::make_shared<MockSettingsPage>(HierarchicalId("Second"));
-    registry.addPage(first);
-    registry.addPage(second);
+    auto& registry    = fix.registry;
+    const auto first  = fix.addPage("First");
+    const auto second = fix.addPage("Second");
+    first->setApplyHook([&registry] {
+        registry.removePage(HierarchicalId("First"));
+        registry.removePage(HierarchicalId("Second"));
+    });
 
     fix.view->simulateWhileOpen([&fix, &first, &second] {
         first->simulateModified(true);
@@ -257,32 +234,32 @@ TEST_CASE("Removing a page during Apply still applies every modified page")
     fix.useCase.showSettingsDialog();
 
     REQUIRE(first->wasApplyCalled());
-    REQUIRE(second->wasApplyCalled());
+    REQUIRE_FALSE(second->wasApplyCalled());
     REQUIRE(registry.settingsPages().empty());
 }
 
-TEST_CASE("Removing a page during OK still applies every modified page")
+TEST_CASE("Removing a page during OK skips the removed page")
 {
     Fixture fix;
-    auto& registry   = fix.registry;
-    const auto first = std::make_shared<PageWithApplyHook>(
-        HierarchicalId("First"),
+    auto& registry    = fix.registry;
+    const auto first  = fix.addPage("First");
+    const auto second = fix.addPage("Second");
+    const auto third  = fix.addPage("Third");
+    first->setApplyHook(
         [&registry] { registry.removePage(HierarchicalId("Second")); });
-    const auto second =
-        std::make_shared<MockSettingsPage>(HierarchicalId("Second"));
-    registry.addPage(first);
-    registry.addPage(second);
 
     fix.view->simulateUserAcceptsDialog(true);
-    fix.view->simulateWhileOpen([&first, &second] {
+    fix.view->simulateWhileOpen([&first, &second, &third] {
         first->simulateModified(true);
         second->simulateModified(true);
+        third->simulateModified(true);
     });
 
     fix.useCase.showSettingsDialog();
 
     REQUIRE(first->wasApplyCalled());
-    REQUIRE(second->wasApplyCalled());
+    REQUIRE_FALSE(second->wasApplyCalled());
+    REQUIRE(third->wasApplyCalled());
 }
 
 TEST_CASE("A closed settings dialog releases the selected page when removed")

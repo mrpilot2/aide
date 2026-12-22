@@ -89,6 +89,12 @@ uint16_t MockSettingsPage::numberOfTimesResetWasCalled() const
 void MockSettingsPage::apply()
 {
     applyWasCalled = true;
+    if (applyHook) { applyHook(); }
+}
+
+void MockSettingsPage::setApplyHook(std::function<void()> hook)
+{
+    applyHook = std::move(hook);
 }
 bool MockSettingsPage::wasApplyCalled() const
 {

@@ -1,6 +1,7 @@
 #ifndef AIDE_MOCK_SETTINGS_PAGE_HPP
 #define AIDE_MOCK_SETTINGS_PAGE_HPP
 
+#include <functional>
 #include <optional>
 
 #include <aide/settings/settingspage.hpp>
@@ -55,6 +56,10 @@ namespace aide::test
 
         [[nodiscard]] bool wasApplyCalled() const;
 
+        // Runs \p hook at the end of each apply(), e.g. to remove pages
+        // while Apply runs.
+        void setApplyHook(std::function<void()> hook);
+
     private:
         std::shared_ptr<QWidget> mockWidget;
 
@@ -69,6 +74,8 @@ namespace aide::test
         std::optional<QStringList> overriddenGroupTitles;
 
         std::optional<HelpTopicId> declaredHelpTopicId;
+
+        std::function<void()> applyHook;
     };
 } // namespace aide::test
 

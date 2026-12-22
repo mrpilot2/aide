@@ -72,10 +72,7 @@ void ShowSettingsDialog::showSettingsDialog(
 
     saveGeometryAndState.restoreGeometryAndState();
 
-    std::ranges::for_each(pagesSnapshot(), [](const auto& p) {
-        (*p).reset();
-        p->widget()->setVisible(false);
-    });
+    std::ranges::for_each(pagesSnapshot(), &prepareForDisplay);
 
     // An explicitly requested page (e.g. NotificationView's "Notification
     // Settings..." overflow entry) always wins over the persisted
@@ -402,13 +399,23 @@ aide::core::SettingsPageList ShowSettingsDialog::pagesSnapshot() const
     return m_registry.settingsPages();
 }
 
+bool ShowSettingsDialog::isRegistered(const SettingsPagePtr& page) const
+{
+    return std::ranges::find(m_registry.settingsPages(), page) !=
+           m_registry.settingsPages().end();
+}
+
+void ShowSettingsDialog::prepareForDisplay(const SettingsPagePtr& page)
+{
+    (*page).reset();
+    page->widget()->setVisible(false);
+}
+
 void ShowSettingsDialog::onPageAdded(const SettingsPagePtr& page)
 {
     if (!m_dialogIsOpen || treeModel == nullptr) { return; }
 
-    // Same state as the pages present when the dialog opened.
-    (*page).reset();
-    page->widget()->setVisible(false);
+    prepareForDisplay(page);
 
     refreshTree(m_selectedGroup);
 }
@@ -482,14 +489,16 @@ QModelIndex ShowSettingsDialog::selectableIndexOf(
 void ShowSettingsDialog::resetModifiedSettingsPages() const
 {
     for (const auto& page : pagesSnapshot()) {
-        if (page->isModified()) { (*page).reset(); }
+        if (page->isModified() && isRegistered(page)) { (*page).reset(); }
     }
 }
 
 void ShowSettingsDialog::applyModifiedSettingsPages()
 {
     for (const auto& page : pagesSnapshot()) {
-        if (page->isModified()) {
+        // A page removed by an earlier page's apply() is skipped: its owner
+        // (e.g. a stopped plugin) may no longer expect calls.
+        if (page->isModified() && isRegistered(page)) {
             page->apply();
             if (page == currentlySelectedPage) { anyGuiElementHasChanged(); }
         }
