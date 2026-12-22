@@ -44,6 +44,9 @@ AppearancePage::AppearancePage(aide::AppearanceManager& manager,
     if (m_toolWindows != nullptr) { addToolWindowsSection(); }
 
     syncControlsToManager();
+
+    connect(&m_manager, &AppearanceManager::themesChanged, this,
+            &AppearancePage::onThemesChanged);
 }
 
 void AppearancePage::addToolWindowsSection()
@@ -137,9 +140,6 @@ QStringList AppearancePage::groupTitles() const
 
 void AppearancePage::syncControlsToManager()
 {
-    // Repopulate the theme list rather than doing it once in the constructor:
-    // consumers may register themes after ApplicationBuilder (and thus this
-    // page) is constructed, so refresh whenever the dialog is (re)opened.
     const QSignalBlocker blocker(m_themeCombo);
     m_themeCombo->clear();
     m_themeCombo->addItems(m_manager.themeNames());
@@ -156,6 +156,22 @@ void AppearancePage::syncControlsToManager()
     m_appliedFontSize   = m_fontSizeSpinBox->value();
 
     syncToolWindowControls();
+}
+
+void AppearancePage::onThemesChanged()
+{
+    const auto selected          = m_themeCombo->currentText();
+    const auto hasUnappliedTheme = selected != m_appliedTheme;
+
+    const QSignalBlocker blocker(m_themeCombo);
+    m_themeCombo->clear();
+    m_themeCombo->addItems(m_manager.themeNames());
+
+    // Removing the active Theme, or registering the saved one, changes the
+    // active Theme too. An unapplied choice that still exists stays.
+    m_appliedTheme = m_manager.activeThemeName();
+    m_themeCombo->setCurrentText(m_appliedTheme);
+    if (hasUnappliedTheme) { m_themeCombo->setCurrentText(selected); }
 }
 
 void AppearancePage::reset()

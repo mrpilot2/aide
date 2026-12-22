@@ -59,6 +59,13 @@ namespace
             m_groups.push_back(std::move(group));
         }
 
+        bool removeGroup(const HierarchicalId& id) override
+        {
+            return std::erase_if(m_groups, [&id](const auto& group) {
+                       return group.id == id;
+                   }) > 0;
+        }
+
         [[nodiscard]] std::optional<NotificationGroup> group(
             const HierarchicalId& /*id*/) const override
         {

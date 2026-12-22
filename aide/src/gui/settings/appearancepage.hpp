@@ -53,6 +53,7 @@ namespace aide
             };
 
             void syncControlsToManager();
+            void onThemesChanged();
             void addToolWindowsSection();
             void syncToolWindowControls();
             [[nodiscard]] core::ToolWindowAppearance shownToolWindowAppearance()
