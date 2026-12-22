@@ -8,7 +8,7 @@ Judgement calls for review. Anything formatting, clang-tidy or cppcheck enforces
 
 Test doubles live in `tests/ut/` as shared files: `mock*`, `spy*`, `nulllogger`, `recordinglogger`, `capturedmacrolog`. When a test needs a double for an interface that already has one, extend the shared double (a new flag, setter or recorded value) and reuse it.
 
-Flag: a test-local class in an anonymous namespace that implements an interface which already has a shared double, or a near-copy of one that already exists in another test file.
+Flag: a test-local class in an anonymous namespace that implements an interface which already has a shared double, or a near-copy of one that already exists in another test file. (Subclasses of a shared double are rejected by the `check-test-doubles` pre-commit hook.)
 
 **Why:** when an interface gains a method, every copy has to be edited, and the copies drift apart in what they record.
 
@@ -123,6 +123,14 @@ A change to an item model's backing data is wrapped in the matching `begin…`/`
 Flag: backing data changed with no `begin…` call, a `begin…` whose indices don't match what's then changed, `layoutChanged` used for insert/remove, or `dataChanged` with an empty role list when only some roles changed.
 
 **Why:** views and proxies cache persistent indexes; an unbracketed change corrupts them and crashes later, far from the cause.
+
+### A reset under a live view restores the view's state
+
+`beginResetModel()` on a model that a visible view shows drops the view's expanded nodes, selection and scroll position. Prefer row inserts and removes; when a reset is simpler, save that state before it and restore it after.
+
+Flag: a reset that can happen while the user is working in the view (e.g. triggered by a registry signal), with nothing restoring expansion or selection. Unit tests with a mock view cannot show this; reason from the real `QTreeView`/`QTableView`.
+
+**Why:** the user's place in the view vanishes for a change they did not make.
 
 ## GUI and platforms
 
