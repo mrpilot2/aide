@@ -4,9 +4,11 @@
 #include <string>
 #include <vector>
 
+#include <aide/aidecore_export.h>
+
 namespace aide
 {
-    class HierarchicalId
+    class AIDECORE_EXPORT HierarchicalId
     {
     public:
         using const_iterator = std::vector<const char*>::const_iterator;

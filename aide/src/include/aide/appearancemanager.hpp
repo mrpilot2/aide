@@ -10,6 +10,7 @@
 #include <QObject>
 #include <QStringList>
 
+#include <aide/aidecore_export.h>
 #include <aide/appearanceregistrations.hpp>
 #include <aide/colorscheme.hpp>
 #include <aide/loggerinterface.hpp>
@@ -21,7 +22,7 @@ namespace aide
 {
     class SettingsInterface;
 
-    class AppearanceManager : public QObject
+    class AIDECORE_EXPORT AppearanceManager : public QObject
     {
         Q_OBJECT
 

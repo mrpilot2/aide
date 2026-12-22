@@ -2,9 +2,10 @@
 #ifndef AIDE_LOG_HELPER_MACROS_HPP
 #define AIDE_LOG_HELPER_MACROS_HPP
 
+#include <aide/logger/aidelogger_export.h>
 #include <spdlog/spdlog.h>
 
-class LoggerMacros
+class AIDELOGGER_EXPORT LoggerMacros
 {
 public:
     static std::shared_ptr<spdlog::logger> getLogger(const std::string& name);

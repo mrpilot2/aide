@@ -48,11 +48,11 @@ Flag: the context-less overload `connect(sender, &Sender::sig, [this] { … })` 
 
 ### String-based connect across aIDE libraries
 
-A `connect` whose sender and receiver are `QObject` classes from *different* aIDE libraries (`AideCore`, `AideGui`, `AideUtils`, `AideLogger`, the application library, or a test binary against any of them) uses the `SIGNAL()`/`SLOT()` string form, with the rationale comment copied from `aide/src/applicationbuilder.cpp`. Pointer-to-member connects are fine within one library and to Qt's own classes.
+A `connect` whose sender and receiver are `QObject` classes from *different* aIDE libraries (`AideCore`, `AideGui`, `AideUtils`, `AideLogger`, the application library, or a test binary against any of them) uses the `SIGNAL()`/`SLOT()` string form, with the rationale comment copied from `aide/src/applicationbuilder.cpp`. Pointer-to-member connects are fine within one library, to Qt's own classes, and to public classes that carry their library's export macro (see "Public classes carry their library's export macro").
 
-Flag: a new pointer-to-member connect between classes from two aIDE libraries.
+Flag: a new pointer-to-member connect between classes from two aIDE libraries where the class declaring the signal or slot has no export macro.
 
-**Why:** the pointer-to-member form references `staticMetaObject`, a data symbol, and `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` exports only functions, so it fails to link on MSVC shared builds. Only the Windows shared CI job catches this; Linux builds pass.
+**Why:** the pointer-to-member form references `staticMetaObject`, a data symbol, and `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` exports only functions, so for a class without an export macro it fails to link on MSVC shared builds. Only the Windows shared CI job catches this; Linux builds pass.
 
 ### Process-global state is per module
 
@@ -79,6 +79,14 @@ Headers under `aide/src/include/aide/` are the consumer API. They forward-declar
 Flag: a new third-party include or a private-header include in a public header, or a new data member on a public class that could live in the pimpl.
 
 **Why:** every include in a public header becomes a compile-time dependency for every consumer, and every data member change breaks their ABI.
+
+### Public classes carry their library's export macro
+
+A class or free function in `aide/src/include/aide/` that is defined in an aIDE library is marked with the export macro of the library that defines it: `AIDECORE_EXPORT`, `AIDELOGGER_EXPORT`, `AIDEUTILS_EXPORT`, `AIDEWIDGETS_EXPORT`, `AIDEGUI_EXPORT` or `AIDEAPPLICATION_EXPORT`, from the generated `<aide/…_export.h>` header (`cmake/AideExportHeader.cmake`). A header that only declares types defined entirely inline (enums, aggregates, templates, interfaces whose members are all pure or inline) needs no macro.
+
+Flag: a new public class with out-of-line members, a vtable or `Q_OBJECT`, or a new public free function, without the macro; or a macro from a library other than the one whose `.cpp` defines it.
+
+**Why:** plugins use aIDE across library borders (ADR 0005). On Windows `CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS` exports functions only, not data such as `staticMetaObject`, and the importing side needs `__declspec(dllimport)`. In static builds the macros expand to nothing.
 
 ## Strings and i18n
 

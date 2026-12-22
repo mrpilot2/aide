@@ -1,6 +1,7 @@
 #ifndef AIDE_WIDGET_HELP_TOPIC_HPP
 #define AIDE_WIDGET_HELP_TOPIC_HPP
 
+#include <aide/aidecore_export.h>
 #include <aide/helptopicid.hpp>
 
 class QWidget;
@@ -17,14 +18,14 @@ namespace aide
      * parent chain to the first widget with a topic, stopping at the focused
      * widget's window, so a topic on a container covers its children.
      */
-    void setHelpTopic(QWidget* widget, const HelpTopicId& id);
+    AIDECORE_EXPORT void setHelpTopic(QWidget* widget, const HelpTopicId& id);
 
     /**
      * @brief The Help Topic bound to this widget itself, or an empty ID.
      *
      * Parents are not consulted.
      */
-    [[nodiscard]] HelpTopicId helpTopic(const QWidget* widget);
+    [[nodiscard]] AIDECORE_EXPORT HelpTopicId helpTopic(const QWidget* widget);
 } // namespace aide
 
 #endif // AIDE_WIDGET_HELP_TOPIC_HPP

@@ -3,11 +3,13 @@
 
 #include <QVariant>
 
+#include <aide/aidecore_export.h>
+
 namespace aide
 {
     class HierarchicalId;
 
-    class SettingsInterface
+    class AIDECORE_EXPORT SettingsInterface
     {
     public:
         virtual ~SettingsInterface();
