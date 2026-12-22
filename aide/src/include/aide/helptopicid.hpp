@@ -4,6 +4,8 @@
 #include <QMetaType>
 #include <QString>
 
+#include <aide/aidecore_export.h>
+
 namespace aide
 {
     /**
@@ -15,7 +17,7 @@ namespace aide
      * make the input invalid: it then becomes an empty ID (no topic) and a
      * warning is logged. No exceptions are thrown.
      */
-    class HelpTopicId
+    class AIDECORE_EXPORT HelpTopicId
     {
     public:
         HelpTopicId() = default;

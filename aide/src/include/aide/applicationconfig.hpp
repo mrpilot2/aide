@@ -7,6 +7,7 @@
 
 #include <QUrl>
 
+#include <aide/aidecore_export.h>
 #include <aide/appearanceregistrations.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/theme.hpp>
@@ -36,7 +37,7 @@ namespace aide
      * entry, never a public layout change. Copies deep-copy their overrides, so
      * a copy can be modified without affecting the original.
      */
-    class ApplicationConfig
+    class AIDECORE_EXPORT ApplicationConfig
     {
     public:
         /**

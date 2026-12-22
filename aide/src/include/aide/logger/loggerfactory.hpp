@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 
+#include <aide/aidecore_export.h>
 #include <aide/loggerinterface.hpp>
 
 class QString;
@@ -18,7 +19,7 @@ namespace aide
 
 namespace aide::core
 {
-    class LoggerFactory
+    class AIDECORE_EXPORT LoggerFactory
     {
     public:
         static LoggerPtr createLogger();

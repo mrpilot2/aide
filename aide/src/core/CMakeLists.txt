@@ -4,6 +4,12 @@ set(CMAKE_AUTORCC ON)
 add_library(AideCore)
 add_library(Aide::AideCore ALIAS AideCore)
 
+aide_generate_export_header(
+  AideCore
+  BASE_NAME AideCore
+  HEADER aide/aidecore_export.h
+)
+
 target_sources(
   AideCore
   PRIVATE
@@ -97,6 +103,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/githubrepository.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/helptopicid.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/hierarchicalid.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/loggerfactory.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/qtlogsink.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/mainwindowinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menucontainerinterface.hpp

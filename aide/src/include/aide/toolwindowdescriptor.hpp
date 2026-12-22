@@ -8,6 +8,7 @@
 #include <QKeySequence>
 #include <QString>
 
+#include <aide/aidecore_export.h>
 #include <aide/helptopicid.hpp>
 #include <aide/hierarchicalid.hpp>
 
@@ -81,7 +82,7 @@ namespace aide
      * Like ApplicationConfig it is a copyable value with a private
      * implementation, so new options can be added without breaking clients.
      */
-    class ToolWindowDescriptor
+    class AIDECORE_EXPORT ToolWindowDescriptor
     {
     public:
         /**

@@ -7,6 +7,7 @@
 #include <QString>
 #include <QWidget>
 
+#include <aide/gui/widgets/aidewidgets_export.h>
 #include <aide/hierarchicalid.hpp>
 
 static constexpr auto VISIBILITY_TOGGLE_DELAY = 200;
@@ -33,7 +34,7 @@ namespace aide::widgets
 {
     class MultiColumnSortFilterProxyModel;
 
-    class SearchFilterWidget : public QWidget
+    class AIDEWIDGETS_EXPORT SearchFilterWidget : public QWidget
     {
         Q_OBJECT
     public:

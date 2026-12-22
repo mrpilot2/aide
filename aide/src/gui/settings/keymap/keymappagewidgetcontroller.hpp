@@ -7,6 +7,8 @@
 #include <QModelIndex>
 #include <QObject>
 
+#include <aide/aidegui_export.h>
+
 namespace aide::core
 {
     class KeyMapTreeModel;
@@ -15,7 +17,7 @@ namespace aide::core
 
 namespace aide::gui
 {
-    class KeyMapPageWidgetController : public QObject
+    class AIDEGUI_EXPORT KeyMapPageWidgetController : public QObject
     {
         Q_OBJECT
     public:

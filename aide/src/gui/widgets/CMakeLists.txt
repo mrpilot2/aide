@@ -1,12 +1,10 @@
 add_library(AideQt${QT_VERSION_MAJOR}Widgets)
 add_library(Aide::AideWidgets ALIAS AideQt${QT_VERSION_MAJOR}Widgets)
 
-include(GenerateExportHeader)
-generate_export_header(
+aide_generate_export_header(
   AideQt${QT_VERSION_MAJOR}Widgets
   BASE_NAME AideWidgets
-  EXPORT_FILE_NAME
-    ${CMAKE_CURRENT_BINARY_DIR}/generated_include/aide/gui/widgets/aidewidgets_export.h
+  HEADER aide/gui/widgets/aidewidgets_export.h
 )
 
 target_sources(
@@ -44,15 +42,6 @@ target_sources(
         ${CMAKE_CURRENT_LIST_DIR}/../../include/aide/gui/widgets/notificationview.hpp
         ${CMAKE_CURRENT_LIST_DIR}/../../include/aide/gui/widgets/searchfilterwidget.hpp
         ${CMAKE_CURRENT_LIST_DIR}/../../include/aide/gui/widgets/searchlineedit.hpp
-)
-
-target_sources(
-  AideQt${QT_VERSION_MAJOR}Widgets
-  PUBLIC
-    FILE_SET HEADERS
-      BASE_DIRS ${CMAKE_CURRENT_BINARY_DIR}/generated_include
-      FILES
-        ${CMAKE_CURRENT_BINARY_DIR}/generated_include/aide/gui/widgets/aidewidgets_export.h
 )
 
 target_include_directories(
