@@ -1,3 +1,5 @@
+include(AideExportHeader)
+
 add_subdirectory(utils)
 add_subdirectory(core)
 add_subdirectory(gui)
@@ -5,6 +7,12 @@ add_subdirectory(logger)
 
 add_library(AideQt${QT_VERSION_MAJOR}Application)
 add_library(Aide::AideApplication ALIAS AideQt${QT_VERSION_MAJOR}Application)
+
+aide_generate_export_header(
+  AideQt${QT_VERSION_MAJOR}Application
+  BASE_NAME AideApplication
+  HEADER aide/aideapplication_export.h
+)
 
 target_sources(
   AideQt${QT_VERSION_MAJOR}Application

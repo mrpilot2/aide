@@ -8,6 +8,7 @@
 #include <QPointer>
 
 #include <aide/actionregistryinterface.hpp>
+#include <aide/aidegui_export.h>
 #include <aide/applicationconfig.hpp>
 #include <aide/mainwindowinterface.hpp>
 #include <aide/notificationtype.hpp>
@@ -51,7 +52,7 @@ namespace aide::gui
     class CentralArea;
     class TranslatorInterface;
 
-    class MainWindow
+    class AIDEGUI_EXPORT MainWindow
         : public core::MainWindowInterface
         , public core::ApplicationCloseView
     {

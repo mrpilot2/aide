@@ -7,11 +7,13 @@
 
 #include <QObject>
 
+#include <aide/aidecore_export.h>
+
 class QMenu;
 
 namespace aide
 {
-    class MenuContainerInterface : public QObject
+    class AIDECORE_EXPORT MenuContainerInterface : public QObject
     {
         Q_OBJECT
     public:

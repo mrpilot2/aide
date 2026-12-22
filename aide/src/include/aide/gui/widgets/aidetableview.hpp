@@ -5,11 +5,13 @@
 #include <QString>
 #include <QTableView>
 
+#include <aide/gui/widgets/aidewidgets_export.h>
+
 class QPaintEvent;
 
 namespace aide::widgets
 {
-    class AideTableView : public QTableView
+    class AIDEWIDGETS_EXPORT AideTableView : public QTableView
     {
     public:
         explicit AideTableView(QWidget* parent);

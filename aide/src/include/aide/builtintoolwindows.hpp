@@ -6,6 +6,7 @@
 
 #include <QKeySequence>
 
+#include <aide/aidecore_export.h>
 #include <aide/helptopicid.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/toolwindowdescriptor.hpp>
@@ -30,7 +31,7 @@ namespace aide
      * Like ToolWindowDescriptor it is a copyable value with a private
      * implementation, so new options can be added without breaking clients.
      */
-    class BuiltInToolWindowOptions
+    class AIDECORE_EXPORT BuiltInToolWindowOptions
     {
     public:
         BuiltInToolWindowOptions();
@@ -74,26 +75,28 @@ namespace aide
      * (`Notifications`). Stable public API: layouts and the Keymap refer to
      * it, so clients must not register a Tool Window of their own under it.
      */
-    [[nodiscard]] const HierarchicalId& notificationsToolWindowId();
+    [[nodiscard]] AIDECORE_EXPORT const HierarchicalId&
+    notificationsToolWindowId();
 
     /**
      * @brief Help Topic of the built-in Notifications Tool Window
      * (`notifications-tool-window`). Stable public API.
      */
-    [[nodiscard]] const HelpTopicId& notificationsToolWindowHelpTopic();
+    [[nodiscard]] AIDECORE_EXPORT const HelpTopicId&
+    notificationsToolWindowHelpTopic();
 
     /**
      * @brief Tool Window ID of the built-in Log Tool Window (`Log`). Stable
      * public API: layouts and the Keymap refer to it, so clients must not
      * register a Tool Window of their own under it.
      */
-    [[nodiscard]] const HierarchicalId& logToolWindowId();
+    [[nodiscard]] AIDECORE_EXPORT const HierarchicalId& logToolWindowId();
 
     /**
      * @brief Help Topic of the built-in Log Tool Window (`log-tool-window`).
      * Stable public API.
      */
-    [[nodiscard]] const HelpTopicId& logToolWindowHelpTopic();
+    [[nodiscard]] AIDECORE_EXPORT const HelpTopicId& logToolWindowHelpTopic();
 } // namespace aide
 
 #endif // AIDE_BUILT_IN_TOOL_WINDOWS_HPP

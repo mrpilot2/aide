@@ -33,6 +33,12 @@ endif()
 add_library(AideGui)
 add_library(Aide::AideGui ALIAS AideGui)
 
+aide_generate_export_header(
+  AideGui
+  BASE_NAME AideGui
+  HEADER aide/aidegui_export.h
+)
+
 target_sources(
   AideGui
   PRIVATE
