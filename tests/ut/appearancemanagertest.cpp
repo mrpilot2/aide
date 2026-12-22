@@ -109,7 +109,7 @@ TEST_CASE("AppearanceManager colorSchemeChanged signal", "[AppearanceManager]")
                                 QApplication::font().pointSize());
 
         const QSignalSpy spy(&manager,
-                             SIGNAL(colorSchemeChanged(aide::ColorScheme)));
+                             &aide::AppearanceManager::colorSchemeChanged);
 
         manager.applyAppearance("Dark", QApplication::font().family(),
                                 QApplication::font().pointSize());
@@ -123,7 +123,7 @@ TEST_CASE("AppearanceManager colorSchemeChanged signal", "[AppearanceManager]")
                                 QApplication::font().pointSize());
 
         const QSignalSpy spy(&manager,
-                             SIGNAL(colorSchemeChanged(aide::ColorScheme)));
+                             &aide::AppearanceManager::colorSchemeChanged);
 
         manager.applyAppearance("Light", QApplication::font().family(),
                                 QApplication::font().pointSize());
@@ -138,7 +138,8 @@ TEST_CASE("AppearanceManager appearanceChanged signal", "[AppearanceManager]")
 
     SECTION("is emitted on every applyAppearance call")
     {
-        const QSignalSpy spy(&manager, SIGNAL(appearanceChanged()));
+        const QSignalSpy spy(&manager,
+                             &aide::AppearanceManager::appearanceChanged);
 
         manager.applyAppearance("Light", QApplication::font().family(),
                                 QApplication::font().pointSize());
@@ -159,7 +160,8 @@ TEST_CASE("AppearanceManager reacts to an OS colour scheme change",
     {
         manager.applyAppearance("System", QApplication::font().family(),
                                 QApplication::font().pointSize());
-        const QSignalSpy spy(&manager, SIGNAL(appearanceChanged()));
+        const QSignalSpy spy(&manager,
+                             &aide::AppearanceManager::appearanceChanged);
 
         emit hints->colorSchemeChanged(hints->colorScheme());
 
@@ -170,7 +172,8 @@ TEST_CASE("AppearanceManager reacts to an OS colour scheme change",
     {
         manager.applyAppearance("Dark", QApplication::font().family(),
                                 QApplication::font().pointSize());
-        const QSignalSpy spy(&manager, SIGNAL(appearanceChanged()));
+        const QSignalSpy spy(&manager,
+                             &aide::AppearanceManager::appearanceChanged);
 
         emit hints->colorSchemeChanged(hints->colorScheme());
 

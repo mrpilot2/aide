@@ -51,6 +51,9 @@ namespace aide::gui
             aide::SettingsInterface& settings, QWidget* anchorWidget,
             QObject* parent = nullptr);
 
+    public slots:
+        void onNotificationPosted(aide::NotificationId id);
+
     protected:
         bool eventFilter(QObject* watched, QEvent* event) override;
 
@@ -68,9 +71,6 @@ namespace aide::gui
         QWidget* m_anchorWidget;
 
         std::vector<aide::widgets::NotificationBalloon*> m_balloons;
-
-    private slots:
-        void onNotificationPosted(aide::NotificationId id);
     };
 } // namespace aide::gui
 

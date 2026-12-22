@@ -120,8 +120,8 @@ TEST_CASE("The shown Tool Window replaces the one at its place",
     ThreeToolWindows session;
     session.manager.show(PROJECT);
     session.manager.show(LOG);
-    const QSignalSpy hidden(&session.manager,
-                            SIGNAL(toolWindowHidden(aide::HierarchicalId)));
+    const QSignalSpy hidden(
+        &session.manager, &aide::ToolWindowManagerInterface::toolWindowHidden);
 
     session.manager.show(STRUCTURE);
 
@@ -215,7 +215,7 @@ TEST_CASE("Moving a hidden Tool Window keeps it hidden", "[ToolWindowManager]")
 {
     ThreeToolWindows session;
     const QSignalSpy moved(&session.manager,
-                           SIGNAL(toolWindowMoved(aide::HierarchicalId)));
+                           &aide::ToolWindowManagerInterface::toolWindowMoved);
 
     session.manager.moveTo(PROJECT, RIGHT_BOTTOM);
 

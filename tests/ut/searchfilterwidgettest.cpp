@@ -56,7 +56,7 @@ TEST_CASE("Any search filter widget ")
     {
         auto* child = searchFilterWidget.findChild<QLineEdit*>("searchField");
 
-        const QSignalSpy spy(child, SIGNAL(textChanged(const QString&)));
+        const QSignalSpy spy(child, &QLineEdit::textChanged);
 
         QTest::keyClicks(child, "hello world");
 

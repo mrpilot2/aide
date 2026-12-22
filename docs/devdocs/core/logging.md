@@ -147,13 +147,13 @@ aIDE attaches one process-wide sink to every logger `LoggerFactory` creates: the
 
 auto& sink = aide::core::LoggerFactory::logSink();
 
-QObject::connect(&sink, SIGNAL(recordLogged(aide::LogRecord)),
-                 myLogView, SLOT(append(aide::LogRecord)));
+QObject::connect(&sink, &aide::QtLogSink::recordLogged,
+                 myLogView, &MyLogView::append);
 
 for (const auto& record : sink.records()) { myLogView->append(record); }
 ```
 
-The string-based `connect` keeps this working in shared Windows builds; see `CODING_STANDARDS.md`. Because the signal is queued, a record can be in the `records()` snapshot while its signal is still on the way. Have `append()` skip any record whose `sequence` is not greater than the last one it showed, so such a record is shown once.
+Because the signal is queued, a record can be in the `records()` snapshot while its signal is still on the way. Have `append()` skip any record whose `sequence` is not greater than the last one it showed, so such a record is shown once.
 
 For a ready-made view of these records, enable the built-in Log Tool Window with `app.enableLogToolWindow()`; see [Tool Windows](../ui/tool-windows.md#log).
 
