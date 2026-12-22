@@ -14,8 +14,12 @@
 #include <aide/helptopicid.hpp>
 #include <aide/widgethelptopic.hpp>
 
+#include "hierarchicalid.hpp"
+#include "mocksettingspage.hpp"
 #include "settings/settingsdialog.hpp"
 #include "settings/settingsdialogcontroller.hpp"
+#include "settings/settingspagegrouptreemodel.hpp"
+#include "settings/settingspageregistry.hpp"
 #include "spychangepagecontroller.hpp"
 
 using aide::HelpTopicId;
@@ -83,6 +87,35 @@ TEST_CASE("SettingsDialog programmatic page selection", "[SettingsDialog]")
         REQUIRE(tree->selectionModel()->selectedRows().size() == 1);
         REQUIRE(tree->selectionModel()->selectedRows().at(0).row() == 1);
     }
+}
+
+TEST_CASE("SettingsDialog keeps expanded groups when the page tree is rebuilt",
+          "[SettingsDialog]")
+{
+    SpyChangePageController changePageController;
+    SettingsDialog dialog;
+    dialog.setController(std::make_shared<aide::gui::SettingsDialogController>(
+        changePageController));
+
+    aide::core::SettingsPageRegistry registry;
+    registry.addPage(std::make_shared<aide::test::MockSettingsPage>(
+        aide::HierarchicalId("Alpha")("One")));
+    registry.addPage(std::make_shared<aide::test::MockSettingsPage>(
+        aide::HierarchicalId("Beta")("Two")));
+    auto model =
+        std::make_shared<aide::core::SettingsPageGroupTreeModel>(registry);
+    dialog.setTreeModel(model);
+
+    auto* tree = dialog.findChild<QTreeView*>("treeView");
+    REQUIRE(tree != nullptr);
+    tree->expand(model->index(1, 0));
+
+    registry.addPage(std::make_shared<aide::test::MockSettingsPage>(
+        aide::HierarchicalId("Alpha")("Three")));
+    model->rebuild();
+
+    REQUIRE_FALSE(tree->isExpanded(model->index(0, 0)));
+    REQUIRE(tree->isExpanded(model->index(1, 0)));
 }
 
 TEST_CASE("SettingsDialog shows a hidden page widget", "[SettingsDialog]")
