@@ -23,20 +23,23 @@ using aide::test::MockSettings;
 
 namespace
 {
-    void registerBuildGroup(NotificationManager& manager)
+    void registerGroup(NotificationManager& manager, const char* id,
+                       const QString& displayName)
     {
         manager.registerGroup(NotificationGroup{
-            .id                 = HierarchicalId("build"),
-            .displayName        = "Build",
+            .id                 = HierarchicalId(id),
+            .displayName        = displayName,
             .defaultDisplayType = NotificationDisplayType::Balloon});
+    }
+
+    void registerBuildGroup(NotificationManager& manager)
+    {
+        registerGroup(manager, "build", "Build");
     }
 
     void registerDeployGroup(NotificationManager& manager)
     {
-        manager.registerGroup(NotificationGroup{
-            .id                 = HierarchicalId("deploy"),
-            .displayName        = "Deploy",
-            .defaultDisplayType = NotificationDisplayType::Balloon});
+        registerGroup(manager, "deploy", "Deploy");
     }
 
     QAbstractItemModel& groupModel(NotificationsSettingsPage& page)

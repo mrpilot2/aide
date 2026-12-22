@@ -99,13 +99,17 @@ namespace aide
         /**
          * @brief Applies the Theme \p themeName and the font, and saves them
          * as the user's choice.
-         *
-         * While the saved Theme is not registered and the System Theme stands
-         * in for it, applying the active Theme again (e.g. with another font)
-         * does not count as picking a Theme: the saved one is kept.
          */
         void applyAppearance(const QString& themeName,
                              const QString& fontFamily, int fontSizePoints);
+
+        /**
+         * @brief Applies and saves the font only.
+         *
+         * Unlike applyAppearance(), this doesn't pick a Theme: a saved Theme
+         * that is not registered at the moment stays the user's choice.
+         */
+        void applyFont(const QString& fontFamily, int fontSizePoints);
 
         /**
          * @brief Defines the Client Token \p name with one value per Color

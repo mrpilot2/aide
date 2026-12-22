@@ -112,10 +112,19 @@ TEST_CASE("AppearanceManager applies a removed Theme when it is back",
         REQUIRE(savedTheme(*settings) == "Light");
     }
 
+    SECTION("nor if the user picked the System Theme meanwhile")
+    {
+        applyTheme(manager, "System");
+
+        manager.registerTheme(pluginTheme());
+
+        REQUIRE(manager.activeThemeName() == "System");
+        REQUIRE(savedTheme(*settings) == "System");
+    }
+
     SECTION("also if the user only changed the font meanwhile")
     {
-        manager.applyAppearance("System", QApplication::font().family(),
-                                OTHER_FONT_SIZE);
+        manager.applyFont(QApplication::font().family(), OTHER_FONT_SIZE);
         REQUIRE(savedTheme(*settings) == PLUGIN_THEME);
 
         manager.registerTheme(pluginTheme());
