@@ -82,8 +82,9 @@ jobs:
           CTCACHE_STATS_DIR: ${{ runner.temp }}/ctcache-stats
 
       # Also after a failure: the files that were clean need no second analysis.
+      # Not in pull requests, see the setup_deps action.
       - name: Save clang-tidy cache
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         uses: actions/cache/save@v5
         with:
           path: ~/.cache/aide/ctcache

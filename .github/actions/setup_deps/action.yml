@@ -56,16 +56,35 @@ runs:
 
     # The Qt version is part of the key because Qt-Advanced-Docking-System is
     # built against it, but its package id does not encode it.
+    - name: Compute Conan cache key
+      id: conan_cache
+      shell: bash
+      run: echo "key=${KEY}" >> "$GITHUB_OUTPUT"
+      env:
+        KEY: conan-${{ steps.setup_conan.outputs.conan-version }}-${{ runner.os }}-${{ inputs.cache_key }}-qt${{ inputs.qt_version }}-${{ steps.compilers.outputs.hash }}-${{ hashFiles('conanfile.py', 'conan_provider.cmake', 'conan/recipes/**') }}
+
+    # Pull requests only restore the caches saved on main. Their own caches are
+    # visible to that pull request alone, and saving them would evict main's
+    # from the repository's 10 GB limit.
     - name: Cache Conan packages
+      if: github.event_name != 'pull_request'
       uses: actions/cache@v5
       with:
         path: ${{ steps.setup_conan.outputs.conan-home }}/p
-        key: conan-${{ steps.setup_conan.outputs.conan-version }}-${{ runner.os }}-${{ inputs.cache_key }}-qt${{ inputs.qt_version }}-${{ steps.compilers.outputs.hash }}-${{ hashFiles('conanfile.py', 'conan_provider.cmake', 'conan/recipes/**') }}
+        key: ${{ steps.conan_cache.outputs.key }}
+
+    - name: Restore Conan packages
+      if: github.event_name == 'pull_request'
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ steps.setup_conan.outputs.conan-home }}/p
+        key: ${{ steps.conan_cache.outputs.key }}
 
     - name: Setup ccache
       uses: hendrikmuhs/ccache-action@v1.2.28
       with:
           key: ${{ inputs.cache_key }}-${{ runner.os }}
+          save: ${{ github.event_name != 'pull_request' }}
     
     - name: Setup cmake
       uses: jwlawson/actions-setup-cmake@v2
@@ -85,9 +104,11 @@ runs:
         echo "CTEST_PARALLEL_LEVEL=${cores}" >> "$GITHUB_ENV"
         echo "CTEST_PARALLEL_LEVEL=${cores}"
 
+    # The action cannot restore a cache without also saving one on a miss, so
+    # pull requests download Qt.
     - name: Install Qt
       uses: jurplel/install-qt-action@v4
       with:
-        cache: true
+        cache: ${{ github.event_name != 'pull_request' }}
         version: ${{ inputs.qt_version }}
         aqtversion: '==3.1.*'
