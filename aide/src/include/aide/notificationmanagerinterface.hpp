@@ -22,6 +22,11 @@ namespace aide
         // groups
         virtual void registerGroup(NotificationGroup group) = 0;
 
+        // Removes the group from groups() and the settings page; false if it
+        // is not registered. The user's saved choices for the group and its
+        // notifications in the log are kept.
+        virtual bool removeGroup(const HierarchicalId& id) = 0;
+
         [[nodiscard]] virtual std::optional<NotificationGroup> group(
             const HierarchicalId& id) const = 0;
 

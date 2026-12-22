@@ -25,6 +25,8 @@ namespace aide
 
         void registerGroup(NotificationGroup group) override;
 
+        bool removeGroup(const HierarchicalId& id) override;
+
         [[nodiscard]] std::optional<NotificationGroup> group(
             const HierarchicalId& id) const override;
 
@@ -57,6 +59,7 @@ namespace aide
         void markRead() override;
 
     signals:
+        void groupRemoved(const aide::HierarchicalId& id);
         void notificationPosted(aide::NotificationId id);
         void notificationUpdated(aide::NotificationId id);
         void notificationRemoved(aide::NotificationId id);

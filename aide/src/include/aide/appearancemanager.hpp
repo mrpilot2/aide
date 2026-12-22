@@ -15,6 +15,7 @@
 #include <aide/colorscheme.hpp>
 #include <aide/loggerinterface.hpp>
 #include <aide/notificationtype.hpp>
+#include <aide/stylesheethandle.hpp>
 #include <aide/theme.hpp>
 #include <aide/themetokens.hpp>
 
@@ -50,7 +51,25 @@ namespace aide
                           const AppearanceRegistrations& startup,
                           QObject* parent = nullptr);
 
+        /**
+         * @brief Registers \p theme and applies it if it is the user's saved
+         * choice.
+         *
+         * A name that is already registered logs a warning and is ignored.
+         */
         void registerTheme(Theme theme);
+
+        /**
+         * @brief Removes the client Theme \p name.
+         *
+         * If it is active, the System Theme is applied instead. The user's
+         * saved choice is kept, so the Theme is applied again when it is
+         * registered again, unless the user picked another one meanwhile.
+         *
+         * Logs a warning and returns false for a built-in or unknown Theme.
+         */
+        bool removeTheme(const QString& name);
+
         void addIconSearchPath(const QString& themeName,
                                const QString& searchPath);
 
@@ -77,6 +96,14 @@ namespace aide
          */
         [[nodiscard]] int metric(const QString& tokenName) const;
 
+        /**
+         * @brief Applies the Theme \p themeName and the font, and saves them
+         * as the user's choice.
+         *
+         * While the saved Theme is not registered and the System Theme stands
+         * in for it, applying the active Theme again (e.g. with another font)
+         * does not count as picking a Theme: the saved one is kept.
+         */
         void applyAppearance(const QString& themeName,
                              const QString& fontFamily, int fontSizePoints);
 
@@ -95,6 +122,17 @@ namespace aide
                          const QColor& darkValue);
 
         /**
+         * @brief Removes the Client Token \p name, re-applies the active Theme
+         * and emits appearanceChanged().
+         *
+         * Remove style sheets that use the token too, within one
+         * AppearanceBatch; otherwise their placeholders become unknown. Logs
+         * a warning and returns false for an aIDE Design Token or an unknown
+         * name.
+         */
+        bool removeToken(const QString& name);
+
+        /**
          * @brief Appends the client QSS \p qss after aIDE's style sheet, for
          * every Theme, so client rules win at equal specificity.
          *
@@ -103,19 +141,49 @@ namespace aide
          * switch. An unknown placeholder logs a warning and is left as it
          * is. Style sheets apply in registration order. Re-applies the
          * active Theme and emits appearanceChanged().
+         *
+         * @return a handle for removeStyleSheet(); ignore it for a style sheet
+         * that stays.
          */
-        void addStyleSheet(const QString& qss);
+        StyleSheetHandle addStyleSheet(const QString& qss);
+
+        /**
+         * @brief Removes the style sheet that addStyleSheet() returned
+         * \p handle for, re-applies the active Theme and emits
+         * appearanceChanged().
+         *
+         * Logs a warning and returns false if there is no such style sheet.
+         */
+        bool removeStyleSheet(StyleSheetHandle handle);
 
     signals:
         void colorSchemeChanged(aide::ColorScheme scheme);
         void appearanceChanged();
 
+        /** @brief A Theme was registered or removed; see themeNames(). */
+        void themesChanged();
+
     private:
+        friend class AppearanceBatch;
+
+        struct ClientStyleSheet
+        {
+            StyleSheetHandle handle;
+            QString qss;
+        };
+
+        void beginBatch();
+        void endBatch();
+
+        // Applies the active Theme, or leaves that to the end of the batch.
+        void refreshAppearance();
+        void applyActiveTheme();
         void applyTheme(const Theme& theme);
 
         // Register without applying; false (after a warning) when rejected.
         bool addTheme(Theme theme);
         bool addClientToken(const ClientTokenDefinition& token);
+        StyleSheetHandle appendStyleSheet(const QString& qss);
 
         static void applyIconSettings(const Theme& theme, ColorScheme scheme);
 
@@ -134,7 +202,7 @@ namespace aide
         Theme* findTheme(const QString& name);
         void restoreFromSettings();
         void honorPersistedThemeIfPending(const QString& themeName);
-        void reapplySystemTheme();
+        [[nodiscard]] QString savedThemeName() const;
 
         std::shared_ptr<SettingsInterface> m_settings;
         LoggerPtr m_logger;
@@ -147,7 +215,11 @@ namespace aide
 
         std::vector<ClientTokenDefinition> m_clientTokens;
         QHash<QString, QColor> m_activeClientColors;
-        QStringList m_clientStyleSheets;
+        std::vector<ClientStyleSheet> m_clientStyleSheets;
+        quint64 m_nextStyleSheetHandle{1};
+
+        int m_batchDepth{0};
+        bool m_refreshPending{false};
 
         void updateSystemThemeConnection();
 

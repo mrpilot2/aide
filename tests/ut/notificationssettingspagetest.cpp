@@ -10,12 +10,14 @@
 #include <aide/notificationmanager.hpp>
 
 #include "mocksettings.hpp"
+#include "settings/notifications/notificationgrouptablemodel.hpp"
 #include "settings/notifications/notificationssettingspage.hpp"
 
 using aide::HierarchicalId;
 using aide::NotificationDisplayType;
 using aide::NotificationGroup;
 using aide::NotificationManager;
+using aide::core::NotificationGroupTableModel;
 using aide::gui::NotificationsSettingsPage;
 using aide::test::MockSettings;
 
@@ -27,6 +29,37 @@ namespace
             .id                 = HierarchicalId("build"),
             .displayName        = "Build",
             .defaultDisplayType = NotificationDisplayType::Balloon});
+    }
+
+    void registerDeployGroup(NotificationManager& manager)
+    {
+        manager.registerGroup(NotificationGroup{
+            .id                 = HierarchicalId("deploy"),
+            .displayName        = "Deploy",
+            .defaultDisplayType = NotificationDisplayType::Balloon});
+    }
+
+    QAbstractItemModel& groupModel(NotificationsSettingsPage& page)
+    {
+        return *page.widget()->findChild<QTableView*>()->model();
+    }
+
+    void setPopupType(NotificationsSettingsPage& page, int row,
+                      NotificationDisplayType type)
+    {
+        auto& model = groupModel(page);
+        model.setData(
+            model.index(row, NotificationGroupTableModel::PopupTypeColumn),
+            static_cast<int>(type));
+    }
+
+    NotificationDisplayType savedDisplayType(MockSettings& settings,
+                                             const char* group)
+    {
+        return static_cast<NotificationDisplayType>(
+            settings
+                .value(HierarchicalId("notifications")(group)("displayType"))
+                .toInt());
     }
 } // namespace
 
@@ -126,6 +159,66 @@ TEST_CASE("NotificationsSettingsPage reset", "[NotificationsSettingsPage]")
         REQUIRE_FALSE(page.isModified());
         REQUIRE_FALSE(checkBox->isChecked());
     }
+}
+
+TEST_CASE("NotificationsSettingsPage drops a removed group at once",
+          "[NotificationsSettingsPage]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    registerBuildGroup(manager);
+    registerDeployGroup(manager);
+    NotificationsSettingsPage page{manager, settings};
+    REQUIRE(groupModel(page).rowCount() == 2);
+
+    manager.removeGroup(HierarchicalId("build"));
+
+    REQUIRE(groupModel(page).rowCount() == 1);
+    REQUIRE_FALSE(page.matches("build"));
+    REQUIRE(page.matches("deploy"));
+    REQUIRE_FALSE(page.isModified());
+}
+
+TEST_CASE(
+    "NotificationsSettingsPage keeps unapplied changes to other groups when a "
+    "group is removed",
+    "[NotificationsSettingsPage]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    registerBuildGroup(manager);
+    registerDeployGroup(manager);
+    NotificationsSettingsPage page{manager, settings};
+    setPopupType(page, 1, NotificationDisplayType::StickyBalloon);
+
+    manager.removeGroup(HierarchicalId("build"));
+
+    REQUIRE(page.isModified());
+    page.apply();
+    REQUIRE(savedDisplayType(settings, "deploy") ==
+            NotificationDisplayType::StickyBalloon);
+}
+
+TEST_CASE(
+    "NotificationsSettingsPage keeps the saved choice for a removed group and "
+    "discards an unapplied one",
+    "[NotificationsSettingsPage]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    registerBuildGroup(manager);
+    registerDeployGroup(manager);
+    settings.setValue(HierarchicalId("notifications")("build")("displayType"),
+                      static_cast<int>(NotificationDisplayType::None));
+    NotificationsSettingsPage page{manager, settings};
+    setPopupType(page, 0, NotificationDisplayType::StickyBalloon);
+
+    manager.removeGroup(HierarchicalId("build"));
+
+    REQUIRE_FALSE(page.isModified());
+    page.apply();
+    REQUIRE(savedDisplayType(settings, "build") ==
+            NotificationDisplayType::None);
 }
 
 TEST_CASE("NotificationsSettingsPage search", "[NotificationsSettingsPage]")

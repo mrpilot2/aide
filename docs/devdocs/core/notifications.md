@@ -33,7 +33,15 @@ group.logByDefault        = true;
 app.notificationManager().registerGroup(group);
 ```
 
-Register groups once, at startup, before posting to them.
+Register groups before posting to them, normally once at startup.
+
+`removeGroup()` undoes the registration, for example when an optional part of your application is switched off. It returns `false` if the group isn't registered:
+
+```cpp
+app.notificationManager().removeGroup(aide::HierarchicalId("myapp.build"));
+```
+
+The group leaves the Notifications settings page at once, also while the Settings dialog is open. The user's saved choices for it are kept and apply again if you register the group again. Its notifications stay in the log.
 
 ### Posting
 
@@ -86,6 +94,7 @@ mgr.doNotDisturb();
 `NotificationManagerInterface` itself declares no signals — connect to the concrete `aide::NotificationManager` (as `ApplicationBuilder`/`Application` already do internally for the balloon host):
 
 ```cpp
+groupRemoved(const aide::HierarchicalId& id);
 notificationPosted(aide::NotificationId id);
 notificationUpdated(aide::NotificationId id);
 notificationRemoved(aide::NotificationId id);

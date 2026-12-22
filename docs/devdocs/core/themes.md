@@ -168,12 +168,48 @@ later, for example by a plugin: `defineToken()`, `addStyleSheet()` and
 `appearanceChanged()`. A Theme registered at runtime that is the persisted
 choice is applied when it is registered.
 
+### Removing contributions
+
+Whatever was added at runtime can be removed again:
+
+```cpp
+auto& appearance = app.appearanceManager();
+
+appearance.defineToken("dps-bar", QColor(lightDpsBar), QColor(darkDpsBar));
+const aide::StyleSheetHandle sheet = appearance.addStyleSheet(
+    "QProgressBar#dpsBar::chunk { background: ${dps-bar}; }");
+appearance.registerTheme(warmTheme());
+
+// Later:
+{
+    const aide::AppearanceBatch batch{appearance};
+    appearance.removeTheme("Warm");
+    appearance.removeStyleSheet(sheet);
+    appearance.removeToken("dps-bar");
+} // the appearance is applied once, here
+```
+
+- **`removeTheme()`**: if the Theme is active, the System Theme is applied
+  instead. The user's saved choice is kept, so the Theme is applied again once
+  it is registered again, unless the user picked another one meanwhile.
+  Built-in Themes can't be removed.
+- **`removeStyleSheet()`** takes the handle `addStyleSheet()` returned. Style
+  sheets registered on the `ApplicationConfig` have no handle and stay.
+- **`removeToken()`** removes a Client Token, not an aIDE Design Token.
+
+Each returns `false` if there was nothing to remove. On its own, each call
+re-applies the active Theme if the change affects it. An `AppearanceBatch`
+(`aide/appearancebatch.hpp`) puts that off until the batch is destroyed, which
+also avoids warnings about a token that is removed before the style sheet using
+it. It works the same for adding tokens and style sheets.
+
 ### Errors
 
 The appearance API does not throw. A duplicate Theme name, a duplicate or
 colliding Client Token, an unknown Theme name (`applyAppearance()`,
-`addIconSearchPath()`) and unknown QSS placeholders log a warning through
-aIDE's logger; the call is ignored or the placeholder left as it is.
+`addIconSearchPath()`), a removal of something that is not there or is built in,
+and unknown QSS placeholders log a warning through aIDE's logger; the call is
+ignored or the placeholder left as it is.
 
 ---
 

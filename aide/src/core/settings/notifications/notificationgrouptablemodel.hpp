@@ -1,6 +1,7 @@
 #ifndef AIDE_NOTIFICATION_GROUP_TABLE_MODEL_HPP
 #define AIDE_NOTIFICATION_GROUP_TABLE_MODEL_HPP
 
+#include <optional>
 #include <vector>
 
 #include <QAbstractTableModel>
@@ -9,6 +10,11 @@
 
 #include <aide/notificationdisplaytype.hpp>
 #include <aide/notificationgroup.hpp>
+
+namespace aide
+{
+    class HierarchicalId;
+} // namespace aide
 
 namespace aide::core
 {
@@ -36,6 +42,10 @@ namespace aide::core
         // default. Callers that need to reflect a per-group settings
         // override call setDisplayTypeAt() afterwards.
         void setGroups(std::vector<NotificationGroup> groups);
+
+        // Removes the group's row, leaving the other rows' popup types as
+        // they are. Returns the removed row, or nothing for an unknown group.
+        std::optional<int> removeGroup(const HierarchicalId& id);
 
         [[nodiscard]] int rowCount(
             const QModelIndex& parent = QModelIndex()) const override;
