@@ -125,12 +125,10 @@ A minimal aIDE application:
 ```cpp
 #include <QAction>
 #include <QLabel>
-#include <QMenu>
 
 #include <aide/aideconstants.hpp>
 #include <aide/application.hpp>
 #include <aide/mainwindowinterface.hpp>
-#include <aide/menucontainerinterface.hpp>
 
 using aide::constants::CONSTANTS;
 
@@ -149,17 +147,15 @@ int main(int argc, char* argv[])
     // Extend an existing menu
     const auto actionRegistry = app.actionRegistry();
 
-    if (const auto fileMenu =
-            actionRegistry->getMenuContainer(CONSTANTS().MENU_FILE);
-        fileMenu.has_value()) {
-        auto* menu   = fileMenu.value()->menu();
-        auto* action = new QAction(QObject::tr("New Project..."), menu);
-        menu->addAction(action);
+    auto* action =
+        new QAction(QObject::tr("New Project..."), app.mainWindow().get());
+    const auto actionId = CONSTANTS().MENU_FILE.addLevel("New Project");
 
-        // Registered actions appear in the Keymap
-        actionRegistry->registerAction(
-            action, aide::HierarchicalId("Main Menu")("File")("New Project"));
-    }
+    // Registered actions appear in the Keymap
+    actionRegistry->registerAction(action, actionId);
+    // Insert before the Settings action
+    actionRegistry->addActionToMenu(CONSTANTS().MENU_FILE, actionId,
+                                    CONSTANTS().FILE_SETTINGS);
 
     return aide::Application::exec();
 }
