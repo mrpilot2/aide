@@ -1785,6 +1785,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#enum-userselection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        enum UserSelection
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#enum-contextmenuitemtype" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1800,17 +1811,6 @@
     <span class="md-ellipsis">
       
         enum ToolWindowStretch
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#enum-userselection" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        enum UserSelection
       
     </span>
   </a>
@@ -2186,6 +2186,26 @@
 </tr>
 <tr>
 <td>class</td>
+<td><strong><a href="../classaide_1_1core_1_1DiagnosticTextBuilder/">aide::core::DiagnosticTextBuilder</a></strong></td>
+</tr>
+<tr>
+<td>class</td>
+<td><strong><a href="../classaide_1_1core_1_1ReportBugUseCase/">aide::core::ReportBugUseCase</a></strong></td>
+</tr>
+<tr>
+<td>class</td>
+<td><strong><a href="../classaide_1_1core_1_1DeferredSave/">aide::core::DeferredSave</a></strong> <br>Runs a save a short while after the last request, so a burst of changes (a drag, a window resize) is written once and a crash loses at most that short while.</td>
+</tr>
+<tr>
+<td>class</td>
+<td><strong><a href="../classaide_1_1core_1_1ShowHelpUseCase/">aide::core::ShowHelpUseCase</a></strong></td>
+</tr>
+<tr>
+<td>class</td>
+<td><strong><a href="../classaide_1_1core_1_1ShowLogInFileManagerUseCase/">aide::core::ShowLogInFileManagerUseCase</a></strong></td>
+</tr>
+<tr>
+<td>class</td>
 <td><strong><a href="../classaide_1_1core_1_1ApplicationClose/">aide::core::ApplicationClose</a></strong></td>
 </tr>
 <tr>
@@ -2202,22 +2222,6 @@
 </tr>
 <tr>
 <td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1DeferredSave/">aide::core::DeferredSave</a></strong> <br>Runs a save a short while after the last request, so a burst of changes (a drag, a window resize) is written once and a crash loses at most that short while.</td>
-</tr>
-<tr>
-<td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1DesktopEntryNameResolver/">aide::core::DesktopEntryNameResolver</a></strong></td>
-</tr>
-<tr>
-<td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1DiagnosticTextBuilder/">aide::core::DiagnosticTextBuilder</a></strong></td>
-</tr>
-<tr>
-<td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1FileManagerLauncher/">aide::core::FileManagerLauncher</a></strong></td>
-</tr>
-<tr>
-<td>class</td>
 <td><strong><a href="../classaide_1_1core_1_1MainWindowGeometryAndState/">aide::core::MainWindowGeometryAndState</a></strong></td>
 </tr>
 <tr>
@@ -2230,6 +2234,14 @@
 </tr>
 <tr>
 <td>class</td>
+<td><strong><a href="../classaide_1_1core_1_1DesktopEntryNameResolver/">aide::core::DesktopEntryNameResolver</a></strong></td>
+</tr>
+<tr>
+<td>class</td>
+<td><strong><a href="../classaide_1_1core_1_1FileManagerLauncher/">aide::core::FileManagerLauncher</a></strong></td>
+</tr>
+<tr>
+<td>class</td>
 <td><strong><a href="../classaide_1_1core_1_1OsFileManagerLauncher/">aide::core::OsFileManagerLauncher</a></strong></td>
 </tr>
 <tr>
@@ -2238,7 +2250,7 @@
 </tr>
 <tr>
 <td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1ReportBugUseCase/">aide::core::ReportBugUseCase</a></strong></td>
+<td><strong><a href="../classaide_1_1core_1_1UrlLauncherResolver/">aide::core::UrlLauncherResolver</a></strong></td>
 </tr>
 <tr>
 <td>struct</td>
@@ -2321,14 +2333,6 @@
 <td><strong><a href="../classaide_1_1core_1_1TextMatcher/">aide::core::TextMatcher</a></strong> <br>Pure exactness scoring of text against search words.</td>
 </tr>
 <tr>
-<td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1ShowHelpUseCase/">aide::core::ShowHelpUseCase</a></strong></td>
-</tr>
-<tr>
-<td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1ShowLogInFileManagerUseCase/">aide::core::ShowLogInFileManagerUseCase</a></strong></td>
-</tr>
-<tr>
 <td>struct</td>
 <td><strong><a href="../structaide_1_1core_1_1ToolWindowAppearance/">aide::core::ToolWindowAppearance</a></strong> <br>How the Tool Window Bars look and how the six places are laid out: the options of the Appearance page's Tool Windows section.</td>
 </tr>
@@ -2385,10 +2389,6 @@
 <td><strong><a href="../classaide_1_1core_1_1TreeModel/">aide::core::TreeModel</a></strong></td>
 </tr>
 <tr>
-<td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1UrlLauncherResolver/">aide::core::UrlLauncherResolver</a></strong></td>
-</tr>
-<tr>
 <td>struct</td>
 <td><strong><a href="../structaide_1_1core_1_1ToolWindowPlace/">aide::core::ToolWindowPlace</a></strong> <br>One of the six places a Tool Window can live: an Anchor and a Split.</td>
 </tr>
@@ -2405,15 +2405,15 @@
 <tbody>
 <tr>
 <td>enum class</td>
+<td Ok><strong><a href="./#enum-userselection">UserSelection</a></strong></td>
+</tr>
+<tr>
+<td>enum class</td>
 <td ADD_KEYBOARD_SHORTCUT><strong><a href="./#enum-contextmenuitemtype">ContextMenuItemType</a></strong></td>
 </tr>
 <tr>
 <td>enum class</td>
 <td><strong><a href="./#enum-toolwindowstretch">ToolWindowStretch</a></strong> { Left, Right, Top, Bottom}<br>The direction a Resize command moves an edge of a Tool Window in.</td>
-</tr>
-<tr>
-<td>enum class</td>
-<td Ok><strong><a href="./#enum-userselection">UserSelection</a></strong></td>
 </tr>
 <tr>
 <td>using std::weak_ptr&lt; <a href="../classaide_1_1core_1_1MainWindowInterface/">MainWindowInterface</a> &gt;</td>
@@ -2528,6 +2528,33 @@
 </tbody>
 </table>
 <h2 id="types-documentation">Types Documentation<a class="headerlink" href="#types-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="enum-userselection">enum UserSelection<a class="headerlink" href="#enum-userselection" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Enumerator</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ok</td>
+<td>0</td>
+<td></td>
+</tr>
+<tr>
+<td>Cancel</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Exit</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h3 id="enum-contextmenuitemtype">enum ContextMenuItemType<a class="headerlink" href="#enum-contextmenuitemtype" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2593,33 +2620,6 @@
 </tbody>
 </table>
 <p>The direction a Resize command moves an edge of a Tool Window in. </p>
-<h3 id="enum-userselection">enum UserSelection<a class="headerlink" href="#enum-userselection" title="Permanent link">&para;</a></h3>
-<table>
-<thead>
-<tr>
-<th>Enumerator</th>
-<th>Value</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Ok</td>
-<td>0</td>
-<td></td>
-</tr>
-<tr>
-<td>Cancel</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Exit</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
 <h3 id="using-mainwindowinterfaceweakptr">using MainWindowInterfaceWeakPtr<a class="headerlink" href="#using-mainwindowinterfaceweakptr" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">MainWindowInterfaceWeakPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">weak_ptr</span><span class="o">&lt;</span><span class="n">MainWindowInterface</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
@@ -2703,7 +2703,7 @@
 </code></pre></div>
 <p>The number of <a href="./#enum-toolwindowstretch">ToolWindowStretch</a> directions. </p>
 <hr />
-<p>Updated on 2026-12-23 at 16:52:33 +0000</p>
+<p>Updated on 2026-12-23 at 20:40:09 +0000</p>
 
 
 
