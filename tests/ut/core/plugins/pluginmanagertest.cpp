@@ -171,7 +171,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
 
     SECTION("when the library can't be loaded")
     {
-        reason           = "libcad.so: cannot open shared object file";
+        reason           = "libhelper.so: cannot open shared object file";
         plugin.loadError = reason;
         failing          = {"load com.acme.a"};
     }

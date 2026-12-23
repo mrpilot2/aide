@@ -11,7 +11,7 @@ namespace aide
 {
     /**
      * @brief Identifies a Plugin: a dot-separated text such as
-     * `com.acme.cadtools`, unique and never changed once published.
+     * `com.acme.myplugin`, unique and never changed once published.
      *
      * Unlike a HierarchicalId it owns its text, so it can hold an ID read
      * from a file.

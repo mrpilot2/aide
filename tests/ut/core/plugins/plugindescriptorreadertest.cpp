@@ -15,8 +15,8 @@ namespace
 {
     QJsonObject validFields()
     {
-        return {{"id", "com.acme.cadtools"},
-                {"name", "CAD Tools"},
+        return {{"id", "com.acme.myplugin"},
+                {"name", "My Plugin"},
                 {"version", "2.10.3"},
                 {"vendor", "Acme"}};
     }
@@ -29,8 +29,8 @@ TEST_CASE("The Plugin Descriptor is read from the embedded metadata",
 
     const auto descriptor =
         result.descriptor.value_or(PluginDescriptor{{}, {}, {}, {}});
-    REQUIRE(descriptor.id() == PluginId{"com.acme.cadtools"});
-    REQUIRE(descriptor.name() == "CAD Tools");
+    REQUIRE(descriptor.id() == PluginId{"com.acme.myplugin"});
+    REQUIRE(descriptor.name() == "My Plugin");
     REQUIRE(descriptor.version() == QVersionNumber(2, 10, 3));
     REQUIRE(descriptor.vendor() == "Acme");
 }
