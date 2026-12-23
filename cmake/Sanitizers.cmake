@@ -99,9 +99,14 @@ function(
             $<$<NOT:$<CONFIG:Debug,RelWithDebInfo>>:/Z7>
             /INCREMENTAL:NO
         )
+        # The Conan packages are built without the address sanitizer. The STL's
+        # container annotations must match in all linked objects (LNK2038).
         target_compile_definitions(
           ${project_name}
-          INTERFACE _DISABLE_VECTOR_ANNOTATION _DISABLE_STRING_ANNOTATION
+          INTERFACE
+            _DISABLE_VECTOR_ANNOTATION
+            _DISABLE_STRING_ANNOTATION
+            _DISABLE_OPTIONAL_ANNOTATION
         )
         target_link_options(${project_name} INTERFACE /INCREMENTAL:NO)
       endif()
