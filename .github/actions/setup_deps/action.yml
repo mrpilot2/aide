@@ -23,6 +23,7 @@ runs:
           $name, $value = $_ -split '=', 2
           echo "$name=$value" >> $env:GITHUB_ENV
         }
+        Add-MpPreference -ExclusionPath "${{ github.workspace }}"
 
     # The Tool Windows component builds Qt-Advanced-Docking-System from source
     # against this Qt; on Linux it includes <xcb/xcb.h> and links libxcb.
