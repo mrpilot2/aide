@@ -93,21 +93,18 @@ See [Adding Settings Pages](../core/settings/adding-settings-pages.md).
 
 ## Extending the File menu
 
-`extendFileMenu()` looks up the pre-built File menu, inserts **New project ...** and a separator before the Settings action, and registers the action so it appears in the Keymap:
+`extendFileMenu()` registers **New project ...**, so it appears in the Keymap, and adds it and a separator to the File menu before the Settings action:
 
 ```cpp
-auto* menuFile{menuFileContainer.value()->menu()};
 auto* actionNewProject =
-    new QAction(QApplication::tr("New project ..."), menuFile);
+    new QAction(QApplication::tr("New project ..."), mainWindow.get());
 
-menuFile->insertAction(
-    actionRegistry->action(CONSTANTS().FILE_SETTINGS).value(),
-    actionNewProject);
-menuFile->insertSeparator(
-    actionRegistry->action(CONSTANTS().FILE_SETTINGS).value());
-
-actionRegistry->registerAction(
-    actionNewProject, aide::HierarchicalId("Main Menu")("File")("New"));
+const auto newProjectId = CONSTANTS().MENU_FILE.addLevel("New");
+actionRegistry->registerAction(actionNewProject, newProjectId);
+actionRegistry->addActionToMenu(CONSTANTS().MENU_FILE, newProjectId,
+                                CONSTANTS().FILE_SETTINGS);
+actionRegistry->addSeparatorToMenu(CONSTANTS().MENU_FILE,
+                                   CONSTANTS().FILE_SETTINGS);
 ```
 
 See [Action Registry](../core/action-registry.md).

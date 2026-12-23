@@ -338,31 +338,22 @@ namespace demo
     {
         auto mainWindow     = app.mainWindow();
         auto actionRegistry = app.actionRegistry();
-        auto menuFileContainer{actionRegistry->getMenuContainer(
-            aide::HierarchicalId("Main Menu")("File"))};
 
-        if (!menuFileContainer.has_value()) { return nullptr; }
-
-        auto* menuFile{menuFileContainer.value()->menu()};
         auto* actionNewProject =
-            new QAction(QApplication::tr("New project ..."), menuFile);
+            new QAction(QApplication::tr("New project ..."), mainWindow.get());
         QObject::connect(actionNewProject, &QAction::triggered, [mainWindow]() {
             QMessageBox::information(
                 mainWindow.get(), QApplication::tr("Menu Extension"),
                 QApplication::tr("This action shows the menu extension "
                                  "capabilities of aIDE."));
         });
-        // clang-format off
-        menuFile->insertAction(
-            actionRegistry->action(CONSTANTS().FILE_SETTINGS).value(), /* NOLINT(bugprone-unchecked-optional-access) */
-            actionNewProject);
-        menuFile->insertSeparator(
-            actionRegistry->action(CONSTANTS().FILE_SETTINGS).value()); /* NOLINT(bugprone-unchecked-optional-access) */
-        // clang-format on
-        mainWindow->menuBar()->update();
 
-        actionRegistry->registerAction(
-            actionNewProject, aide::HierarchicalId("Main Menu")("File")("New"));
+        const auto newProjectId = CONSTANTS().MENU_FILE.addLevel("New");
+        actionRegistry->registerAction(actionNewProject, newProjectId);
+        actionRegistry->addActionToMenu(CONSTANTS().MENU_FILE, newProjectId,
+                                        CONSTANTS().FILE_SETTINGS);
+        actionRegistry->addSeparatorToMenu(CONSTANTS().MENU_FILE,
+                                           CONSTANTS().FILE_SETTINGS);
 
         return actionNewProject;
     }
@@ -380,12 +371,6 @@ namespace demo
         // aIDE itself since ViewFullscreenAction defaults on and the demo
         // does not disable it). Visibility and splitter width persist across
         // restarts via the demo's unversionable settings.
-        auto menuViewContainer{
-            actionRegistry->getMenuContainer(CONSTANTS().MENU_VIEW)};
-
-        if (!menuViewContainer.has_value()) { return nullptr; }
-
-        auto* menuView{menuViewContainer.value()->menu()};
         auto* notificationView = mainWindow->notificationLogView();
         auto* centralSplitter =
             qobject_cast<QSplitter*>(mainWindow->centralWidget());
@@ -401,14 +386,16 @@ namespace demo
         notificationView->setVisible(notificationLogVisible);
 
         auto* actionNotificationLog =
-            new QAction(QApplication::tr("Notification Log"), menuView);
+            new QAction(QApplication::tr("Notification Log"), mainWindow.get());
         actionNotificationLog->setCheckable(true);
         actionNotificationLog->setChecked(notificationLogVisible);
-        menuView->addAction(actionNotificationLog);
-        mainWindow->menuBar()->update();
-        actionRegistry->registerAction(
-            actionNotificationLog,
-            aide::HierarchicalId("Main Menu")("View")("Notification Log"));
+
+        const auto notificationLogId =
+            CONSTANTS().MENU_VIEW.addLevel("Notification Log");
+        actionRegistry->registerAction(actionNotificationLog,
+                                       notificationLogId);
+        actionRegistry->addActionToMenu(CONSTANTS().MENU_VIEW,
+                                        notificationLogId);
 
         QObject::connect(
             actionNotificationLog, &QAction::toggled, notificationView,
@@ -457,17 +444,17 @@ namespace demo
              .defaultDisplayType =
                  aide::NotificationDisplayType::StickyBalloon});
 
-        auto* menuDemoContainer{actionRegistry->createMenu(
-            aide::HierarchicalId("Main Menu")("Demo"), mainWindow->menuBar())};
+        const auto demoMenuId = CONSTANTS().MAIN_MENU.addLevel("Demo");
+        auto* menuDemoContainer{
+            actionRegistry->createMenu(demoMenuId, mainWindow->menuBar())};
         auto* menuDemo{menuDemoContainer->menu()};
         menuDemo->setTitle(QApplication::tr("&Demo"));
 
         auto* actionNotifications =
-            new QAction(QApplication::tr("Notifications"), menuDemo);
-        menuDemo->addAction(actionNotifications);
-        actionRegistry->registerAction(
-            actionNotifications,
-            aide::HierarchicalId("Main Menu")("Demo")("Notifications"));
+            new QAction(QApplication::tr("Notifications"), mainWindow.get());
+        const auto notificationsId = demoMenuId.addLevel("Notifications");
+        actionRegistry->registerAction(actionNotifications, notificationsId);
+        actionRegistry->addActionToMenu(demoMenuId, notificationsId);
 
         QObject::connect(
             actionNotifications, &QAction::triggered,

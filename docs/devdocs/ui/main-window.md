@@ -52,8 +52,6 @@ The menu bar is the standard Qt `QMenuBar*`:
 mainWindow->menuBar()->addMenu(myCustomMenu);
 ```
 
-After inserting menus or actions programmatically, call `mainWindow->menuBar()->update()` to repaint.
-
 ---
 
 ## Window geometry persistence
