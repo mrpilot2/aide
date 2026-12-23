@@ -155,7 +155,7 @@ public:
         m_pluginLocations.append(path);
     }
 
-    [[nodiscard]] QStringList pluginLocations() const
+    [[nodiscard]] const QStringList& pluginLocations() const
     {
         return m_pluginLocations;
     }
