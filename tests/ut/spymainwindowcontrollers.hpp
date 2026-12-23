@@ -8,13 +8,13 @@
 #include <aide/applicationconfig.hpp>
 #include <aide/hierarchicalid.hpp>
 
-#include "applicationclosecontroller.hpp"
+#include "help/showhelpusecase.hpp"
+#include "mainwindow/applicationclosecontroller.hpp"
+#include "mainwindow/mainwindowgeometryandstatecontroller.hpp"
 #include "mainwindowcontroller.hpp"
-#include "mainwindowgeometryandstatecontroller.hpp"
 #include "mockurllauncher.hpp"
 #include "nulllogger.hpp"
 #include "settings/showsettingsdialogcontroller.hpp"
-#include "showhelpusecase.hpp"
 
 namespace aide::test
 {

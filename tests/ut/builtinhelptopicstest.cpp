@@ -8,7 +8,7 @@
 #include <aide/helptopicid.hpp>
 #include <aide/notificationmanager.hpp>
 
-#include "actionregistry.hpp"
+#include "actions/actionregistry.hpp"
 #include "mockkeymappagewidget.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"

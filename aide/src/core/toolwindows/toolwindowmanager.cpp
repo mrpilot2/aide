@@ -10,7 +10,7 @@
 #include <aide/aideconstants.hpp>
 #include <aide/settingsinterface.hpp>
 
-#include "commonsettingskeys.hpp"
+#include "settings/commonsettingskeys.hpp"
 #include "toolwindowarrangement.hpp"
 
 using aide::HierarchicalId;

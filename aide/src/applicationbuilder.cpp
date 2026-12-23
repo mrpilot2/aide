@@ -5,7 +5,7 @@
 #include <aide/logger/loggerfactory.hpp>
 #include <settings/keymap/keymappage.hpp>
 
-#include "core/urllauncherresolver.hpp"
+#include "core/platform/urllauncherresolver.hpp"
 #include "gui/logtoolwindow.hpp"
 #include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"

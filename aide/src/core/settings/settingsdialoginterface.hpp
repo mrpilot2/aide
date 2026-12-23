@@ -10,8 +10,8 @@
 
 #include <aide/helptopicid.hpp>
 
+#include "mainwindow/userselection.hpp"
 #include "settings/geometryandstatedata.hpp"
-#include "userselection.hpp"
 
 class QAbstractItemModel;
 class QWidget;

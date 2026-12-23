@@ -6,8 +6,8 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "applicationclose.hpp"
-#include "closecheckregistry.hpp"
+#include "mainwindow/applicationclose.hpp"
+#include "mainwindow/closecheckregistry.hpp"
 #include "mockapplicationcloseview.hpp"
 #include "mocksettings.hpp"
 #include "recordinglogger.hpp"

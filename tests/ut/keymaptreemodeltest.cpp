@@ -6,8 +6,8 @@
 
 #include <aide/hierarchicalid.hpp>
 
-#include "actionregistry.hpp"
-#include "designtokens.hpp"
+#include "actions/actionregistry.hpp"
+#include "appearance/designtokens.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"
 #include "settings/keymap/keymaptreemodel.hpp"

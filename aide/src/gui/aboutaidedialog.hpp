@@ -7,8 +7,8 @@
 
 #include <QDialog>
 
-#include "aideinformation.hpp"
-#include "aideinformationpresenter.hpp"
+#include "about/aideinformation.hpp"
+#include "about/aideinformationpresenter.hpp"
 
 namespace Ui
 {

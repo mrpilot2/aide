@@ -15,7 +15,8 @@
 #include <aide/hierarchicalid.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 
-#include "actionregistry.hpp"
+#include "actions/actionregistry.hpp"
+#include "help/showhelpusecase.hpp"
 #include "mockkeymappagewidget.hpp"
 #include "mocksettings.hpp"
 #include "mocksettingsdialog.hpp"
@@ -25,7 +26,6 @@
 #include "settings/keymap/keymappage.hpp"
 #include "settings/settingspagegrouptreemodel.hpp"
 #include "settings/showsettingsdialog.hpp"
-#include "showhelpusecase.hpp"
 
 using aide::ActionRegistry;
 using aide::ApplicationConfig;

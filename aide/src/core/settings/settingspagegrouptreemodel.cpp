@@ -8,7 +8,7 @@
 #include <aide/settings/settingspage.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 
-#include "designtokens.hpp"
+#include "appearance/designtokens.hpp"
 #include "treemodel.hpp"
 
 using aide::core::SettingsPageGroupTreeModel;

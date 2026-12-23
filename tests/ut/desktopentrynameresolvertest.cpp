@@ -2,7 +2,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "desktopentrynameresolver.hpp"
+#include "platform/desktopentrynameresolver.hpp"
 
 using aide::core::DesktopEntryNameResolver;
 

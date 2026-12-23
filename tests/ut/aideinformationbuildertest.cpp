@@ -3,8 +3,8 @@
 
 #include <aide/buildinformation.hpp>
 
-#include "aideinformation.hpp"
-#include "aideinformationbuilder.hpp"
+#include "about/aideinformation.hpp"
+#include "about/aideinformationbuilder.hpp"
 
 using aide::core::AideInformationBuilder;
 

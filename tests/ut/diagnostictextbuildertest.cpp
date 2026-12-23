@@ -3,8 +3,8 @@
 
 #include <QThread>
 
-#include "aideinformation.hpp"
-#include "diagnostictextbuilder.hpp"
+#include "about/aideinformation.hpp"
+#include "about/diagnostictextbuilder.hpp"
 
 using aide::core::AideInformation;
 using aide::core::DiagnosticTextBuilder;

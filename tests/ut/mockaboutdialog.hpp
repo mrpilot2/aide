@@ -3,8 +3,8 @@
 #ifndef ASIDE_AIDE_WRAPPER_MOCK_ABOUT_DIALOG_HPP
 #define ASIDE_AIDE_WRAPPER_MOCK_ABOUT_DIALOG_HPP
 
-#include "aideinformation.hpp"
-#include "aideinformationpresenter.hpp"
+#include "about/aideinformation.hpp"
+#include "about/aideinformationpresenter.hpp"
 
 namespace aide::test
 {

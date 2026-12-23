@@ -7,16 +7,16 @@
 #include <aide/aideconstants.hpp>
 #include <aide/logger/loggerfactory.hpp>
 
+#include "about/aboutaideusecase.hpp"
+#include "about/reportbugusecase.hpp"
 #include "aboutaidedialog.hpp"
-#include "aboutaideusecase.hpp"
-#include "applicationclosecontroller.hpp"
 #include "contexthelptopic.hpp"
+#include "help/showhelpusecase.hpp"
+#include "logging/showloginfilemanagerusecase.hpp"
 #include "mainwindow.hpp"
-#include "mainwindowgeometryandstatecontroller.hpp"
-#include "osfilemanagerlauncher.hpp"
-#include "reportbugusecase.hpp"
-#include "showhelpusecase.hpp"
-#include "showloginfilemanagerusecase.hpp"
+#include "mainwindow/applicationclosecontroller.hpp"
+#include "mainwindow/mainwindowgeometryandstatecontroller.hpp"
+#include "platform/osfilemanagerlauncher.hpp"
 
 using aide::constants::CONSTANTS;
 using aide::core::AboutAideUseCase;

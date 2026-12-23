@@ -11,9 +11,9 @@
 
 #include <aide/helptopicid.hpp>
 
+#include "mainwindow/userselection.hpp"
 #include "settings/settingsdialogchangepagecontroller.hpp"
 #include "settings/settingsdialoginterface.hpp"
-#include "userselection.hpp"
 namespace aide::test
 {
     class MockSettingsDialog : public aide::core::SettingsDialogInterface

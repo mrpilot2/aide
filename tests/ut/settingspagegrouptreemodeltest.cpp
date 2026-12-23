@@ -5,7 +5,7 @@
 #include <aide/hierarchicalid.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 
-#include "designtokens.hpp"
+#include "appearance/designtokens.hpp"
 #include "mocksettingspage.hpp"
 #include "settings/settingspagegrouptreemodel.hpp"
 

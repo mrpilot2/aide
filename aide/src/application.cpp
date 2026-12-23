@@ -9,7 +9,7 @@
 #include "applicationbuilder.hpp"
 #include "gui/mainwindow.hpp"
 #include "logger.hpp"
-#include "qtsettings.hpp"
+#include "settings/qtsettings.hpp"
 
 using aide::Application;
 using aide::ApplicationBuilder;

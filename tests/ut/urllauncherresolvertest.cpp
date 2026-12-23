@@ -6,8 +6,8 @@
 #include <aide/applicationconfig.hpp>
 
 #include "mockurllauncher.hpp"
-#include "osurllauncher.hpp"
-#include "urllauncherresolver.hpp"
+#include "platform/osurllauncher.hpp"
+#include "platform/urllauncherresolver.hpp"
 
 using aide::ApplicationConfig;
 using aide::core::OsUrlLauncher;
