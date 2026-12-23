@@ -65,36 +65,29 @@ The `HierarchicalId` controls where the page appears in the settings tree. See [
 
 ## 4. Extend the File menu
 
-Use the action registry to look up an existing menu and insert an action:
+Register an action, then add it to an existing menu by the menu's ID:
 
 ```cpp
 #include <QAction>
-#include <QMenu>
 #include <aide/aideconstants.hpp>
-#include <aide/menucontainerinterface.hpp>
 
 using aide::constants::CONSTANTS;
 
 auto actionRegistry = app.actionRegistry();
-auto fileMenuContainer =
-    actionRegistry->getMenuContainer(CONSTANTS().MENU_FILE);
 
-if (fileMenuContainer.has_value()) {
-    auto* fileMenu = fileMenuContainer.value()->menu();
-    auto* actionNew =
-        new QAction(QObject::tr("New Project..."), fileMenu);
+auto* actionNew =
+    new QAction(QObject::tr("New Project..."), app.mainWindow().get());
+const auto actionNewId = CONSTANTS().MENU_FILE.addLevel("New Project");
 
-    // Insert before the Settings action
-    fileMenu->insertAction(
-        actionRegistry->action(CONSTANTS().FILE_SETTINGS).value(),
-        actionNew);
+// Register first: this also makes it appear in the keymap settings page
+actionRegistry->registerAction(actionNew, actionNewId);
 
-    // Register so it appears in the keymap settings page
-    actionRegistry->registerAction(
-        actionNew,
-        aide::HierarchicalId("Main Menu")("File")("New Project"));
-}
+// Insert before the Settings action
+actionRegistry->addActionToMenu(
+    CONSTANTS().MENU_FILE, actionNewId, CONSTANTS().FILE_SETTINGS);
 ```
+
+See [Extending an existing menu](../core/action-registry.md#extending-an-existing-menu) for separators, submenus and removing entries again.
 
 ---
 

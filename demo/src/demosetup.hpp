@@ -53,17 +53,17 @@ namespace demo
     void registerDemoSettingsPages(const aide::Application& app);
 
     /// Adds a "New project ..." entry to the File menu. The returned action
-    /// is owned by the File menu; the caller does not need to keep it alive.
+    /// is owned by the main window; the caller does not need to keep it alive.
     QAction* extendFileMenu(const aide::Application& app);
 
     /// Adds a checkable "Notification Log" toggle to the View menu, wired to
     /// persist visibility and splitter state via the demo's settings. The
-    /// returned action is owned by the View menu.
+    /// returned action is owned by the main window.
     QAction* addNotificationLogToggle(const aide::Application& app);
 
     /// Adds a "Demo" menu (before "Help") with a Notifications launcher
     /// action, and registers the demo notification groups it exercises. The
-    /// returned action is owned by the Demo menu.
+    /// returned action is owned by the main window.
     QAction* buildDemoMenu(const aide::Application& app);
 } // namespace demo
 
