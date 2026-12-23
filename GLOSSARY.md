@@ -81,7 +81,7 @@ What a **Plugin** declares about itself, such as its **Plugin ID**, name, versio
 _Avoid_: Manifest, plugin metadata, plugin info
 
 **Plugin ID**:
-The dot-separated identifier of a **Plugin** (e.g. `com.acme.cadtools`), unique and never changed once published, so stored choices and other **Plugins** can refer to it.
+The dot-separated identifier of a **Plugin** (e.g. `com.acme.myplugin`), unique and never changed once published, so stored choices and other **Plugins** can refer to it.
 _Avoid_: Plugin name, plugin key
 
 **Plugin Group**:
@@ -101,7 +101,7 @@ What has become of a **Plugin** in the current session (invalid, incompatible, n
 _Avoid_: Status, enabled state
 
 **Service**:
-An interface that the client application or a **Plugin** publishes for **Plugins** to look up and use, such as access to a CAD model.
+An interface that the client application or a **Plugin** publishes for **Plugins** to look up and use, such as access to the open document.
 _Avoid_: Extension point, interaction point, plugin API
 
 **Plugin Context**:

@@ -79,8 +79,8 @@ A Plugin implements `aide::PluginInterface` (`aide/plugininterface.hpp`), descri
 
 ```json
 {
-  "id": "com.acme.cadtools",
-  "name": "CAD Tools",
+  "id": "com.acme.myplugin",
+  "name": "My Plugin",
   "version": "1.0.0",
   "vendor": "Acme"
 }
@@ -88,21 +88,21 @@ A Plugin implements `aide::PluginInterface` (`aide/plugininterface.hpp`), descri
 
 ```cmake
 aide_add_plugin(
-  cadtools
+  myplugin
   DESCRIPTOR plugin.json
-  CLASS acme::CadToolsPlugin
-  HEADER cadtoolsplugin.hpp
-  SOURCES cadtoolsplugin.cpp
+  CLASS acme::MyPlugin
+  HEADER myplugin.hpp
+  SOURCES myplugin.cpp
 )
 ```
 
 ```cpp
-// cadtoolsplugin.hpp
+// myplugin.hpp
 #include <aide/plugininterface.hpp>
 
 namespace acme
 {
-    class CadToolsPlugin : public aide::PluginInterface
+    class MyPlugin : public aide::PluginInterface
     {
     public:
         aide::PluginStartResult start(aide::PluginContext& context) override;
