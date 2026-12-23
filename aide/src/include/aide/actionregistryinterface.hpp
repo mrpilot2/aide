@@ -111,6 +111,10 @@ namespace aide
          * Each returns a handle for removeFromMenu(), or a
          * default-constructed one, with a logged warning, when nothing was
          * added, for example because there is no menu `menuId`.
+         *
+         * Don't add to the Tool Windows menu in the Window menu or to the
+         * menus of saved Tool Window Layouts: aIDE empties and refills them,
+         * which drops what others added.
          */
         ///@{
 
