@@ -2,9 +2,9 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "commonsettingskeys.hpp"
 #include "mocksettings.hpp"
 #include "mocksettingsdialog.hpp"
+#include "settings/commonsettingskeys.hpp"
 #include "settings/geometryandstatedata.hpp"
 #include "settings/settingsdialoggeometryandstate.hpp"
 

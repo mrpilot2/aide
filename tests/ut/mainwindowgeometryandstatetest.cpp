@@ -3,10 +3,10 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "commonsettingskeys.hpp"
-#include "mainwindowgeometryandstate.hpp"
+#include "mainwindow/mainwindowgeometryandstate.hpp"
 #include "mockmainwindowview.hpp"
 #include "mocksettings.hpp"
+#include "settings/commonsettingskeys.hpp"
 
 using aide::core::MainWindowGeometryAndState;
 using aide::core::settings::KEYS;

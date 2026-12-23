@@ -4,7 +4,7 @@
 
 #include <aide/loggerinterface.hpp>
 
-#include "filemanagerlauncher.hpp"
+#include "platform/filemanagerlauncher.hpp"
 
 namespace aide::core
 {

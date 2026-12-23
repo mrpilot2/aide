@@ -8,9 +8,9 @@
 #include <QUrl>
 #include <QUrlQuery>
 
+#include "about/reportbugusecase.hpp"
 #include "mockurllauncher.hpp"
 #include "recordinglogger.hpp"
-#include "reportbugusecase.hpp"
 
 using aide::core::ReportBugUseCase;
 using aide::test::MockUrlLauncher;

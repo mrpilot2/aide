@@ -7,12 +7,12 @@
 #include <aide/applicationconfig.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 
-#include "actionregistry.hpp"
+#include "actions/actionregistry.hpp"
+#include "help/showhelpusecase.hpp"
 #include "inmemorytoolwindowview.hpp"
 #include "mocksettings.hpp"
 #include "mockurllauncher.hpp"
 #include "nulllogger.hpp"
-#include "showhelpusecase.hpp"
 #include "toolwindows/toolwindowmanager.hpp"
 
 namespace aide::test

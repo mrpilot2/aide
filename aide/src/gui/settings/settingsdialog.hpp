@@ -7,9 +7,9 @@
 #include <QList>
 #include <QStringList>
 
+#include "mainwindow/userselection.hpp"
 #include "settings/settingsdialoginterface.hpp"
 #include "settingsdialogcontroller.hpp"
-#include "userselection.hpp"
 
 namespace Ui
 {

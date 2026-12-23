@@ -1,7 +1,7 @@
 #ifndef AIDE_MOCK_APPLICATION_CLOSE_VIEW_HPP
 #define AIDE_MOCK_APPLICATION_CLOSE_VIEW_HPP
 
-#include "applicationcloseview.hpp"
+#include "mainwindow/applicationcloseview.hpp"
 
 namespace aide::test
 {

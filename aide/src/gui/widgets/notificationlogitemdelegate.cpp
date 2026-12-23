@@ -18,7 +18,7 @@
 #include <aide/notificationtype.hpp>
 #include <aide/settingsinterface.hpp>
 
-#include "designtokens.hpp"
+#include "appearance/designtokens.hpp"
 #include "notifications/notificationlogmodel.hpp"
 #include "notificationtimestampformatter.hpp"
 #include "settings/notifications/notificationsettingskeys.hpp"

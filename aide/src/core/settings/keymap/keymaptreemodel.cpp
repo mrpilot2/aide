@@ -12,7 +12,7 @@
 #include <aide/aideconstants.hpp>
 #include <aide/hierarchicalid.hpp>
 
-#include "designtokens.hpp"
+#include "appearance/designtokens.hpp"
 
 using aide::Action;
 using aide::core::KeyMapTreeModel;

@@ -2,7 +2,7 @@
 
 #include <QIcon>
 
-#include "platformiconbaseline.hpp"
+#include "appearance/platformiconbaseline.hpp"
 
 using aide::PlatformIconBaseline;
 using aide::platformIconBaseline;

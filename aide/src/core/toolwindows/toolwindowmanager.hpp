@@ -9,7 +9,7 @@
 #include <aide/toolwindowmanagerinterface.hpp>
 
 #include "deferredsave.hpp"
-#include "showhelpusecase.hpp"
+#include "help/showhelpusecase.hpp"
 #include "toolwindowarrangement.hpp"
 #include "toolwindowlayouts.hpp"
 #include "toolwindowmodel.hpp"

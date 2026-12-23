@@ -27,13 +27,13 @@
 #include <aide/hierarchicalid.hpp>
 #include <aide/menucontainerinterface.hpp>
 
-#include "actionregistry.hpp"
+#include "actions/actionregistry.hpp"
 #include "applicationtranslator.hpp"
 #include "centralarea.hpp"
+#include "help/showhelpusecase.hpp"
 #include "mainwindowcontroller.hpp"
-#include "osfilemanagerlauncher.hpp"
+#include "platform/osfilemanagerlauncher.hpp"
 #include "settings/settingsdialog.hpp"
-#include "showhelpusecase.hpp"
 #include "ui_mainwindow.h"
 
 using aide::HierarchicalId;

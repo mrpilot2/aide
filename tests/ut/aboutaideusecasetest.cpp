@@ -6,7 +6,7 @@
 #include <aide/buildinformation.hpp>
 #include <aide/githubrepository.hpp>
 
-#include "aboutaideusecase.hpp"
+#include "about/aboutaideusecase.hpp"
 #include "mockaboutdialog.hpp"
 #include "nulllogger.hpp"
 

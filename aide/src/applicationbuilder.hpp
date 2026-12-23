@@ -10,10 +10,9 @@
 #include <aide/settings/settingspageregistry.hpp>
 #include <settings/keymap/keymappage.hpp>
 
-#include "actionregistry.hpp"
-#include "applicationclose.hpp"
-#include "core/closecheckregistry.hpp"
-#include "core/showhelpusecase.hpp"
+#include "actions/actionregistry.hpp"
+#include "core/help/showhelpusecase.hpp"
+#include "core/mainwindow/closecheckregistry.hpp"
 #include "core/toolwindows/toolwindowappearance.hpp"
 #include "core/toolwindows/toolwindowcommands.hpp"
 #include "core/toolwindows/toolwindowlayoutcommands.hpp"
@@ -24,7 +23,8 @@
 #include "gui/settings/keymap/keymappagewidget.hpp"
 #include "gui/settings/settingsdialog.hpp"
 #include "gui/toolwindowlayoutnamedialog.hpp"
-#include "mainwindowgeometryandstate.hpp"
+#include "mainwindow/applicationclose.hpp"
+#include "mainwindow/mainwindowgeometryandstate.hpp"
 #include "settings/keymap/keymappagewidgetcontroller.hpp"
 #include "settings/showsettingsdialog.hpp"
 

@@ -8,7 +8,7 @@
 
 #include <aide/hierarchicalid.hpp>
 
-#include "qtsettings.hpp"
+#include "settings/qtsettings.hpp"
 
 using aide::HierarchicalId;
 using aide::QtSettings;

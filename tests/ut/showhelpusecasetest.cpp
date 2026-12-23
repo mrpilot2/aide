@@ -12,10 +12,10 @@
 #include <aide/settings/settingspageregistry.hpp>
 
 #include "capturedmacrolog.hpp"
+#include "help/showhelpusecase.hpp"
 #include "mocksettingspage.hpp"
 #include "mockurllauncher.hpp"
 #include "recordinglogger.hpp"
-#include "showhelpusecase.hpp"
 
 using aide::ApplicationConfig;
 using aide::HelpTopicId;

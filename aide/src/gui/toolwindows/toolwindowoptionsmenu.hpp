@@ -13,7 +13,7 @@
 #include <aide/hierarchicalid.hpp>
 #include <aide/toolwindowdescriptor.hpp>
 
-#include "menucontainer.hpp"
+#include "actions/menucontainer.hpp"
 #include "toolwindows/toolwindowview.hpp"
 
 class QAction;

@@ -14,8 +14,8 @@
 #include <aide/mainwindowinterface.hpp>
 #include <aide/notificationtype.hpp>
 
-#include "applicationclose.hpp"
 #include "deferredsave.hpp"
+#include "mainwindow/applicationclose.hpp"
 #include "mainwindowcontroller.hpp"
 
 namespace Ui

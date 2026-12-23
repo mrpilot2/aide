@@ -10,7 +10,7 @@
 
 #include <aide/hierarchicalid.hpp>
 
-#include "actionregistry.hpp"
+#include "actions/actionregistry.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"
 

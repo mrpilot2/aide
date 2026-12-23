@@ -10,11 +10,11 @@
 #include <aide/hierarchicalid.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 
-#include "commonsettingskeys.hpp"
 #include "mocksettings.hpp"
 #include "mocksettingsdialog.hpp"
 #include "mocksettingspage.hpp"
 #include "nulllogger.hpp"
+#include "settings/commonsettingskeys.hpp"
 #include "settings/searchhistory.hpp"
 #include "settings/settingspagegrouptreemodel.hpp"
 #include "settings/showsettingsdialog.hpp"

@@ -13,42 +13,70 @@ aide_generate_export_header(
 target_sources(
   AideCore
   PRIVATE
-    aboutaideusecase.cpp
-    aideinformationbuilder.cpp
-    aidesettingsprovider.cpp
-    actionregistry.cpp
-    appearancebatch.cpp
-    appearancemanager.cpp
     applicationconfig.cpp
+    deferredsave.cpp
+    hierarchicalid.cpp
+    treeitem.cpp
+    treemodel.cpp
+    about/aboutaideusecase.cpp
+    about/aideinformationbuilder.cpp
+    about/diagnostictextbuilder.cpp
+    about/reportbugusecase.cpp
+    actions/actionregistry.cpp
+    actions/menucontainer.cpp
+    actions/menucontainerinterface.cpp
+    appearance/appearancebatch.cpp
+    appearance/appearancemanager.cpp
+    appearance/platformiconbaseline.cpp
+    appearance/stylesheet.cpp
+    help/helptopicid.cpp
+    help/showhelpusecase.cpp
+    help/widgethelptopic.cpp
+    # loggerfactory and qtlogsink are declared in aide/logger/, but part of
+    # AideCore: they need Qt, which AideLogger does not link.
+    logging/loggerfactory.cpp
+    logging/qtlogsink.cpp
+    logging/showloginfilemanagerusecase.cpp
+    mainwindow/applicationclose.cpp
+    mainwindow/closecheckregistry.cpp
+    mainwindow/mainwindowgeometryandstate.cpp
+    mainwindow/mainwindowinterface.cpp
+    notifications/notificationlogmodel.cpp
+    notifications/notificationmanager.cpp
+    platform/desktopentrynameresolver.cpp
+    platform/osfilemanagerlauncher.cpp
+    platform/osurllauncher.cpp
+    platform/urllauncherresolver.cpp
     # Icon theme resource lives with AppearanceManager, which activates
     # the aide-dark / aide-light themes and must be able to resolve
     # :/aide/icons regardless of whether the GUI layer is linked.
     res/icons/icon_themes.qrc
-    applicationclose.cpp
-    closecheckregistry.cpp
-    deferredsave.cpp
-    desktopentrynameresolver.cpp
-    diagnostictextbuilder.cpp
-    helptopicid.cpp
-    hierarchicalid.cpp
-    # Declared in aide/logger/, but part of AideCore: they need Qt, which
-    # AideLogger does not link.
-    loggerfactory.cpp
-    qtlogsink.cpp
-    mainwindowgeometryandstate.cpp
-    mainwindowinterface.cpp
-    menucontainer.cpp
-    menucontainerinterface.cpp
-    notificationmanager.cpp
-    osfilemanagerlauncher.cpp
-    osurllauncher.cpp
-    platformiconbaseline.cpp
-    qtsettings.cpp
-    reportbugusecase.cpp
-    settingsinterface.cpp
-    showhelpusecase.cpp
-    stylesheet.cpp
-    showloginfilemanagerusecase.cpp
+    settings/aidesettingsprovider.cpp
+    settings/qtsettings.cpp
+    settings/searchhistory.cpp
+    settings/searchhistory.hpp
+    settings/searchpattern.hpp
+    settings/settingsdialogchangepagecontroller.cpp
+    settings/settingsdialoggeometryandstate.cpp
+    settings/settingsinterface.cpp
+    settings/settingspage.cpp
+    settings/settingspagefilterproxymodel.cpp
+    settings/settingspagefilterproxymodel.hpp
+    settings/settingspagegrouptreemodel.cpp
+    settings/settingspagegrouptreemodel.hpp
+    settings/settingspageranker.cpp
+    settings/settingspageranker.hpp
+    settings/settingspageregistry.cpp
+    settings/showsettingsdialog.cpp
+    settings/textmatcher.cpp
+    settings/textmatcher.hpp
+    settings/keymap/keymapcontextmenuprovider.cpp
+    settings/keymap/keymapcontroller.cpp
+    settings/keymap/keymappage.cpp
+    settings/keymap/keymaptreemodel.cpp
+    settings/keymap/pendingkeymapstate.cpp
+    settings/notifications/notificationgrouptablemodel.cpp
+    settings/notifications/notificationsettingskeys.hpp
     toolwindows/builtintoolwindows.cpp
     toolwindows/toolwindowappearance.cpp
     toolwindows/toolwindowarrangement.cpp
@@ -60,34 +88,6 @@ target_sources(
     toolwindows/toolwindowmanager.cpp
     toolwindows/toolwindowmanagerinterface.cpp
     toolwindows/toolwindowmodel.cpp
-    widgethelptopic.cpp
-    settings/settingsdialogchangepagecontroller.cpp
-    settings/settingsdialoggeometryandstate.cpp
-    settings/settingspage.cpp
-    settings/settingspagefilterproxymodel.cpp
-    settings/settingspagefilterproxymodel.hpp
-    settings/settingspagegrouptreemodel.cpp
-    settings/settingspagegrouptreemodel.hpp
-    settings/searchpattern.hpp
-    settings/searchhistory.cpp
-    settings/searchhistory.hpp
-    settings/settingspageranker.cpp
-    settings/settingspageranker.hpp
-    settings/textmatcher.cpp
-    settings/textmatcher.hpp
-    settings/settingspageregistry.cpp
-    settings/showsettingsdialog.cpp
-    settings/keymap/keymapcontextmenuprovider.cpp
-    settings/keymap/keymapcontroller.cpp
-    settings/keymap/keymappage.cpp
-    settings/keymap/keymaptreemodel.cpp
-    settings/keymap/pendingkeymapstate.cpp
-    settings/notifications/notificationgrouptablemodel.cpp
-    settings/notifications/notificationsettingskeys.hpp
-    notifications/notificationlogmodel.cpp
-    treeitem.cpp
-    treemodel.cpp
-    urllauncherresolver.cpp
 )
 
 target_sources(
@@ -168,7 +168,7 @@ set(
 )
 
 set_source_files_properties(
-  aboutaideusecase.cpp
+  about/aboutaideusecase.cpp
   PROPERTIES
     COMPILE_DEFINITIONS
       "INSTALL_LICENSE_FILE=\"${LICENSE_FILE}\";DEVEL_LICENSE_FILE=\"${DEVEL_LICENSE_FILE}\""

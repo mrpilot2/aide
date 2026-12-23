@@ -13,7 +13,7 @@
 #include <aide/gui/widgets/banner.hpp>
 #include <aide/notificationtype.hpp>
 
-#include "actionregistry.hpp"
+#include "actions/actionregistry.hpp"
 #include "mainwindow.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"

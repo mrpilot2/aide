@@ -5,8 +5,8 @@
 #include <QString>
 #include <QToolTip>
 
-#include "aideinformation.hpp"
-#include "diagnostictextbuilder.hpp"
+#include "about/aideinformation.hpp"
+#include "about/diagnostictextbuilder.hpp"
 #include "thirdpartylicensesdialog.hpp"
 #include "ui_aboutaidedialog.h"
 

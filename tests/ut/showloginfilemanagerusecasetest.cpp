@@ -15,10 +15,10 @@
 
 #include <aide/logger/loggerfactory.hpp>
 
+#include "logging/showloginfilemanagerusecase.hpp"
 #include "mockfilemanagerlauncher.hpp"
 #include "outputcaptureguards.hpp"
 #include "recordinglogger.hpp"
-#include "showloginfilemanagerusecase.hpp"
 #include "standardpathstestguards.hpp"
 
 using aide::core::LoggerFactory;

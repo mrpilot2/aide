@@ -16,6 +16,7 @@
 #include <aide/settings/settingspage.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 
+#include "help/showhelpusecase.hpp"
 #include "searchhistory.hpp"
 #include "settingsdialogchangepagecontroller.hpp"
 #include "settingsdialoggeometryandstate.hpp"
@@ -23,7 +24,6 @@
 #include "settingspagefilterproxymodel.hpp"
 #include "settingspagegrouptreemodel.hpp"
 #include "settingspageranker.hpp"
-#include "showhelpusecase.hpp"
 #include "showsettingsdialogcontroller.hpp"
 
 namespace aide::core

@@ -10,7 +10,7 @@ density 8, motion 2, variance 2), then tuned by hand: the tool's neon-green
 "hacker" accent was replaced by a desaturated blue, because saturated colour
 on large surfaces is tiring over an eight-hour day.
 
-The Design Tokens below are implemented in `aide/src/core/designtokens.hpp`
+The Design Tokens below are implemented in `aide/src/core/appearance/designtokens.hpp`
 (Light and Dark colour sets, the shared metric defaults, fonts, the
 token→palette-role mapping) and `aide/src/core/res/style/aide.qss` (aIDE's
 application-wide Qt style sheet). On every apply `AppearanceManager` resolves

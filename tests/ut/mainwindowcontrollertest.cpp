@@ -8,11 +8,11 @@
 
 #include <aide/applicationconfig.hpp>
 
+#include "help/showhelpusecase.hpp"
 #include "mainwindow.hpp"
 #include "mainwindowcontroller.hpp"
 #include "mockurllauncher.hpp"
 #include "nulllogger.hpp"
-#include "showhelpusecase.hpp"
 #include "spymainwindowcontrollers.hpp"
 
 using aide::ApplicationConfig;
