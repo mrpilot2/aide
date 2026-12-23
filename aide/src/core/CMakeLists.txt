@@ -19,11 +19,11 @@ target_sources(
     actionregistry.cpp
     appearancebatch.cpp
     appearancemanager.cpp
-    ../applicationconfig.cpp
+    applicationconfig.cpp
     # Icon theme resource lives with AppearanceManager, which activates
     # the aide-dark / aide-light themes and must be able to resolve
     # :/aide/icons regardless of whether the GUI layer is linked.
-    ../gui/res/icons/icon_themes.qrc
+    res/icons/icon_themes.qrc
     applicationclose.cpp
     closecheckregistry.cpp
     deferredsave.cpp
@@ -31,6 +31,8 @@ target_sources(
     diagnostictextbuilder.cpp
     helptopicid.cpp
     hierarchicalid.cpp
+    # Declared in aide/logger/, but part of AideCore: they need Qt, which
+    # AideLogger does not link.
     loggerfactory.cpp
     qtlogsink.cpp
     mainwindowgeometryandstate.cpp
