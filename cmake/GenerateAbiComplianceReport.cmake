@@ -22,8 +22,10 @@ if(NOT "${res_var}" STREQUAL "0")
       "ABI compliance checker detected incompatibility. If any commit between ${GIT_HASH} (HEAD) and ${LATEST_RELEASE_TAG} is marked as breaking change, this is OK."
     )
 
+    # No --ancestry-path: it drops all commits made before main was merged into
+    # the branch, because they do not descend from the base commit.
     execute_process(
-      COMMAND git rev-list --ancestry-path ${LATEST_RELEASE_TAG}..${GIT_HASH}
+      COMMAND git rev-list ${LATEST_RELEASE_TAG}..${GIT_HASH}
       OUTPUT_VARIABLE GIT_HASHES_TO_BE_CHECKED
     )
     string(
