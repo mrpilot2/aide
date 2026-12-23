@@ -46,7 +46,7 @@ actionRegistry->registerAction(
 
 ### Unregistering actions
 
-`unregisterAction(id)` removes an action from the registry (and so from the Keymap), for example when a plugin is turned off. It leaves the `QAction` alone. A shortcut the user assigned stays stored, so registering the same ID again restores it. Registering an ID that is still registered is ignored with a warning, so unregister first.
+`unregisterAction(id)` removes an action from the registry (and so from the Keymap) and from every menu and toolbar it was added to, for example when a plugin is turned off. It doesn't delete the `QAction`, and other widgets you added it to keep it. A shortcut the user assigned stays stored, so registering the same ID again restores it. Registering an ID that is still registered is ignored with a warning, so unregister first.
 
 ---
 
@@ -96,7 +96,35 @@ An optional `QWidget* parent` overload lets you set the menu's parent widget. If
 
 ### Extending an existing menu
 
-`getMenuContainer()` returns a `std::optional<MenuContainerInterface*>` for a menu that aIDE (or your own code) already created:
+Add a registered action, a separator or a submenu of your own to any menu by its ID, optionally before a given action. Each call returns a `MenuEntryHandle` that removes exactly that addition again:
+
+```cpp
+const aide::HierarchicalId fileMenu = CONSTANTS().MENU_FILE;
+const auto exportMenu = aide::HierarchicalId("My App")("Export");
+
+// myNewAction and myPdfAction were registered under these IDs before.
+const auto action = actionRegistry->addActionToMenu(
+    fileMenu, aide::HierarchicalId("Main Menu")("File")("New Project"),
+    CONSTANTS().FILE_SETTINGS); // before Settings
+const auto separator =
+    actionRegistry->addSeparatorToMenu(fileMenu, CONSTANTS().FILE_SETTINGS);
+const auto submenu = actionRegistry->addSubmenu(
+    fileMenu, exportMenu, QObject::tr("Export")); // at the end
+actionRegistry->addActionToMenu(
+    exportMenu, aide::HierarchicalId("My App")("Export")("PDF"));
+
+actionRegistry->removeFromMenu(separator);
+actionRegistry->removeFromMenu(submenu);
+```
+
+- If the action to insert before is not in the menu, the entry goes to the end and a warning is logged.
+- An unknown menu, an unregistered action, an action that is already in the menu and a submenu ID that is already taken are refused: the call logs a warning and returns a default-constructed handle.
+- Removing an action from a menu keeps it registered and in other menus. Removing a submenu also removes everything added to it through these functions, but keeps the actions registered.
+- Removing something that is already gone does nothing.
+
+### Accessing the `QMenu`
+
+For anything else, `getMenuContainer()` returns a `std::optional<MenuContainerInterface*>` for a menu that aIDE (or your own code) already created:
 
 ```cpp
 auto fileMenuOpt = actionRegistry->getMenuContainer(
