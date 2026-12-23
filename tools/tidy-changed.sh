@@ -6,9 +6,9 @@
 # a full `cmake --workflow --preset workflow-dev-...` rebuild.
 #
 # Usage: tools/tidy-changed.sh [base-ref] [build-dir]
-#   base-ref   git ref to diff against (default: HEAD; e.g. develop)
+#   base-ref   git ref to diff against (default: HEAD; e.g. main)
 #   build-dir  configured build dir with compile_commands.json
-#              (default: build/dev-unix-static-debug)
+#              (default: build/dev-unix-static-debug); it need not be built
 set -euo pipefail
 
 repo_root=$(git rev-parse --show-toplevel)
@@ -18,8 +18,8 @@ base_ref=${1:-HEAD}
 build_dir=${2:-build/dev-unix-static-debug}
 
 if [[ ! -f "$build_dir/compile_commands.json" ]]; then
-    echo "No $build_dir/compile_commands.json - configure and build the dev preset once first:" >&2
-    echo "  cmake --preset dev-unix-static-debug && cmake --build --preset build-dev-unix-static-debug" >&2
+    echo "No $build_dir/compile_commands.json - configure the dev preset once first:" >&2
+    echo "  cmake --preset dev-unix-static-debug" >&2
     exit 2
 fi
 
@@ -88,9 +88,11 @@ from concurrent.futures import ThreadPoolExecutor
 build_dir = sys.argv[1]
 wanted = {os.path.realpath(path): path for path in sys.argv[2:]}
 
-# Regenerate build.ninja first if a CMakeLists.txt changed.
+# Regenerate build.ninja first if a CMakeLists.txt changed, and generate the
+# one header that comes from a custom command.
 regenerate = subprocess.run(
-    ["ninja", "-C", build_dir, "build.ninja"], capture_output=True, text=True
+    ["ninja", "-C", build_dir, "build.ninja", "include/aide/buildinformation.hpp"],
+    capture_output=True, text=True,
 )
 if regenerate.returncode != 0:
     sys.exit(f"error: configuring {build_dir} failed:\n{regenerate.stdout}{regenerate.stderr}")
@@ -99,6 +101,16 @@ commands = subprocess.run(
     ["ninja", "-C", build_dir, "-t", "commands"],
     capture_output=True, text=True, check=True,
 ).stdout
+
+# The sources include headers that uic generates. Call the generator directly:
+# building the *_autogen targets first builds the libraries they link to, with
+# clang-tidy on every file.
+for command in sorted(set(re.findall(r"\S+ -E cmake_autogen \S+ \w+", commands))):
+    generate = subprocess.run(
+        shlex.split(command), cwd=build_dir, capture_output=True, text=True
+    )
+    if generate.returncode != 0:
+        sys.exit(f"error: {command} failed:\n{generate.stdout}{generate.stderr}")
 
 # CMake compiles through
 #   cmake -E __run_co_compile --tidy=<a;b;c> ... --source=<file> -- <compiler> ...
