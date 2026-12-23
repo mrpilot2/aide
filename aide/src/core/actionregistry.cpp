@@ -230,7 +230,7 @@ QMenu* ActionRegistry::findMenu(const HierarchicalId& menuId) const
     return menu;
 }
 
-QAction* ActionRegistry::findPosition(
+QAction* ActionRegistry::findActionToInsertBefore(
     const QMenu& menu, const HierarchicalId& menuId,
     const std::optional<HierarchicalId>& before) const
 {
@@ -279,9 +279,10 @@ MenuEntryHandle ActionRegistry::addActionToMenu(
         return {};
     }
 
-    menu->insertAction(findPosition(*menu, menuId, before), action);
-    return recordMenuEntry(
-        {.menuId = menuId, .action = action, .submenuId = {}});
+    menu->insertAction(findActionToInsertBefore(*menu, menuId, before), action);
+    return recordMenuEntry({.menuId = menuId,
+                            .action = action,
+                            .kind   = MenuEntry::RegisteredAction{}});
 }
 
 MenuEntryHandle ActionRegistry::addSeparatorToMenu(
@@ -291,11 +292,10 @@ MenuEntryHandle ActionRegistry::addSeparatorToMenu(
     if (menu == nullptr) { return {}; }
 
     auto* separator =
-        menu->insertSeparator(findPosition(*menu, menuId, before));
-    return recordMenuEntry({.menuId        = menuId,
-                            .action        = separator,
-                            .submenuId     = {},
-                            .ownsSeparator = true});
+        menu->insertSeparator(findActionToInsertBefore(*menu, menuId, before));
+    return recordMenuEntry({.menuId = menuId,
+                            .action = separator,
+                            .kind   = MenuEntry::Separator{}});
 }
 
 MenuEntryHandle ActionRegistry::addSubmenu(
@@ -314,10 +314,11 @@ MenuEntryHandle ActionRegistry::addSubmenu(
 
     auto* submenu = createMenu(submenuId, menu)->menu();
     submenu->setTitle(title);
-    auto* action =
-        menu->insertMenu(findPosition(*menu, menuId, before), submenu);
-    return recordMenuEntry(
-        {.menuId = menuId, .action = action, .submenuId = submenuId});
+    auto* action = menu->insertMenu(
+        findActionToInsertBefore(*menu, menuId, before), submenu);
+    return recordMenuEntry({.menuId = menuId,
+                            .action = action,
+                            .kind   = MenuEntry::Submenu{submenuId}});
 }
 
 void ActionRegistry::removeFromMenu(const MenuEntryHandle handle)
@@ -331,8 +332,13 @@ void ActionRegistry::removeFromMenu(const MenuEntryHandle handle)
         entry.action != nullptr) {
         it->second->menu()->removeAction(entry.action);
     }
-    if (entry.ownsSeparator) { delete entry.action.data(); }
-    if (entry.submenuId.has_value()) { destroySubmenu(*entry.submenuId); }
+    if (std::holds_alternative<MenuEntry::Separator>(entry.kind)) {
+        delete entry.action.data();
+    } else if (const auto* submenu =
+                   std::get_if<MenuEntry::Submenu>(&entry.kind);
+               submenu != nullptr) {
+        destroySubmenu(submenu->id);
+    }
 }
 
 void ActionRegistry::destroySubmenu(const HierarchicalId& submenuId)
