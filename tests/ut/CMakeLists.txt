@@ -20,8 +20,14 @@ endif()
 add_library(
   aide_catch_main
   OBJECT
-  catch_main.cpp
+  support/catch_main.cpp
   ${CMAKE_CURRENT_LIST_DIR}/../../tools/sanitizerdefaults.cpp
+)
+target_include_directories(
+  aide_catch_main
+  PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/doubles
+    ${CMAKE_CURRENT_SOURCE_DIR}/support
 )
 target_link_libraries(
   aide_catch_main
@@ -41,8 +47,14 @@ target_link_libraries(
 add_library(
   aide_catch_main_application
   OBJECT
-  catch_main_application.cpp
+  support/catch_main_application.cpp
   ${CMAKE_CURRENT_LIST_DIR}/../../tools/sanitizerdefaults.cpp
+)
+target_include_directories(
+  aide_catch_main_application
+  PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/doubles
+    ${CMAKE_CURRENT_SOURCE_DIR}/support
 )
 target_link_libraries(
   aide_catch_main_application
@@ -61,11 +73,14 @@ target_link_libraries(
 add_library(
   aide_test_mocks
   STATIC
-  mocksettings.cpp
-  mocksettingspage.cpp
-  mockurllauncher.cpp
+  doubles/mocksettings.cpp
+  doubles/mocksettingspage.cpp
+  doubles/mockurllauncher.cpp
 )
-target_include_directories(aide_test_mocks PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(
+  aide_test_mocks
+  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/doubles ${CMAKE_CURRENT_SOURCE_DIR}/support
+)
 target_link_libraries(
   aide_test_mocks
   PUBLIC Aide::AideApplication Aide::AideCore Qt::Core Qt::Widgets
@@ -92,29 +107,29 @@ add_executable(ut.aide)
 target_sources(
   ut.aide
   PRIVATE
-    aidegroupboxtest.cpp
-    aidetableviewtest.cpp
-    aidetreeviewtest.cpp
-    appearancemanagerclientstylesheettest.cpp
-    appearancemanagerclienttokenstest.cpp
-    appearancemanagerremovaltest.cpp
-    appearancemanagerstartuptest.cpp
-    appearancemanagertest.cpp
-    appearancemanagerwarningstest.cpp
-    applicationconfigtest.cpp
-    bannertest.cpp
-    buildinformationtest.cpp
-    capturedmacrolog.cpp
-    gotittooltiptest.cpp
-    helptopicidtest.cpp
-    hierarchicalidtest.cpp
-    notificationballoontest.cpp
-    qtlogsinktest.cpp
-    recordinglogger.cpp
-    searchfilterwidgettest.cpp
-    settingspageregistrytest.cpp
-    settingspagetest.cpp
-    widgethelptopictest.cpp
+    buildinformation/buildinformationtest.cpp
+    core/applicationconfigtest.cpp
+    core/hierarchicalidtest.cpp
+    core/appearance/appearancemanagerclientstylesheettest.cpp
+    core/appearance/appearancemanagerclienttokenstest.cpp
+    core/appearance/appearancemanagerremovaltest.cpp
+    core/appearance/appearancemanagerstartuptest.cpp
+    core/appearance/appearancemanagertest.cpp
+    core/appearance/appearancemanagerwarningstest.cpp
+    core/help/helptopicidtest.cpp
+    core/help/widgethelptopictest.cpp
+    core/logging/qtlogsinktest.cpp
+    core/settings/settingspageregistrytest.cpp
+    core/settings/settingspagetest.cpp
+    doubles/capturedmacrolog.cpp
+    doubles/recordinglogger.cpp
+    gui/widgets/aidegroupboxtest.cpp
+    gui/widgets/aidetableviewtest.cpp
+    gui/widgets/aidetreeviewtest.cpp
+    gui/widgets/bannertest.cpp
+    gui/widgets/gotittooltiptest.cpp
+    gui/widgets/notificationballoontest.cpp
+    gui/widgets/searchfilterwidgettest.cpp
     $<$<TARGET_EXISTS:Qt::lrelease>:${CMAKE_CURRENT_BINARY_DIR}/ut_translations.qrc
     ${QM_FILES}>
     res/ut_icons.qrc
@@ -124,80 +139,80 @@ if(NOT PROJECT_IS_TOP_LEVEL)
   target_sources(
     ut.aide
     PRIVATE
-      aboutaideusecasetest.cpp
-      actionregistrytest.cpp
-      addshortcutdialogtest.cpp
-      aidedialogtest.cpp
-      aideinformationbuildertest.cpp
-      appearancepagetest.cpp
-      aidesettingsprovidertest.cpp
-      applicationcloseinteractortest.cpp
-      $<$<TARGET_EXISTS:Qt::lrelease>:applicationtranslatortest.cpp>
-      builtinhelptopicstest.cpp
-      builtintoolwindowoptionstest.cpp
-      changedetectortest.cpp
-      closechecktest.cpp
-      contexthelptopictest.cpp
-      deferredsavetest.cpp
-      desktopentrynameresolvertest.cpp
-      diagnostictextbuildertest.cpp
-      inmemorytoolwindowview.cpp
-      keymapcontextmenuprovidertest.cpp
-      keymapcontrollertest.cpp
-      keymaptreemodeltest.cpp
-      keymappagetest.cpp
-      keymappagewidgetcontrollertest.cpp
-      keymappagewidgettest.cpp
-      notificationgrouptablemodeltest.cpp
-      notificationssettingspagetest.cpp
-      pendingkeymapstatetest.cpp
-      platformiconbaselinetest.cpp
-      loggertest.cpp
-      loggerfactorytest.cpp
-      logrecordmodeltest.cpp
-      mainwindowcontrollertest.cpp
-      mainwindowgeometryandstatetest.cpp
-      mainwindowtest.cpp
-      menucontainertest.cpp
-      menucontributiontest.cpp
-      multicolumnsortfilterproxymodeltest.cpp
-      notificationballoonhosttest.cpp
-      notificationlogitemdelegatetest.cpp
-      notificationlogmodeltest.cpp
-      notificationmanagertest.cpp
-      notificationtimestampformattertest.cpp
-      notificationviewtest.cpp
-      searchhistorytest.cpp
-      mockaboutdialog.cpp
-      mockapplicationcloseview.cpp
-      mockfilemanagerlauncher.cpp
-      mockkeymappagewidget.cpp
-      mockmainwindowview.cpp
-      mocksettingsdialog.cpp
-      nulllogger.cpp
-      qtsettingstest.cpp
-      reportbugusecasetest.cpp
-      searchfilterresultdelegatetest.cpp
-      searchlineedittest.cpp
-      settingsdialogtest.cpp
-      settingsdialoggeometryandstatetest.cpp
-      settingspagefilterproxymodeltest.cpp
-      settingspagegrouptreemodeltest.cpp
-      settingsdialogcontrollertest.cpp
-      settingspagerankertest.cpp
-      showhelpusecasetest.cpp
-      showloginfilemanagerusecasetest.cpp
-      showsettingsdialogtest.cpp
-      showsettingsdialoghelptest.cpp
-      showsettingsdialoglivepagestest.cpp
-      textmatchertest.cpp
-      thirdpartylicensesdialogtest.cpp
-      toolwindowcommandstest.cpp
-      toolwindowmanagertest.cpp
-      systemmemorytest.cpp
-      treeitemtest.cpp
-      treemodeltest.cpp
-      urllauncherresolvertest.cpp
+      core/deferredsavetest.cpp
+      core/treeitemtest.cpp
+      core/treemodeltest.cpp
+      core/about/aboutaideusecasetest.cpp
+      core/about/aideinformationbuildertest.cpp
+      core/about/diagnostictextbuildertest.cpp
+      core/about/reportbugusecasetest.cpp
+      core/actions/actionregistrytest.cpp
+      core/actions/menucontainertest.cpp
+      core/actions/menucontributiontest.cpp
+      core/appearance/platformiconbaselinetest.cpp
+      core/help/builtinhelptopicstest.cpp
+      core/help/showhelpusecasetest.cpp
+      core/logging/loggerfactorytest.cpp
+      core/logging/showloginfilemanagerusecasetest.cpp
+      core/mainwindow/applicationcloseinteractortest.cpp
+      core/mainwindow/closechecktest.cpp
+      core/mainwindow/mainwindowgeometryandstatetest.cpp
+      core/notifications/notificationlogmodeltest.cpp
+      core/notifications/notificationmanagertest.cpp
+      core/platform/desktopentrynameresolvertest.cpp
+      core/platform/urllauncherresolvertest.cpp
+      core/settings/aidesettingsprovidertest.cpp
+      core/settings/qtsettingstest.cpp
+      core/settings/searchhistorytest.cpp
+      core/settings/settingsdialoggeometryandstatetest.cpp
+      core/settings/settingspagefilterproxymodeltest.cpp
+      core/settings/settingspagegrouptreemodeltest.cpp
+      core/settings/settingspagerankertest.cpp
+      core/settings/showsettingsdialoghelptest.cpp
+      core/settings/showsettingsdialoglivepagestest.cpp
+      core/settings/showsettingsdialogtest.cpp
+      core/settings/textmatchertest.cpp
+      core/settings/keymap/keymapcontextmenuprovidertest.cpp
+      core/settings/keymap/keymapcontrollertest.cpp
+      core/settings/keymap/keymappagetest.cpp
+      core/settings/keymap/keymaptreemodeltest.cpp
+      core/settings/keymap/pendingkeymapstatetest.cpp
+      core/settings/notifications/notificationgrouptablemodeltest.cpp
+      core/toolwindows/builtintoolwindowoptionstest.cpp
+      core/toolwindows/toolwindowcommandstest.cpp
+      core/toolwindows/toolwindowmanagertest.cpp
+      doubles/inmemorytoolwindowview.cpp
+      doubles/mockaboutdialog.cpp
+      doubles/mockapplicationcloseview.cpp
+      doubles/mockfilemanagerlauncher.cpp
+      doubles/mockkeymappagewidget.cpp
+      doubles/mockmainwindowview.cpp
+      doubles/mocksettingsdialog.cpp
+      doubles/nulllogger.cpp
+      $<$<TARGET_EXISTS:Qt::lrelease>:gui/applicationtranslatortest.cpp>
+      gui/contexthelptopictest.cpp
+      gui/logrecordmodeltest.cpp
+      gui/mainwindowcontrollertest.cpp
+      gui/mainwindowtest.cpp
+      gui/notificationballoonhosttest.cpp
+      gui/thirdpartylicensesdialogtest.cpp
+      gui/settings/appearancepagetest.cpp
+      gui/settings/changedetectortest.cpp
+      gui/settings/settingsdialogcontrollertest.cpp
+      gui/settings/settingsdialogtest.cpp
+      gui/settings/keymap/addshortcutdialogtest.cpp
+      gui/settings/keymap/keymappagewidgetcontrollertest.cpp
+      gui/settings/keymap/keymappagewidgettest.cpp
+      gui/settings/notifications/notificationssettingspagetest.cpp
+      gui/widgets/aidedialogtest.cpp
+      gui/widgets/multicolumnsortfilterproxymodeltest.cpp
+      gui/widgets/notificationlogitemdelegatetest.cpp
+      gui/widgets/notificationtimestampformattertest.cpp
+      gui/widgets/notificationviewtest.cpp
+      gui/widgets/searchfilterresultdelegatetest.cpp
+      gui/widgets/searchlineedittest.cpp
+      logger/loggertest.cpp
+      utils/systemmemorytest.cpp
   )
 endif()
 
@@ -243,7 +258,7 @@ set(LICENSE_FILE "${CMAKE_INSTALL_PREFIX}/share/doc/aide/licenses.html")
 get_property(DEVEL_LICENSE_FILE GLOBAL PROPERTY AIDE_DEVEL_LICENSE_FILE)
 
 set_source_files_properties(
-  aboutaideusecasetest.cpp
+  core/about/aboutaideusecasetest.cpp
   PROPERTIES
     COMPILE_DEFINITIONS
       "INSTALL_LICENSE_FILE=\"${LICENSE_FILE}\";DEVEL_LICENSE_FILE=\"${DEVEL_LICENSE_FILE}\""
@@ -258,23 +273,23 @@ add_executable(ut.aide.application)
 target_sources(
   ut.aide.application
   PRIVATE
-    applicationtest.cpp
-    closecheckapplicationtest.cpp
-    logtoolwindowapplicationtest.cpp
-    notificationstoolwindowapplicationtest.cpp
-    toolwindowbarremovalapplicationtest.cpp
-    toolwindowbarsapplicationtest.cpp
-    toolwindowdragapplicationtest.cpp
-    toolwindowlayoutsapplicationtest.cpp
-    toolwindowlayoutsmenuapplicationtest.cpp
-    toolwindowmanagerapplicationtest.cpp
-    toolwindowoptionsapplicationtest.cpp
-    toolwindowpersistenceapplicationtest.cpp
-    toolwindowresizeapplicationtest.cpp
-    toolwindowsettingsapplicationtest.cpp
-    toolwindowsapplicationtest.cpp
-    toolwindowviewmodeapplicationtest.cpp
-    toolwindowwindowmenuapplicationtest.cpp
+    application/applicationtest.cpp
+    application/closecheckapplicationtest.cpp
+    application/logtoolwindowapplicationtest.cpp
+    application/notificationstoolwindowapplicationtest.cpp
+    application/toolwindowbarremovalapplicationtest.cpp
+    application/toolwindowbarsapplicationtest.cpp
+    application/toolwindowdragapplicationtest.cpp
+    application/toolwindowlayoutsapplicationtest.cpp
+    application/toolwindowlayoutsmenuapplicationtest.cpp
+    application/toolwindowmanagerapplicationtest.cpp
+    application/toolwindowoptionsapplicationtest.cpp
+    application/toolwindowpersistenceapplicationtest.cpp
+    application/toolwindowresizeapplicationtest.cpp
+    application/toolwindowsettingsapplicationtest.cpp
+    application/toolwindowsapplicationtest.cpp
+    application/toolwindowviewmodeapplicationtest.cpp
+    application/toolwindowwindowmenuapplicationtest.cpp
 )
 
 target_link_libraries(
@@ -379,8 +394,8 @@ if(AIDE_ENABLE_COVERAGE)
 endif()
 
 set_source_files_properties(
-  loggertest.cpp
-  loggerfactorytest.cpp
+  logger/loggertest.cpp
+  core/logging/loggerfactorytest.cpp
   PROPERTIES
     COMPILE_DEFINITIONS TEST_LOG_FILE_LOCATION="${CMAKE_CURRENT_BINARY_DIR}"
 )
