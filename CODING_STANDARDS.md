@@ -6,7 +6,7 @@ Judgement calls for review. Anything formatting, clang-tidy or cppcheck enforces
 
 ### Shared test doubles
 
-Test doubles live in `tests/ut/` as shared files: `mock*`, `spy*`, `nulllogger`, `recordinglogger`, `capturedmacrolog`. When a test needs a double for an interface that already has one, extend the shared double (a new flag, setter or recorded value) and reuse it.
+Test doubles live in `tests/ut/doubles/` as shared files: `mock*`, `spy*`, `nulllogger`, `recordinglogger`, `capturedmacrolog`. When a test needs a double for an interface that already has one, extend the shared double (a new flag, setter or recorded value) and reuse it.
 
 Flag: a test-local class in an anonymous namespace that implements an interface which already has a shared double, or a near-copy of one that already exists in another test file. (Subclasses of a shared double are rejected by the `check-test-doubles` pre-commit hook.)
 
