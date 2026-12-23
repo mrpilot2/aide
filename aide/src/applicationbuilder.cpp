@@ -2,6 +2,9 @@
 
 #include <utility>
 
+#include <QCoreApplication>
+#include <QDir>
+
 #include <aide/logger/loggerfactory.hpp>
 #include <settings/keymap/keymappage.hpp>
 
@@ -20,6 +23,23 @@ using aide::gui::MainWindow;
 using aide::gui::MainWindowController;
 using aide::gui::SettingsDialog;
 using aide::gui::SettingsDialogController;
+
+namespace
+{
+    // The client's Install Locations as absolute paths: a relative one is
+    // relative to the application's folder.
+    QStringList installLocations(const aide::ApplicationConfig& config)
+    {
+        const QDir applicationFolder{QCoreApplication::applicationDirPath()};
+        QStringList result;
+        const auto locations = config.pluginLocations();
+        for (const auto& location : locations) {
+            result.append(
+                QDir::cleanPath(applicationFolder.absoluteFilePath(location)));
+        }
+        return result;
+    }
+} // namespace
 
 ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     : m_config(std::move(config))
@@ -108,6 +128,21 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                      &aide::NotificationManager::notificationPosted,
                      m_notificationBalloonHost.get(),
                      &gui::NotificationBalloonHost::onNotificationPosted);
+
+    if (m_config.isEnabled(ApplicationConfig::Feature::Plugins)) {
+        m_pluginManager = std::make_unique<core::PluginManager>(
+            m_pluginLoader, installLocations(m_config), m_logger);
+    }
+}
+
+void ApplicationBuilder::startPlugins()
+{
+    if (m_pluginManager != nullptr) { m_pluginManager->startPlugins(); }
+}
+
+void ApplicationBuilder::stopPlugins()
+{
+    if (m_pluginManager != nullptr) { m_pluginManager->stopPlugins(); }
 }
 
 aide::AppearanceManager& ApplicationBuilder::appearanceManager()

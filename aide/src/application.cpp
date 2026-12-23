@@ -41,6 +41,9 @@ Application::Application(int& argc, char* argv[],
             "meaningful location.");
     }
 
+    connect(this, &QCoreApplication::aboutToQuit, this,
+            [this] { m_appBuilder->stopPlugins(); });
+
     constexpr int delayedSetupTimeInMs(1000);
     // NOLINTNEXTLINE
     auto* timer = new QTimer(this);
@@ -121,6 +124,11 @@ aide::ToolWindowManagerInterface& Application::toolWindowManager() const
 aide::CloseCheckRegistryInterface& Application::closeCheckRegistry() const
 {
     return m_appBuilder->closeCheckRegistry();
+}
+
+void Application::startPlugins()
+{
+    m_appBuilder->startPlugins();
 }
 
 bool Application::showHelp(const HelpTopicId& id)

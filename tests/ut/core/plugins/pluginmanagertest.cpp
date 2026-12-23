@@ -1,0 +1,268 @@
+#include <memory>
+#include <stdexcept>
+#include <string>
+#include <vector>
+
+#include <catch2/catch_test_macros.hpp>
+
+#include <QJsonObject>
+#include <QStringList>
+
+#include <aide/plugincontext.hpp>
+
+#include "inmemorypluginloader.hpp"
+#include "plugins/pluginmanager.hpp"
+#include "recordinglogger.hpp"
+
+using aide::PluginContext;
+using aide::PluginId;
+using aide::PluginStartResult;
+using aide::core::PluginManager;
+using aide::core::PluginState;
+using aide::test::InMemoryPluginLoader;
+using aide::test::RecordingLogger;
+
+using Events = std::vector<std::string>;
+
+namespace
+{
+    struct PluginManagerFixture
+    {
+        [[nodiscard]] std::unique_ptr<PluginManager> createManager(
+            const QStringList& locations = {"/plugins"})
+        {
+            return std::make_unique<PluginManager>(loader, locations, logger);
+        }
+
+        // The first plugin with the given ID; fails the test if there is none.
+        static aide::core::PluginStatus status(const PluginManager& manager,
+                                               const QString& id)
+        {
+            for (const auto& plugin : manager.plugins()) {
+                if (plugin.descriptor.id() == PluginId{id}) { return plugin; }
+            }
+            FAIL("no plugin " << id.toStdString());
+            throw std::logic_error("unreachable");
+        }
+
+        InMemoryPluginLoader loader;
+        std::shared_ptr<RecordingLogger> logger{
+            std::make_shared<RecordingLogger>()};
+    };
+} // namespace
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Finding plugins reads descriptors without loading",
+                 "[Plugins]")
+{
+    loader.addPlugin("/first", "com.acme.one");
+    loader.addPlugin("/second", "com.acme.two");
+    loader.addPlugin("/elsewhere", "com.acme.three");
+
+    const auto manager = createManager({"/first", "/second"});
+
+    REQUIRE(manager->plugins().size() == 2);
+    REQUIRE(status(*manager, "com.acme.one").descriptor.name() ==
+            "Name of com.acme.one");
+    REQUIRE(status(*manager, "com.acme.two").state == PluginState::NotRunning);
+    REQUIRE(loader.events().empty());
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A library with an unusable descriptor is logged and not run",
+                 "[Plugins]")
+{
+    loader.addLibrary("/plugins", "broken", {{"descriptor", QJsonObject{}}});
+    loader.addPlugin("/plugins", "com.acme.good");
+
+    const auto manager = createManager();
+    manager->startPlugins();
+
+    REQUIRE(logger->hasErrorMentioning("broken"));
+    REQUIRE(manager->plugins().size() == 1);
+    REQUIRE(loader.events() ==
+            Events{"load com.acme.good", "start com.acme.good"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Plugins start by Plugin ID and stop in reverse", "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.b");
+    loader.addPlugin("/plugins", "com.acme.a");
+    const auto manager = createManager();
+
+    manager->startPlugins();
+
+    REQUIRE(status(*manager, "com.acme.a").state == PluginState::Running);
+    REQUIRE(status(*manager, "com.acme.b").state == PluginState::Running);
+
+    manager->stopPlugins();
+
+    REQUIRE(status(*manager, "com.acme.a").state == PluginState::NotRunning);
+    REQUIRE(loader.events() == Events{"load com.acme.a", "start com.acme.a",
+                                      "load com.acme.b", "start com.acme.b",
+                                      "stop com.acme.b", "destroy com.acme.b",
+                                      "stop com.acme.a", "destroy com.acme.a"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A running plugin is started and stopped only once",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    const auto manager = createManager();
+
+    manager->startPlugins();
+    manager->startPlugins();
+    manager->stopPlugins();
+    manager->stopPlugins();
+
+    REQUIRE(loader.events() == Events{"load com.acme.a", "start com.acme.a",
+                                      "stop com.acme.a", "destroy com.acme.a"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Destroying the plugin manager stops the running plugins",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    auto manager = createManager();
+    manager->startPlugins();
+
+    manager.reset();
+
+    REQUIRE(loader.events() == Events{"load com.acme.a", "start com.acme.a",
+                                      "stop com.acme.a", "destroy com.acme.a"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A plugin gets its descriptor, also until stop() returns",
+                 "[Plugins]")
+{
+    const PluginContext* given{nullptr};
+    std::vector<QString> names;
+    loader.addPlugin(
+        "/plugins", "com.acme.a",
+        {.onConstruct = {},
+         .onStart =
+             [&](PluginContext& context) {
+                 given = &context;
+                 names.push_back(context.descriptor().name());
+                 return PluginStartResult::success();
+             },
+         .onStop    = [&] { names.push_back(given->descriptor().name()); },
+         .loadError = {}});
+    const auto manager = createManager();
+
+    manager->startPlugins();
+    manager->stopPlugins();
+
+    REQUIRE(names ==
+            std::vector<QString>{"Name of com.acme.a", "Name of com.acme.a"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A plugin that can't start is Failed and others carry on",
+                 "[Plugins]")
+{
+    aide::test::InMemoryPlugin plugin;
+    QString reason;
+    Events failing;
+
+    SECTION("when the library can't be loaded")
+    {
+        reason           = "libcad.so: cannot open shared object file";
+        plugin.loadError = reason;
+        failing          = {"load com.acme.a"};
+    }
+    SECTION("when the constructor throws")
+    {
+        reason             = "no constructor";
+        plugin.onConstruct = [] {
+            throw std::runtime_error("no constructor");
+        };
+        failing = {"load com.acme.a"};
+    }
+    SECTION("when start() returns a failure")
+    {
+        reason         = "No license";
+        plugin.onStart = [](PluginContext&) {
+            return PluginStartResult::failure("No license");
+        };
+        failing = {"load com.acme.a", "start com.acme.a", "destroy com.acme.a"};
+    }
+    SECTION("when start() throws")
+    {
+        reason         = "no start";
+        plugin.onStart = [](PluginContext&) -> PluginStartResult {
+            throw std::runtime_error("no start");
+        };
+        failing = {"load com.acme.a", "start com.acme.a", "destroy com.acme.a"};
+    }
+    SECTION("when start() throws something other than a std::exception")
+    {
+        reason         = "unknown exception";
+        plugin.onStart = [](PluginContext&) -> PluginStartResult {
+            throw 1;
+        };
+        failing = {"load com.acme.a", "start com.acme.a", "destroy com.acme.a"};
+    }
+
+    loader.addPlugin("/plugins", "com.acme.a", plugin);
+    loader.addPlugin("/plugins", "com.acme.b");
+    const auto manager = createManager();
+    manager->startPlugins();
+
+    const auto failed = status(*manager, "com.acme.a");
+    REQUIRE(failed.state == PluginState::Failed);
+    REQUIRE(failed.reason == reason);
+    REQUIRE(logger->hasErrorMentioning(reason.toStdString()));
+    REQUIRE(status(*manager, "com.acme.b").state == PluginState::Running);
+
+    // stop() is not called on a plugin that didn't start.
+    failing.insert(failing.end(), {"load com.acme.b", "start com.acme.b"});
+    REQUIRE(loader.events() == failing);
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A plugin whose stop() throws is Failed and still destroyed",
+                 "[Plugins]")
+{
+    aide::test::InMemoryPlugin plugin;
+    plugin.onStop = [] {
+        throw std::runtime_error("no stop");
+    };
+    loader.addPlugin("/plugins", "com.acme.a");
+    loader.addPlugin("/plugins", "com.acme.b", plugin);
+    const auto manager = createManager();
+
+    manager->startPlugins();
+    manager->stopPlugins();
+
+    REQUIRE(status(*manager, "com.acme.b").state == PluginState::Failed);
+    REQUIRE(status(*manager, "com.acme.b").reason == "no stop");
+    REQUIRE(status(*manager, "com.acme.a").state == PluginState::NotRunning);
+    REQUIRE(loader.events() == Events{"load com.acme.a", "start com.acme.a",
+                                      "load com.acme.b", "start com.acme.b",
+                                      "stop com.acme.b", "destroy com.acme.b",
+                                      "stop com.acme.a", "destroy com.acme.a"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "The durations of start() and stop() are logged", "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    const auto manager = createManager();
+
+    manager->startPlugins();
+    manager->stopPlugins();
+
+    int durations{0};
+    for (const auto& line : logger->lines()) {
+        if (line.message.find("com.acme.a") != std::string::npos &&
+            line.message.ends_with(" ms")) {
+            ++durations;
+        }
+    }
+    REQUIRE(durations == 2);
+}

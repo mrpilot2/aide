@@ -60,4 +60,8 @@ if(aide_ENABLE_ABI_COMPLIANCE_CHECK)
   aide_perform_abi_compliance_check(Aide::AideApplication Aide::AideWidgets)
 endif()
 
+# For consumers that add aIDE with add_subdirectory / FetchContent; the
+# installed package config includes it for find_package users.
+include(AidePluginHelpers)
+
 add_subdirectory(packaging)

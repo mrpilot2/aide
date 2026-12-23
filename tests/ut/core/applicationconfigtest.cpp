@@ -1,10 +1,12 @@
 #include <memory>
+#include <string>
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
 #include <aide/applicationconfig.hpp>
 
+#include "capturedmacrolog.hpp"
 #include "mockurllauncher.hpp"
 
 using aide::ApplicationConfig;
@@ -189,6 +191,63 @@ TEST_CASE("An application config's Tool Windows feature")
         config.setEnabled(Feature::ToolWindows, false);
 
         REQUIRE_FALSE(config.isEnabled(Feature::ToolWindows));
+    }
+}
+
+// AIDE_TEST_SHARED_AIDE mirrors BUILD_SHARED_LIBS (tests/ut/CMakeLists.txt):
+// plugins need a shared aIDE (ADR 0005).
+#ifdef AIDE_TEST_SHARED_AIDE
+constexpr bool sharedAide{true};
+#else
+constexpr bool sharedAide{false};
+#endif
+
+TEST_CASE("An application config's Plugins feature")
+{
+    SECTION("defaults to disabled")
+    {
+        const ApplicationConfig config;
+
+        REQUIRE_FALSE(config.isEnabled(Feature::Plugins));
+    }
+
+    SECTION("is available exactly when aIDE is a shared library")
+    {
+        REQUIRE(ApplicationConfig::isAvailable(Feature::Plugins) == sharedAide);
+    }
+
+    SECTION("can be enabled only when aIDE is a shared library")
+    {
+        const aide::test::CapturedMacroLog log;
+        ApplicationConfig config;
+
+        config.setEnabled(Feature::Plugins, true);
+
+        REQUIRE(config.isEnabled(Feature::Plugins) == sharedAide);
+        // The warning names the cause.
+        const bool warned = log.text().find("static") != std::string::npos;
+        REQUIRE(warned != sharedAide);
+    }
+}
+
+TEST_CASE("An application config's Install Locations")
+{
+    SECTION("are empty by default")
+    {
+        const ApplicationConfig config;
+
+        REQUIRE(config.pluginLocations().isEmpty());
+    }
+
+    SECTION("keep the order they were added in")
+    {
+        ApplicationConfig config;
+
+        config.addPluginLocation("/opt/app/plugins")
+            .addPluginLocation("plugins");
+
+        REQUIRE(config.pluginLocations() ==
+                QStringList{"/opt/app/plugins", "plugins"});
     }
 }
 

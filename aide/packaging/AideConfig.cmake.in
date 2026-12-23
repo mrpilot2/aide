@@ -52,3 +52,6 @@ find_dependency(
   Core
   Widgets
 )
+
+# aide_add_plugin()
+include("${CMAKE_CURRENT_LIST_DIR}/AidePluginHelpers.cmake")

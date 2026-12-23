@@ -47,6 +47,10 @@ target_sources(
     platform/osfilemanagerlauncher.cpp
     platform/osurllauncher.cpp
     platform/urllauncherresolver.cpp
+    plugins/plugindescriptor.cpp
+    plugins/plugindescriptorreader.cpp
+    plugins/pluginmanager.cpp
+    plugins/qtpluginloader.cpp
     # Icon theme resource lives with AppearanceManager, which activates
     # the aide-dark / aide-light themes and must be able to resolve
     # :/aide/icons regardless of whether the GUI layer is linked.
@@ -122,6 +126,11 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationmanager.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationmanagerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationtype.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/plugincontext.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/plugindescriptor.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginfactoryinterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginid.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/plugininterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/stylesheethandle.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/theme.hpp
@@ -152,6 +161,12 @@ target_link_libraries(
 
 if(AIDE_ENABLE_TOOL_WINDOWS)
   target_compile_definitions(AideCore PRIVATE AIDE_HAS_TOOL_WINDOWS)
+endif()
+
+# Plugins need a shared aIDE (ADR 0005).
+get_target_property(aide_core_type AideCore TYPE)
+if(aide_core_type STREQUAL "SHARED_LIBRARY")
+  target_compile_definitions(AideCore PRIVATE AIDE_HAS_PLUGINS)
 endif()
 
 if(WIN32)

@@ -4,7 +4,7 @@
 
 **Header:** `aide/applicationconfig.hpp`
 
-Every feature defaults to enabled, so a zero-configuration application behaves exactly like plain aIDE — with three exceptions (see below) that default to disabled.
+Every feature defaults to enabled, so a zero-configuration application behaves exactly like plain aIDE — with four exceptions (see below) that default to disabled.
 
 ---
 
@@ -38,6 +38,7 @@ The active config is readable back via `app.config()`.
 | `ReportBugAction` | **disabled** | Help → "Report Bug in aIDE" action |
 | `Help` | enabled | Web-based End-User Help; only active once a Help Base URL is set (see [Help API](../help/index.md)) |
 | `ToolWindows` | **disabled** | The main window hosts a docking layout for Tool Windows around the central widget; needs the Tool Windows build component |
+| `Plugins` | **disabled** | `Application::startPlugins()` loads and starts the Plugins found in the Install Locations; needs a shared aIDE (see [Plugins](#plugins)) |
 
 `ShowLogInFileManagerAction` and `ReportBugAction` default to disabled because they expose concepts (the log file location, aIDE's own issue tracker) that end users of most aIDE-based applications have no reason to know about. Enable them for developer-facing tools.
 
@@ -53,7 +54,49 @@ The active config is readable back via `app.config()`.
 [[nodiscard]] static bool isAvailable(Feature feature);
 ```
 
-`isAvailable()` tells whether the build provides a feature at all; only `ToolWindows` depends on the build. With `ToolWindows` on, `setCentralWidget()` and Banners work as before: call `setCentralWidget()` through `MainWindowInterface` (as `Application::mainWindow()` returns it), which puts your widget into the central area of the docking layout. Calling `QMainWindow::setCentralWidget()` through a `QMainWindow` pointer would replace the docking layout itself.
+`isAvailable()` tells whether the build provides a feature at all; only `ToolWindows` and `Plugins` depend on the build. With `ToolWindows` on, `setCentralWidget()` and Banners work as before: call `setCentralWidget()` through `MainWindowInterface` (as `Application::mainWindow()` returns it), which puts your widget into the central area of the docking layout. Calling `QMainWindow::setCentralWidget()` through a `QMainWindow` pointer would replace the docking layout itself.
+
+---
+
+## Plugins
+
+A Plugin is a separately built shared library that adds to your application at run time. Plugins need aIDE built as shared libraries (`BUILD_SHARED_LIBS=ON`); with a static aIDE, enabling `Feature::Plugins` logs a warning and the application runs without Plugins.
+
+```cpp
+aide::ApplicationConfig config;
+config.setEnabled(aide::ApplicationConfig::Feature::Plugins, true)
+      .addPluginLocation("plugins");
+
+aide::Application app(argc, argv, config);
+app.mainWindow()->show();
+app.startPlugins();
+return aide::Application::exec();
+```
+
+An Install Location is an absolute path or relative to the application's folder. aIDE looks for one folder per Plugin directly inside it, and there is no default Install Location. See [Application Lifecycle](application-lifecycle.md#plugins) for when Plugins start and stop.
+
+A Plugin implements `aide::PluginInterface` (`aide/plugininterface.hpp`), describes itself in a `plugin.json`, and is built with `aide_add_plugin()`, which comes with aIDE's CMake package:
+
+```json
+{
+  "id": "com.acme.cadtools",
+  "name": "CAD Tools",
+  "version": "1.0.0",
+  "vendor": "Acme"
+}
+```
+
+```cmake
+aide_add_plugin(
+  cadtools
+  DESCRIPTOR plugin.json
+  CLASS acme::CadToolsPlugin
+  HEADER cadtoolsplugin.hpp
+  SOURCES cadtoolsplugin.cpp
+)
+```
+
+The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development.
 
 ---
 

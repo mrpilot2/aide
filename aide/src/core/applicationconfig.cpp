@@ -17,6 +17,14 @@ namespace
     constexpr bool toolWindowsBuilt{false};
 #endif
 
+    // Plugins need a shared aIDE (ADR 0005): a shared AideCore is compiled with
+    // AIDE_HAS_PLUGINS.
+#ifdef AIDE_HAS_PLUGINS
+    constexpr bool pluginsBuilt{true};
+#else
+    constexpr bool pluginsBuilt{false};
+#endif
+
     bool isFeatureAvailable(ApplicationConfig::Feature feature)
     {
         using Feature = ApplicationConfig::Feature;
@@ -28,8 +36,25 @@ namespace
             return true;
         case Feature::ToolWindows:
             return toolWindowsBuilt;
+        case Feature::Plugins:
+            return pluginsBuilt;
         }
         return true;
+    }
+
+    void warnUnavailable(ApplicationConfig::Feature feature)
+    {
+        if (feature == ApplicationConfig::Feature::Plugins) {
+            AIDE_LOG_WARN(
+                "Ignoring request to enable the Plugins feature: aIDE was "
+                "built as static libraries, and plugins need shared ones "
+                "(BUILD_SHARED_LIBS)")
+            return;
+        }
+        AIDE_LOG_WARN(
+            "Ignoring request to enable the Tool Windows feature: aIDE "
+            "was built without the Tool Windows component "
+            "(AIDE_ENABLE_TOOL_WINDOWS)")
     }
 } // namespace
 
@@ -49,10 +74,7 @@ public:
     void setEnabled(Feature feature, bool enabled)
     {
         if (enabled && !isFeatureAvailable(feature)) {
-            AIDE_LOG_WARN(
-                "Ignoring request to enable the Tool Windows feature: aIDE "
-                "was built without the Tool Windows component "
-                "(AIDE_ENABLE_TOOL_WINDOWS)")
+            warnUnavailable(feature);
             return;
         }
         m_overrides[feature] = enabled;
@@ -118,6 +140,16 @@ public:
         return m_appearance;
     }
 
+    void addPluginLocation(const QString& path)
+    {
+        m_pluginLocations.append(path);
+    }
+
+    [[nodiscard]] QStringList pluginLocations() const
+    {
+        return m_pluginLocations;
+    }
+
 private:
     // Single source of truth for per-feature defaults; a default-off entry
     // makes a feature opt-in without changing the public semantics.
@@ -130,6 +162,7 @@ private:
         case Feature::ShowLogInFileManagerAction:
         case Feature::ReportBugAction:
         case Feature::ToolWindows:
+        case Feature::Plugins:
             return false;
         }
         return true;
@@ -142,6 +175,7 @@ private:
     std::set<HelpTopicId> m_disabledHelpTopics;
     std::set<HelpTopicId> m_declaredHelpTopics;
     AppearanceRegistrations m_appearance;
+    QStringList m_pluginLocations;
 };
 
 ApplicationConfig::ApplicationConfig()
@@ -265,4 +299,15 @@ const aide::AppearanceRegistrations&
 ApplicationConfig::appearanceRegistrations() const
 {
     return m_impl->appearance();
+}
+
+ApplicationConfig& ApplicationConfig::addPluginLocation(const QString& path)
+{
+    m_impl->addPluginLocation(path);
+    return *this;
+}
+
+QStringList ApplicationConfig::pluginLocations() const
+{
+    return m_impl->pluginLocations();
 }
