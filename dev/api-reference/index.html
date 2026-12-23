@@ -1922,7 +1922,7 @@
 <tbody>
 <tr>
 <td><code>aide</code></td>
-<td>Core types: <code>Application</code>, <code>ApplicationConfig</code>, <code>HierarchicalId</code>, <code>ActionRegistryInterface</code>, <code>SettingsInterface</code>, <code>AppearanceManager</code>, <code>Theme</code>, <code>NotificationManagerInterface</code>, <code>ToolWindowManagerInterface</code>, <code>HelpTopicId</code></td>
+<td>Core types: <code>Application</code>, <code>ApplicationConfig</code>, <code>HierarchicalId</code>, <code>ActionRegistryInterface</code>, <code>SettingsInterface</code>, <code>AppearanceManager</code>, <code>Theme</code>, <code>NotificationManagerInterface</code>, <code>ToolWindowManagerInterface</code>, <code>CloseCheckRegistryInterface</code>, <code>HelpTopicId</code></td>
 </tr>
 <tr>
 <td><code>aide::core</code></td>
@@ -1953,46 +1953,47 @@
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>aide/application.hpp
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>aide/applicationconfig.hpp
 <a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>aide/builtintoolwindows.hpp
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>aide/colorscheme.hpp
-<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>aide/githubrepository.hpp
-<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>aide/gui/translatorinterface.hpp
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>aide/gui/widgets/aidedialog.hpp
-<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>aide/gui/widgets/aidegroupbox.hpp
-<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>aide/gui/widgets/aidetableview.hpp
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>aide/gui/widgets/aidetreeview.hpp
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>aide/gui/widgets/banner.hpp
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>aide/gui/widgets/gotittooltip.hpp
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>aide/gui/widgets/notificationballoon.hpp
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>aide/gui/widgets/notificationview.hpp
-<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>aide/gui/widgets/searchfilterwidget.hpp
-<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>aide/gui/widgets/searchlineedit.hpp
-<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>aide/helptopicid.hpp
-<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>aide/hierarchicalid.hpp
-<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>aide/logger/log_helper_macros.hpp
-<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>aide/logger/loggerfactory.hpp
-<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>aide/logger/qtlogsink.hpp
-<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>aide/loggerinterface.hpp
-<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>aide/mainwindowinterface.hpp
-<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>aide/menucontainerinterface.hpp
-<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>aide/notification.hpp
-<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>aide/notificationaction.hpp
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>aide/notificationballoonplacement.hpp
-<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>aide/notificationdisplaytype.hpp
-<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>aide/notificationgroup.hpp
-<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>aide/notificationid.hpp
-<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>aide/notificationmanager.hpp
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>aide/notificationmanagerinterface.hpp
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>aide/notificationtype.hpp
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>aide/settings/settingspage.hpp
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>aide/settings/settingspageregistry.hpp
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>aide/settingsinterface.hpp
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>aide/theme.hpp
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>aide/themetokens.hpp
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>aide/toolwindowdescriptor.hpp
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>aide/toolwindowmanagerinterface.hpp
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>aide/urllauncherinterface.hpp
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>aide/utils/systemmemory.hpp
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>aide/widgethelptopic.hpp
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>aide/closecheckregistryinterface.hpp
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>aide/colorscheme.hpp
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>aide/githubrepository.hpp
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>aide/gui/translatorinterface.hpp
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>aide/gui/widgets/aidedialog.hpp
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>aide/gui/widgets/aidegroupbox.hpp
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>aide/gui/widgets/aidetableview.hpp
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>aide/gui/widgets/aidetreeview.hpp
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>aide/gui/widgets/banner.hpp
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>aide/gui/widgets/gotittooltip.hpp
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>aide/gui/widgets/notificationballoon.hpp
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>aide/gui/widgets/notificationview.hpp
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>aide/gui/widgets/searchfilterwidget.hpp
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>aide/gui/widgets/searchlineedit.hpp
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>aide/helptopicid.hpp
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>aide/hierarchicalid.hpp
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>aide/logger/log_helper_macros.hpp
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>aide/logger/loggerfactory.hpp
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>aide/logger/qtlogsink.hpp
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>aide/loggerinterface.hpp
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>aide/mainwindowinterface.hpp
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>aide/menucontainerinterface.hpp
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>aide/notification.hpp
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a>aide/notificationaction.hpp
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>aide/notificationballoonplacement.hpp
+<a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a>aide/notificationdisplaytype.hpp
+<a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a>aide/notificationgroup.hpp
+<a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a>aide/notificationid.hpp
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a>aide/notificationmanager.hpp
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a>aide/notificationmanagerinterface.hpp
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a>aide/notificationtype.hpp
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a>aide/settings/settingspage.hpp
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a>aide/settings/settingspageregistry.hpp
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a>aide/settingsinterface.hpp
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a>aide/theme.hpp
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a>aide/themetokens.hpp
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a>aide/toolwindowdescriptor.hpp
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a>aide/toolwindowmanagerinterface.hpp
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a>aide/urllauncherinterface.hpp
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a>aide/utils/systemmemory.hpp
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a>aide/widgethelptopic.hpp
 </code></pre></div>
 
 

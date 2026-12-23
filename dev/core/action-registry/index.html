@@ -773,6 +773,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#accessing-the-qmenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accessing the QMenu
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1941,6 +1952,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#accessing-the-qmenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Accessing the QMenu
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2076,7 +2098,7 @@
 <p>The registry does not take ownership: it tracks the action through a <code>QPointer</code>. Give the action a parent, such as the menu or main window it belongs to. These four calls are alternatives; registering the same ID twice is ignored with a warning.</p>
 </div>
 <h3 id="unregistering-actions">Unregistering actions<a class="headerlink" href="#unregistering-actions" title="Permanent link">&para;</a></h3>
-<p><code>unregisterAction(id)</code> removes an action from the registry (and so from the Keymap), for example when a plugin is turned off. It leaves the <code>QAction</code> alone. A shortcut the user assigned stays stored, so registering the same ID again restores it. Registering an ID that is still registered is ignored with a warning, so unregister first.</p>
+<p><code>unregisterAction(id)</code> removes an action from the registry (and so from the Keymap) and from every menu and toolbar it was added to, for example when a plugin is turned off. It doesn't delete the <code>QAction</code>, and other widgets you added it to keep it. A shortcut the user assigned stays stored, so registering the same ID again restores it. Registering an ID that is still registered is ignored with a warning, so unregister first.</p>
 <hr />
 <h2 id="looking-up-actions">Looking up actions<a class="headerlink" href="#looking-up-actions" title="Permanent link">&para;</a></h2>
 <p><code>action()</code> returns a <code>std::optional&lt;QAction*&gt;</code>, empty (with a logged warning) for an unknown ID:</p>
@@ -2104,23 +2126,46 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">MenuContainerInterface</span><span class="o">*</span><span class="w"> </span><span class="n">toolsMenu</span><span class="w"> </span><span class="o">=</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">createMenu</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"Tools"</span><span class="p">));</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">toolsMenu</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">setTitle</span><span class="p">(</span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"&amp;Tools"</span><span class="p">));</span><span class="n">toolsMenu</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAction</span><span class="p">(</span><span class="n">myToolsAction</span><span class="p">);</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">toolsMenu</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">setTitle</span><span class="p">(</span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"&amp;Tools"</span><span class="p">));</span>
 <a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">menuBar</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addMenu</span><span class="p">(</span><span class="n">toolsMenu</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">());</span>
 </code></pre></div>
-<p>An optional <code>QWidget* parent</code> overload lets you set the menu's parent widget. If the ID already has a menu, <code>createMenu()</code> returns that one.</p>
+<p>Fill the menu as described below. An optional <code>QWidget* parent</code> overload lets you set the menu's parent widget. If the ID already has a menu, <code>createMenu()</code> returns that one.</p>
 <h3 id="extending-an-existing-menu">Extending an existing menu<a class="headerlink" href="#extending-an-existing-menu" title="Permanent link">&para;</a></h3>
-<p><code>getMenuContainer()</code> returns a <code>std::optional&lt;MenuContainerInterface*&gt;</code> for a menu that aIDE (or your own code) already created:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">fileMenuOpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">getMenuContainer</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">));</span>
+<p>Add a registered action, a separator or a submenu of your own to any menu by its ID, optionally before a given action. Each call returns a <code>MenuEntryHandle</code> that removes exactly that addition again:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">fileMenu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">MENU_FILE</span><span class="p">;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">exportMenu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"My App"</span><span class="p">)(</span><span class="s">"Export"</span><span class="p">);</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fileMenuOpt</span><span class="p">.</span><span class="n">has_value</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="n">QMenu</span><span class="o">*</span><span class="w"> </span><span class="n">fileMenu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fileMenuOpt</span><span class="p">.</span><span class="n">value</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">();</span>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="n">fileMenu</span><span class="o">-&gt;</span><span class="n">insertAction</span><span class="p">(</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">        </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">action</span><span class="p">(</span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">).</span><span class="n">value</span><span class="p">(),</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="n">myNewAction</span><span class="p">);</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">fileMenu</span><span class="o">-&gt;</span><span class="n">insertSeparator</span><span class="p">(</span>
-<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">        </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">action</span><span class="p">(</span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">).</span><span class="n">value</span><span class="p">());</span>
-<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="p">}</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1">// myNewAction and myPdfAction were registered under these IDs before.</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">addActionToMenu</span><span class="p">(</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span><span class="n">fileMenu</span><span class="p">,</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">);</span><span class="w"> </span><span class="c1">// before Settings</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">separator</span><span class="w"> </span><span class="o">=</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">addSeparatorToMenu</span><span class="p">(</span><span class="n">fileMenu</span><span class="p">,</span><span class="w"> </span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_SETTINGS</span><span class="p">);</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">submenu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">addSubmenu</span><span class="p">(</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="n">fileMenu</span><span class="p">,</span><span class="w"> </span><span class="n">exportMenu</span><span class="p">,</span><span class="w"> </span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"Export"</span><span class="p">));</span><span class="w"> </span><span class="c1">// at the end</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">addActionToMenu</span><span class="p">(</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">    </span><span class="n">exportMenu</span><span class="p">,</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"My App"</span><span class="p">)(</span><span class="s">"Export"</span><span class="p">)(</span><span class="s">"PDF"</span><span class="p">));</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">removeFromMenu</span><span class="p">(</span><span class="n">separator</span><span class="p">);</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">removeFromMenu</span><span class="p">(</span><span class="n">submenu</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li>If the action to insert before is not in the menu, the entry goes to the end and a warning is logged.</li>
+<li>An unknown menu, an unregistered action, an action that is already in the menu and a submenu ID that is already taken are refused: the call logs a warning and returns a default-constructed handle.</li>
+<li>Removing an action from a menu keeps it registered and in other menus. Removing a submenu also removes everything added to it through these functions, but keeps the actions registered.</li>
+<li>Removing something that is already gone does nothing.</li>
+<li>Don't add to <strong>Window &gt; Tool Windows</strong> or to the menus of saved Tool Window Layouts: aIDE empties and refills them, which drops what you added.</li>
+</ul>
+<h3 id="accessing-the-qmenu">Accessing the <code>QMenu</code><a class="headerlink" href="#accessing-the-qmenu" title="Permanent link">&para;</a></h3>
+<p>For anything else, <code>getMenuContainer()</code> returns a <code>std::optional&lt;MenuContainerInterface*&gt;</code> for a menu that aIDE (or your own code) already created:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">fileMenuOpt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">getMenuContainer</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">));</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fileMenuOpt</span><span class="p">.</span><span class="n">has_value</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">    </span><span class="n">QMenu</span><span class="o">*</span><span class="w"> </span><span class="n">fileMenu</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fileMenuOpt</span><span class="p">.</span><span class="n">value</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">menu</span><span class="p">();</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span><span class="n">fileMenu</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">QMenu</span><span class="o">::</span><span class="n">aboutToShow</span><span class="p">,</span><span class="w"> </span><span class="n">fileMenu</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">                     </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* update your actions */</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="p">}</span>
 </code></pre></div>
 <hr />
 <h2 id="pre-registered-menus-and-actions">Pre-registered menus and actions<a class="headerlink" href="#pre-registered-menus-and-actions" title="Permanent link">&para;</a></h2>
@@ -2194,9 +2239,9 @@
 <hr />
 <h2 id="modifying-shortcuts-programmatically">Modifying shortcuts programmatically<a class="headerlink" href="#modifying-shortcuts-programmatically" title="Permanent link">&para;</a></h2>
 <p>User-customised shortcuts are stored in <code>QSettings</code> and reloaded automatically. You can also modify them programmatically:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">modifyShortcutsForAction</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="p">{</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_N</span><span class="p">),</span><span class="w"> </span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_T</span><span class="p">)});</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">actionRegistry</span><span class="o">-&gt;</span><span class="n">modifyShortcutsForAction</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"Main Menu"</span><span class="p">)(</span><span class="s">"File"</span><span class="p">)(</span><span class="s">"New Project"</span><span class="p">),</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="p">{</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_N</span><span class="p">),</span><span class="w"> </span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_T</span><span class="p">)});</span>
 </code></pre></div>
 <p>This persists the shortcut to the user's settings, overriding the default. To restore the default, pass the action's <code>defaultKeySequences</code> (from <code>actions()</code>); the stored override is then removed. The ID must be registered, otherwise the call throws <code>std::out_of_range</code>.</p>
 

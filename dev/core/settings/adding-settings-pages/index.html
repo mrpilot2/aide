@@ -925,6 +925,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#removing-a-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing a page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#using-a-qt-designer-ui-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1902,6 +1913,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#removing-a-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing a page
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#using-a-qt-designer-ui-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2168,19 +2190,25 @@
 <p class="admonition-title">Tip</p>
 <p>Pass <code>AideSettingsProvider::versionableSettings()</code> for user preferences and <code>unversionableSettings()</code> for machine-specific UI state. See <a href="../settings-interface/#the-two-settings-stores">The two settings stores</a>.</p>
 </div>
-<p>The page tree is rebuilt every time the user opens the dialog, so a page registered later, for example by a plugin, appears the next time it is opened.</p>
+<p>Pages can be added at any time. If the Settings dialog is open, the new page appears in its page tree at once.</p>
+<h2 id="removing-a-page">Removing a page<a class="headerlink" href="#removing-a-page" title="Permanent link">&para;</a></h2>
+<p><code>removePage()</code> takes the page's <code>HierarchicalId</code> and returns <code>false</code> if no page is registered under it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">app</span><span class="p">.</span><span class="n">settingsPageRegistry</span><span class="p">().</span><span class="n">removePage</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"My App"</span><span class="p">)(</span><span class="s">"Preferences"</span><span class="p">));</span>
+</code></pre></div>
+<p>If the Settings dialog is open, the page leaves its tree at once. If that page was selected, the dialog selects the page that followed it in the tree, or else the page before it. Unapplied changes on a removed page are dropped. If a page's <code>apply()</code> removes other pages while the user presses Apply or OK, those pages are skipped. Expanded groups in the page tree stay expanded.</p>
+<p>The registry emits <code>pageAdded</code> and <code>pageRemoved</code> for each change.</p>
 <hr />
 <h2 id="using-a-qt-designer-ui-file">Using a Qt Designer <code>.ui</code> file<a class="headerlink" href="#using-a-qt-designer-ui-file" title="Permanent link">&para;</a></h2>
 <p>The demo application uses a <code>.ui</code> file for its settings page widget. The pattern is:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ui_mysettingspage.h"</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="c1">// Called by widget() and reset() while m_widget is null.</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="kt">void</span><span class="w"> </span><span class="nf">MySettingsPage::createWidget</span><span class="p">()</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">{</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="n">m_ui</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Ui</span><span class="o">::</span><span class="n">MySettingsPage</span><span class="o">&gt;</span><span class="p">();</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="n">m_widget</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QWidget</span><span class="p">;</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="n">m_ui</span><span class="o">-&gt;</span><span class="n">setupUi</span><span class="p">(</span><span class="n">m_widget</span><span class="p">);</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ui_mysettingspage.h"</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="c1">// Called by widget() and reset() while m_widget is null.</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="kt">void</span><span class="w"> </span><span class="nf">MySettingsPage::createWidget</span><span class="p">()</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p">{</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="n">m_ui</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Ui</span><span class="o">::</span><span class="n">MySettingsPage</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">    </span><span class="n">m_widget</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">QWidget</span><span class="p">;</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">    </span><span class="n">m_ui</span><span class="o">-&gt;</span><span class="n">setupUi</span><span class="p">(</span><span class="n">m_widget</span><span class="p">);</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">}</span>
 </code></pre></div>
 <p>See <a href="https://github.com/mrpilot2/aide/blob/main/demo/src/demosettingspage.cpp"><code>demo/src/demosettingspage.cpp</code></a> for a complete working example.</p>
 

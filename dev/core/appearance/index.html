@@ -2177,7 +2177,7 @@
 <a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="w">             </span><span class="p">.</span><span class="n">iconThemeName</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span>
 <a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">             </span><span class="p">.</span><span class="n">iconSearchPaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{}}));</span>
 </code></pre></div>
-<p>The same calls exist on <code>app.appearanceManager()</code> (<code>defineToken()</code>, <code>addStyleSheet()</code>, <code>registerTheme()</code>) for contributions made later, e.g. by plugins: each takes effect immediately. A Theme registered there after startup is still applied if it is the persisted choice.</p>
+<p>The same calls exist on <code>app.appearanceManager()</code> (<code>defineToken()</code>, <code>addStyleSheet()</code>, <code>registerTheme()</code>) for contributions made later, e.g. by plugins: each takes effect immediately. A Theme registered there after startup is still applied if it is the persisted choice. Each has a counterpart that removes the contribution again; see <a href="../themes/#removing-contributions">Removing contributions</a>.</p>
 <p>The active Theme's token values can be read with <code>color("accent")</code> (an invalid <code>QColor</code> for an unknown name) and <code>metric("radius-control")</code> (0 for an unknown name); <code>severityColor()</code> returns the <code>severity-*</code> tokens.</p>
 <p>Registered themes appear automatically in the Appearance settings page combo box. Registering a theme whose <code>name</code> already exists logs a warning and keeps the first one. See <a href="../themes/">Themes and Styling</a> for the full set of Theme fields, Client Tokens, client QSS and styling hooks.</p>
 <div class="admonition warning">
@@ -2190,7 +2190,7 @@
 <p>The connection is wired up only while <strong>System</strong> is active; selecting a fixed theme disconnects it.</p>
 <hr />
 <h2 id="reacting-to-appearance-changes">Reacting to appearance changes<a class="headerlink" href="#reacting-to-appearance-changes" title="Permanent link">&para;</a></h2>
-<p><code>AppearanceManager</code> emits two signals:</p>
+<p><code>AppearanceManager</code> emits these signals:</p>
 <table>
 <thead>
 <tr>
@@ -2207,6 +2207,10 @@
 <td><code>appearanceChanged()</code></td>
 <td>any time the theme, font, or icon settings are applied</td>
 </tr>
+<tr>
+<td><code>themesChanged()</code></td>
+<td>a Theme was registered or removed; <code>themeNames()</code> has the new list</td>
+</tr>
 </tbody>
 </table>
 <p><code>aide::ColorScheme</code> is a simple enum:</p>
@@ -2214,13 +2218,10 @@
 </code></pre></div>
 <p>Connect to <code>colorSchemeChanged</code> when your application has its own resources that depend on the light/dark tone — for example a second icon set:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="o">&amp;</span><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">(),</span><span class="w"> </span><span class="n">SIGNAL</span><span class="p">(</span><span class="n">colorSchemeChanged</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">ColorScheme</span><span class="p">)),</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="o">&amp;</span><span class="n">reactor</span><span class="p">,</span><span class="w"> </span><span class="n">SLOT</span><span class="p">(</span><span class="n">onColorSchemeChanged</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">ColorScheme</span><span class="p">)));</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="o">&amp;</span><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aide</span><span class="o">::</span><span class="n">AppearanceManager</span><span class="o">::</span><span class="n">colorSchemeChanged</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="o">&amp;</span><span class="n">reactor</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">ColorSchemeReactor</span><span class="o">::</span><span class="n">onColorSchemeChanged</span><span class="p">);</span>
 </code></pre></div>
-<div class="admonition tip">
-<p class="admonition-title">Use string-based connect across DLL boundaries</p>
-<p>aIDE connects to these signals with the string-based <code>SIGNAL()</code>/<code>SLOT()</code> syntax on purpose. The pointer-to-member form references the sender's and receiver's <code>staticMetaObject</code> data symbols, which <code>CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS</code> does <strong>not</strong> export across DLL boundaries on MSVC shared builds. The string form resolves the connection at runtime through the exported virtual <code>metaObject()</code>. Prefer it when connecting to <code>AppearanceManager</code> from client code that may be built as a shared library. See <code>demo/src/colorschemereactor.hpp</code> for a worked example.</p>
-</div>
+<p>See <code>demo/src/colorschemereactor.hpp</code> for a worked example.</p>
 <hr />
 <h2 id="querying-and-applying-appearance">Querying and applying appearance<a class="headerlink" href="#querying-and-applying-appearance" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QStringList</span><span class="w">    </span><span class="nf">themeNames</span><span class="p">();</span><span class="w">       </span><span class="c1">// all registered theme names</span>
@@ -2231,6 +2232,7 @@
 <a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="kt">void</span><span class="w"> </span><span class="nf">applyAppearance</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="o">&amp;</span><span class="w"> </span><span class="n">themeName</span><span class="p">,</span>
 <a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">                     </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="o">&amp;</span><span class="w"> </span><span class="n">fontFamily</span><span class="p">,</span>
 <a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">                     </span><span class="kt">int</span><span class="w"> </span><span class="n">fontSizePoints</span><span class="p">);</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="kt">void</span><span class="w"> </span><span class="nf">applyFont</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="o">&amp;</span><span class="w"> </span><span class="n">fontFamily</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">fontSizePoints</span><span class="p">);</span>
 </code></pre></div>
 <p><code>applyAppearance()</code> is the single entry point that changes the running appearance. It:</p>
 <ol>
@@ -2239,7 +2241,8 @@
 <li>Persists the theme, font family, and font size to settings.</li>
 <li>Emits <code>colorSchemeChanged</code> (only if the scheme flipped) and <code>appearanceChanged</code>.</li>
 </ol>
-<p>You rarely call it directly — the Appearance settings page does it for you — but it is available for programmatic theme switching.</p>
+<p><code>applyFont()</code> changes and persists only the font. It doesn't count as picking a theme: if the saved theme isn't registered at the moment and <strong>System</strong> stands in for it, the saved theme stays the user's choice.</p>
+<p>You rarely call these directly — the Appearance settings page does it for you — but they are available for programmatic theme switching.</p>
 <hr />
 <h2 id="icons">Icons<a class="headerlink" href="#icons" title="Permanent link">&para;</a></h2>
 <p><code>AppearanceManager</code> drives Qt's icon theme system via <code>QIcon::setThemeName()</code> and <code>QIcon::setThemeSearchPaths()</code>. aIDE bundles two icon themes, <code>aide-light</code> and <code>aide-dark</code>, under the <code>:/aide/icons</code> resource prefix.</p>
@@ -2259,7 +2262,7 @@
 <li>the <strong>font family</strong> (via a <code>QFontComboBox</code>),</li>
 <li>the <strong>font size</strong> (via a <code>QSpinBox</code>).</li>
 </ul>
-<p>Clicking <strong>Apply</strong> or <strong>OK</strong> calls <code>applyAppearance()</code>, which persists the choice and updates the live application. Because the page is registered before <code>exec()</code>, it is always present — you do not need to add it yourself.</p>
+<p>Clicking <strong>Apply</strong> or <strong>OK</strong> calls <code>applyAppearance()</code>, or <code>applyFont()</code> if the theme wasn't changed, which persists the choice and updates the live application. Because the page is registered before <code>exec()</code>, it is always present — you do not need to add it yourself.</p>
 <hr />
 <h2 id="settings-keys">Settings keys<a class="headerlink" href="#settings-keys" title="Permanent link">&para;</a></h2>
 <p>Appearance state is stored under the <code>Appearance</code> group using <code>versionableSettings()</code>:</p>

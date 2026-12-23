@@ -1262,6 +1262,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keeping-the-window-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping the window open
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#window-geometry-persistence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1868,6 +1879,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#keeping-the-window-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping the window open
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#window-geometry-persistence" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1997,7 +2019,9 @@
 <p>The menu bar is the standard Qt <code>QMenuBar*</code>:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">mainWindow</span><span class="o">-&gt;</span><span class="n">menuBar</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addMenu</span><span class="p">(</span><span class="n">myCustomMenu</span><span class="p">);</span>
 </code></pre></div>
-<p>After inserting menus or actions programmatically, call <code>mainWindow-&gt;menuBar()-&gt;update()</code> to repaint.</p>
+<hr />
+<h2 id="keeping-the-window-open">Keeping the window open<a class="headerlink" href="#keeping-the-window-open" title="Permanent link">&para;</a></h2>
+<p>To ask the user about unsaved work before the main window closes, register a <a href="../../fundamentals/application-lifecycle/#close-checks">Close Check</a>.</p>
 <hr />
 <h2 id="window-geometry-persistence">Window geometry persistence<a class="headerlink" href="#window-geometry-persistence" title="Permanent link">&para;</a></h2>
 <p>aIDE automatically saves and restores the main window's size, position, and state (docked widgets, toolbars) to the unversionable settings store. It saves them shortly after the window is moved, resized or maximized, and when it closes, so a crash doesn't lose them. This happens transparently — no code is required. With Tool Windows on, their arrangement is saved and restored alongside; see <a href="../tool-windows/#saving-the-arrangement">Tool Windows</a>.</p>

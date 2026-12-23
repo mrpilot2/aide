@@ -1894,6 +1894,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-addactiontomenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function addActionToMenu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-addseparatortomenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function addSeparatorToMenu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-addsubmenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function addSubmenu
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-removefrommenu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function removeFromMenu
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1961,7 +2005,7 @@
 </tr>
 <tr>
 <td>virtual void</td>
-<td><strong><a href="./#function-unregisteraction">unregisterAction</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; uniqueId) override<br>Removes the action registered under <code>uniqueId</code>; does nothing if there is none.</td>
+<td><strong><a href="./#function-unregisteraction">unregisterAction</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; uniqueId) override<br>Removes the action registered under <code>uniqueId</code> from the registry and from every menu and toolbar it was added to, by whatever means; does nothing if there is none.</td>
 </tr>
 <tr>
 <td>virtual void</td>
@@ -1990,6 +2034,22 @@
 <tr>
 <td>virtual const std::map&lt; <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a>, <a href="../namespaceaide/#using-menucontainerinterfaceptr">MenuContainerInterfacePtr</a> &gt; &amp;</td>
 <td><strong><a href="./#function-menus">menus</a></strong>() const override</td>
+</tr>
+<tr>
+<td>virtual <a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a></td>
+<td><strong><a href="./#function-addactiontomenu">addActionToMenu</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; menuId, const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; actionId, const std::optional&lt; <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &gt; &amp; before) override<br>Adds the action registered under <code>actionId</code>.</td>
+</tr>
+<tr>
+<td>virtual <a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a></td>
+<td><strong><a href="./#function-addseparatortomenu">addSeparatorToMenu</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; menuId, const std::optional&lt; <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &gt; &amp; before) override</td>
+</tr>
+<tr>
+<td>virtual <a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a></td>
+<td><strong><a href="./#function-addsubmenu">addSubmenu</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; menuId, const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; submenuId, const QString &amp; title, const std::optional&lt; <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &gt; &amp; before) override<br>Creates the menu <code>submenuId</code>, shown as <code>title</code>, and adds it as a submenu. Fill it through these functions too, with <code>submenuId</code> as the menu ID.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-removefrommenu">removeFromMenu</a></strong>(<a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a> handle) override<br>Removes what the call that returned <code>handle</code> added, and nothing else; does nothing if it is already gone.</td>
 </tr>
 </tbody>
 </table>
@@ -2053,9 +2113,9 @@
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">uniqueId</span>
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
-<p>Removes the action registered under <code>uniqueId</code>; does nothing if there is none. </p>
+<p>Removes the action registered under <code>uniqueId</code> from the registry and from every menu and toolbar it was added to, by whatever means; does nothing if there is none. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1ActionRegistryInterface/#function-unregisteraction">aide::ActionRegistryInterface::unregisterAction</a></p>
-<p>The QAction itself is left alone. A shortcut the user set in the Keymap stays stored, so registering the ID again restores it. </p>
+<p>The QAction itself is not deleted. A shortcut the user set in the Keymap stays stored, so registering the ID again restores it. </p>
 <h3 id="function-modifyshortcutsforaction">function modifyShortcutsForAction<a class="headerlink" href="#function-modifyshortcutsforaction" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">modifyShortcutsForAction</span><span class="p">(</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
@@ -2096,8 +2156,44 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="p">,</span><span class="w"> </span><span class="n">MenuContainerInterfacePtr</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">menus</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1ActionRegistryInterface/#function-menus">aide::ActionRegistryInterface::menus</a></p>
+<h3 id="function-addactiontomenu">function addActionToMenu<a class="headerlink" href="#function-addactiontomenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuEntryHandle</span><span class="w"> </span><span class="n">addActionToMenu</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">menuId</span><span class="p">,</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">actionId</span><span class="p">,</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">before</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Adds the action registered under <code>actionId</code>. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ActionRegistryInterface/#function-addactiontomenu">aide::ActionRegistryInterface::addActionToMenu</a></p>
+<p>Adds nothing when that action is not registered or already in the menu. </p>
+<h3 id="function-addseparatortomenu">function addSeparatorToMenu<a class="headerlink" href="#function-addseparatortomenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuEntryHandle</span><span class="w"> </span><span class="n">addSeparatorToMenu</span><span class="p">(</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">menuId</span><span class="p">,</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">before</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ActionRegistryInterface/#function-addseparatortomenu">aide::ActionRegistryInterface::addSeparatorToMenu</a></p>
+<h3 id="function-addsubmenu">function addSubmenu<a class="headerlink" href="#function-addsubmenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuEntryHandle</span><span class="w"> </span><span class="n">addSubmenu</span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">menuId</span><span class="p">,</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">submenuId</span><span class="p">,</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">title</span><span class="p">,</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">before</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Creates the menu <code>submenuId</code>, shown as <code>title</code>, and adds it as a submenu. Fill it through these functions too, with <code>submenuId</code> as the menu ID. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ActionRegistryInterface/#function-addsubmenu">aide::ActionRegistryInterface::addSubmenu</a></p>
+<p>Adds nothing when there already is a menu <code>submenuId</code>. </p>
+<h3 id="function-removefrommenu">function removeFromMenu<a class="headerlink" href="#function-removefrommenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">removeFromMenu</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">MenuEntryHandle</span><span class="w"> </span><span class="n">handle</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Removes what the call that returned <code>handle</code> added, and nothing else; does nothing if it is already gone. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1ActionRegistryInterface/#function-removefrommenu">aide::ActionRegistryInterface::removeFromMenu</a></p>
+<p>An action stays registered and in other menus. A submenu is destroyed together with everything added to it through these functions; actions in it stay registered. </p>
 <hr />
-<p>Updated on 2026-12-23 at 12:36:08 +0000</p>
+<p>Updated on 2026-12-23 at 16:51:29 +0000</p>
 
 
 

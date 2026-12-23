@@ -824,6 +824,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#removing-contributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing contributions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1974,6 +1985,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#removing-contributions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing contributions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2272,19 +2294,52 @@ later, for example by a plugin: <code>defineToken()</code>, <code>addStyleSheet(
 <code>registerTheme()</code>. Each re-applies the active Theme immediately and emits
 <code>appearanceChanged()</code>. A Theme registered at runtime that is the persisted
 choice is applied when it is registered.</p>
+<h3 id="removing-contributions">Removing contributions<a class="headerlink" href="#removing-contributions" title="Permanent link">&para;</a></h3>
+<p>Themes, Client Tokens and style sheets added at runtime can be removed again:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">();</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">appearance</span><span class="p">.</span><span class="n">defineToken</span><span class="p">(</span><span class="s">"dps-bar"</span><span class="p">,</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">lightDpsBar</span><span class="p">),</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">darkDpsBar</span><span class="p">));</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">StyleSheetHandle</span><span class="w"> </span><span class="n">sheet</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">appearance</span><span class="p">.</span><span class="n">addStyleSheet</span><span class="p">(</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="s">"QProgressBar#dpsBar::chunk { background: ${dps-bar}; }"</span><span class="p">);</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">appearance</span><span class="p">.</span><span class="n">registerTheme</span><span class="p">(</span><span class="n">warmTheme</span><span class="p">());</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1">// Later:</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="p">{</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">AppearanceBatch</span><span class="w"> </span><span class="n">batch</span><span class="p">{</span><span class="n">appearance</span><span class="p">};</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="n">appearance</span><span class="p">.</span><span class="n">removeTheme</span><span class="p">(</span><span class="s">"Warm"</span><span class="p">);</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">    </span><span class="n">appearance</span><span class="p">.</span><span class="n">removeStyleSheet</span><span class="p">(</span><span class="n">sheet</span><span class="p">);</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="w">    </span><span class="n">appearance</span><span class="p">.</span><span class="n">removeToken</span><span class="p">(</span><span class="s">"dps-bar"</span><span class="p">);</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="p">}</span><span class="w"> </span><span class="c1">// the appearance is applied once, here</span>
+</code></pre></div>
+<ul>
+<li><strong><code>removeTheme()</code></strong>: if the Theme is active, the System Theme is applied
+  instead. The user's saved choice is kept, so the Theme is applied again once
+  it is registered again, unless the user picked another one meanwhile.
+  Built-in Themes can't be removed.</li>
+<li><strong><code>removeStyleSheet()</code></strong> takes the handle <code>addStyleSheet()</code> returned. Style
+  sheets registered on the <code>ApplicationConfig</code> have no handle and stay.</li>
+<li><strong><code>removeToken()</code></strong> removes a Client Token, not an aIDE Design Token.</li>
+</ul>
+<p>Each returns <code>false</code> if there was nothing to remove. On its own, each call
+re-applies the active Theme if the change affects it. An <code>AppearanceBatch</code>
+(<code>aide/appearancebatch.hpp</code>) puts that off until the batch is destroyed, which
+also avoids warnings about a token that is removed before the style sheet using
+it. It works the same for adding tokens and style sheets; registering the
+user's saved Theme still applies at once.</p>
 <h3 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h3>
 <p>The appearance API does not throw. A duplicate Theme name, a duplicate or
 colliding Client Token, an unknown Theme name (<code>applyAppearance()</code>,
-<code>addIconSearchPath()</code>) and unknown QSS placeholders log a warning through
-aIDE's logger; the call is ignored or the placeholder left as it is.</p>
+<code>addIconSearchPath()</code>), a removal of something that is not there or is built in,
+and unknown QSS placeholders log a warning through aIDE's logger; the call is
+ignored or the placeholder left as it is.</p>
 <hr />
 <h2 id="reading-tokens-when-painting">Reading tokens when painting<a class="headerlink" href="#reading-tokens-when-painting" title="Permanent link">&para;</a></h2>
 <p>Widgets that paint themselves read the active Theme's tokens by name and
 repaint when the appearance changes:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">();</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="n">bar</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">appearance</span><span class="p">.</span><span class="n">color</span><span class="p">(</span><span class="s">"dps-bar"</span><span class="p">);</span><span class="w">        </span><span class="c1">// Client Token</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="n">accent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">appearance</span><span class="p">.</span><span class="n">color</span><span class="p">(</span><span class="s">"accent"</span><span class="p">);</span><span class="w">         </span><span class="c1">// aIDE token</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w">    </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">appearance</span><span class="p">.</span><span class="n">metric</span><span class="p">(</span><span class="s">"radius-control"</span><span class="p">);</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">();</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="n">bar</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">appearance</span><span class="p">.</span><span class="n">color</span><span class="p">(</span><span class="s">"dps-bar"</span><span class="p">);</span><span class="w">        </span><span class="c1">// Client Token</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="n">accent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">appearance</span><span class="p">.</span><span class="n">color</span><span class="p">(</span><span class="s">"accent"</span><span class="p">);</span><span class="w">         </span><span class="c1">// aIDE token</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w">    </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">appearance</span><span class="p">.</span><span class="n">metric</span><span class="p">(</span><span class="s">"radius-control"</span><span class="p">);</span>
 </code></pre></div>
 <p><code>color()</code> returns an invalid <code>QColor</code> and <code>metric()</code> returns 0 for an unknown
 name, with a logged warning. <code>severityColor(type)</code> returns the <code>severity-*</code>
@@ -2329,8 +2384,8 @@ selectors.</p>
 </table>
 <p><code>aideSeverity</code> is one of <code>information</code>, <code>success</code>, <code>warning</code> or <code>error</code>.
 For example, link buttons without underline and a muted countdown bar:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">QToolButton</span><span class="o">[</span><span class="nt">aideRole</span><span class="o">=</span><span class="s2">"link"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">QProgressBar</span><span class="p">#</span><span class="nn">aideNotificationCountdown</span><span class="p">::</span><span class="nd">chunk</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="err">${</span><span class="kc">text</span><span class="o">-</span><span class="n">muted</span><span class="p">}</span><span class="o">;</span><span class="w"> </span><span class="err">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">QToolButton</span><span class="o">[</span><span class="nt">aideRole</span><span class="o">=</span><span class="s2">"link"</span><span class="o">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">text-decoration</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span><span class="w"> </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="nt">QProgressBar</span><span class="p">#</span><span class="nn">aideNotificationCountdown</span><span class="p">::</span><span class="nd">chunk</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="err">${</span><span class="kc">text</span><span class="o">-</span><span class="n">muted</span><span class="p">}</span><span class="o">;</span><span class="w"> </span><span class="err">}</span>
 </code></pre></div>
 <hr />
 <h2 id="the-demo-as-a-worked-example">The demo as a worked example<a class="headerlink" href="#the-demo-as-a-worked-example" title="Permanent link">&para;</a></h2>
