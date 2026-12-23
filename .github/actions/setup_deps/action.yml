@@ -85,6 +85,8 @@ runs:
       uses: hendrikmuhs/ccache-action@v1.2.28
       with:
           key: ${{ inputs.cache_key }}-${{ runner.os }}
+          # The four Windows build configurations fill the default 500 MB.
+          max-size: ${{ runner.os == 'Windows' && '1GB' || '500MB' }}
           save: ${{ github.event_name != 'pull_request' }}
     
     - name: Setup cmake

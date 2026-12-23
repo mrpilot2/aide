@@ -15,7 +15,7 @@ jobs:
         # The CMake version hardly affects the compiled code, so only one entry
         # uses the minimum supported version instead of crossing it with every OS.
         include:
-          - {os: windows-latest, cmake: "4.x", cmake_name: CMake Latest, qt: 6.9.2, qt_name: Qt6}
+          - {os: windows-2025-vs2026, cmake: "4.x", cmake_name: CMake Latest, qt: 6.9.2, qt_name: Qt6}
           - {os: macos-latest, cmake: "4.x", cmake_name: CMake Latest, qt: 6.9.2, qt_name: Qt6}
           - {os: ubuntu-24.04, cmake: "3.26", cmake_name: CMake 3.26, qt: 6.9.2, qt_name: Qt6}
           - {os: ubuntu-26.04, cmake: "4.x", cmake_name: CMake Latest, qt: 6.9.2, qt_name: Qt6,}
