@@ -373,10 +373,14 @@ if(BUILD_SHARED_LIBS)
   endforeach()
 
   add_executable(ut.aide.plugins)
-  target_sources(ut.aide.plugins PRIVATE plugins/pluginsapplicationtest.cpp)
+  target_sources(ut.aide.plugins PRIVATE application/pluginsapplicationtest.cpp)
   if(NOT PROJECT_IS_TOP_LEVEL)
-    target_sources(ut.aide.plugins PRIVATE plugins/qtpluginloadertest.cpp)
+    target_sources(ut.aide.plugins PRIVATE core/plugins/qtpluginloadertest.cpp)
   endif()
+  target_include_directories(
+    ut.aide.plugins
+    PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plugins
+  )
   target_compile_definitions(
     ut.aide.plugins
     PRIVATE

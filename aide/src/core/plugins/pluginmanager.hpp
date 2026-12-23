@@ -25,7 +25,7 @@ namespace aide::core
         Failed,
     };
 
-    struct PluginStatus
+    struct PluginRecord
     {
         PluginDescriptor descriptor;
         PluginState state{PluginState::NotRunning};
@@ -61,13 +61,13 @@ namespace aide::core
         void stopPlugins();
 
         /// The Plugins found, sorted by Plugin ID.
-        [[nodiscard]] std::vector<PluginStatus> plugins() const;
+        [[nodiscard]] std::vector<PluginRecord> plugins() const;
 
     private:
         struct Entry
         {
             QString libraryPath;
-            PluginStatus status;
+            PluginRecord record;
             // Before the plugin, which may use it until it is destroyed.
             std::unique_ptr<PluginContext> context;
             PluginPtr plugin;

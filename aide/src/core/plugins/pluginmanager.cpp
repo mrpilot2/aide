@@ -17,7 +17,7 @@
 
 using aide::PluginDescriptor;
 using aide::core::PluginManager;
-using aide::core::PluginStatus;
+using aide::core::PluginRecord;
 
 namespace
 {
@@ -55,9 +55,9 @@ namespace
         }
     }
 
-    std::string idOf(const PluginStatus& status)
+    std::string idOf(const PluginRecord& record)
     {
-        return status.descriptor.id().value().toStdString();
+        return record.descriptor.id().value().toStdString();
     }
 } // namespace
 
@@ -71,7 +71,7 @@ PluginManager::PluginManager(PluginLoader& loader,
         findPlugins(location);
     }
     std::ranges::stable_sort(m_entries, {}, [](const Entry& entry) {
-        return entry.status.descriptor.id();
+        return entry.record.descriptor.id();
     });
 }
 
@@ -95,7 +95,7 @@ void PluginManager::findPlugins(const QString& installLocation)
                        descriptor->version().toString().toStdString(),
                        library.path.toStdString());
         m_entries.push_back({.libraryPath = library.path,
-                             .status      = {.descriptor = *descriptor,
+                             .record      = {.descriptor = *descriptor,
                                              .state      = PluginState::NotRunning,
                                              .reason     = {}},
                              .context     = nullptr,
@@ -106,23 +106,23 @@ void PluginManager::findPlugins(const QString& installLocation)
 void PluginManager::startPlugins()
 {
     for (auto& entry : m_entries) {
-        if (entry.status.state == PluginState::NotRunning) { start(entry); }
+        if (entry.record.state == PluginState::NotRunning) { start(entry); }
     }
 }
 
 void PluginManager::stopPlugins()
 {
     for (auto& entry : std::views::reverse(m_entries)) {
-        if (entry.status.state == PluginState::Running) { stop(entry); }
+        if (entry.record.state == PluginState::Running) { stop(entry); }
     }
 }
 
-std::vector<PluginStatus> PluginManager::plugins() const
+std::vector<PluginRecord> PluginManager::plugins() const
 {
-    std::vector<PluginStatus> result;
+    std::vector<PluginRecord> result;
     result.reserve(m_entries.size());
     std::ranges::transform(m_entries, std::back_inserter(result),
-                           &Entry::status);
+                           &Entry::record);
     return result;
 }
 
@@ -135,19 +135,19 @@ void PluginManager::start(Entry& entry)
 
     if (failure) {
         entry.context.reset();
-        entry.status.state  = PluginState::Failed;
-        entry.status.reason = *failure;
+        entry.record.state  = PluginState::Failed;
+        entry.record.reason = *failure;
         m_logger->error("Plugin {} failed to start after {} ms: {}",
-                        idOf(entry.status), duration, failure->toStdString());
+                        idOf(entry.record), duration, failure->toStdString());
         return;
     }
-    entry.status.state = PluginState::Running;
-    m_logger->info("Started plugin {} in {} ms", idOf(entry.status), duration);
+    entry.record.state = PluginState::Running;
+    m_logger->info("Started plugin {} in {} ms", idOf(entry.record), duration);
 }
 
 std::optional<QString> PluginManager::tryStart(Entry& entry)
 {
-    entry.context = std::make_unique<Context>(entry.status.descriptor);
+    entry.context = std::make_unique<Context>(entry.record.descriptor);
 
     return callPlugin([&]() -> std::optional<QString> {
         auto loaded = m_loader.load(entry.libraryPath);
@@ -164,7 +164,7 @@ std::optional<QString> PluginManager::tryStart(Entry& entry)
 void PluginManager::stop(Entry& entry)
 {
     // First, so that a stop() that runs an event loop isn't stopped again.
-    entry.status.state = PluginState::NotRunning;
+    entry.record.state = PluginState::NotRunning;
 
     QElapsedTimer timer;
     timer.start();
@@ -177,11 +177,11 @@ void PluginManager::stop(Entry& entry)
     entry.context.reset();
 
     if (failure) {
-        entry.status.state  = PluginState::Failed;
-        entry.status.reason = *failure;
+        entry.record.state  = PluginState::Failed;
+        entry.record.reason = *failure;
         m_logger->error("Plugin {} failed to stop after {} ms: {}",
-                        idOf(entry.status), duration, failure->toStdString());
+                        idOf(entry.record), duration, failure->toStdString());
         return;
     }
-    m_logger->info("Stopped plugin {} in {} ms", idOf(entry.status), duration);
+    m_logger->info("Stopped plugin {} in {} ms", idOf(entry.record), duration);
 }

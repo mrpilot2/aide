@@ -44,17 +44,27 @@ namespace
 
     void warnUnavailable(ApplicationConfig::Feature feature)
     {
-        if (feature == ApplicationConfig::Feature::Plugins) {
+        using Feature = ApplicationConfig::Feature;
+        switch (feature) {
+        case Feature::ToolWindows:
+            AIDE_LOG_WARN(
+                "Ignoring request to enable the Tool Windows feature: aIDE "
+                "was built without the Tool Windows component "
+                "(AIDE_ENABLE_TOOL_WINDOWS)")
+            return;
+        case Feature::Plugins:
             AIDE_LOG_WARN(
                 "Ignoring request to enable the Plugins feature: aIDE was "
                 "built as static libraries, and plugins need shared ones "
                 "(BUILD_SHARED_LIBS)")
             return;
+        case Feature::ViewFullscreenAction:
+        case Feature::ShowLogInFileManagerAction:
+        case Feature::ReportBugAction:
+        case Feature::Help:
+            // Always available.
+            return;
         }
-        AIDE_LOG_WARN(
-            "Ignoring request to enable the Tool Windows feature: aIDE "
-            "was built without the Tool Windows component "
-            "(AIDE_ENABLE_TOOL_WINDOWS)")
     }
 } // namespace
 
