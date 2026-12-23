@@ -1,15 +1,21 @@
 #ifndef AIDE_ACTION_REGISTRY_HPP
 #define AIDE_ACTION_REGISTRY_HPP
 
+#include <map>
 #include <optional>
+#include <vector>
 
 #include <QKeySequence>
+#include <QPointer>
+#include <QtGlobal>
 
 #include <aide/actionregistryinterface.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/loggerinterface.hpp>
 
 class QAction;
+class QMenu;
+class QString;
 class QWidget;
 
 namespace aide
@@ -60,7 +66,43 @@ namespace aide
         [[nodiscard]] const std::map<HierarchicalId, MenuContainerInterfacePtr>&
         menus() const override;
 
+        MenuEntryHandle addActionToMenu(
+            const HierarchicalId& menuId, const HierarchicalId& actionId,
+            const std::optional<HierarchicalId>& before) override;
+
+        MenuEntryHandle addSeparatorToMenu(
+            const HierarchicalId& menuId,
+            const std::optional<HierarchicalId>& before) override;
+
+        MenuEntryHandle addSubmenu(
+            const HierarchicalId& menuId, const HierarchicalId& submenuId,
+            const QString& title,
+            const std::optional<HierarchicalId>& before) override;
+
+        void removeFromMenu(MenuEntryHandle handle) override;
+
     private:
+        // One thing added to an existing menu.
+        struct MenuEntry
+        {
+            HierarchicalId menuId;
+            QPointer<QAction> action;
+            // Set if the entry is a submenu.
+            std::optional<HierarchicalId> submenuId;
+            bool ownsSeparator{false};
+        };
+
+        [[nodiscard]] QMenu* findMenu(const HierarchicalId& menuId) const;
+
+        // The action to insert before; nullptr for the end of the menu.
+        [[nodiscard]] QAction* findPosition(
+            const QMenu& menu, const HierarchicalId& menuId,
+            const std::optional<HierarchicalId>& before) const;
+
+        MenuEntryHandle recordMenuEntry(const MenuEntry& entry);
+
+        void destroySubmenu(const HierarchicalId& submenuId);
+
         static std::string printKeySequences(
             const std::vector<QKeySequence>& keySequences);
 
@@ -73,6 +115,9 @@ namespace aide
         std::map<HierarchicalId, Action> m_actions;
 
         std::map<HierarchicalId, MenuContainerInterfacePtr> m_menus;
+
+        std::map<quint64, MenuEntry> m_menuEntries;
+        quint64 m_lastMenuEntry{0};
     };
 } // namespace aide
 
