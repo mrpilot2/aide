@@ -6,13 +6,14 @@ include(StandardProjectSettings)
 
 project(aide_demo LANGUAGES CXX VERSION 0.1.0)
 
-if(NOT TARGET Aide::AideApplication)
-  find_package(Aide 0.1 REQUIRED)
-endif()
-
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
 
 find_package(Qt6LinguistTools)
+
+# In standalone mode we need to find our library
+if(NOT TARGET Aide::AideApplication)
+  find_package(AideQt6 CONFIG REQUIRED)
+endif()
 
 add_subdirectory(src)
 

@@ -50,7 +50,10 @@ target_link_libraries(
     Aide::AideWidgets
     Qt::Core
     Qt::Widgets
-  PRIVATE aide_warnings aide_options
+  PRIVATE
+    # Only defined when the demo is built as part of aIDE
+    $<TARGET_NAME_IF_EXISTS:aide_warnings>
+    $<TARGET_NAME_IF_EXISTS:aide_options>
 )
 
 add_executable(
@@ -64,7 +67,10 @@ add_executable(
 
 target_link_libraries(
   aide_demo
-  PRIVATE aide_demo_lib aide_warnings aide_options
+  PRIVATE
+    aide_demo_lib
+    $<TARGET_NAME_IF_EXISTS:aide_warnings>
+    $<TARGET_NAME_IF_EXISTS:aide_options>
 )
 
 if(WIN32)
