@@ -29,10 +29,10 @@ namespace
         ClosingApplication() { view->userShallClickExit(); }
 
         // A Close Check that notes its name in calls.
-        CloseCheck check(const std::string& name,
+        CloseCheck check(std::string name,
                          CloseCheckAnswer answer = CloseCheckAnswer::GoOn)
         {
-            return [this, name, answer] {
+            return [this, name = std::move(name), answer] {
                 calls.push_back(name);
                 return answer;
             };
