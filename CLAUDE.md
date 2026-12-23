@@ -43,7 +43,7 @@ Tool Windows build component: `AIDE_ENABLE_TOOL_WINDOWS` (default `OFF`; `ON` in
 
 ### Run a single test
 
-Catch2 3.x. Tests live in `tests/ut/`, which mirrors `aide/src/` (`core/`, `gui/`, …); `[Application]` tests are in `application/`, shared doubles (`Mock*`, `Spy*`) in `doubles/`, fixtures, guards and the `main()`s in `support/`. Add new files to `tests/ut/CMakeLists.txt`. Binaries in `bin/` inside the build dir: `ut.aide` for most tests, `ut.aide.application` for `[Application]` tests (each constructs its own `aide::Application`):
+Catch2 3.x. Tests live in `tests/ut/`, which mirrors `aide/src/` (`core/`, `gui/`, …); `[Application]` tests are in `application/`, shared doubles (`Mock*`, `Spy*`) in `doubles/`, fixtures, guards and the `main()`s in `support/`. Add new files to `tests/ut/CMakeLists.txt`. Binaries in `bin/` inside the build dir: `ut.aide` for most tests, `ut.aide.application` for `[Application]` tests (each constructs its own `aide::Application`), `ut.aide.plugins` for real plugin libraries (`*-shared-*` presets only, so `tools/verify.sh` doesn't run it):
 
 ```bash
 ./build/client-unix-static-debug/bin/ut.aide "test name or pattern"

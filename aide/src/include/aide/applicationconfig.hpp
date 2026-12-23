@@ -5,6 +5,7 @@
 #include <memory>
 #include <vector>
 
+#include <QStringList>
 #include <QUrl>
 
 #include <aide/aidecore_export.h>
@@ -22,14 +23,16 @@ namespace aide
      * the aide::Application at construction time to declare which built-in
      * features the application uses. Every feature defaults to enabled, so a
      * zero-configuration application behaves exactly like today's aIDE - with
-     * three documented exceptions. ShowLogInFileManagerAction and
+     * four documented exceptions. ShowLogInFileManagerAction and
      * ReportBugAction default to disabled since they are only appropriate
      * for developer-facing consumer applications and would otherwise expose
      * concepts (the log file, aIDE's own issue tracker) that end users of
      * most aIDE-based applications have no reason to know about. ToolWindows
      * defaults to disabled so existing applications keep their main window
      * unchanged, and it can only be enabled when aIDE was built with the
-     * Tool Windows component (see isAvailable()).
+     * Tool Windows component (see isAvailable()). Plugins defaults to disabled
+     * because loading third-party code is the client's decision, and it can
+     * only be enabled when aIDE is built as shared libraries.
      *
      * The type is an ordinary copyable value with a private implementation
      * (pImpl) so its binary layout stays stable as new toggles are added:
@@ -68,14 +71,21 @@ namespace aide
             /// aIDE was built with the Tool Windows component
             /// (AIDE_ENABLE_TOOL_WINDOWS, see isAvailable()).
             ToolWindows,
+
+            /// Plugins: Application::startPlugins() loads and starts the
+            /// Plugins found in the Install Locations (addPluginLocation()).
+            /// Defaults to disabled, and stays disabled unless aIDE is built
+            /// as shared libraries (see isAvailable()).
+            Plugins,
         };
 
         /**
          * @brief Whether this aIDE build provides @p feature at all.
          *
-         * Only Feature::ToolWindows depends on the build: it is available
-         * when aIDE was built with the Tool Windows component. Enabling an
-         * unavailable feature logs a warning and leaves it disabled.
+         * Two features depend on the build: Feature::ToolWindows is
+         * available when aIDE was built with the Tool Windows component,
+         * Feature::Plugins when aIDE was built as shared libraries. Enabling
+         * an unavailable feature logs a warning and leaves it disabled.
          */
         [[nodiscard]] static bool isAvailable(Feature feature);
 
@@ -223,6 +233,23 @@ namespace aide
          */
         [[nodiscard]] const AppearanceRegistrations& appearanceRegistrations()
             const;
+
+        /**
+         * @brief Adds an Install Location: a folder in which aIDE looks for
+         * Plugins, one folder per Plugin directly inside it.
+         *
+         * @p path is absolute or relative to the application's folder
+         * (QCoreApplication::applicationDirPath()). A folder that doesn't
+         * exist is skipped. There is no default Install Location. Only used
+         * with Feature::Plugins on.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& addPluginLocation(const QString& path);
+
+        /**
+         * @brief The paths passed to addPluginLocation(), in that order.
+         */
+        [[nodiscard]] QStringList pluginLocations() const;
 
     private:
         class Impl;

@@ -161,6 +161,8 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/notifications/notificationmanagertest.cpp
       core/platform/desktopentrynameresolvertest.cpp
       core/platform/urllauncherresolvertest.cpp
+      core/plugins/plugindescriptorreadertest.cpp
+      core/plugins/pluginmanagertest.cpp
       core/settings/aidesettingsprovidertest.cpp
       core/settings/qtsettingstest.cpp
       core/settings/searchhistorytest.cpp
@@ -181,6 +183,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/toolwindows/builtintoolwindowoptionstest.cpp
       core/toolwindows/toolwindowcommandstest.cpp
       core/toolwindows/toolwindowmanagertest.cpp
+      doubles/inmemorypluginloader.cpp
       doubles/inmemorytoolwindowview.cpp
       doubles/mockaboutdialog.cpp
       doubles/mockapplicationcloseview.cpp
@@ -277,6 +280,7 @@ target_sources(
     application/closecheckapplicationtest.cpp
     application/logtoolwindowapplicationtest.cpp
     application/notificationstoolwindowapplicationtest.cpp
+    application/pluginsunavailableapplicationtest.cpp
     application/toolwindowbarremovalapplicationtest.cpp
     application/toolwindowbarsapplicationtest.cpp
     application/toolwindowdragapplicationtest.cpp
@@ -340,6 +344,86 @@ if(AIDE_ENABLE_TOOL_WINDOWS)
   )
 endif()
 
+# Tests with real plugin libraries, which need a shared aIDE. Everything else
+# about plugins is tested in ut.aide through doubles/inmemorypluginloader.hpp.
+if(BUILD_SHARED_LIBS)
+  aide_add_plugin(
+    aide_test_plugin_minimal
+    DESCRIPTOR plugins/minimal/plugin.json
+    CLASS aide::test::MinimalPlugin
+    HEADER plugins/minimal/minimalplugin.hpp
+    SOURCES plugins/minimal/minimalplugin.cpp
+  )
+  aide_add_plugin(
+    aide_test_plugin_failing
+    DESCRIPTOR plugins/failing/plugin.json
+    CLASS aide::test::FailingPlugin
+    HEADER plugins/failing/failingplugin.hpp
+    SOURCES plugins/failing/failingplugin.cpp
+  )
+  foreach(plugin IN ITEMS aide_test_plugin_minimal aide_test_plugin_failing)
+    target_include_directories(
+      ${plugin}
+      PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plugins
+    )
+    target_link_libraries(
+      ${plugin}
+      PRIVATE aide_options aide_warnings aide_coverage
+    )
+  endforeach()
+
+  add_executable(ut.aide.plugins)
+  target_sources(ut.aide.plugins PRIVATE plugins/pluginsapplicationtest.cpp)
+  if(NOT PROJECT_IS_TOP_LEVEL)
+    target_sources(ut.aide.plugins PRIVATE plugins/qtpluginloadertest.cpp)
+  endif()
+  target_compile_definitions(
+    ut.aide.plugins
+    PRIVATE
+      AIDE_TEST_PLUGINS_DIR="${CMAKE_BINARY_DIR}/plugins"
+      AIDE_TEST_OTHER_LIBRARY="$<TARGET_FILE:Aide::AideCore>"
+  )
+  target_link_libraries(
+    ut.aide.plugins
+    PRIVATE
+      aide_catch_main_application
+      aide_test_mocks
+      Qt::Core
+      Qt::Widgets
+      Qt::Test
+      aide_coverage
+      aide_options
+      aide_warnings
+      aide_catch2_warnings
+      Aide::AideApplication
+      Aide::AideCore
+      Aide::AideGui
+      Aide::AideLogger
+      Aide::AideUtils
+      Aide::AideWidgets
+  )
+  add_dependencies(
+    ut.aide.plugins
+    aide_test_plugin_minimal
+    aide_test_plugin_failing
+  )
+  if(APPLE)
+    add_custom_command(
+      TARGET ut.aide.plugins
+      POST_BUILD
+      COMMAND
+        ${CMAKE_INSTALL_NAME_TOOL} -add_rpath "${Qt6_DIR}/../../"
+        $<TARGET_FILE:ut.aide.plugins>
+    )
+  endif()
+endif()
+
+# Lets tests tell whether plugins are available: they need a shared aIDE.
+if(BUILD_SHARED_LIBS)
+  target_compile_definitions(ut.aide PRIVATE AIDE_TEST_SHARED_AIDE)
+  target_compile_definitions(ut.aide.application PRIVATE AIDE_TEST_SHARED_AIDE)
+endif()
+
 enable_testing()
 
 # With coverage enabled, require the reset_coverage_data setup fixture so every
@@ -376,6 +460,9 @@ endfunction()
 
 aide_discover_unit_tests(ut.aide)
 aide_discover_unit_tests(ut.aide.application)
+if(TARGET ut.aide.plugins)
+  aide_discover_unit_tests(ut.aide.plugins)
+endif()
 
 # Setup fixture that clears stale coverage data before the instrumented test
 # binaries run. Prevents a killed process from poisoning later runs with a

@@ -13,6 +13,8 @@
 #include "actions/actionregistry.hpp"
 #include "core/help/showhelpusecase.hpp"
 #include "core/mainwindow/closecheckregistry.hpp"
+#include "core/plugins/pluginmanager.hpp"
+#include "core/plugins/qtpluginloader.hpp"
 #include "core/toolwindows/toolwindowappearance.hpp"
 #include "core/toolwindows/toolwindowcommands.hpp"
 #include "core/toolwindows/toolwindowlayoutcommands.hpp"
@@ -63,6 +65,10 @@ namespace aide
             const BuiltInToolWindowOptions& options);
 
         bool enableLogToolWindow(const BuiltInToolWindowOptions& options);
+
+        // Both do nothing with Feature::Plugins off.
+        void startPlugins();
+        void stopPlugins();
 
         static LoggerPtr setupLogger(const std::string& loggerName);
 
@@ -134,6 +140,12 @@ namespace aide
         std::shared_ptr<core::KeymapPage> m_keyMapPage;
 
         aide::gui::KeyMapPageControllerPtr m_keymapPageController;
+
+        // Last, so that plugins still running when the application is
+        // destroyed stop while everything else exists. The manager only with
+        // Feature::Plugins on.
+        aide::core::QtPluginLoader m_pluginLoader;
+        std::unique_ptr<aide::core::PluginManager> m_pluginManager;
     };
 } // namespace aide
 #endif // AIDE_APPLICATION_BUILDER_HPP

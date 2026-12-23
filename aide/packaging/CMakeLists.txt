@@ -79,6 +79,8 @@ install(
   FILES
     ${CMAKE_BINARY_DIR}/AideQt${QT_VERSION_MAJOR}Config.cmake
     ${CMAKE_BINARY_DIR}/AideQt${QT_VERSION_MAJOR}ConfigVersion.cmake
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/AidePluginHelpers.cmake
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/pluginfactory.cpp.in
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/AideQt${QT_VERSION_MAJOR}
 )
 

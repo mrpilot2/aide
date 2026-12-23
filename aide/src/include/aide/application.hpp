@@ -136,6 +136,21 @@ namespace aide
             const BuiltInToolWindowOptions& options = {}) const;
 
         /**
+         * @brief Loads and starts the Plugins found in the Install Locations
+         * (ApplicationConfig::addPluginLocation()).
+         *
+         * Call it once, before exec(). The Plugins were found when the
+         * Application was constructed; none of their code runs before this
+         * call. A Plugin that can't be loaded or started is logged with the
+         * reason, and the others carry on. The Plugins stop when the
+         * application quits, or when the Application is destroyed if the
+         * event loop never ran.
+         *
+         * Does nothing unless ApplicationConfig::Feature::Plugins is on.
+         */
+        void startPlugins();
+
+        /**
          * @brief Opens the Help Page of a Help Topic in the browser.
          *
          * The topic resolves to `<Help Base URL>/<topic-id>/` after any

@@ -1,0 +1,50 @@
+#ifndef AIDE_TEMPORARY_INSTALL_LOCATION_HPP
+#define AIDE_TEMPORARY_INSTALL_LOCATION_HPP
+
+#include <catch2/catch_test_macros.hpp>
+
+#include <QDir>
+#include <QFile>
+#include <QFileInfo>
+#include <QString>
+#include <QTemporaryDir>
+
+namespace aide::test
+{
+    /**
+     * @brief An Install Location of its own for one test, into which it copies
+     * the test plugins it needs. Deleted at the end, except on Windows, where
+     * a library that was loaded can't be deleted before the process exits.
+     */
+    class TemporaryInstallLocation
+    {
+    public:
+        TemporaryInstallLocation() { REQUIRE(m_dir.isValid()); }
+
+        [[nodiscard]] QString path() const { return m_dir.path(); }
+
+        /// Copies the folder aide_add_plugin() wrote for @p pluginId to
+        /// @p folder, by default one named after the plugin; returns it.
+        QString install(const QString& pluginId, const QString& folder = {})
+        {
+            const QDir source{QStringLiteral(AIDE_TEST_PLUGINS_DIR "/") +
+                              pluginId};
+            const auto target =
+                m_dir.filePath(folder.isEmpty() ? pluginId : folder);
+            REQUIRE(QDir{}.mkpath(target));
+
+            const auto files = source.entryInfoList(QDir::Files);
+            REQUIRE_FALSE(files.isEmpty());
+            for (const auto& file : files) {
+                REQUIRE(QFile::copy(file.filePath(),
+                                    target + "/" + file.fileName()));
+            }
+            return target;
+        }
+
+    private:
+        QTemporaryDir m_dir;
+    };
+} // namespace aide::test
+
+#endif // AIDE_TEMPORARY_INSTALL_LOCATION_HPP
