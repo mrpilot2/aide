@@ -158,6 +158,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       mainwindowgeometryandstatetest.cpp
       mainwindowtest.cpp
       menucontainertest.cpp
+      menucontributiontest.cpp
       multicolumnsortfilterproxymodeltest.cpp
       notificationballoonhosttest.cpp
       notificationlogitemdelegatetest.cpp

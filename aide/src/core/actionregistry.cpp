@@ -1,6 +1,11 @@
 #include "actionregistry.hpp"
 
+#include <utility>
+
 #include <QAction>
+#include <QMenu>
+#include <QMenuBar>
+#include <QToolBar>
 
 #include <aide/settingsinterface.hpp>
 
@@ -11,6 +16,28 @@ using aide::ActionRegistry;
 using aide::HierarchicalId;
 using aide::LoggerPtr;
 using aide::MenuContainerInterface;
+using aide::MenuEntryHandle;
+
+namespace
+{
+    void removeFromMenusAndToolBars(QAction* action)
+    {
+        // Collected first: a tool bar also associates the button it made for
+        // the action, and removing the action destroys that button.
+        std::vector<QWidget*> widgets;
+        const auto objects = action->associatedObjects();
+        for (auto* object : objects) {
+            if (qobject_cast<QMenu*>(object) != nullptr ||
+                qobject_cast<QMenuBar*>(object) != nullptr ||
+                qobject_cast<QToolBar*>(object) != nullptr) {
+                widgets.push_back(qobject_cast<QWidget*>(object));
+            }
+        }
+        for (auto* widget : widgets) {
+            widget->removeAction(action);
+        }
+    }
+} // namespace
 
 ActionRegistry::ActionRegistry(SettingsInterface& settingsInterface,
                                LoggerPtr loggerInterface)
@@ -92,7 +119,15 @@ QList<QKeySequence> ActionRegistry::loadUserKeySequences(
 
 void ActionRegistry::unregisterAction(const HierarchicalId& uniqueId)
 {
-    if (m_actions.erase(uniqueId) == 0) { return; }
+    const auto node = m_actions.extract(uniqueId);
+    if (node.empty()) { return; }
+
+    if (QAction* action = node.mapped().action; action != nullptr) {
+        removeFromMenusAndToolBars(action);
+        std::erase_if(m_menuEntries, [action](const auto& item) {
+            return item.second.action == action;
+        });
+    }
     logger->trace(R"(Unregister action "{}")", uniqueId.name());
 }
 
@@ -182,4 +217,139 @@ const std::map<HierarchicalId, aide::MenuContainerInterfacePtr>&
 ActionRegistry::menus() const
 {
     return m_menus;
+}
+
+QMenu* ActionRegistry::findMenu(const HierarchicalId& menuId) const
+{
+    const auto it = m_menus.find(menuId);
+    auto* menu    = it == m_menus.end() ? nullptr : it->second->menu();
+    if (menu == nullptr) {
+        logger->warn(R"(There is no menu "{}". Nothing is added to it.)",
+                     menuId.name());
+    }
+    return menu;
+}
+
+QAction* ActionRegistry::findPosition(
+    const QMenu& menu, const HierarchicalId& menuId,
+    const std::optional<HierarchicalId>& before) const
+{
+    if (!before.has_value()) { return nullptr; }
+
+    if (const auto it = m_actions.find(*before);
+        it != m_actions.end() && it->second.action != nullptr &&
+        menu.actions().contains(it->second.action.data())) {
+        return it->second.action;
+    }
+    logger->warn(
+        R"(Action "{}" is not in menu "{}". Adding to the end of the menu instead.)",
+        before->name(), menuId.name());
+    return nullptr;
+}
+
+MenuEntryHandle ActionRegistry::recordMenuEntry(const MenuEntry& entry)
+{
+    const MenuEntryHandle handle{++m_lastMenuEntry};
+    m_menuEntries.try_emplace(handle.value, entry);
+    return handle;
+}
+
+MenuEntryHandle ActionRegistry::addActionToMenu(
+    const HierarchicalId& menuId, const HierarchicalId& actionId,
+    const std::optional<HierarchicalId>& before)
+{
+    auto* menu = findMenu(menuId);
+    if (menu == nullptr) { return {}; }
+
+    const auto it = m_actions.find(actionId);
+    if (it == m_actions.end() || it->second.action == nullptr) {
+        logger->warn(
+            R"(Action "{}" is not registered. It is not added to menu "{}".)",
+            actionId.name(), menuId.name());
+        return {};
+    }
+
+    QAction* action = it->second.action;
+    // Qt would move the action, and removing it again would then take away
+    // an entry that was there before.
+    if (menu->actions().contains(action)) {
+        logger->warn(
+            R"(Action "{}" is already in menu "{}". It is not added again.)",
+            actionId.name(), menuId.name());
+        return {};
+    }
+
+    menu->insertAction(findPosition(*menu, menuId, before), action);
+    return recordMenuEntry(
+        {.menuId = menuId, .action = action, .submenuId = {}});
+}
+
+MenuEntryHandle ActionRegistry::addSeparatorToMenu(
+    const HierarchicalId& menuId, const std::optional<HierarchicalId>& before)
+{
+    auto* menu = findMenu(menuId);
+    if (menu == nullptr) { return {}; }
+
+    auto* separator =
+        menu->insertSeparator(findPosition(*menu, menuId, before));
+    return recordMenuEntry({.menuId        = menuId,
+                            .action        = separator,
+                            .submenuId     = {},
+                            .ownsSeparator = true});
+}
+
+MenuEntryHandle ActionRegistry::addSubmenu(
+    const HierarchicalId& menuId, const HierarchicalId& submenuId,
+    const QString& title, const std::optional<HierarchicalId>& before)
+{
+    auto* menu = findMenu(menuId);
+    if (menu == nullptr) { return {}; }
+
+    if (m_menus.contains(submenuId)) {
+        logger->warn(
+            R"(There already is a menu "{}". It is not added to menu "{}".)",
+            submenuId.name(), menuId.name());
+        return {};
+    }
+
+    auto* submenu = createMenu(submenuId, menu)->menu();
+    submenu->setTitle(title);
+    auto* action =
+        menu->insertMenu(findPosition(*menu, menuId, before), submenu);
+    return recordMenuEntry(
+        {.menuId = menuId, .action = action, .submenuId = submenuId});
+}
+
+void ActionRegistry::removeFromMenu(const MenuEntryHandle handle)
+{
+    const auto node = m_menuEntries.extract(handle.value);
+    if (node.empty()) { return; }
+    const auto& entry = node.mapped();
+
+    if (const auto it = m_menus.find(entry.menuId);
+        it != m_menus.end() && it->second->menu() != nullptr &&
+        entry.action != nullptr) {
+        it->second->menu()->removeAction(entry.action);
+    }
+    if (entry.ownsSeparator) { delete entry.action.data(); }
+    if (entry.submenuId.has_value()) { destroySubmenu(*entry.submenuId); }
+}
+
+void ActionRegistry::destroySubmenu(const HierarchicalId& submenuId)
+{
+    std::vector<MenuEntryHandle> contents;
+    for (const auto& [value, entry] : m_menuEntries) {
+        if (entry.menuId == submenuId) { contents.push_back({value}); }
+    }
+    for (const auto handle : contents) {
+        removeFromMenu(handle);
+    }
+
+    const auto node = m_menus.extract(submenuId);
+    if (node.empty()) { return; }
+    // An action in the submenu may be what triggered the removal, so the
+    // menu must survive until control returns to the event loop.
+    if (auto* menu = node.mapped()->menu(); menu != nullptr) {
+        menu->deleteLater();
+    }
 }

@@ -109,6 +109,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/qtlogsink.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/mainwindowinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menucontainerinterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menuentryhandle.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notification.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationaction.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationdisplaytype.hpp
