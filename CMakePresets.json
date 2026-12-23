@@ -315,8 +315,17 @@
     { "name": "test-client-windows-static-debug", "inherits": "test-common",   "configurePreset": "client-windows-static",   "configuration": "Debug" },
     { "name": "test-client-windows-shared-debug", "inherits": "test-common",   "configurePreset": "client-windows-shared",   "configuration": "Debug" },
 
-    { "name": "test-ci-strict-windows-static-debug", "inherits": "test-common",   "configurePreset": "ci-strict-windows-static-debug" },
-    { "name": "test-ci-strict-windows-shared-debug", "inherits": "test-common",   "configurePreset": "ci-strict-windows-shared-debug" },
+    {
+      "name": "test-ci-strict-windows",
+      "description": "Without allocation stack traces: ASan's stack unwinding on every allocation is slow on Windows. Remove malloc_context_size to see where memory in an ASan report was allocated and freed.",
+      "hidden": true,
+      "inherits": "test-common",
+      "environment": {
+        "ASAN_OPTIONS": "detect_odr_violation=0:detect_stack_use_after_return=1:detect_leaks=0:malloc_context_size=0"
+      }
+    },
+    { "name": "test-ci-strict-windows-static-debug", "inherits": "test-ci-strict-windows",   "configurePreset": "ci-strict-windows-static-debug" },
+    { "name": "test-ci-strict-windows-shared-debug", "inherits": "test-ci-strict-windows",   "configurePreset": "ci-strict-windows-shared-debug" },
 
     { "name": "test-dev-windows-static-release", "inherits": "test-common",   "configurePreset": "dev-windows-static",   "configuration": "RelWithDebInfo" },
     { "name": "test-dev-windows-shared-release", "inherits": "test-common",   "configurePreset": "dev-windows-shared",   "configuration": "RelWithDebInfo" },
@@ -324,8 +333,8 @@
     { "name": "test-client-windows-static-release", "inherits": "test-common",   "configurePreset": "client-windows-static",   "configuration": "RelWithDebInfo" },
     { "name": "test-client-windows-shared-release", "inherits": "test-common",   "configurePreset": "client-windows-shared",   "configuration": "RelWithDebInfo" },
 
-    { "name": "test-ci-strict-windows-static-release", "inherits": "test-common",   "configurePreset": "ci-strict-windows-static-release" },
-    { "name": "test-ci-strict-windows-shared-release", "inherits": "test-common",   "configurePreset": "ci-strict-windows-shared-release" }
+    { "name": "test-ci-strict-windows-static-release", "inherits": "test-ci-strict-windows",   "configurePreset": "ci-strict-windows-static-release" },
+    { "name": "test-ci-strict-windows-shared-release", "inherits": "test-ci-strict-windows",   "configurePreset": "ci-strict-windows-shared-release" }
 
   ],
 
