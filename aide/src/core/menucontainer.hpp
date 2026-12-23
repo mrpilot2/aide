@@ -3,9 +3,11 @@
 #ifndef AIDE_MENU_CONTAINER_HPP
 #define AIDE_MENU_CONTAINER_HPP
 
+#include <QMenu>
+#include <QPointer>
+
 #include "menucontainerinterface.hpp"
 
-class QMenu;
 class QWidget;
 
 namespace aide
@@ -26,7 +28,8 @@ namespace aide
         [[nodiscard]] QMenu* menu() const override;
 
     private:
-        QMenu* m_menu;
+        // Belongs to its parent widget, which may destroy it first.
+        QPointer<QMenu> m_menu;
     };
 } // namespace aide
 

@@ -26,6 +26,7 @@ namespace aide
         MenuContainerInterface(MenuContainerInterface&&)            = delete;
         MenuContainerInterface& operator=(MenuContainerInterface&&) = delete;
 
+        /// The menu; nullptr once its parent widget has destroyed it.
         [[nodiscard]] virtual QMenu* menu() const = 0;
     };
 
