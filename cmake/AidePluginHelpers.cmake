@@ -101,6 +101,13 @@ function(aide_add_plugin target)
   )
   foreach(config IN LISTS CMAKE_CONFIGURATION_TYPES CMAKE_BUILD_TYPE)
     string(TOUPPER "${config}" config)
-    set_target_properties(${target} PROPERTIES ${config}_POSTFIX "")
+    # Otherwise set from the project's CMAKE_..._<CONFIG> variables.
+    set_target_properties(
+      ${target}
+      PROPERTIES
+        ${config}_POSTFIX ""
+        LIBRARY_OUTPUT_DIRECTORY_${config} "${output_dir}"
+        RUNTIME_OUTPUT_DIRECTORY_${config} "${output_dir}"
+    )
   endforeach()
 endfunction()

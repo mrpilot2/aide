@@ -96,6 +96,23 @@ aide_add_plugin(
 )
 ```
 
+```cpp
+// cadtoolsplugin.hpp
+#include <aide/plugininterface.hpp>
+
+namespace acme
+{
+    class CadToolsPlugin : public aide::PluginInterface
+    {
+    public:
+        aide::PluginStartResult start(aide::PluginContext& context) override;
+        void stop() override;
+    };
+} // namespace acme
+```
+
+`start()` returns `aide::PluginStartResult::success()`, or `failure(reason)` with a text for the user. The `aide::PluginContext` gives the Plugin its own descriptor and stays valid until `stop()` returns.
+
 The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development.
 
 ---

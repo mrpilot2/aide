@@ -26,16 +26,23 @@ using aide::gui::SettingsDialogController;
 
 namespace
 {
-    // The client's Install Locations as absolute paths: a relative one is
-    // relative to the application's folder.
-    QStringList installLocations(const aide::ApplicationConfig& config)
+    // The client's Install Locations that exist, as absolute paths: a relative
+    // one is relative to the application's folder.
+    QStringList installLocations(const aide::ApplicationConfig& config,
+                                 const aide::LoggerInterface& logger)
     {
         const QDir applicationFolder{QCoreApplication::applicationDirPath()};
         QStringList result;
         const auto locations = config.pluginLocations();
         for (const auto& location : locations) {
-            result.append(
-                QDir::cleanPath(applicationFolder.absoluteFilePath(location)));
+            const auto path =
+                QDir::cleanPath(applicationFolder.absoluteFilePath(location));
+            if (!QDir{path}.exists()) {
+                logger.debug("Skipping the Install Location {}: no such folder",
+                             path.toStdString());
+                continue;
+            }
+            result.append(path);
         }
         return result;
     }
@@ -131,7 +138,7 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
 
     if (m_config.isEnabled(ApplicationConfig::Feature::Plugins)) {
         m_pluginManager = std::make_unique<core::PluginManager>(
-            m_pluginLoader, installLocations(m_config), m_logger);
+            m_pluginLoader, installLocations(m_config, *m_logger), m_logger);
     }
 }
 

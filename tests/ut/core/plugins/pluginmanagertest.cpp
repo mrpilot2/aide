@@ -35,7 +35,7 @@ namespace
         }
 
         // The first plugin with the given ID; fails the test if there is none.
-        static aide::core::PluginStatus status(const PluginManager& manager,
+        static aide::core::PluginRecord record(const PluginManager& manager,
                                                const QString& id)
         {
             for (const auto& plugin : manager.plugins()) {
@@ -62,9 +62,9 @@ TEST_CASE_METHOD(PluginManagerFixture,
     const auto manager = createManager({"/first", "/second"});
 
     REQUIRE(manager->plugins().size() == 2);
-    REQUIRE(status(*manager, "com.acme.one").descriptor.name() ==
+    REQUIRE(record(*manager, "com.acme.one").descriptor.name() ==
             "Name of com.acme.one");
-    REQUIRE(status(*manager, "com.acme.two").state == PluginState::NotRunning);
+    REQUIRE(record(*manager, "com.acme.two").state == PluginState::NotRunning);
     REQUIRE(loader.events().empty());
 }
 
@@ -93,12 +93,12 @@ TEST_CASE_METHOD(PluginManagerFixture,
 
     manager->startPlugins();
 
-    REQUIRE(status(*manager, "com.acme.a").state == PluginState::Running);
-    REQUIRE(status(*manager, "com.acme.b").state == PluginState::Running);
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
+    REQUIRE(record(*manager, "com.acme.b").state == PluginState::Running);
 
     manager->stopPlugins();
 
-    REQUIRE(status(*manager, "com.acme.a").state == PluginState::NotRunning);
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::NotRunning);
     REQUIRE(loader.events() == Events{"load com.acme.a", "start com.acme.a",
                                       "load com.acme.b", "start com.acme.b",
                                       "stop com.acme.b", "destroy com.acme.b",
@@ -213,11 +213,11 @@ TEST_CASE_METHOD(PluginManagerFixture,
     const auto manager = createManager();
     manager->startPlugins();
 
-    const auto failed = status(*manager, "com.acme.a");
+    const auto failed = record(*manager, "com.acme.a");
     REQUIRE(failed.state == PluginState::Failed);
     REQUIRE(failed.reason == reason);
     REQUIRE(logger->hasErrorMentioning(reason.toStdString()));
-    REQUIRE(status(*manager, "com.acme.b").state == PluginState::Running);
+    REQUIRE(record(*manager, "com.acme.b").state == PluginState::Running);
 
     // stop() is not called on a plugin that didn't start.
     failing.insert(failing.end(), {"load com.acme.b", "start com.acme.b"});
@@ -239,9 +239,9 @@ TEST_CASE_METHOD(PluginManagerFixture,
     manager->startPlugins();
     manager->stopPlugins();
 
-    REQUIRE(status(*manager, "com.acme.b").state == PluginState::Failed);
-    REQUIRE(status(*manager, "com.acme.b").reason == "no stop");
-    REQUIRE(status(*manager, "com.acme.a").state == PluginState::NotRunning);
+    REQUIRE(record(*manager, "com.acme.b").state == PluginState::Failed);
+    REQUIRE(record(*manager, "com.acme.b").reason == "no stop");
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::NotRunning);
     REQUIRE(loader.events() == Events{"load com.acme.a", "start com.acme.a",
                                       "load com.acme.b", "start com.acme.b",
                                       "stop com.acme.b", "destroy com.acme.b",
