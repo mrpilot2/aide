@@ -1,13 +1,18 @@
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <QAction>
+#include <QCloseEvent>
 #include <QTimer>
 #include <QWidget>
 
 #include <aide/aideconstants.hpp>
 #include <aide/application.hpp>
 #include <aide/closecheckregistryinterface.hpp>
+#include <aide/hierarchicalid.hpp>
 #include <aide/mainwindowinterface.hpp>
+#include <aide/toolwindowdescriptor.hpp>
+#include <aide/toolwindowmanagerinterface.hpp>
 
 #include "toolwindowtestfixture.hpp"
 
@@ -20,8 +25,9 @@ namespace
     // A running application with one Close Check, and no exit confirmation.
     struct CloseCheckApplication : ToolWindowTestApplication
     {
-        CloseCheckApplication()
-            : ToolWindowTestApplication(prepare(false), {.emptySettings = true})
+        explicit CloseCheckApplication(bool toolWindows = false)
+            : ToolWindowTestApplication(prepare(toolWindows),
+                                        {.emptySettings = true})
         {
             app.closeCheckRegistry().registerCloseCheck([this] {
                 ++runs;
@@ -45,6 +51,13 @@ namespace
 
         CloseCheckAnswer answer{CloseCheckAnswer::GoOn};
         int runs{0};
+    };
+
+    // A client window that never closes.
+    class RefusingWindow : public QWidget
+    {
+    protected:
+        void closeEvent(QCloseEvent* event) override { event->ignore(); }
     };
 } // namespace
 
@@ -103,4 +116,44 @@ TEST_CASE_METHOD(CloseCheckApplication,
 
     REQUIRE(quit() == 0);
     REQUIRE(runs == 1);
+}
+
+TEST_CASE_METHOD(CloseCheckApplication,
+                 "Another window that refuses to close stops Quit",
+                 "[Application][CloseCheck]")
+{
+    RefusingWindow other;
+    other.show();
+    showMainWindow();
+
+    REQUIRE(quit() == STAYED_OPEN);
+    REQUIRE(mainWindow().isVisible());
+    REQUIRE(other.isVisible());
+}
+
+TEST_CASE("Quit ends the application while a Tool Window floats",
+          "[Application][CloseCheck][ToolWindows]")
+{
+    AIDE_SKIP_WITHOUT_TOOL_WINDOWS();
+
+    const auto mode = GENERATE(aide::ToolWindowViewMode::Float,
+                               aide::ToolWindowViewMode::Window);
+    const CloseCheckApplication application{true};
+    const aide::HierarchicalId project{"Project"};
+    application.showMainWindow();
+    REQUIRE(application.manager().registerToolWindow(
+        aide::ToolWindowDescriptor(project, "Project")
+            .setInitiallyVisible(true),
+        new QWidget));
+    application.manager().setViewMode(project, mode);
+    REQUIRE(application.manager().isVisible(project));
+
+    // With and without another window that Quit has to close.
+    QWidget other;
+    other.setVisible(GENERATE(false, true));
+
+    REQUIRE(application.quit() == 0);
+    REQUIRE(application.runs == 1);
+    // Still visible, so it is shown again after a restart.
+    REQUIRE(application.manager().isVisible(project));
 }

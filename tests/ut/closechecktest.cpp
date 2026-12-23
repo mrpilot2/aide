@@ -1,7 +1,7 @@
-#include <algorithm>
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
@@ -36,15 +36,6 @@ namespace
                 calls.push_back(name);
                 return answer;
             };
-        }
-
-        [[nodiscard]] bool hasErrorMentioning(const std::string& text) const
-        {
-            return std::ranges::any_of(
-                logger->lines(), [&text](const RecordingLogger::Line& line) {
-                    return line.level == aide::LogLevel::Error &&
-                           line.message.find(text) != std::string::npos;
-                });
         }
 
         std::vector<std::string> calls;
@@ -100,7 +91,7 @@ TEST_CASE_METHOD(ClosingApplication,
     registry.registerCloseCheck(check("next"));
 
     REQUIRE(appClose.isCloseAllowed());
-    REQUIRE(hasErrorMentioning("disk is gone"));
+    REQUIRE(logger->hasErrorMentioning("disk is gone"));
     REQUIRE(calls == std::vector<std::string>{"next"});
     REQUIRE(view->wasUserAsked());
 }
@@ -116,7 +107,7 @@ TEST_CASE_METHOD(ClosingApplication,
     registry.registerCloseCheck(check("next"));
 
     REQUIRE(appClose.isCloseAllowed());
-    REQUIRE(hasErrorMentioning("unknown exception"));
+    REQUIRE(logger->hasErrorMentioning("unknown exception"));
     REQUIRE(calls == std::vector<std::string>{"next"});
     REQUIRE(view->wasUserAsked());
 }
@@ -164,4 +155,18 @@ TEST_CASE_METHOD(ClosingApplication,
 
     REQUIRE(appClose.isCloseAllowed());
     REQUIRE(calls == std::vector<std::string>{"first"});
+}
+
+TEST_CASE_METHOD(ClosingApplication,
+                 "A Close Check keeps its own state between attempts to close",
+                 "[CloseCheck]")
+{
+    // Stays open the first time only.
+    registry.registerCloseCheck([asked = false]() mutable {
+        return std::exchange(asked, true) ? CloseCheckAnswer::GoOn
+                                          : CloseCheckAnswer::StayOpen;
+    });
+
+    REQUIRE_FALSE(appClose.isCloseAllowed());
+    REQUIRE(appClose.isCloseAllowed());
 }

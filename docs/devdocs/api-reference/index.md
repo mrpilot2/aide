@@ -32,7 +32,7 @@ The entire aIDE public API lives under the `aide` namespace:
 
 | Namespace | Description |
 |---|---|
-| `aide` | Core types: `Application`, `ApplicationConfig`, `HierarchicalId`, `ActionRegistryInterface`, `SettingsInterface`, `AppearanceManager`, `Theme`, `NotificationManagerInterface`, `ToolWindowManagerInterface`, `HelpTopicId` |
+| `aide` | Core types: `Application`, `ApplicationConfig`, `HierarchicalId`, `ActionRegistryInterface`, `SettingsInterface`, `AppearanceManager`, `Theme`, `NotificationManagerInterface`, `ToolWindowManagerInterface`, `CloseCheckRegistryInterface`, `HelpTopicId` |
 | `aide::core` | `MainWindowInterface`, `SettingsPage`, `SettingsPageRegistry`, `LoggerFactory` |
 | `aide::gui` | `TranslatorInterface` |
 | `aide::widgets` | `AideTreeView`, `AideTableView`, `AideGroupBox`, `AideDialog`, `SearchFilterWidget`, `SearchLineEdit`, `Banner`, `GotItTooltip`, `NotificationView` |
@@ -53,6 +53,7 @@ aide/appearanceregistrations.hpp
 aide/application.hpp
 aide/applicationconfig.hpp
 aide/builtintoolwindows.hpp
+aide/closecheckregistryinterface.hpp
 aide/colorscheme.hpp
 aide/githubrepository.hpp
 aide/gui/translatorinterface.hpp
