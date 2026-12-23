@@ -10,6 +10,7 @@
 #include <QFrame>
 #include <QKeySequence>
 #include <QLayout>
+#include <QList>
 #include <QMenu>
 #include <QMessageBox>
 #include <QMoveEvent>
@@ -487,11 +488,30 @@ void MainWindow::rebuildBannerHostLayout()
 
 void MainWindow::quitApplication()
 {
-    // Closes the main window first, so that the Close Checks and the exit
-    // confirmation also run while it is hidden, and before any other window
-    // closes. QApplication::quit() alone skips hidden windows and closes the
-    // visible ones in no particular order.
-    if (close()) { QApplication::quit(); }
+    // Not QApplication::quit(): it skips the main window, and so the Close
+    // Checks and the exit confirmation, while that is hidden. It may also close
+    // other windows before the main window refuses, and it asks floating Tool
+    // Windows, which take closing as the user hiding them.
+    const bool wasVisible = isVisible();
+    if (!close()) { return; }
+
+    QList<QPointer<QWidget>> others;
+    for (auto* widget : QApplication::topLevelWidgets()) {
+        if (widget != this) { others.append(widget); }
+    }
+    for (const auto& other : std::as_const(others)) {
+        // The windows that keep the application running after the main window
+        // was closed.
+        if (other == nullptr || !other->isVisible() ||
+            !other->testAttribute(Qt::WA_QuitOnClose)) {
+            continue;
+        }
+        if (!other->close()) {
+            if (wasVisible) { show(); }
+            return;
+        }
+    }
+    QApplication::exit();
 }
 
 void MainWindow::closeEvent(QCloseEvent* event)

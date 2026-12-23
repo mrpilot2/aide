@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <exception>
+#include <memory>
 #include <utility>
 
 using aide::CloseCheckAnswer;
@@ -20,7 +21,9 @@ CloseCheckHandle CloseCheckRegistry::registerCloseCheck(CloseCheck check)
     }
 
     const CloseCheckHandle handle{m_nextHandle++};
-    m_entries.push_back({.handle = handle, .check = std::move(check)});
+    m_entries.push_back(
+        {.handle = handle,
+         .check  = std::make_shared<const CloseCheck>(std::move(check))});
     return handle;
 }
 
@@ -57,7 +60,7 @@ bool CloseCheckRegistry::isRegistered(CloseCheckHandle handle) const
 CloseCheckAnswer CloseCheckRegistry::ask(const Entry& entry) const
 {
     try {
-        return entry.check();
+        return (*entry.check)();
     }
     catch (const std::exception& e) {
         m_logger->error(

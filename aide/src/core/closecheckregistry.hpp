@@ -1,6 +1,7 @@
 #ifndef AIDE_CLOSE_CHECK_REGISTRY_HPP
 #define AIDE_CLOSE_CHECK_REGISTRY_HPP
 
+#include <memory>
 #include <vector>
 
 #include <aide/closecheckregistryinterface.hpp>
@@ -25,7 +26,9 @@ namespace aide::core
         struct Entry
         {
             CloseCheckHandle handle;
-            CloseCheck check;
+            // Shared, so that running a copy of the list keeps the state a
+            // check holds.
+            std::shared_ptr<const CloseCheck> check;
         };
 
         [[nodiscard]] bool isRegistered(CloseCheckHandle handle) const;

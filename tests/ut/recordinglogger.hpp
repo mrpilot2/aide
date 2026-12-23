@@ -27,6 +27,8 @@ namespace aide::test
 
         [[nodiscard]] bool hasWarningMentioning(std::string_view text) const;
 
+        [[nodiscard]] bool hasErrorMentioning(std::string_view text) const;
+
         void flush() override;
 
         void setLevel(LogLevel level) override;
@@ -40,6 +42,9 @@ namespace aide::test
         void doLogCritical(std::string_view message) const override;
 
         void record(LogLevel level, std::string_view message) const;
+
+        [[nodiscard]] bool hasLineMentioning(LogLevel level,
+                                             std::string_view text) const;
 
         mutable std::vector<Line> m_lines;
     };
