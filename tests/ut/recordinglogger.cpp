@@ -18,8 +18,19 @@ bool RecordingLogger::hasWarning() const
 
 bool RecordingLogger::hasWarningMentioning(std::string_view text) const
 {
-    return std::ranges::any_of(m_lines, [text](const Line& line) {
-        return line.level == LogLevel::Warn &&
+    return hasLineMentioning(LogLevel::Warn, text);
+}
+
+bool RecordingLogger::hasErrorMentioning(std::string_view text) const
+{
+    return hasLineMentioning(LogLevel::Error, text);
+}
+
+bool RecordingLogger::hasLineMentioning(LogLevel level,
+                                        std::string_view text) const
+{
+    return std::ranges::any_of(m_lines, [level, text](const Line& line) {
+        return line.level == level &&
                line.message.find(text) != std::string::npos;
     });
 }

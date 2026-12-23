@@ -52,6 +52,7 @@ Application  (your entry point; derives from QApplication, takes an ApplicationC
 | `aide::AppearanceManager` | `aide/appearancemanager.hpp` | Themes, Design Tokens and client style sheets |
 | `aide::NotificationManagerInterface` | `aide/notificationmanagerinterface.hpp` | Register notification groups, post notifications |
 | `aide::ToolWindowManagerInterface` | `aide/toolwindowmanagerinterface.hpp` | Register, show and move Tool Windows |
+| `aide::CloseCheckRegistryInterface` | `aide/closecheckregistryinterface.hpp` | Register Close Checks that can keep the application open |
 | `aide::HelpTopicId` | `aide/helptopicid.hpp` | Names a page of your web help |
 | `aide::LoggerInterface` | `aide/loggerinterface.hpp` | Logging abstraction backed by spdlog |
 | `aide::gui::TranslatorInterface` | `aide/gui/translatorinterface.hpp` | Register additional Qt translation files |
