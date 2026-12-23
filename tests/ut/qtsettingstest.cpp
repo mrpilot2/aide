@@ -6,7 +6,8 @@
 #include <QApplication>
 #include <QSettings>
 
-#include "hierarchicalid.hpp"
+#include <aide/hierarchicalid.hpp>
+
 #include "qtsettings.hpp"
 
 using aide::HierarchicalId;

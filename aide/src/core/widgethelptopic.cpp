@@ -1,7 +1,7 @@
-#include "widgethelptopic.hpp"
-
 #include <QVariant>
 #include <QWidget>
+
+#include <aide/widgethelptopic.hpp>
 
 namespace
 {

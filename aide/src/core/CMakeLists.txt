@@ -137,7 +137,6 @@ target_sources(
 target_include_directories(
   AideCore
   PUBLIC $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-  PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/>
 )
 
 target_link_libraries(

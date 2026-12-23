@@ -2,9 +2,10 @@
 
 #include <utility>
 
+#include <aide/settingsinterface.hpp>
+
 #include "closecheckregistry.hpp"
 #include "commonsettingskeys.hpp"
-#include "settingsinterface.hpp"
 
 using aide::core::ApplicationClose;
 using aide::core::ApplicationCloseViewWeakPtr;

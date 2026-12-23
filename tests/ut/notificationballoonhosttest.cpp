@@ -6,6 +6,7 @@
 #include <QApplication>
 #include <QWidget>
 
+#include <aide/gui/widgets/notificationballoon.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/notification.hpp>
 #include <aide/notificationballoonplacement.hpp>
@@ -14,7 +15,6 @@
 #include <aide/notificationmanager.hpp>
 #include <aide/notificationtype.hpp>
 
-#include "aide/gui/widgets/notificationballoon.hpp"
 #include "mocksettings.hpp"
 #include "notificationballoonhost.hpp"
 

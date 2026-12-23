@@ -2,11 +2,12 @@
 
 #include <QColor>
 
+#include <aide/hierarchicalid.hpp>
+#include <aide/settings/settingspageregistry.hpp>
+
 #include "designtokens.hpp"
-#include "hierarchicalid.hpp"
 #include "mocksettingspage.hpp"
 #include "settings/settingspagegrouptreemodel.hpp"
-#include "settings/settingspageregistry.hpp"
 
 using aide::HierarchicalId;
 using aide::core::SettingsPageGroupTreeModel;

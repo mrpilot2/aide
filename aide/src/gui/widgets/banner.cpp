@@ -1,11 +1,11 @@
 
-#include "banner.hpp"
-
 #include <QHBoxLayout>
 #include <QIcon>
 #include <QLabel>
 #include <QPalette>
 #include <QToolButton>
+
+#include <aide/gui/widgets/banner.hpp>
 
 using aide::NotificationAction;
 using aide::NotificationType;

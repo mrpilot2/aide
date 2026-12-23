@@ -21,16 +21,16 @@
 #include <QVBoxLayout>
 #include <QWidget>
 
+#include <aide/aideconstants.hpp>
+#include <aide/gui/widgets/banner.hpp>
 #include <aide/gui/widgets/notificationview.hpp>
 #include <aide/hierarchicalid.hpp>
+#include <aide/menucontainerinterface.hpp>
 
 #include "actionregistry.hpp"
-#include "aide/gui/widgets/banner.hpp"
-#include "aideconstants.hpp"
 #include "applicationtranslator.hpp"
 #include "centralarea.hpp"
 #include "mainwindowcontroller.hpp"
-#include "menucontainerinterface.hpp"
 #include "osfilemanagerlauncher.hpp"
 #include "settings/settingsdialog.hpp"
 #include "showhelpusecase.hpp"

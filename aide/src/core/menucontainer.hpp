@@ -6,7 +6,7 @@
 #include <QMenu>
 #include <QPointer>
 
-#include "menucontainerinterface.hpp"
+#include <aide/menucontainerinterface.hpp>
 
 class QWidget;
 

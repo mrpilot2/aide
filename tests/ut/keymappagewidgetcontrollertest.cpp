@@ -5,8 +5,9 @@
 #include <QAction>
 #include <QKeySequence>
 
+#include <aide/hierarchicalid.hpp>
+
 #include "actionregistry.hpp"
-#include "hierarchicalid.hpp"
 #include "mockkeymappagewidget.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"

@@ -5,12 +5,12 @@
 #include <QCloseEvent>
 
 #include <aide/aideconstants.hpp>
+#include <aide/logger/loggerfactory.hpp>
 
 #include "aboutaidedialog.hpp"
 #include "aboutaideusecase.hpp"
 #include "applicationclosecontroller.hpp"
 #include "contexthelptopic.hpp"
-#include "logger/loggerfactory.hpp"
 #include "mainwindow.hpp"
 #include "mainwindowgeometryandstatecontroller.hpp"
 #include "osfilemanagerlauncher.hpp"

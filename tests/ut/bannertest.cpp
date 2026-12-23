@@ -9,10 +9,10 @@
 #include <QWidget>
 
 #include <aide/appearancemanager.hpp>
+#include <aide/gui/widgets/banner.hpp>
 #include <aide/notificationaction.hpp>
 #include <aide/notificationtype.hpp>
 
-#include "aide/gui/widgets/banner.hpp"
 #include "mocksettings.hpp"
 
 using aide::AppearanceManager;

@@ -1,5 +1,3 @@
-#include "notificationballoon.hpp"
-
 #include <QEnterEvent>
 #include <QEvent>
 #include <QHBoxLayout>
@@ -11,6 +9,8 @@
 #include <QTimer>
 #include <QToolButton>
 #include <QVBoxLayout>
+
+#include <aide/gui/widgets/notificationballoon.hpp>
 
 using aide::NotificationAction;
 using aide::NotificationType;

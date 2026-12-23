@@ -10,9 +10,8 @@
 #include <QtTest/qtestkeyboard.h>
 
 #include <aide/application.hpp>
+#include <aide/gui/widgets/searchfilterwidget.hpp>
 #include <aide/hierarchicalid.hpp>
-
-#include "aide/gui/widgets/searchfilterwidget.hpp"
 
 using aide::HierarchicalId;
 using aide::widgets::SearchFilterWidget;

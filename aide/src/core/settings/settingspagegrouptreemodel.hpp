@@ -5,8 +5,9 @@
 
 #include <QStringList>
 
-#include "settings/settingspage.hpp"
-#include "settings/settingspageregistry.hpp"
+#include <aide/settings/settingspage.hpp>
+#include <aide/settings/settingspageregistry.hpp>
+
 #include "treeitem.hpp"
 #include "treemodel.hpp"
 

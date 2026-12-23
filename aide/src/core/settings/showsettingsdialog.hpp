@@ -12,10 +12,10 @@
 #include <QStringList>
 
 #include <aide/actionregistryinterface.hpp>
-#include <settings/settingspage.hpp>
-#include <settings/settingspageregistry.hpp>
+#include <aide/loggerinterface.hpp>
+#include <aide/settings/settingspage.hpp>
+#include <aide/settings/settingspageregistry.hpp>
 
-#include "loggerinterface.hpp"
 #include "searchhistory.hpp"
 #include "settingsdialogchangepagecontroller.hpp"
 #include "settingsdialoggeometryandstate.hpp"

@@ -1,10 +1,9 @@
-#include "logger/qtlogsink.hpp"
-
 #include <deque>
 #include <memory>
 #include <mutex>
 #include <vector>
 
+#include <aide/logger/qtlogsink.hpp>
 #include <spdlog/sinks/sink.h>
 
 using aide::LogLevel;

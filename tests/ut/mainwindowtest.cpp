@@ -10,10 +10,10 @@
 
 #include <aide/aideconstants.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/gui/widgets/banner.hpp>
 #include <aide/notificationtype.hpp>
 
 #include "actionregistry.hpp"
-#include "aide/gui/widgets/banner.hpp"
 #include "mainwindow.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"

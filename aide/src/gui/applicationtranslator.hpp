@@ -10,8 +10,8 @@
 #include <QString>
 #include <QTranslator>
 
+#include <aide/gui/translatorinterface.hpp>
 #include <aide/loggerinterface.hpp>
-#include <gui/translatorinterface.hpp>
 
 class QDir;
 

@@ -1,7 +1,5 @@
 
 
-#include "logger/loggerfactory.hpp"
-
 #include <iostream>
 #include <vector>
 
@@ -10,8 +8,10 @@
 #include <QStandardPaths>
 #include <QString>
 
+#include <aide/logger/loggerfactory.hpp>
+#include <aide/logger/qtlogsink.hpp>
+
 #include "logger.hpp"
-#include "logger/qtlogsink.hpp"
 
 using aide::LoggerPtr;
 using aide::core::LoggerFactory;

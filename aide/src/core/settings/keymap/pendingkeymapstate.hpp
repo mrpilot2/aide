@@ -2,12 +2,12 @@
 #ifndef AIDE_PENDING_KEYMAP_STATE_HPP
 #define AIDE_PENDING_KEYMAP_STATE_HPP
 
-#include <actionregistryinterface.hpp>
 #include <map>
 
 #include <QKeySequence>
 #include <QList>
 
+#include <aide/actionregistryinterface.hpp>
 #include <aide/hierarchicalid.hpp>
 
 namespace aide::core

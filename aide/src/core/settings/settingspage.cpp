@@ -1,5 +1,3 @@
-#include "aide/settings/settingspage.hpp"
-
 #include <algorithm>
 
 #include <QAbstractButton>
@@ -11,6 +9,8 @@
 #include <QString>
 #include <QStyle>
 #include <QWidget>
+
+#include <aide/settings/settingspage.hpp>
 
 #include "settings/searchpattern.hpp"
 #include "settings/textmatcher.hpp"

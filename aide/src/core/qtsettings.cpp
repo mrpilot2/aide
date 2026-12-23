@@ -5,7 +5,7 @@
 #include <QSettings>
 #include <QString>
 
-#include "aide/hierarchicalid.hpp"
+#include <aide/hierarchicalid.hpp>
 
 using aide::QtSettings;
 

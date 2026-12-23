@@ -5,7 +5,8 @@
 #include <QSysInfo>
 #include <QThread>
 
-#include "aide/utils/systemmemory.hpp"
+#include <aide/utils/systemmemory.hpp>
+
 #include "aideinformation.hpp"
 
 using aide::core::DiagnosticTextBuilder;

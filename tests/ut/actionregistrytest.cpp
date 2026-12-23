@@ -8,8 +8,9 @@
 #include <QKeySequence>
 #include <QMenu>
 
+#include <aide/hierarchicalid.hpp>
+
 #include "actionregistry.hpp"
-#include "hierarchicalid.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"
 

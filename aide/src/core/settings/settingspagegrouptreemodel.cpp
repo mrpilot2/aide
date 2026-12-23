@@ -4,10 +4,11 @@
 
 #include <QColor>
 
+#include <aide/hierarchicalid.hpp>
+#include <aide/settings/settingspage.hpp>
+#include <aide/settings/settingspageregistry.hpp>
+
 #include "designtokens.hpp"
-#include "hierarchicalid.hpp"
-#include "settings/settingspage.hpp"
-#include "settings/settingspageregistry.hpp"
 #include "treemodel.hpp"
 
 using aide::core::SettingsPageGroupTreeModel;

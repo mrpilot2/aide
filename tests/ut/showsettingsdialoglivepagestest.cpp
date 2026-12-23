@@ -5,12 +5,13 @@
 
 #include <QAbstractItemModel>
 
-#include "hierarchicalid.hpp"
+#include <aide/hierarchicalid.hpp>
+#include <aide/settings/settingspageregistry.hpp>
+
 #include "mocksettings.hpp"
 #include "mocksettingsdialog.hpp"
 #include "mocksettingspage.hpp"
 #include "nulllogger.hpp"
-#include "settings/settingspageregistry.hpp"
 #include "settings/showsettingsdialog.hpp"
 
 using aide::HierarchicalId;

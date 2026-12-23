@@ -6,9 +6,9 @@
 #include <QSignalSpy>
 #include <QToolButton>
 
+#include <aide/gui/widgets/gotittooltip.hpp>
 #include <aide/hierarchicalid.hpp>
 
-#include "aide/gui/widgets/gotittooltip.hpp"
 #include "mocksettings.hpp"
 
 using aide::test::MockSettings;

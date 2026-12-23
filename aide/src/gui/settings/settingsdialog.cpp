@@ -12,9 +12,9 @@
 #include <QStringList>
 #include <QWidget>
 
+#include <aide/gui/widgets/searchlineedit.hpp>
 #include <aide/widgethelptopic.hpp>
 
-#include "aide/gui/widgets/searchlineedit.hpp"
 #include "changedetector.hpp"
 #include "treeitem.hpp"
 #include "ui_settingsdialog.h"

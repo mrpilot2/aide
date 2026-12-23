@@ -227,12 +227,6 @@ if(NOT PROJECT_IS_TOP_LEVEL)
     ut.aide
     PRIVATE Aide::AideCore Aide::AideGui Aide::AideLogger Aide::AideUtils
   )
-  target_include_directories(
-    ut.aide
-    PRIVATE
-      ${CMAKE_SOURCE_DIR}/aide/src/include
-      ${CMAKE_SOURCE_DIR}/aide/src/include/aide
-  )
 endif()
 
 if(APPLE)
@@ -303,15 +297,6 @@ target_link_libraries(
     Aide::AideUtils
     Aide::AideWidgets
 )
-
-if(NOT PROJECT_IS_TOP_LEVEL)
-  target_include_directories(
-    ut.aide.application
-    PRIVATE
-      ${CMAKE_SOURCE_DIR}/aide/src/include
-      ${CMAKE_SOURCE_DIR}/aide/src/include/aide
-  )
-endif()
 
 if(APPLE)
   add_custom_command(

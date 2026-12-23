@@ -2,10 +2,11 @@
 #ifndef AIDE_KEY_MAP_TREE_MODEL_HPP
 #define AIDE_KEY_MAP_TREE_MODEL_HPP
 
-#include <actionregistryinterface.hpp>
 #include <optional>
 #include <treeitem.hpp>
 #include <treemodel.hpp>
+
+#include <aide/actionregistryinterface.hpp>
 
 class QMenu;
 

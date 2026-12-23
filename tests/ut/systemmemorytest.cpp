@@ -1,6 +1,6 @@
 #include <catch2/catch_test_macros.hpp>
 
-#include "aide/utils/systemmemory.hpp"
+#include <aide/utils/systemmemory.hpp>
 
 using aide::utils::SystemMemory;
 

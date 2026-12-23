@@ -1,6 +1,6 @@
-#include "aide/toolwindowdescriptor.hpp"
-
 #include <utility>
+
+#include <aide/toolwindowdescriptor.hpp>
 
 using aide::HelpTopicId;
 using aide::HierarchicalId;

@@ -10,7 +10,7 @@
 #include <QSignalSpy>
 #include <QStringList>
 
-#include "aide/gui/widgets/searchlineedit.hpp"
+#include <aide/gui/widgets/searchlineedit.hpp>
 
 using aide::widgets::SearchLineEdit;
 
