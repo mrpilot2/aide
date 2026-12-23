@@ -11,10 +11,13 @@ namespace aide
 
 namespace aide::core
 {
+    class CloseCheckRegistry;
+
     class ApplicationClose : public ApplicationCloseController
     {
     public:
-        ApplicationClose(ApplicationCloseViewWeakPtr v, SettingsInterface& s);
+        ApplicationClose(ApplicationCloseViewWeakPtr v, SettingsInterface& s,
+                         const CloseCheckRegistry& checks);
 
         [[nodiscard]] bool isCloseAllowed() const override;
 
@@ -22,6 +25,8 @@ namespace aide::core
         ApplicationCloseViewWeakPtr view;
 
         SettingsInterface& settings;
+
+        const CloseCheckRegistry& closeChecks;
     };
 } // namespace aide::core
 

@@ -54,6 +54,12 @@ mainWindow->menuBar()->addMenu(myCustomMenu);
 
 ---
 
+## Keeping the window open
+
+To ask the user about unsaved work before the main window closes, register a [Close Check](../fundamentals/application-lifecycle.md#close-checks).
+
+---
+
 ## Window geometry persistence
 
 aIDE automatically saves and restores the main window's size, position, and state (docked widgets, toolbars) to the unversionable settings store. It saves them shortly after the window is moved, resized or maximized, and when it closes, so a crash doesn't lose them. This happens transparently — no code is required. With Tool Windows on, their arrangement is saved and restored alongside; see [Tool Windows](tool-windows.md#saving-the-arrangement).

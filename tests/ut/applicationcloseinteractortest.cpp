@@ -3,21 +3,27 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "applicationclose.hpp"
+#include "closecheckregistry.hpp"
 #include "commonsettingskeys.hpp"
 #include "mockapplicationcloseview.hpp"
 #include "mocksettings.hpp"
+#include "nulllogger.hpp"
 
 using aide::core::ApplicationClose;
+using aide::core::CloseCheckRegistry;
 using aide::core::settings::KEYS;
 using aide::test::MockApplicationCloseView;
 using aide::test::MockSettings;
+using aide::test::NullLogger;
 
 TEST_CASE("Any application close interactor")
 {
     auto appCloseView = std::make_shared<MockApplicationCloseView>();
     auto settings     = MockSettings();
 
-    const ApplicationClose appClose(appCloseView, settings);
+    const CloseCheckRegistry closeChecks(std::make_shared<NullLogger>());
+
+    const ApplicationClose appClose(appCloseView, settings, closeChecks);
 
     SECTION("asks user to confirm close if option is set")
     {

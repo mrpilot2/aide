@@ -101,8 +101,8 @@ void MainWindow::registerActions(
 
     m_actionQuit =
         new QAction(createIconFromTheme("application-exit"), tr("Quit"), this);
-    connect(m_actionQuit, &QAction::triggered, QApplication::instance(),
-            &QApplication::quit);
+    connect(m_actionQuit, &QAction::triggered, this,
+            &MainWindow::quitApplication);
     menuFile->addAction(m_actionQuit);
 
     actionRegistry->registerAction(
@@ -483,6 +483,15 @@ void MainWindow::rebuildBannerHostLayout()
         }
         m_bannerHostLayout->addWidget(m_banners[i]);
     }
+}
+
+void MainWindow::quitApplication()
+{
+    // Closes the main window first, so that the Close Checks and the exit
+    // confirmation also run while it is hidden, and before any other window
+    // closes. QApplication::quit() alone skips hidden windows and closes the
+    // visible ones in no particular order.
+    if (close()) { QApplication::quit(); }
 }
 
 void MainWindow::closeEvent(QCloseEvent* event)

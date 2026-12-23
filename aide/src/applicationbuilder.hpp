@@ -11,6 +11,7 @@
 #include "actionregistry.hpp"
 #include "aidesettingsprovider.hpp"
 #include "applicationclose.hpp"
+#include "core/closecheckregistry.hpp"
 #include "core/showhelpusecase.hpp"
 #include "core/toolwindows/toolwindowappearance.hpp"
 #include "core/toolwindows/toolwindowcommands.hpp"
@@ -56,6 +57,8 @@ namespace aide
 
         [[nodiscard]] aide::ToolWindowManagerInterface& toolWindowManager();
 
+        [[nodiscard]] aide::CloseCheckRegistryInterface& closeCheckRegistry();
+
         bool enableNotificationsToolWindow(
             const BuiltInToolWindowOptions& options);
 
@@ -95,6 +98,8 @@ namespace aide
             m_notificationBalloonHost;
 
         std::shared_ptr<aide::gui::SettingsDialog> m_settingsDialog;
+
+        aide::core::CloseCheckRegistry m_closeCheckRegistry;
 
         aide::core::ApplicationClose m_applicationClose;
 

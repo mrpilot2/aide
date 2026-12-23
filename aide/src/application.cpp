@@ -119,6 +119,11 @@ aide::ToolWindowManagerInterface& Application::toolWindowManager() const
     return m_appBuilder->toolWindowManager();
 }
 
+aide::CloseCheckRegistryInterface& Application::closeCheckRegistry() const
+{
+    return m_appBuilder->closeCheckRegistry();
+}
+
 bool Application::showHelp(const HelpTopicId& id)
 {
     return m_appBuilder->showHelpUseCase().showHelp(id);

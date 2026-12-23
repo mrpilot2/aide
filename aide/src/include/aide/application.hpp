@@ -19,6 +19,7 @@ namespace aide
     class AideSettingsProvider;
     class AppearanceManager;
     class ApplicationConfig;
+    class CloseCheckRegistryInterface;
     class NotificationManagerInterface;
     class ToolWindowManagerInterface;
 
@@ -85,6 +86,13 @@ namespace aide
          * ApplicationConfig::Feature::ToolWindows is on.
          */
         [[nodiscard]] ToolWindowManagerInterface& toolWindowManager() const;
+
+        /**
+         * @brief Registers and unregisters Close Checks, which run when the
+         * user closes the main window or quits the application, and can keep
+         * it open.
+         */
+        [[nodiscard]] CloseCheckRegistryInterface& closeCheckRegistry() const;
 
         /**
          * @brief Registers aIDE's built-in Notifications Tool Window, which
