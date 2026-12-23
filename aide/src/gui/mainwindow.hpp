@@ -142,6 +142,8 @@ namespace aide::gui
 
         void toggleFullScreen();
 
+        void quitApplication();
+
         [[nodiscard]] static QIcon createIconFromTheme(
             const std::string& iconName);
 

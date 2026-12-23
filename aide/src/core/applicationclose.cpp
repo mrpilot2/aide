@@ -2,6 +2,7 @@
 
 #include <utility>
 
+#include "closecheckregistry.hpp"
 #include "commonsettingskeys.hpp"
 #include "settingsinterface.hpp"
 
@@ -10,13 +11,17 @@ using aide::core::ApplicationCloseViewWeakPtr;
 using aide::core::settings::KEYS;
 
 ApplicationClose::ApplicationClose(ApplicationCloseViewWeakPtr v,
-                                   SettingsInterface& s)
+                                   SettingsInterface& s,
+                                   const CloseCheckRegistry& checks)
     : view{std::move(v)}
     , settings{s}
+    , closeChecks{checks}
 {}
 
 bool ApplicationClose::isCloseAllowed() const
 {
+    if (!closeChecks.runCloseChecks()) { return false; }
+
     const auto ptr = view.lock();
 
     const auto askForExitConfirmation =

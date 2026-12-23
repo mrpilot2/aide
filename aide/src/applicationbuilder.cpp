@@ -36,8 +36,10 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
           *m_notificationManager,
           *(AideSettingsProvider::versionableSettings()), m_mainWindow.get()))
     , m_settingsDialog(std::make_shared<SettingsDialog>(m_mainWindow.get()))
+    , m_closeCheckRegistry(m_logger)
     , m_applicationClose(m_mainWindow,
-                         *(AideSettingsProvider::versionableSettings()))
+                         *(AideSettingsProvider::versionableSettings()),
+                         m_closeCheckRegistry)
     , m_toolWindowManager(
           m_actionRegistry, m_logger, m_mainWindow->toolWindowView(),
           *(AideSettingsProvider::unversionableSettings()), m_showHelpUseCase)
@@ -121,6 +123,11 @@ const aide::core::ShowHelpUseCase& ApplicationBuilder::showHelpUseCase() const
 aide::ToolWindowManagerInterface& ApplicationBuilder::toolWindowManager()
 {
     return m_toolWindowManager;
+}
+
+aide::CloseCheckRegistryInterface& ApplicationBuilder::closeCheckRegistry()
+{
+    return m_closeCheckRegistry;
 }
 
 bool ApplicationBuilder::enableNotificationsToolWindow(

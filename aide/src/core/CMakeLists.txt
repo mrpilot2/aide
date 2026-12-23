@@ -25,6 +25,7 @@ target_sources(
     # :/aide/icons regardless of whether the GUI layer is linked.
     ../gui/res/icons/icon_themes.qrc
     applicationclose.cpp
+    closecheckregistry.cpp
     deferredsave.cpp
     desktopentrynameresolver.cpp
     diagnostictextbuilder.cpp
@@ -101,6 +102,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearanceregistrations.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/applicationconfig.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/builtintoolwindows.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/closecheckregistryinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/colorscheme.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/githubrepository.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/helptopicid.hpp

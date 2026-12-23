@@ -1,0 +1,73 @@
+#include "closecheckregistry.hpp"
+
+#include <algorithm>
+#include <exception>
+#include <utility>
+
+using aide::CloseCheckAnswer;
+using aide::CloseCheckHandle;
+using aide::core::CloseCheckRegistry;
+
+CloseCheckRegistry::CloseCheckRegistry(LoggerPtr logger)
+    : m_logger{std::move(logger)}
+{}
+
+CloseCheckHandle CloseCheckRegistry::registerCloseCheck(CloseCheck check)
+{
+    if (!check) {
+        m_logger->warn("An empty Close Check was not registered");
+        return {};
+    }
+
+    const CloseCheckHandle handle{m_nextHandle++};
+    m_entries.push_back({.handle = handle, .check = std::move(check)});
+    return handle;
+}
+
+bool CloseCheckRegistry::unregisterCloseCheck(CloseCheckHandle handle)
+{
+    if (std::erase_if(m_entries, [&handle](const Entry& entry) {
+            return entry.handle == handle;
+        }) == 0) {
+        m_logger->warn("There is no Close Check with handle {} to unregister",
+                       handle.value);
+        return false;
+    }
+    return true;
+}
+
+bool CloseCheckRegistry::runCloseChecks() const
+{
+    // A copy, because a check may register and unregister Close Checks, also
+    // itself, while it runs.
+    const auto entries = m_entries;
+
+    return std::ranges::all_of(entries, [this](const Entry& entry) {
+        return !isRegistered(entry.handle) ||
+               ask(entry) == CloseCheckAnswer::GoOn;
+    });
+}
+
+bool CloseCheckRegistry::isRegistered(CloseCheckHandle handle) const
+{
+    return std::ranges::find(m_entries, handle, &Entry::handle) !=
+           m_entries.cend();
+}
+
+CloseCheckAnswer CloseCheckRegistry::ask(const Entry& entry) const
+{
+    try {
+        return entry.check();
+    }
+    catch (const std::exception& e) {
+        m_logger->error(
+            "Close Check {} threw an exception and counts as \"go on\": {}",
+            entry.handle.value, e.what());
+    }
+    catch (...) {
+        m_logger->error(
+            "Close Check {} threw an unknown exception and counts as \"go on\"",
+            entry.handle.value);
+    }
+    return CloseCheckAnswer::GoOn;
+}

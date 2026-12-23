@@ -136,6 +136,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       builtinhelptopicstest.cpp
       builtintoolwindowoptionstest.cpp
       changedetectortest.cpp
+      closechecktest.cpp
       contexthelptopictest.cpp
       deferredsavetest.cpp
       desktopentrynameresolvertest.cpp
@@ -264,6 +265,7 @@ target_sources(
   ut.aide.application
   PRIVATE
     applicationtest.cpp
+    closecheckapplicationtest.cpp
     logtoolwindowapplicationtest.cpp
     notificationstoolwindowapplicationtest.cpp
     toolwindowbarremovalapplicationtest.cpp
