@@ -3,6 +3,7 @@
 
 #include <map>
 #include <optional>
+#include <variant>
 #include <vector>
 
 #include <QKeySequence>
@@ -85,17 +86,26 @@ namespace aide
         // One thing added to an existing menu.
         struct MenuEntry
         {
+            struct RegisteredAction
+            {
+            };
+            struct Separator
+            {
+            };
+            struct Submenu
+            {
+                HierarchicalId id;
+            };
+
             HierarchicalId menuId;
             QPointer<QAction> action;
-            // Set if the entry is a submenu.
-            std::optional<HierarchicalId> submenuId;
-            bool ownsSeparator{false};
+            std::variant<RegisteredAction, Separator, Submenu> kind;
         };
 
         [[nodiscard]] QMenu* findMenu(const HierarchicalId& menuId) const;
 
         // The action to insert before; nullptr for the end of the menu.
-        [[nodiscard]] QAction* findPosition(
+        [[nodiscard]] QAction* findActionToInsertBefore(
             const QMenu& menu, const HierarchicalId& menuId,
             const std::optional<HierarchicalId>& before) const;
 
