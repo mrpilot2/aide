@@ -1,11 +1,11 @@
-#include "aidegroupbox.hpp"
-
 #include <QFont>
 #include <QFontMetrics>
 #include <QPainter>
 #include <QPalette>
 #include <QPen>
 #include <QStyle>
+
+#include <aide/gui/widgets/aidegroupbox.hpp>
 
 using aide::widgets::AideGroupBox;
 

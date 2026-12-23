@@ -6,7 +6,7 @@
 #include <QSortFilterProxyModel>
 #include <QStringListModel>
 
-#include "aide/gui/widgets/aidetreeview.hpp"
+#include <aide/gui/widgets/aidetreeview.hpp>
 
 using aide::widgets::AideTreeView;
 

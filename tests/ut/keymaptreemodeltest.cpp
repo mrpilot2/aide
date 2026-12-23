@@ -4,9 +4,10 @@
 
 #include <QMenu>
 
+#include <aide/hierarchicalid.hpp>
+
 #include "actionregistry.hpp"
 #include "designtokens.hpp"
-#include "hierarchicalid.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"
 #include "settings/keymap/keymaptreemodel.hpp"

@@ -1,15 +1,16 @@
 #ifndef AIDE_APPLICATION_BUILDER_HPP
 #define AIDE_APPLICATION_BUILDER_HPP
 
+#include <aide/aidesettingsprovider.hpp>
 #include <aide/appearancemanager.hpp>
 #include <aide/applicationconfig.hpp>
 #include <aide/builtintoolwindows.hpp>
+#include <aide/loggerinterface.hpp>
 #include <aide/notificationmanager.hpp>
+#include <aide/settings/settingspageregistry.hpp>
 #include <settings/keymap/keymappage.hpp>
-#include <settings/settingspageregistry.hpp>
 
 #include "actionregistry.hpp"
-#include "aidesettingsprovider.hpp"
 #include "applicationclose.hpp"
 #include "core/closecheckregistry.hpp"
 #include "core/showhelpusecase.hpp"
@@ -23,7 +24,6 @@
 #include "gui/settings/keymap/keymappagewidget.hpp"
 #include "gui/settings/settingsdialog.hpp"
 #include "gui/toolwindowlayoutnamedialog.hpp"
-#include "loggerinterface.hpp"
 #include "mainwindowgeometryandstate.hpp"
 #include "settings/keymap/keymappagewidgetcontroller.hpp"
 #include "settings/showsettingsdialog.hpp"

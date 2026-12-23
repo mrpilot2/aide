@@ -2,9 +2,9 @@
 #ifndef AIDE_KEYMAP_PAGE_HPP
 #define AIDE_KEYMAP_PAGE_HPP
 
-#include <settings/settingspage.hpp>
+#include <aide/actionregistryinterface.hpp>
+#include <aide/settings/settingspage.hpp>
 
-#include "actionregistryinterface.hpp"
 #include "keymapcontroller.hpp"
 #include "keymappagewidgetinterface.hpp"
 

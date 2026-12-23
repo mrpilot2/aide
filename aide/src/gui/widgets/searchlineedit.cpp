@@ -1,6 +1,4 @@
 
-#include "searchlineedit.hpp"
-
 #include <QAction>
 #include <QCompleter>
 #include <QFontMetrics>
@@ -9,6 +7,8 @@
 #include <QPainter>
 #include <QPainterPath>
 #include <QStringListModel>
+
+#include <aide/gui/widgets/searchlineedit.hpp>
 
 using aide::widgets::SearchLineEdit;
 

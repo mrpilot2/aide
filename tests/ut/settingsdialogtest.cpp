@@ -12,14 +12,14 @@
 #include <QWidget>
 
 #include <aide/helptopicid.hpp>
+#include <aide/hierarchicalid.hpp>
+#include <aide/settings/settingspageregistry.hpp>
 #include <aide/widgethelptopic.hpp>
 
-#include "hierarchicalid.hpp"
 #include "mocksettingspage.hpp"
 #include "settings/settingsdialog.hpp"
 #include "settings/settingsdialogcontroller.hpp"
 #include "settings/settingspagegrouptreemodel.hpp"
-#include "settings/settingspageregistry.hpp"
 #include "spychangepagecontroller.hpp"
 
 using aide::HelpTopicId;

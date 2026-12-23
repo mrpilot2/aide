@@ -2,6 +2,7 @@
 
 #include <utility>
 
+#include <aide/logger/loggerfactory.hpp>
 #include <settings/keymap/keymappage.hpp>
 
 #include "core/urllauncherresolver.hpp"
@@ -9,7 +10,6 @@
 #include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"
 #include "gui/settings/notifications/notificationssettingspage.hpp"
-#include "logger/loggerfactory.hpp"
 
 using aide::ApplicationBuilder;
 using aide::LoggerPtr;

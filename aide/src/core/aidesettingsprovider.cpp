@@ -1,9 +1,9 @@
 
-#include "aidesettingsprovider.hpp"
-
 #include <utility>
 
-#include "aide/settingsinterface.hpp"
+#include <aide/aidesettingsprovider.hpp>
+#include <aide/settingsinterface.hpp>
+
 #include "qtsettings.hpp"
 
 using aide::AideSettingsProvider;

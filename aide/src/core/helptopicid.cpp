@@ -1,8 +1,7 @@
-#include "helptopicid.hpp"
-
 #include <QStringList>
 
-#include "logger/log_helper_macros.hpp"
+#include <aide/helptopicid.hpp>
+#include <aide/logger/log_helper_macros.hpp>
 
 using aide::HelpTopicId;
 

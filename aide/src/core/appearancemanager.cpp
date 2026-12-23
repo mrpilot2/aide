@@ -1,5 +1,3 @@
-#include "aide/appearancemanager.hpp"
-
 #include <algorithm>
 #include <array>
 
@@ -9,9 +7,11 @@
 #include <QIcon>
 #include <QStyleHints>
 
-#include "aide/hierarchicalid.hpp"
-#include "aide/notificationtype.hpp"
-#include "aide/settingsinterface.hpp"
+#include <aide/appearancemanager.hpp>
+#include <aide/hierarchicalid.hpp>
+#include <aide/notificationtype.hpp>
+#include <aide/settingsinterface.hpp>
+
 #include "designtokens.hpp"
 #include "platformiconbaseline.hpp"
 #include "stylesheet.hpp"

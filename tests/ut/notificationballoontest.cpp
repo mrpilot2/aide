@@ -11,10 +11,10 @@
 #include <QWidget>
 
 #include <aide/appearancemanager.hpp>
+#include <aide/gui/widgets/notificationballoon.hpp>
 #include <aide/notificationaction.hpp>
 #include <aide/notificationtype.hpp>
 
-#include "aide/gui/widgets/notificationballoon.hpp"
 #include "mocksettings.hpp"
 
 using aide::AppearanceManager;

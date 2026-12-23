@@ -27,11 +27,6 @@ target_sources(
       FILES ${CMAKE_CURRENT_SOURCE_DIR}/include/aide/application.hpp
 )
 
-target_include_directories(
-  AideQt${QT_VERSION_MAJOR}Application
-  PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include/aide/>
-)
-
 target_link_libraries(
   AideQt${QT_VERSION_MAJOR}Application
   PUBLIC spdlog::spdlog Qt::Core Qt::Widgets

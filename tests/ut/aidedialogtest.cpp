@@ -5,10 +5,9 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include <aide/gui/widgets/aidedialog.hpp>
+#include <aide/gui/widgets/banner.hpp>
 #include <aide/notificationtype.hpp>
-
-#include "aide/gui/widgets/aidedialog.hpp"
-#include "aide/gui/widgets/banner.hpp"
 
 using aide::NotificationType;
 using aide::widgets::AideDialog;

@@ -1,11 +1,10 @@
-#include "widgets/searchfilterwidget.hpp"
-
 #include <iostream>
 
 #include <QObject>
 #include <QTimer>
 
 #include <aide/aidesettingsprovider.hpp>
+#include <aide/gui/widgets/searchfilterwidget.hpp>
 #include <aide/settingsinterface.hpp>
 
 #include "multicolumnsortfilterproxymodel.hpp"

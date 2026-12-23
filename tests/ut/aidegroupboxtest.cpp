@@ -11,7 +11,7 @@
 #include <QVBoxLayout>
 #include <QWidget>
 
-#include "aide/gui/widgets/aidegroupbox.hpp"
+#include <aide/gui/widgets/aidegroupbox.hpp>
 
 using aide::widgets::AideGroupBox;
 

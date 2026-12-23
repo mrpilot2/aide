@@ -6,7 +6,7 @@
 #include <QSortFilterProxyModel>
 #include <QStandardItemModel>
 
-#include "aide/gui/widgets/aidetableview.hpp"
+#include <aide/gui/widgets/aidetableview.hpp>
 
 using aide::widgets::AideTableView;
 

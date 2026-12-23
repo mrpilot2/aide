@@ -1,9 +1,8 @@
-#include "aide/settings/settingspageregistry.hpp"
-
 #include <algorithm>
 #include <stdexcept>
 
 #include <aide/hierarchicalid.hpp>
+#include <aide/settings/settingspageregistry.hpp>
 
 using aide::HierarchicalId;
 using aide::core::SettingsPageList;

@@ -1,5 +1,3 @@
-#include "gotittooltip.hpp"
-
 #include <algorithm>
 
 #include <QCoreApplication>
@@ -16,8 +14,9 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
-#include "aide/hierarchicalid.hpp"
-#include "aide/settingsinterface.hpp"
+#include <aide/gui/widgets/gotittooltip.hpp>
+#include <aide/hierarchicalid.hpp>
+#include <aide/settingsinterface.hpp>
 
 using aide::HierarchicalId;
 using aide::SettingsInterface;

@@ -1,12 +1,11 @@
 
-#include "application.hpp"
-
 #include <QTimer>
 
+#include <aide/aidesettingsprovider.hpp>
+#include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
 #include <aide/mainwindowinterface.hpp>
 
-#include "aidesettingsprovider.hpp"
 #include "applicationbuilder.hpp"
 #include "gui/mainwindow.hpp"
 #include "logger.hpp"

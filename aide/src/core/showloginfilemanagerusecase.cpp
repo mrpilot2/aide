@@ -6,7 +6,7 @@
 #include <QFileInfo>
 #include <QString>
 
-#include "logger/loggerfactory.hpp"
+#include <aide/logger/loggerfactory.hpp>
 
 using aide::core::ShowLogInFileManagerUseCase;
 

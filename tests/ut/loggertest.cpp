@@ -7,9 +7,9 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
 
+#include <aide/application.hpp>
 #include <system_error>
 
-#include "application.hpp"
 #include "logger.hpp"
 #include "outputcaptureguards.hpp"
 

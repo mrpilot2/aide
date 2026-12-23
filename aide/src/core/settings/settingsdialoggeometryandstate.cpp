@@ -2,8 +2,9 @@
 
 #include <utility>
 
+#include <aide/settingsinterface.hpp>
+
 #include "commonsettingskeys.hpp"
-#include "settingsinterface.hpp"
 
 using aide::core::SettingsDialogGeometryAndState;
 using aide::core::SettingsDialogWeakPtr;

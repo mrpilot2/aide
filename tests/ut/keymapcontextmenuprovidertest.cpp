@@ -1,11 +1,11 @@
 #include <actionregistry.hpp>
 #include <array>
-#include <hierarchicalid.hpp>
 
 #include <catch2/catch_test_macros.hpp>
 
 #include <QModelIndex>
 
+#include <aide/hierarchicalid.hpp>
 #include <settings/keymap/keymapcontextmenuprovider.hpp>
 #include <settings/keymap/keymaptreemodel.hpp>
 

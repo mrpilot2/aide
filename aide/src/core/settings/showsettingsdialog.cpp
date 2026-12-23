@@ -9,9 +9,9 @@
 #include <QWidget>
 
 #include <aide/aideconstants.hpp>
+#include <aide/settings/settingspage.hpp>
 
 #include "settings/searchpattern.hpp"
-#include "settings/settingspage.hpp"
 
 using aide::HelpTopicId;
 using aide::core::SettingsPageGroupTreeModel;

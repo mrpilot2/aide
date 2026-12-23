@@ -1,6 +1,4 @@
 
-#include "widgets/aidetreeview.hpp"
-
 #include <utility>
 
 #include <QApplication>
@@ -8,6 +6,8 @@
 #include <QPainter>
 #include <QPalette>
 #include <QSortFilterProxyModel>
+
+#include <aide/gui/widgets/aidetreeview.hpp>
 
 using aide::widgets::AideTreeView;
 

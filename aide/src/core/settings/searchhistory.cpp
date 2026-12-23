@@ -1,7 +1,8 @@
 #include "searchhistory.hpp"
 
+#include <aide/settingsinterface.hpp>
+
 #include "commonsettingskeys.hpp"
-#include "settingsinterface.hpp"
 
 using aide::core::SearchHistory;
 using aide::core::settings::KEYS;

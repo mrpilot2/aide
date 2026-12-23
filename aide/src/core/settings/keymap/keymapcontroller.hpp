@@ -2,11 +2,12 @@
 #ifndef AIDE_KEYMAP_CONTROLLER_HPP
 #define AIDE_KEYMAP_CONTROLLER_HPP
 
-#include <actionregistryinterface.hpp>
 #include <memory>
 
 #include <QModelIndex>
 #include <QObject>
+
+#include <aide/actionregistryinterface.hpp>
 
 #include "keymaptreemodel.hpp"
 #include "pendingkeymapstate.hpp"

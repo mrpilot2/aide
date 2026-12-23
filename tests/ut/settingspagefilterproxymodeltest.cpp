@@ -2,11 +2,12 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include "hierarchicalid.hpp"
+#include <aide/hierarchicalid.hpp>
+#include <aide/settings/settingspageregistry.hpp>
+
 #include "mocksettingspage.hpp"
 #include "settings/settingspagefilterproxymodel.hpp"
 #include "settings/settingspagegrouptreemodel.hpp"
-#include "settings/settingspageregistry.hpp"
 
 using aide::HierarchicalId;
 using aide::core::SettingsPageFilterProxyModel;

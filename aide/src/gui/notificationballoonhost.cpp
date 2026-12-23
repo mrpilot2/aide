@@ -8,10 +8,11 @@
 #include <QScreen>
 #include <QWidget>
 
-#include "aide/gui/widgets/notificationballoon.hpp"
-#include "aide/notificationdisplaytype.hpp"
-#include "aide/notificationmanagerinterface.hpp"
-#include "aide/settingsinterface.hpp"
+#include <aide/gui/widgets/notificationballoon.hpp>
+#include <aide/notificationdisplaytype.hpp>
+#include <aide/notificationmanagerinterface.hpp>
+#include <aide/settingsinterface.hpp>
+
 #include "settings/notifications/notificationsettingskeys.hpp"
 
 using aide::Notification;

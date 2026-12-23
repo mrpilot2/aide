@@ -8,9 +8,9 @@
 #include <QSpinBox>
 #include <QVBoxLayout>
 
-#include "aide/appearancemanager.hpp"
-#include "aide/gui/widgets/aidegroupbox.hpp"
-#include "aide/hierarchicalid.hpp"
+#include <aide/appearancemanager.hpp>
+#include <aide/gui/widgets/aidegroupbox.hpp>
+#include <aide/hierarchicalid.hpp>
 
 namespace
 {

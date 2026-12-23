@@ -10,12 +10,12 @@
 #include <aide/actionregistryinterface.hpp>
 #include <aide/aidegui_export.h>
 #include <aide/applicationconfig.hpp>
+#include <aide/loggerinterface.hpp>
 #include <aide/mainwindowinterface.hpp>
 #include <aide/notificationtype.hpp>
 
 #include "applicationclose.hpp"
 #include "deferredsave.hpp"
-#include "loggerinterface.hpp"
 #include "mainwindowcontroller.hpp"
 
 namespace Ui

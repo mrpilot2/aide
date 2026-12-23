@@ -2,8 +2,9 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <aide/hierarchicalid.hpp>
+
 #include "actionregistry.hpp"
-#include "hierarchicalid.hpp"
 #include "mockkeymappagewidget.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"

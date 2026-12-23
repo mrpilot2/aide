@@ -1,10 +1,9 @@
-#include "aide/builtintoolwindows.hpp"
-
 #include <utility>
 
 #include <QString>
 
-#include "aide/logger/log_helper_macros.hpp"
+#include <aide/builtintoolwindows.hpp>
+#include <aide/logger/log_helper_macros.hpp>
 
 using aide::BuiltInToolWindowOptions;
 using aide::HelpTopicId;

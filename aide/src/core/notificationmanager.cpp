@@ -1,8 +1,8 @@
-#include "aide/notificationmanager.hpp"
-
 #include <utility>
 
-#include "aide/settingsinterface.hpp"
+#include <aide/notificationmanager.hpp>
+#include <aide/settingsinterface.hpp>
+
 #include "settings/notifications/notificationsettingskeys.hpp"
 
 using aide::HierarchicalId;

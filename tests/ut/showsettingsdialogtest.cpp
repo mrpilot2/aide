@@ -7,15 +7,16 @@
 #include <QLabel>
 #include <QStandardItemModel>
 
+#include <aide/hierarchicalid.hpp>
+#include <aide/settings/settingspageregistry.hpp>
+
 #include "commonsettingskeys.hpp"
-#include "hierarchicalid.hpp"
 #include "mocksettings.hpp"
 #include "mocksettingsdialog.hpp"
 #include "mocksettingspage.hpp"
 #include "nulllogger.hpp"
 #include "settings/searchhistory.hpp"
 #include "settings/settingspagegrouptreemodel.hpp"
-#include "settings/settingspageregistry.hpp"
 #include "settings/showsettingsdialog.hpp"
 #include "settings/showsettingsdialogcontroller.hpp"
 

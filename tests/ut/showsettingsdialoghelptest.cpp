@@ -12,9 +12,10 @@
 #include <aide/aideconstants.hpp>
 #include <aide/applicationconfig.hpp>
 #include <aide/helptopicid.hpp>
+#include <aide/hierarchicalid.hpp>
+#include <aide/settings/settingspageregistry.hpp>
 
 #include "actionregistry.hpp"
-#include "hierarchicalid.hpp"
 #include "mockkeymappagewidget.hpp"
 #include "mocksettings.hpp"
 #include "mocksettingsdialog.hpp"
@@ -23,7 +24,6 @@
 #include "nulllogger.hpp"
 #include "settings/keymap/keymappage.hpp"
 #include "settings/settingspagegrouptreemodel.hpp"
-#include "settings/settingspageregistry.hpp"
 #include "settings/showsettingsdialog.hpp"
 #include "showhelpusecase.hpp"
 

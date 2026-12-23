@@ -1,8 +1,7 @@
-#include "aidedialog.hpp"
-
 #include <QVBoxLayout>
 
-#include "banner.hpp"
+#include <aide/gui/widgets/aidedialog.hpp>
+#include <aide/gui/widgets/banner.hpp>
 
 namespace aide::widgets
 {
