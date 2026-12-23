@@ -161,6 +161,8 @@ std::optional<QString> PluginManager::tryStart(Entry& entry)
     });
 }
 
+// Changes an element of m_entries, so it isn't const.
+// cppcheck-suppress functionConst
 void PluginManager::stop(Entry& entry)
 {
     // First, so that a stop() that runs an event loop isn't stopped again.

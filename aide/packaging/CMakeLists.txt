@@ -75,6 +75,16 @@ configure_package_config_file(
   NO_CHECK_REQUIRED_COMPONENTS_MACRO
 )
 
+# The config file includes the helpers from its own folder, so find_package() on
+# the build tree needs them there too.
+foreach(plugin_file IN ITEMS AidePluginHelpers.cmake pluginfactory.cpp.in)
+  configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/${plugin_file}
+    ${CMAKE_BINARY_DIR}/${plugin_file}
+    COPYONLY
+  )
+endforeach()
+
 install(
   FILES
     ${CMAKE_BINARY_DIR}/AideQt${QT_VERSION_MAJOR}Config.cmake
