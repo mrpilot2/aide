@@ -21,8 +21,10 @@ Preset naming: `{role}-{platform}-{linkage}-{build-type}`
 
 ```bash
 # Verify every change with this: clang-tidy on changed files first, then the
-# dev preset build + tests; prints only errors and the test summary
-tools/verify.sh [base-ref]
+# ci-strict preset build + tests; prints only errors and the test summary.
+# --full builds the slow dev preset instead (clang-tidy + cppcheck on every
+# affected file); CI covers that, so use it only to reproduce a CI finding
+tools/verify.sh [--full] [base-ref]
 
 # The dev preset step by step:
 cmake --preset dev-unix-static-debug
@@ -60,14 +62,14 @@ pre-commit run clang-format         # C++ formatting only
 pre-commit run gersemi              # CMake formatting only
 ```
 
-clang-tidy/cppcheck run at build time in `dev`/`ci-static` presets; `tools/verify.sh` runs them, changed files first.
+clang-tidy/cppcheck run at build time in `dev`/`ci-static` presets; `tools/verify.sh` runs clang-tidy on the changed files only, `--full` runs both.
 
 ## Architecture
 
 ```
 Application  ←  client entry point (derives from QApplication, takes an ApplicationConfig)
     └── ApplicationBuilder  (internal: creates, wires and owns logger, settings, main window, …)
-         ├── core/   (business logic, no Qt GUI dependency)
+         ├── core/   (business logic; use cases reach the GUI through view interfaces)
          │    ├── UseCase classes  (ShowKeymap, ShowSettingsDialog, …)
          │    ├── ActionRegistry   (maps HierarchicalId → QAction)
          │    ├── Settings         (QSettings wrapper behind SettingsInterface)
@@ -79,7 +81,7 @@ Application  ←  client entry point (derives from QApplication, takes an Applic
          └── logger/ (spdlog-based, implements LoggerInterface)
 ```
 
-Key interfaces (`aide/include/aide/`): `LoggerInterface`, `SettingsInterface`, `ActionRegistryInterface`, `MenuContainerInterface`, `TranslatorInterface` — decouple core/gui from concrete Qt/spdlog dependencies for testability.
+Key interfaces (`aide/src/include/aide/`): `LoggerInterface`, `SettingsInterface`, `ActionRegistryInterface`, `MenuContainerInterface`, `TranslatorInterface` — decouple core/gui from concrete Qt/spdlog dependencies for testability.
 
 `demo/` is a runnable example app — reference for `Application` / `ApplicationConfig` usage (`demo/src/demosetup.cpp`).
 
