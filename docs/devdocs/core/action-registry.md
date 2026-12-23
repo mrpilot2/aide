@@ -88,11 +88,11 @@ for (const auto& [id, entry] : actionRegistry->actions()) {
 aide::MenuContainerInterface* toolsMenu =
     actionRegistry->createMenu(aide::HierarchicalId("Main Menu")("Tools"));
 
-toolsMenu->menu()->setTitle(QObject::tr("&Tools"));toolsMenu->menu()->addAction(myToolsAction);
+toolsMenu->menu()->setTitle(QObject::tr("&Tools"));
 app.mainWindow()->menuBar()->addMenu(toolsMenu->menu());
 ```
 
-An optional `QWidget* parent` overload lets you set the menu's parent widget. If the ID already has a menu, `createMenu()` returns that one.
+Fill the menu as described below. An optional `QWidget* parent` overload lets you set the menu's parent widget. If the ID already has a menu, `createMenu()` returns that one.
 
 ### Extending an existing menu
 
@@ -133,11 +133,8 @@ auto fileMenuOpt = actionRegistry->getMenuContainer(
 
 if (fileMenuOpt.has_value()) {
     QMenu* fileMenu = fileMenuOpt.value()->menu();
-    fileMenu->insertAction(
-        actionRegistry->action(CONSTANTS().FILE_SETTINGS).value(),
-        myNewAction);
-    fileMenu->insertSeparator(
-        actionRegistry->action(CONSTANTS().FILE_SETTINGS).value());
+    QObject::connect(fileMenu, &QMenu::aboutToShow, fileMenu,
+                     [] { /* update your actions */ });
 }
 ```
 
