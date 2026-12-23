@@ -62,6 +62,7 @@ auto& settingsPages = app.settingsPageRegistry(); // core::SettingsPageRegistry&
 auto& notifManager  = app.notificationManager();  // NotificationManagerInterface&
 auto& appearance    = app.appearanceManager();    // AppearanceManager&
 auto& toolWindows   = app.toolWindowManager();    // ToolWindowManagerInterface&
+auto& closeChecks   = app.closeCheckRegistry();   // CloseCheckRegistryInterface&
 const auto& config  = app.config();               // const ApplicationConfig&
 ```
 
@@ -97,6 +98,37 @@ return aide::Application::exec();
 ```
 
 This is the standard `QApplication::exec()` — it blocks until the application quits.
+
+---
+
+## Close Checks
+
+A Close Check is a question aIDE asks before the application closes, for example because of unsaved work. It answers `GoOn` or `StayOpen` and may show its own modal dialog first:
+
+```cpp
+#include <aide/closecheckregistryinterface.hpp>
+
+const auto handle = app.closeCheckRegistry().registerCloseCheck([&] {
+    if (!document.isModified()) { return aide::CloseCheckAnswer::GoOn; }
+
+    const auto reply = QMessageBox::question(
+        mainWindow.get(), QObject::tr("Unsaved changes"),
+        QObject::tr("Save your changes before closing?"),
+        QMessageBox::Save | QMessageBox::Ignore | QMessageBox::Cancel);
+
+    if (reply == QMessageBox::Ignore) { return aide::CloseCheckAnswer::GoOn; }
+    return reply == QMessageBox::Save && document.save()
+               ? aide::CloseCheckAnswer::GoOn
+               : aide::CloseCheckAnswer::StayOpen;
+});
+```
+
+- **When they run:** when the user closes the main window and when they choose **File → Quit** (`CONSTANTS().FILE_QUIT`), also while the main window is hidden. To quit from your own code with the same checks, trigger that action; `QApplication::quit()` skips them while the main window is hidden, and `QApplication::exit()` always does.
+- **Order:** in the order they were registered, before aIDE's own exit confirmation. The first `StayOpen` keeps the application open; later Close Checks and the exit confirmation don't run.
+- **Don't discard data:** a Close Check may save, but must not throw data away, because a later one or the exit confirmation can still keep the application open.
+- **Exceptions:** a Close Check that throws is logged as an error and counts as `GoOn`, so a broken one can't keep the user from closing the application.
+
+Call `unregisterCloseCheck(handle)` before anything the Close Check uses is destroyed. It returns `false` and logs a warning if the handle is not registered.
 
 ---
 
