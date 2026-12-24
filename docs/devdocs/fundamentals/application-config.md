@@ -107,7 +107,9 @@ target_link_libraries(myapplication PRIVATE MyApplication::PluginSdk)
 
 Link the target to your application too, so that both sides use the same headers. The generated header `<MyApplicationPluginSdk/pluginsdkinfo.hpp>` defines `pluginSdkInfo()` in the C++ namespace `myapplication`, which is `NAMESPACE` in lower case. Pass its result to `setPluginSdk()`: without it no Plugin runs, and an error is logged.
 
-Installing your project installs the package. Its version is your `PROJECT_VERSION`, and only that exact version is compatible. It requires exactly the aIDE you built with and brings `aide_add_plugin()`, so it is all a Plugin author has to find.
+Installing your project installs the package. Its version is your `PROJECT_VERSION`, and only that exact version is compatible. It requires exactly the aIDE you built with and brings `aide_add_plugin()`, so it is usually all a Plugin author has to find. Only if your `LIBRARIES` publicly link something else than aIDE, `Qt6::Core` and `Qt6::Widgets`, for example `Qt6::Network`, must the author find that before your package.
+
+Use a `PROJECT_VERSION` of at most three parts: CMake ignores a fourth one when it compares the versions of packages.
 
 ### Writing a Plugin
 

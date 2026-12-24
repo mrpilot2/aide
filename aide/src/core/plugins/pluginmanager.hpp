@@ -93,6 +93,9 @@ namespace aide::core
             PluginPtr plugin;
         };
 
+        /// Whether the client declared what Plugins must be built for.
+        [[nodiscard]] bool hasPluginSdk() const;
+
         void findPlugins(const QString& installLocation);
 
         /// Makes the Plugin Incompatible if it was built for or with something
@@ -108,8 +111,9 @@ namespace aide::core
         [[nodiscard]] std::optional<QString> tryStart(Entry& entry);
 
         PluginLoader& m_loader;
-        // Its build values include those of the Plugin SDK.
         RunningApplication m_application;
+        // The application's build values with what its Plugin SDK declares.
+        QJsonObject m_requiredValues;
         LoggerPtr m_logger;
         std::vector<Entry> m_entries;
     };

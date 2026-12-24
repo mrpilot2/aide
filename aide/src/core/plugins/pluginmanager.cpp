@@ -77,10 +77,11 @@ PluginManager::PluginManager(PluginLoader& loader,
                              RunningApplication application, LoggerPtr logger)
     : m_loader{loader}
     , m_application{std::move(application)}
+    , m_requiredValues{withPluginSdk(m_application.buildValues,
+                                     m_application.sdk)}
     , m_logger{std::move(logger)}
 {
-    addPluginSdk(m_application.buildValues, m_application.sdk);
-    if (m_application.sdk.applicationId.isEmpty()) {
+    if (!hasPluginSdk()) {
         m_logger->error(
             "No plugin can run: the application has no Plugin SDK info "
             "(ApplicationConfig::setPluginSdk())");
@@ -96,6 +97,11 @@ PluginManager::PluginManager(PluginLoader& loader,
 PluginManager::~PluginManager()
 {
     stopPlugins();
+}
+
+bool PluginManager::hasPluginSdk() const
+{
+    return !m_application.sdk.applicationId.isEmpty();
 }
 
 void PluginManager::findPlugins(const QString& installLocation)
@@ -127,7 +133,7 @@ void PluginManager::findPlugins(const QString& installLocation)
 void PluginManager::markIfIncompatible(PluginRecord& record,
                                        const QJsonObject& metadata) const
 {
-    if (m_application.sdk.applicationId.isEmpty()) {
+    if (!hasPluginSdk()) {
         record.state = PluginState::Incompatible;
         record.reason =
             QCoreApplication::translate("aide::core::PluginManager",
@@ -147,24 +153,15 @@ void PluginManager::markIfIncompatible(PluginRecord& record,
         return;
     }
 
-    const auto mismatches =
-        compareBuildValues(m_application.buildValues, found);
+    const auto mismatches = compareBuildValues(m_requiredValues, found);
     if (mismatches.empty()) { return; }
 
-    record.state  = PluginState::Incompatible;
-    record.reason = plainReason(mismatches, m_application.displayName);
-    const bool otherApplication =
-        mismatches.front().kind == BuildValueKind::ApplicationId;
+    record.state   = PluginState::Incompatible;
+    record.reason  = plainReason(mismatches, m_application.displayName);
+    record.details = furtherReasons(mismatches, m_application.displayName);
     QStringList logged;
     for (const auto& mismatch : mismatches) {
         logged.append(logText(mismatch));
-        // Another application's Plugin API Version says nothing about this one.
-        if (otherApplication &&
-            mismatch.kind == BuildValueKind::PluginApiVersion) {
-            continue;
-        }
-        const auto text = describe(mismatch, m_application.displayName);
-        if (text != record.reason) { record.details.append(text); }
     }
     m_logger->error(
         "Plugin {} is incompatible: {} (application: {}; plugin: {})",
