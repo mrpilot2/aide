@@ -62,14 +62,23 @@ namespace
 } // namespace
 
 void InMemoryPluginLoader::addPlugin(const QString& installLocation,
-                                     const QString& id, InMemoryPlugin plugin)
+                                     const QString& id, InMemoryPlugin plugin,
+                                     const QJsonObject& builtValues)
 {
     addLibrary(installLocation, id,
                {{"descriptor", QJsonObject{{"id", id},
                                            {"name", "Name of " + id},
                                            {"version", "1.2.3"},
-                                           {"vendor", "Acme"}}}},
+                                           {"vendor", "Acme"}}},
+                {"buildValues", builtValues}},
                std::move(plugin));
+}
+
+QJsonObject InMemoryPluginLoader::buildValues()
+{
+    return {{"aide", "0.4.0"},    {"qt", "6.9.2"},
+            {"spdlog", "1.17.0"}, {"fmt", "12.1.0"},
+            {"abi", "itanium"},   {"standardLibrary", "libstdc++"}};
 }
 
 void InMemoryPluginLoader::addLibrary(const QString& installLocation,

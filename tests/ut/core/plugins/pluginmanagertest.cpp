@@ -31,7 +31,8 @@ namespace
         [[nodiscard]] std::unique_ptr<PluginManager> createManager(
             const QStringList& locations = {"/plugins"})
         {
-            return std::make_unique<PluginManager>(loader, locations, logger);
+            return std::make_unique<PluginManager>(
+                loader, locations, InMemoryPluginLoader::buildValues(), logger);
         }
 
         // The first plugin with the given ID; fails the test if there is none.
@@ -82,6 +83,54 @@ TEST_CASE_METHOD(PluginManagerFixture,
     REQUIRE(manager->plugins().size() == 1);
     REQUIRE(loader.events() ==
             Events{"load com.acme.good", "start com.acme.good"});
+}
+
+TEST_CASE_METHOD(
+    PluginManagerFixture,
+    "A plugin built for something else is Incompatible and not run",
+    "[Plugins]")
+{
+    auto values      = InMemoryPluginLoader::buildValues();
+    values["qt"]     = "6.5.0";
+    values["spdlog"] = "1.0.0";
+    loader.addPlugin("/plugins", "com.acme.a", {}, values);
+    loader.addPlugin("/plugins", "com.acme.b");
+
+    const auto manager = createManager();
+    manager->startPlugins();
+    manager->stopPlugins();
+
+    const auto plugin = record(*manager, "com.acme.a");
+    REQUIRE(plugin.state == PluginState::Incompatible);
+    REQUIRE(plugin.descriptor.name() == "Name of com.acme.a");
+    REQUIRE(plugin.reason ==
+            "Built for Qt 6.5.0, this application uses Qt 6.9.2");
+    REQUIRE(plugin.details ==
+            QStringList{"Built for spdlog 1.0.0, this application uses "
+                        "spdlog 1.17.0"});
+    REQUIRE(logger->hasErrorMentioning("com.acme.a"));
+    REQUIRE(logger->hasErrorMentioning("Qt: expected 6.9.2, found 6.5.0"));
+    REQUIRE(logger->hasErrorMentioning("spdlog: expected 1.17.0, found 1.0.0"));
+    REQUIRE(loader.events() == Events{"load com.acme.b", "start com.acme.b",
+                                      "stop com.acme.b", "destroy com.acme.b"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A plugin without build values is Incompatible and not run",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a", {}, {});
+
+    const auto manager = createManager();
+    manager->startPlugins();
+
+    const auto plugin = record(*manager, "com.acme.a");
+    REQUIRE(plugin.state == PluginState::Incompatible);
+    REQUIRE(plugin.reason ==
+            "Doesn't tell which versions of aIDE and Qt it was built for");
+    REQUIRE(plugin.details.isEmpty());
+    REQUIRE(logger->hasErrorMentioning("com.acme.a"));
+    REQUIRE(loader.events().empty());
 }
 
 TEST_CASE_METHOD(PluginManagerFixture,

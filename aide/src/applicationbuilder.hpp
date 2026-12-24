@@ -13,6 +13,7 @@
 #include "actions/actionregistry.hpp"
 #include "core/help/showhelpusecase.hpp"
 #include "core/mainwindow/closecheckregistry.hpp"
+#include "core/plugins/incompatiblepluginsnotifier.hpp"
 #include "core/plugins/pluginmanager.hpp"
 #include "core/plugins/qtpluginloader.hpp"
 #include "core/toolwindows/toolwindowappearance.hpp"
@@ -142,9 +143,11 @@ namespace aide
         aide::gui::KeyMapPageControllerPtr m_keymapPageController;
 
         // Last, so that plugins still running when the application is
-        // destroyed stop while everything else exists. The manager only with
-        // Feature::Plugins on.
+        // destroyed stop while everything else exists. The notifier and the
+        // manager only with Feature::Plugins on.
         aide::core::QtPluginLoader m_pluginLoader;
+        std::unique_ptr<aide::core::IncompatiblePluginsNotifier>
+            m_incompatiblePluginsNotifier;
         std::unique_ptr<aide::core::PluginManager> m_pluginManager;
     };
 } // namespace aide

@@ -1,9 +1,3 @@
-include(GetGitRevisionDescription)
-
-git_describe(GIT_HASH --tags --always --dirty --match "v*")
-
-message("BuildInformation - Current git hash is " ${GIT_HASH})
-
 unset(APP_COMPILE_FLAGS)
 
 set(libs Aide::AideApplication Aide::AideWidgets Aide::AideCore Aide::AideGui)

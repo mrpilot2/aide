@@ -178,6 +178,28 @@
     </message>
 </context>
 <context>
+    <name>aide::core::BuildValues</name>
+    <message>
+        <source>(none)</source>
+        <translation>(لا يوجد)</translation>
+    </message>
+    <message>
+        <source>Built for %1 %2, this application uses %1 %3</source>
+        <translation>بُنيت من أجل %1 %2، بينما يستخدم هذا التطبيق %1 %3</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::IncompatiblePluginsNotifier</name>
+    <message>
+        <source>Plugins</source>
+        <translation>الإضافات</translation>
+    </message>
+    <message>
+        <source>Incompatible plugins</source>
+        <translation>إضافات غير متوافقة</translation>
+    </message>
+</context>
+<context>
     <name>aide::core::KeyMapTreeModel</name>
     <message>
         <source>Action</source>
@@ -236,6 +258,13 @@
     <message>
         <source>Sticky balloon</source>
         <translation>بالونة ثابتة</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::PluginManager</name>
+    <message>
+        <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
+        <translation>لا توضّح لأي إصدارات من aIDE وQt بُنيت</translation>
     </message>
 </context>
 <context>

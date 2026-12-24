@@ -105,6 +105,7 @@ This is the standard `QApplication::exec()` — it blocks until the application 
 
 With [`Feature::Plugins`](application-config.md#plugins) on, constructing `Application` finds the Plugins and reads their descriptors without running any of their code. Call `app.startPlugins()` before `exec()` to load and start them, in the order of their Plugin IDs.
 
+- A Plugin that was built for another aIDE or Qt is never loaded; the user gets a notification (see [Compatibility](application-config.md#compatibility)).
 - A Plugin that can't be loaded, returns a failure from `start()` or throws is logged as an error with the reason. The other Plugins and the application carry on.
 - Plugins stop in the reverse order when the application quits (`QCoreApplication::aboutToQuit`), or when `Application` is destroyed if the event loop never ran.
 - aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.

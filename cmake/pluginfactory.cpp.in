@@ -6,6 +6,8 @@
 #include <aide/pluginfactoryinterface.hpp>
 
 #include "@plugin_header@"
+// Fails to compile if this plugin is built with something else than aIDE.
+#include "@checks_file@"
 
 // The IID is the one of Q_DECLARE_INTERFACE in pluginfactoryinterface.hpp.
 class @factory_class@ : public QObject, public aide::PluginFactoryInterface

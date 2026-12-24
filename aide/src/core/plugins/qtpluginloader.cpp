@@ -61,6 +61,10 @@ PluginLoadResult QtPluginLoader::load(const QString& libraryPath)
 {
     // Destroying the QPluginLoader doesn't unload the library.
     QPluginLoader loader{libraryPath};
+    // A missing symbol is then an error here, not a crash at its first use.
+    // Setting hints replaces Qt's default, so that one is named too.
+    loader.setLoadHints(QLibrary::ResolveAllSymbolsHint |
+                        QLibrary::PreventUnloadHint);
     const auto* factory =
         qobject_cast<PluginFactoryInterface*>(loader.instance());
     if (factory == nullptr) {

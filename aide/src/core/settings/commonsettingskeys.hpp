@@ -39,8 +39,17 @@ namespace aide::core::settings
                 HierarchicalId("State")("SettingsDialog")("SearchHistory")};
         };
 
+        struct Plugins
+        {
+            // The Plugin IDs of the last notification about incompatible
+            // plugins.
+            const HierarchicalId NOTIFIED_INCOMPATIBLE_PLUGINS{
+                HierarchicalId("State")("Plugins")("NotifiedIncompatible")};
+        };
+
         const Ui UI{};
         const System SYSTEM{};
+        const Plugins PLUGINS{};
     };
 
     const static Keys& KEYS()
