@@ -76,9 +76,10 @@ void InMemoryPluginLoader::addPlugin(const QString& installLocation,
 
 QJsonObject InMemoryPluginLoader::buildValues()
 {
-    return {{"aide", "0.4.0"},    {"qt", "6.9.2"},
-            {"spdlog", "1.17.0"}, {"fmt", "12.1.0"},
-            {"abi", "itanium"},   {"standardLibrary", "libstdc++"}};
+    return {{"aide", "0.4.0"},          {"qt", "6.9.2"},
+            {"spdlog", "1.17.0"},       {"fmt", "12.1.0"},
+            {"abi", "itanium"},         {"standardLibrary", "libstdc++"},
+            {"compiler", "GNU 15.2.0"}, {"aideRevision", "v0.4.0"}};
 }
 
 void InMemoryPluginLoader::addLibrary(const QString& installLocation,

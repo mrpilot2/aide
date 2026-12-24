@@ -12,11 +12,13 @@ namespace aide::core
     /// with.
     struct BuildValueMismatch
     {
-        /// What it is, for the user and the log, e.g. "Qt".
-        QString name;
+        /// What it is, for the log, e.g. "Qt".
+        const char* name{nullptr};
         /// The values of aIDE and of the Plugin; empty if there is none.
         QString expected;
         QString found;
+        /// Whether these are versions; otherwise compiler settings.
+        bool isVersion{false};
     };
 
     /**
@@ -33,8 +35,17 @@ namespace aide::core
     [[nodiscard]] std::vector<BuildValueMismatch> compareBuildValues(
         const QJsonObject& expected, const QJsonObject& found);
 
-    /// The mismatch as a sentence for the user, in the application's language.
+    /// The mismatch with its values, for the user, in the application's
+    /// language.
     [[nodiscard]] QString describe(const BuildValueMismatch& mismatch);
+
+    /// Why a Plugin with these mismatches, at least one, can't run, for a user
+    /// who doesn't know compiler settings.
+    [[nodiscard]] QString plainReason(
+        const std::vector<BuildValueMismatch>& mismatches);
+
+    /// The mismatch with its values, for the log.
+    [[nodiscard]] QString logText(const BuildValueMismatch& mismatch);
 } // namespace aide::core
 
 #endif // AIDE_BUILD_VALUES_HPP

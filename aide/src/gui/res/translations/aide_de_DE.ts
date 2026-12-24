@@ -219,12 +219,32 @@
 <context>
     <name>aide::core::BuildValues</name>
     <message>
+        <source>C++ ABI</source>
+        <translation>C++-ABI</translation>
+    </message>
+    <message>
+        <source>C++ standard library</source>
+        <translation>C++-Standardbibliothek</translation>
+    </message>
+    <message>
+        <source>MSVC runtime</source>
+        <translation>MSVC-Laufzeitbibliothek</translation>
+    </message>
+    <message>
         <source>(none)</source>
         <translation>(keine Angabe)</translation>
     </message>
     <message>
         <source>Built for %1 %2, this application uses %1 %3</source>
         <translation>Für %1 %2 gebaut, diese Anwendung verwendet %1 %3</translation>
+    </message>
+    <message>
+        <source>%1: %2 instead of %3</source>
+        <translation>%1: %2 statt %3</translation>
+    </message>
+    <message>
+        <source>Compiled with other settings than this application</source>
+        <translation>Mit anderen Einstellungen kompiliert als diese Anwendung</translation>
     </message>
 </context>
 <context>

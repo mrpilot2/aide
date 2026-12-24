@@ -16,26 +16,42 @@ namespace
     struct ComparedValue
     {
         const char* key;
+        // Translated for the user, but not in the log.
         const char* name;
+        bool isVersion;
     };
 
     // Everything aide_record_build_values() records, except "aideRevision" and
-    // "compiler".
+    // "compiler". Versions first: they tell a user more.
     constexpr std::array COMPARED_VALUES{
-        ComparedValue{.key = "aide", .name = "aIDE"},
-        ComparedValue{.key = "qt", .name = "Qt"},
-        ComparedValue{.key = "spdlog", .name = "spdlog"},
-        ComparedValue{.key = "fmt", .name = "fmt"},
-        ComparedValue{.key = "abi", .name = "C++ ABI"},
-        ComparedValue{.key = "standardLibrary", .name = "C++ standard library"},
-        ComparedValue{.key = "msvcRuntime", .name = "MSVC runtime"},
-        ComparedValue{.key  = "_ITERATOR_DEBUG_LEVEL",
-                      .name = "_ITERATOR_DEBUG_LEVEL"},
-        ComparedValue{.key  = "_GLIBCXX_USE_CXX11_ABI",
-                      .name = "_GLIBCXX_USE_CXX11_ABI"},
-        ComparedValue{.key = "_GLIBCXX_DEBUG", .name = "_GLIBCXX_DEBUG"},
-        ComparedValue{.key  = "_LIBCPP_ABI_VERSION",
-                      .name = "_LIBCPP_ABI_VERSION"},
+        ComparedValue{.key = "aide", .name = "aIDE", .isVersion = true},
+        ComparedValue{.key = "qt", .name = "Qt", .isVersion = true},
+        ComparedValue{.key = "spdlog", .name = "spdlog", .isVersion = true},
+        ComparedValue{.key = "fmt", .name = "fmt", .isVersion = true},
+        ComparedValue{
+            .key  = "abi",
+            .name = QT_TRANSLATE_NOOP("aide::core::BuildValues", "C++ ABI"),
+            .isVersion = false},
+        ComparedValue{.key       = "standardLibrary",
+                      .name      = QT_TRANSLATE_NOOP("aide::core::BuildValues",
+                                                     "C++ standard library"),
+                      .isVersion = false},
+        ComparedValue{.key       = "msvcRuntime",
+                      .name      = QT_TRANSLATE_NOOP("aide::core::BuildValues",
+                                                     "MSVC runtime"),
+                      .isVersion = false},
+        ComparedValue{.key       = "_ITERATOR_DEBUG_LEVEL",
+                      .name      = "_ITERATOR_DEBUG_LEVEL",
+                      .isVersion = false},
+        ComparedValue{.key       = "_GLIBCXX_USE_CXX11_ABI",
+                      .name      = "_GLIBCXX_USE_CXX11_ABI",
+                      .isVersion = false},
+        ComparedValue{.key       = "_GLIBCXX_DEBUG",
+                      .name      = "_GLIBCXX_DEBUG",
+                      .isVersion = false},
+        ComparedValue{.key       = "_LIBCPP_ABI_VERSION",
+                      .name      = "_LIBCPP_ABI_VERSION",
+                      .isVersion = false},
     };
 } // namespace
 
@@ -48,14 +64,15 @@ std::vector<BuildValueMismatch> aide::core::compareBuildValues(
     const QJsonObject& expected, const QJsonObject& found)
 {
     std::vector<BuildValueMismatch> result;
-    for (const auto& [key, name] : COMPARED_VALUES) {
+    for (const auto& [key, name, isVersion] : COMPARED_VALUES) {
         const auto expectedValue =
             expected.value(QLatin1String{key}).toString();
         const auto foundValue = found.value(QLatin1String{key}).toString();
         if (expectedValue != foundValue) {
-            result.push_back({.name     = QString::fromLatin1(name),
-                              .expected = expectedValue,
-                              .found    = foundValue});
+            result.push_back({.name      = name,
+                              .expected  = expectedValue,
+                              .found     = foundValue,
+                              .isVersion = isVersion});
         }
     }
     return result;
@@ -68,8 +85,35 @@ QString aide::core::describe(const BuildValueMismatch& mismatch)
                                      "aide::core::BuildValues", "(none)")
                                : value;
     };
-    return QCoreApplication::translate(
-               "aide::core::BuildValues",
-               "Built for %1 %2, this application uses %1 %3")
-        .arg(mismatch.name, orNone(mismatch.found), orNone(mismatch.expected));
+    const auto text =
+        mismatch.isVersion
+            ? QCoreApplication::translate(
+                  "aide::core::BuildValues",
+                  "Built for %1 %2, this application uses %1 %3")
+            : QCoreApplication::translate("aide::core::BuildValues",
+                                          "%1: %2 instead of %3");
+    return text.arg(
+        QCoreApplication::translate("aide::core::BuildValues", mismatch.name),
+        orNone(mismatch.found), orNone(mismatch.expected));
+}
+
+QString aide::core::plainReason(
+    const std::vector<BuildValueMismatch>& mismatches)
+{
+    const auto& first = mismatches.front();
+    return first.isVersion
+               ? describe(first)
+               : QCoreApplication::translate(
+                     "aide::core::BuildValues",
+                     "Compiled with other settings than this application");
+}
+
+QString aide::core::logText(const BuildValueMismatch& mismatch)
+{
+    const auto orNone = [](const QString& value) {
+        return value.isEmpty() ? QStringLiteral("none") : value;
+    };
+    return QStringLiteral("%1: expected %2, found %3")
+        .arg(QLatin1String{mismatch.name}, orNone(mismatch.expected),
+             orNone(mismatch.found));
 }
