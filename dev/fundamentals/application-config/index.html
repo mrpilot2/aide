@@ -642,6 +642,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Plugins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1876,6 +1893,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Plugins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compatibility
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2102,6 +2136,40 @@
 </code></pre></div>
 <p><code>start()</code> returns <code>aide::PluginStartResult::success()</code>, or <code>failure(reason)</code> with a text for the user. The <code>aide::PluginContext</code> gives the Plugin its own descriptor and stays valid until <code>stop()</code> returns.</p>
 <p>The library is written to <code>${CMAKE_BINARY_DIR}/plugins/&lt;Plugin ID&gt;/</code>, so <code>${CMAKE_BINARY_DIR}/plugins</code> works as an Install Location during development.</p>
+<h3 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h3>
+<p>aIDE and Plugins share C++ types, so a Plugin only runs in an application whose aIDE was built the same way. <code>aide_add_plugin()</code> records what your aIDE was built with in the Plugin; you never enter these values yourself:</p>
+<table>
+<thead>
+<tr>
+<th>Must be equal</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>aIDE version</td>
+<td>The git revision is only shown</td>
+</tr>
+<tr>
+<td>Qt version</td>
+<td>Including the patch version. <code>aide_add_plugin()</code> stops with an error if it finds another Qt than aIDE was built with</td>
+</tr>
+<tr>
+<td>spdlog and fmt versions</td>
+<td></td>
+</tr>
+<tr>
+<td>C++ ABI, standard library and its layout settings (<code>_GLIBCXX_USE_CXX11_ABI</code>, <code>_GLIBCXX_DEBUG</code>, <code>_LIBCPP_ABI_VERSION</code>)</td>
+<td>The compiler and its version are only shown</td>
+</tr>
+<tr>
+<td>MSVC runtime and <code>_ITERATOR_DEBUG_LEVEL</code></td>
+<td>MSVC only: a Debug Plugin doesn't run in a Release application</td>
+</tr>
+</tbody>
+</table>
+<p>A Plugin compiled with other settings than aIDE fails to build, with a message that names the difference (<code>aIDE was built with _GLIBCXX_DEBUG 0</code>).</p>
+<p>The application compares the recorded values before it loads a Plugin. If they differ or are missing, the Plugin is incompatible: none of its code runs, the log names every difference with the expected and the found value, and one notification lists all incompatible Plugins. The notification appears again only when other Plugins are incompatible. There is no way to load an incompatible Plugin anyway; rebuild it against the application's aIDE.</p>
 <hr />
 <h2 id="overriding-the-url-launcher">Overriding the URL launcher<a class="headerlink" href="#overriding-the-url-launcher" title="Permanent link">&para;</a></h2>
 <p><code>ReportBugAction</code> (and any other feature that opens a URL) uses an OS-backed launcher by default. Substitute your own:</p>
