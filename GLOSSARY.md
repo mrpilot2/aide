@@ -10,6 +10,20 @@ A C++/Qt framework library that client applications build on to get IDE-style in
 A question the client application or a **Plugin** has aIDE ask before the application closes, answered with "go on" or "stay open", for example because of unsaved work.
 _Avoid_: Close guard, veto, exit confirmation (aIDE's own final "Are you sure you want to exit?")
 
+### Crash Handling
+
+**Crash**:
+The application ending because of a fault it can't continue from, including an exception that nothing handled; a hang is not a Crash.
+_Avoid_: Internal error, fatal error, unexpected exit
+
+**Crash Report**:
+The description of one **Crash** that the user can read and choose to file on the client application's issue tracker; it names the **Crash Suspect** if there is one.
+_Avoid_: Bug report (for what a user writes without a Crash), crash dump, error report
+
+**Crash Reporter**:
+The separate program that shows the user a **Crash Report** right after a **Crash** and offers to file it; shipped with the client application and carrying its name and look.
+_Avoid_: Crash handler (for the program), crash dialog (for the program)
+
 ### Appearance
 
 **Theme**:
