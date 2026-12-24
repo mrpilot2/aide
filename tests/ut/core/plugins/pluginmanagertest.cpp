@@ -115,6 +115,31 @@ TEST_CASE_METHOD(
                                       "stop com.acme.b", "destroy com.acme.b"});
 }
 
+TEST_CASE_METHOD(
+    PluginManagerFixture,
+    "A plugin compiled with other settings has a plain reason, and "
+    "the settings in the details",
+    "[Plugins]")
+{
+    auto values               = InMemoryPluginLoader::buildValues();
+    values["standardLibrary"] = "libc++";
+    values["compiler"]        = "Clang 20.1.0";
+    loader.addPlugin("/plugins", "com.acme.a", {}, values);
+
+    const auto manager = createManager();
+
+    const auto plugin = record(*manager, "com.acme.a");
+    REQUIRE(plugin.state == PluginState::Incompatible);
+    REQUIRE(plugin.reason ==
+            "Compiled with other settings than this application");
+    REQUIRE(plugin.details ==
+            QStringList{"C++ standard library: libc++ instead of libstdc++"});
+    REQUIRE(logger->hasErrorMentioning(
+        "C++ standard library: expected libstdc++, found libc++"));
+    REQUIRE(logger->hasErrorMentioning("Clang 20.1.0"));
+    REQUIRE(logger->hasErrorMentioning("GNU 15.2.0"));
+}
+
 TEST_CASE_METHOD(PluginManagerFixture,
                  "A plugin without build values is Incompatible and not run",
                  "[Plugins]")

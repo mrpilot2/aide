@@ -180,12 +180,32 @@
 <context>
     <name>aide::core::BuildValues</name>
     <message>
+        <source>C++ ABI</source>
+        <translation>C++ ABI</translation>
+    </message>
+    <message>
+        <source>C++ standard library</source>
+        <translation>C++ मानक लाइब्रेरी</translation>
+    </message>
+    <message>
+        <source>MSVC runtime</source>
+        <translation>MSVC रनटाइम</translation>
+    </message>
+    <message>
         <source>(none)</source>
         <translation>(कोई नहीं)</translation>
     </message>
     <message>
         <source>Built for %1 %2, this application uses %1 %3</source>
         <translation>%1 %2 के लिए बनाया गया, यह एप्लिकेशन %1 %3 का उपयोग करता है</translation>
+    </message>
+    <message>
+        <source>%1: %2 instead of %3</source>
+        <translation>%1: %3 के बजाय %2</translation>
+    </message>
+    <message>
+        <source>Compiled with other settings than this application</source>
+        <translation>इस एप्लिकेशन से अलग सेटिंग्स के साथ कंपाइल किया गया</translation>
     </message>
 </context>
 <context>

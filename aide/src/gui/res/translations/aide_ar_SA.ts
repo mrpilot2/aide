@@ -180,12 +180,32 @@
 <context>
     <name>aide::core::BuildValues</name>
     <message>
+        <source>C++ ABI</source>
+        <translation>واجهة C++ الثنائية (ABI)</translation>
+    </message>
+    <message>
+        <source>C++ standard library</source>
+        <translation>مكتبة C++ القياسية</translation>
+    </message>
+    <message>
+        <source>MSVC runtime</source>
+        <translation>بيئة تشغيل MSVC</translation>
+    </message>
+    <message>
         <source>(none)</source>
         <translation>(لا يوجد)</translation>
     </message>
     <message>
         <source>Built for %1 %2, this application uses %1 %3</source>
         <translation>بُنيت من أجل %1 %2، بينما يستخدم هذا التطبيق %1 %3</translation>
+    </message>
+    <message>
+        <source>%1: %2 instead of %3</source>
+        <translation>%1: %2 بدلاً من %3</translation>
+    </message>
+    <message>
+        <source>Compiled with other settings than this application</source>
+        <translation>جرى تصريفها بإعدادات مختلفة عن إعدادات هذا التطبيق</translation>
     </message>
 </context>
 <context>

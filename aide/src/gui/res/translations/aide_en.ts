@@ -180,11 +180,31 @@
 <context>
     <name>aide::core::BuildValues</name>
     <message>
+        <source>C++ ABI</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>C++ standard library</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>MSVC runtime</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>(none)</source>
         <translation></translation>
     </message>
     <message>
         <source>Built for %1 %2, this application uses %1 %3</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%1: %2 instead of %3</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Compiled with other settings than this application</source>
         <translation></translation>
     </message>
 </context>

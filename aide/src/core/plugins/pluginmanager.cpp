@@ -62,16 +62,12 @@ namespace
         return record.descriptor.id().value().toStdString();
     }
 
-    // For the log.
-    QString orNone(const QString& value)
+    // For the log: what must not be equal, but helps to find out what happened.
+    QString originOf(const QJsonObject& buildValues)
     {
-        return value.isEmpty() ? QStringLiteral("none") : value;
-    }
-
-    std::string textOf(const QJsonObject& buildValues, const char* key)
-    {
-        const auto value = buildValues.value(QLatin1String{key}).toString();
-        return value.isEmpty() ? "(unknown)" : value.toStdString();
+        return QStringLiteral("aIDE revision %1, compiler %2")
+            .arg(buildValues.value(QLatin1String{"aideRevision"}).toString(),
+                 buildValues.value(QLatin1String{"compiler"}).toString());
     }
 } // namespace
 
@@ -113,7 +109,7 @@ void PluginManager::findPlugins(const QString& installLocation)
                             .state      = PluginState::NotRunning,
                             .reason     = {},
                             .details    = {}};
-        checkCompatibility(record, library.metadata);
+        markIfIncompatible(record, library.metadata);
         m_entries.push_back({.libraryPath = library.path,
                              .record      = std::move(record),
                              .context     = nullptr,
@@ -121,7 +117,7 @@ void PluginManager::findPlugins(const QString& installLocation)
     }
 }
 
-void PluginManager::checkCompatibility(PluginRecord& record,
+void PluginManager::markIfIncompatible(PluginRecord& record,
                                        const QJsonObject& metadata) const
 {
     const auto found = metadata.value(QLatin1String{"buildValues"}).toObject();
@@ -138,19 +134,18 @@ void PluginManager::checkCompatibility(PluginRecord& record,
     const auto mismatches = compareBuildValues(m_buildValues, found);
     if (mismatches.empty()) { return; }
 
+    record.state  = PluginState::Incompatible;
+    record.reason = plainReason(mismatches);
     QStringList logged;
     for (const auto& mismatch : mismatches) {
-        record.details.append(describe(mismatch));
-        logged.append(QStringLiteral("%1: expected %2, found %3")
-                          .arg(mismatch.name, orNone(mismatch.expected),
-                               orNone(mismatch.found)));
+        const auto text = describe(mismatch);
+        if (text != record.reason) { record.details.append(text); }
+        logged.append(logText(mismatch));
     }
-    record.state  = PluginState::Incompatible;
-    record.reason = record.details.takeFirst();
     m_logger->error(
-        "Plugin {}, built with {} for aIDE revision {}, is incompatible: {}",
-        idOf(record), textOf(found, "compiler"), textOf(found, "aideRevision"),
-        logged.join(QStringLiteral("; ")).toStdString());
+        "Plugin {} is incompatible: {} (application: {}; plugin: {})",
+        idOf(record), logged.join(QStringLiteral("; ")).toStdString(),
+        originOf(m_buildValues).toStdString(), originOf(found).toStdString());
 }
 
 void PluginManager::startPlugins()

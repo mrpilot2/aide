@@ -180,12 +180,32 @@
 <context>
     <name>aide::core::BuildValues</name>
     <message>
+        <source>C++ ABI</source>
+        <translation>C++ ABI</translation>
+    </message>
+    <message>
+        <source>C++ standard library</source>
+        <translation>C++ 标准库</translation>
+    </message>
+    <message>
+        <source>MSVC runtime</source>
+        <translation>MSVC 运行时</translation>
+    </message>
+    <message>
         <source>(none)</source>
         <translation>（无）</translation>
     </message>
     <message>
         <source>Built for %1 %2, this application uses %1 %3</source>
         <translation>为 %1 %2 构建，而此应用程序使用 %1 %3</translation>
+    </message>
+    <message>
+        <source>%1: %2 instead of %3</source>
+        <translation>%1：%2，应为 %3</translation>
+    </message>
+    <message>
+        <source>Compiled with other settings than this application</source>
+        <translation>编译设置与此应用程序不同</translation>
     </message>
 </context>
 <context>

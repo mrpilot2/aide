@@ -85,7 +85,7 @@ namespace aide::core
 
         /// Makes the Plugin Incompatible if it was built with other values
         /// than aIDE.
-        void checkCompatibility(PluginRecord& record,
+        void markIfIncompatible(PluginRecord& record,
                                 const QJsonObject& metadata) const;
 
         void start(Entry& entry);
