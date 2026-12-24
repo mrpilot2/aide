@@ -224,7 +224,9 @@ endfunction()
 #
 # Installing the project installs the CMake package <package>. Its version is
 # PROJECT_VERSION, and only that exact version is compatible. It requires
-# exactly this aIDE and provides aide_add_plugin().
+# exactly this aIDE and provides aide_add_plugin(). It finds nothing else: if
+# LIBRARIES publicly link more than aIDE, Qt6::Core and Qt6::Widgets, plugin
+# authors must find that first.
 #
 # Needs a shared aIDE, like aide_add_plugin().
 function(aide_add_plugin_sdk target)
@@ -253,7 +255,7 @@ function(aide_add_plugin_sdk target)
       message(FATAL_ERROR "${caller} needs ${required}")
     endif()
   endforeach()
-  if(NOT PROJECT_VERSION)
+  if("${PROJECT_VERSION}" STREQUAL "")
     message(
       FATAL_ERROR
       "${caller}: the package gets the version of the project, but project() "
@@ -288,6 +290,38 @@ function(aide_add_plugin_sdk target)
       "not '${arg_PLUGIN_API_VERSION}'"
     )
   endif()
+  if(arg_HEADERS)
+    cmake_parse_arguments(headers "" "" "BASE_DIRS;FILES" ${arg_HEADERS})
+    if(headers_UNPARSED_ARGUMENTS OR NOT headers_FILES)
+      message(
+        FATAL_ERROR
+        "${caller}: HEADERS must be [BASE_DIRS <directory>...] FILES "
+        "<header>..., not '${arg_HEADERS}'"
+      )
+    endif()
+  endif()
+  # Exporting needs the libraries' real names.
+  set(libraries "")
+  foreach(library IN LISTS arg_LIBRARIES)
+    if(NOT TARGET "${library}")
+      message(FATAL_ERROR "${caller}: LIBRARIES: there is no target ${library}")
+    endif()
+    get_target_property(aliased "${library}" ALIASED_TARGET)
+    if(aliased)
+      set(library "${aliased}")
+    endif()
+    get_target_property(type "${library}" TYPE)
+    get_target_property(imported "${library}" IMPORTED)
+    # The application and each plugin would have their own copy of a static one.
+    if(imported OR NOT type STREQUAL "SHARED_LIBRARY")
+      message(
+        FATAL_ERROR
+        "${caller}: LIBRARIES must be shared libraries built by this project, "
+        "but ${library} isn't one"
+      )
+    endif()
+    list(APPEND libraries "${library}")
+  endforeach()
   _aide_require_shared_aide("${caller}")
 
   string(TOLOWER "${arg_NAMESPACE}" cpp_namespace)
@@ -312,7 +346,7 @@ function(aide_add_plugin_sdk target)
       AIDE_PLUGIN_API_VERSION "${arg_PLUGIN_API_VERSION}"
       EXPORT_PROPERTIES "AIDE_APPLICATION_ID;AIDE_PLUGIN_API_VERSION"
   )
-  target_link_libraries(${target} INTERFACE Aide::AideCore ${arg_LIBRARIES})
+  target_link_libraries(${target} INTERFACE Aide::AideCore ${libraries})
   target_sources(
     ${target}
     INTERFACE
@@ -322,14 +356,6 @@ function(aide_add_plugin_sdk target)
         FILES "${info_header}"
   )
   if(arg_HEADERS)
-    cmake_parse_arguments(headers "" "" "BASE_DIRS;FILES" ${arg_HEADERS})
-    if(headers_UNPARSED_ARGUMENTS OR NOT headers_FILES)
-      message(
-        FATAL_ERROR
-        "${caller}: HEADERS must be [BASE_DIRS <directory>...] FILES "
-        "<header>..., not '${arg_HEADERS}'"
-      )
-    endif()
     if(NOT headers_BASE_DIRS)
       set(headers_BASE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}")
     endif()
@@ -340,33 +366,23 @@ function(aide_add_plugin_sdk target)
     )
   endif()
 
-  foreach(library IN LISTS arg_LIBRARIES)
-    if(TARGET "${library}")
-      get_target_property(type "${library}" TYPE)
-    else()
-      set(type "no target")
-    endif()
-    if(NOT type STREQUAL "SHARED_LIBRARY")
-      # The application and each plugin would have their own copy of a static
-      # one.
-      message(
-        FATAL_ERROR
-        "${caller}: LIBRARIES must be shared libraries, but ${library} is "
-        "${type}"
-      )
-    endif()
-  endforeach()
-
-  _aide_install_plugin_sdk()
+  _aide_install_plugin_sdk(
+    "${arg_PACKAGE}"
+    "${arg_NAMESPACE}"
+    "${generated_dir}"
+    ${target}
+    ${libraries}
+  )
 endfunction()
 
-# The install rules of aide_add_plugin_sdk(), whose variables it uses.
-function(_aide_install_plugin_sdk)
+# Installs the targets given last as the CMake package <package>, whose files
+# are generated in <generated_dir>.
+function(_aide_install_plugin_sdk package namespace generated_dir)
   include(GNUInstallDirs)
   include(CMakePackageConfigHelpers)
 
-  set(package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/${arg_PACKAGE}")
-  foreach(installed IN ITEMS ${target} ${arg_LIBRARIES})
+  set(package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/${package}")
+  foreach(installed IN LISTS ARGN)
     get_target_property(file_sets ${installed} INTERFACE_HEADER_SETS)
     set(file_set_rules "")
     if(file_sets)
@@ -376,16 +392,16 @@ function(_aide_install_plugin_sdk)
           FILE_SET
           ${file_set}
           DESTINATION
-          "${CMAKE_INSTALL_INCLUDEDIR}/${arg_PACKAGE}"
+          "${CMAKE_INSTALL_INCLUDEDIR}/${package}"
         )
       endforeach()
     endif()
-    install(TARGETS ${installed} EXPORT ${arg_PACKAGE}Targets ${file_set_rules})
+    install(TARGETS ${installed} EXPORT ${package}Targets ${file_set_rules})
   endforeach()
   install(
-    EXPORT ${arg_PACKAGE}Targets
+    EXPORT ${package}Targets
     DESTINATION "${package_dir}"
-    NAMESPACE ${arg_NAMESPACE}
+    NAMESPACE ${namespace}
   )
 
   get_property(aide_configs GLOBAL PROPERTY AIDE_BUILD_VALUES_CONFIGS)
@@ -394,20 +410,20 @@ function(_aide_install_plugin_sdk)
   string(JSON aide_version GET "${values}" aide)
   configure_package_config_file(
     "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/PluginSdkConfig.cmake.in"
-    "${generated_dir}/${arg_PACKAGE}Config.cmake"
+    "${generated_dir}/${package}Config.cmake"
     INSTALL_DESTINATION "${package_dir}"
     NO_SET_AND_CHECK_MACRO
     NO_CHECK_REQUIRED_COMPONENTS_MACRO
   )
   write_basic_package_version_file(
-    "${generated_dir}/${arg_PACKAGE}ConfigVersion.cmake"
+    "${generated_dir}/${package}ConfigVersion.cmake"
     VERSION "${PROJECT_VERSION}"
     COMPATIBILITY ExactVersion
   )
   install(
     FILES
-      "${generated_dir}/${arg_PACKAGE}Config.cmake"
-      "${generated_dir}/${arg_PACKAGE}ConfigVersion.cmake"
+      "${generated_dir}/${package}Config.cmake"
+      "${generated_dir}/${package}ConfigVersion.cmake"
     DESTINATION "${package_dir}"
   )
 endfunction()

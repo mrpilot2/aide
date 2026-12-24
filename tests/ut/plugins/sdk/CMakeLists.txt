@@ -6,6 +6,7 @@ project(aide_test_plugin_sdk LANGUAGES CXX VERSION 1.2.3)
 
 # A shared library that belongs to the application's Services.
 add_library(aide_test_service SHARED src/greeting.cpp)
+add_library(AideTest::aide_test_service ALIAS aide_test_service)
 target_sources(
   aide_test_service
   PUBLIC FILE_SET HEADERS BASE_DIRS include FILES include/aidetest/greeting.hpp
@@ -31,5 +32,5 @@ aide_add_plugin_sdk(
   HEADERS
     BASE_DIRS include
     FILES include/aidetest/greetingservice.hpp
-  LIBRARIES aide_test_service
+  LIBRARIES AideTest::aide_test_service
 )

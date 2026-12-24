@@ -5,6 +5,7 @@
 
 #include <QJsonObject>
 #include <QString>
+#include <QStringList>
 
 #include <aide/pluginsdkinfo.hpp>
 
@@ -38,12 +39,13 @@ namespace aide::core
      * @brief The versions and compiler settings this aIDE was built with, as
      * recorded by aide_record_build_values(). aide_add_plugin() writes the same
      * object into a Plugin's metadata, under the key "buildValues", and adds
-     * what the Plugin SDK declares, see addPluginSdk().
+     * what the Plugin SDK declares, see withPluginSdk().
      */
     [[nodiscard]] QJsonObject aideBuildValues();
 
-    /// Adds the application ID and the Plugin API Version to @p buildValues.
-    void addPluginSdk(QJsonObject& buildValues, const PluginSdkInfo& sdk);
+    /// @p buildValues with the application ID and the Plugin API Version.
+    [[nodiscard]] QJsonObject withPluginSdk(QJsonObject buildValues,
+                                            const PluginSdkInfo& sdk);
 
     /**
      * @brief The values that must be equal for a Plugin to run but aren't, the
@@ -52,16 +54,17 @@ namespace aide::core
     [[nodiscard]] std::vector<BuildValueMismatch> compareBuildValues(
         const QJsonObject& expected, const QJsonObject& found);
 
-    /// The mismatch with its values, for the user, in the application's
-    /// language.
-    /// @param applicationName the running application's display name.
-    [[nodiscard]] QString describe(const BuildValueMismatch& mismatch,
-                                   const QString& applicationName);
-
     /// Why a Plugin with these mismatches, at least one, can't run, for a user
     /// who doesn't know compiler settings.
     /// @param applicationName the running application's display name.
     [[nodiscard]] QString plainReason(
+        const std::vector<BuildValueMismatch>& mismatches,
+        const QString& applicationName);
+
+    /// The mismatches that plainReason() doesn't tell, with their values, for
+    /// the user.
+    /// @param applicationName the running application's display name.
+    [[nodiscard]] QStringList furtherReasons(
         const std::vector<BuildValueMismatch>& mismatches,
         const QString& applicationName);
 
