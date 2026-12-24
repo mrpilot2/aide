@@ -53,5 +53,16 @@ find_dependency(
   Widgets
 )
 
+# What this aIDE was built with, per installed build configuration.
+file(
+  GLOB _aide_build_values_files
+  "${CMAKE_CURRENT_LIST_DIR}/AideBuildValues-*.cmake"
+)
+foreach(_aide_build_values_file IN LISTS _aide_build_values_files)
+  include("${_aide_build_values_file}")
+endforeach()
+unset(_aide_build_values_file)
+unset(_aide_build_values_files)
+
 # aide_add_plugin()
 include("${CMAKE_CURRENT_LIST_DIR}/AidePluginHelpers.cmake")

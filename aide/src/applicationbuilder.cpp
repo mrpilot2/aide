@@ -9,6 +9,7 @@
 #include <settings/keymap/keymappage.hpp>
 
 #include "core/platform/urllauncherresolver.hpp"
+#include "core/plugins/buildvalues.hpp"
 #include "gui/logtoolwindow.hpp"
 #include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"
@@ -138,13 +139,20 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
 
     if (m_config.isEnabled(ApplicationConfig::Feature::Plugins)) {
         m_pluginManager = std::make_unique<core::PluginManager>(
-            m_pluginLoader, installLocations(m_config, *m_logger), m_logger);
+            m_pluginLoader, installLocations(m_config, *m_logger),
+            core::aideBuildValues(), m_logger);
+        m_incompatiblePluginsNotifier =
+            std::make_unique<core::IncompatiblePluginsNotifier>(
+                *m_notificationManager,
+                *(AideSettingsProvider::unversionableSettings()));
     }
 }
 
 void ApplicationBuilder::startPlugins()
 {
-    if (m_pluginManager != nullptr) { m_pluginManager->startPlugins(); }
+    if (m_pluginManager == nullptr) { return; }
+    m_pluginManager->startPlugins();
+    m_incompatiblePluginsNotifier->notify(m_pluginManager->plugins());
 }
 
 void ApplicationBuilder::stopPlugins()

@@ -47,6 +47,8 @@ target_sources(
     platform/osfilemanagerlauncher.cpp
     platform/osurllauncher.cpp
     platform/urllauncherresolver.cpp
+    plugins/buildvalues.cpp
+    plugins/incompatiblepluginsnotifier.cpp
     plugins/plugindescriptor.cpp
     plugins/plugindescriptorreader.cpp
     plugins/pluginmanager.cpp
@@ -162,6 +164,10 @@ target_link_libraries(
 if(AIDE_ENABLE_TOOL_WINDOWS)
   target_compile_definitions(AideCore PRIVATE AIDE_HAS_TOOL_WINDOWS)
 endif()
+
+# What a plugin must have been built with too.
+include(RecordBuildValues)
+aide_record_build_values(AideCore)
 
 # Plugins need a shared aIDE (ADR 0005).
 get_target_property(aide_core_type AideCore TYPE)

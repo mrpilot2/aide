@@ -178,6 +178,28 @@
     </message>
 </context>
 <context>
+    <name>aide::core::BuildValues</name>
+    <message>
+        <source>(none)</source>
+        <translation>（无）</translation>
+    </message>
+    <message>
+        <source>Built for %1 %2, this application uses %1 %3</source>
+        <translation>为 %1 %2 构建，而此应用程序使用 %1 %3</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::IncompatiblePluginsNotifier</name>
+    <message>
+        <source>Plugins</source>
+        <translation>插件</translation>
+    </message>
+    <message>
+        <source>Incompatible plugins</source>
+        <translation>不兼容的插件</translation>
+    </message>
+</context>
+<context>
     <name>aide::core::KeyMapTreeModel</name>
     <message>
         <source>Action</source>
@@ -236,6 +258,13 @@
     <message>
         <source>Sticky balloon</source>
         <translation>常驻气泡</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::PluginManager</name>
+    <message>
+        <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
+        <translation>未说明是为哪个版本的 aIDE 和 Qt 构建的</translation>
     </message>
 </context>
 <context>

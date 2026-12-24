@@ -1,4 +1,9 @@
 include(AideExportHeader)
+include(GetGitRevisionDescription)
+
+# Recorded in the build information and in the build values for plugins.
+git_describe(GIT_HASH --tags --always --dirty --match "v*")
+message("BuildInformation - Current git hash is " ${GIT_HASH})
 
 add_subdirectory(utils)
 add_subdirectory(core)

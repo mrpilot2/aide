@@ -77,7 +77,8 @@ configure_package_config_file(
 
 # The config file includes the helpers from its own folder, so find_package() on
 # the build tree needs them there too.
-foreach(plugin_file IN ITEMS AidePluginHelpers.cmake pluginfactory.cpp.in)
+set(plugin_files AidePluginHelpers.cmake buildsettings.hpp pluginfactory.cpp.in)
+foreach(plugin_file IN LISTS plugin_files)
   configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/${plugin_file}
     ${CMAKE_BINARY_DIR}/${plugin_file}
@@ -89,9 +90,26 @@ install(
   FILES
     ${CMAKE_BINARY_DIR}/AideQt${QT_VERSION_MAJOR}Config.cmake
     ${CMAKE_BINARY_DIR}/AideQt${QT_VERSION_MAJOR}ConfigVersion.cmake
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/AidePluginHelpers.cmake
-    ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/pluginfactory.cpp.in
+    ${CMAKE_BINARY_DIR}/AidePluginHelpers.cmake
+    ${CMAKE_BINARY_DIR}/buildsettings.hpp
+    ${CMAKE_BINARY_DIR}/pluginfactory.cpp.in
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/AideQt${QT_VERSION_MAJOR}
 )
+
+# Written by aide_record_build_values(). One file per build configuration, each
+# installed with its libraries, so that installing a second configuration into
+# the same prefix adds to the first.
+_aide_build_configs(build_value_configs unused)
+get_property(multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+foreach(config IN LISTS build_value_configs)
+  set(only_in_config "")
+  if(multi_config)
+    set(only_in_config CONFIGURATIONS ${config})
+  endif()
+  install(
+    FILES ${CMAKE_BINARY_DIR}/AideBuildValues-${config}.cmake ${only_in_config}
+    DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/AideQt${QT_VERSION_MAJOR}
+  )
+endforeach()
 
 include(CPack)

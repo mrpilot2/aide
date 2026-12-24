@@ -87,6 +87,22 @@ TEST_CASE("The plugin loader creates a new plugin object on each load",
     REQUIRE(first.plugin != second.plugin);
 }
 
+// Only ELF linkers build such a library.
+#if defined(Q_OS_UNIX) && !defined(Q_OS_DARWIN)
+TEST_CASE("A library with a missing symbol can't be loaded", "[Plugins]")
+{
+    TemporaryInstallLocation location;
+    location.install("test.unresolved");
+    QtPluginLoader loader;
+
+    const auto result =
+        loader.load(loader.findLibraries(location.path()).front().path);
+
+    REQUIRE(result.plugin == nullptr);
+    REQUIRE(result.error.contains("definedNowhere"));
+}
+#endif
+
 TEST_CASE("A library that can't be loaded gives the system's reason",
           "[Plugins]")
 {

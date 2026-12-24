@@ -115,6 +115,22 @@ namespace acme
 
 The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development.
 
+### Compatibility
+
+aIDE and Plugins share C++ types, so a Plugin only runs in an application whose aIDE was built the same way. `aide_add_plugin()` records what your aIDE was built with in the Plugin; you never enter these values yourself:
+
+| Must be equal | Notes |
+|---------------|-------|
+| aIDE version | The git revision is only shown |
+| Qt version | Including the patch version. `aide_add_plugin()` stops with an error if it finds another Qt than aIDE was built with |
+| spdlog and fmt versions | |
+| C++ ABI, standard library and its layout settings (`_GLIBCXX_USE_CXX11_ABI`, `_GLIBCXX_DEBUG`, `_LIBCPP_ABI_VERSION`) | The compiler and its version are only shown |
+| MSVC runtime and `_ITERATOR_DEBUG_LEVEL` | MSVC only: a Debug Plugin doesn't run in a Release application |
+
+A Plugin compiled with other settings than aIDE fails to build, with a message that names the difference (`aIDE was built with _GLIBCXX_DEBUG 0`).
+
+The application compares the recorded values before it loads a Plugin. If they differ or are missing, the Plugin is incompatible: none of its code runs, the log names every difference with the expected and the found value, and one notification lists all incompatible Plugins. The notification appears again only when other Plugins are incompatible. There is no way to load an incompatible Plugin anyway; rebuild it against the application's aIDE.
+
 ---
 
 ## Overriding the URL launcher

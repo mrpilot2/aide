@@ -8,10 +8,12 @@
 #include <string>
 #include <utility>
 
+#include <QCoreApplication>
 #include <QElapsedTimer>
 
 #include <type_traits>
 
+#include "buildvalues.hpp"
 #include "plugindescriptorreader.hpp"
 #include "pluginloader.hpp"
 
@@ -59,12 +61,25 @@ namespace
     {
         return record.descriptor.id().value().toStdString();
     }
+
+    // For the log.
+    QString orNone(const QString& value)
+    {
+        return value.isEmpty() ? QStringLiteral("none") : value;
+    }
+
+    std::string textOf(const QJsonObject& buildValues, const char* key)
+    {
+        const auto value = buildValues.value(QLatin1String{key}).toString();
+        return value.isEmpty() ? "(unknown)" : value.toStdString();
+    }
 } // namespace
 
 PluginManager::PluginManager(PluginLoader& loader,
                              const QStringList& installLocations,
-                             LoggerPtr logger)
+                             QJsonObject buildValues, LoggerPtr logger)
     : m_loader{loader}
+    , m_buildValues{std::move(buildValues)}
     , m_logger{std::move(logger)}
 {
     for (const auto& location : installLocations) {
@@ -94,13 +109,48 @@ void PluginManager::findPlugins(const QString& installLocation)
                        descriptor->id().value().toStdString(),
                        descriptor->version().toString().toStdString(),
                        library.path.toStdString());
+        PluginRecord record{.descriptor = *descriptor,
+                            .state      = PluginState::NotRunning,
+                            .reason     = {},
+                            .details    = {}};
+        checkCompatibility(record, library.metadata);
         m_entries.push_back({.libraryPath = library.path,
-                             .record      = {.descriptor = *descriptor,
-                                             .state      = PluginState::NotRunning,
-                                             .reason     = {}},
+                             .record      = std::move(record),
                              .context     = nullptr,
                              .plugin      = nullptr});
     }
+}
+
+void PluginManager::checkCompatibility(PluginRecord& record,
+                                       const QJsonObject& metadata) const
+{
+    const auto found = metadata.value(QLatin1String{"buildValues"}).toObject();
+    if (found.isEmpty()) {
+        record.state  = PluginState::Incompatible;
+        record.reason = QCoreApplication::translate(
+            "aide::core::PluginManager",
+            "Doesn't tell which versions of aIDE and Qt it was built for");
+        m_logger->error("Plugin {} is incompatible: it has no build values",
+                        idOf(record));
+        return;
+    }
+
+    const auto mismatches = compareBuildValues(m_buildValues, found);
+    if (mismatches.empty()) { return; }
+
+    QStringList logged;
+    for (const auto& mismatch : mismatches) {
+        record.details.append(describe(mismatch));
+        logged.append(QStringLiteral("%1: expected %2, found %3")
+                          .arg(mismatch.name, orNone(mismatch.expected),
+                               orNone(mismatch.found)));
+    }
+    record.state  = PluginState::Incompatible;
+    record.reason = record.details.takeFirst();
+    m_logger->error(
+        "Plugin {}, built with {} for aIDE revision {}, is incompatible: {}",
+        idOf(record), textOf(found, "compiler"), textOf(found, "aideRevision"),
+        logged.join(QStringLiteral("; ")).toStdString());
 }
 
 void PluginManager::startPlugins()

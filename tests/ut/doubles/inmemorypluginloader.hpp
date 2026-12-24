@@ -36,7 +36,12 @@ namespace aide::test
         /// Adds a plugin with a valid descriptor: name "Name of <id>",
         /// version 1.2.3, vendor "Acme".
         void addPlugin(const QString& installLocation, const QString& id,
-                       InMemoryPlugin plugin = {});
+                       InMemoryPlugin plugin          = {},
+                       const QJsonObject& builtValues = buildValues());
+
+        /// The build values of an aIDE that runs the plugins added without
+        /// others.
+        [[nodiscard]] static QJsonObject buildValues();
 
         /// Adds a plugin library with the given embedded metadata.
         void addLibrary(const QString& installLocation, const QString& id,

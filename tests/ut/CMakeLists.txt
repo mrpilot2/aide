@@ -161,6 +161,8 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/notifications/notificationmanagertest.cpp
       core/platform/desktopentrynameresolvertest.cpp
       core/platform/urllauncherresolvertest.cpp
+      core/plugins/buildvaluestest.cpp
+      core/plugins/incompatiblepluginsnotifiertest.cpp
       core/plugins/plugindescriptorreadertest.cpp
       core/plugins/pluginmanagertest.cpp
       core/settings/aidesettingsprovidertest.cpp
@@ -361,7 +363,36 @@ if(BUILD_SHARED_LIBS)
     HEADER plugins/failing/failingplugin.hpp
     SOURCES plugins/failing/failingplugin.cpp
   )
-  foreach(plugin IN ITEMS aide_test_plugin_minimal aide_test_plugin_failing)
+  # The minimal plugin again, but seemingly built with another Qt and spdlog.
+  set(_AIDE_TEST_PLUGIN_BUILD_VALUES [[{"qt": "6.0.0", "spdlog": "1.0.0"}]])
+  aide_add_plugin(
+    aide_test_plugin_incompatible
+    DESCRIPTOR plugins/incompatible/plugin.json
+    CLASS aide::test::MinimalPlugin
+    HEADER plugins/minimal/minimalplugin.hpp
+    SOURCES plugins/minimal/minimalplugin.cpp
+  )
+  unset(_AIDE_TEST_PLUGIN_BUILD_VALUES)
+  set(
+    test_plugins
+    aide_test_plugin_minimal
+    aide_test_plugin_failing
+    aide_test_plugin_incompatible
+  )
+  # Linkers other than ELF ones refuse a library with an undefined symbol.
+  if(UNIX AND NOT APPLE)
+    aide_add_plugin(
+      aide_test_plugin_unresolved
+      DESCRIPTOR plugins/unresolved/plugin.json
+      CLASS aide::test::UnresolvedPlugin
+      HEADER plugins/unresolved/unresolvedplugin.hpp
+      SOURCES plugins/unresolved/unresolvedplugin.cpp
+    )
+    # Some toolchains resolve all symbols on loading by default.
+    target_link_options(aide_test_plugin_unresolved PRIVATE LINKER:-z,lazy)
+    list(APPEND test_plugins aide_test_plugin_unresolved)
+  endif()
+  foreach(plugin IN LISTS test_plugins)
     target_include_directories(
       ${plugin}
       PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/plugins
@@ -406,11 +437,7 @@ if(BUILD_SHARED_LIBS)
       Aide::AideUtils
       Aide::AideWidgets
   )
-  add_dependencies(
-    ut.aide.plugins
-    aide_test_plugin_minimal
-    aide_test_plugin_failing
-  )
+  add_dependencies(ut.aide.plugins ${test_plugins})
   if(APPLE)
     add_custom_command(
       TARGET ut.aide.plugins

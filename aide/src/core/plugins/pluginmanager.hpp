@@ -5,6 +5,7 @@
 #include <optional>
 #include <vector>
 
+#include <QJsonObject>
 #include <QString>
 #include <QStringList>
 
@@ -20,6 +21,8 @@ namespace aide::core
     /// What has become of a Plugin in the current session.
     enum class PluginState
     {
+        /// Built for something else than this aIDE; never loaded.
+        Incompatible,
         NotRunning,
         Running,
         Failed,
@@ -29,8 +32,11 @@ namespace aide::core
     {
         PluginDescriptor descriptor;
         PluginState state{PluginState::NotRunning};
-        /// Why the Plugin is Failed; empty in the other states.
+        /// Why the Plugin is Incompatible or Failed, for the user; empty in the
+        /// other states.
         QString reason;
+        /// The further reasons why it is Incompatible.
+        QStringList details;
     };
 
     /**
@@ -42,8 +48,10 @@ namespace aide::core
     public:
         /// Finds the Plugins, without running their code.
         /// @param installLocations absolute paths.
+        /// @param buildValues aideBuildValues(), which a Plugin must have been
+        /// built with too.
         PluginManager(PluginLoader& loader, const QStringList& installLocations,
-                      LoggerPtr logger);
+                      QJsonObject buildValues, LoggerPtr logger);
 
         /// Stops the Plugins that are still running.
         ~PluginManager();
@@ -75,6 +83,11 @@ namespace aide::core
 
         void findPlugins(const QString& installLocation);
 
+        /// Makes the Plugin Incompatible if it was built with other values
+        /// than aIDE.
+        void checkCompatibility(PluginRecord& record,
+                                const QJsonObject& metadata) const;
+
         void start(Entry& entry);
 
         void stop(Entry& entry);
@@ -83,6 +96,7 @@ namespace aide::core
         [[nodiscard]] std::optional<QString> tryStart(Entry& entry);
 
         PluginLoader& m_loader;
+        QJsonObject m_buildValues;
         LoggerPtr m_logger;
         std::vector<Entry> m_entries;
     };

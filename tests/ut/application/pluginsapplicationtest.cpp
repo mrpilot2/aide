@@ -10,12 +10,15 @@
 
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/notificationmanagerinterface.hpp>
 
 #include "pluginevents.hpp"
+#include "storedsettingsguard.hpp"
 #include "temporaryinstalllocation.hpp"
 
 using aide::Application;
 using aide::ApplicationConfig;
+using aide::test::StoredSettingsGuard;
 using aide::test::takePluginEvents;
 using aide::test::TemporaryInstallLocation;
 
@@ -96,6 +99,30 @@ TEST_CASE_METHOD(PluginsFixture, "A failing plugin doesn't affect the others",
 
     REQUIRE(takePluginEvents() ==
             Events{"start Failing", "start Minimal", "stop Minimal"});
+}
+
+TEST_CASE_METHOD(PluginsFixture,
+                 "A plugin built for something else is reported, not run",
+                 "[Application][Plugins]")
+{
+    const StoredSettingsGuard settings;
+    location.install("test.incompatible");
+    location.install("test.minimal");
+
+    auto app = createApplication(configFor(location.path()));
+    app->startPlugins();
+
+    REQUIRE(takePluginEvents() == Events{"start Minimal"});
+    const auto posted = app->notificationManager().notifications();
+    REQUIRE(posted.size() == 1);
+    REQUIRE(posted.front().content.contains("Incompatible: "));
+    REQUIRE(posted.front().content.contains("6.0.0"));
+
+    // Said once, so not again at the next start.
+    app.reset();
+    app = createApplication(configFor(location.path()));
+    app->startPlugins();
+    REQUIRE(app->notificationManager().notifications().empty());
 }
 
 TEST_CASE_METHOD(PluginsFixture,
