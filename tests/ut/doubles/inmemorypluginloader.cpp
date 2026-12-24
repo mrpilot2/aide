@@ -1,5 +1,6 @@
 #include "inmemorypluginloader.hpp"
 
+#include <exception>
 #include <utility>
 
 using aide::PluginContext;
@@ -24,7 +25,16 @@ namespace
             if (m_hooks.onConstruct) { m_hooks.onConstruct(); }
         }
 
-        ~HookedPlugin() override { m_events->push_back("destroy " + m_id); }
+        ~HookedPlugin() override
+        {
+            try {
+                m_events->push_back("destroy " + m_id);
+            }
+            catch (...) {
+                // Out of memory: the test can't go on without the event.
+                std::terminate();
+            }
+        }
 
         HookedPlugin(const HookedPlugin&)            = delete;
         HookedPlugin& operator=(const HookedPlugin&) = delete;
