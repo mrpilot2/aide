@@ -2043,6 +2043,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-addpluginlocation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function addPluginLocation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-pluginlocations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function pluginLocations
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2090,7 +2112,7 @@
 <tbody>
 <tr>
 <td>enum class</td>
-<td><strong><a href="./#enum-feature">Feature</a></strong> { ViewFullscreenAction, ShowLogInFileManagerAction, ReportBugAction, Help, ToolWindows}<br>Built-in features that a consumer can switch on or off.</td>
+<td><strong><a href="./#enum-feature">Feature</a></strong> { ViewFullscreenAction, ShowLogInFileManagerAction, ReportBugAction, Help, ToolWindows, Plugins}<br>Built-in features that a consumer can switch on or off.</td>
 </tr>
 </tbody>
 </table>
@@ -2195,13 +2217,21 @@
 <td>const <a href="../structaide_1_1AppearanceRegistrations/">AppearanceRegistrations</a> &amp;</td>
 <td><strong><a href="./#function-appearanceregistrations">appearanceRegistrations</a></strong>() const<br>Everything passed to <a href="./#function-definetoken">defineToken()</a>, <a href="./#function-addstylesheet">addStyleSheet()</a> and <a href="./#function-registertheme">registerTheme()</a>, in registration order.</td>
 </tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-addpluginlocation">addPluginLocation</a></strong>(const QString &amp; path)<br>Adds an Install Location: a folder in which aIDE looks for Plugins, one folder per Plugin directly inside it.</td>
+</tr>
+<tr>
+<td>QStringList</td>
+<td><strong><a href="./#function-pluginlocations">pluginLocations</a></strong>() const<br>The paths passed to <a href="./#function-addpluginlocation">addPluginLocation()</a>, in that order.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="p">;</span>
 </code></pre></div>
 <p>Consumer-facing set of built-in feature toggles for aIDE. </p>
-<p>A client fills in an <a href="./">ApplicationConfig</a> programmatically and hands it to the <a href="../classaide_1_1Application/">aide::Application</a> at construction time to declare which built-in features the application uses. Every feature defaults to enabled, so a zero-configuration application behaves exactly like today's aIDE - with three documented exceptions. ShowLogInFileManagerAction and ReportBugAction default to disabled since they are only appropriate for developer-facing consumer applications and would otherwise expose concepts (the log file, aIDE's own issue tracker) that end users of most aIDE-based applications have no reason to know about. ToolWindows defaults to disabled so existing applications keep their main window unchanged, and it can only be enabled when aIDE was built with the Tool Windows component (see <a href="./#function-isavailable">isAvailable()</a>).</p>
+<p>A client fills in an <a href="./">ApplicationConfig</a> programmatically and hands it to the <a href="../classaide_1_1Application/">aide::Application</a> at construction time to declare which built-in features the application uses. Every feature defaults to enabled, so a zero-configuration application behaves exactly like today's aIDE - with four documented exceptions. ShowLogInFileManagerAction and ReportBugAction default to disabled since they are only appropriate for developer-facing consumer applications and would otherwise expose concepts (the log file, aIDE's own issue tracker) that end users of most aIDE-based applications have no reason to know about. ToolWindows defaults to disabled so existing applications keep their main window unchanged, and it can only be enabled when aIDE was built with the Tool Windows component (see <a href="./#function-isavailable">isAvailable()</a>). Plugins defaults to disabled because loading third-party code is the client's decision, and it can only be enabled when aIDE is built as shared libraries.</p>
 <p>The type is an ordinary copyable value with a private implementation (pImpl) so its binary layout stays stable as new toggles are added: growing the configuration is an additive enum value plus a default-table entry, never a public layout change. Copies deep-copy their overrides, so a copy can be modified without affecting the original. </p>
 <h2 id="public-types-documentation">Public Types Documentation<a class="headerlink" href="#public-types-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="enum-feature">enum Feature<a class="headerlink" href="#enum-feature" title="Permanent link">&para;</a></h3>
@@ -2239,6 +2269,11 @@
 <td></td>
 <td>Tool Windows: the main window hosts a docking area around the central widget. Defaults to disabled, and stays disabled unless aIDE was built with the Tool Windows component (AIDE_ENABLE_TOOL_WINDOWS, see <a href="./#function-isavailable">isAvailable()</a>).</td>
 </tr>
+<tr>
+<td>Plugins</td>
+<td></td>
+<td>Plugins: <a href="../classaide_1_1Application/#function-startplugins">Application::startPlugins()</a> loads and starts the Plugins found in the Install Locations (<a href="./#function-addpluginlocation">addPluginLocation()</a>). Defaults to disabled, and stays disabled unless aIDE is built as shared libraries (see <a href="./#function-isavailable">isAvailable()</a>).</td>
+</tr>
 </tbody>
 </table>
 <p>Built-in features that a consumer can switch on or off. </p>
@@ -2250,7 +2285,7 @@
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Whether this aIDE build provides <code>feature</code> at all. </p>
-<p>Only <a href="./#enumvalue-toolwindows">Feature::ToolWindows</a> depends on the build: it is available when aIDE was built with the Tool Windows component. Enabling an unavailable feature logs a warning and leaves it disabled. </p>
+<p>Two features depend on the build: <a href="./#enumvalue-toolwindows">Feature::ToolWindows</a> is available when aIDE was built with the Tool Windows component, <a href="./#enumvalue-plugins">Feature::Plugins</a> when aIDE was built as shared libraries. Enabling an unavailable feature logs a warning and leaves it disabled. </p>
 <h3 id="function-applicationconfig">function ApplicationConfig<a class="headerlink" href="#function-applicationconfig" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ApplicationConfig</span><span class="p">()</span>
 </code></pre></div>
@@ -2389,8 +2424,20 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">const</span><span class="w"> </span><span class="n">AppearanceRegistrations</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearanceRegistrations</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Everything passed to <a href="./#function-definetoken">defineToken()</a>, <a href="./#function-addstylesheet">addStyleSheet()</a> and <a href="./#function-registertheme">registerTheme()</a>, in registration order. </p>
+<h3 id="function-addpluginlocation">function addPluginLocation<a class="headerlink" href="#function-addpluginlocation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">addPluginLocation</span><span class="p">(</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">path</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Adds an Install Location: a folder in which aIDE looks for Plugins, one folder per Plugin directly inside it. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p><code>path</code> is absolute or relative to the application's folder (QCoreApplication::applicationDirPath()). A folder that doesn't exist is skipped. There is no default Install Location. Only used with <a href="./#enumvalue-plugins">Feature::Plugins</a> on. </p>
+<h3 id="function-pluginlocations">function pluginLocations<a class="headerlink" href="#function-pluginlocations" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">pluginLocations</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The paths passed to <a href="./#function-addpluginlocation">addPluginLocation()</a>, in that order. </p>
 <hr />
-<p>Updated on 2026-12-23 at 20:40:09 +0000</p>
+<p>Updated on 2026-12-24 at 10:55:10 +0000</p>
 
 
 

@@ -639,6 +639,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#close-checks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1901,6 +1912,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#close-checks" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2056,6 +2078,14 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">exec</span><span class="p">();</span>
 </code></pre></div>
 <p>This is the standard <code>QApplication::exec()</code> — it blocks until the application quits.</p>
+<hr />
+<h2 id="plugins">Plugins<a class="headerlink" href="#plugins" title="Permanent link">&para;</a></h2>
+<p>With <a href="../application-config/#plugins"><code>Feature::Plugins</code></a> on, constructing <code>Application</code> finds the Plugins and reads their descriptors without running any of their code. Call <code>app.startPlugins()</code> before <code>exec()</code> to load and start them, in the order of their Plugin IDs.</p>
+<ul>
+<li>A Plugin that can't be loaded, returns a failure from <code>start()</code> or throws is logged as an error with the reason. The other Plugins and the application carry on.</li>
+<li>Plugins stop in the reverse order when the application quits (<code>QCoreApplication::aboutToQuit</code>), or when <code>Application</code> is destroyed if the event loop never ran.</li>
+<li>aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.</li>
+</ul>
 <hr />
 <h2 id="close-checks">Close Checks<a class="headerlink" href="#close-checks" title="Permanent link">&para;</a></h2>
 <p>A Close Check is a question aIDE asks before the application closes, for example because of unsaved work. It answers <code>GoOn</code> or <code>StayOpen</code> and may show its own modal dialog first:</p>

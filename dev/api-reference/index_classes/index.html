@@ -1843,6 +1843,12 @@
 </li>
 <li><strong>class <a href="../classaide_1_1NotificationManagerInterface/">NotificationManagerInterface</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1PlatformIconBaseline/">PlatformIconBaseline</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1PluginContext/">PluginContext</a></strong> <br>What a Plugin is given when it starts. </li>
+<li><strong>class <a href="../classaide_1_1PluginDescriptor/">PluginDescriptor</a></strong> <br>What a Plugin declares about itself in its plugin.json; readable without running the Plugin. </li>
+<li><strong>class <a href="../classaide_1_1PluginFactoryInterface/">PluginFactoryInterface</a></strong> <br>The entry point of a plugin library. aide_add_plugin() generates the class that implements it; Plugin authors don't use it. </li>
+<li><strong>class <a href="../classaide_1_1PluginId/">PluginId</a></strong> <br>Identifies a Plugin: a dot-separated text such as <code>com.acme.myplugin</code>, unique and never changed once published. </li>
+<li><strong>class <a href="../classaide_1_1PluginInterface/">PluginInterface</a></strong> <br>The class a Plugin implements; aide_add_plugin() names it in CLASS. It needs a default constructor, but needn't be a QObject. </li>
+<li><strong>class <a href="../classaide_1_1PluginStartResult/">PluginStartResult</a></strong> <br>Whether a Plugin started; if not, with the reason for the user. </li>
 <li><strong>class <a href="../classaide_1_1QtLogSink/">QtLogSink</a></strong> <br>A thread-safe spdlog sink that makes log records available to Qt code. </li>
 <li><strong>class <a href="../classaide_1_1QtSettings/">QtSettings</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1SettingsInterface/">SettingsInterface</a></strong> </li>
@@ -1890,6 +1896,16 @@
 <li><strong>class <a href="../classaide_1_1core_1_1OsFileManagerLauncher/">OsFileManagerLauncher</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1OsUrlLauncher/">OsUrlLauncher</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PendingKeymapState/">PendingKeymapState</a></strong> </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1PluginDescriptorResult/">PluginDescriptorResult</a></strong> </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1PluginLibrary/">PluginLibrary</a></strong> <br>A plugin library in an Install Location that has not been loaded. </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1PluginLoadResult/">PluginLoadResult</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a></strong> <br>Finds and loads plugin libraries. The seam between the plugin system's rules and real libraries: <a href="">QtPluginLoader</a> in an application, an in-memory fake in tests. </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginManager/">PluginManager</a></strong> <br>Finds the Plugins in the Install Locations when it is created, and starts and stops them. Used on the GUI thread only. <ul>
+<li><strong>struct <a href="../structaide_1_1core_1_1PluginManager_1_1Entry/">Entry</a></strong> </li>
+</ul>
+</li>
+<li><strong>struct <a href="../structaide_1_1core_1_1PluginRecord/">PluginRecord</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1core_1_1QtPluginLoader/">QtPluginLoader</a></strong> <br>The <a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> for real libraries, built with aide_add_plugin(). </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ReportBugUseCase/">ReportBugUseCase</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1SearchHistory/">SearchHistory</a></strong> <br>Persisted list of the most recent settings-dialog searches. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1SettingsDialogChangePageController/">SettingsDialogChangePageController</a></strong> </li>
@@ -2036,7 +2052,7 @@
 </li>
 </ul>
 <hr />
-<p>Updated on 2026-12-23 at 20:40:09 +0000</p>
+<p>Updated on 2026-12-24 at 10:55:10 +0000</p>
 
 
 
