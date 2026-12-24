@@ -1848,6 +1848,7 @@
 <li><strong>class <a href="../classaide_1_1PluginFactoryInterface/">PluginFactoryInterface</a></strong> <br>The entry point of a plugin library. aide_add_plugin() generates the class that implements it; Plugin authors don't use it. </li>
 <li><strong>class <a href="../classaide_1_1PluginId/">PluginId</a></strong> <br>Identifies a Plugin: a dot-separated text such as <code>com.acme.myplugin</code>, unique and never changed once published. </li>
 <li><strong>class <a href="../classaide_1_1PluginInterface/">PluginInterface</a></strong> <br>The class a Plugin implements; aide_add_plugin() names it in CLASS. It needs a default constructor, but needn't be a QObject. </li>
+<li><strong>struct <a href="../structaide_1_1PluginSdkInfo/">PluginSdkInfo</a></strong> <br>What a Plugin must have been built for to run in a client application. aide_add_plugin_sdk() generates a function that returns it, for <a href="../classaide_1_1ApplicationConfig/#function-setpluginsdk">ApplicationConfig::setPluginSdk()</a>; don't write the values by hand. </li>
 <li><strong>class <a href="../classaide_1_1PluginStartResult/">PluginStartResult</a></strong> <br>Whether a Plugin started; if not, with the reason for the user. </li>
 <li><strong>class <a href="../classaide_1_1QtLogSink/">QtLogSink</a></strong> <br>A thread-safe spdlog sink that makes log records available to Qt code. </li>
 <li><strong>class <a href="../classaide_1_1QtSettings/">QtSettings</a></strong> </li>
@@ -1909,6 +1910,7 @@
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginRecord/">PluginRecord</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1QtPluginLoader/">QtPluginLoader</a></strong> <br>The <a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> for real libraries, built with aide_add_plugin(). </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ReportBugUseCase/">ReportBugUseCase</a></strong> </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1RunningApplication/">RunningApplication</a></strong> <br>What a Plugin must fit to run. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1SearchHistory/">SearchHistory</a></strong> <br>Persisted list of the most recent settings-dialog searches. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1SettingsDialogChangePageController/">SettingsDialogChangePageController</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1SettingsDialogGeometryAndState/">SettingsDialogGeometryAndState</a></strong> </li>
@@ -2055,7 +2057,7 @@
 </li>
 </ul>
 <hr />
-<p>Updated on 2026-12-24 at 12:37:54 +0000</p>
+<p>Updated on 2026-12-24 at 14:51:47 +0000</p>
 
 
 

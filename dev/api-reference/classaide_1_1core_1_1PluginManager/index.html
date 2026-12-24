@@ -1886,7 +1886,7 @@
 <tbody>
 <tr>
 <td></td>
-<td><strong><a href="./#function-pluginmanager">PluginManager</a></strong>(<a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> &amp; loader, const QStringList &amp; installLocations, QJsonObject buildValues, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger)</td>
+<td><strong><a href="./#function-pluginmanager">PluginManager</a></strong>(<a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> &amp; loader, const QStringList &amp; installLocations, <a href="../structaide_1_1core_1_1RunningApplication/">RunningApplication</a> application, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger)</td>
 </tr>
 <tr>
 <td></td>
@@ -1927,14 +1927,14 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">PluginManager</span><span class="p">(</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">PluginLoader</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">loader</span><span class="p">,</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">installLocations</span><span class="p">,</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">QJsonObject</span><span class="w"> </span><span class="n">buildValues</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">RunningApplication</span><span class="w"> </span><span class="n">application</span><span class="p">,</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters</strong>: </p>
 <ul>
 <li><strong>installLocations</strong> absolute paths. </li>
-<li><strong>buildValues</strong> <a href="../namespaceaide_1_1core/#function-aidebuildvalues">aideBuildValues()</a>, which a Plugin must have been built with too. </li>
+<li><strong>application</strong> what the Plugins must have been built for; without Plugin SDK info they are all Incompatible. </li>
 </ul>
 <p>Finds the Plugins, without running their code. </p>
 <h3 id="function-pluginmanager_1">function ~PluginManager<a class="headerlink" href="#function-pluginmanager_1" title="Permanent link">&para;</a></h3>
@@ -1974,7 +1974,7 @@
 </code></pre></div>
 <p>The Plugins found, sorted by Plugin ID. </p>
 <hr />
-<p>Updated on 2026-12-24 at 12:37:54 +0000</p>
+<p>Updated on 2026-12-24 at 14:51:47 +0000</p>
 
 
 

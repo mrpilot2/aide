@@ -2082,7 +2082,7 @@
 <h2 id="plugins">Plugins<a class="headerlink" href="#plugins" title="Permanent link">&para;</a></h2>
 <p>With <a href="../application-config/#plugins"><code>Feature::Plugins</code></a> on, constructing <code>Application</code> finds the Plugins and reads their descriptors without running any of their code. Call <code>app.startPlugins()</code> before <code>exec()</code> to load and start them, in the order of their Plugin IDs.</p>
 <ul>
-<li>A Plugin that was built for another aIDE or Qt is never loaded; the user gets a notification (see <a href="../application-config/#compatibility">Compatibility</a>).</li>
+<li>A Plugin that was built for another application, Plugin API Version, aIDE or Qt is never loaded; the user gets a notification (see <a href="../application-config/#compatibility">Compatibility</a>).</li>
 <li>A Plugin that can't be loaded, returns a failure from <code>start()</code> or throws is logged as an error with the reason. The other Plugins and the application carry on.</li>
 <li>Plugins stop in the reverse order when the application quits (<code>QCoreApplication::aboutToQuit</code>), or when <code>Application</code> is destroyed if the event loop never ran.</li>
 <li>aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.</li>

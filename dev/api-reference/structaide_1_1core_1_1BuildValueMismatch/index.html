@@ -1785,10 +1785,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-isversion" class="md-nav__link">
+  <a href="#variable-kind" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable isVersion
+        variable kind
       
     </span>
   </a>
@@ -1846,22 +1846,22 @@
 </tr>
 <tr>
 <td>QString</td>
-<td><strong><a href="./#variable-expected">expected</a></strong> <br>The values of aIDE and of the Plugin; empty if there is none.</td>
+<td><strong><a href="./#variable-expected">expected</a></strong></td>
 </tr>
 <tr>
 <td>QString</td>
 <td><strong><a href="./#variable-found">found</a></strong></td>
 </tr>
 <tr>
-<td>bool</td>
-<td><strong><a href="./#variable-isversion">isVersion</a></strong> <br>Whether these are versions; otherwise compiler settings.</td>
+<td><a href="../namespaceaide_1_1core/#enum-buildvaluekind">BuildValueKind</a></td>
+<td><strong><a href="./#variable-kind">kind</a></strong></td>
 </tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">BuildValueMismatch</span><span class="p">;</span>
 </code></pre></div>
-<p>Something a Plugin was built with that differs from what aIDE was built with. </p>
+<p>Something a Plugin was built for or with that differs from the running application. </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-name">variable name<a class="headerlink" href="#variable-name" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">{</span><span class="nb">nullptr</span><span class="p">};</span>
@@ -1870,16 +1870,15 @@
 <h3 id="variable-expected">variable expected<a class="headerlink" href="#variable-expected" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">expected</span><span class="p">;</span>
 </code></pre></div>
-<p>The values of aIDE and of the Plugin; empty if there is none. </p>
+<p>The values of the application and of the Plugin; empty if there is none. </p>
 <h3 id="variable-found">variable found<a class="headerlink" href="#variable-found" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">found</span><span class="p">;</span>
 </code></pre></div>
-<h3 id="variable-isversion">variable isVersion<a class="headerlink" href="#variable-isversion" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isVersion</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
+<h3 id="variable-kind">variable kind<a class="headerlink" href="#variable-kind" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">BuildValueKind</span><span class="w"> </span><span class="n">kind</span><span class="w"> </span><span class="p">{};</span>
 </code></pre></div>
-<p>Whether these are versions; otherwise compiler settings. </p>
 <hr />
-<p>Updated on 2026-12-24 at 12:37:54 +0000</p>
+<p>Updated on 2026-12-24 at 14:51:47 +0000</p>
 
 
 
