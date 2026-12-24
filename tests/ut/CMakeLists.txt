@@ -349,8 +349,10 @@ endif()
 # Tests with real plugin libraries, which need a shared aIDE. Everything else
 # about plugins is tested in ut.aide through doubles/inmemorypluginloader.hpp.
 if(BUILD_SHARED_LIBS)
+  add_subdirectory(plugins/sdk EXCLUDE_FROM_ALL)
   aide_add_plugin(
     aide_test_plugin_minimal
+    SDK AideTest::aide_test_plugin_sdk
     DESCRIPTOR plugins/minimal/plugin.json
     CLASS aide::test::MinimalPlugin
     HEADER plugins/minimal/minimalplugin.hpp
@@ -358,6 +360,7 @@ if(BUILD_SHARED_LIBS)
   )
   aide_add_plugin(
     aide_test_plugin_failing
+    SDK AideTest::aide_test_plugin_sdk
     DESCRIPTOR plugins/failing/plugin.json
     CLASS aide::test::FailingPlugin
     HEADER plugins/failing/failingplugin.hpp
@@ -367,6 +370,7 @@ if(BUILD_SHARED_LIBS)
   set(_AIDE_TEST_PLUGIN_BUILD_VALUES [[{"qt": "6.0.0", "spdlog": "1.0.0"}]])
   aide_add_plugin(
     aide_test_plugin_incompatible
+    SDK AideTest::aide_test_plugin_sdk
     DESCRIPTOR plugins/incompatible/plugin.json
     CLASS aide::test::MinimalPlugin
     HEADER plugins/minimal/minimalplugin.hpp
@@ -383,6 +387,7 @@ if(BUILD_SHARED_LIBS)
   if(UNIX AND NOT APPLE)
     aide_add_plugin(
       aide_test_plugin_unresolved
+      SDK AideTest::aide_test_plugin_sdk
       DESCRIPTOR plugins/unresolved/plugin.json
       CLASS aide::test::UnresolvedPlugin
       HEADER plugins/unresolved/unresolvedplugin.hpp
@@ -423,6 +428,7 @@ if(BUILD_SHARED_LIBS)
     PRIVATE
       aide_catch_main_application
       aide_test_mocks
+      AideTest::aide_test_plugin_sdk
       Qt::Core
       Qt::Widgets
       Qt::Test
@@ -493,6 +499,47 @@ aide_discover_unit_tests(ut.aide)
 aide_discover_unit_tests(ut.aide.application)
 if(TARGET ut.aide.plugins)
   aide_discover_unit_tests(ut.aide.plugins)
+endif()
+
+# The Plugin SDK package as plugin authors use it: install it, then build a
+# plugin with it in a project of its own. Linux only: finding aIDE and its
+# dependencies from another project isn't set up for the others.
+if(BUILD_SHARED_LIBS AND UNIX AND NOT APPLE)
+  set(installed_sdk "${CMAKE_CURRENT_BINARY_DIR}/installed-plugin-sdk")
+  # aIDE's package: the installed one, or the one in the build tree.
+  if(AideQt6_DIR)
+    set(aide_package_dir "${AideQt6_DIR}")
+  else()
+    set(aide_package_dir "${CMAKE_BINARY_DIR}")
+  endif()
+  add_test(
+    NAME "The test Plugin SDK is installed"
+    COMMAND
+      ${CMAKE_COMMAND} --install ${CMAKE_CURRENT_BINARY_DIR}/plugins/sdk
+      --prefix ${installed_sdk} --config $<CONFIG>
+  )
+  set_tests_properties(
+    "The test Plugin SDK is installed"
+    PROPERTIES FIXTURES_SETUP installed_plugin_sdk
+  )
+  add_test(
+    NAME "A plugin builds against the installed Plugin SDK"
+    COMMAND
+      ${CMAKE_CTEST_COMMAND} --build-and-test
+      ${CMAKE_CURRENT_SOURCE_DIR}/plugins/outoftree
+      ${CMAKE_CURRENT_BINARY_DIR}/plugins/outoftree --build-generator
+      ${CMAKE_GENERATOR} --build-makeprogram ${CMAKE_MAKE_PROGRAM}
+      --build-options -DCMAKE_BUILD_TYPE=$<CONFIG>
+      -DCMAKE_CXX_COMPILER=${CMAKE_CXX_COMPILER}
+      -DCMAKE_PREFIX_PATH=${installed_sdk} -DAideQt6_DIR=${aide_package_dir}
+      -Dspdlog_DIR=${spdlog_DIR} -Dfmt_DIR=${fmt_DIR}
+      -Dqtadvanceddocking-qt6_DIR=${qtadvanceddocking-qt6_DIR}
+      -DQt6_DIR=${Qt6_DIR}
+  )
+  set_tests_properties(
+    "A plugin builds against the installed Plugin SDK"
+    PROPERTIES FIXTURES_REQUIRED installed_plugin_sdk
+  )
 endif()
 
 # Setup fixture that clears stale coverage data before the instrumented test

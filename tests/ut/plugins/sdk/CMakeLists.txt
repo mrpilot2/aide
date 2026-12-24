@@ -1,0 +1,35 @@
+# The Plugin SDK of the imaginary application the test plugins are built for.
+# Added with EXCLUDE_FROM_ALL, so installing aIDE doesn't install it.
+cmake_minimum_required(VERSION 3.26)
+
+project(aide_test_plugin_sdk LANGUAGES CXX VERSION 1.2.3)
+
+# A shared library that belongs to the application's Services.
+add_library(aide_test_service SHARED src/greeting.cpp)
+target_sources(
+  aide_test_service
+  PUBLIC FILE_SET HEADERS BASE_DIRS include FILES include/aidetest/greeting.hpp
+)
+set_target_properties(
+  aide_test_service
+  PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON
+)
+target_link_libraries(
+  aide_test_service
+  PUBLIC Qt::Core
+  PRIVATE
+    $<BUILD_LOCAL_INTERFACE:aide_options>
+    $<BUILD_LOCAL_INTERFACE:aide_warnings>
+    $<BUILD_LOCAL_INTERFACE:aide_coverage>
+)
+
+aide_add_plugin_sdk(
+  aide_test_plugin_sdk
+  NAMESPACE AideTest::
+  PACKAGE AideTestPluginSdk
+  APPLICATION_ID org.aide.test-application
+  HEADERS
+    BASE_DIRS include
+    FILES include/aidetest/greetingservice.hpp
+  LIBRARIES aide_test_service
+)

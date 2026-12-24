@@ -196,6 +196,14 @@
         <translation>(कोई नहीं)</translation>
     </message>
     <message>
+        <source>Built for the application %1, not for %2</source>
+        <translation>एप्लिकेशन %1 के लिए बनाया गया, %2 के लिए नहीं</translation>
+    </message>
+    <message>
+        <source>Built for %1 plugin API %2, this version needs %3</source>
+        <translation>%1 प्लगइन API %2 के लिए बनाया गया, इस संस्करण को %3 चाहिए</translation>
+    </message>
+    <message>
         <source>Built for %1 %2, this application uses %1 %3</source>
         <translation>%1 %2 के लिए बनाया गया, यह एप्लिकेशन %1 %3 का उपयोग करता है</translation>
     </message>
@@ -282,6 +290,10 @@
 </context>
 <context>
     <name>aide::core::PluginManager</name>
+    <message>
+        <source>%1 isn&apos;t set up to run plugins</source>
+        <translation>%1 प्लगइन चलाने के लिए सेट अप नहीं है</translation>
+    </message>
     <message>
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>यह नहीं बताता कि इसे aIDE और Qt के किन संस्करणों के लिए बनाया गया था</translation>

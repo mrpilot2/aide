@@ -133,6 +133,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginfactoryinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginid.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/plugininterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginsdkinfo.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/stylesheethandle.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/theme.hpp

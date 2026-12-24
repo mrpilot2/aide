@@ -16,9 +16,11 @@
 
 using aide::PluginContext;
 using aide::PluginId;
+using aide::PluginSdkInfo;
 using aide::PluginStartResult;
 using aide::core::PluginManager;
 using aide::core::PluginState;
+using aide::core::RunningApplication;
 using aide::test::InMemoryPluginLoader;
 using aide::test::RecordingLogger;
 
@@ -29,10 +31,18 @@ namespace
     struct PluginManagerFixture
     {
         [[nodiscard]] std::unique_ptr<PluginManager> createManager(
-            const QStringList& locations = {"/plugins"})
+            const QStringList& locations = {"/plugins"},
+            const PluginSdkInfo& sdk     = {
+                    .applicationId    = "com.example.myapplication",
+                    .pluginApiVersion = "4"})
         {
             return std::make_unique<PluginManager>(
-                loader, locations, InMemoryPluginLoader::buildValues(), logger);
+                loader, locations,
+                RunningApplication{
+                    .displayName = "MyApplication",
+                    .sdk         = sdk,
+                    .buildValues = InMemoryPluginLoader::aideBuildValues()},
+                logger);
         }
 
         // The first plugin with the given ID; fails the test if there is none.
@@ -138,6 +148,85 @@ TEST_CASE_METHOD(
         "C++ standard library: expected libstdc++, found libc++"));
     REQUIRE(logger->hasErrorMentioning("Clang 20.1.0"));
     REQUIRE(logger->hasErrorMentioning("GNU 15.2.0"));
+}
+
+TEST_CASE_METHOD(
+    PluginManagerFixture,
+    "A plugin built for another Plugin API Version is Incompatible and not run",
+    "[Plugins]")
+{
+    auto values                = InMemoryPluginLoader::buildValues();
+    values["pluginApiVersion"] = "3";
+    values["qt"]               = "6.5.0";
+    loader.addPlugin("/plugins", "com.acme.a", {}, values);
+
+    const auto manager = createManager();
+    manager->startPlugins();
+
+    const auto plugin = record(*manager, "com.acme.a");
+    REQUIRE(plugin.state == PluginState::Incompatible);
+    REQUIRE(plugin.reason ==
+            "Built for MyApplication plugin API 3, this version needs 4");
+    REQUIRE(plugin.details ==
+            QStringList{"Built for Qt 6.5.0, this application uses Qt 6.9.2"});
+    REQUIRE(
+        logger->hasErrorMentioning("Plugin API Version: expected 4, found 3"));
+    REQUIRE(logger->hasErrorMentioning("Qt: expected 6.9.2, found 6.5.0"));
+    REQUIRE(loader.events().empty());
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Plugin API Versions are compared as texts", "[Plugins]")
+{
+    auto values                = InMemoryPluginLoader::buildValues();
+    values["pluginApiVersion"] = "4.0";
+    loader.addPlugin("/plugins", "com.acme.a", {}, values);
+
+    REQUIRE(record(*createManager(), "com.acme.a").state ==
+            PluginState::Incompatible);
+}
+
+TEST_CASE_METHOD(
+    PluginManagerFixture,
+    "A plugin built for another application is Incompatible and not run",
+    "[Plugins]")
+{
+    auto values                = InMemoryPluginLoader::buildValues();
+    values["applicationId"]    = "org.other.app";
+    values["pluginApiVersion"] = "3";
+    loader.addPlugin("/plugins", "com.acme.a", {}, values);
+
+    const auto manager = createManager();
+    manager->startPlugins();
+
+    const auto plugin = record(*manager, "com.acme.a");
+    REQUIRE(plugin.state == PluginState::Incompatible);
+    REQUIRE(plugin.reason ==
+            "Built for the application org.other.app, not for MyApplication");
+    // The other application's Plugin API Version says nothing about this one.
+    REQUIRE(plugin.details.isEmpty());
+    REQUIRE(logger->hasErrorMentioning(
+        "application ID: expected com.example.myapplication, found "
+        "org.other.app"));
+    REQUIRE(
+        logger->hasErrorMentioning("Plugin API Version: expected 4, found 3"));
+    REQUIRE(loader.events().empty());
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "An application without Plugin SDK info runs no plugins",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+
+    const auto manager = createManager({"/plugins"}, PluginSdkInfo{});
+    manager->startPlugins();
+
+    const auto plugin = record(*manager, "com.acme.a");
+    REQUIRE(plugin.state == PluginState::Incompatible);
+    REQUIRE(plugin.reason == "MyApplication isn't set up to run plugins");
+    REQUIRE(logger->hasErrorMentioning("setPluginSdk"));
+    REQUIRE(loader.events().empty());
 }
 
 TEST_CASE_METHOD(PluginManagerFixture,

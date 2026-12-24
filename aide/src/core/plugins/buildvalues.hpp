@@ -6,27 +6,44 @@
 #include <QJsonObject>
 #include <QString>
 
+#include <aide/pluginsdkinfo.hpp>
+
 namespace aide::core
 {
-    /// Something a Plugin was built with that differs from what aIDE was built
-    /// with.
+    enum class BuildValueKind
+    {
+        /// The application a Plugin was built for.
+        ApplicationId,
+        /// The application's Plugin API Version.
+        PluginApiVersion,
+        /// The version of aIDE or a library.
+        LibraryVersion,
+        CompilerSetting,
+    };
+
+    /// Something a Plugin was built for or with that differs from the running
+    /// application.
     struct BuildValueMismatch
     {
         /// What it is, for the log, e.g. "Qt".
         const char* name{nullptr};
-        /// The values of aIDE and of the Plugin; empty if there is none.
+        /// The values of the application and of the Plugin; empty if there is
+        /// none.
         QString expected;
         QString found;
-        /// Whether these are versions; otherwise compiler settings.
-        bool isVersion{false};
+        BuildValueKind kind{};
     };
 
     /**
      * @brief The versions and compiler settings this aIDE was built with, as
      * recorded by aide_record_build_values(). aide_add_plugin() writes the same
-     * object into a Plugin's metadata, under the key "buildValues".
+     * object into a Plugin's metadata, under the key "buildValues", and adds
+     * what the Plugin SDK declares, see addPluginSdk().
      */
     [[nodiscard]] QJsonObject aideBuildValues();
+
+    /// Adds the application ID and the Plugin API Version to @p buildValues.
+    void addPluginSdk(QJsonObject& buildValues, const PluginSdkInfo& sdk);
 
     /**
      * @brief The values that must be equal for a Plugin to run but aren't, the
@@ -37,12 +54,16 @@ namespace aide::core
 
     /// The mismatch with its values, for the user, in the application's
     /// language.
-    [[nodiscard]] QString describe(const BuildValueMismatch& mismatch);
+    /// @param applicationName the running application's display name.
+    [[nodiscard]] QString describe(const BuildValueMismatch& mismatch,
+                                   const QString& applicationName);
 
     /// Why a Plugin with these mismatches, at least one, can't run, for a user
     /// who doesn't know compiler settings.
+    /// @param applicationName the running application's display name.
     [[nodiscard]] QString plainReason(
-        const std::vector<BuildValueMismatch>& mismatches);
+        const std::vector<BuildValueMismatch>& mismatches,
+        const QString& applicationName);
 
     /// The mismatch with its values, for the log.
     [[nodiscard]] QString logText(const BuildValueMismatch& mismatch);

@@ -9,49 +9,68 @@
 // this file is compiled with them.
 #include "aidebuildvalues.hpp"
 
+using aide::core::BuildValueKind;
 using aide::core::BuildValueMismatch;
 
 namespace
 {
+    // aide_add_plugin() writes the values under these keys too.
+    constexpr const char* APPLICATION_ID{"applicationId"};
+    constexpr const char* PLUGIN_API_VERSION{"pluginApiVersion"};
+
     struct ComparedValue
     {
         const char* key;
         // Translated for the user, but not in the log.
         const char* name;
-        bool isVersion;
+        BuildValueKind kind;
     };
 
-    // Everything aide_record_build_values() records, except "aideRevision" and
-    // "compiler". Versions first: they tell a user more.
+    // Everything aide_add_plugin() records, except "aideRevision" and
+    // "compiler". Those that tell a user more come first.
     constexpr std::array COMPARED_VALUES{
-        ComparedValue{.key = "aide", .name = "aIDE", .isVersion = true},
-        ComparedValue{.key = "qt", .name = "Qt", .isVersion = true},
-        ComparedValue{.key = "spdlog", .name = "spdlog", .isVersion = true},
-        ComparedValue{.key = "fmt", .name = "fmt", .isVersion = true},
+        ComparedValue{.key  = APPLICATION_ID,
+                      .name = "application ID",
+                      .kind = BuildValueKind::ApplicationId},
+        ComparedValue{.key  = PLUGIN_API_VERSION,
+                      .name = "Plugin API Version",
+                      .kind = BuildValueKind::PluginApiVersion},
+        ComparedValue{.key  = "aide",
+                      .name = "aIDE",
+                      .kind = BuildValueKind::LibraryVersion},
+        ComparedValue{.key  = "qt",
+                      .name = "Qt",
+                      .kind = BuildValueKind::LibraryVersion},
+        ComparedValue{.key  = "spdlog",
+                      .name = "spdlog",
+                      .kind = BuildValueKind::LibraryVersion},
+        ComparedValue{.key  = "fmt",
+                      .name = "fmt",
+                      .kind = BuildValueKind::LibraryVersion},
         ComparedValue{
             .key  = "abi",
             .name = QT_TRANSLATE_NOOP("aide::core::BuildValues", "C++ ABI"),
-            .isVersion = false},
-        ComparedValue{.key       = "standardLibrary",
-                      .name      = QT_TRANSLATE_NOOP("aide::core::BuildValues",
-                                                     "C++ standard library"),
-                      .isVersion = false},
-        ComparedValue{.key       = "msvcRuntime",
-                      .name      = QT_TRANSLATE_NOOP("aide::core::BuildValues",
-                                                     "MSVC runtime"),
-                      .isVersion = false},
-        ComparedValue{.key       = "_ITERATOR_DEBUG_LEVEL",
-                      .name      = "_ITERATOR_DEBUG_LEVEL",
-                      .isVersion = false},
-        ComparedValue{.key       = "_GLIBCXX_USE_CXX11_ABI",
-                      .name      = "_GLIBCXX_USE_CXX11_ABI",
-                      .isVersion = false},
-        ComparedValue{.key       = "_GLIBCXX_DEBUG",
-                      .name      = "_GLIBCXX_DEBUG",
-                      .isVersion = false},
-        ComparedValue{.key       = "_LIBCPP_ABI_VERSION",
-                      .name      = "_LIBCPP_ABI_VERSION",
-                      .isVersion = false},
+            .kind = BuildValueKind::CompilerSetting},
+        ComparedValue{.key  = "standardLibrary",
+                      .name = QT_TRANSLATE_NOOP("aide::core::BuildValues",
+                                                "C++ standard library"),
+                      .kind = BuildValueKind::CompilerSetting},
+        ComparedValue{.key  = "msvcRuntime",
+                      .name = QT_TRANSLATE_NOOP("aide::core::BuildValues",
+                                                "MSVC runtime"),
+                      .kind = BuildValueKind::CompilerSetting},
+        ComparedValue{.key  = "_ITERATOR_DEBUG_LEVEL",
+                      .name = "_ITERATOR_DEBUG_LEVEL",
+                      .kind = BuildValueKind::CompilerSetting},
+        ComparedValue{.key  = "_GLIBCXX_USE_CXX11_ABI",
+                      .name = "_GLIBCXX_USE_CXX11_ABI",
+                      .kind = BuildValueKind::CompilerSetting},
+        ComparedValue{.key  = "_GLIBCXX_DEBUG",
+                      .name = "_GLIBCXX_DEBUG",
+                      .kind = BuildValueKind::CompilerSetting},
+        ComparedValue{.key  = "_LIBCPP_ABI_VERSION",
+                      .name = "_LIBCPP_ABI_VERSION",
+                      .kind = BuildValueKind::CompilerSetting},
     };
 } // namespace
 
@@ -60,49 +79,75 @@ QJsonObject aide::core::aideBuildValues()
     return QJsonDocument::fromJson(AIDE_BUILD_VALUES).object();
 }
 
+void aide::core::addPluginSdk(QJsonObject& buildValues,
+                              const PluginSdkInfo& sdk)
+{
+    buildValues[QLatin1String{APPLICATION_ID}]     = sdk.applicationId;
+    buildValues[QLatin1String{PLUGIN_API_VERSION}] = sdk.pluginApiVersion;
+}
+
 std::vector<BuildValueMismatch> aide::core::compareBuildValues(
     const QJsonObject& expected, const QJsonObject& found)
 {
     std::vector<BuildValueMismatch> result;
-    for (const auto& [key, name, isVersion] : COMPARED_VALUES) {
+    for (const auto& [key, name, kind] : COMPARED_VALUES) {
         const auto expectedValue =
             expected.value(QLatin1String{key}).toString();
         const auto foundValue = found.value(QLatin1String{key}).toString();
         if (expectedValue != foundValue) {
-            result.push_back({.name      = name,
-                              .expected  = expectedValue,
-                              .found     = foundValue,
-                              .isVersion = isVersion});
+            result.push_back({.name     = name,
+                              .expected = expectedValue,
+                              .found    = foundValue,
+                              .kind     = kind});
         }
     }
     return result;
 }
 
-QString aide::core::describe(const BuildValueMismatch& mismatch)
+QString aide::core::describe(const BuildValueMismatch& mismatch,
+                             const QString& applicationName)
 {
     const auto orNone = [](const QString& value) {
         return value.isEmpty() ? QCoreApplication::translate(
                                      "aide::core::BuildValues", "(none)")
                                : value;
     };
-    const auto text =
-        mismatch.isVersion
-            ? QCoreApplication::translate(
-                  "aide::core::BuildValues",
-                  "Built for %1 %2, this application uses %1 %3")
-            : QCoreApplication::translate("aide::core::BuildValues",
-                                          "%1: %2 instead of %3");
-    return text.arg(
-        QCoreApplication::translate("aide::core::BuildValues", mismatch.name),
-        orNone(mismatch.found), orNone(mismatch.expected));
+    const auto expected = orNone(mismatch.expected);
+    const auto found    = orNone(mismatch.found);
+    const auto name =
+        QCoreApplication::translate("aide::core::BuildValues", mismatch.name);
+
+    switch (mismatch.kind) {
+    case BuildValueKind::ApplicationId:
+        return QCoreApplication::translate(
+                   "aide::core::BuildValues",
+                   "Built for the application %1, not for %2")
+            .arg(found, applicationName);
+    case BuildValueKind::PluginApiVersion:
+        return QCoreApplication::translate(
+                   "aide::core::BuildValues",
+                   "Built for %1 plugin API %2, this version needs %3")
+            .arg(applicationName, found, expected);
+    case BuildValueKind::LibraryVersion:
+        return QCoreApplication::translate(
+                   "aide::core::BuildValues",
+                   "Built for %1 %2, this application uses %1 %3")
+            .arg(name, found, expected);
+    case BuildValueKind::CompilerSetting:
+        break;
+    }
+    return QCoreApplication::translate("aide::core::BuildValues",
+                                       "%1: %2 instead of %3")
+        .arg(name, found, expected);
 }
 
 QString aide::core::plainReason(
-    const std::vector<BuildValueMismatch>& mismatches)
+    const std::vector<BuildValueMismatch>& mismatches,
+    const QString& applicationName)
 {
     const auto& first = mismatches.front();
-    return first.isVersion
-               ? describe(first)
+    return first.kind != BuildValueKind::CompilerSetting
+               ? describe(first, applicationName)
                : QCoreApplication::translate(
                      "aide::core::BuildValues",
                      "Compiled with other settings than this application");

@@ -160,6 +160,10 @@ public:
         return m_pluginLocations;
     }
 
+    void setPluginSdk(const PluginSdkInfo& sdk) { m_pluginSdk = sdk; }
+
+    [[nodiscard]] const PluginSdkInfo& pluginSdk() const { return m_pluginSdk; }
+
 private:
     // Single source of truth for per-feature defaults; a default-off entry
     // makes a feature opt-in without changing the public semantics.
@@ -186,6 +190,7 @@ private:
     std::set<HelpTopicId> m_declaredHelpTopics;
     AppearanceRegistrations m_appearance;
     QStringList m_pluginLocations;
+    PluginSdkInfo m_pluginSdk;
 };
 
 ApplicationConfig::ApplicationConfig()
@@ -320,4 +325,15 @@ ApplicationConfig& ApplicationConfig::addPluginLocation(const QString& path)
 QStringList ApplicationConfig::pluginLocations() const
 {
     return m_impl->pluginLocations();
+}
+
+ApplicationConfig& ApplicationConfig::setPluginSdk(const PluginSdkInfo& sdk)
+{
+    m_impl->setPluginSdk(sdk);
+    return *this;
+}
+
+aide::PluginSdkInfo ApplicationConfig::pluginSdk() const
+{
+    return m_impl->pluginSdk();
 }

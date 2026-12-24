@@ -13,6 +13,7 @@
 #include <aide/plugincontext.hpp>
 #include <aide/plugindescriptor.hpp>
 #include <aide/plugininterface.hpp>
+#include <aide/pluginsdkinfo.hpp>
 
 namespace aide::core
 {
@@ -21,7 +22,7 @@ namespace aide::core
     /// What has become of a Plugin in the current session.
     enum class PluginState
     {
-        /// Built for something else than this aIDE; never loaded.
+        /// Built for something else than this application; never loaded.
         Incompatible,
         NotRunning,
         Running,
@@ -39,6 +40,17 @@ namespace aide::core
         QStringList details;
     };
 
+    /// What a Plugin must fit to run.
+    struct RunningApplication
+    {
+        /// For the user.
+        QString displayName;
+        /// What the client declared; empty if it didn't.
+        PluginSdkInfo sdk;
+        /// aideBuildValues().
+        QJsonObject buildValues;
+    };
+
     /**
      * @brief Finds the Plugins in the Install Locations when it is created,
      * and starts and stops them. Used on the GUI thread only.
@@ -48,10 +60,10 @@ namespace aide::core
     public:
         /// Finds the Plugins, without running their code.
         /// @param installLocations absolute paths.
-        /// @param buildValues aideBuildValues(), which a Plugin must have been
-        /// built with too.
+        /// @param application what the Plugins must have been built for;
+        /// without Plugin SDK info they are all Incompatible.
         PluginManager(PluginLoader& loader, const QStringList& installLocations,
-                      QJsonObject buildValues, LoggerPtr logger);
+                      RunningApplication application, LoggerPtr logger);
 
         /// Stops the Plugins that are still running.
         ~PluginManager();
@@ -83,8 +95,8 @@ namespace aide::core
 
         void findPlugins(const QString& installLocation);
 
-        /// Makes the Plugin Incompatible if it was built with other values
-        /// than aIDE.
+        /// Makes the Plugin Incompatible if it was built for or with something
+        /// else than the running application.
         void markIfIncompatible(PluginRecord& record,
                                 const QJsonObject& metadata) const;
 
@@ -96,7 +108,8 @@ namespace aide::core
         [[nodiscard]] std::optional<QString> tryStart(Entry& entry);
 
         PluginLoader& m_loader;
-        QJsonObject m_buildValues;
+        // Its build values include those of the Plugin SDK.
+        RunningApplication m_application;
         LoggerPtr m_logger;
         std::vector<Entry> m_entries;
     };

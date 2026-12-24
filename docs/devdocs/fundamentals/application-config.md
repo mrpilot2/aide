@@ -65,7 +65,8 @@ A Plugin is a separately built shared library that adds to your application at r
 ```cpp
 aide::ApplicationConfig config;
 config.setEnabled(aide::ApplicationConfig::Feature::Plugins, true)
-      .addPluginLocation("plugins");
+      .addPluginLocation("plugins")
+      .setPluginSdk(myapplication::pluginSdkInfo()); // see "Plugin SDK" below
 
 aide::Application app(argc, argv, config);
 app.mainWindow()->show();
@@ -75,7 +76,42 @@ return aide::Application::exec();
 
 An Install Location is an absolute path or relative to the application's folder. aIDE looks for one folder per Plugin directly inside it, and there is no default Install Location. See [Application Lifecycle](application-lifecycle.md#plugins) for when Plugins start and stop.
 
-A Plugin implements `aide::PluginInterface` (`aide/plugininterface.hpp`), describes itself in a `plugin.json`, and is built with `aide_add_plugin()`, which comes with aIDE's CMake package:
+### Plugin SDK
+
+Plugins are built against your application's Plugin SDK: a CMake package with the headers of your Services, your application ID and your Plugin API Version. One call creates it:
+
+```cmake
+project(MyApplication VERSION 2.3.1)
+
+aide_add_plugin_sdk(
+  PluginSdk
+  NAMESPACE MyApplication::
+  PACKAGE MyApplicationPluginSdk
+  APPLICATION_ID com.example.myapplication
+  PLUGIN_API_VERSION 4
+  HEADERS
+    BASE_DIRS include
+    FILES include/myapplication/documentservice.hpp
+  LIBRARIES myapplication_services
+)
+target_link_libraries(myapplication PRIVATE MyApplication::PluginSdk)
+```
+
+| Argument | Meaning |
+|----------|---------|
+| `NAMESPACE`, `PACKAGE` | The target is `MyApplication::PluginSdk`, found with `find_package(MyApplicationPluginSdk)` |
+| `APPLICATION_ID` | Identifies your application. Same syntax as a Plugin ID: at least two segments of `a-z`, `0-9`, `_` and `-`, separated by dots |
+| `PLUGIN_API_VERSION` | The version of what you offer to Plugins; `PROJECT_VERSION` by default. Compared as a text, so `4` and `4.0` differ. Change it whenever existing Plugins must be rebuilt |
+| `HEADERS` | The headers of your Services, given like a file set in `target_sources()` |
+| `LIBRARIES` | Shared libraries of your project that the Services need. They are installed and exported with the Plugin SDK, so don't export them elsewhere |
+
+Link the target to your application too, so that both sides use the same headers. The generated header `<MyApplicationPluginSdk/pluginsdkinfo.hpp>` defines `pluginSdkInfo()` in the C++ namespace `myapplication`, which is `NAMESPACE` in lower case. Pass its result to `setPluginSdk()`: without it no Plugin runs, and an error is logged.
+
+Installing your project installs the package. Its version is your `PROJECT_VERSION`, and only that exact version is compatible. It requires exactly the aIDE you built with and brings `aide_add_plugin()`, so it is all a Plugin author has to find.
+
+### Writing a Plugin
+
+A Plugin implements `aide::PluginInterface` (`aide/plugininterface.hpp`), describes itself in a `plugin.json`, and is built with `aide_add_plugin()`:
 
 ```json
 {
@@ -87,8 +123,11 @@ A Plugin implements `aide::PluginInterface` (`aide/plugininterface.hpp`), descri
 ```
 
 ```cmake
+find_package(MyApplicationPluginSdk 2.3.1 REQUIRED)
+
 aide_add_plugin(
   myplugin
+  SDK MyApplication::PluginSdk
   DESCRIPTOR plugin.json
   CLASS acme::MyPlugin
   HEADER myplugin.hpp
@@ -117,10 +156,12 @@ The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAK
 
 ### Compatibility
 
-aIDE and Plugins share C++ types, so a Plugin only runs in an application whose aIDE was built the same way. `aide_add_plugin()` records what your aIDE was built with in the Plugin; you never enter these values yourself:
+aIDE and Plugins share C++ types, so a Plugin only runs in the application it was built for, with an aIDE that was built the same way. `aide_add_plugin()` records what the Plugin SDK declares and what your aIDE was built with in the Plugin; you never enter these values yourself:
 
 | Must be equal | Notes |
 |---------------|-------|
+| Application ID | From the Plugin SDK |
+| Plugin API Version | From the Plugin SDK |
 | aIDE version | The git revision is only shown |
 | Qt version | Including the patch version. `aide_add_plugin()` stops with an error if it finds another Qt than aIDE was built with |
 | spdlog and fmt versions | |
@@ -129,7 +170,7 @@ aIDE and Plugins share C++ types, so a Plugin only runs in an application whose 
 
 A Plugin compiled with other settings than aIDE fails to build, with a message that names the difference (`aIDE was built with _GLIBCXX_DEBUG 0`).
 
-The application compares the recorded values before it loads a Plugin. If they differ or are missing, the Plugin is incompatible: none of its code runs, the log names every difference with the expected and the found value, and one notification lists all incompatible Plugins. The notification appears again only when other Plugins are incompatible. There is no way to load an incompatible Plugin anyway; rebuild it against the application's aIDE.
+The application compares the recorded values before it loads a Plugin. If they differ or are missing, the Plugin is incompatible: none of its code runs, the log names every difference with the expected and the found value, and one notification lists all incompatible Plugins with a plain reason, such as "Built for MyApplication plugin API 3, this version needs 4". It names your application by its display name, so set that before you construct `Application`. The notification appears again only when other Plugins are incompatible. There is no way to load an incompatible Plugin anyway; rebuild it against the application's Plugin SDK.
 
 ---
 

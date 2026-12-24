@@ -77,7 +77,14 @@ configure_package_config_file(
 
 # The config file includes the helpers from its own folder, so find_package() on
 # the build tree needs them there too.
-set(plugin_files AidePluginHelpers.cmake buildsettings.hpp pluginfactory.cpp.in)
+set(
+  plugin_files
+  AidePluginHelpers.cmake
+  PluginSdkConfig.cmake.in
+  buildsettings.hpp
+  pluginfactory.cpp.in
+  pluginsdkinfo.hpp.in
+)
 foreach(plugin_file IN LISTS plugin_files)
   configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/../../cmake/${plugin_file}
@@ -91,8 +98,10 @@ install(
     ${CMAKE_BINARY_DIR}/AideQt${QT_VERSION_MAJOR}Config.cmake
     ${CMAKE_BINARY_DIR}/AideQt${QT_VERSION_MAJOR}ConfigVersion.cmake
     ${CMAKE_BINARY_DIR}/AidePluginHelpers.cmake
+    ${CMAKE_BINARY_DIR}/PluginSdkConfig.cmake.in
     ${CMAKE_BINARY_DIR}/buildsettings.hpp
     ${CMAKE_BINARY_DIR}/pluginfactory.cpp.in
+    ${CMAKE_BINARY_DIR}/pluginsdkinfo.hpp.in
   DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/AideQt${QT_VERSION_MAJOR}
 )
 
