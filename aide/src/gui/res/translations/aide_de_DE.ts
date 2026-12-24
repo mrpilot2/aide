@@ -235,6 +235,14 @@
         <translation>(keine Angabe)</translation>
     </message>
     <message>
+        <source>Built for the application %1, not for %2</source>
+        <translation>Für die Anwendung %1 gebaut, nicht für %2</translation>
+    </message>
+    <message>
+        <source>Built for %1 plugin API %2, this version needs %3</source>
+        <translation>Für die Plugin-API %2 von %1 gebaut, diese Version benötigt %3</translation>
+    </message>
+    <message>
         <source>Built for %1 %2, this application uses %1 %3</source>
         <translation>Für %1 %2 gebaut, diese Anwendung verwendet %1 %3</translation>
     </message>
@@ -321,6 +329,10 @@
 </context>
 <context>
     <name>aide::core::PluginManager</name>
+    <message>
+        <source>%1 isn&apos;t set up to run plugins</source>
+        <translation>%1 ist nicht für die Ausführung von Plugins eingerichtet</translation>
+    </message>
     <message>
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>Gibt nicht an, für welche Versionen von aIDE und Qt es gebaut wurde</translation>

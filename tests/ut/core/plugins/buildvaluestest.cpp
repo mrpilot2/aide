@@ -6,6 +6,7 @@
 #include "plugins/buildvalues.hpp"
 
 using aide::core::aideBuildValues;
+using aide::core::BuildValueKind;
 using aide::core::compareBuildValues;
 
 namespace
@@ -49,10 +50,10 @@ TEST_CASE("Each differing build value is a mismatch, aIDE's version first",
     const auto mismatches = compareBuildValues(valuesOnLinux(), found);
 
     REQUIRE(mismatches.size() == 2);
-    REQUIRE(mismatches.front().isVersion);
+    REQUIRE(mismatches.front().kind == BuildValueKind::LibraryVersion);
     REQUIRE(mismatches.front().expected == "0.4.0");
     REQUIRE(mismatches.front().found == "0.3.1");
-    REQUIRE_FALSE(mismatches.back().isVersion);
+    REQUIRE(mismatches.back().kind == BuildValueKind::CompilerSetting);
     REQUIRE(mismatches.back().expected == "0");
     REQUIRE(mismatches.back().found == "1");
 }

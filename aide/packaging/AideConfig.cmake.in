@@ -30,20 +30,24 @@ if(AIDE_ENABLE_TOOL_WINDOWS)
   )
 endif()
 
-# Create versionless targets
-add_library(Aide::AideApplication INTERFACE IMPORTED)
+# Create versionless targets, unless a project finds aIDE again, for example
+# through a Plugin SDK
+if(NOT TARGET Aide::AideApplication)
+  add_library(Aide::AideApplication INTERFACE IMPORTED)
 
-set_target_properties(
-  Aide::AideApplication
-  PROPERTIES INTERFACE_LINK_LIBRARIES Aide::AideQt@QT_VERSION_MAJOR@Application
-)
+  set_target_properties(
+    Aide::AideApplication
+    PROPERTIES
+      INTERFACE_LINK_LIBRARIES Aide::AideQt@QT_VERSION_MAJOR@Application
+  )
 
-add_library(Aide::AideWidgets INTERFACE IMPORTED)
+  add_library(Aide::AideWidgets INTERFACE IMPORTED)
 
-set_target_properties(
-  Aide::AideWidgets
-  PROPERTIES INTERFACE_LINK_LIBRARIES Aide::AideQt@QT_VERSION_MAJOR@Widgets
-)
+  set_target_properties(
+    Aide::AideWidgets
+    PROPERTIES INTERFACE_LINK_LIBRARIES Aide::AideQt@QT_VERSION_MAJOR@Widgets
+  )
+endif()
 
 find_dependency(
   Qt@QT_VERSION_MAJOR@

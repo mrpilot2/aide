@@ -76,6 +76,14 @@ void InMemoryPluginLoader::addPlugin(const QString& installLocation,
 
 QJsonObject InMemoryPluginLoader::buildValues()
 {
+    auto values                = aideBuildValues();
+    values["applicationId"]    = "com.example.myapplication";
+    values["pluginApiVersion"] = "4";
+    return values;
+}
+
+QJsonObject InMemoryPluginLoader::aideBuildValues()
+{
     return {{"aide", "0.4.0"},          {"qt", "6.9.2"},
             {"spdlog", "1.17.0"},       {"fmt", "12.1.0"},
             {"abi", "itanium"},         {"standardLibrary", "libstdc++"},

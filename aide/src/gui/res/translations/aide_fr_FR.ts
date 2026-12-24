@@ -196,6 +196,14 @@
         <translation>(aucun)</translation>
     </message>
     <message>
+        <source>Built for the application %1, not for %2</source>
+        <translation>Compilé pour l’application %1, pas pour %2</translation>
+    </message>
+    <message>
+        <source>Built for %1 plugin API %2, this version needs %3</source>
+        <translation>Compilé pour l’API de plugins %2 de %1, cette version nécessite la %3</translation>
+    </message>
+    <message>
         <source>Built for %1 %2, this application uses %1 %3</source>
         <translation>Compilé pour %1 %2, cette application utilise %1 %3</translation>
     </message>
@@ -282,6 +290,10 @@
 </context>
 <context>
     <name>aide::core::PluginManager</name>
+    <message>
+        <source>%1 isn&apos;t set up to run plugins</source>
+        <translation>%1 n’est pas configuré pour exécuter des plugins</translation>
+    </message>
     <message>
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>N’indique pas pour quelles versions d’aIDE et de Qt il a été compilé</translation>

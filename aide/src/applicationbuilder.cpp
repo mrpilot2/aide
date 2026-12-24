@@ -4,6 +4,7 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QGuiApplication>
 
 #include <aide/logger/loggerfactory.hpp>
 #include <settings/keymap/keymappage.hpp>
@@ -140,7 +141,11 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     if (m_config.isEnabled(ApplicationConfig::Feature::Plugins)) {
         m_pluginManager = std::make_unique<core::PluginManager>(
             m_pluginLoader, installLocations(m_config, *m_logger),
-            core::aideBuildValues(), m_logger);
+            core::RunningApplication{
+                .displayName = QGuiApplication::applicationDisplayName(),
+                .sdk         = m_config.pluginSdk(),
+                .buildValues = core::aideBuildValues()},
+            m_logger);
         m_incompatiblePluginsNotifier =
             std::make_unique<core::IncompatiblePluginsNotifier>(
                 *m_notificationManager,

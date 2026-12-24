@@ -251,6 +251,29 @@ TEST_CASE("An application config's Install Locations")
     }
 }
 
+TEST_CASE("An application config's Plugin SDK info")
+{
+    SECTION("is empty by default")
+    {
+        const ApplicationConfig config;
+
+        REQUIRE(config.pluginSdk().applicationId.isEmpty());
+        REQUIRE(config.pluginSdk().pluginApiVersion.isEmpty());
+    }
+
+    SECTION("is what was set, also in a copy")
+    {
+        ApplicationConfig config;
+        config.setPluginSdk({.applicationId    = "com.example.myapplication",
+                             .pluginApiVersion = "4"});
+
+        const ApplicationConfig copy{config};
+
+        REQUIRE(copy.pluginSdk().applicationId == "com.example.myapplication");
+        REQUIRE(copy.pluginSdk().pluginApiVersion == "4");
+    }
+}
+
 TEST_CASE("An application config's features are always available")
 {
     const auto feature = GENERATE(Feature::ViewFullscreenAction,

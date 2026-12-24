@@ -196,6 +196,14 @@
         <translation>（无）</translation>
     </message>
     <message>
+        <source>Built for the application %1, not for %2</source>
+        <translation>为应用程序 %1 构建，而不是为 %2</translation>
+    </message>
+    <message>
+        <source>Built for %1 plugin API %2, this version needs %3</source>
+        <translation>为 %1 插件 API %2 构建，而此版本需要 %3</translation>
+    </message>
+    <message>
         <source>Built for %1 %2, this application uses %1 %3</source>
         <translation>为 %1 %2 构建，而此应用程序使用 %1 %3</translation>
     </message>
@@ -282,6 +290,10 @@
 </context>
 <context>
     <name>aide::core::PluginManager</name>
+    <message>
+        <source>%1 isn&apos;t set up to run plugins</source>
+        <translation>%1 未设置为可运行插件</translation>
+    </message>
     <message>
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>未说明是为哪个版本的 aIDE 和 Qt 构建的</translation>

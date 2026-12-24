@@ -39,8 +39,12 @@ namespace aide::test
                        InMemoryPlugin plugin          = {},
                        const QJsonObject& builtValues = buildValues());
 
-        /// The build values of an aIDE that runs the plugins added without
-        /// others.
+        /// What an aIDE that runs the plugins added without other build values
+        /// was built with.
+        [[nodiscard]] static QJsonObject aideBuildValues();
+
+        /// The same with the application "com.example.myapplication" and its
+        /// Plugin API Version 4, as in a plugin's metadata.
         [[nodiscard]] static QJsonObject buildValues();
 
         /// Adds a plugin library with the given embedded metadata.

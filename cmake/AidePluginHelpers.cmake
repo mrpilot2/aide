@@ -3,11 +3,17 @@
 #
 #   aide_add_plugin(
 #     <target>
+#     SDK <Plugin SDK target>
 #     DESCRIPTOR <plugin.json>
 #     CLASS <C++ class>
 #     HEADER <header>
 #     SOURCES <source>...
 #   )
+#
+# SDK is the target the client application created with aide_add_plugin_sdk(),
+# e.g. MyApplication::PluginSdk. It is linked, and the library records its
+# application ID and Plugin API Version: the plugin only runs in an application
+# with the same ones.
 #
 # DESCRIPTOR is the Plugin Descriptor, a JSON object with the texts "id",
 # "name", "version" (major.minor.patch) and "vendor". CLASS is the class that
@@ -27,25 +33,45 @@
 # than the one aIDE was built with, and the library doesn't compile if anything
 # else differs.
 function(aide_add_plugin target)
-  cmake_parse_arguments(PARSE_ARGV 1 arg "" "DESCRIPTOR;CLASS;HEADER" "SOURCES")
+  cmake_parse_arguments(
+    PARSE_ARGV 1
+    arg
+    ""
+    "SDK;DESCRIPTOR;CLASS;HEADER"
+    "SOURCES"
+  )
   if(arg_UNPARSED_ARGUMENTS)
     message(
       FATAL_ERROR
       "aide_add_plugin(${target}): unknown arguments ${arg_UNPARSED_ARGUMENTS}"
     )
   endif()
-  foreach(required IN ITEMS DESCRIPTOR CLASS HEADER SOURCES)
+  foreach(
+    required
+    IN
+    ITEMS SDK DESCRIPTOR CLASS HEADER SOURCES
+  )
     if(NOT arg_${required})
       message(FATAL_ERROR "aide_add_plugin(${target}) needs ${required}")
     endif()
   endforeach()
 
-  get_target_property(aide_type Aide::AideCore TYPE)
-  if(NOT aide_type STREQUAL "SHARED_LIBRARY")
+  _aide_require_shared_aide("aide_add_plugin(${target})")
+
+  if(NOT TARGET "${arg_SDK}")
     message(
       FATAL_ERROR
-      "aide_add_plugin(${target}): plugins need a shared aIDE, but this one is "
-      "static. Build aIDE with BUILD_SHARED_LIBS=ON."
+      "aide_add_plugin(${target}): there is no target ${arg_SDK}. Find the "
+      "client application's Plugin SDK package first."
+    )
+  endif()
+  get_target_property(application_id "${arg_SDK}" AIDE_APPLICATION_ID)
+  get_target_property(plugin_api_version "${arg_SDK}" AIDE_PLUGIN_API_VERSION)
+  if(NOT application_id OR plugin_api_version MATCHES "-NOTFOUND$")
+    message(
+      FATAL_ERROR
+      "aide_add_plugin(${target}): ${arg_SDK} is no Plugin SDK created with "
+      "aide_add_plugin_sdk()"
     )
   endif()
 
@@ -92,6 +118,19 @@ ${checks}"
       @ONLY
     )
 
+    string(
+      JSON build_values
+      SET "${build_values}"
+      applicationId
+      "\"${application_id}\""
+    )
+    string(
+      JSON build_values
+      SET "${build_values}"
+      pluginApiVersion
+      "\"${plugin_api_version}\""
+    )
+
     # For aIDE's own tests only: a JSON object whose texts replace the recorded
     # ones, for a plugin that seems to be built with something else.
     if(DEFINED _AIDE_TEST_PLUGIN_BUILD_VALUES)
@@ -127,7 +166,7 @@ ${checks}"
       "${generated_dir}/${factory_name}.cpp"
   )
   target_include_directories(${target} PRIVATE "${generated_dir}/${config_dir}")
-  target_link_libraries(${target} PRIVATE Aide::AideCore Qt6::Core)
+  target_link_libraries(${target} PRIVATE "${arg_SDK}" Aide::AideCore Qt6::Core)
 
   # The generator expression keeps multi-config generators from appending a
   # folder per configuration, in which aIDE would not find the library.
@@ -151,6 +190,238 @@ ${checks}"
         RUNTIME_OUTPUT_DIRECTORY_${config} "${output_dir}"
     )
   endforeach()
+endfunction()
+
+# Creates a client application's Plugin SDK: what plugins for it are built with.
+#
+#   aide_add_plugin_sdk(
+#     <target>
+#     NAMESPACE <namespace>::
+#     PACKAGE <package>
+#     APPLICATION_ID <id>
+#     [PLUGIN_API_VERSION <version>]
+#     [HEADERS [BASE_DIRS <directory>...] FILES <header>...]
+#     [LIBRARIES <shared library target>...]
+#   )
+#
+# <target> is an INTERFACE library, also available as <namespace>::<target>.
+# Link it to the application too, so that both sides use the same headers.
+#
+# APPLICATION_ID identifies the application and has the syntax of a Plugin ID:
+# at least two segments of a-z, 0-9, _ and -, separated by dots.
+# PLUGIN_API_VERSION is the version of what the application offers to plugins,
+# by default PROJECT_VERSION. It consists of letters, digits and . _ + - and is
+# compared as a text: a plugin built for another one doesn't run.
+#
+# HEADERS are the headers of the application's Services, given like a file set
+# in target_sources(). LIBRARIES are the shared libraries of this project that
+# the Services need; they and their file sets of headers are linked, installed
+# and exported with <target>, so don't export them elsewhere.
+#
+# The generated header <<package>/pluginsdkinfo.hpp> defines pluginSdkInfo() in
+# the C++ namespace <namespace> in lower case. The application passes its result
+# to aide::ApplicationConfig::setPluginSdk().
+#
+# Installing the project installs the CMake package <package>. Its version is
+# PROJECT_VERSION, and only that exact version is compatible. It requires
+# exactly this aIDE and provides aide_add_plugin().
+#
+# Needs a shared aIDE, like aide_add_plugin().
+function(aide_add_plugin_sdk target)
+  set(caller "aide_add_plugin_sdk(${target})")
+  cmake_parse_arguments(
+    PARSE_ARGV 1
+    arg
+    ""
+    "NAMESPACE;PACKAGE;APPLICATION_ID;PLUGIN_API_VERSION"
+    "HEADERS;LIBRARIES"
+  )
+  if(arg_UNPARSED_ARGUMENTS)
+    message(
+      FATAL_ERROR
+      "${caller}: unknown arguments ${arg_UNPARSED_ARGUMENTS}"
+    )
+  endif()
+  if(arg_KEYWORDS_MISSING_VALUES)
+    message(
+      FATAL_ERROR
+      "${caller}: no value for ${arg_KEYWORDS_MISSING_VALUES}"
+    )
+  endif()
+  foreach(required IN ITEMS NAMESPACE PACKAGE APPLICATION_ID)
+    if(NOT arg_${required})
+      message(FATAL_ERROR "${caller} needs ${required}")
+    endif()
+  endforeach()
+  if(NOT PROJECT_VERSION)
+    message(
+      FATAL_ERROR
+      "${caller}: the package gets the version of the project, but project() "
+      "has none"
+    )
+  endif()
+  if(NOT DEFINED arg_PLUGIN_API_VERSION)
+    set(arg_PLUGIN_API_VERSION "${PROJECT_VERSION}")
+  endif()
+
+  if(NOT arg_NAMESPACE MATCHES "^([A-Za-z_][A-Za-z0-9_]*::)+$")
+    message(
+      FATAL_ERROR
+      "${caller}: NAMESPACE must be a C++ namespace followed by ::, not "
+      "'${arg_NAMESPACE}'"
+    )
+  endif()
+  if(NOT arg_PACKAGE MATCHES "^[A-Za-z][A-Za-z0-9_-]*$")
+    message(FATAL_ERROR "${caller}: '${arg_PACKAGE}' is no valid PACKAGE name")
+  endif()
+  if(NOT arg_APPLICATION_ID MATCHES "^[a-z0-9_-]+(\\.[a-z0-9_-]+)+$")
+    message(
+      FATAL_ERROR
+      "${caller}: APPLICATION_ID must be at least two segments of a-z, 0-9, _ "
+      "and -, separated by dots, e.g. com.acme.app, not '${arg_APPLICATION_ID}'"
+    )
+  endif()
+  if(NOT arg_PLUGIN_API_VERSION MATCHES "^[A-Za-z0-9._+-]+$")
+    message(
+      FATAL_ERROR
+      "${caller}: PLUGIN_API_VERSION may only have letters, digits and . _ + -, "
+      "not '${arg_PLUGIN_API_VERSION}'"
+    )
+  endif()
+  _aide_require_shared_aide("${caller}")
+
+  string(TOLOWER "${arg_NAMESPACE}" cpp_namespace)
+  string(REGEX REPLACE "::$" "" cpp_namespace "${cpp_namespace}")
+  string(MAKE_C_IDENTIFIER "${arg_PACKAGE}_PLUGINSDKINFO_HPP" include_guard)
+  string(TOUPPER "${include_guard}" include_guard)
+  set(generated_dir "${CMAKE_CURRENT_BINARY_DIR}/${target}_sdk")
+  set(info_header "${generated_dir}/include/${arg_PACKAGE}/pluginsdkinfo.hpp")
+  configure_file(
+    "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/pluginsdkinfo.hpp.in"
+    "${info_header}"
+    @ONLY
+  )
+
+  add_library(${target} INTERFACE)
+  add_library(${arg_NAMESPACE}${target} ALIAS ${target})
+  # aide_add_plugin() reads these, also from the installed package.
+  set_target_properties(
+    ${target}
+    PROPERTIES
+      AIDE_APPLICATION_ID "${arg_APPLICATION_ID}"
+      AIDE_PLUGIN_API_VERSION "${arg_PLUGIN_API_VERSION}"
+      EXPORT_PROPERTIES "AIDE_APPLICATION_ID;AIDE_PLUGIN_API_VERSION"
+  )
+  target_link_libraries(${target} INTERFACE Aide::AideCore ${arg_LIBRARIES})
+  target_sources(
+    ${target}
+    INTERFACE
+      FILE_SET aide_plugin_sdk_info
+        TYPE HEADERS
+        BASE_DIRS "${generated_dir}/include"
+        FILES "${info_header}"
+  )
+  if(arg_HEADERS)
+    cmake_parse_arguments(headers "" "" "BASE_DIRS;FILES" ${arg_HEADERS})
+    if(headers_UNPARSED_ARGUMENTS OR NOT headers_FILES)
+      message(
+        FATAL_ERROR
+        "${caller}: HEADERS must be [BASE_DIRS <directory>...] FILES "
+        "<header>..., not '${arg_HEADERS}'"
+      )
+    endif()
+    if(NOT headers_BASE_DIRS)
+      set(headers_BASE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}")
+    endif()
+    target_sources(
+      ${target}
+      INTERFACE
+        FILE_SET HEADERS BASE_DIRS ${headers_BASE_DIRS} FILES ${headers_FILES}
+    )
+  endif()
+
+  foreach(library IN LISTS arg_LIBRARIES)
+    if(TARGET "${library}")
+      get_target_property(type "${library}" TYPE)
+    else()
+      set(type "no target")
+    endif()
+    if(NOT type STREQUAL "SHARED_LIBRARY")
+      # The application and each plugin would have their own copy of a static
+      # one.
+      message(
+        FATAL_ERROR
+        "${caller}: LIBRARIES must be shared libraries, but ${library} is "
+        "${type}"
+      )
+    endif()
+  endforeach()
+
+  _aide_install_plugin_sdk()
+endfunction()
+
+# The install rules of aide_add_plugin_sdk(), whose variables it uses.
+function(_aide_install_plugin_sdk)
+  include(GNUInstallDirs)
+  include(CMakePackageConfigHelpers)
+
+  set(package_dir "${CMAKE_INSTALL_LIBDIR}/cmake/${arg_PACKAGE}")
+  foreach(installed IN ITEMS ${target} ${arg_LIBRARIES})
+    get_target_property(file_sets ${installed} INTERFACE_HEADER_SETS)
+    set(file_set_rules "")
+    if(file_sets)
+      foreach(file_set IN LISTS file_sets)
+        list(
+          APPEND file_set_rules
+          FILE_SET
+          ${file_set}
+          DESTINATION
+          "${CMAKE_INSTALL_INCLUDEDIR}/${arg_PACKAGE}"
+        )
+      endforeach()
+    endif()
+    install(TARGETS ${installed} EXPORT ${arg_PACKAGE}Targets ${file_set_rules})
+  endforeach()
+  install(
+    EXPORT ${arg_PACKAGE}Targets
+    DESTINATION "${package_dir}"
+    NAMESPACE ${arg_NAMESPACE}
+  )
+
+  get_property(aide_configs GLOBAL PROPERTY AIDE_BUILD_VALUES_CONFIGS)
+  list(GET aide_configs 0 config)
+  _aide_build_values("${config}" values)
+  string(JSON aide_version GET "${values}" aide)
+  configure_package_config_file(
+    "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/PluginSdkConfig.cmake.in"
+    "${generated_dir}/${arg_PACKAGE}Config.cmake"
+    INSTALL_DESTINATION "${package_dir}"
+    NO_SET_AND_CHECK_MACRO
+    NO_CHECK_REQUIRED_COMPONENTS_MACRO
+  )
+  write_basic_package_version_file(
+    "${generated_dir}/${arg_PACKAGE}ConfigVersion.cmake"
+    VERSION "${PROJECT_VERSION}"
+    COMPATIBILITY ExactVersion
+  )
+  install(
+    FILES
+      "${generated_dir}/${arg_PACKAGE}Config.cmake"
+      "${generated_dir}/${arg_PACKAGE}ConfigVersion.cmake"
+    DESTINATION "${package_dir}"
+  )
+endfunction()
+
+# Stops <caller> if aIDE is static: plugins need a shared one (ADR 0005).
+function(_aide_require_shared_aide caller)
+  get_target_property(aide_type Aide::AideCore TYPE)
+  if(NOT aide_type STREQUAL "SHARED_LIBRARY")
+    message(
+      FATAL_ERROR
+      "${caller}: plugins need a shared aIDE, but this one is static. Build "
+      "aIDE with BUILD_SHARED_LIBS=ON."
+    )
+  endif()
 endfunction()
 
 # Sets <out_configs> to the build configurations of this build, and
