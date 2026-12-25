@@ -48,19 +48,20 @@ namespace aide::test
                                const QString& baseName)
         {
             REQUIRE(QDir{m_dir.path()}.mkpath(folder));
-            const auto target =
-                QDir::cleanPath(m_dir.filePath(folder)) + "/" + baseName + "." +
-                QFileInfo{
-                    QDir{QStringLiteral(AIDE_TEST_PLUGINS_DIR "/test.minimal")}
-                        .entryInfoList(QDir::Files)
-                        .constFirst()
-                        .filePath()}
-                    .suffix();
+            const QString target = QDir::cleanPath(m_dir.filePath(folder)) +
+                                   "/" + baseName + "." + pluginSuffix();
             REQUIRE(QFile::copy(source, target));
             return target;
         }
 
     private:
+        // The suffix of plugin libraries on this platform.
+        static QString pluginSuffix()
+        {
+            const QDir plugin{AIDE_TEST_PLUGINS_DIR "/test.minimal"};
+            return plugin.entryInfoList(QDir::Files).constFirst().suffix();
+        }
+
         QTemporaryDir m_dir;
     };
 } // namespace aide::test

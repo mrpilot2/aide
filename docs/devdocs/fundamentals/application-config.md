@@ -171,6 +171,8 @@ The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAK
 | `projectUrl`, `docsUrl` | no | `http` or `https` |
 | `copyright`, `license` | no | Preferably an SPDX identifier for `license` |
 
+A URL must not have a user name, and characters such as spaces must be percent-encoded.
+
 Translations are further fields with the language in brackets, such as `"name[de]"` or `"description[pt_BR]"`. `aide::PluginDescriptor` returns the text in the application's language, and the untranslated one if there is none.
 
 `aide_add_plugin()` checks the file when CMake configures your project, and again whenever the file changes. Anything missing, malformed or unknown is an error. The application reads the descriptor from the library without running the Plugin, and is more lenient:

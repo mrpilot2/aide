@@ -15,8 +15,8 @@ namespace aide::core
     /// The descriptor format this aIDE knows; aide_add_plugin() writes it.
     inline constexpr int PLUGIN_DESCRIPTOR_FORMAT{1};
 
-    /// Something that makes a Plugin Invalid.
-    struct PluginDescriptorError
+    /// Why a Plugin is Invalid.
+    struct InvalidReason
     {
         /// For the user.
         QString reason;
@@ -30,8 +30,9 @@ namespace aide::core
         /// If greater than PLUGIN_DESCRIPTOR_FORMAT, only the required fields
         /// were read; they are the same in every format.
         int format{0};
-        /// The required fields that are missing or malformed.
-        std::vector<PluginDescriptorError> errors;
+        /// The required fields that are missing or malformed. None for a newer
+        /// format, whose rules may differ.
+        std::vector<InvalidReason> errors;
         /// The malformed optional fields, for the log.
         QStringList warnings;
         /// The names of the fields this aIDE doesn't know.

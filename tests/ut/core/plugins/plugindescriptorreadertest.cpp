@@ -208,11 +208,13 @@ TEST_CASE("The name is in the application's language", "[Plugins]")
     fields["name[de]"]    = "Mein Plugin";
     fields["name[pt_BR]"] = "Meu plugin";
     fields["name[zh-CN]"] = "我的插件";
+    fields["name[sv_se]"] = "Min plugin";
     const auto [locale, name] =
         GENERATE(table<QString, QString>({{"de_DE", "Mein Plugin"},
                                           {"de_AT", "Mein Plugin"},
                                           {"pt_BR", "Meu plugin"},
                                           {"zh_CN", "我的插件"},
+                                          {"sv_SE", "Min plugin"},
                                           {"fr_FR", "My Plugin"},
                                           {"en_US", "My Plugin"},
                                           {"C", "My Plugin"}}));
@@ -272,6 +274,19 @@ TEST_CASE("Of a newer descriptor format only the lasting fields are read",
     REQUIRE(result.descriptor.name() == "My Plugin");
     REQUIRE(result.descriptor.version() == QVersionNumber(2, 10, 3));
     REQUIRE(result.descriptor.vendor() == "Acme");
+}
+
+TEST_CASE("A newer descriptor format may have other rules", "[Plugins]")
+{
+    auto fields       = validFields();
+    fields["version"] = "2.0.0-beta";
+
+    const auto result = readPluginDescriptor(
+        {{"format", 2}, {"descriptor", fields}}, QLocale::c());
+
+    REQUIRE(result.errors.empty());
+    REQUIRE(result.descriptor.version().isNull());
+    REQUIRE(result.descriptor.name() == "My Plugin");
 }
 
 TEST_CASE("Metadata without a descriptor format is invalid", "[Plugins]")

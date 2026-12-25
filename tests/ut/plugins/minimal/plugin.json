@@ -8,6 +8,6 @@
   "group": "Tests",
   "projectUrl": "https://example.com/minimal",
   "docsUrl": "http://example.com/minimal/docs?page=1#top",
-  "copyright": "2026 aIDE; all of it",
+  "copyright": "2026 aIDE; @PROJECT_NAME@",
   "license": "MIT"
 }

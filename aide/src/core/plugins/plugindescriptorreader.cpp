@@ -14,7 +14,7 @@
 
 using aide::PluginDescriptor;
 using aide::PluginId;
-using aide::core::PluginDescriptorError;
+using aide::core::InvalidReason;
 using aide::core::PluginDescriptorResult;
 
 namespace
@@ -68,7 +68,13 @@ namespace
         return QString::fromUtf8(array.sliced(1, array.size() - 2));
     }
 
-    // The part of a language tag before the first "_", e.g. "de" of "de_AT".
+    // The language tag in lower case with "_" as separator, e.g. "de_at".
+    QString normalized(const QString& tag)
+    {
+        return tag.toLower().replace(QLatin1Char{'-'}, QLatin1Char{'_'});
+    }
+
+    // The part of a language tag before the first "_", e.g. "de" of "de_at".
     QString languageOf(const QString& tag)
     {
         return tag.section(QLatin1Char{'_'}, 0, 0);
@@ -110,7 +116,7 @@ namespace
             const auto texts = takeTranslations(field);
 
             auto tags = locale.uiLanguages();
-            tags.replaceInStrings(QStringLiteral("-"), QStringLiteral("_"));
+            std::ranges::transform(tags, tags.begin(), normalized);
             for (qsizetype i = 0; i < tags.size(); ++i) {
                 if (texts.contains(tags[i])) { return texts[tags[i]]; }
 
@@ -152,7 +158,7 @@ namespace
                          .arg(id)});
         }
 
-        [[nodiscard]] const std::vector<PluginDescriptorError>& errors() const
+        [[nodiscard]] const std::vector<InvalidReason>& errors() const
         {
             return m_errors;
         }
@@ -165,10 +171,10 @@ namespace
     private:
         QJsonValue take(const QString& field) { return m_fields.take(field); }
 
-        // The valid translations by language tag, with "_" as separator.
+        // The valid translations by normalized language tag.
         QHash<QString, QString> takeTranslations(const QString& field)
         {
-            const auto prefix = field + QLatin1Char{'['};
+            const QString prefix = field + QLatin1Char{'['};
             QHash<QString, QString> result;
             const auto names = m_fields.keys();
             for (const auto& name : names) {
@@ -183,9 +189,7 @@ namespace
                     addWarning(name, value);
                     continue;
                 }
-                result.insert(
-                    QString{tag}.replace(QLatin1Char{'-'}, QLatin1Char{'_'}),
-                    text);
+                result.insert(normalized(tag), text);
             }
             return result;
         }
@@ -202,7 +206,7 @@ namespace
         }
 
         QJsonObject m_fields;
-        std::vector<PluginDescriptorError> m_errors;
+        std::vector<InvalidReason> m_errors;
         QStringList m_warnings;
     };
 
@@ -245,17 +249,19 @@ PluginDescriptorResult aide::core::readPluginDescriptor(
     const auto vendor = reader.required(QStringLiteral("vendor"), isText);
 
     PluginDescriptor::OptionalFields optional;
+    std::vector<InvalidReason> errors;
     QStringList unknownFields;
     if (format <= PLUGIN_DESCRIPTOR_FORMAT) {
         name          = reader.translated(QStringLiteral("name"), name, locale);
         optional      = readOptionalFields(reader, locale);
+        errors        = reader.errors();
         unknownFields = reader.remaining();
     }
 
     return {.descriptor =
                 PluginDescriptor{PluginId{id}, name, version, vendor, optional},
             .format        = format,
-            .errors        = reader.errors(),
+            .errors        = errors,
             .warnings      = reader.warnings(),
             .unknownFields = unknownFields};
 }

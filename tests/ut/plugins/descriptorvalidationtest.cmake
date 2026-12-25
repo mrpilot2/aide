@@ -108,16 +108,46 @@ foreach(
 endforeach()
 
 foreach(field IN ITEMS projectUrl docsUrl)
-  check_field(ACCEPTED ${field} "\"https://acme.example/a?b=c#d\"" "read")
-  check_field(ACCEPTED ${field} "\"http://acme.example\"" "read")
-  foreach(url IN ITEMS ftp://acme.example acme.example https:// "https://a b")
+  foreach(
+    url
+    IN
+    ITEMS
+      "https://acme.example/a?b=c#d"
+      "http://acme.example"
+      "https://acme.example:8080/a%20b"
+      "https://acme.example?a=[1]&b=(2)"
+  )
+    check_field(ACCEPTED ${field} "\"${url}\"" "read")
+  endforeach()
+  # aIDE would ignore these at run time.
+  foreach(
+    url
+    IN
+    ITEMS
+      "ftp://acme.example"
+      "acme.example"
+      "https://"
+      "https://a b"
+      "https://:80"
+      "https://user@"
+      "https://acme.example:abc"
+      "https://acme.example:99999"
+      "https://[abc"
+      "https://acme.example/100%"
+      "https://acme.example/%zz"
+      "https://acme.example/a{b}"
+  )
     check_field(REFUSED ${field} "\"${url}\"" "\"${field}\" must be")
   endforeach()
 endforeach()
 
 check_field(ACCEPTED name[de] "\"Ein A\"" "read")
 check_field(ACCEPTED description[zh-Hans-CN] "\"A\"" "read")
-foreach(field IN ITEMS name[] name[German] name[de description[DE])
+foreach(
+  field
+  IN
+  ITEMS name[] name[German] name[de description[DE] name[x][de]
+)
   check_field(REFUSED "${field}" "\"A\"" "\"${field}\"")
 endforeach()
 
