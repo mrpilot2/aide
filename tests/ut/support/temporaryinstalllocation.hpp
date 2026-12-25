@@ -42,6 +42,24 @@ namespace aide::test
             return target;
         }
 
+        /// Copies the library file @p source to @p folder under the name
+        /// @p baseName; returns the new path.
+        QString installLibrary(const QString& source, const QString& folder,
+                               const QString& baseName)
+        {
+            REQUIRE(QDir{m_dir.path()}.mkpath(folder));
+            const auto target =
+                QDir::cleanPath(m_dir.filePath(folder)) + "/" + baseName + "." +
+                QFileInfo{
+                    QDir{QStringLiteral(AIDE_TEST_PLUGINS_DIR "/test.minimal")}
+                        .entryInfoList(QDir::Files)
+                        .constFirst()
+                        .filePath()}
+                    .suffix();
+            REQUIRE(QFile::copy(source, target));
+            return target;
+        }
+
     private:
         QTemporaryDir m_dir;
     };

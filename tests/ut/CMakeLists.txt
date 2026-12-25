@@ -383,6 +383,23 @@ if(BUILD_SHARED_LIBS)
     aide_test_plugin_failing
     aide_test_plugin_incompatible
   )
+  # Without aide_add_plugin(), which would refuse its descriptor.
+  qt6_add_plugin(
+    aide_test_plugin_invalid
+    SHARED
+    CLASS_NAME InvalidPluginFactory
+  )
+  target_sources(
+    aide_test_plugin_invalid
+    PRIVATE plugins/invalid/invalidplugin.cpp
+  )
+  target_link_libraries(
+    aide_test_plugin_invalid
+    PRIVATE Aide::AideCore Qt6::Core
+  )
+  set_target_properties(aide_test_plugin_invalid PROPERTIES AUTOMOC ON)
+  _aide_set_plugin_output(aide_test_plugin_invalid test.invalid)
+  list(APPEND test_plugins aide_test_plugin_invalid)
   # Linkers other than ELF ones refuse a library with an undefined symbol.
   if(UNIX AND NOT APPLE)
     aide_add_plugin(
@@ -411,7 +428,10 @@ if(BUILD_SHARED_LIBS)
   add_executable(ut.aide.plugins)
   target_sources(ut.aide.plugins PRIVATE application/pluginsapplicationtest.cpp)
   if(NOT PROJECT_IS_TOP_LEVEL)
-    target_sources(ut.aide.plugins PRIVATE core/plugins/qtpluginloadertest.cpp)
+    target_sources(
+      ut.aide.plugins
+      PRIVATE core/plugins/qtpluginloadertest.cpp doubles/recordinglogger.cpp
+    )
   endif()
   target_include_directories(
     ut.aide.plugins
@@ -500,6 +520,20 @@ aide_discover_unit_tests(ut.aide.application)
 if(TARGET ut.aide.plugins)
   aide_discover_unit_tests(ut.aide.plugins)
 endif()
+
+# In the source tree, or next to the installed package's configuration.
+if(AideQt6_DIR)
+  set(aide_plugin_helpers "${AideQt6_DIR}/AidePluginHelpers.cmake")
+else()
+  set(aide_plugin_helpers "${CMAKE_SOURCE_DIR}/cmake/AidePluginHelpers.cmake")
+endif()
+add_test(
+  NAME "aide_add_plugin() refuses a broken plugin.json"
+  COMMAND
+    ${CMAKE_COMMAND} -DHELPERS=${aide_plugin_helpers}
+    -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/descriptorvalidation -P
+    ${CMAKE_CURRENT_SOURCE_DIR}/plugins/descriptorvalidationtest.cmake
+)
 
 # The Plugin SDK package as plugin authors use it: install it, then build a
 # plugin with it in a project of its own. Linux only: finding aIDE and its

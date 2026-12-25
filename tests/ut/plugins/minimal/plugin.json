@@ -2,5 +2,12 @@
   "id": "test.minimal",
   "name": "Minimal",
   "version": "1.2.3",
-  "vendor": "aIDE tests"
+  "vendor": "aIDE tests",
+  "description": "Does nothing",
+  "description[de]": "Tut nichts",
+  "group": "Tests",
+  "projectUrl": "https://example.com/minimal",
+  "docsUrl": "http://example.com/minimal/docs?page=1#top",
+  "copyright": "2026 aIDE; all of it",
+  "license": "MIT"
 }

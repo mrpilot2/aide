@@ -328,7 +328,26 @@
     </message>
 </context>
 <context>
+    <name>aide::core::PluginDescriptorReader</name>
+    <message>
+        <source>Its Plugin Descriptor has no valid &quot;%1&quot;</source>
+        <translation>Die Plugin-Beschreibung enthält keine gültige Angabe „%1“</translation>
+    </message>
+    <message>
+        <source>Plugin IDs that start with &quot;aide.&quot; are reserved</source>
+        <translation>Plugin-IDs, die mit „aide.“ beginnen, sind reserviert</translation>
+    </message>
+</context>
+<context>
     <name>aide::core::PluginManager</name>
+    <message>
+        <source>Its folder holds more than one plugin: %1</source>
+        <translation>Der Ordner enthält mehr als ein Plugin: %1</translation>
+    </message>
+    <message>
+        <source>Needs a newer version of aIDE</source>
+        <translation>Benötigt eine neuere Version von aIDE</translation>
+    </message>
     <message>
         <source>%1 isn&apos;t set up to run plugins</source>
         <translation>%1 ist nicht für die Ausführung von Plugins eingerichtet</translation>

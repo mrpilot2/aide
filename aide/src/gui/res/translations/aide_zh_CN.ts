@@ -289,7 +289,26 @@
     </message>
 </context>
 <context>
+    <name>aide::core::PluginDescriptorReader</name>
+    <message>
+        <source>Its Plugin Descriptor has no valid &quot;%1&quot;</source>
+        <translation>其插件描述中没有有效的“%1”</translation>
+    </message>
+    <message>
+        <source>Plugin IDs that start with &quot;aide.&quot; are reserved</source>
+        <translation>以“aide.”开头的插件 ID 为保留 ID</translation>
+    </message>
+</context>
+<context>
     <name>aide::core::PluginManager</name>
+    <message>
+        <source>Its folder holds more than one plugin: %1</source>
+        <translation>其文件夹中包含多个插件：%1</translation>
+    </message>
+    <message>
+        <source>Needs a newer version of aIDE</source>
+        <translation>需要更新版本的 aIDE</translation>
+    </message>
     <message>
         <source>%1 isn&apos;t set up to run plugins</source>
         <translation>%1 未设置为可运行插件</translation>

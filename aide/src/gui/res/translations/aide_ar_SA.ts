@@ -289,7 +289,26 @@
     </message>
 </context>
 <context>
+    <name>aide::core::PluginDescriptorReader</name>
+    <message>
+        <source>Its Plugin Descriptor has no valid &quot;%1&quot;</source>
+        <translation>لا يحتوي وصف الإضافة على قيمة صالحة للحقل &quot;%1&quot;</translation>
+    </message>
+    <message>
+        <source>Plugin IDs that start with &quot;aide.&quot; are reserved</source>
+        <translation>معرّفات الإضافات التي تبدأ بـ &quot;aide.&quot; محجوزة</translation>
+    </message>
+</context>
+<context>
     <name>aide::core::PluginManager</name>
+    <message>
+        <source>Its folder holds more than one plugin: %1</source>
+        <translation>يحتوي مجلدها على أكثر من إضافة واحدة: %1</translation>
+    </message>
+    <message>
+        <source>Needs a newer version of aIDE</source>
+        <translation>تتطلب إصدارًا أحدث من aIDE</translation>
+    </message>
     <message>
         <source>%1 isn&apos;t set up to run plugins</source>
         <translation>%1 غير مهيأ لتشغيل الإضافات</translation>

@@ -11,14 +11,18 @@ struct PluginDescriptor::Data
     QString name;
     QVersionNumber version;
     QString vendor;
+    OptionalFields optional;
 };
 
 PluginDescriptor::PluginDescriptor(PluginId id, QString name,
-                                   QVersionNumber version, QString vendor)
-    : m_data{std::make_shared<const Data>(Data{.id      = std::move(id),
-                                               .name    = std::move(name),
-                                               .version = std::move(version),
-                                               .vendor  = std::move(vendor)})}
+                                   QVersionNumber version, QString vendor,
+                                   OptionalFields optional)
+    : m_data{
+          std::make_shared<const Data>(Data{.id       = std::move(id),
+                                            .name     = std::move(name),
+                                            .version  = std::move(version),
+                                            .vendor   = std::move(vendor),
+                                            .optional = std::move(optional)})}
 {}
 
 const PluginId& PluginDescriptor::id() const
@@ -39,4 +43,34 @@ const QVersionNumber& PluginDescriptor::version() const
 const QString& PluginDescriptor::vendor() const
 {
     return m_data->vendor;
+}
+
+const QString& PluginDescriptor::description() const
+{
+    return m_data->optional.description;
+}
+
+const QString& PluginDescriptor::group() const
+{
+    return m_data->optional.group;
+}
+
+const QUrl& PluginDescriptor::projectUrl() const
+{
+    return m_data->optional.projectUrl;
+}
+
+const QUrl& PluginDescriptor::docsUrl() const
+{
+    return m_data->optional.docsUrl;
+}
+
+const QString& PluginDescriptor::copyright() const
+{
+    return m_data->optional.copyright;
+}
+
+const QString& PluginDescriptor::license() const
+{
+    return m_data->optional.license;
 }

@@ -5,7 +5,7 @@
 
 using aide::PluginContext;
 using aide::PluginStartResult;
-using aide::core::PluginLibrary;
+using aide::core::InstallLocationContent;
 using aide::core::PluginLoadResult;
 using aide::test::InMemoryPlugin;
 using aide::test::InMemoryPluginLoader;
@@ -65,13 +65,19 @@ void InMemoryPluginLoader::addPlugin(const QString& installLocation,
                                      const QString& id, InMemoryPlugin plugin,
                                      const QJsonObject& builtValues)
 {
-    addLibrary(installLocation, id,
-               {{"descriptor", QJsonObject{{"id", id},
-                                           {"name", "Name of " + id},
-                                           {"version", "1.2.3"},
-                                           {"vendor", "Acme"}}},
-                {"buildValues", builtValues}},
+    addLibrary(installLocation, id, metadata(id, builtValues),
                std::move(plugin));
+}
+
+QJsonObject InMemoryPluginLoader::metadata(const QString& id,
+                                           const QJsonObject& builtValues)
+{
+    return {{"format", 1},
+            {"descriptor", QJsonObject{{"id", id},
+                                       {"name", "Name of " + id},
+                                       {"version", "1.2.3"},
+                                       {"vendor", "Acme"}}},
+            {"buildValues", builtValues}};
 }
 
 QJsonObject InMemoryPluginLoader::buildValues()
@@ -91,14 +97,23 @@ QJsonObject InMemoryPluginLoader::aideBuildValues()
 }
 
 void InMemoryPluginLoader::addLibrary(const QString& installLocation,
-                                      const QString& id,
+                                      const QString& fileName,
                                       const QJsonObject& metadata,
-                                      InMemoryPlugin plugin)
+                                      InMemoryPlugin plugin,
+                                      const QString& folder)
 {
-    const QString path = installLocation + "/" + id + "/" + id;
-    m_locations[installLocation].push_back(
+    const QString path = installLocation + "/" +
+                         (folder.isEmpty() ? fileName : folder) + "/" +
+                         fileName;
+    m_locations[installLocation].plugins.push_back(
         {.path = path, .metadata = metadata});
-    m_libraries[path] = {.id = id, .plugin = std::move(plugin)};
+    m_libraries[path] = {.id = fileName, .plugin = std::move(plugin)};
+}
+
+void InMemoryPluginLoader::addMisplacedLibrary(const QString& installLocation,
+                                               const QString& path)
+{
+    m_locations[installLocation].misplaced.append(path);
 }
 
 const std::vector<std::string>& InMemoryPluginLoader::events() const
@@ -106,11 +121,11 @@ const std::vector<std::string>& InMemoryPluginLoader::events() const
     return *m_events;
 }
 
-std::vector<PluginLibrary> InMemoryPluginLoader::findLibraries(
+InstallLocationContent InMemoryPluginLoader::findLibraries(
     const QString& installLocation) const
 {
     const auto it = m_locations.find(installLocation);
-    return it == m_locations.end() ? std::vector<PluginLibrary>{} : it->second;
+    return it == m_locations.end() ? InstallLocationContent{} : it->second;
 }
 
 PluginLoadResult InMemoryPluginLoader::load(const QString& libraryPath)

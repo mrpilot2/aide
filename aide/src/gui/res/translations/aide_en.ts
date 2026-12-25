@@ -289,7 +289,26 @@
     </message>
 </context>
 <context>
+    <name>aide::core::PluginDescriptorReader</name>
+    <message>
+        <source>Its Plugin Descriptor has no valid &quot;%1&quot;</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Plugin IDs that start with &quot;aide.&quot; are reserved</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>aide::core::PluginManager</name>
+    <message>
+        <source>Its folder holds more than one plugin: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs a newer version of aIDE</source>
+        <translation></translation>
+    </message>
     <message>
         <source>%1 isn&apos;t set up to run plugins</source>
         <translation></translation>

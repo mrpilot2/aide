@@ -21,10 +21,11 @@ namespace
     PluginRecord makeRecord(const QString& id, PluginState state)
     {
         return {
-            .descriptor = {PluginId{id}, "Name of " + id, {1, 2, 3}, "Acme"},
-            .state      = state,
-            .reason     = "Reason of " + id,
-            .details    = {}};
+            .libraryPath = {},
+            .descriptor  = {PluginId{id}, "Name of " + id, {1, 2, 3}, "Acme"},
+            .state       = state,
+            .reason      = "Reason of " + id,
+            .details     = {}};
     }
 
     PluginRecord incompatible(const QString& id)

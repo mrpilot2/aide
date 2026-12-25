@@ -5,6 +5,7 @@
 
 #include <QJsonObject>
 #include <QString>
+#include <QStringList>
 
 #include <aide/plugininterface.hpp>
 
@@ -17,6 +18,15 @@ namespace aide::core
         /// The JSON aide_add_plugin() embedded in it, see
         /// readPluginDescriptor().
         QJsonObject metadata;
+    };
+
+    /// The libraries in an Install Location.
+    struct InstallLocationContent
+    {
+        /// The plugin libraries in the folders directly inside it.
+        std::vector<PluginLibrary> plugins;
+        /// The paths of the libraries that lie directly in it, plugins or not.
+        QStringList misplaced;
     };
 
     struct PluginLoadResult
@@ -38,10 +48,10 @@ namespace aide::core
         virtual ~PluginLoader() = default;
 
         /**
-         * @brief The plugin libraries in the folders directly inside
-         * @p installLocation, an absolute path. Runs no plugin code.
+         * @brief The libraries in @p installLocation, an absolute path. Runs no
+         * plugin code.
          */
-        [[nodiscard]] virtual std::vector<PluginLibrary> findLibraries(
+        [[nodiscard]] virtual InstallLocationContent findLibraries(
             const QString& installLocation) const = 0;
 
         /**

@@ -18,10 +18,14 @@
 namespace aide::core
 {
     class PluginLoader;
+    struct PluginLibrary;
 
     /// What has become of a Plugin in the current session.
     enum class PluginState
     {
+        /// Its Plugin Descriptor is unusable, or its folder holds another
+        /// plugin too; never loaded.
+        Invalid,
         /// Built for something else than this application; never loaded.
         Incompatible,
         NotRunning,
@@ -31,13 +35,18 @@ namespace aide::core
 
     struct PluginRecord
     {
+        QString libraryPath;
+        /// If the Plugin is Invalid, required fields may be empty.
         PluginDescriptor descriptor;
         PluginState state{PluginState::NotRunning};
-        /// Why the Plugin is Incompatible or Failed, for the user; empty in the
-        /// other states.
+        /// Why the Plugin is Invalid, Incompatible or Failed, for the user;
+        /// empty in the other states.
         QString reason;
-        /// The further reasons why it is Incompatible.
+        /// The further reasons why it is Invalid or Incompatible.
         QStringList details;
+
+        /// The Plugin's name, or the file name if it has no usable one.
+        [[nodiscard]] QString displayName() const;
     };
 
     /// What a Plugin must fit to run.
@@ -86,7 +95,6 @@ namespace aide::core
     private:
         struct Entry
         {
-            QString libraryPath;
             PluginRecord record;
             // Before the plugin, which may use it until it is destroyed.
             std::unique_ptr<PluginContext> context;
@@ -98,10 +106,18 @@ namespace aide::core
 
         void findPlugins(const QString& installLocation);
 
+        /// @param folderFiles the paths of all plugin libraries in its folder.
+        void addPlugin(const PluginLibrary& library,
+                       const QStringList& folderFiles);
+
         /// Makes the Plugin Incompatible if it was built for or with something
-        /// else than the running application.
+        /// else than the running application, or its descriptor has a newer
+        /// format.
         void markIfIncompatible(PluginRecord& record,
-                                const QJsonObject& metadata) const;
+                                const QJsonObject& metadata, int format) const;
+
+        void compareWithApplication(PluginRecord& record,
+                                    const QJsonObject& metadata) const;
 
         void start(Entry& entry);
 

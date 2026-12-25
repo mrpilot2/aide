@@ -41,12 +41,17 @@ foreach(metadata_file IN LISTS metadata_files)
   file(READ "${metadata_file}" metadata)
   string(JSON application_id GET "${metadata}" buildValues applicationId)
   string(JSON api_version GET "${metadata}" buildValues pluginApiVersion)
+  # Not in plugin.json, so the version of this project.
+  string(JSON version GET "${metadata}" descriptor version)
   if(
     NOT
-      "${application_id} ${api_version}"
+      "${application_id} ${api_version} ${version}"
         STREQUAL
-        "org.aide.test-application 1.2.3"
+        "org.aide.test-application 1.2.3 1.0.0"
   )
-    message(FATAL_ERROR "Wrong metadata: ${application_id} ${api_version}")
+    message(
+      FATAL_ERROR
+      "Wrong metadata: ${application_id} ${api_version} ${version}"
+    )
   endif()
 endforeach()

@@ -47,16 +47,26 @@ namespace aide::test
         /// Plugin API Version 4, as in a plugin's metadata.
         [[nodiscard]] static QJsonObject buildValues();
 
+        /// The metadata addPlugin() embeds.
+        [[nodiscard]] static QJsonObject metadata(
+            const QString& id, const QJsonObject& builtValues = buildValues());
+
         /// Adds a plugin library with the given embedded metadata.
-        void addLibrary(const QString& installLocation, const QString& id,
-                        const QJsonObject& metadata,
-                        InMemoryPlugin plugin = {});
+        /// @param folder the folder in the Install Location, by default one
+        /// named like the file.
+        void addLibrary(const QString& installLocation, const QString& fileName,
+                        const QJsonObject& metadata, InMemoryPlugin plugin = {},
+                        const QString& folder = {});
+
+        /// Adds a library that lies directly in the Install Location.
+        void addMisplacedLibrary(const QString& installLocation,
+                                 const QString& path);
 
         /// "load <id>", "start <id>", "stop <id>" and "destroy <id>", in
         /// the order they happened.
         [[nodiscard]] const std::vector<std::string>& events() const;
 
-        [[nodiscard]] std::vector<core::PluginLibrary> findLibraries(
+        [[nodiscard]] core::InstallLocationContent findLibraries(
             const QString& installLocation) const override;
 
         [[nodiscard]] core::PluginLoadResult load(
@@ -69,7 +79,7 @@ namespace aide::test
             InMemoryPlugin plugin;
         };
 
-        std::map<QString, std::vector<core::PluginLibrary>> m_locations;
+        std::map<QString, core::InstallLocationContent> m_locations;
         std::map<QString, Library> m_libraries;
         // Shared with the plugin objects, which may outlive the loader.
         std::shared_ptr<std::vector<std::string>> m_events{
