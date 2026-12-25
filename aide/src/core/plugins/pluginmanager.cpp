@@ -4,12 +4,14 @@
 #include <concepts>
 #include <exception>
 #include <iterator>
+#include <map>
 #include <ranges>
 #include <string>
 #include <utility>
 
 #include <QCoreApplication>
 #include <QElapsedTimer>
+#include <QFileInfo>
 
 #include <type_traits>
 
@@ -18,6 +20,8 @@
 #include "pluginloader.hpp"
 
 using aide::PluginDescriptor;
+using aide::core::PluginDescriptorError;
+using aide::core::PluginLibrary;
 using aide::core::PluginManager;
 using aide::core::PluginRecord;
 using aide::core::RunningApplication;
@@ -63,6 +67,27 @@ namespace
         return record.descriptor.id().value().toStdString();
     }
 
+    QString folderOf(const PluginLibrary& library)
+    {
+        return QFileInfo{library.path}.path();
+    }
+
+    // The error of each of the plugin libraries in one folder.
+    PluginDescriptorError severalPluginsError(const QStringList& paths)
+    {
+        QStringList names;
+        for (const auto& path : paths) {
+            names.append(QFileInfo{path}.fileName());
+        }
+        return {.reason = QCoreApplication::translate(
+                              "aide::core::PluginManager",
+                              "Its folder holds more than one plugin: %1")
+                              .arg(names.join(QStringLiteral(", "))),
+                .logText = QStringLiteral("its folder holds more than one "
+                                          "plugin: %1")
+                               .arg(paths.join(QStringLiteral(", ")))};
+    }
+
     // For the log: what must not be equal, but helps to find out what happened.
     QString originOf(const QJsonObject& buildValues)
     {
@@ -71,6 +96,12 @@ namespace
                  buildValues.value(QLatin1String{"compiler"}).toString());
     }
 } // namespace
+
+QString PluginRecord::displayName() const
+{
+    return descriptor.name().isEmpty() ? QFileInfo{libraryPath}.fileName()
+                                       : descriptor.name();
+}
 
 PluginManager::PluginManager(PluginLoader& loader,
                              const QStringList& installLocations,
@@ -107,31 +138,90 @@ bool PluginManager::hasPluginSdk() const
 void PluginManager::findPlugins(const QString& installLocation)
 {
     m_logger->debug("Looking for plugins in {}", installLocation.toStdString());
-    for (const auto& library : m_loader.findLibraries(installLocation)) {
-        auto [descriptor, error] = readPluginDescriptor(library.metadata);
-        if (!descriptor) {
-            m_logger->error("Ignoring the plugin library {}: {}",
-                            library.path.toStdString(), error.toStdString());
-            continue;
-        }
-        m_logger->info("Found plugin {} {} in {}",
-                       descriptor->id().value().toStdString(),
-                       descriptor->version().toString().toStdString(),
-                       library.path.toStdString());
-        PluginRecord record{.descriptor = *descriptor,
-                            .state      = PluginState::NotRunning,
-                            .reason     = {},
-                            .details    = {}};
-        markIfIncompatible(record, library.metadata);
-        m_entries.push_back({.libraryPath = library.path,
-                             .record      = std::move(record),
-                             .context     = nullptr,
-                             .plugin      = nullptr});
+    const auto [libraries, misplaced] = m_loader.findLibraries(installLocation);
+    if (!misplaced.isEmpty()) {
+        m_logger->warn(
+            "Ignoring libraries that are not in a folder of their own: {}",
+            misplaced.join(QStringLiteral(", ")).toStdString());
+    }
+
+    std::map<QString, QStringList> filesByFolder;
+    for (const auto& library : libraries) {
+        filesByFolder[folderOf(library)].append(library.path);
+    }
+    for (const auto& library : libraries) {
+        addPlugin(library, filesByFolder[folderOf(library)]);
     }
 }
 
+void PluginManager::addPlugin(const PluginLibrary& library,
+                              const QStringList& folderFiles)
+{
+    const auto path = library.path.toStdString();
+    auto read       = readPluginDescriptor(library.metadata);
+    for (const auto& warning : read.warnings) {
+        m_logger->warn("Ignoring a field of the plugin {}: {}", path,
+                       warning.toStdString());
+    }
+    if (!read.unknownFields.isEmpty()) {
+        m_logger->debug(
+            "Ignoring unknown fields of the plugin {}: {}", path,
+            read.unknownFields.join(QStringLiteral(", ")).toStdString());
+    }
+
+    PluginRecord record{.libraryPath = library.path,
+                        .descriptor  = read.descriptor,
+                        .state       = PluginState::NotRunning,
+                        .reason      = {},
+                        .details     = {}};
+    if (folderFiles.size() > 1) {
+        read.errors.insert(read.errors.begin(),
+                           severalPluginsError(folderFiles));
+    }
+    if (read.errors.empty()) {
+        m_logger->info("Found plugin {} {} in {}", idOf(record),
+                       record.descriptor.version().toString().toStdString(),
+                       path);
+        markIfIncompatible(record, library.metadata, read.format);
+    } else {
+        QStringList logged;
+        for (const auto& error : read.errors) {
+            record.details.append(error.reason);
+            logged.append(error.logText);
+        }
+        record.state  = PluginState::Invalid;
+        record.reason = record.details.takeFirst();
+        m_logger->error("The plugin {} is invalid: {}", path,
+                        logged.join(QStringLiteral("; ")).toStdString());
+    }
+    m_entries.push_back(
+        {.record = std::move(record), .context = nullptr, .plugin = nullptr});
+}
+
 void PluginManager::markIfIncompatible(PluginRecord& record,
-                                       const QJsonObject& metadata) const
+                                       const QJsonObject& metadata,
+                                       int format) const
+{
+    compareWithApplication(record, metadata);
+    if (format <= PLUGIN_DESCRIPTOR_FORMAT) { return; }
+
+    const auto reason = QCoreApplication::translate(
+        "aide::core::PluginManager", "Needs a newer version of aIDE");
+    // What it was built for tells the user more.
+    if (record.state == PluginState::Incompatible) {
+        record.details.append(reason);
+    } else {
+        record.state  = PluginState::Incompatible;
+        record.reason = reason;
+    }
+    m_logger->error(
+        "Plugin {} is incompatible: it has the descriptor format {}, this aIDE "
+        "knows {}",
+        idOf(record), format, PLUGIN_DESCRIPTOR_FORMAT);
+}
+
+void PluginManager::compareWithApplication(PluginRecord& record,
+                                           const QJsonObject& metadata) const
 {
     if (!hasPluginSdk()) {
         record.state = PluginState::Incompatible;
@@ -217,7 +307,7 @@ std::optional<QString> PluginManager::tryStart(Entry& entry)
     entry.context = std::make_unique<Context>(entry.record.descriptor);
 
     return callPlugin([&]() -> std::optional<QString> {
-        auto loaded = m_loader.load(entry.libraryPath);
+        auto loaded = m_loader.load(entry.record.libraryPath);
         if (loaded.plugin == nullptr) { return loaded.error; }
 
         const auto result = loaded.plugin->start(*entry.context);

@@ -1,0 +1,8 @@
+{
+  "format": 1,
+  "descriptor": {
+    "id": "test.invalid",
+    "name": "Invalid",
+    "vendor": "aIDE tests"
+  }
+}

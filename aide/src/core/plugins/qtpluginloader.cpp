@@ -8,7 +8,7 @@
 #include <aide/pluginfactoryinterface.hpp>
 
 using aide::PluginFactoryInterface;
-using aide::core::PluginLibrary;
+using aide::core::InstallLocationContent;
 using aide::core::PluginLoadResult;
 using aide::core::QtPluginLoader;
 
@@ -29,13 +29,20 @@ namespace
     }
 } // namespace
 
-std::vector<PluginLibrary> QtPluginLoader::findLibraries(
+InstallLocationContent QtPluginLoader::findLibraries(
     const QString& installLocation) const
 {
-    std::vector<PluginLibrary> result;
+    InstallLocationContent result;
 
-    const auto folders = QDir{installLocation}.entryInfoList(
-        QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
+    const QDir location{installLocation};
+    const auto misplaced =
+        location.entryInfoList(libraryNameFilters(), QDir::Files, QDir::Name);
+    for (const auto& file : misplaced) {
+        result.misplaced.append(file.absoluteFilePath());
+    }
+
+    const auto folders =
+        location.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
     for (const auto& folder : folders) {
         const auto files = QDir{folder.absoluteFilePath()}.entryInfoList(
             libraryNameFilters(), QDir::Files, QDir::Name);
@@ -48,7 +55,7 @@ std::vector<PluginLibrary> QtPluginLoader::findLibraries(
                     qobject_interface_iid<PluginFactoryInterface*>()}) {
                 continue;
             }
-            result.push_back(
+            result.plugins.push_back(
                 {.path = file.absoluteFilePath(),
                  .metadata =
                      metaData.value(QLatin1String{"MetaData"}).toObject()});

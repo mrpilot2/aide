@@ -15,10 +15,20 @@
 # application ID and Plugin API Version: the plugin only runs in an application
 # with the same ones.
 #
-# DESCRIPTOR is the Plugin Descriptor, a JSON object with the texts "id",
-# "name", "version" (major.minor.patch) and "vendor". CLASS is the class that
-# implements aide::PluginInterface, with its namespace, and HEADER the header
-# that defines it. The entry point of the library is generated.
+# DESCRIPTOR is the Plugin Descriptor, a JSON object of texts:
+#   id           the Plugin ID: at least two segments of a-z, 0-9, _ and -,
+#                separated by dots. The prefix "aide." is reserved
+#   name
+#   version      major.minor.patch, by default PROJECT_VERSION
+#   vendor
+#   description, group, copyright, license   optional
+#   projectUrl, docsUrl                      optional, http or https
+# name[<language>] and description[<language>] are translations, e.g.
+# "name[de]". Anything missing, malformed or unknown is an error.
+#
+# CLASS is the class that implements aide::PluginInterface, with its namespace,
+# and HEADER the header that defines it. The entry point of the library is
+# generated.
 #
 # The library is named after the Plugin ID and written to
 # ${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/, so ${CMAKE_BINARY_DIR}/plugins can
@@ -78,23 +88,20 @@ function(aide_add_plugin target)
   _aide_build_configs(configs config_dir)
   _aide_check_qt_version("${target}")
 
-  # The descriptor gives the library its name, so configure again when it
-  # changes.
+  # The descriptor is checked here and gives the library its name, so configure
+  # again when it changes.
   cmake_path(ABSOLUTE_PATH arg_DESCRIPTOR OUTPUT_VARIABLE descriptor_file)
   set_property(
     DIRECTORY
     APPEND
     PROPERTY CMAKE_CONFIGURE_DEPENDS "${descriptor_file}"
   )
-  file(READ "${descriptor_file}" descriptor)
-  string(JSON plugin_id ERROR_VARIABLE json_error GET "${descriptor}" id)
-  if(json_error OR plugin_id STREQUAL "")
-    message(
-      FATAL_ERROR
-      "aide_add_plugin(${target}): no Plugin ID in ${descriptor_file}: "
-      "${json_error}"
-    )
-  endif()
+  _aide_read_plugin_descriptor(
+    "aide_add_plugin(${target})"
+    "${descriptor_file}"
+    descriptor
+    plugin_id
+  )
 
   string(MAKE_C_IDENTIFIER "${plugin_id}" plugin_identifier)
   # Named after the plugin, so no two plugins define the same symbols.
@@ -141,8 +148,11 @@ ${checks}"
       endforeach()
     endif()
 
-    # aIDE reads this back in PluginManager.
-    string(JSON metadata SET "{}" descriptor "${descriptor}")
+    # aIDE reads this back in PluginManager. The format is
+    # PLUGIN_DESCRIPTOR_FORMAT in plugindescriptorreader.hpp. In every format
+    # the ID, name, version, vendor and build values stay where they are.
+    string(JSON metadata SET "{}" format 1)
+    string(JSON metadata SET "${metadata}" descriptor "${descriptor}")
     string(JSON metadata SET "${metadata}" buildValues "${build_values}")
     file(
       CONFIGURE
@@ -168,28 +178,8 @@ ${checks}"
   target_include_directories(${target} PRIVATE "${generated_dir}/${config_dir}")
   target_link_libraries(${target} PRIVATE "${arg_SDK}" Aide::AideCore Qt6::Core)
 
-  # The generator expression keeps multi-config generators from appending a
-  # folder per configuration, in which aIDE would not find the library.
-  set(output_dir "$<1:${CMAKE_BINARY_DIR}/plugins/${plugin_id}>")
-  set_target_properties(
-    ${target}
-    PROPERTIES
-      AUTOMOC ON
-      OUTPUT_NAME "${plugin_id}"
-      LIBRARY_OUTPUT_DIRECTORY "${output_dir}"
-      RUNTIME_OUTPUT_DIRECTORY "${output_dir}"
-  )
-  foreach(config IN LISTS CMAKE_CONFIGURATION_TYPES CMAKE_BUILD_TYPE)
-    string(TOUPPER "${config}" config)
-    # Otherwise set from the project's CMAKE_..._<CONFIG> variables.
-    set_target_properties(
-      ${target}
-      PROPERTIES
-        ${config}_POSTFIX ""
-        LIBRARY_OUTPUT_DIRECTORY_${config} "${output_dir}"
-        RUNTIME_OUTPUT_DIRECTORY_${config} "${output_dir}"
-    )
-  endforeach()
+  set_target_properties(${target} PROPERTIES AUTOMOC ON)
+  _aide_set_plugin_output(${target} "${plugin_id}")
 endfunction()
 
 # Creates a client application's Plugin SDK: what plugins for it are built with.
@@ -438,6 +428,139 @@ function(_aide_require_shared_aide caller)
       "aIDE with BUILD_SHARED_LIBS=ON."
     )
   endif()
+endfunction()
+
+# Names the library after the Plugin ID and writes it to
+# ${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/.
+function(_aide_set_plugin_output target plugin_id)
+  # The generator expression keeps multi-config generators from appending a
+  # folder per configuration, in which aIDE would not find the library.
+  set(output_dir "$<1:${CMAKE_BINARY_DIR}/plugins/${plugin_id}>")
+  set_target_properties(
+    ${target}
+    PROPERTIES
+      OUTPUT_NAME "${plugin_id}"
+      LIBRARY_OUTPUT_DIRECTORY "${output_dir}"
+      RUNTIME_OUTPUT_DIRECTORY "${output_dir}"
+  )
+  foreach(config IN LISTS CMAKE_CONFIGURATION_TYPES CMAKE_BUILD_TYPE)
+    string(TOUPPER "${config}" config)
+    # Otherwise set from the project's CMAKE_..._<CONFIG> variables.
+    set_target_properties(
+      ${target}
+      PROPERTIES
+        ${config}_POSTFIX ""
+        LIBRARY_OUTPUT_DIRECTORY_${config} "${output_dir}"
+        RUNTIME_OUTPUT_DIRECTORY_${config} "${output_dir}"
+    )
+  endforeach()
+endfunction()
+
+# Reads the plugin.json <file>: sets <out_descriptor> to its content, with the
+# version added if it has none, and <out_plugin_id> to the Plugin ID. Stops with
+# everything that is wrong with it. aIDE checks the same rules at run time, in
+# plugindescriptorreader.cpp.
+function(_aide_read_plugin_descriptor caller file out_descriptor out_plugin_id)
+  file(READ "${file}" descriptor)
+
+  # An indented line of a message isn't wrapped.
+  set(error_intro "${caller}: broken Plugin Descriptor\n  ${file}:")
+  string(JSON count ERROR_VARIABLE json_error LENGTH "${descriptor}")
+  if(NOT json_error AND count GREATER 0)
+    # An array has a length too, but no member names.
+    string(JSON ignored ERROR_VARIABLE json_error MEMBER "${descriptor}" 0)
+  endif()
+  if(json_error)
+    message(FATAL_ERROR "${error_intro}\n  no JSON object: ${json_error}")
+  endif()
+
+  set(version_origin "")
+  string(JSON type ERROR_VARIABLE missing TYPE "${descriptor}" version)
+  if(missing AND NOT "${PROJECT_VERSION}" STREQUAL "")
+    set(version_origin " (PROJECT_VERSION)")
+    string(JSON descriptor SET "${descriptor}" version "\"${PROJECT_VERSION}\"")
+  endif()
+
+  set(problems "")
+  foreach(required IN ITEMS id name version vendor)
+    string(JSON type ERROR_VARIABLE missing TYPE "${descriptor}" ${required})
+    if(missing)
+      string(APPEND problems "\n  \"${required}\" is missing")
+    endif()
+  endforeach()
+
+  string(JSON count LENGTH "${descriptor}")
+  if(count GREATER 0)
+    math(EXPR last "${count} - 1")
+    foreach(index RANGE ${last})
+      string(JSON field MEMBER "${descriptor}" ${index})
+      string(JSON type TYPE "${descriptor}" "${field}")
+      string(JSON value GET "${descriptor}" "${field}")
+      _aide_check_plugin_descriptor_field(
+        "${field}"
+        "${type}"
+        "${value}"
+        problem
+      )
+      if(problem)
+        if(field STREQUAL "version")
+          string(APPEND problem "${version_origin}")
+        endif()
+        string(APPEND problems "\n  \"${field}\" ${problem}")
+      endif()
+    endforeach()
+  endif()
+  if(problems)
+    message(FATAL_ERROR "${error_intro}${problems}")
+  endif()
+
+  string(JSON plugin_id GET "${descriptor}" id)
+  set(${out_descriptor} "${descriptor}" PARENT_SCOPE)
+  set(${out_plugin_id} "${plugin_id}" PARENT_SCOPE)
+endfunction()
+
+# Sets <out_problem> to what is wrong with the field of a plugin.json, whose
+# value has the JSON type <type>, or to an empty text.
+function(_aide_check_plugin_descriptor_field field type value out_problem)
+  set(problem "")
+  if(field MATCHES "^(name|description)\\[")
+    if(NOT field MATCHES "\\[[a-z][a-z][a-z]?([_-][A-Za-z0-9]+)*\\]$")
+      set(problem "must have a language such as [de] or [pt_BR]")
+    endif()
+  elseif(
+    NOT
+      field
+        MATCHES
+        "^(id|name|version|vendor|description|group|projectUrl|docsUrl|copyright|license)$"
+  )
+    set(problem "is unknown")
+  endif()
+
+  if(problem)
+    # Its value doesn't matter.
+  elseif(NOT type STREQUAL "STRING" OR NOT value MATCHES "[^ \t\r\n]")
+    set(problem "must be a text")
+  elseif(field STREQUAL "id")
+    if(NOT value MATCHES "^[a-z0-9_-]+(\\.[a-z0-9_-]+)+$")
+      set(
+        problem
+        "must be at least two segments of a-z, 0-9, _ and -, separated by dots, e.g. com.acme.myplugin, not '${value}'"
+      )
+    elseif(value MATCHES "^aide\\.")
+      set(problem "must not start with 'aide.', which is reserved")
+    endif()
+  elseif(field STREQUAL "version")
+    # aIDE reads the numbers as int, so allow nine digits.
+    set(number "[0-9][0-9]?[0-9]?[0-9]?[0-9]?[0-9]?[0-9]?[0-9]?[0-9]?")
+    if(NOT value MATCHES "^${number}\\.${number}\\.${number}$")
+      set(problem "must be major.minor.patch, not '${value}'")
+    endif()
+  elseif(field MATCHES "Url$")
+    if(NOT value MATCHES "^https?://[^/?# \t\r\n]+([/?#][^ \t\r\n]*)?$")
+      set(problem "must be an http or https URL, not '${value}'")
+    endif()
+  endif()
+  set(${out_problem} "${problem}" PARENT_SCOPE)
 endfunction()
 
 # Sets <out_configs> to the build configurations of this build, and

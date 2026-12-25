@@ -80,19 +80,142 @@ TEST_CASE_METHOD(PluginManagerFixture,
 }
 
 TEST_CASE_METHOD(PluginManagerFixture,
-                 "A library with an unusable descriptor is logged and not run",
+                 "A plugin with an unusable descriptor is Invalid and not run",
                  "[Plugins]")
 {
-    loader.addLibrary("/plugins", "broken", {{"descriptor", QJsonObject{}}});
+    auto metadata = InMemoryPluginLoader::metadata("com.acme.a");
+    auto fields   = metadata["descriptor"].toObject();
+    fields.remove("vendor");
+    fields["version"]      = "1.0";
+    metadata["descriptor"] = fields;
+    loader.addLibrary("/plugins", "com.acme.a", metadata);
     loader.addPlugin("/plugins", "com.acme.good");
 
     const auto manager = createManager();
     manager->startPlugins();
 
-    REQUIRE(logger->hasErrorMentioning("broken"));
-    REQUIRE(manager->plugins().size() == 1);
+    REQUIRE(manager->plugins().size() == 2);
+    const auto plugin = record(*manager, "com.acme.a");
+    REQUIRE(plugin.state == PluginState::Invalid);
+    REQUIRE(plugin.displayName() == "Name of com.acme.a");
+    REQUIRE(plugin.reason == "Its Plugin Descriptor has no valid \"version\"");
+    REQUIRE(plugin.details ==
+            QStringList{"Its Plugin Descriptor has no valid \"vendor\""});
+    REQUIRE(logger->hasErrorMentioning("/plugins/com.acme.a/com.acme.a"));
+    REQUIRE(logger->hasErrorMentioning("\"version\" is malformed: \"1.0\""));
+    REQUIRE(logger->hasErrorMentioning("\"vendor\" is missing"));
     REQUIRE(loader.events() ==
             Events{"load com.acme.good", "start com.acme.good"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "An Invalid plugin without a name is listed by file name",
+                 "[Plugins]")
+{
+    loader.addLibrary("/plugins", "broken.so", {});
+
+    const auto plugins = createManager()->plugins();
+
+    REQUIRE(plugins.size() == 1);
+    REQUIRE(plugins.front().state == PluginState::Invalid);
+    REQUIRE(plugins.front().displayName() == "broken.so");
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Malformed optional and unknown descriptor fields are logged "
+                 "and the plugin runs",
+                 "[Plugins]")
+{
+    auto metadata          = InMemoryPluginLoader::metadata("com.acme.a");
+    auto fields            = metadata["descriptor"].toObject();
+    fields["docsUrl"]      = "ftp://acme.example";
+    fields["icon"]         = "plugin.svg";
+    metadata["descriptor"] = fields;
+    loader.addLibrary("/plugins", "com.acme.a", metadata);
+
+    const auto manager = createManager();
+    manager->startPlugins();
+
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
+    REQUIRE(logger->hasWarningMentioning("docsUrl"));
+    REQUIRE_FALSE(logger->hasWarningMentioning("icon"));
+    REQUIRE(logger->hasDebugMentioning("icon"));
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A plugin with a newer descriptor format is Incompatible",
+                 "[Plugins]")
+{
+    auto metadata      = InMemoryPluginLoader::metadata("com.acme.a");
+    metadata["format"] = 2;
+
+    SECTION("whatever it was built for")
+    {
+        loader.addLibrary("/plugins", "com.acme.a", metadata);
+        const auto manager = createManager();
+        manager->startPlugins();
+
+        const auto plugin = record(*manager, "com.acme.a");
+        REQUIRE(plugin.state == PluginState::Incompatible);
+        REQUIRE(plugin.reason == "Needs a newer version of aIDE");
+        REQUIRE(plugin.details.isEmpty());
+        REQUIRE(logger->hasErrorMentioning("descriptor format 2"));
+    }
+    SECTION("and a difference in the build values tells more")
+    {
+        auto values             = InMemoryPluginLoader::buildValues();
+        values["aide"]          = "9.0.0";
+        metadata["buildValues"] = values;
+        loader.addLibrary("/plugins", "com.acme.a", metadata);
+        const auto manager = createManager();
+        manager->startPlugins();
+
+        const auto plugin = record(*manager, "com.acme.a");
+        REQUIRE(plugin.state == PluginState::Incompatible);
+        REQUIRE(plugin.reason ==
+                "Built for aIDE 9.0.0, this application uses aIDE 0.4.0");
+        REQUIRE(plugin.details == QStringList{"Needs a newer version of aIDE"});
+    }
+
+    REQUIRE(loader.events().empty());
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Two plugin libraries in one folder are both Invalid",
+                 "[Plugins]")
+{
+    loader.addLibrary("/plugins", "old.so",
+                      InMemoryPluginLoader::metadata("com.acme.old"), {},
+                      "shared");
+    loader.addLibrary("/plugins", "new.so",
+                      InMemoryPluginLoader::metadata("com.acme.new"), {},
+                      "shared");
+    loader.addPlugin("/plugins", "com.acme.alone");
+
+    const auto manager = createManager();
+    manager->startPlugins();
+
+    for (const auto* id : {"com.acme.old", "com.acme.new"}) {
+        const auto plugin = record(*manager, id);
+        REQUIRE(plugin.state == PluginState::Invalid);
+        REQUIRE(plugin.reason ==
+                "Its folder holds more than one plugin: old.so, new.so");
+    }
+    REQUIRE(logger->hasErrorMentioning("/plugins/shared/old.so"));
+    REQUIRE(logger->hasErrorMentioning("/plugins/shared/new.so"));
+    REQUIRE(loader.events() ==
+            Events{"load com.acme.alone", "start com.acme.alone"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Libraries lying directly in an Install Location are logged",
+                 "[Plugins]")
+{
+    loader.addMisplacedLibrary("/plugins", "/plugins/lost.so");
+
+    REQUIRE(createManager()->plugins().empty());
+
+    REQUIRE(logger->hasWarningMentioning("/plugins/lost.so"));
 }
 
 TEST_CASE_METHOD(

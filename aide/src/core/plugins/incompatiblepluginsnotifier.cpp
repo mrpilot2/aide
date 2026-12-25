@@ -44,8 +44,8 @@ void IncompatiblePluginsNotifier::notify(
     for (const auto& plugin : plugins) {
         if (plugin.state != PluginState::Incompatible) { continue; }
         ids.append(plugin.descriptor.id().value());
-        lines.append(QStringLiteral("%1: %2").arg(plugin.descriptor.name(),
-                                                  plugin.reason));
+        lines.append(
+            QStringLiteral("%1: %2").arg(plugin.displayName(), plugin.reason));
     }
     ids.sort();
 

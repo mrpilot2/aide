@@ -16,6 +16,11 @@ bool RecordingLogger::hasWarning() const
         m_lines, [](const Line& line) { return line.level == LogLevel::Warn; });
 }
 
+bool RecordingLogger::hasDebugMentioning(std::string_view text) const
+{
+    return hasLineMentioning(LogLevel::Debug, text);
+}
+
 bool RecordingLogger::hasWarningMentioning(std::string_view text) const
 {
     return hasLineMentioning(LogLevel::Warn, text);

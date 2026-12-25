@@ -105,6 +105,18 @@ TEST_CASE_METHOD(PluginsFixture, "A failing plugin doesn't affect the others",
             Events{"start Failing", "start Minimal", "stop Minimal"});
 }
 
+TEST_CASE_METHOD(PluginsFixture, "An invalid plugin doesn't run",
+                 "[Application][Plugins]")
+{
+    location.install("test.invalid");
+    location.install("test.minimal");
+    const auto app = createApplication(configFor(location.path()));
+
+    app->startPlugins();
+
+    REQUIRE(takePluginEvents() == Events{"start Minimal"});
+}
+
 TEST_CASE_METHOD(PluginsFixture,
                  "A plugin built for something else is reported, not run",
                  "[Application][Plugins]")

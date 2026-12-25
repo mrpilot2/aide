@@ -156,6 +156,34 @@ namespace acme
 
 The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development.
 
+### Plugin Descriptor
+
+`plugin.json` is a JSON object whose values are all texts:
+
+| Field | Required | Rule |
+|-------|----------|------|
+| `id` | yes | The Plugin ID: at least two segments of `a-z`, `0-9`, `_` and `-`, separated by dots. Never change it once the Plugin is published. The prefix `aide.` is reserved |
+| `name` | yes | In English; translatable |
+| `version` | yes | `major.minor.patch`, only numbers. If you leave it out, `aide_add_plugin()` uses your `PROJECT_VERSION` |
+| `vendor` | yes | |
+| `description` | no | In English; translatable |
+| `group` | no | The Plugin Group, in English |
+| `projectUrl`, `docsUrl` | no | `http` or `https` |
+| `copyright`, `license` | no | Preferably an SPDX identifier for `license` |
+
+Translations are further fields with the language in brackets, such as `"name[de]"` or `"description[pt_BR]"`. `aide::PluginDescriptor` returns the text in the application's language, and the untranslated one if there is none.
+
+`aide_add_plugin()` checks the file when CMake configures your project, and again whenever the file changes. Anything missing, malformed or unknown is an error. The application reads the descriptor from the library without running the Plugin, and is more lenient:
+
+| Problem | What the application does |
+|---------|---------------------------|
+| A required field is missing or malformed | The Plugin is invalid: none of its code runs, and the log has the reason |
+| An optional field is malformed | Ignores the field and logs a warning |
+| A field is unknown | Ignores the field and logs it at debug level |
+| The descriptor was written in a newer format than this aIDE knows | The Plugin is incompatible |
+
+Each Plugin needs a folder of its own directly inside an Install Location; the folder's name doesn't matter. Other libraries in that folder are left alone, but two Plugins in one folder are both invalid, which usually means that an update left an old library behind. Libraries that lie directly in the Install Location are ignored with a warning in the log.
+
 ### Compatibility
 
 aIDE and Plugins share C++ types, so a Plugin only runs in the application it was built for, with an aIDE that was built the same way. `aide_add_plugin()` records what the Plugin SDK declares and what your aIDE was built with in the Plugin; you never enter these values yourself:

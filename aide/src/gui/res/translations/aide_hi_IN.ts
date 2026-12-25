@@ -289,7 +289,26 @@
     </message>
 </context>
 <context>
+    <name>aide::core::PluginDescriptorReader</name>
+    <message>
+        <source>Its Plugin Descriptor has no valid &quot;%1&quot;</source>
+        <translation>इसके प्लगइन विवरण में मान्य &quot;%1&quot; नहीं है</translation>
+    </message>
+    <message>
+        <source>Plugin IDs that start with &quot;aide.&quot; are reserved</source>
+        <translation>&quot;aide.&quot; से शुरू होने वाली प्लगइन ID आरक्षित हैं</translation>
+    </message>
+</context>
+<context>
     <name>aide::core::PluginManager</name>
+    <message>
+        <source>Its folder holds more than one plugin: %1</source>
+        <translation>इसके फ़ोल्डर में एक से अधिक प्लगइन हैं: %1</translation>
+    </message>
+    <message>
+        <source>Needs a newer version of aIDE</source>
+        <translation>aIDE का नया संस्करण आवश्यक है</translation>
+    </message>
     <message>
         <source>%1 isn&apos;t set up to run plugins</source>
         <translation>%1 प्लगइन चलाने के लिए सेट अप नहीं है</translation>
