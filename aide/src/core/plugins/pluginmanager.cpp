@@ -20,7 +20,7 @@
 #include "pluginloader.hpp"
 
 using aide::PluginDescriptor;
-using aide::core::PluginDescriptorError;
+using aide::core::InvalidReason;
 using aide::core::PluginLibrary;
 using aide::core::PluginManager;
 using aide::core::PluginRecord;
@@ -72,8 +72,8 @@ namespace
         return QFileInfo{library.path}.path();
     }
 
-    // The error of each of the plugin libraries in one folder.
-    PluginDescriptorError severalPluginsError(const QStringList& paths)
+    // Why each of several plugin libraries in one folder is Invalid.
+    InvalidReason severalPluginsReason(const QStringList& paths)
     {
         QStringList names;
         for (const auto& path : paths) {
@@ -158,7 +158,7 @@ void PluginManager::addPlugin(const PluginLibrary& library,
                               const QStringList& folderFiles)
 {
     const auto path = library.path.toStdString();
-    auto read       = readPluginDescriptor(library.metadata);
+    const auto read = readPluginDescriptor(library.metadata);
     for (const auto& warning : read.warnings) {
         m_logger->warn("Ignoring a field of the plugin {}: {}", path,
                        warning.toStdString());
@@ -174,20 +174,21 @@ void PluginManager::addPlugin(const PluginLibrary& library,
                         .state       = PluginState::NotRunning,
                         .reason      = {},
                         .details     = {}};
+    std::vector<InvalidReason> invalidReasons;
     if (folderFiles.size() > 1) {
-        read.errors.insert(read.errors.begin(),
-                           severalPluginsError(folderFiles));
+        invalidReasons.push_back(severalPluginsReason(folderFiles));
     }
-    if (read.errors.empty()) {
+    std::ranges::copy(read.errors, std::back_inserter(invalidReasons));
+    if (invalidReasons.empty()) {
         m_logger->info("Found plugin {} {} in {}", idOf(record),
                        record.descriptor.version().toString().toStdString(),
                        path);
         markIfIncompatible(record, library.metadata, read.format);
     } else {
         QStringList logged;
-        for (const auto& error : read.errors) {
-            record.details.append(error.reason);
-            logged.append(error.logText);
+        for (const auto& [reason, logText] : invalidReasons) {
+            record.details.append(reason);
+            logged.append(logText);
         }
         record.state  = PluginState::Invalid;
         record.reason = record.details.takeFirst();

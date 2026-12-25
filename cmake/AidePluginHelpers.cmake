@@ -154,12 +154,15 @@ ${checks}"
     string(JSON metadata SET "{}" format 1)
     string(JSON metadata SET "${metadata}" descriptor "${descriptor}")
     string(JSON metadata SET "${metadata}" buildValues "${build_values}")
-    file(
-      CONFIGURE
-      OUTPUT "${generated_dir}/${config}/${metadata_file}"
-      CONTENT "${metadata}"
-      @ONLY
-    )
+    # Not file(CONFIGURE), which would replace an @word@ in the author's texts.
+    set(metadata_path "${generated_dir}/${config}/${metadata_file}")
+    set(old_metadata "")
+    if(EXISTS "${metadata_path}")
+      file(READ "${metadata_path}" old_metadata)
+    endif()
+    if(NOT "${metadata}" STREQUAL "${old_metadata}")
+      file(WRITE "${metadata_path}" "${metadata}")
+    endif()
   endforeach()
   configure_file(
     "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/pluginfactory.cpp.in"
@@ -524,7 +527,7 @@ endfunction()
 function(_aide_check_plugin_descriptor_field field type value out_problem)
   set(problem "")
   if(field MATCHES "^(name|description)\\[")
-    if(NOT field MATCHES "\\[[a-z][a-z][a-z]?([_-][A-Za-z0-9]+)*\\]$")
+    if(NOT field MATCHES "^[a-z]+\\[[a-z][a-z][a-z]?([_-][A-Za-z0-9]+)*\\]$")
       set(problem "must have a language such as [de] or [pt_BR]")
     endif()
   elseif(
@@ -556,7 +559,19 @@ function(_aide_check_plugin_descriptor_field field type value out_problem)
       set(problem "must be major.minor.patch, not '${value}'")
     endif()
   elseif(field MATCHES "Url$")
-    if(NOT value MATCHES "^https?://[^/?# \t\r\n]+([/?#][^ \t\r\n]*)?$")
+    # A host, a port and the rest, without what QUrl refuses in strict mode.
+    set(host [=[[^]/?#:@[ "<>\^`{|}]+]=])
+    set(rest [=[[/?#][^ "<>\^`{|}]*]=])
+    set(port 0)
+    if(value MATCHES "^https?://${host}:([0-9]+)")
+      set(port "${CMAKE_MATCH_1}")
+    endif()
+    if(
+      NOT value MATCHES "^https?://${host}(:[0-9]+)?(${rest})?$"
+      OR port GREATER 65535
+      OR value MATCHES "%([^0-9A-Fa-f]|.[^0-9A-Fa-f]|.?$)"
+      OR value MATCHES "[\t\r\n]"
+    )
       set(problem "must be an http or https URL, not '${value}'")
     endif()
   endif()
