@@ -31,11 +31,6 @@ namespace
         return !text.trimmed().isEmpty();
     }
 
-    bool isPluginId(const QString& text)
-    {
-        return matches(QStringLiteral(R"([a-z0-9_-]+(\.[a-z0-9_-]+)+)"), text);
-    }
-
     // The version if it is exactly major.minor.patch, otherwise a null one.
     QVersionNumber parseVersion(const QString& text)
     {
@@ -227,6 +222,11 @@ namespace
             .license   = reader.optional(QStringLiteral("license"), isText)};
     }
 } // namespace
+
+bool aide::core::isPluginId(const QString& text)
+{
+    return matches(QStringLiteral(R"([a-z0-9_-]+(\.[a-z0-9_-]+)+)"), text);
+}
 
 PluginDescriptorResult aide::core::readPluginDescriptor(
     const QJsonObject& metadata, const QLocale& locale)

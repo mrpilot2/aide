@@ -1,10 +1,13 @@
 
+#include <QThread>
 #include <QTimer>
 
 #include <aide/aidesettingsprovider.hpp>
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
 #include <aide/mainwindowinterface.hpp>
+#include <aide/pluginlistinterface.hpp>
+#include <aide/pluginrecord.hpp>
 
 #include "applicationbuilder.hpp"
 #include "gui/mainwindow.hpp"
@@ -43,6 +46,18 @@ Application::Application(int& argc, char* argv[],
 
     connect(this, &QCoreApplication::aboutToQuit, this,
             [this] { m_appBuilder->stopPlugins(); });
+
+    if (config.isEnabled(ApplicationConfig::Feature::Plugins)) {
+        auto* loopWatcher = new QTimer(this);
+        connect(loopWatcher, &QTimer::timeout, this, [this, loopWatcher] {
+            // Not yet the event loop, but a processEvents() before it.
+            if (QThread::currentThread()->loopLevel() == 0) { return; }
+            loopWatcher->stop();
+            loopWatcher->deleteLater();
+            m_appBuilder->warnIfPluginsNotStarted();
+        });
+        loopWatcher->start(0);
+    }
 
     constexpr int delayedSetupTimeInMs(1000);
     // NOLINTNEXTLINE
@@ -126,9 +141,14 @@ aide::CloseCheckRegistryInterface& Application::closeCheckRegistry() const
     return m_appBuilder->closeCheckRegistry();
 }
 
-void Application::startPlugins()
+std::vector<aide::PluginRecord> Application::startPlugins()
 {
-    m_appBuilder->startPlugins();
+    return m_appBuilder->startPlugins();
+}
+
+const aide::PluginListInterface& Application::plugins() const
+{
+    return m_appBuilder->plugins();
 }
 
 bool Application::showHelp(const HelpTopicId& id)

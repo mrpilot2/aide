@@ -3,17 +3,17 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <aide/notificationmanager.hpp>
+#include <aide/pluginrecord.hpp>
 
 #include "mocksettings.hpp"
-#include "plugins/incompatiblepluginsnotifier.hpp"
-#include "plugins/pluginmanager.hpp"
+#include "plugins/pluginproblemsnotifier.hpp"
 
 using aide::NotificationManager;
 using aide::NotificationType;
 using aide::PluginId;
-using aide::core::IncompatiblePluginsNotifier;
-using aide::core::PluginRecord;
-using aide::core::PluginState;
+using aide::PluginRecord;
+using aide::PluginState;
+using aide::core::PluginProblemsNotifier;
 using aide::test::MockSettings;
 
 namespace
@@ -42,8 +42,7 @@ namespace
             const std::vector<PluginRecord>& plugins)
         {
             NotificationManager notifications{settings};
-            IncompatiblePluginsNotifier{notifications, settings}.notify(
-                plugins);
+            PluginProblemsNotifier{notifications, settings}.notify(plugins);
             return notifications.notifications();
         }
 
@@ -72,7 +71,35 @@ TEST_CASE_METHOD(NotifierFixture,
                  "[Plugins]")
 {
     REQUIRE(start({}).empty());
-    REQUIRE(start({makeRecord("com.acme.b", PluginState::Failed)}).empty());
+    REQUIRE(start({makeRecord("com.acme.b", PluginState::Running)}).empty());
+}
+
+TEST_CASE_METHOD(NotifierFixture,
+                 "One notification covers all plugins that failed to start",
+                 "[Plugins]")
+{
+    const std::vector plugins{makeRecord("com.acme.a", PluginState::Failed),
+                              makeRecord("com.acme.b", PluginState::Running),
+                              makeRecord("com.acme.c", PluginState::Failed)};
+
+    const auto posted = start(plugins);
+
+    REQUIRE(posted.size() == 1);
+    REQUIRE(posted.front().type == NotificationType::Error);
+    REQUIRE(posted.front().content ==
+            "Name of com.acme.a: Reason of com.acme.a\n"
+            "Name of com.acme.c: Reason of com.acme.c");
+    // They are tried again at each start, so the user is told each time.
+    REQUIRE(start(plugins).size() == 1);
+}
+
+TEST_CASE_METHOD(NotifierFixture,
+                 "Failed and incompatible plugins are reported separately",
+                 "[Plugins]")
+{
+    REQUIRE(start({incompatible("com.acme.a"),
+                   makeRecord("com.acme.b", PluginState::Failed)})
+                .size() == 2);
 }
 
 TEST_CASE_METHOD(NotifierFixture,
@@ -108,7 +135,7 @@ TEST_CASE_METHOD(NotifierFixture,
                  "[Plugins]")
 {
     NotificationManager notifications{settings};
-    const IncompatiblePluginsNotifier notifier{notifications, settings};
+    const PluginProblemsNotifier notifier{notifications, settings};
 
     REQUIRE(notifications.groups().size() == 1);
     REQUIRE(notifications.groups().front().displayName == "Plugins");
