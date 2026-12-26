@@ -217,17 +217,6 @@
     </message>
 </context>
 <context>
-    <name>aide::core::IncompatiblePluginsNotifier</name>
-    <message>
-        <source>Plugins</source>
-        <translation>الإضافات</translation>
-    </message>
-    <message>
-        <source>Incompatible plugins</source>
-        <translation>إضافات غير متوافقة</translation>
-    </message>
-</context>
-<context>
     <name>aide::core::KeyMapTreeModel</name>
     <message>
         <source>Action</source>
@@ -306,6 +295,14 @@
         <translation>يحتوي مجلدها على أكثر من إضافة واحدة: %1</translation>
     </message>
     <message>
+        <source>Installed more than once: %1</source>
+        <translation>مثبّتة أكثر من مرة: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>غير مثبّتة</translation>
+    </message>
+    <message>
         <source>Needs a newer version of aIDE</source>
         <translation>تتطلب إصدارًا أحدث من aIDE</translation>
     </message>
@@ -316,6 +313,21 @@
     <message>
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>لا توضّح لأي إصدارات من aIDE وQt بُنيت</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::PluginProblemsNotifier</name>
+    <message>
+        <source>Plugins</source>
+        <translation>الإضافات</translation>
+    </message>
+    <message>
+        <source>Incompatible plugins</source>
+        <translation>إضافات غير متوافقة</translation>
+    </message>
+    <message>
+        <source>Plugins that failed to start</source>
+        <translation>إضافات تعذّر بدء تشغيلها</translation>
     </message>
 </context>
 <context>

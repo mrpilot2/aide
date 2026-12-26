@@ -21,7 +21,9 @@ namespace aide
     class ApplicationConfig;
     class CloseCheckRegistryInterface;
     class NotificationManagerInterface;
+    class PluginListInterface;
     class ToolWindowManagerInterface;
+    struct PluginRecord;
 
     namespace gui
     {
@@ -139,16 +141,33 @@ namespace aide
          * @brief Loads and starts the Plugins found in the Install Locations
          * (ApplicationConfig::addPluginLocation()).
          *
-         * Call it once, before exec(). The Plugins were found when the
-         * Application was constructed; none of their code runs before this
-         * call. A Plugin that can't be loaded or started is logged with the
-         * reason, and the others carry on. The Plugins stop when the
-         * application quits, or when the Application is destroyed if the
-         * event loop never ran.
+         * Call it once, before exec(); a warning is logged if the event loop
+         * runs without it. The Plugins were found when the Application was
+         * constructed; none of their code runs before this call. A Plugin
+         * that can't be loaded or started is logged with the reason, and the
+         * others carry on; one notification tells the user about all of them.
+         * Plugins the user or the client disabled don't start. The Plugins
+         * stop when the application quits, or when the Application is
+         * destroyed if the event loop never ran.
          *
          * Does nothing unless ApplicationConfig::Feature::Plugins is on.
+         *
+         * @return the Required Plugins (ApplicationConfig::requirePlugin())
+         *         that aren't running, each with the reason; the client
+         *         decides whether it can go on without them. Empty with
+         *         Feature::Plugins off, also if it isn't available. Include
+         *         aide/pluginrecord.hpp to use it.
          */
-        void startPlugins();
+        [[nodiscard]] std::vector<PluginRecord> startPlugins();
+
+        /**
+         * @brief The Plugins with their Plugin States, and a signal for
+         * changes. Empty unless ApplicationConfig::Feature::Plugins is on.
+         *
+         * Filled when the Application is constructed: Plugins are searched
+         * only then.
+         */
+        [[nodiscard]] const PluginListInterface& plugins() const;
 
         /**
          * @brief Opens the Help Page of a Help Topic in the browser.

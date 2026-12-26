@@ -7,14 +7,17 @@
 #include <aide/builtintoolwindows.hpp>
 #include <aide/loggerinterface.hpp>
 #include <aide/notificationmanager.hpp>
+#include <aide/pluginlistinterface.hpp>
+#include <aide/pluginrecord.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 #include <settings/keymap/keymappage.hpp>
 
 #include "actions/actionregistry.hpp"
 #include "core/help/showhelpusecase.hpp"
 #include "core/mainwindow/closecheckregistry.hpp"
-#include "core/plugins/incompatiblepluginsnotifier.hpp"
+#include "core/plugins/noplugins.hpp"
 #include "core/plugins/pluginmanager.hpp"
+#include "core/plugins/pluginproblemsnotifier.hpp"
 #include "core/plugins/qtpluginloader.hpp"
 #include "core/toolwindows/toolwindowappearance.hpp"
 #include "core/toolwindows/toolwindowcommands.hpp"
@@ -67,9 +70,14 @@ namespace aide
 
         bool enableLogToolWindow(const BuiltInToolWindowOptions& options);
 
-        // Both do nothing with Feature::Plugins off.
-        void startPlugins();
+        // The next four do nothing with Feature::Plugins off.
+
+        // Returns the Required Plugins that aren't running.
+        [[nodiscard]] std::vector<PluginRecord> startPlugins();
         void stopPlugins();
+        void warnIfPluginsNotStarted() const;
+
+        [[nodiscard]] const PluginListInterface& plugins() const;
 
         static LoggerPtr setupLogger(const std::string& loggerName);
 
@@ -145,9 +153,10 @@ namespace aide
         // Last, so that plugins still running when the application is
         // destroyed stop while everything else exists. The notifier and the
         // manager only with Feature::Plugins on.
+        aide::core::NoPlugins m_noPlugins;
         aide::core::QtPluginLoader m_pluginLoader;
-        std::unique_ptr<aide::core::IncompatiblePluginsNotifier>
-            m_incompatiblePluginsNotifier;
+        std::unique_ptr<aide::core::PluginProblemsNotifier>
+            m_pluginProblemsNotifier;
         std::unique_ptr<aide::core::PluginManager> m_pluginManager;
     };
 } // namespace aide

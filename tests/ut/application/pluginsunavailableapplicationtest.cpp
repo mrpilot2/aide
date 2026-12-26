@@ -2,6 +2,8 @@
 
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/pluginlistinterface.hpp>
+#include <aide/pluginrecord.hpp>
 
 #include "toolwindowtestfixture.hpp"
 
@@ -21,7 +23,8 @@ TEST_CASE("An application with a static aIDE runs without plugins",
     REQUIRE_FALSE(application.app.config().isEnabled(
         ApplicationConfig::Feature::Plugins));
 
-    application.app.startPlugins();
+    REQUIRE(application.app.startPlugins().empty());
+    REQUIRE(application.app.plugins().plugins().empty());
     application.showMainWindow();
 }
 #endif

@@ -11,6 +11,8 @@
 #include <aide/aidecore_export.h>
 #include <aide/appearanceregistrations.hpp>
 #include <aide/helptopicid.hpp>
+#include <aide/pluginid.hpp>
+#include <aide/pluginrules.hpp>
 #include <aide/pluginsdkinfo.hpp>
 #include <aide/theme.hpp>
 #include <aide/urllauncherinterface.hpp>
@@ -252,6 +254,78 @@ namespace aide
          * @brief The paths passed to addPluginLocation(), in that order.
          */
         [[nodiscard]] QStringList pluginLocations() const;
+
+        /**
+         * @brief Whether the environment variable AIDE_PLUGIN_LOCATIONS adds
+         * Install Locations before those passed to addPluginLocation(); on by
+         * default.
+         *
+         * It holds paths like those addPluginLocation() takes, separated like
+         * the ones in PATH. Each one is logged.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& setPluginLocationsFromEnvironment(bool enabled);
+
+        /**
+         * @brief What was passed to setPluginLocationsFromEnvironment(); true
+         * by default.
+         */
+        [[nodiscard]] bool pluginLocationsFromEnvironment() const;
+
+        /**
+         * @brief Makes the Plugin @p id a Required Plugin: it runs whatever
+         * the user's Enabled Choice is, and the user can't disable it.
+         *
+         * Wins over setPluginDisabledByDefault(). Application::startPlugins()
+         * returns the Required Plugins that aren't running. A malformed ID is
+         * ignored; the Application logs a warning.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& requirePlugin(const PluginId& id);
+
+        /**
+         * @brief Makes the Plugin @p id run only once the user has enabled
+         * it. Other Plugins run until the user disables them.
+         *
+         * A malformed ID is ignored; the Application logs a warning.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& setPluginDisabledByDefault(const PluginId& id);
+
+        /**
+         * @brief Sets a function that can refuse Plugins.
+         *
+         * It is called while the Application is constructed, for each Plugin
+         * that is valid and compatible, before any of its code runs. If it
+         * returns a reason, the Plugin is incompatible with that reason. It
+         * can't refuse a Required Plugin: that is logged as an error and
+         * ignored.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& setPluginFilter(PluginFilter filter);
+
+        /**
+         * @brief Everything passed to requirePlugin(),
+         * setPluginDisabledByDefault() and setPluginFilter().
+         */
+        [[nodiscard]] const PluginRules& pluginRules() const;
+
+        /**
+         * @brief Sets the name shown for the Plugin Group @p group.
+         * @param group as Plugin authors write it in their descriptors, in
+         * English.
+         * @param displayName in the application's language.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& setPluginGroupDisplayName(
+            const QString& group, const QString& displayName);
+
+        /**
+         * @brief The name to show for the Plugin Group @p group: what was
+         * passed to setPluginGroupDisplayName(), or else @p group itself.
+         */
+        [[nodiscard]] QString pluginGroupDisplayName(
+            const QString& group) const;
 
         /**
          * @brief Sets the Plugin SDK that Plugins must have been built with.

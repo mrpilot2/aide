@@ -7,8 +7,10 @@
 #include <QLocale>
 #include <QUrl>
 
+#include "mocksettings.hpp"
 #include "pluginevents.hpp"
 #include "plugins/buildvalues.hpp"
+#include "plugins/enabledchoices.hpp"
 #include "plugins/plugindescriptorreader.hpp"
 #include "plugins/pluginmanager.hpp"
 #include "plugins/qtpluginloader.hpp"
@@ -16,10 +18,12 @@
 #include "temporaryinstalllocation.hpp"
 
 using aide::PluginId;
+using aide::PluginState;
+using aide::core::EnabledChoices;
 using aide::core::PluginManager;
-using aide::core::PluginState;
 using aide::core::QtPluginLoader;
 using aide::core::readPluginDescriptor;
+using aide::test::MockSettings;
 using aide::test::RecordingLogger;
 using aide::test::takePluginEvents;
 using aide::test::TemporaryInstallLocation;
@@ -61,6 +65,7 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
     location.install("test.invalid");
     takePluginEvents();
     QtPluginLoader loader;
+    MockSettings settings;
     const auto logger = std::make_shared<RecordingLogger>();
 
     PluginManager manager{loader,
@@ -69,8 +74,10 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
                            .sdk = {.applicationId = "org.aide.test-application",
                                    .pluginApiVersion = "1.2.3"},
                            .buildValues = aide::core::aideBuildValues()},
+                          {},
+                          EnabledChoices{settings},
                           logger};
-    manager.startPlugins();
+    REQUIRE(manager.startPlugins().empty());
 
     const auto plugins = manager.plugins();
     REQUIRE(plugins.size() == 1);

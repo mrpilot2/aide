@@ -6,6 +6,8 @@
 #include <aide/logger/log_helper_macros.hpp>
 
 using aide::ApplicationConfig;
+using aide::PluginId;
+using aide::PluginRules;
 
 namespace
 {
@@ -160,6 +162,35 @@ public:
         return m_pluginLocations;
     }
 
+    void setPluginLocationsFromEnvironment(bool enabled)
+    {
+        m_pluginLocationsFromEnvironment = enabled;
+    }
+
+    [[nodiscard]] bool pluginLocationsFromEnvironment() const
+    {
+        return m_pluginLocationsFromEnvironment;
+    }
+
+    PluginRules& pluginRules() { return m_pluginRules; }
+
+    [[nodiscard]] const PluginRules& pluginRules() const
+    {
+        return m_pluginRules;
+    }
+
+    void setPluginGroupDisplayName(const QString& group,
+                                   const QString& displayName)
+    {
+        m_pluginGroupNames[group] = displayName;
+    }
+
+    [[nodiscard]] QString pluginGroupDisplayName(const QString& group) const
+    {
+        const auto it = m_pluginGroupNames.find(group);
+        return it == m_pluginGroupNames.end() ? group : it->second;
+    }
+
     void setPluginSdk(const PluginSdkInfo& sdk) { m_pluginSdk = sdk; }
 
     [[nodiscard]] const PluginSdkInfo& pluginSdk() const { return m_pluginSdk; }
@@ -190,6 +221,9 @@ private:
     std::set<HelpTopicId> m_declaredHelpTopics;
     AppearanceRegistrations m_appearance;
     QStringList m_pluginLocations;
+    bool m_pluginLocationsFromEnvironment{true};
+    PluginRules m_pluginRules;
+    std::map<QString, QString> m_pluginGroupNames;
     PluginSdkInfo m_pluginSdk;
 };
 
@@ -325,6 +359,54 @@ ApplicationConfig& ApplicationConfig::addPluginLocation(const QString& path)
 QStringList ApplicationConfig::pluginLocations() const
 {
     return m_impl->pluginLocations();
+}
+
+ApplicationConfig& ApplicationConfig::setPluginLocationsFromEnvironment(
+    bool enabled)
+{
+    m_impl->setPluginLocationsFromEnvironment(enabled);
+    return *this;
+}
+
+bool ApplicationConfig::pluginLocationsFromEnvironment() const
+{
+    return m_impl->pluginLocationsFromEnvironment();
+}
+
+ApplicationConfig& ApplicationConfig::requirePlugin(const PluginId& id)
+{
+    m_impl->pluginRules().required.insert(id);
+    return *this;
+}
+
+ApplicationConfig& ApplicationConfig::setPluginDisabledByDefault(
+    const PluginId& id)
+{
+    m_impl->pluginRules().disabledByDefault.insert(id);
+    return *this;
+}
+
+ApplicationConfig& ApplicationConfig::setPluginFilter(PluginFilter filter)
+{
+    m_impl->pluginRules().filter = std::move(filter);
+    return *this;
+}
+
+const PluginRules& ApplicationConfig::pluginRules() const
+{
+    return m_impl->pluginRules();
+}
+
+ApplicationConfig& ApplicationConfig::setPluginGroupDisplayName(
+    const QString& group, const QString& displayName)
+{
+    m_impl->setPluginGroupDisplayName(group, displayName);
+    return *this;
+}
+
+QString ApplicationConfig::pluginGroupDisplayName(const QString& group) const
+{
+    return m_impl->pluginGroupDisplayName(group);
 }
 
 ApplicationConfig& ApplicationConfig::setPluginSdk(const PluginSdkInfo& sdk)

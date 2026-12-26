@@ -217,17 +217,6 @@
     </message>
 </context>
 <context>
-    <name>aide::core::IncompatiblePluginsNotifier</name>
-    <message>
-        <source>Plugins</source>
-        <translation>प्लगइन</translation>
-    </message>
-    <message>
-        <source>Incompatible plugins</source>
-        <translation>असंगत प्लगइन</translation>
-    </message>
-</context>
-<context>
     <name>aide::core::KeyMapTreeModel</name>
     <message>
         <source>Action</source>
@@ -306,6 +295,14 @@
         <translation>इसके फ़ोल्डर में एक से अधिक प्लगइन हैं: %1</translation>
     </message>
     <message>
+        <source>Installed more than once: %1</source>
+        <translation>एक से अधिक बार इंस्टॉल है: %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>इंस्टॉल नहीं है</translation>
+    </message>
+    <message>
         <source>Needs a newer version of aIDE</source>
         <translation>aIDE का नया संस्करण आवश्यक है</translation>
     </message>
@@ -316,6 +313,21 @@
     <message>
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>यह नहीं बताता कि इसे aIDE और Qt के किन संस्करणों के लिए बनाया गया था</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::PluginProblemsNotifier</name>
+    <message>
+        <source>Plugins</source>
+        <translation>प्लगइन</translation>
+    </message>
+    <message>
+        <source>Incompatible plugins</source>
+        <translation>असंगत प्लगइन</translation>
+    </message>
+    <message>
+        <source>Plugins that failed to start</source>
+        <translation>प्लगइन जो प्रारंभ नहीं हो सके</translation>
     </message>
 </context>
 <context>

@@ -3,7 +3,6 @@
 #include <utility>
 
 #include <QCoreApplication>
-#include <QDir>
 #include <QGuiApplication>
 
 #include <aide/logger/loggerfactory.hpp>
@@ -11,6 +10,8 @@
 
 #include "core/platform/urllauncherresolver.hpp"
 #include "core/plugins/buildvalues.hpp"
+#include "core/plugins/enabledchoices.hpp"
+#include "core/plugins/installlocations.hpp"
 #include "gui/logtoolwindow.hpp"
 #include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"
@@ -28,25 +29,16 @@ using aide::gui::SettingsDialogController;
 
 namespace
 {
-    // The client's Install Locations that exist, as absolute paths: a relative
-    // one is relative to the application's folder.
     QStringList installLocations(const aide::ApplicationConfig& config,
                                  const aide::LoggerInterface& logger)
     {
-        const QDir applicationFolder{QCoreApplication::applicationDirPath()};
-        QStringList result;
-        const auto locations = config.pluginLocations();
-        for (const auto& location : locations) {
-            const auto path =
-                QDir::cleanPath(applicationFolder.absoluteFilePath(location));
-            if (!QDir{path}.exists()) {
-                logger.debug("Skipping the Install Location {}: no such folder",
-                             path.toStdString());
-                continue;
-            }
-            result.append(path);
-        }
-        return result;
+        return aide::core::findInstallLocations(
+            {.environment       = config.pluginLocationsFromEnvironment()
+                                      ? qEnvironmentVariable("AIDE_PLUGIN_LOCATIONS")
+                                      : QString{},
+             .client            = config.pluginLocations(),
+             .applicationFolder = QCoreApplication::applicationDirPath()},
+            logger);
     }
 } // namespace
 
@@ -145,19 +137,42 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                 .displayName = QGuiApplication::applicationDisplayName(),
                 .sdk         = m_config.pluginSdk(),
                 .buildValues = core::aideBuildValues()},
+            m_config.pluginRules(),
+            core::EnabledChoices{
+                *(AideSettingsProvider::versionableSettings())},
             m_logger);
-        m_incompatiblePluginsNotifier =
-            std::make_unique<core::IncompatiblePluginsNotifier>(
+        m_pluginProblemsNotifier =
+            std::make_unique<core::PluginProblemsNotifier>(
                 *m_notificationManager,
                 *(AideSettingsProvider::unversionableSettings()));
     }
 }
 
-void ApplicationBuilder::startPlugins()
+std::vector<aide::PluginRecord> ApplicationBuilder::startPlugins()
 {
-    if (m_pluginManager == nullptr) { return; }
-    m_pluginManager->startPlugins();
-    m_incompatiblePluginsNotifier->notify(m_pluginManager->plugins());
+    if (m_pluginManager == nullptr) { return {}; }
+    const bool isFirstCall = !m_pluginManager->wasStartRequested();
+    auto notRunning        = m_pluginManager->startPlugins();
+    if (isFirstCall) {
+        m_pluginProblemsNotifier->notify(m_pluginManager->plugins());
+    }
+    return notRunning;
+}
+
+const aide::PluginListInterface& ApplicationBuilder::plugins() const
+{
+    if (m_pluginManager == nullptr) { return m_noPlugins; }
+    return *m_pluginManager;
+}
+
+void ApplicationBuilder::warnIfPluginsNotStarted() const
+{
+    if (m_pluginManager == nullptr || m_pluginManager->wasStartRequested()) {
+        return;
+    }
+    m_logger->warn(
+        "The event loop runs, but no plugin does: the application hasn't "
+        "called Application::startPlugins()");
 }
 
 void ApplicationBuilder::stopPlugins()

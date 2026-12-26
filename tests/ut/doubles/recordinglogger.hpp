@@ -27,6 +27,8 @@ namespace aide::test
 
         [[nodiscard]] bool hasDebugMentioning(std::string_view text) const;
 
+        [[nodiscard]] bool hasInfoMentioning(std::string_view text) const;
+
         [[nodiscard]] bool hasWarningMentioning(std::string_view text) const;
 
         [[nodiscard]] bool hasErrorMentioning(std::string_view text) const;
