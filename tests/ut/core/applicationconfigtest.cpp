@@ -194,6 +194,45 @@ TEST_CASE("An application config's Tool Windows feature")
     }
 }
 
+// AIDE_TEST_CRASH_HANDLER_BUILT mirrors the AIDE_ENABLE_CRASH_HANDLER build
+// component switch (tests/ut/CMakeLists.txt).
+#ifdef AIDE_TEST_CRASH_HANDLER_BUILT
+constexpr bool crashHandlerComponentBuilt{true};
+#else
+constexpr bool crashHandlerComponentBuilt{false};
+#endif
+
+TEST_CASE("An application config's crash handler feature")
+{
+    SECTION("defaults to disabled")
+    {
+        const ApplicationConfig config;
+
+        REQUIRE_FALSE(config.isEnabled(Feature::CrashHandler));
+    }
+
+    SECTION("is available exactly when the build component is built")
+    {
+        REQUIRE(ApplicationConfig::isAvailable(Feature::CrashHandler) ==
+                crashHandlerComponentBuilt);
+    }
+
+    SECTION("can be enabled only when the build component is built")
+    {
+        const aide::test::CapturedMacroLog log;
+        ApplicationConfig config;
+
+        config.setEnabled(Feature::CrashHandler, true);
+
+        REQUIRE(config.isEnabled(Feature::CrashHandler) ==
+                crashHandlerComponentBuilt);
+        // The warning names the missing build option.
+        const bool warned =
+            log.text().find("AIDE_ENABLE_CRASH_HANDLER") != std::string::npos;
+        REQUIRE(warned != crashHandlerComponentBuilt);
+    }
+}
+
 // AIDE_TEST_SHARED_AIDE mirrors BUILD_SHARED_LIBS (tests/ut/CMakeLists.txt):
 // plugins need a shared aIDE (ADR 0005).
 #ifdef AIDE_TEST_SHARED_AIDE

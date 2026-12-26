@@ -39,6 +39,7 @@ The active config is readable back via `app.config()`.
 | `Help` | enabled | Web-based End-User Help; only active once a Help Base URL is set (see [Help API](../help/index.md)) |
 | `ToolWindows` | **disabled** | The main window hosts a docking layout for Tool Windows around the central widget; needs the Tool Windows build component |
 | `Plugins` | **disabled** | `Application::startPlugins()` loads and starts the Plugins found in the Install Locations; needs a shared aIDE (see [Plugins](#plugins)) |
+| `CrashHandler` | **disabled** | After a Crash, the Crash Reporter writes a stack trace; needs the crash handler build component (see [Crash handler](#crash-handler)) |
 
 `ShowLogInFileManagerAction` and `ReportBugAction` default to disabled because they expose concepts (the log file location, aIDE's own issue tracker) that end users of most aIDE-based applications have no reason to know about. Enable them for developer-facing tools.
 
@@ -54,7 +55,28 @@ The active config is readable back via `app.config()`.
 [[nodiscard]] static bool isAvailable(Feature feature);
 ```
 
-`isAvailable()` tells whether the build provides a feature at all; only `ToolWindows` and `Plugins` depend on the build. With `ToolWindows` on, `setCentralWidget()` and Banners work as before: call `setCentralWidget()` through `MainWindowInterface` (as `Application::mainWindow()` returns it), which puts your widget into the central area of the docking layout. Calling `QMainWindow::setCentralWidget()` through a `QMainWindow` pointer would replace the docking layout itself.
+`isAvailable()` tells whether the build provides a feature at all; only `ToolWindows`, `Plugins` and `CrashHandler` depend on the build. With `ToolWindows` on, `setCentralWidget()` and Banners work as before: call `setCentralWidget()` through `MainWindowInterface` (as `Application::mainWindow()` returns it), which puts your widget into the central area of the docking layout. Calling `QMainWindow::setCentralWidget()` through a `QMainWindow` pointer would replace the docking layout itself.
+
+---
+
+## Crash handler
+
+With `Feature::CrashHandler` on, a Crash of your application starts the Crash Reporter, a separate program, which writes the stack trace of the crashing thread to a text file. Nothing is uploaded. So far this has only been tested on Linux.
+
+```cpp
+aide::ApplicationConfig config;
+config.setEnabled(aide::ApplicationConfig::Feature::CrashHandler, true);
+```
+
+The feature needs the crash handler build component (`AIDE_ENABLE_CRASH_HANDLER`, see [Installation](../getting-started/installation.md#crash-handler-component)); without it, enabling the feature logs a warning. The programs `crashpad_handler` and `aide_crash_reporter` must lie next to your application's executable. If one is missing, aIDE logs a warning and runs without the crash handler.
+
+The report is written to the folder `crashes` in `QStandardPaths::AppLocalDataLocation`. Each frame has the function name, where the binary provides one, and the library with offset and build ID.
+
+The crash handler starts at the beginning of the `aide::Application` constructor, so earlier Crashes in `main()` aren't covered. It stays off:
+
+- when a debugger is attached at startup
+- in sanitizer builds
+- when the environment variable `AIDE_DISABLE_CRASH_HANDLER` is `1`
 
 ---
 

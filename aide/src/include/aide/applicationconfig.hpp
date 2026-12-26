@@ -24,7 +24,7 @@ namespace aide
      * the aide::Application at construction time to declare which built-in
      * features the application uses. Every feature defaults to enabled, so a
      * zero-configuration application behaves exactly like today's aIDE - with
-     * four documented exceptions. ShowLogInFileManagerAction and
+     * five documented exceptions. ShowLogInFileManagerAction and
      * ReportBugAction default to disabled since they are only appropriate
      * for developer-facing consumer applications and would otherwise expose
      * concepts (the log file, aIDE's own issue tracker) that end users of
@@ -33,7 +33,10 @@ namespace aide
      * unchanged, and it can only be enabled when aIDE was built with the
      * Tool Windows component (see isAvailable()). Plugins defaults to disabled
      * because loading third-party code is the client's decision, and it can
-     * only be enabled when aIDE is built as shared libraries.
+     * only be enabled when aIDE is built as shared libraries. CrashHandler
+     * defaults to disabled so that it doesn't clash with a client's own crash
+     * handling, and it can only be enabled when aIDE was built with the crash
+     * handler component.
      *
      * The type is an ordinary copyable value with a private implementation
      * (pImpl) so its binary layout stays stable as new toggles are added:
@@ -79,15 +82,24 @@ namespace aide
             /// Defaults to disabled, and stays disabled unless aIDE is built
             /// as shared libraries (see isAvailable()).
             Plugins,
+
+            /// The crash handler: after a Crash, the Crash Reporter writes
+            /// a stack trace of the crashing thread. Defaults to disabled,
+            /// and stays disabled unless aIDE was built with the crash
+            /// handler component (AIDE_ENABLE_CRASH_HANDLER, see
+            /// isAvailable()).
+            CrashHandler,
         };
 
         /**
          * @brief Whether this aIDE build provides @p feature at all.
          *
-         * Two features depend on the build: Feature::ToolWindows is
+         * Three features depend on the build: Feature::ToolWindows is
          * available when aIDE was built with the Tool Windows component,
-         * Feature::Plugins when aIDE was built as shared libraries. Enabling
-         * an unavailable feature logs a warning and leaves it disabled.
+         * Feature::Plugins when aIDE was built as shared libraries, and
+         * Feature::CrashHandler when aIDE was built with the crash handler
+         * component. Enabling an unavailable feature logs a warning and
+         * leaves it disabled.
          */
         [[nodiscard]] static bool isAvailable(Feature feature);
 

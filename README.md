@@ -241,6 +241,7 @@ The most useful CMake options. Presets set most of them; the Default column is w
 |---|---|---|---|
 | `AIDE_ENABLE_DEMO` | `ON` | – | Build the demo application (top-level builds only) |
 | `AIDE_ENABLE_TOOL_WINDOWS` | `OFF` | `ON` | Build the Tool Windows component (Qt-Advanced-Docking-System) |
+| `AIDE_ENABLE_CRASH_HANDLER` | `OFF` | `ON` | Build the crash handler component (Sentry's fork of Crashpad) |
 | `AIDE_ALLOW_STATIC_QT` | `OFF` | – | Allow a static Qt |
 | `AIDE_ALLOW_STATIC_ADS` | `OFF` | – | Allow a static Qt-Advanced-Docking-System |
 | `AIDE_ENABLE_HARDENING` | `ON` | – | Enable compiler hardening flags |

@@ -7,6 +7,9 @@
 #include <aide/mainwindowinterface.hpp>
 
 #include "applicationbuilder.hpp"
+#ifdef AIDE_HAS_CRASH_HANDLER
+#include "crashhandler/crashhandler.hpp"
+#endif
 #include "gui/mainwindow.hpp"
 #include "logger.hpp"
 #include "settings/qtsettings.hpp"
@@ -27,6 +30,13 @@ Application::Application(int& argc, char* argv[],
                          const ApplicationConfig& config)
     : QApplication(argc, argv)
 {
+#ifdef AIDE_HAS_CRASH_HANDLER
+    // Before everything else, so that Crashes in it are reported too.
+    if (config.isEnabled(ApplicationConfig::Feature::CrashHandler)) {
+        crashhandler::start();
+    }
+#endif
+
     AideSettingsProvider::provideVersionableSettings(
         std::make_shared<QtSettings>(true));
     AideSettingsProvider::provideUnVersionableSettings(

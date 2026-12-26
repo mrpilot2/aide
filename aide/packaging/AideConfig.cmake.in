@@ -17,6 +17,13 @@ if(AIDE_ENABLE_TOOL_WINDOWS)
   find_dependency(qtadvanceddocking-qt6)
 endif()
 
+# Whether this aIDE was built with the crash handler component. Static libraries
+# leave linking Crashpad to the consumer; shared ones contain it.
+set(AIDE_ENABLE_CRASH_HANDLER @AIDE_ENABLE_CRASH_HANDLER@)
+if(AIDE_ENABLE_CRASH_HANDLER AND NOT "@BUILD_SHARED_LIBS@")
+  find_dependency(crashpad)
+endif()
+
 include("${CMAKE_CURRENT_LIST_DIR}/AideQt@QT_VERSION_MAJOR@Targets.cmake")
 
 # A shared AideGui links ADS privately, so its exported target doesn't hand ADS
