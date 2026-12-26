@@ -1752,10 +1752,43 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-error" class="md-nav__link">
+  <a href="#variable-format" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable error
+        variable format
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-warnings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable warnings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-unknownfields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable unknownFields
       
     </span>
   </a>
@@ -1807,26 +1840,50 @@
 </thead>
 <tbody>
 <tr>
-<td>std::optional&lt; <a href="../classaide_1_1PluginDescriptor/">PluginDescriptor</a> &gt;</td>
-<td><strong><a href="./#variable-descriptor">descriptor</a></strong> <br>Empty if a required field is missing or malformed.</td>
+<td><a href="../classaide_1_1PluginDescriptor/">PluginDescriptor</a></td>
+<td><strong><a href="./#variable-descriptor">descriptor</a></strong> <br>Fields that are missing or malformed are empty.</td>
 </tr>
 <tr>
-<td>QString</td>
-<td><strong><a href="./#variable-error">error</a></strong> <br>Then names that field.</td>
+<td>int</td>
+<td><strong><a href="./#variable-format">format</a></strong></td>
+</tr>
+<tr>
+<td>std::vector&lt; <a href="../structaide_1_1core_1_1InvalidReason/">InvalidReason</a> &gt;</td>
+<td><strong><a href="./#variable-errors">errors</a></strong></td>
+</tr>
+<tr>
+<td>QStringList</td>
+<td><strong><a href="./#variable-warnings">warnings</a></strong> <br>The malformed optional fields, for the log.</td>
+</tr>
+<tr>
+<td>QStringList</td>
+<td><strong><a href="./#variable-unknownfields">unknownFields</a></strong> <br>The names of the fields this aIDE doesn't know.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-descriptor">variable descriptor<a class="headerlink" href="#variable-descriptor" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginDescriptor</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">descriptor</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">PluginDescriptor</span><span class="w"> </span><span class="n">descriptor</span><span class="p">;</span>
 </code></pre></div>
-<p>Empty if a required field is missing or malformed. </p>
-<h3 id="variable-error">variable error<a class="headerlink" href="#variable-error" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">error</span><span class="p">;</span>
+<p>Fields that are missing or malformed are empty. </p>
+<h3 id="variable-format">variable format<a class="headerlink" href="#variable-format" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">format</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
 </code></pre></div>
-<p>Then names that field. </p>
+<p>If greater than PLUGIN_DESCRIPTOR_FORMAT, only the required fields were read; they are the same in every format. </p>
+<h3 id="variable-errors">variable errors<a class="headerlink" href="#variable-errors" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">InvalidReason</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">errors</span><span class="p">;</span>
+</code></pre></div>
+<p>The required fields that are missing or malformed. None for a newer format, whose rules may differ. </p>
+<h3 id="variable-warnings">variable warnings<a class="headerlink" href="#variable-warnings" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">warnings</span><span class="p">;</span>
+</code></pre></div>
+<p>The malformed optional fields, for the log. </p>
+<h3 id="variable-unknownfields">variable unknownFields<a class="headerlink" href="#variable-unknownfields" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">unknownFields</span><span class="p">;</span>
+</code></pre></div>
+<p>The names of the fields this aIDE doesn't know. </p>
 <hr />
-<p>Updated on 2026-12-25 at 16:54:22 +0000</p>
+<p>Updated on 2026-12-26 at 21:26:47 +0000</p>
 
 
 

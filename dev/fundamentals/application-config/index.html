@@ -668,6 +668,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#plugin-descriptor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin Descriptor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#compatibility" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1941,6 +1952,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#plugin-descriptor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin Descriptor
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#compatibility" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2235,6 +2257,89 @@
 </code></pre></div>
 <p><code>start()</code> returns <code>aide::PluginStartResult::success()</code>, or <code>failure(reason)</code> with a text for the user. The <code>aide::PluginContext</code> gives the Plugin its own descriptor and stays valid until <code>stop()</code> returns.</p>
 <p>The library is written to <code>${CMAKE_BINARY_DIR}/plugins/&lt;Plugin ID&gt;/</code>, so <code>${CMAKE_BINARY_DIR}/plugins</code> works as an Install Location during development.</p>
+<h3 id="plugin-descriptor">Plugin Descriptor<a class="headerlink" href="#plugin-descriptor" title="Permanent link">&para;</a></h3>
+<p><code>plugin.json</code> is a JSON object whose values are all texts:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>yes</td>
+<td>The Plugin ID: at least two segments of <code>a-z</code>, <code>0-9</code>, <code>_</code> and <code>-</code>, separated by dots. Never change it once the Plugin is published. The prefix <code>aide.</code> is reserved</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>yes</td>
+<td>In English; translatable</td>
+</tr>
+<tr>
+<td><code>version</code></td>
+<td>yes</td>
+<td><code>major.minor.patch</code>, only numbers. If you leave it out, <code>aide_add_plugin()</code> uses your <code>PROJECT_VERSION</code></td>
+</tr>
+<tr>
+<td><code>vendor</code></td>
+<td>yes</td>
+<td></td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>no</td>
+<td>In English; translatable</td>
+</tr>
+<tr>
+<td><code>group</code></td>
+<td>no</td>
+<td>The Plugin Group, in English</td>
+</tr>
+<tr>
+<td><code>projectUrl</code>, <code>docsUrl</code></td>
+<td>no</td>
+<td><code>http</code> or <code>https</code></td>
+</tr>
+<tr>
+<td><code>copyright</code>, <code>license</code></td>
+<td>no</td>
+<td>Preferably an SPDX identifier for <code>license</code></td>
+</tr>
+</tbody>
+</table>
+<p>A URL must not have a user name, and characters such as spaces must be percent-encoded.</p>
+<p>Translations are further fields with the language in brackets, such as <code>"name[de]"</code> or <code>"description[pt_BR]"</code>. <code>aide::PluginDescriptor</code> returns the text in the application's language, and the untranslated one if there is none.</p>
+<p><code>aide_add_plugin()</code> checks the file when CMake configures your project, and again whenever the file changes. Anything missing, malformed or unknown is an error. The application reads the descriptor from the library without running the Plugin, and is more lenient:</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What the application does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A required field is missing or malformed</td>
+<td>The Plugin is invalid: none of its code runs, and the log has the reason</td>
+</tr>
+<tr>
+<td>An optional field is malformed</td>
+<td>Ignores the field and logs a warning</td>
+</tr>
+<tr>
+<td>A field is unknown</td>
+<td>Ignores the field and logs it at debug level</td>
+</tr>
+<tr>
+<td>The descriptor was written in a newer format than this aIDE knows</td>
+<td>The Plugin is incompatible</td>
+</tr>
+</tbody>
+</table>
+<p>Each Plugin needs a folder of its own directly inside an Install Location; the folder's name doesn't matter. Other libraries in that folder are left alone, but two Plugins in one folder are both invalid, which usually means that an update left an old library behind. Libraries that lie directly in the Install Location are ignored with a warning in the log.</p>
 <h3 id="compatibility">Compatibility<a class="headerlink" href="#compatibility" title="Permanent link">&para;</a></h3>
 <p>aIDE and Plugins share C++ types, so a Plugin only runs in the application it was built for, with an aIDE that was built the same way. <code>aide_add_plugin()</code> records what the Plugin SDK declares and what your aIDE was built with in the Plugin; you never enter these values yourself:</p>
 <table>

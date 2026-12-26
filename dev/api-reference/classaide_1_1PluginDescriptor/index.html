@@ -1718,6 +1718,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#public-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Classes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-functions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1806,6 +1817,72 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-description" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function description
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-group" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function group
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-projecturl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function projectUrl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-docsurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function docsUrl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-copyright" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function copyright
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-license" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function license
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1842,6 +1919,21 @@
 <h1 id="aideplugindescriptor">aide::PluginDescriptor<a class="headerlink" href="#aideplugindescriptor" title="Permanent link">&para;</a></h1>
 <p>What a Plugin declares about itself in its plugin.json; readable without running the Plugin.  <a href="#detailed-description">More...</a></p>
 <p><code>#include &lt;plugindescriptor.hpp&gt;</code></p>
+<h2 id="public-classes">Public Classes<a class="headerlink" href="#public-classes" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>struct</td>
+<td><strong><a href="../structaide_1_1PluginDescriptor_1_1OptionalFields/">OptionalFields</a></strong> <br>What a Plugin may leave out; empty if it does.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1853,7 +1945,7 @@
 <tbody>
 <tr>
 <td></td>
-<td><strong><a href="./#function-plugindescriptor">PluginDescriptor</a></strong>(<a href="../classaide_1_1PluginId/">PluginId</a> id, QString name, QVersionNumber version, QString vendor)</td>
+<td><strong><a href="./#function-plugindescriptor">PluginDescriptor</a></strong>(<a href="../classaide_1_1PluginId/">PluginId</a> id, QString name, QVersionNumber version, QString vendor, <a href="../structaide_1_1PluginDescriptor_1_1OptionalFields/">OptionalFields</a> optional ={})</td>
 </tr>
 <tr>
 <td>const <a href="../classaide_1_1PluginId/">PluginId</a> &amp;</td>
@@ -1861,7 +1953,7 @@
 </tr>
 <tr>
 <td>const QString &amp;</td>
-<td><strong><a href="./#function-name">name</a></strong>() const</td>
+<td><strong><a href="./#function-name">name</a></strong>() const<br>In the application's language, if the Plugin has a translation.</td>
 </tr>
 <tr>
 <td>const QVersionNumber &amp;</td>
@@ -1870,6 +1962,30 @@
 <tr>
 <td>const QString &amp;</td>
 <td><strong><a href="./#function-vendor">vendor</a></strong>() const</td>
+</tr>
+<tr>
+<td>const QString &amp;</td>
+<td><strong><a href="./#function-description">description</a></strong>() const<br>In the application's language, if the Plugin has a translation.</td>
+</tr>
+<tr>
+<td>const QString &amp;</td>
+<td><strong><a href="./#function-group">group</a></strong>() const<br>The Plugin Group, in English.</td>
+</tr>
+<tr>
+<td>const QUrl &amp;</td>
+<td><strong><a href="./#function-projecturl">projectUrl</a></strong>() const<br>An http or https URL.</td>
+</tr>
+<tr>
+<td>const QUrl &amp;</td>
+<td><strong><a href="./#function-docsurl">docsUrl</a></strong>() const<br>An http or https URL; not the Plugin's Help Base URL.</td>
+</tr>
+<tr>
+<td>const QString &amp;</td>
+<td><strong><a href="./#function-copyright">copyright</a></strong>() const</td>
+</tr>
+<tr>
+<td>const QString &amp;</td>
+<td><strong><a href="./#function-license">license</a></strong>() const<br>Preferably an SPDX identifier.</td>
 </tr>
 </tbody>
 </table>
@@ -1884,8 +2000,9 @@
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">PluginId</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="n">QVersionNumber</span><span class="w"> </span><span class="n">version</span><span class="p">,</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">vendor</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">    </span><span class="n">QString</span><span class="w"> </span><span class="n">vendor</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="n">OptionalFields</span><span class="w"> </span><span class="n">optional</span><span class="w"> </span><span class="o">=</span><span class="p">{}</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-id">function id<a class="headerlink" href="#function-id" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
@@ -1893,6 +2010,7 @@
 <h3 id="function-name">function name<a class="headerlink" href="#function-name" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
+<p>In the application's language, if the Plugin has a translation. </p>
 <h3 id="function-version">function version<a class="headerlink" href="#function-version" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QVersionNumber</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">version</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
@@ -1900,8 +2018,31 @@
 <h3 id="function-vendor">function vendor<a class="headerlink" href="#function-vendor" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">vendor</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
+<h3 id="function-description">function description<a class="headerlink" href="#function-description" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">description</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>In the application's language, if the Plugin has a translation. </p>
+<h3 id="function-group">function group<a class="headerlink" href="#function-group" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">group</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The Plugin Group, in English. </p>
+<h3 id="function-projecturl">function projectUrl<a class="headerlink" href="#function-projecturl" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QUrl</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">projectUrl</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>An http or https URL. </p>
+<h3 id="function-docsurl">function docsUrl<a class="headerlink" href="#function-docsurl" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QUrl</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">docsUrl</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>An http or https URL; not the Plugin's Help Base URL. </p>
+<h3 id="function-copyright">function copyright<a class="headerlink" href="#function-copyright" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">copyright</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<h3 id="function-license">function license<a class="headerlink" href="#function-license" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">license</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>Preferably an SPDX identifier. </p>
 <hr />
-<p>Updated on 2026-12-25 at 16:54:22 +0000</p>
+<p>Updated on 2026-12-26 at 21:26:47 +0000</p>
 
 
 

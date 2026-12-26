@@ -1844,7 +1844,10 @@
 <li><strong>class <a href="../classaide_1_1NotificationManagerInterface/">NotificationManagerInterface</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1PlatformIconBaseline/">PlatformIconBaseline</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1PluginContext/">PluginContext</a></strong> <br>What a Plugin is given when it starts. </li>
-<li><strong>class <a href="../classaide_1_1PluginDescriptor/">PluginDescriptor</a></strong> <br>What a Plugin declares about itself in its plugin.json; readable without running the Plugin. </li>
+<li><strong>class <a href="../classaide_1_1PluginDescriptor/">PluginDescriptor</a></strong> <br>What a Plugin declares about itself in its plugin.json; readable without running the Plugin. <ul>
+<li><strong>struct <a href="../structaide_1_1PluginDescriptor_1_1OptionalFields/">OptionalFields</a></strong> <br>What a Plugin may leave out; empty if it does. </li>
+</ul>
+</li>
 <li><strong>class <a href="../classaide_1_1PluginFactoryInterface/">PluginFactoryInterface</a></strong> <br>The entry point of a plugin library. aide_add_plugin() generates the class that implements it; Plugin authors don't use it. </li>
 <li><strong>class <a href="../classaide_1_1PluginId/">PluginId</a></strong> <br>Identifies a Plugin: a dot-separated text such as <code>com.acme.myplugin</code>, unique and never changed once published. </li>
 <li><strong>class <a href="../classaide_1_1PluginInterface/">PluginInterface</a></strong> <br>The class a Plugin implements; aide_add_plugin() names it in CLASS. It needs a default constructor, but needn't be a QObject. </li>
@@ -1882,6 +1885,8 @@
 <li><strong>class <a href="../classaide_1_1core_1_1DiagnosticTextBuilder/">DiagnosticTextBuilder</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1FileManagerLauncher/">FileManagerLauncher</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1IncompatiblePluginsNotifier/">IncompatiblePluginsNotifier</a></strong> <br>Tells the user which Plugins are Incompatible: once, and again only when other Plugins are. </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1InstallLocationContent/">InstallLocationContent</a></strong> <br>The libraries in an Install Location. </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1InvalidReason/">InvalidReason</a></strong> <br>Why a Plugin is Invalid. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1KeyMapPageWidgetInterface/">KeyMapPageWidgetInterface</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1KeyMapTreeModel/">KeyMapTreeModel</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1KeymapContextMenuProvider/">KeymapContextMenuProvider</a></strong> </li>
@@ -2057,7 +2062,7 @@
 </li>
 </ul>
 <hr />
-<p>Updated on 2026-12-25 at 16:54:22 +0000</p>
+<p>Updated on 2026-12-26 at 21:26:47 +0000</p>
 
 
 

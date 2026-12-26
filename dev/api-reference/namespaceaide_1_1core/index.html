@@ -2138,6 +2138,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#variable-plugin_descriptor_format" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable PLUGIN_DESCRIPTOR_FORMAT
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-notifications_settings_root" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2361,11 +2372,19 @@
 </tr>
 <tr>
 <td>struct</td>
+<td><strong><a href="../structaide_1_1core_1_1InvalidReason/">aide::core::InvalidReason</a></strong> <br>Why a Plugin is Invalid.</td>
+</tr>
+<tr>
+<td>struct</td>
 <td><strong><a href="../structaide_1_1core_1_1PluginDescriptorResult/">aide::core::PluginDescriptorResult</a></strong></td>
 </tr>
 <tr>
 <td>struct</td>
 <td><strong><a href="../structaide_1_1core_1_1PluginLibrary/">aide::core::PluginLibrary</a></strong> <br>A plugin library in an Install Location that has not been loaded.</td>
+</tr>
+<tr>
+<td>struct</td>
+<td><strong><a href="../structaide_1_1core_1_1InstallLocationContent/">aide::core::InstallLocationContent</a></strong> <br>The libraries in an Install Location.</td>
 </tr>
 <tr>
 <td>struct</td>
@@ -2552,7 +2571,7 @@
 </tr>
 <tr>
 <td>enum class</td>
-<td><strong><a href="./#enum-pluginstate">PluginState</a></strong> { Incompatible, NotRunning, Running, Failed}<br>What has become of a Plugin in the current session.</td>
+<td><strong><a href="./#enum-pluginstate">PluginState</a></strong> { Invalid, Incompatible, NotRunning, Running, Failed}<br>What has become of a Plugin in the current session.</td>
 </tr>
 <tr>
 <td>enum class</td>
@@ -2647,7 +2666,7 @@
 </tr>
 <tr>
 <td><a href="../structaide_1_1core_1_1PluginDescriptorResult/">PluginDescriptorResult</a></td>
-<td><strong><a href="./#function-readplugindescriptor">readPluginDescriptor</a></strong>(const QJsonObject &amp; metadata)<br>Reads the Plugin Descriptor from the JSON that aide_add_plugin() embeds in a plugin library: the author's plugin.json under the key "descriptor".</td>
+<td><strong><a href="./#function-readplugindescriptor">readPluginDescriptor</a></strong>(const QJsonObject &amp; metadata, const QLocale &amp; locale =QLocale{})<br>Reads the Plugin Descriptor from the JSON that aide_add_plugin() embeds in a plugin library: the author's plugin.json under the key "descriptor" and the number of its format under "format".</td>
 </tr>
 <tr>
 <td><a href="../classaide_1_1HierarchicalId/">HierarchicalId</a></td>
@@ -2680,6 +2699,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>int</td>
+<td><strong><a href="./#variable-plugin-descriptor-format">PLUGIN_DESCRIPTOR_FORMAT</a></strong> <br>The descriptor format this aIDE knows; aide_add_plugin() writes it.</td>
+</tr>
 <tr>
 <td>auto *</td>
 <td><strong><a href="./#variable-notifications-settings-root">NOTIFICATIONS_SETTINGS_ROOT</a></strong></td>
@@ -2772,6 +2795,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Invalid</td>
+<td></td>
+<td>Its Plugin Descriptor is unusable, or its folder holds another plugin too; never loaded.</td>
+</tr>
 <tr>
 <td>Incompatible</td>
 <td></td>
@@ -2947,10 +2975,16 @@
 <p>The mismatch with its values, for the log. </p>
 <h3 id="function-readplugindescriptor">function readPluginDescriptor<a class="headerlink" href="#function-readplugindescriptor" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">PluginDescriptorResult</span><span class="w"> </span><span class="n">readPluginDescriptor</span><span class="p">(</span>
-<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QJsonObject</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">metadata</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QJsonObject</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">metadata</span><span class="p">,</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QLocale</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">locale</span><span class="w"> </span><span class="o">=</span><span class="n">QLocale</span><span class="p">{}</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">)</span>
 </code></pre></div>
-<p>Reads the Plugin Descriptor from the JSON that aide_add_plugin() embeds in a plugin library: the author's plugin.json under the key "descriptor". </p>
+<p>Reads the Plugin Descriptor from the JSON that aide_add_plugin() embeds in a plugin library: the author's plugin.json under the key "descriptor" and the number of its format under "format". </p>
+<p><strong>Parameters</strong>: </p>
+<ul>
+<li><strong>locale</strong> the application's language, for the translated fields. </li>
+</ul>
+<p>aide_add_plugin() checks the same rules, so change them there too.</p>
 <h3 id="function-notificationdonotdisturbkey">function notificationDoNotDisturbKey<a class="headerlink" href="#function-notificationdonotdisturbkey" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">notificationDoNotDisturbKey</span><span class="p">()</span>
 </code></pre></div>
@@ -2978,24 +3012,28 @@
 <p>Whether the text contains any of the words (case-insensitive). </p>
 <p>Implements the OR semantics of the settings search: a text matches when at least one search word is a case-insensitive substring of it. An empty word list never matches. </p>
 <h2 id="attributes-documentation">Attributes Documentation<a class="headerlink" href="#attributes-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="variable-plugin_descriptor_format">variable PLUGIN_DESCRIPTOR_FORMAT<a class="headerlink" href="#variable-plugin_descriptor_format" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">PLUGIN_DESCRIPTOR_FORMAT</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">};</span>
+</code></pre></div>
+<p>The descriptor format this aIDE knows; aide_add_plugin() writes it. </p>
 <h3 id="variable-notifications_settings_root">variable NOTIFICATIONS_SETTINGS_ROOT<a class="headerlink" href="#variable-notifications_settings_root" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_SETTINGS_ROOT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"notifications"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_SETTINGS_ROOT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"notifications"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-notifications_do_not_disturb_key">variable NOTIFICATIONS_DO_NOT_DISTURB_KEY<a class="headerlink" href="#variable-notifications_do_not_disturb_key" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_DO_NOT_DISTURB_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"doNotDisturb"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_DO_NOT_DISTURB_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"doNotDisturb"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-notifications_balloon_placement_key">variable NOTIFICATIONS_BALLOON_PLACEMENT_KEY<a class="headerlink" href="#variable-notifications_balloon_placement_key" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_BALLOON_PLACEMENT_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"balloonPlacement"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_BALLOON_PLACEMENT_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"balloonPlacement"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-notifications_display_type_key_suffix">variable NOTIFICATIONS_DISPLAY_TYPE_KEY_SUFFIX<a class="headerlink" href="#variable-notifications_display_type_key_suffix" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_DISPLAY_TYPE_KEY_SUFFIX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"displayType"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_DISPLAY_TYPE_KEY_SUFFIX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"displayType"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-tool_window_stretch_count">variable TOOL_WINDOW_STRETCH_COUNT<a class="headerlink" href="#variable-tool_window_stretch_count" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">TOOL_WINDOW_STRETCH_COUNT</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">TOOL_WINDOW_STRETCH_COUNT</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">};</span>
 </code></pre></div>
 <p>The number of <a href="./#enum-toolwindowstretch">ToolWindowStretch</a> directions. </p>
 <hr />
-<p>Updated on 2026-12-25 at 16:54:22 +0000</p>
+<p>Updated on 2026-12-26 at 21:26:47 +0000</p>
 
 
 
