@@ -4,6 +4,7 @@
 #include <aide/aidesettingsprovider.hpp>
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/logger/loggerfactory.hpp>
 #include <aide/mainwindowinterface.hpp>
 
 #include "applicationbuilder.hpp"
@@ -30,6 +31,10 @@ Application::Application(int& argc, char* argv[],
                          const ApplicationConfig& config)
     : QApplication(argc, argv)
 {
+    // First of all, because warnings before it are lost.
+    core::LoggerFactory::createLogger();
+    config.logIgnoredRequests();
+
 #ifdef AIDE_HAS_CRASH_HANDLER
     // Before everything else, so that Crashes in it are reported too.
     if (config.isEnabled(ApplicationConfig::Feature::CrashHandler)) {

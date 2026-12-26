@@ -76,12 +76,14 @@ namespace
     /// Why the crash handler has to stay off; empty if it can start.
     QString reasonToStayOff()
     {
-        if (sanitizerBuild) { return "this is a sanitizer build"; }
+        if (sanitizerBuild) {
+            return QStringLiteral("this is a sanitizer build");
+        }
         if (qEnvironmentVariable("AIDE_DISABLE_CRASH_HANDLER") == "1") {
-            return "AIDE_DISABLE_CRASH_HANDLER is set";
+            return QStringLiteral("AIDE_DISABLE_CRASH_HANDLER is set");
         }
         if (aide::crashhandler::isDebuggerAttached()) {
-            return "a debugger is attached";
+            return QStringLiteral("a debugger is attached");
         }
         return {};
     }
@@ -106,13 +108,13 @@ namespace
     /// Returns why it failed; empty if the crash handler has started.
     QString startCrashpad()
     {
-        const QString handlerName{"crashpad_handler"};
-        const QString crashReporterName{"aide_crash_reporter"};
+        const QString handlerName{QStringLiteral("crashpad_handler")};
+        const QString crashReporterName{QStringLiteral("aide_crash_reporter")};
         const auto handler       = findProgram(handlerName);
         const auto crashReporter = findProgram(crashReporterName);
         if (handler.isEmpty() || crashReporter.isEmpty()) {
             return (handler.isEmpty() ? handlerName : crashReporterName) +
-                   " is missing next to the application";
+                   QStringLiteral(" is missing next to the application");
         }
 
         const QDir folder{QStandardPaths::writableLocation(
@@ -120,7 +122,7 @@ namespace
                           "/crashes"};
         const auto database = toFilePath(folder.filePath("crashpad"));
         if (!folder.mkpath(".") || !enableCrashReporter(database)) {
-            return "can't write to " + folder.path();
+            return QStringLiteral("can't write to ") + folder.path();
         }
 
         // Crashpad appends to the crash file, so every run needs its own.
@@ -130,7 +132,9 @@ namespace
                                 .arg(QCoreApplication::applicationPid()));
 
 #ifdef Q_OS_LINUX
-        if (!provideSignalStack()) { return "can't set up a signal stack"; }
+        if (!provideSignalStack()) {
+            return QStringLiteral("can't set up a signal stack");
+        }
 #endif
 
         const base::FilePath noMetrics;
@@ -147,7 +151,7 @@ namespace
                                  asynchronousStart, {}, noScreenshot,
                                  waitForUpload, toFilePath(crashReporter),
                                  toFilePath(crashFile))) {
-            return handlerName + " doesn't start";
+            return handlerName + QStringLiteral(" doesn't start");
         }
         return {};
     }

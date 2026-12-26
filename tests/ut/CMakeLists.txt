@@ -375,6 +375,7 @@ if(AIDE_ENABLE_CRASH_HANDLER)
         ut.aide
         PRIVATE
           AIDE_TEST_CRASHING_APPLICATION="$<TARGET_FILE:crashingapplication>"
+          AIDE_TEST_CRASH_REPORTER="$<TARGET_FILE:aide_crash_reporter>"
           $<$<BOOL:${AIDE_SANITIZER_BUILD}>:AIDE_TEST_SANITIZER_BUILD>
       )
       add_dependencies(ut.aide crashingapplication)

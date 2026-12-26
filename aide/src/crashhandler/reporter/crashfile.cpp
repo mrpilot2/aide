@@ -1,6 +1,7 @@
 #include "crashfile.hpp"
 
 #include <algorithm>
+#include <concepts>
 #include <cstdlib>
 #include <memory>
 
@@ -86,7 +87,7 @@ namespace
                                static_cast<qsizetype>(size));
         }
 
-        template <typename Number>
+        template <std::unsigned_integral Number>
         Number numberAt(QByteArrayView data, quint64 position)
         {
             const auto bytes = slice(data, position, sizeof(Number));

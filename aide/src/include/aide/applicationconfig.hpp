@@ -115,10 +115,19 @@ namespace aide
          * @brief Enables or disables a feature.
          *
          * Enabling a feature this build does not provide (see isAvailable())
-         * logs a warning and has no effect.
+         * logs a warning and has no effect. Before the first logger exists, the
+         * aide::Application logs the warning when it is constructed.
          * @return *this, so calls can be chained fluently.
          */
         ApplicationConfig& setEnabled(Feature feature, bool enabled);
+
+        /**
+         * @brief Logs the warnings that setEnabled() couldn't log because there
+         * was no logger yet.
+         *
+         * The aide::Application calls this; clients don't need to.
+         */
+        void logIgnoredRequests() const;
 
         /**
          * @brief Whether a feature is enabled.

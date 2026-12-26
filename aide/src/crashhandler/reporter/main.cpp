@@ -61,9 +61,8 @@ int main(int argc, char* argv[])
     QFile crashFile{arguments.at(1)};
     const auto reportPath = qEnvironmentVariable(
         "AIDE_CRASH_REPORTER_TEXT_FILE", crashFile.fileName() + ".txt");
-    if (!save(reportFor(crashFile), reportPath)) {
-        qCritical("Can't write %s", qUtf8Printable(reportPath));
-        return EXIT_FAILURE;
-    }
-    return crashFile.remove() ? EXIT_SUCCESS : EXIT_FAILURE;
+    const auto saved = save(reportFor(crashFile), reportPath);
+    if (!saved) { qCritical("Can't write %s", qUtf8Printable(reportPath)); }
+    const auto removed = crashFile.remove();
+    return saved && removed ? EXIT_SUCCESS : EXIT_FAILURE;
 }

@@ -1,4 +1,5 @@
 #include <array>
+#include <concepts>
 #include <string>
 #include <utility>
 #include <variant>
@@ -32,7 +33,7 @@ namespace
     constexpr quint32 otherThread{100};
     constexpr quint32 crashingThread{101};
 
-    template <typename T>
+    template <std::integral T>
     void append(QByteArray& bytes, T value)
     {
         std::array<char, sizeof(T)> raw{};

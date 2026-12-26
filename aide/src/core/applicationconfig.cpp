@@ -92,11 +92,22 @@ public:
     void setEnabled(Feature feature, bool enabled)
     {
         if (enabled && !isFeatureAvailable(feature)) {
-            AIDE_LOG_WARN("Ignoring request to enable {}",
-                          reasonUnavailable(feature))
+            if (LoggerMacros::getLogger(AIDE_DEFAULT_MACRO_LOGGER) == nullptr) {
+                m_unloggedRequests.insert(feature);
+            } else {
+                logIgnoredRequest(feature);
+            }
             return;
         }
+        m_unloggedRequests.erase(feature);
         m_overrides[feature] = enabled;
+    }
+
+    void logIgnoredRequests() const
+    {
+        for (const auto feature : m_unloggedRequests) {
+            logIgnoredRequest(feature);
+        }
     }
 
     void setUrlLauncher(UrlLauncherPtr launcher)
@@ -192,7 +203,12 @@ private:
         return true;
     }
 
+    static void logIgnoredRequest(Feature feature){
+        AIDE_LOG_WARN("Ignoring request to enable {}",
+                      reasonUnavailable(feature))}
+
     std::map<Feature, bool> m_overrides;
+    std::set<Feature> m_unloggedRequests;
     UrlLauncherPtr m_urlLauncher;
     QUrl m_helpBaseUrl;
     std::map<HelpTopicId, HelpTopicId> m_helpTopicRemaps;
@@ -229,6 +245,11 @@ ApplicationConfig& ApplicationConfig::setEnabled(Feature feature, bool enabled)
 {
     m_impl->setEnabled(feature, enabled);
     return *this;
+}
+
+void ApplicationConfig::logIgnoredRequests() const
+{
+    m_impl->logIgnoredRequests();
 }
 
 bool ApplicationConfig::isEnabled(Feature feature) const

@@ -1,4 +1,5 @@
 #include <chrono>
+#include <cstdlib>
 #include <string>
 #include <thread>
 
@@ -92,6 +93,17 @@ namespace
                 files.append(iterator.next());
             }
             return files;
+        }
+
+        [[nodiscard]] QString log() const
+        {
+            QString text;
+            for (const auto& path : filesNamed("*.log")) {
+                QFile file{path};
+                REQUIRE(file.open(QIODevice::ReadOnly));
+                text += QString::fromUtf8(file.readAll());
+            }
+            return text;
         }
 
         /// Starting the crash handler creates a folder for its files.
@@ -188,4 +200,25 @@ TEST_CASE("The crash handler stays off")
     }
 
     CHECK_FALSE(application.crashHandlerWasStarted());
+    CHECK(application.log().contains("The crash handler is off"));
+}
+
+TEST_CASE("The Crash Reporter deletes the crash file")
+{
+    const QTemporaryDir folder;
+    REQUIRE(folder.isValid());
+    const auto crashFile = folder.filePath("1.crash");
+    REQUIRE(QFile{crashFile}.open(QIODevice::WriteOnly));
+    auto environment = QProcessEnvironment::systemEnvironment();
+    environment.insert("AIDE_CRASH_REPORTER_TEXT_FILE",
+                       folder.filePath("missing/report.txt"));
+    QProcess reporter;
+    reporter.setProcessEnvironment(environment);
+
+    reporter.start(AIDE_TEST_CRASH_REPORTER, {crashFile});
+    REQUIRE(reporter.waitForFinished());
+
+    // Even though it couldn't write the report.
+    CHECK(reporter.exitCode() == EXIT_FAILURE);
+    CHECK_FALSE(QFileInfo::exists(crashFile));
 }

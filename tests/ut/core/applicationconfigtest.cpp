@@ -5,6 +5,7 @@
 #include <catch2/generators/catch_generators.hpp>
 
 #include <aide/applicationconfig.hpp>
+#include <aide/logger/log_helper_macros.hpp>
 
 #include "capturedmacrolog.hpp"
 #include "mockurllauncher.hpp"
@@ -267,6 +268,23 @@ TEST_CASE("An application config's Plugins feature")
         const bool warned = log.text().find("static") != std::string::npos;
         REQUIRE(warned != sharedAide);
     }
+}
+
+// Clients fill in the config before the aide::Application creates the logger.
+TEST_CASE("An application config keeps a warning until there is a logger")
+{
+    // Restores the logger of other tests at the end.
+    const aide::test::CapturedMacroLog restorer;
+    LoggerMacros::dropLogger(AIDE_DEFAULT_MACRO_LOGGER);
+    ApplicationConfig config;
+    config.setEnabled(Feature::Plugins, true);
+    const ApplicationConfig copy{config};
+
+    const aide::test::CapturedMacroLog log;
+    copy.logIgnoredRequests();
+
+    const bool warned = log.text().find("static") != std::string::npos;
+    REQUIRE(warned != sharedAide);
 }
 
 TEST_CASE("An application config's Install Locations")
