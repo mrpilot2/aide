@@ -48,10 +48,14 @@ target_sources(
     platform/osurllauncher.cpp
     platform/urllauncherresolver.cpp
     plugins/buildvalues.cpp
-    plugins/incompatiblepluginsnotifier.cpp
+    plugins/enabledchoices.cpp
+    plugins/installlocations.cpp
     plugins/plugindescriptor.cpp
     plugins/plugindescriptorreader.cpp
+    plugins/pluginlistinterface.cpp
     plugins/pluginmanager.cpp
+    plugins/pluginproblemsnotifier.cpp
+    plugins/pluginrecord.cpp
     plugins/qtpluginloader.cpp
     # Icon theme resource lives with AppearanceManager, which activates
     # the aide-dark / aide-light themes and must be able to resolve
@@ -133,6 +137,9 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginfactoryinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginid.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/plugininterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginlistinterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginrecord.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginrules.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginsdkinfo.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/stylesheethandle.hpp

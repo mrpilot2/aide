@@ -70,11 +70,48 @@ config.setEnabled(aide::ApplicationConfig::Feature::Plugins, true)
 
 aide::Application app(argc, argv, config);
 app.mainWindow()->show();
-app.startPlugins();
+for (const auto& plugin : app.startPlugins()) {
+    // A Required Plugin that isn't running, see "Which Plugins run" below.
+}
 return aide::Application::exec();
 ```
 
-An Install Location is an absolute path or relative to the application's folder. aIDE looks for one folder per Plugin directly inside it, and there is no default Install Location. See [Application Lifecycle](application-lifecycle.md#plugins) for when Plugins start and stop.
+See [Application Lifecycle](application-lifecycle.md#plugins) for when Plugins start and stop, and how to read their states.
+
+### Install Locations
+
+An Install Location is an absolute path or relative to the application's folder. aIDE looks for one folder per Plugin directly inside it. There is no default Install Location; a folder that doesn't exist is skipped, and an empty path is ignored with a warning in the log.
+
+The environment variable `AIDE_PLUGIN_LOCATIONS` adds folders before yours, for example to run a Plugin from its build folder. It takes several paths separated like those in `PATH` (`:`, or `;` on Windows), and each one is logged. Relative paths are relative to the application's folder here too. Turn it off with `setPluginLocationsFromEnvironment(false)`.
+
+The order of the Install Locations matters when several hold a Plugin with the same Plugin ID:
+
+- The first copy that is valid, compatible and accepted by your filter is used. The others are never loaded or listed, only logged.
+- If no copy is usable, the first one is listed with the reason.
+- Two copies in the same Install Location are both invalid; a usable copy in a later one is still used.
+
+### Which Plugins run
+
+A Plugin runs unless the user disabled it. Only choices the user made are saved, as `PluginChoices/<Plugin ID>` in the versionable settings, so all other Plugins follow your current configuration:
+
+```cpp
+config.requirePlugin(aide::PluginId{"com.example.core"})
+      .setPluginDisabledByDefault(aide::PluginId{"com.example.experimental"})
+      .setPluginFilter([](const aide::PluginDescriptor& plugin) -> std::optional<QString> {
+          if (isLicensed(plugin.id())) { return std::nullopt; }
+          return QObject::tr("Not included in your license");
+      })
+      .setPluginGroupDisplayName("Build Tools", QObject::tr("Build Tools"));
+```
+
+| Call | Effect |
+|------|--------|
+| `requirePlugin()` | A Required Plugin runs whatever the user chose; their choice is kept. It wins over `setPluginDisabledByDefault()`, with a warning in the log. `startPlugins()` returns the Required Plugins that aren't running, with the reasons |
+| `setPluginDisabledByDefault()` | The Plugin runs only once the user enables it |
+| `setPluginFilter()` | Called for each valid, compatible Plugin before any of its code runs. If it returns a reason, the Plugin is incompatible, with that reason. Refusing a Required Plugin is logged as an error and ignored |
+| `setPluginGroupDisplayName()` | The translated name of a Plugin Group, which Plugins give in English |
+
+A malformed Plugin ID is ignored with a warning in the log.
 
 ### Plugin SDK
 

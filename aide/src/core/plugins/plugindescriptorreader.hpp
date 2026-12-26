@@ -39,6 +39,10 @@ namespace aide::core
         QStringList unknownFields;
     };
 
+    /// Whether @p text has the syntax of a Plugin ID; the reserved prefix
+    /// "aide." is not checked.
+    [[nodiscard]] bool isPluginId(const QString& text);
+
     /**
      * @brief Reads the Plugin Descriptor from the JSON that aide_add_plugin()
      * embeds in a plugin library: the author's plugin.json under the key

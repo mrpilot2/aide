@@ -1,6 +1,8 @@
 #include <memory>
+#include <optional>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
@@ -8,20 +10,30 @@
 #include <QJsonObject>
 #include <QStringList>
 
+#include <aide/hierarchicalid.hpp>
 #include <aide/plugincontext.hpp>
 
 #include "inmemorypluginloader.hpp"
+#include "mocksettings.hpp"
+#include "plugins/enabledchoices.hpp"
 #include "plugins/pluginmanager.hpp"
 #include "recordinglogger.hpp"
 
+using aide::HierarchicalId;
 using aide::PluginContext;
+using aide::PluginDescriptor;
 using aide::PluginId;
+using aide::PluginListInterface;
+using aide::PluginRecord;
+using aide::PluginRules;
 using aide::PluginSdkInfo;
 using aide::PluginStartResult;
+using aide::PluginState;
+using aide::core::EnabledChoices;
 using aide::core::PluginManager;
-using aide::core::PluginState;
 using aide::core::RunningApplication;
 using aide::test::InMemoryPluginLoader;
+using aide::test::MockSettings;
 using aide::test::RecordingLogger;
 
 using Events = std::vector<std::string>;
@@ -42,21 +54,31 @@ namespace
                     .displayName = "MyApplication",
                     .sdk         = sdk,
                     .buildValues = InMemoryPluginLoader::aideBuildValues()},
-                logger);
+                rules, EnabledChoices{settings}, logger);
         }
 
         // The first plugin with the given ID; fails the test if there is none.
-        static aide::core::PluginRecord record(const PluginManager& manager,
-                                               const QString& id)
+        static PluginRecord record(const PluginManager& manager,
+                                   const QString& id)
         {
-            for (const auto& plugin : manager.plugins()) {
-                if (plugin.descriptor.id() == PluginId{id}) { return plugin; }
-            }
+            const auto plugin = manager.plugin(PluginId{id});
+            if (plugin) { return *plugin; }
             FAIL("no plugin " << id.toStdString());
             throw std::logic_error("unreachable");
         }
 
+        static aide::PluginFilter refuse(const QString& id)
+        {
+            return [id](const PluginDescriptor& descriptor)
+                       -> std::optional<QString> {
+                if (descriptor.id() == PluginId{id}) { return "Not licensed"; }
+                return std::nullopt;
+            };
+        }
+
         InMemoryPluginLoader loader;
+        PluginRules rules;
+        MockSettings settings;
         std::shared_ptr<RecordingLogger> logger{
             std::make_shared<RecordingLogger>()};
     };
@@ -92,7 +114,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addPlugin("/plugins", "com.acme.good");
 
     const auto manager = createManager();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     REQUIRE(manager->plugins().size() == 2);
     const auto plugin = record(*manager, "com.acme.a");
@@ -134,7 +156,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addLibrary("/plugins", "com.acme.a", metadata);
 
     const auto manager = createManager();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
     REQUIRE(logger->hasWarningMentioning("docsUrl"));
@@ -153,7 +175,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     {
         loader.addLibrary("/plugins", "com.acme.a", metadata);
         const auto manager = createManager();
-        manager->startPlugins();
+        static_cast<void>(manager->startPlugins());
 
         const auto plugin = record(*manager, "com.acme.a");
         REQUIRE(plugin.state == PluginState::Incompatible);
@@ -168,7 +190,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
         metadata["buildValues"] = values;
         loader.addLibrary("/plugins", "com.acme.a", metadata);
         const auto manager = createManager();
-        manager->startPlugins();
+        static_cast<void>(manager->startPlugins());
 
         const auto plugin = record(*manager, "com.acme.a");
         REQUIRE(plugin.state == PluginState::Incompatible);
@@ -193,7 +215,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addPlugin("/plugins", "com.acme.alone");
 
     const auto manager = createManager();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     for (const auto* id : {"com.acme.old", "com.acme.new"}) {
         const auto plugin = record(*manager, id);
@@ -230,7 +252,7 @@ TEST_CASE_METHOD(
     loader.addPlugin("/plugins", "com.acme.b");
 
     const auto manager = createManager();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
     manager->stopPlugins();
 
     const auto plugin = record(*manager, "com.acme.a");
@@ -284,7 +306,7 @@ TEST_CASE_METHOD(
     loader.addPlugin("/plugins", "com.acme.a", {}, values);
 
     const auto manager = createManager();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     const auto plugin = record(*manager, "com.acme.a");
     REQUIRE(plugin.state == PluginState::Incompatible);
@@ -320,7 +342,7 @@ TEST_CASE_METHOD(
     loader.addPlugin("/plugins", "com.acme.a", {}, values);
 
     const auto manager = createManager();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     const auto plugin = record(*manager, "com.acme.a");
     REQUIRE(plugin.state == PluginState::Incompatible);
@@ -343,7 +365,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addPlugin("/plugins", "com.acme.a");
 
     const auto manager = createManager({"/plugins"}, PluginSdkInfo{});
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     const auto plugin = record(*manager, "com.acme.a");
     REQUIRE(plugin.state == PluginState::Incompatible);
@@ -359,7 +381,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addPlugin("/plugins", "com.acme.a", {}, {});
 
     const auto manager = createManager();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     const auto plugin = record(*manager, "com.acme.a");
     REQUIRE(plugin.state == PluginState::Incompatible);
@@ -377,7 +399,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addPlugin("/plugins", "com.acme.a");
     const auto manager = createManager();
 
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
     REQUIRE(record(*manager, "com.acme.b").state == PluginState::Running);
@@ -398,8 +420,8 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addPlugin("/plugins", "com.acme.a");
     const auto manager = createManager();
 
-    manager->startPlugins();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
+    static_cast<void>(manager->startPlugins());
     manager->stopPlugins();
     manager->stopPlugins();
 
@@ -413,7 +435,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
 {
     loader.addPlugin("/plugins", "com.acme.a");
     auto manager = createManager();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     manager.reset();
 
@@ -440,7 +462,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
          .loadError = {}});
     const auto manager = createManager();
 
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
     manager->stopPlugins();
 
     REQUIRE(names ==
@@ -497,7 +519,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addPlugin("/plugins", "com.acme.a", plugin);
     loader.addPlugin("/plugins", "com.acme.b");
     const auto manager = createManager();
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
 
     const auto failed = record(*manager, "com.acme.a");
     REQUIRE(failed.state == PluginState::Failed);
@@ -522,7 +544,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addPlugin("/plugins", "com.acme.b", plugin);
     const auto manager = createManager();
 
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
     manager->stopPlugins();
 
     REQUIRE(record(*manager, "com.acme.b").state == PluginState::Failed);
@@ -540,7 +562,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
     loader.addPlugin("/plugins", "com.acme.a");
     const auto manager = createManager();
 
-    manager->startPlugins();
+    static_cast<void>(manager->startPlugins());
     manager->stopPlugins();
 
     int durations{0};
@@ -551,4 +573,369 @@ TEST_CASE_METHOD(PluginManagerFixture,
         }
     }
     REQUIRE(durations == 2);
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A plugin the client disabled by default doesn't run",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    loader.addPlugin("/plugins", "com.acme.b");
+    rules.disabledByDefault = {PluginId{"com.acme.a"}};
+
+    const auto manager = createManager();
+    REQUIRE(manager->startPlugins().empty());
+
+    const auto disabled = record(*manager, "com.acme.a");
+    REQUIRE_FALSE(disabled.enabled);
+    REQUIRE(disabled.state == PluginState::NotRunning);
+    REQUIRE(disabled.reason.isEmpty());
+    REQUIRE(record(*manager, "com.acme.b").enabled);
+    REQUIRE(loader.events() == Events{"load com.acme.b", "start com.acme.b"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "The user's Enabled Choice wins over the client's default",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    loader.addPlugin("/plugins", "com.acme.b");
+    rules.disabledByDefault = {PluginId{"com.acme.a"}};
+    settings.setValue(HierarchicalId("PluginChoices")("com.acme.a"), true);
+    settings.setValue(HierarchicalId("PluginChoices")("com.acme.b"), false);
+
+    const auto manager = createManager();
+    static_cast<void>(manager->startPlugins());
+
+    REQUIRE(record(*manager, "com.acme.a").enabled);
+    REQUIRE_FALSE(record(*manager, "com.acme.b").enabled);
+    REQUIRE(loader.events() == Events{"load com.acme.a", "start com.acme.a"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Running plugins saves no Enabled Choice", "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    loader.addPlugin("/plugins", "com.acme.b");
+    rules.disabledByDefault = {PluginId{"com.acme.b"}};
+    rules.required          = {PluginId{"com.acme.a"}};
+
+    const auto manager = createManager();
+    static_cast<void>(manager->startPlugins());
+    manager->stopPlugins();
+
+    const EnabledChoices choices{settings};
+    REQUIRE_FALSE(choices.choice(PluginId{"com.acme.a"}).has_value());
+    REQUIRE_FALSE(choices.choice(PluginId{"com.acme.b"}).has_value());
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A Required Plugin runs whatever the user chose", "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    rules.required = {PluginId{"com.acme.a"}};
+    settings.setValue(HierarchicalId("PluginChoices")("com.acme.a"), false);
+
+    const auto manager = createManager();
+    REQUIRE(manager->startPlugins().empty());
+
+    const auto plugin = record(*manager, "com.acme.a");
+    REQUIRE(plugin.state == PluginState::Running);
+    REQUIRE(plugin.required);
+    // The choice is kept for when the plugin isn't required any more.
+    REQUIRE_FALSE(plugin.enabled);
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Requiring a plugin wins over disabling it by default",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    rules.required          = {PluginId{"com.acme.a"}};
+    rules.disabledByDefault = {PluginId{"com.acme.a"}};
+
+    const auto manager = createManager();
+    static_cast<void>(manager->startPlugins());
+
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
+    REQUIRE(record(*manager, "com.acme.a").enabled);
+    REQUIRE(logger->hasWarningMentioning("com.acme.a"));
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Required Plugins that aren't running are returned with the "
+                 "reason",
+                 "[Plugins]")
+{
+    aide::test::InMemoryPlugin failing;
+    failing.loadError = "No such symbol";
+    loader.addPlugin("/plugins", "com.acme.failing", failing);
+    loader.addPlugin("/plugins", "com.acme.incompatible", {}, {});
+    loader.addPlugin("/plugins", "com.acme.running");
+    loader.addPlugin("/plugins", "com.acme.other", failing);
+    rules.required = {
+        PluginId{"com.acme.failing"}, PluginId{"com.acme.incompatible"},
+        PluginId{"com.acme.missing"}, PluginId{"com.acme.running"}};
+
+    const auto notRunning = createManager()->startPlugins();
+
+    REQUIRE(notRunning.size() == 3);
+    REQUIRE(notRunning[0].descriptor.id() == PluginId{"com.acme.failing"});
+    REQUIRE(notRunning[0].state == PluginState::Failed);
+    REQUIRE(notRunning[0].reason == "No such symbol");
+    REQUIRE(notRunning[1].descriptor.id() == PluginId{"com.acme.incompatible"});
+    REQUIRE(notRunning[1].state == PluginState::Incompatible);
+    REQUIRE_FALSE(notRunning[1].reason.isEmpty());
+    REQUIRE(notRunning[2].descriptor.id() == PluginId{"com.acme.missing"});
+    REQUIRE(notRunning[2].reason == "Not installed");
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Only missing plugins that are required are listed",
+                 "[Plugins]")
+{
+    rules.required          = {PluginId{"com.acme.required"}};
+    rules.disabledByDefault = {PluginId{"com.acme.disabled"}};
+    settings.setValue(HierarchicalId("PluginChoices")("com.acme.chosen"), true);
+
+    const auto manager = createManager();
+
+    REQUIRE(manager->plugins().size() == 1);
+    const auto missing = record(*manager, "com.acme.required");
+    REQUIRE(missing.required);
+    REQUIRE(missing.state == PluginState::NotRunning);
+    REQUIRE(missing.libraryPath.isEmpty());
+    REQUIRE(missing.displayName() == "com.acme.required");
+    REQUIRE_FALSE(manager->plugin(PluginId{"com.acme.chosen"}).has_value());
+    REQUIRE(logger->hasErrorMentioning("com.acme.required"));
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A plugin the client's filter refuses is Incompatible with "
+                 "the client's reason",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    loader.addPlugin("/plugins", "com.acme.b");
+    rules.filter = refuse("com.acme.a");
+
+    const auto manager = createManager();
+    static_cast<void>(manager->startPlugins());
+
+    const auto refused = record(*manager, "com.acme.a");
+    REQUIRE(refused.state == PluginState::Incompatible);
+    REQUIRE(refused.reason == "Not licensed");
+    REQUIRE(loader.events() == Events{"load com.acme.b", "start com.acme.b"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "The client's filter can't refuse a Required Plugin",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    rules.filter   = refuse("com.acme.a");
+    rules.required = {PluginId{"com.acme.a"}};
+
+    const auto manager = createManager();
+    REQUIRE(manager->startPlugins().empty());
+
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
+    REQUIRE(logger->hasErrorMentioning("Not licensed"));
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "The client's filter sees only valid, compatible plugins",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.good");
+    loader.addPlugin("/plugins", "com.acme.incompatible", {}, {});
+    loader.addLibrary("/plugins", "invalid.so", {});
+    std::vector<QString> seen;
+    rules.filter =
+        [&seen](const PluginDescriptor& descriptor) -> std::optional<QString> {
+        seen.push_back(descriptor.id().value());
+        return std::nullopt;
+    };
+
+    const auto manager = createManager();
+
+    REQUIRE(seen == std::vector<QString>{"com.acme.good"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Each change of a Plugin State is signalled", "[Plugins]")
+{
+    aide::test::InMemoryPlugin failing;
+    failing.loadError = "No such symbol";
+    loader.addPlugin("/plugins", "com.acme.a", failing);
+    loader.addPlugin("/plugins", "com.acme.b");
+    const auto manager = createManager();
+    std::vector<std::pair<QString, PluginState>> changes;
+    QObject::connect(manager.get(), &PluginListInterface::pluginStateChanged,
+                     manager.get(), [&](const PluginId& id) {
+                         changes.emplace_back(
+                             id.value(), record(*manager, id.value()).state);
+                     });
+
+    static_cast<void>(manager->startPlugins());
+    REQUIRE(changes == std::vector<std::pair<QString, PluginState>>{
+                           {"com.acme.a", PluginState::Failed},
+                           {"com.acme.b", PluginState::Running}});
+
+    changes.clear();
+    manager->stopPlugins();
+    REQUIRE(changes == std::vector<std::pair<QString, PluginState>>{
+                           {"com.acme.b", PluginState::NotRunning}});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture, "A plugin is found by its Plugin ID",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    loader.addLibrary("/plugins", "invalid.so", {});
+
+    const auto manager = createManager();
+
+    REQUIRE(record(*manager, "com.acme.a").libraryPath ==
+            "/plugins/com.acme.a/com.acme.a");
+    REQUIRE_FALSE(manager->plugin(PluginId{"com.acme.b"}).has_value());
+    // Not the invalid plugin, which has no ID.
+    REQUIRE_FALSE(manager->plugin(PluginId{}).has_value());
+}
+
+namespace
+{
+    // Installs copies of one plugin, all named "com.acme.a".
+    struct DuplicatesFixture : PluginManagerFixture
+    {
+        void addCopy(const QString& location, const QString& folder = {})
+        {
+            loader.addLibrary(location, "com.acme.a",
+                              InMemoryPluginLoader::metadata("com.acme.a"), {},
+                              folder);
+        }
+
+        void addIncompatibleCopy(const QString& location)
+        {
+            loader.addPlugin(location, "com.acme.a", {}, {});
+        }
+
+        // The library paths of the listed plugins.
+        static QStringList paths(const PluginManager& manager)
+        {
+            QStringList result;
+            for (const auto& plugin : manager.plugins()) {
+                result.append(plugin.libraryPath);
+            }
+            return result;
+        }
+    };
+} // namespace
+
+TEST_CASE_METHOD(DuplicatesFixture,
+                 "Of a plugin in several Install Locations the first copy is "
+                 "used",
+                 "[Plugins]")
+{
+    addCopy("/first");
+    addCopy("/second");
+
+    const auto manager = createManager({"/first", "/second"});
+    static_cast<void>(manager->startPlugins());
+
+    REQUIRE(paths(*manager) == QStringList{"/first/com.acme.a/com.acme.a"});
+    REQUIRE(logger->hasInfoMentioning("/second/com.acme.a/com.acme.a"));
+    REQUIRE(loader.events() == Events{"load com.acme.a", "start com.acme.a"});
+}
+
+TEST_CASE_METHOD(DuplicatesFixture,
+                 "A usable copy wins over an unusable one before it",
+                 "[Plugins]")
+{
+    SECTION("that is incompatible")
+    {
+        addIncompatibleCopy("/first");
+    }
+    SECTION("that the client's filter refuses")
+    {
+        addCopy("/first");
+        rules.filter =
+            [first = true](
+                const PluginDescriptor&) mutable -> std::optional<QString> {
+            return std::exchange(first, false) ? std::optional<QString>{"Old"}
+                                               : std::nullopt;
+        };
+    }
+    addCopy("/second");
+    addIncompatibleCopy("/third");
+
+    const auto manager = createManager({"/first", "/second", "/third"});
+    static_cast<void>(manager->startPlugins());
+
+    REQUIRE(paths(*manager) == QStringList{"/second/com.acme.a/com.acme.a"});
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
+    REQUIRE(logger->hasInfoMentioning("/first/com.acme.a/com.acme.a"));
+    REQUIRE(logger->hasInfoMentioning("/third/com.acme.a/com.acme.a"));
+}
+
+TEST_CASE_METHOD(DuplicatesFixture,
+                 "If no copy of a plugin is usable the first one is listed",
+                 "[Plugins]")
+{
+    addIncompatibleCopy("/first");
+    addIncompatibleCopy("/second");
+
+    const auto manager = createManager({"/first", "/second"});
+
+    REQUIRE(paths(*manager) == QStringList{"/first/com.acme.a/com.acme.a"});
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::Incompatible);
+    REQUIRE_FALSE(record(*manager, "com.acme.a").reason.isEmpty());
+    REQUIRE(logger->hasInfoMentioning("/second/com.acme.a/com.acme.a"));
+}
+
+TEST_CASE_METHOD(DuplicatesFixture,
+                 "Copies of a plugin in one Install Location are both Invalid",
+                 "[Plugins]")
+{
+    addCopy("/first", "new");
+    addCopy("/first", "old");
+
+    const auto manager = createManager({"/first"});
+    static_cast<void>(manager->startPlugins());
+
+    const auto plugins = manager->plugins();
+    REQUIRE(plugins.size() == 2);
+    for (const auto& plugin : plugins) {
+        REQUIRE(plugin.state == PluginState::Invalid);
+        REQUIRE(plugin.reason == "Installed more than once: new, old");
+    }
+    REQUIRE(logger->hasErrorMentioning("/first/new, /first/old"));
+    REQUIRE(loader.events().empty());
+}
+
+TEST_CASE_METHOD(DuplicatesFixture,
+                 "A usable copy wins over two in one Install Location before "
+                 "it",
+                 "[Plugins]")
+{
+    addCopy("/first", "new");
+    addCopy("/first", "old");
+    addCopy("/second");
+
+    const auto manager = createManager({"/first", "/second"});
+    static_cast<void>(manager->startPlugins());
+
+    REQUIRE(paths(*manager) == QStringList{"/second/com.acme.a/com.acme.a"});
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
+}
+
+TEST_CASE_METHOD(DuplicatesFixture,
+                 "Plugins without a Plugin ID aren't copies of each other",
+                 "[Plugins]")
+{
+    loader.addLibrary("/first", "a.so", {});
+    loader.addLibrary("/first", "b.so", {});
+    loader.addLibrary("/second", "c.so", {});
+
+    REQUIRE(createManager({"/first", "/second"})->plugins().size() == 3);
 }
