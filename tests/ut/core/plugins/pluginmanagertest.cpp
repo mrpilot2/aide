@@ -939,3 +939,58 @@ TEST_CASE_METHOD(DuplicatesFixture,
 
     REQUIRE(createManager({"/first", "/second"})->plugins().size() == 3);
 }
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Malformed Plugin IDs from the client are ignored with a "
+                 "warning",
+                 "[Plugins]")
+{
+    rules.required          = {PluginId{"Not An ID"}};
+    rules.disabledByDefault = {PluginId{"single"}};
+
+    const auto manager = createManager();
+
+    REQUIRE(manager->startPlugins().empty());
+    REQUIRE(manager->plugins().empty());
+    REQUIRE(logger->hasWarningMentioning("Not An ID"));
+    REQUIRE(logger->hasWarningMentioning("single"));
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Starting the plugins again while they start does nothing",
+                 "[Plugins]")
+{
+    PluginManager* starting{nullptr};
+    bool requested{false};
+    aide::test::InMemoryPlugin plugin;
+    // As from a slot that runs in the event loop of a plugin's dialog.
+    plugin.onStart = [&](PluginContext&) {
+        requested = starting->wasStartRequested();
+        if (requested) { static_cast<void>(starting->startPlugins()); }
+        return PluginStartResult::success();
+    };
+    loader.addPlugin("/plugins", "com.acme.a", plugin);
+    loader.addPlugin("/plugins", "com.acme.b");
+    const auto manager = createManager();
+    starting           = manager.get();
+    REQUIRE_FALSE(manager->wasStartRequested());
+
+    REQUIRE(manager->startPlugins().empty());
+
+    REQUIRE(requested);
+    REQUIRE(loader.events() == Events{"load com.acme.a", "start com.acme.a",
+                                      "load com.acme.b", "start com.acme.b"});
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Plugins that were stopped don't start again", "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    const auto manager = createManager();
+    static_cast<void>(manager->startPlugins());
+    manager->stopPlugins();
+
+    static_cast<void>(manager->startPlugins());
+
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::NotRunning);
+}

@@ -3,6 +3,7 @@
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
 #include <aide/pluginlistinterface.hpp>
+#include <aide/pluginrecord.hpp>
 
 #include "toolwindowtestfixture.hpp"
 

@@ -4,9 +4,6 @@
 
 #include <aide/applicationconfig.hpp>
 #include <aide/logger/log_helper_macros.hpp>
-#include <string_view>
-
-#include "plugins/plugindescriptorreader.hpp"
 
 using aide::ApplicationConfig;
 using aide::PluginId;
@@ -29,15 +26,6 @@ namespace
 #else
     constexpr bool pluginsBuilt{false};
 #endif
-
-    // Logs a warning if the ID is malformed.
-    bool isUsable(const PluginId& id, std::string_view function)
-    {
-        if (aide::core::isPluginId(id.value())) { return true; }
-        AIDE_LOG_WARN("Ignoring {}(\"{}\"): not a valid Plugin ID", function,
-                      id.value().toStdString())
-        return false;
-    }
 
     bool isFeatureAvailable(ApplicationConfig::Feature feature)
     {
@@ -387,18 +375,14 @@ bool ApplicationConfig::pluginLocationsFromEnvironment() const
 
 ApplicationConfig& ApplicationConfig::requirePlugin(const PluginId& id)
 {
-    if (isUsable(id, "requirePlugin")) {
-        m_impl->pluginRules().required.insert(id);
-    }
+    m_impl->pluginRules().required.insert(id);
     return *this;
 }
 
 ApplicationConfig& ApplicationConfig::setPluginDisabledByDefault(
     const PluginId& id)
 {
-    if (isUsable(id, "setPluginDisabledByDefault")) {
-        m_impl->pluginRules().disabledByDefault.insert(id);
-    }
+    m_impl->pluginRules().disabledByDefault.insert(id);
     return *this;
 }
 

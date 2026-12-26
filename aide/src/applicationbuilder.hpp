@@ -153,7 +153,6 @@ namespace aide
         // Last, so that plugins still running when the application is
         // destroyed stop while everything else exists. The notifier and the
         // manager only with Feature::Plugins on.
-        bool m_startPluginsCalled{false};
         aide::core::NoPlugins m_noPlugins;
         aide::core::QtPluginLoader m_pluginLoader;
         std::unique_ptr<aide::core::PluginProblemsNotifier>
