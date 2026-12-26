@@ -62,9 +62,13 @@ namespace aide::core
         PluginManager& operator=(PluginManager&&)      = delete;
 
         /// Loads and starts every Plugin that is NotRunning and enabled or
-        /// required, in the order of their Plugin IDs.
+        /// required, in the order of their Plugin IDs. Only the first call
+        /// does.
         /// @return the Required Plugins that aren't running now.
         [[nodiscard]] std::vector<PluginRecord> startPlugins();
+
+        /// Whether startPlugins() has been called, also while it runs.
+        [[nodiscard]] bool wasStartRequested() const;
 
         /// Stops the running Plugins in the reverse order.
         void stopPlugins();
@@ -86,7 +90,9 @@ namespace aide::core
         /// Whether the client declared what Plugins must be built for.
         [[nodiscard]] bool hasPluginSdk() const;
 
-        void warnAboutContradictingRules() const;
+        /// Drops malformed Plugin IDs from the client's rules and logs what is
+        /// wrong with the rules.
+        void checkRules();
 
         void findPlugins(const QString& installLocation);
 
@@ -103,8 +109,9 @@ namespace aide::core
             const PluginLibrary& library, const PluginDescriptorResult& read,
             std::vector<InvalidReason> invalidReasons) const;
 
-        /// Adds the Plugins of one Install Location. Of copies in several
-        /// locations only the first usable one is kept, or else the first.
+        /// Adds the Plugins of one Install Location, none of which may have a
+        /// usable copy in an earlier one. A usable Plugin replaces its earlier
+        /// copies; one that isn't is dropped if there is an earlier copy.
         void addPlugins(std::vector<PluginRecord> found);
 
         void logUnusedCopy(const PluginId& id, const QString& path,
@@ -138,6 +145,7 @@ namespace aide::core
         EnabledChoices m_choices;
         LoggerPtr m_logger;
         std::vector<Entry> m_entries;
+        bool m_startRequested{false};
     };
 } // namespace aide::core
 

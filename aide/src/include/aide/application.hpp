@@ -11,7 +11,6 @@
 #include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/loggerinterface.hpp>
-#include <aide/pluginrecord.hpp>
 
 namespace aide
 {
@@ -24,6 +23,7 @@ namespace aide
     class NotificationManagerInterface;
     class PluginListInterface;
     class ToolWindowManagerInterface;
+    struct PluginRecord;
 
     namespace gui
     {
@@ -155,7 +155,8 @@ namespace aide
          * @return the Required Plugins (ApplicationConfig::requirePlugin())
          *         that aren't running, each with the reason; the client
          *         decides whether it can go on without them. Empty with
-         *         Feature::Plugins off, also if it isn't available.
+         *         Feature::Plugins off, also if it isn't available. Include
+         *         aide/pluginrecord.hpp to use it.
          */
         [[nodiscard]] std::vector<PluginRecord> startPlugins();
 

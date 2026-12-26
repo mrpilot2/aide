@@ -304,20 +304,6 @@ TEST_CASE(
             QString{"No"});
 }
 
-TEST_CASE("An application config ignores malformed Plugin IDs with a warning")
-{
-    const aide::test::CapturedMacroLog log;
-    ApplicationConfig config;
-
-    config.requirePlugin(aide::PluginId{"Not An ID"})
-        .setPluginDisabledByDefault(aide::PluginId{"single"});
-
-    REQUIRE(config.pluginRules().required.empty());
-    REQUIRE(config.pluginRules().disabledByDefault.empty());
-    REQUIRE(log.text().find("Not An ID") != std::string::npos);
-    REQUIRE(log.text().find("single") != std::string::npos);
-}
-
 TEST_CASE("An application config's Plugin Group names")
 {
     ApplicationConfig config;

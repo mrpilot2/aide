@@ -6,6 +6,7 @@
 #include <iterator>
 #include <map>
 #include <ranges>
+#include <set>
 #include <string>
 #include <utility>
 
@@ -82,17 +83,37 @@ namespace
         return QFileInfo{library.path}.path();
     }
 
-    // Why each of several plugin libraries in one folder is Invalid.
-    InvalidReason severalPluginsReason(const QStringList& paths)
+    // The last parts of the paths, for the user.
+    QString namesOf(const QStringList& paths)
     {
         QStringList names;
         for (const auto& path : paths) {
             names.append(QFileInfo{path}.fileName());
         }
+        return names.join(QStringLiteral(", "));
+    }
+
+    // Removes the malformed IDs and logs a warning about each one.
+    void removeMalformed(std::set<PluginId>& ids, const char* function,
+                         const aide::LoggerInterface& logger)
+    {
+        std::erase_if(ids, [&](const PluginId& id) {
+            if (aide::core::isPluginId(id.value())) { return false; }
+            logger.warn(
+                "Ignoring \"{}\", passed to ApplicationConfig::{}(): not a "
+                "valid Plugin ID",
+                id.value().toStdString(), function);
+            return true;
+        });
+    }
+
+    // Why each of several plugin libraries in one folder is Invalid.
+    InvalidReason severalPluginsReason(const QStringList& paths)
+    {
         return {.reason = QCoreApplication::translate(
                               "aide::core::PluginManager",
                               "Its folder holds more than one plugin: %1")
-                              .arg(names.join(QStringLiteral(", "))),
+                              .arg(namesOf(paths)),
                 .logText = QStringLiteral("its folder holds more than one "
                                           "plugin: %1")
                                .arg(paths.join(QStringLiteral(", ")))};
@@ -102,14 +123,10 @@ namespace
     // Invalid.
     InvalidReason severalCopiesReason(const QStringList& folders)
     {
-        QStringList names;
-        for (const auto& folder : folders) {
-            names.append(QFileInfo{folder}.fileName());
-        }
         return {.reason =
                     QCoreApplication::translate("aide::core::PluginManager",
                                                 "Installed more than once: %1")
-                        .arg(names.join(QStringLiteral(", "))),
+                        .arg(namesOf(folders)),
                 .logText = QStringLiteral("its Plugin ID is used more than "
                                           "once in one Install Location: %1")
                                .arg(folders.join(QStringLiteral(", ")))};
@@ -141,7 +158,7 @@ PluginManager::PluginManager(PluginLoader& loader,
             "No plugin can run: the application has no Plugin SDK info "
             "(ApplicationConfig::setPluginSdk())");
     }
-    warnAboutContradictingRules();
+    checkRules();
     for (const auto& location : installLocations) {
         findPlugins(location);
     }
@@ -164,8 +181,11 @@ bool PluginManager::hasPluginSdk() const
     return !m_application.sdk.applicationId.isEmpty();
 }
 
-void PluginManager::warnAboutContradictingRules() const
+void PluginManager::checkRules()
 {
+    removeMalformed(m_rules.required, "requirePlugin", *m_logger);
+    removeMalformed(m_rules.disabledByDefault, "setPluginDisabledByDefault",
+                    *m_logger);
     for (const auto& id : m_rules.disabledByDefault) {
         if (isRequired(id)) {
             m_logger->warn(
@@ -415,10 +435,14 @@ void PluginManager::applyFilter(PluginRecord& record) const
 
 std::vector<PluginRecord> PluginManager::startPlugins()
 {
-    for (auto& entry : m_entries) {
-        const auto& record = entry.record;
-        if (isUsable(record) && (record.enabled || record.required)) {
-            start(entry);
+    // Before starting: a plugin's start() may run an event loop, from which the
+    // client could call this again.
+    if (!std::exchange(m_startRequested, true)) {
+        for (auto& entry : m_entries) {
+            const auto& record = entry.record;
+            if (isUsable(record) && (record.enabled || record.required)) {
+                start(entry);
+            }
         }
     }
 
@@ -427,6 +451,11 @@ std::vector<PluginRecord> PluginManager::startPlugins()
         return !record.required || record.state == PluginState::Running;
     });
     return result;
+}
+
+bool PluginManager::wasStartRequested() const
+{
+    return m_startRequested;
 }
 
 void PluginManager::stopPlugins()

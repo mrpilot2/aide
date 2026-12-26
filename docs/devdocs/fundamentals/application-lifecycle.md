@@ -128,7 +128,7 @@ QObject::connect(&app.plugins(), &aide::PluginListInterface::pluginStateChanged,
                  });
 ```
 
-Each `aide::PluginRecord` has the descriptor, the Plugin State, the user's Enabled Choice (`enabled`), the reason why the Plugin doesn't run, and whether it is required or needs a restart. The Plugin State is one of:
+Each `aide::PluginRecord` has the descriptor, the Plugin State, whether the Plugin is enabled (the user's Enabled Choice, or your default if they made none), the reason why the Plugin doesn't run, and whether it is required or needs a restart. The Plugin State is one of:
 
 | `PluginState` | Meaning |
 |---------------|---------|

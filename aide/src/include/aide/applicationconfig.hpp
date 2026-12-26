@@ -278,7 +278,7 @@ namespace aide
          *
          * Wins over setPluginDisabledByDefault(). Application::startPlugins()
          * returns the Required Plugins that aren't running. A malformed ID is
-         * ignored with a logged warning.
+         * ignored; the Application logs a warning.
          * @return *this, so calls can be chained fluently.
          */
         ApplicationConfig& requirePlugin(const PluginId& id);
@@ -287,7 +287,7 @@ namespace aide
          * @brief Makes the Plugin @p id run only once the user has enabled
          * it. Other Plugins run until the user disables them.
          *
-         * A malformed ID is ignored with a logged warning.
+         * A malformed ID is ignored; the Application logs a warning.
          * @return *this, so calls can be chained fluently.
          */
         ApplicationConfig& setPluginDisabledByDefault(const PluginId& id);
