@@ -21,6 +21,11 @@ bool RecordingLogger::hasDebugMentioning(std::string_view text) const
     return hasLineMentioning(LogLevel::Debug, text);
 }
 
+bool RecordingLogger::hasInfoMentioning(std::string_view text) const
+{
+    return hasLineMentioning(LogLevel::Info, text);
+}
+
 bool RecordingLogger::hasWarningMentioning(std::string_view text) const
 {
     return hasLineMentioning(LogLevel::Warn, text);

@@ -63,6 +63,7 @@ auto& notifManager  = app.notificationManager();  // NotificationManagerInterfac
 auto& appearance    = app.appearanceManager();    // AppearanceManager&
 auto& toolWindows   = app.toolWindowManager();    // ToolWindowManagerInterface&
 auto& closeChecks   = app.closeCheckRegistry();   // CloseCheckRegistryInterface&
+const auto& plugins = app.plugins();              // const PluginListInterface&
 const auto& config  = app.config();               // const ApplicationConfig&
 ```
 
@@ -106,9 +107,36 @@ This is the standard `QApplication::exec()` — it blocks until the application 
 With [`Feature::Plugins`](application-config.md#plugins) on, constructing `Application` finds the Plugins and reads their descriptors without running any of their code. Call `app.startPlugins()` before `exec()` to load and start them, in the order of their Plugin IDs.
 
 - A Plugin that was built for another application, Plugin API Version, aIDE or Qt is never loaded; the user gets a notification (see [Compatibility](application-config.md#compatibility)).
-- A Plugin that can't be loaded, returns a failure from `start()` or throws is logged as an error with the reason. The other Plugins and the application carry on.
+- A Plugin that can't be loaded, returns a failure from `start()` or throws is logged as an error with the reason, and one notification lists all of them. The other Plugins and the application carry on.
+- Plugins that are [disabled](application-config.md#which-plugins-run) don't start.
+- `startPlugins()` returns the Required Plugins that aren't running. Decide there whether your application can go on without them.
+- If the event loop runs and you haven't called `startPlugins()`, a warning is logged. This includes the event loop of a dialog you show before it.
 - Plugins stop in the reverse order when the application quits (`QCoreApplication::aboutToQuit`), or when `Application` is destroyed if the event loop never ran.
 - aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.
+
+`app.plugins()` is a read-only list of every Plugin found, and of the Required Plugins that are missing:
+
+```cpp
+#include <aide/pluginlistinterface.hpp>
+
+QObject::connect(&app.plugins(), &aide::PluginListInterface::pluginStateChanged,
+                 &app, [&app](const aide::PluginId& id) {
+                     const auto plugin = app.plugins().plugin(id);
+                     if (plugin && plugin->state == aide::PluginState::Failed) {
+                         showProblem(plugin->displayName(), plugin->reason);
+                     }
+                 });
+```
+
+Each `aide::PluginRecord` has the descriptor, the Plugin State, the user's Enabled Choice (`enabled`), the reason why the Plugin doesn't run, and whether it is required or needs a restart. The Plugin State is one of:
+
+| `PluginState` | Meaning |
+|---------------|---------|
+| `Invalid` | Its descriptor is unusable, or it shares its folder or its Plugin ID with another Plugin in the same Install Location |
+| `Incompatible` | Built for something else than this application, or refused by your filter |
+| `NotRunning` | Not started yet, stopped, disabled, or a missing Required Plugin |
+| `Running` | Started |
+| `Failed` | Couldn't be loaded, started or stopped |
 
 ---
 

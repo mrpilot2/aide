@@ -162,7 +162,9 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/platform/desktopentrynameresolvertest.cpp
       core/platform/urllauncherresolvertest.cpp
       core/plugins/buildvaluestest.cpp
-      core/plugins/incompatiblepluginsnotifiertest.cpp
+      core/plugins/enabledchoicestest.cpp
+      core/plugins/pluginproblemsnotifiertest.cpp
+      core/plugins/installlocationstest.cpp
       core/plugins/plugindescriptorreadertest.cpp
       core/plugins/pluginmanagertest.cpp
       core/settings/aidesettingsprovidertest.cpp

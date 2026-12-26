@@ -1,4 +1,6 @@
 #include <memory>
+#include <optional>
+#include <set>
 #include <string>
 
 #include <catch2/catch_test_macros.hpp>
@@ -272,6 +274,67 @@ TEST_CASE("An application config's Plugin SDK info")
         REQUIRE(copy.pluginSdk().applicationId == "com.example.myapplication");
         REQUIRE(copy.pluginSdk().pluginApiVersion == "4");
     }
+}
+
+TEST_CASE("An application config's plugin rules are empty by default")
+{
+    const ApplicationConfig config;
+
+    REQUIRE(config.pluginRules().required.empty());
+    REQUIRE(config.pluginRules().disabledByDefault.empty());
+    REQUIRE_FALSE(config.pluginRules().filter);
+}
+
+TEST_CASE(
+    "An application config's plugin rules hold what was set, also in a copy")
+{
+    const aide::PluginId id{"com.acme.a"};
+    const aide::PluginId other{"com.acme.b"};
+    ApplicationConfig config;
+    config.requirePlugin(id).setPluginDisabledByDefault(other).setPluginFilter(
+        [](const aide::PluginDescriptor&) {
+            return std::optional<QString>{"No"};
+        });
+
+    const ApplicationConfig copy{config};
+
+    REQUIRE(copy.pluginRules().required == std::set{id});
+    REQUIRE(copy.pluginRules().disabledByDefault == std::set{other});
+    REQUIRE(copy.pluginRules().filter({id, "A", {1, 0, 0}, "Acme"}) ==
+            QString{"No"});
+}
+
+TEST_CASE("An application config ignores malformed Plugin IDs with a warning")
+{
+    const aide::test::CapturedMacroLog log;
+    ApplicationConfig config;
+
+    config.requirePlugin(aide::PluginId{"Not An ID"})
+        .setPluginDisabledByDefault(aide::PluginId{"single"});
+
+    REQUIRE(config.pluginRules().required.empty());
+    REQUIRE(config.pluginRules().disabledByDefault.empty());
+    REQUIRE(log.text().find("Not An ID") != std::string::npos);
+    REQUIRE(log.text().find("single") != std::string::npos);
+}
+
+TEST_CASE("An application config's Plugin Group names")
+{
+    ApplicationConfig config;
+    config.setPluginGroupDisplayName("Build Tools", "Bauwerkzeuge");
+
+    REQUIRE(config.pluginGroupDisplayName("Build Tools") == "Bauwerkzeuge");
+    REQUIRE(config.pluginGroupDisplayName("Importers") == "Importers");
+}
+
+TEST_CASE("An application config's Install Locations from the environment")
+{
+    ApplicationConfig config;
+    REQUIRE(config.pluginLocationsFromEnvironment());
+
+    config.setPluginLocationsFromEnvironment(false);
+
+    REQUIRE_FALSE(config.pluginLocationsFromEnvironment());
 }
 
 TEST_CASE("An application config's features are always available")

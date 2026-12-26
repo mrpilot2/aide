@@ -217,17 +217,6 @@
     </message>
 </context>
 <context>
-    <name>aide::core::IncompatiblePluginsNotifier</name>
-    <message>
-        <source>Plugins</source>
-        <translation>Plugins</translation>
-    </message>
-    <message>
-        <source>Incompatible plugins</source>
-        <translation>Plugins incompatibles</translation>
-    </message>
-</context>
-<context>
     <name>aide::core::KeyMapTreeModel</name>
     <message>
         <source>Action</source>
@@ -306,6 +295,14 @@
         <translation>Son dossier contient plusieurs plugins : %1</translation>
     </message>
     <message>
+        <source>Installed more than once: %1</source>
+        <translation>Installé plusieurs fois : %1</translation>
+    </message>
+    <message>
+        <source>Not installed</source>
+        <translation>Non installé</translation>
+    </message>
+    <message>
         <source>Needs a newer version of aIDE</source>
         <translation>Nécessite une version plus récente d’aIDE</translation>
     </message>
@@ -316,6 +313,21 @@
     <message>
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>N’indique pas pour quelles versions d’aIDE et de Qt il a été compilé</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::PluginProblemsNotifier</name>
+    <message>
+        <source>Plugins</source>
+        <translation>Plugins</translation>
+    </message>
+    <message>
+        <source>Incompatible plugins</source>
+        <translation>Plugins incompatibles</translation>
+    </message>
+    <message>
+        <source>Plugins that failed to start</source>
+        <translation>Plugins n’ayant pas pu démarrer</translation>
     </message>
 </context>
 <context>
