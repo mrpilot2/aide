@@ -110,6 +110,7 @@ The following options apply when consuming aIDE via `FetchContent`:
 | `AIDE_ENABLE_HARDENING` | `OFF` | Enable compiler hardening flags |
 | `AIDE_ENABLE_IPO` | `OFF` | Enable link-time optimization |
 | `AIDE_ENABLE_TOOL_WINDOWS` | `OFF` | Build the Tool Windows component (see below) |
+| `AIDE_ENABLE_CRASH_HANDLER` | `OFF` | Build the crash handler component (see below) |
 | `AIDE_ALLOW_STATIC_QT` | `OFF` | Allow a static Qt; only with a commercial Qt license or if you meet the LGPL relinking requirements |
 | `AIDE_ALLOW_STATIC_ADS` | `OFF` | Allow a static Qt-Advanced-Docking-System (see below) |
 
@@ -130,3 +131,11 @@ With the component on, aIDE looks for the CMake package `qtadvanceddocking-qt6` 
 ADS is LGPL-2.1, so aIDE links it **dynamically**, as it does Qt. Configuring against a static ADS fails unless you set `AIDE_ALLOW_STATIC_ADS=ON`, which you should do only if you meet the LGPL relinking requirements. An installed aIDE built with the component requires `qtadvanceddocking-qt6` from its package config, and sets `AIDE_ENABLE_TOOL_WINDOWS` for you.
 
 CI tests an installed aIDE with Tool Windows, consumed through `find_package()`, on Linux only (the install-and-test job).
+
+### Crash handler component
+
+The crash handler (`ApplicationConfig::Feature::CrashHandler`) is an optional build component, because it needs [Sentry's fork of Crashpad](https://github.com/getsentry/crashpad). Without `AIDE_ENABLE_CRASH_HANDLER=ON`, Crashpad is neither fetched nor linked, and enabling the feature at runtime has no effect. aIDE's presets turn the component on.
+
+aIDE's own Conan integration (`conan_provider.cmake`) exports the local recipe in `conan/recipes/sentry-crashpad` as `sentry-crashpad/0.17.8@aide/stacktrace` and sets the `crash_handler` option of `conanfile.py`. ConanCenter's package doesn't work, because it is built without stack traces. To use the recipe from your own project, copy the files named under [Tool Windows component](#tool-windows-component). Other build setups provide the CMake package `crashpad` (target `crashpad::client`) themselves, built with `CRASHPAD_ENABLE_STACKTRACE=ON`.
+
+An installed static aIDE built with the component requires `crashpad` from its package config; a shared one contains it. Either way the package config sets `AIDE_ENABLE_CRASH_HANDLER` for you.

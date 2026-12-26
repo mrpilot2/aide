@@ -38,7 +38,8 @@
 
         "AIDE_ENABLE_COVERAGE": "OFF",
 
-        "AIDE_ENABLE_TOOL_WINDOWS": "ON"
+        "AIDE_ENABLE_TOOL_WINDOWS": "ON",
+        "AIDE_ENABLE_CRASH_HANDLER": "ON"
       }
     },
 

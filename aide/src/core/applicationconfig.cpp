@@ -4,17 +4,25 @@
 
 #include <aide/applicationconfig.hpp>
 #include <aide/logger/log_helper_macros.hpp>
+#include <string_view>
 
 using aide::ApplicationConfig;
 
 namespace
 {
-    // Only Tool Windows depend on an optional build component:
-    // AIDE_ENABLE_TOOL_WINDOWS defines AIDE_HAS_TOOL_WINDOWS for AideCore.
+    // Tool Windows and the crash handler are optional build components:
+    // AIDE_ENABLE_TOOL_WINDOWS defines AIDE_HAS_TOOL_WINDOWS for AideCore, and
+    // AIDE_ENABLE_CRASH_HANDLER defines AIDE_HAS_CRASH_HANDLER.
 #ifdef AIDE_HAS_TOOL_WINDOWS
     constexpr bool toolWindowsBuilt{true};
 #else
     constexpr bool toolWindowsBuilt{false};
+#endif
+
+#ifdef AIDE_HAS_CRASH_HANDLER
+    constexpr bool crashHandlerBuilt{true};
+#else
+    constexpr bool crashHandlerBuilt{false};
 #endif
 
     // Plugins need a shared aIDE (ADR 0005): a shared AideCore is compiled with
@@ -38,33 +46,33 @@ namespace
             return toolWindowsBuilt;
         case Feature::Plugins:
             return pluginsBuilt;
+        case Feature::CrashHandler:
+            return crashHandlerBuilt;
         }
         return true;
     }
 
-    void warnUnavailable(ApplicationConfig::Feature feature)
+    /// Empty for the features that are always available.
+    std::string_view reasonUnavailable(ApplicationConfig::Feature feature)
     {
         using Feature = ApplicationConfig::Feature;
         switch (feature) {
         case Feature::ToolWindows:
-            AIDE_LOG_WARN(
-                "Ignoring request to enable the Tool Windows feature: aIDE "
-                "was built without the Tool Windows component "
-                "(AIDE_ENABLE_TOOL_WINDOWS)")
-            return;
+            return "the Tool Windows feature: aIDE was built without the Tool "
+                   "Windows component (AIDE_ENABLE_TOOL_WINDOWS)";
         case Feature::Plugins:
-            AIDE_LOG_WARN(
-                "Ignoring request to enable the Plugins feature: aIDE was "
-                "built as static libraries, and plugins need shared ones "
-                "(BUILD_SHARED_LIBS)")
-            return;
+            return "the Plugins feature: aIDE was built as static libraries, "
+                   "and plugins need shared ones (BUILD_SHARED_LIBS)";
+        case Feature::CrashHandler:
+            return "the crash handler: aIDE was built without the crash "
+                   "handler component (AIDE_ENABLE_CRASH_HANDLER)";
         case Feature::ViewFullscreenAction:
         case Feature::ShowLogInFileManagerAction:
         case Feature::ReportBugAction:
         case Feature::Help:
-            // Always available.
-            return;
+            return {};
         }
+        return {};
     }
 } // namespace
 
@@ -84,10 +92,22 @@ public:
     void setEnabled(Feature feature, bool enabled)
     {
         if (enabled && !isFeatureAvailable(feature)) {
-            warnUnavailable(feature);
+            if (LoggerMacros::getLogger(AIDE_DEFAULT_MACRO_LOGGER) == nullptr) {
+                m_unloggedRequests.insert(feature);
+            } else {
+                logIgnoredRequest(feature);
+            }
             return;
         }
+        m_unloggedRequests.erase(feature);
         m_overrides[feature] = enabled;
+    }
+
+    void logIgnoredRequests() const
+    {
+        for (const auto feature : m_unloggedRequests) {
+            logIgnoredRequest(feature);
+        }
     }
 
     void setUrlLauncher(UrlLauncherPtr launcher)
@@ -177,12 +197,18 @@ private:
         case Feature::ReportBugAction:
         case Feature::ToolWindows:
         case Feature::Plugins:
+        case Feature::CrashHandler:
             return false;
         }
         return true;
     }
 
+    static void logIgnoredRequest(Feature feature){
+        AIDE_LOG_WARN("Ignoring request to enable {}",
+                      reasonUnavailable(feature))}
+
     std::map<Feature, bool> m_overrides;
+    std::set<Feature> m_unloggedRequests;
     UrlLauncherPtr m_urlLauncher;
     QUrl m_helpBaseUrl;
     std::map<HelpTopicId, HelpTopicId> m_helpTopicRemaps;
@@ -219,6 +245,11 @@ ApplicationConfig& ApplicationConfig::setEnabled(Feature feature, bool enabled)
 {
     m_impl->setEnabled(feature, enabled);
     return *this;
+}
+
+void ApplicationConfig::logIgnoredRequests() const
+{
+    m_impl->logIgnoredRequests();
 }
 
 bool ApplicationConfig::isEnabled(Feature feature) const

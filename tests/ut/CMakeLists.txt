@@ -346,6 +346,43 @@ if(AIDE_ENABLE_TOOL_WINDOWS)
   )
 endif()
 
+if(AIDE_ENABLE_CRASH_HANDLER)
+  target_compile_definitions(ut.aide PRIVATE AIDE_TEST_CRASH_HANDLER_BUILT)
+  # The Crash Reporter isn't part of an installed aIDE.
+  if(NOT PROJECT_IS_TOP_LEVEL)
+    target_sources(ut.aide PRIVATE crashhandler/crashfiletest.cpp)
+    target_link_libraries(ut.aide PRIVATE AideCrashFile)
+    # Linux only: real Crashes on Windows and macOS are issues #355 and #356.
+    if(LINUX)
+      add_executable(crashingapplication crashhandler/crashingapplication.cpp)
+      target_link_libraries(
+        crashingapplication
+        PRIVATE
+          Aide::AideApplication
+          Aide::AideCore
+          aide_options
+          aide_warnings
+          aide_coverage
+      )
+      # What crashingapplication needs next to it at run time.
+      add_dependencies(
+        crashingapplication
+        aide_crash_reporter
+        aide_crashpad_handler
+      )
+      target_sources(ut.aide PRIVATE crashhandler/crashhandlertest.cpp)
+      target_compile_definitions(
+        ut.aide
+        PRIVATE
+          AIDE_TEST_CRASHING_APPLICATION="$<TARGET_FILE:crashingapplication>"
+          AIDE_TEST_CRASH_REPORTER="$<TARGET_FILE:aide_crash_reporter>"
+          $<$<BOOL:${AIDE_SANITIZER_BUILD}>:AIDE_TEST_SANITIZER_BUILD>
+      )
+      add_dependencies(ut.aide crashingapplication)
+    endif()
+  endif()
+endif()
+
 # Tests with real plugin libraries, which need a shared aIDE. Everything else
 # about plugins is tested in ut.aide through doubles/inmemorypluginloader.hpp.
 if(BUILD_SHARED_LIBS)

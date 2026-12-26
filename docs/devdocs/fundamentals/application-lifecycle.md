@@ -38,6 +38,7 @@ const aide::Application app(argc, argv, config);
 
 During construction, `Application` internally creates and wires:
 
+- **Crash handler** — before everything else, if it is [on](application-config.md#crash-handler)
 - **Logger** — spdlog-backed; the log file is written to the platform's cache location (see [Logging](../core/logging.md#log-file-location))
 - **Settings stores** — two `SettingsInterface` instances (versionable and unversionable) backed by `QSettings`
 - **Main window** — a `QMainWindow` with pre-built `File`, `View` and `Help` menus, and a `Window` menu with Tool Windows on
