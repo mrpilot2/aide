@@ -63,6 +63,8 @@ The active config is readable back via `app.config()`.
 A Plugin is a separately built shared library that adds to your application at run time. Plugins need aIDE built as shared libraries (`BUILD_SHARED_LIBS=ON`); with a static aIDE, enabling `Feature::Plugins` logs a warning and the application runs without Plugins.
 
 ```cpp
+#include <aide/pluginrecord.hpp>
+
 aide::ApplicationConfig config;
 config.setEnabled(aide::ApplicationConfig::Feature::Plugins, true)
       .addPluginLocation("plugins")

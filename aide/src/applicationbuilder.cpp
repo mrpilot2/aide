@@ -151,12 +151,11 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
 std::vector<aide::PluginRecord> ApplicationBuilder::startPlugins()
 {
     if (m_pluginManager == nullptr) { return {}; }
-    auto notRunning = m_pluginManager->startPlugins();
-    // Only the first call starts plugins.
-    if (!m_startPluginsCalled) {
+    const bool isFirstCall = !m_pluginManager->wasStartRequested();
+    auto notRunning        = m_pluginManager->startPlugins();
+    if (isFirstCall) {
         m_pluginProblemsNotifier->notify(m_pluginManager->plugins());
     }
-    m_startPluginsCalled = true;
     return notRunning;
 }
 
@@ -168,7 +167,9 @@ const aide::PluginListInterface& ApplicationBuilder::plugins() const
 
 void ApplicationBuilder::warnIfPluginsNotStarted() const
 {
-    if (m_pluginManager == nullptr || m_startPluginsCalled) { return; }
+    if (m_pluginManager == nullptr || m_pluginManager->wasStartRequested()) {
+        return;
+    }
     m_logger->warn(
         "The event loop runs, but no plugin does: the application hasn't "
         "called Application::startPlugins()");
