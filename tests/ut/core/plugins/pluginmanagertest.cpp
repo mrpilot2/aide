@@ -784,6 +784,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
 
     changes.clear();
     manager->stopPlugins();
+    // cppcheck-suppress knownConditionTrueFalse
     REQUIRE(changes == std::vector<std::pair<QString, PluginState>>{
                            {"com.acme.b", PluginState::NotRunning}});
 }
