@@ -83,7 +83,7 @@ namespace
 
     struct TestModule
     {
-        quint64 base;
+        quint64 base{};
         QString path;
         QByteArray buildId;
     };

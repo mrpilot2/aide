@@ -6,6 +6,8 @@ set(application AideQt${QT_VERSION_MAJOR}Application)
 target_sources(${application} PRIVATE crashhandler.cpp debugger.hpp)
 if(WIN32)
   target_sources(${application} PRIVATE debugger_win.cpp)
+  # Crashpad's headers include windows.h, whose min and max macros break them.
+  target_compile_definitions(${application} PRIVATE NOMINMAX)
 elseif(APPLE)
   target_sources(${application} PRIVATE debugger_mac.cpp)
 else()
