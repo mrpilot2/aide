@@ -243,6 +243,7 @@ function(aide_install_plugin target)
   _aide_shared_libraries("${caller}" "${arg_LIBRARIES}" libraries)
   foreach(library IN LISTS libraries)
     # Targets of this project if it builds aIDE itself, e.g. with FetchContent.
+    # applicationlibraries.cpp recognises the same ones at run time.
     if(
       library
         MATCHES
@@ -313,9 +314,9 @@ endfunction()
 #
 # Installing the project installs the CMake package <package>. Its version is
 # PROJECT_VERSION, and only that exact version is compatible. It requires
-# exactly this aIDE and provides aide_add_plugin(). It finds nothing else: if
-# LIBRARIES publicly link more than aIDE, Qt6::Core and Qt6::Widgets, plugin
-# authors must find that first.
+# exactly this aIDE and provides aide_add_plugin() and aide_install_plugin(). It
+# finds nothing else: if LIBRARIES publicly link more than aIDE, Qt6::Core and
+# Qt6::Widgets, plugin authors must find that first.
 #
 # Needs a shared aIDE, like aide_add_plugin().
 function(aide_add_plugin_sdk target)

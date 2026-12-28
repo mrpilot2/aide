@@ -35,32 +35,43 @@ namespace
 #endif
     }
 
-    // Lets the library find the libraries in its own folder. Elsewhere its run
-    // path does that, see aide_install_plugin().
-    bool loadLibrary(QPluginLoader& loader)
+    // Loads the library and lets it find the libraries in its own folder.
+    // Returns the system's text if that fails, otherwise an empty one.
+    QString loadLibrary(QPluginLoader& loader)
     {
 #ifdef Q_OS_WIN
         // Qt loads without searching that folder. Load the library first, from
         // exactly the path Qt uses: Qt then gets the module already loaded.
         // Unlike SetDllDirectory(), the flags affect only this one call.
+        // Elsewhere the run path does this, see aide_install_plugin().
         const std::wstring path =
             QDir::toNativeSeparators(loader.fileName()).toStdWString();
-        // As Qt does: no message boxes about broken libraries.
-        DWORD errorMode{};
-        SetThreadErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX,
-                           &errorMode);
-        const HMODULE handle =
-            LoadLibraryExW(path.c_str(), nullptr,
-                           LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR |
-                               LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
-        SetThreadErrorMode(errorMode, nullptr);
+        HMODULE handle{nullptr};
+        DWORD error{ERROR_SUCCESS};
+        if (!path.empty()) {
+            // As Qt does: no message boxes about broken libraries.
+            DWORD errorMode{};
+            SetThreadErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX,
+                               &errorMode);
+            handle = LoadLibraryExW(path.c_str(), nullptr,
+                                    LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR |
+                                        LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+            if (handle == nullptr) { error = GetLastError(); }
+            SetThreadErrorMode(errorMode, nullptr);
+        }
         // Qt holds the module itself once it has loaded it.
         const auto release = qScopeGuard([handle] {
             if (handle != nullptr) { FreeLibrary(handle); }
         });
 #endif
-        // Also after a failure, for the error text.
-        return loader.load();
+        if (loader.load()) { return {}; }
+#ifdef Q_OS_WIN
+        // Qt's error may only be that it didn't search the plugin's folder.
+        if (error != ERROR_SUCCESS) {
+            return qt_error_string(static_cast<int>(error));
+        }
+#endif
+        return loader.errorString();
     }
 } // namespace
 
@@ -112,10 +123,11 @@ PluginLoadResult QtPluginLoader::load(const QString& libraryPath)
     // Setting hints replaces Qt's default, so that one is named too.
     loader.setLoadHints(QLibrary::ResolveAllSymbolsHint |
                         QLibrary::PreventUnloadHint);
+    if (const auto error = loadLibrary(loader); !error.isEmpty()) {
+        return {.plugin = nullptr, .error = error};
+    }
     const auto* factory =
-        loadLibrary(loader)
-            ? qobject_cast<PluginFactoryInterface*>(loader.instance())
-            : nullptr;
+        qobject_cast<PluginFactoryInterface*>(loader.instance());
     if (factory == nullptr) {
         return {.plugin = nullptr, .error = loader.errorString()};
     }
