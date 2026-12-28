@@ -19,8 +19,10 @@ set -uo pipefail
 repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root" || exit 1
 
-tidy_preset=dev-unix-static-debug
-preset=ci-strict-unix-static-debug
+# Shared presets: only they build the plugin system and its tests
+# (ut.aide.plugins with real plugin libraries).
+tidy_preset=dev-unix-shared-debug
+preset=ci-strict-unix-shared-debug
 if [[ "${1:-}" == --full ]]; then
     preset=$tidy_preset
     shift

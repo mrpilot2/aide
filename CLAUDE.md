@@ -27,29 +27,31 @@ Preset naming: `{role}-{platform}-{linkage}-{build-type}`
 tools/verify.sh [--full] [base-ref]
 
 # The dev preset step by step:
-cmake --preset dev-unix-static-debug
-cmake --build --preset build-dev-unix-static-debug
-ctest --preset test-dev-unix-static-debug
+cmake --preset dev-unix-shared-debug
+cmake --build --preset build-dev-unix-shared-debug
+ctest --preset test-dev-unix-shared-debug
 
 # Minimal build without tooling (faster iteration):
-cmake --preset client-unix-static-debug
-cmake --build --preset build-client-unix-static-debug
-ctest --preset test-client-unix-static-debug
+cmake --preset client-unix-shared-debug
+cmake --build --preset build-client-unix-shared-debug
+ctest --preset test-client-unix-shared-debug
 ```
 
 Build output: `build/<preset-name>/`.
+
+Use the `*-shared-*` presets: the plugin system needs a shared aIDE (ADR 0005), and only they build it and its tests. `tools/verify.sh` uses `ci-strict-unix-shared-debug` (clang-tidy: `dev-unix-shared-debug`).
 
 Tool Windows build component: `AIDE_ENABLE_TOOL_WINDOWS` (default `OFF`; `ON` in every preset via the hidden `base` preset). `conan_provider.cmake` then uses an installed `qtadvanceddocking-qt6` if a probe configure finds one; otherwise it exports `conan/recipes/qt-advanced-docking-system` (ADS built against the system Qt; Linux needs Qt private GUI headers and libxcb headers) and sets the `tool_windows` option of `conanfile.py`. ADS code lives only in `aide/src/gui/toolwindows/` (ADR 0003).
 
 ### Run a single test
 
-Catch2 3.x. Tests live in `tests/ut/`, which mirrors `aide/src/` (`core/`, `gui/`, …); `[Application]` tests are in `application/`, shared doubles (`Mock*`, `Spy*`) in `doubles/`, fixtures, guards and the `main()`s in `support/`. Add new files to `tests/ut/CMakeLists.txt`. Binaries in `bin/` inside the build dir: `ut.aide` for most tests, `ut.aide.application` for `[Application]` tests (each constructs its own `aide::Application`), `ut.aide.plugins` for real plugin libraries (`*-shared-*` presets only, so `tools/verify.sh` doesn't run it):
+Catch2 3.x. Tests live in `tests/ut/`, which mirrors `aide/src/` (`core/`, `gui/`, …); `[Application]` tests are in `application/`, shared doubles (`Mock*`, `Spy*`) in `doubles/`, fixtures, guards and the `main()`s in `support/`. Add new files to `tests/ut/CMakeLists.txt`. Binaries in `bin/` inside the build dir: `ut.aide` for most tests, `ut.aide.application` for `[Application]` tests (each constructs its own `aide::Application`), `ut.aide.plugins` for real plugin libraries (`*-shared-*` presets only):
 
 ```bash
-./build/client-unix-static-debug/bin/ut.aide "test name or pattern"
-./build/client-unix-static-debug/bin/ut.aide --list-tests        # list all
-./build/client-unix-static-debug/bin/ut.aide "[tag]"             # by tag
-./build/client-unix-static-debug/bin/ut.aide.application         # [Application] tests
+./build/client-unix-shared-debug/bin/ut.aide "test name or pattern"
+./build/client-unix-shared-debug/bin/ut.aide --list-tests        # list all
+./build/client-unix-shared-debug/bin/ut.aide "[tag]"             # by tag
+./build/client-unix-shared-debug/bin/ut.aide.application         # [Application] tests
 ```
 
 ### Formatting & linting
