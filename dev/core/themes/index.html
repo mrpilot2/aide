@@ -2293,7 +2293,8 @@ your tokens and QSS, and no other Theme flashes up first:</p>
 later, for example by a plugin: <code>defineToken()</code>, <code>addStyleSheet()</code> and
 <code>registerTheme()</code>. Each re-applies the active Theme immediately and emits
 <code>appearanceChanged()</code>. A Theme registered at runtime that is the persisted
-choice is applied when it is registered.</p>
+choice is applied when it is registered. <code>registerTheme()</code> and <code>defineToken()</code>
+return <code>false</code> when the name is in use: the first registration keeps it.</p>
 <h3 id="removing-contributions">Removing contributions<a class="headerlink" href="#removing-contributions" title="Permanent link">&para;</a></h3>
 <p>Themes, Client Tokens and style sheets added at runtime can be removed again:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">();</span>
@@ -2324,8 +2325,10 @@ choice is applied when it is registered.</p>
 re-applies the active Theme if the change affects it. An <code>AppearanceBatch</code>
 (<code>aide/appearancebatch.hpp</code>) puts that off until the batch is destroyed, which
 also avoids warnings about a token that is removed before the style sheet using
-it. It works the same for adding tokens and style sheets; registering the
-user's saved Theme still applies at once.</p>
+it. It works the same for adding tokens and style sheets, and for registering
+the user's saved Theme: it becomes active at once and is applied with the rest
+at the end of the batch. aIDE applies what a plugin adds in <code>start()</code> this way,
+so a plugin's saved Theme appears without a flash of another one.</p>
 <h3 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h3>
 <p>The appearance API does not throw. A duplicate Theme name, a duplicate or
 colliding Client Token, an unknown Theme name (<code>applyAppearance()</code>,

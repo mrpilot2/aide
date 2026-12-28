@@ -1729,6 +1729,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#additional-inherited-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Additional inherited members
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-functions-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1741,76 +1752,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#function-notificationmanagerinterface" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function ~NotificationManagerInterface
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-registergroup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function registerGroup
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-removegroup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function removeGroup
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-group" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function group
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#function-groups" class="md-nav__link">
     <span class="md-ellipsis">
       
         function groups
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-post" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function post
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#function-remove" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        function remove
       
     </span>
   </a>
@@ -1962,6 +1907,7 @@
 
 <h1 id="aidenotificationmanagerinterface">aide::NotificationManagerInterface<a class="headerlink" href="#aidenotificationmanagerinterface" title="Permanent link">&para;</a></h1>
 <p><code>#include &lt;notificationmanagerinterface.hpp&gt;</code></p>
+<p>Inherits from <a href="../classaide_1_1NotificationContributionsInterface/">aide::NotificationContributionsInterface</a></p>
 <p>Inherited by <a href="../classaide_1_1NotificationManager/">aide::NotificationManager</a></p>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
@@ -1973,32 +1919,8 @@
 </thead>
 <tbody>
 <tr>
-<td>virtual</td>
-<td><strong><a href="./#function-~notificationmanagerinterface">~NotificationManagerInterface</a></strong>() =default</td>
-</tr>
-<tr>
-<td>virtual void</td>
-<td><strong><a href="./#function-registergroup">registerGroup</a></strong>(<a href="../classaide_1_1NotificationGroup/">NotificationGroup</a> group) =0</td>
-</tr>
-<tr>
-<td>virtual bool</td>
-<td><strong><a href="./#function-removegroup">removeGroup</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0</td>
-</tr>
-<tr>
-<td>virtual std::optional&lt; <a href="../classaide_1_1NotificationGroup/">NotificationGroup</a> &gt;</td>
-<td><strong><a href="./#function-group">group</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) const =0</td>
-</tr>
-<tr>
 <td>virtual std::vector&lt; <a href="../classaide_1_1NotificationGroup/">NotificationGroup</a> &gt;</td>
 <td><strong><a href="./#function-groups">groups</a></strong>() const =0</td>
-</tr>
-<tr>
-<td>virtual <a href="../structaide_1_1NotificationId/">NotificationId</a></td>
-<td><strong><a href="./#function-post">post</a></strong>(<a href="../classaide_1_1Notification/">Notification</a> notification) =0</td>
-</tr>
-<tr>
-<td>virtual void</td>
-<td><strong><a href="./#function-remove">remove</a></strong>(<a href="../structaide_1_1NotificationId/">NotificationId</a> id) =0</td>
 </tr>
 <tr>
 <td>virtual void</td>
@@ -2042,96 +1964,99 @@
 </tr>
 </tbody>
 </table>
+<h2 id="additional-inherited-members">Additional inherited members<a class="headerlink" href="#additional-inherited-members" title="Permanent link">&para;</a></h2>
+<p><strong>Public Functions inherited from <a href="../classaide_1_1NotificationContributionsInterface/">aide::NotificationContributionsInterface</a></strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>virtual</td>
+<td><strong><a href="../classaide_1_1NotificationContributionsInterface/#function-~notificationcontributionsinterface">~NotificationContributionsInterface</a></strong>() =default</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="../classaide_1_1NotificationContributionsInterface/#function-registergroup">registerGroup</a></strong>(<a href="../classaide_1_1NotificationGroup/">NotificationGroup</a> group) =0<br>Registers <code>group</code>, replacing one with the same ID.</td>
+</tr>
+<tr>
+<td>virtual bool</td>
+<td><strong><a href="../classaide_1_1NotificationContributionsInterface/#function-removegroup">removeGroup</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) =0<br>Removes the group from groups() and the settings page.</td>
+</tr>
+<tr>
+<td>virtual std::optional&lt; <a href="../classaide_1_1NotificationGroup/">NotificationGroup</a> &gt;</td>
+<td><strong><a href="../classaide_1_1NotificationContributionsInterface/#function-group">group</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) const =0</td>
+</tr>
+<tr>
+<td>virtual <a href="../structaide_1_1NotificationId/">NotificationId</a></td>
+<td><strong><a href="../classaide_1_1NotificationContributionsInterface/#function-post">post</a></strong>(<a href="../classaide_1_1Notification/">Notification</a> notification) =0<br>Adds <code>notification</code> to the log and shows it as its group says.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="../classaide_1_1NotificationContributionsInterface/#function-remove">remove</a></strong>(<a href="../structaide_1_1NotificationId/">NotificationId</a> id) =0<br>Removes the notification from the log.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-notificationmanagerinterface">function ~NotificationManagerInterface<a class="headerlink" href="#function-notificationmanagerinterface" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">NotificationManagerInterface</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="k">default</span>
-</code></pre></div>
-<h3 id="function-registergroup">function registerGroup<a class="headerlink" href="#function-registergroup" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">registerGroup</span><span class="p">(</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">NotificationGroup</span><span class="w"> </span><span class="n">group</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
-</code></pre></div>
-<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-registergroup">aide::NotificationManager::registerGroup</a></p>
-<h3 id="function-removegroup">function removeGroup<a class="headerlink" href="#function-removegroup" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">removeGroup</span><span class="p">(</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
-</code></pre></div>
-<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-removegroup">aide::NotificationManager::removeGroup</a></p>
-<h3 id="function-group">function group<a class="headerlink" href="#function-group" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotificationGroup</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">group</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
-</code></pre></div>
-<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-group">aide::NotificationManager::group</a></p>
 <h3 id="function-groups">function groups<a class="headerlink" href="#function-groups" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotificationGroup</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">groups</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">NotificationGroup</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">groups</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-groups">aide::NotificationManager::groups</a></p>
-<h3 id="function-post">function post<a class="headerlink" href="#function-post" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotificationId</span><span class="w"> </span><span class="k">post</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">Notification</span><span class="w"> </span><span class="n">notification</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
-</code></pre></div>
-<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-post">aide::NotificationManager::post</a></p>
-<h3 id="function-remove">function remove<a class="headerlink" href="#function-remove" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">remove</span><span class="p">(</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">NotificationId</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
-</code></pre></div>
-<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-remove">aide::NotificationManager::remove</a></p>
 <h3 id="function-markread">function markRead<a class="headerlink" href="#function-markread" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">markRead</span><span class="p">(</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="n">NotificationId</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">markRead</span><span class="p">(</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">NotificationId</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-markread">aide::NotificationManager::markRead</a></p>
 <h3 id="function-clearall">function clearAll<a class="headerlink" href="#function-clearall" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">clearAll</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">clearAll</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-clearall">aide::NotificationManager::clearAll</a></p>
 <h3 id="function-notifications">function notifications<a class="headerlink" href="#function-notifications" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">notifications</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">notifications</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-notifications">aide::NotificationManager::notifications</a></p>
 <h3 id="function-notification">function notification<a class="headerlink" href="#function-notification" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">notification</span><span class="p">(</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="n">NotificationId</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">Notification</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">notification</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">NotificationId</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-notification">aide::NotificationManager::notification</a></p>
 <h3 id="function-isread">function isRead<a class="headerlink" href="#function-isread" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isRead</span><span class="p">(</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">NotificationId</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isRead</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">NotificationId</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-isread">aide::NotificationManager::isRead</a></p>
 <h3 id="function-resolveddisplaytype">function resolvedDisplayType<a class="headerlink" href="#function-resolveddisplaytype" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotificationDisplayType</span><span class="w"> </span><span class="n">resolvedDisplayType</span><span class="p">(</span>
-<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">NotificationId</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotificationDisplayType</span><span class="w"> </span><span class="n">resolvedDisplayType</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">NotificationId</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-resolveddisplaytype">aide::NotificationManager::resolvedDisplayType</a></p>
 <h3 id="function-donotdisturb">function doNotDisturb<a class="headerlink" href="#function-donotdisturb" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">doNotDisturb</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">doNotDisturb</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-donotdisturb">aide::NotificationManager::doNotDisturb</a></p>
 <h3 id="function-setdonotdisturb">function setDoNotDisturb<a class="headerlink" href="#function-setdonotdisturb" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setDoNotDisturb</span><span class="p">(</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setDoNotDisturb</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-setdonotdisturb">aide::NotificationManager::setDoNotDisturb</a></p>
 <h3 id="function-hasunread">function hasUnread<a class="headerlink" href="#function-hasunread" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">hasUnread</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">hasUnread</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-hasunread">aide::NotificationManager::hasUnread</a></p>
 <h3 id="function-markread_1">function markRead<a class="headerlink" href="#function-markread_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">markRead</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">markRead</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1NotificationManager/#function-markread">aide::NotificationManager::markRead</a></p>
 <hr />
-<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
+<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
 
 
 

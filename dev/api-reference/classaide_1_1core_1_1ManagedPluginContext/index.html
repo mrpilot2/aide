@@ -1883,6 +1883,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-settingspages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function settingsPages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function notifications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-banners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function banners
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-appearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function appearance
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1976,6 +2020,22 @@
 <tr>
 <td>virtual <a href="../classaide_1_1ToolWindowContributionsInterface/">ToolWindowContributionsInterface</a> &amp;</td>
 <td><strong><a href="./#function-toolwindows">toolWindows</a></strong>() override<br>Adds Tool Windows, and shows and hides the Plugin's own ones.</td>
+</tr>
+<tr>
+<td>virtual <a href="../classaide_1_1SettingsPageContributionsInterface/">SettingsPageContributionsInterface</a> &amp;</td>
+<td><strong><a href="./#function-settingspages">settingsPages</a></strong>() override<br>Adds pages to the Settings dialog, and removes the Plugin's own ones.</td>
+</tr>
+<tr>
+<td>virtual <a href="../classaide_1_1NotificationContributionsInterface/">NotificationContributionsInterface</a> &amp;</td>
+<td><strong><a href="./#function-notifications">notifications</a></strong>() override<br>Registers <a href="../classaide_1_1Notification/">Notification</a> Groups and posts notifications to them.</td>
+</tr>
+<tr>
+<td>virtual <a href="../classaide_1_1BannerContributionsInterface/">BannerContributionsInterface</a> &amp;</td>
+<td><strong><a href="./#function-banners">banners</a></strong>() override</td>
+</tr>
+<tr>
+<td>virtual <a href="../classaide_1_1AppearanceContributionsInterface/">AppearanceContributionsInterface</a> &amp;</td>
+<td><strong><a href="./#function-appearance">appearance</a></strong>() override<br>Adds Themes, Client Tokens and style sheets, and removes the Plugin's own ones.</td>
 </tr>
 </tbody>
 </table>
@@ -2071,8 +2131,31 @@
 <p>Adds Tool Windows, and shows and hides the Plugin's own ones. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-toolwindows">aide::PluginContext::toolWindows</a></p>
 <p>Those of others can only be queried. </p>
+<h3 id="function-settingspages">function settingsPages<a class="headerlink" href="#function-settingspages" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">SettingsPageContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">settingsPages</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Adds pages to the Settings dialog, and removes the Plugin's own ones. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-settingspages">aide::PluginContext::settingsPages</a></p>
+<p>Their groups needn't start with the Plugin ID. The application's Plugins page is applied last, so a Plugin's page is saved before it disappears. </p>
+<h3 id="function-notifications">function notifications<a class="headerlink" href="#function-notifications" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotificationContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notifications</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Registers <a href="../classaide_1_1Notification/">Notification</a> Groups and posts notifications to them. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-notifications">aide::PluginContext::notifications</a></p>
+<p>The Plugin posts to and removes notifications of the groups it registered only. When the Plugin is stopped, its notifications stay in the log, without their buttons, and their balloons are closed. The user's choices for its groups stay stored. </p>
+<h3 id="function-banners">function banners<a class="headerlink" href="#function-banners" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">BannerContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">banners</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-banners">aide::PluginContext::banners</a></p>
+<p>Shows Banners above the main window's central widget, and closes the Plugin's own ones. Those still shown when the Plugin is stopped are closed. </p>
+<h3 id="function-appearance">function appearance<a class="headerlink" href="#function-appearance" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">AppearanceContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Adds Themes, Client Tokens and style sheets, and removes the Plugin's own ones. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-appearance">aide::PluginContext::appearance</a></p>
+<p>What the Plugin adds in start() is applied once, when start() returns; a <a href="../structaide_1_1Theme/">Theme</a> that is the user's saved choice becomes active then. Until then, color(), metric() and colorScheme() return the values from before start(), so a token defined in start() can't be read there yet. When the Plugin is stopped, its Themes, tokens and style sheets are removed and the appearance is applied once; if its <a href="../structaide_1_1Theme/">Theme</a> was active, the System <a href="../structaide_1_1Theme/">Theme</a> takes its place until the Plugin runs again. </p>
 <hr />
-<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
+<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
 
 
 

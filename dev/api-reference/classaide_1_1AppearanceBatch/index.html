@@ -1892,8 +1892,8 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">AppearanceBatch</span><span class="p">;</span>
 </code></pre></div>
 <p>Applies the appearance once for several changes made while the batch exists. </p>
-<p>Adding or removing a Client Token or style sheet, or removing the active <a href="../structaide_1_1Theme/">Theme</a>, re-applies the active <a href="../structaide_1_1Theme/">Theme</a>. Inside a batch that happens once, when the outermost batch is destroyed, and not at all if nothing changed. Until then color(), metric(), colorScheme() and the application style sheet keep their previous values.</p>
-<p><a href="../classaide_1_1AppearanceManager/#function-applyappearance">AppearanceManager::applyAppearance()</a> still applies at once, and so does registering the user's saved <a href="../structaide_1_1Theme/">Theme</a>. The manager must outlive the batch. </p>
+<p>Adding or removing a Client Token or style sheet, removing the active <a href="../structaide_1_1Theme/">Theme</a>, or registering the user's saved <a href="../structaide_1_1Theme/">Theme</a>, which makes it active, re-applies the active <a href="../structaide_1_1Theme/">Theme</a>. Inside a batch that happens once, when the outermost batch is destroyed, and not at all if nothing changed. Until then color(), metric(), colorScheme() and the application style sheet keep their previous values.</p>
+<p><a href="../classaide_1_1AppearanceManager/#function-applyappearance">AppearanceManager::applyAppearance()</a> still applies at once. The manager must outlive the batch. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-appearancebatch">function AppearanceBatch<a class="headerlink" href="#function-appearancebatch" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">explicit</span><span class="w"> </span><span class="n">AppearanceBatch</span><span class="p">(</span>
@@ -1924,7 +1924,7 @@
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
+<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
 
 
 

@@ -1811,6 +1811,7 @@
 <li><strong>class <a href="../classaide_1_1ActionRegistryInterface/">ActionRegistryInterface</a></strong> <br>All actions and menus of the application. The functions Plugins may use too are in the base classes. </li>
 <li><strong>class <a href="../classaide_1_1AideSettingsProvider/">AideSettingsProvider</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1AppearanceBatch/">AppearanceBatch</a></strong> <br>Applies the appearance once for several changes made while the batch exists. </li>
+<li><strong>class <a href="../classaide_1_1AppearanceContributionsInterface/">AppearanceContributionsInterface</a></strong> <br>Adds Themes, Client Tokens and style sheets, and reads the active appearance: the part of the <a href="">AppearanceManager</a> that is open to Plugins too. </li>
 <li><strong>class <a href="../classaide_1_1AppearanceManager/">AppearanceManager</a></strong> <ul>
 <li><strong>struct <a href="../structaide_1_1AppearanceManager_1_1ClientStyleSheet/">ClientStyleSheet</a></strong> </li>
 </ul>
@@ -1818,6 +1819,7 @@
 <li><strong>struct <a href="../structaide_1_1AppearanceRegistrations/">AppearanceRegistrations</a></strong> <br>Client Tokens, client QSS and Themes a client registers before the <a href="../classaide_1_1AppearanceManager/">AppearanceManager</a> first applies a <a href="">Theme</a>. </li>
 <li><strong>class <a href="../classaide_1_1Application/">Application</a></strong> <br>The <a href="">aide::Application</a> class manages the GUI application. </li>
 <li><strong>class <a href="../classaide_1_1ApplicationConfig/">ApplicationConfig</a></strong> <br>Consumer-facing set of built-in feature toggles for aIDE. </li>
+<li><strong>class <a href="../classaide_1_1BannerContributionsInterface/">BannerContributionsInterface</a></strong> <br>Shows Banners above the main window's central widget: the part of the <a href="">core::MainWindowInterface</a> that is open to Plugins too. </li>
 <li><strong>class <a href="../classaide_1_1BuiltInToolWindowOptions/">BuiltInToolWindowOptions</a></strong> <br>How the client places one of aIDE's built-in Tool Windows, passed to its enable call on <a href="../classaide_1_1Application/">Application</a> (for example <a href="../classaide_1_1Application/#function-enablenotificationstoolwindow">Application::enableNotificationsToolWindow()</a>). </li>
 <li><strong>struct <a href="../structaide_1_1ClientTokenDefinition/">ClientTokenDefinition</a></strong> <br>A Client Token: a client colour with one value per Color Scheme. </li>
 <li><strong>struct <a href="../structaide_1_1CloseCheckHandle/">CloseCheckHandle</a></strong> <br>Identifies one Close Check registered with <a href="">CloseCheckRegistryInterface::registerCloseCheck()</a>, to unregister it again with <a href="">CloseCheckRegistryInterface::unregisterCloseCheck()</a>. </li>
@@ -1837,6 +1839,7 @@
 <li><strong>struct <a href="../structaide_1_1MetricTokenSet/">MetricTokenSet</a></strong> <br>aIDE's metric Design Tokens (pixels), one field per token. </li>
 <li><strong>class <a href="../classaide_1_1Notification/">Notification</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1NotificationAction/">NotificationAction</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1NotificationContributionsInterface/">NotificationContributionsInterface</a></strong> <br>Registers <a href="../classaide_1_1Notification/">Notification</a> Groups and posts notifications: the part of the <a href="">NotificationManagerInterface</a> that is open to Plugins too. </li>
 <li><strong>class <a href="../classaide_1_1NotificationGroup/">NotificationGroup</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1NotificationId/">NotificationId</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1NotificationManager/">NotificationManager</a></strong> <ul>
@@ -1861,6 +1864,7 @@
 <li><strong>class <a href="../classaide_1_1QtLogSink/">QtLogSink</a></strong> <br>A thread-safe spdlog sink that makes log records available to Qt code. </li>
 <li><strong>class <a href="../classaide_1_1QtSettings/">QtSettings</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1SettingsInterface/">SettingsInterface</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1SettingsPageContributionsInterface/">SettingsPageContributionsInterface</a></strong> <br>Adds pages to the Settings dialog and removes them: what a Plugin can do with the <a href="">core::SettingsPageRegistry</a>. </li>
 <li><strong>struct <a href="../structaide_1_1StyleSheetHandle/">StyleSheetHandle</a></strong> <br>Identifies one style sheet added with <a href="../classaide_1_1AppearanceManager/#function-addstylesheet">AppearanceManager::addStyleSheet()</a>, to remove it again with <a href="../classaide_1_1AppearanceManager/#function-removestylesheet">AppearanceManager::removeStyleSheet()</a>. </li>
 <li><strong>struct <a href="../structaide_1_1Theme/">Theme</a></strong> <br>A named look: a declared Color Scheme, the colour Design Tokens that differ from that scheme's built-in set, and an icon theme. </li>
 <li><strong>class <a href="../classaide_1_1ToolWindowContributionsInterface/">ToolWindowContributionsInterface</a></strong> <br>Adds Tool Windows and shows and hides them: the part of the <a href="">ToolWindowManagerInterface</a> that is open to Plugins too. </li>
@@ -1886,6 +1890,7 @@
 </ul>
 </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1ContextMenuEntry/">ContextMenuEntry</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1core_1_1ContributionGate/">ContributionGate</a></strong> <br>Decides whether a Plugin may add or remove something through its Plugin Context now, and logs an error naming the Plugin if not. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1DeferredSave/">DeferredSave</a></strong> <br>Runs a save a short while after the last request, so a burst of changes (a drag, a window resize) is written once and a crash loses at most that short while. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1DesktopEntryNameResolver/">DesktopEntryNameResolver</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1DiagnosticTextBuilder/">DiagnosticTextBuilder</a></strong> </li>
@@ -1913,6 +1918,8 @@
 <li><strong>class <a href="../classaide_1_1core_1_1OsFileManagerLauncher/">OsFileManagerLauncher</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1OsUrlLauncher/">OsUrlLauncher</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PendingKeymapState/">PendingKeymapState</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginAppearance/">PluginAppearance</a></strong> <br>Passes a Plugin's Themes, Client Tokens and style sheets on to the <a href="../classaide_1_1AppearanceManager/">AppearanceManager</a>, and remembers them to remove them again. </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginBanners/">PluginBanners</a></strong> <br>Passes a Plugin's Banners on, and removes them again. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginContextResources/">PluginContextResources</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginContributions/">PluginContributions</a></strong> <br>Passes what a Plugin adds on to the application's registries, and remembers it to remove it again. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginDescriptorResult/">PluginDescriptorResult</a></strong> </li>
@@ -1923,9 +1930,12 @@
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginManager_1_1Entry/">Entry</a></strong> </li>
 </ul>
 </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginNotifications/">PluginNotifications</a></strong> <br>Passes a Plugin's <a href="../classaide_1_1Notification/">Notification</a> Groups and notifications on to the <a href="../classaide_1_1Notification/">Notification</a> Manager, and remembers the groups to remove them again. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginProblemsNotifier/">PluginProblemsNotifier</a></strong> <br>Tells the user which Plugins can't run: about Incompatible ones once, and again only when other Plugins are; about Failed ones at each start. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginSettings/">PluginSettings</a></strong> <br>The part <code>Plugins/&lt;Plugin ID&gt;</code> of a settings store. </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginSettingsPages/">PluginSettingsPages</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1QtPluginLoader/">QtPluginLoader</a></strong> <br>The <a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> for real libraries, built with aide_add_plugin(). </li>
+<li><strong>class <a href="../classaide_1_1core_1_1RemovableBanners/">RemovableBanners</a></strong> <br>Banners shown through it, which it can remove all at once. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ReportBugUseCase/">ReportBugUseCase</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1RunningApplication/">RunningApplication</a></strong> <br>What a Plugin must fit to run. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1SearchHistory/">SearchHistory</a></strong> <br>Persisted list of the most recent settings-dialog searches. </li>
@@ -2042,6 +2052,7 @@
 <li><strong>struct <a href="../structaide_1_1gui_1_1ToolWindowSizing_1_1Maximized/">Maximized</a></strong> </li>
 </ul>
 </li>
+<li><strong>class <a href="../classaide_1_1gui_1_1TrackedBanners/">TrackedBanners</a></strong> <br>Shows Banners through another <a href="../classaide_1_1BannerContributionsInterface/">BannerContributionsInterface</a>, and remembers them to remove them all at once. </li>
 <li><strong>class <a href="../classaide_1_1gui_1_1TranslatorInterface/">TranslatorInterface</a></strong> </li>
 </ul>
 </li>
@@ -2074,7 +2085,7 @@
 </li>
 </ul>
 <hr />
-<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
+<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
 
 
 

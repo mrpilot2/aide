@@ -2084,7 +2084,7 @@
 
 <h1 id="aideguimainwindow">aide::gui::MainWindow<a class="headerlink" href="#aideguimainwindow" title="Permanent link">&para;</a></h1>
 <p><code>#include &lt;mainwindow.hpp&gt;</code></p>
-<p>Inherits from <a href="../classaide_1_1core_1_1MainWindowInterface/">aide::core::MainWindowInterface</a>, <a href="../classaide_1_1core_1_1ApplicationCloseView/">aide::core::ApplicationCloseView</a>, QMainWindow</p>
+<p>Inherits from <a href="../classaide_1_1core_1_1MainWindowInterface/">aide::core::MainWindowInterface</a>, <a href="../classaide_1_1core_1_1ApplicationCloseView/">aide::core::ApplicationCloseView</a>, QMainWindow, <a href="../classaide_1_1BannerContributionsInterface/">aide::BannerContributionsInterface</a></p>
 <h2 id="public-slots">Public Slots<a class="headerlink" href="#public-slots" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2261,6 +2261,21 @@
 </tr>
 </tbody>
 </table>
+<p><strong>Public Functions inherited from <a href="../classaide_1_1BannerContributionsInterface/">aide::BannerContributionsInterface</a></strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>virtual</td>
+<td><strong><a href="../classaide_1_1BannerContributionsInterface/#function-~bannercontributionsinterface">~BannerContributionsInterface</a></strong>() =default</td>
+</tr>
+</tbody>
+</table>
 <h2 id="public-slots-documentation">Public Slots Documentation<a class="headerlink" href="#public-slots-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="slot-refreshicons">slot refreshIcons<a class="headerlink" href="#slot-refreshicons" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">refreshIcons</span><span class="p">()</span>
@@ -2323,14 +2338,14 @@
 <a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Push an editor-mount banner above the central widget and return it. Wraps whatever is currently the central widget on the first call; several active banners stack vertically, newest at the bottom, with a hairline divider between them. Caller-driven: never goes through <a href="../classaide_1_1NotificationManager/#function-post">NotificationManager::post()</a> (see #145). </p>
-<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-addbanner">aide::core::MainWindowInterface::addBanner</a></p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1BannerContributionsInterface/#function-addbanner">aide::BannerContributionsInterface::addBanner</a></p>
 <h3 id="function-removebanner">function removeBanner<a class="headerlink" href="#function-removebanner" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">removeBanner</span><span class="p">(</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">widgets</span><span class="o">::</span><span class="n">Banner</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">banner</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Remove and delete a banner previously returned by <a href="./#function-addbanner">addBanner()</a>. No-op if <code>banner</code> is not currently mounted. </p>
-<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-removebanner">aide::core::MainWindowInterface::removeBanner</a></p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1BannerContributionsInterface/#function-removebanner">aide::BannerContributionsInterface::removeBanner</a></p>
 <h3 id="function-createnotificationlogview">function createNotificationLogView<a class="headerlink" href="#function-createnotificationlogview" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">createNotificationLogView</span><span class="p">(</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">NotificationManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">manager</span><span class="p">,</span>
@@ -2381,7 +2396,7 @@
 <p>Implements <a href="">takeCentralWidget()</a>; defaults to QMainWindow's. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1MainWindowInterface/#function-takecentralcontent">aide::core::MainWindowInterface::takeCentralContent</a></p>
 <hr />
-<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
+<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
 
 
 

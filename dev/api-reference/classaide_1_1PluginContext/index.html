@@ -1872,6 +1872,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-settingspages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function settingsPages
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function notifications
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-banners" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function banners
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-appearance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function appearance
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1966,6 +2010,22 @@ summary: What a Plugin is given when it starts: everything it may use and add to
 <td>virtual <a href="../classaide_1_1ToolWindowContributionsInterface/">ToolWindowContributionsInterface</a> &amp;</td>
 <td><strong><a href="./#function-toolwindows">toolWindows</a></strong>() =0<br>Adds Tool Windows, and shows and hides the Plugin's own ones.</td>
 </tr>
+<tr>
+<td>virtual <a href="../classaide_1_1SettingsPageContributionsInterface/">SettingsPageContributionsInterface</a> &amp;</td>
+<td><strong><a href="./#function-settingspages">settingsPages</a></strong>() =0<br>Adds pages to the Settings dialog, and removes the Plugin's own ones.</td>
+</tr>
+<tr>
+<td>virtual <a href="../classaide_1_1NotificationContributionsInterface/">NotificationContributionsInterface</a> &amp;</td>
+<td><strong><a href="./#function-notifications">notifications</a></strong>() =0<br>Registers <a href="../classaide_1_1Notification/">Notification</a> Groups and posts notifications to them.</td>
+</tr>
+<tr>
+<td>virtual <a href="../classaide_1_1BannerContributionsInterface/">BannerContributionsInterface</a> &amp;</td>
+<td><strong><a href="./#function-banners">banners</a></strong>() =0</td>
+</tr>
+<tr>
+<td>virtual <a href="../classaide_1_1AppearanceContributionsInterface/">AppearanceContributionsInterface</a> &amp;</td>
+<td><strong><a href="./#function-appearance">appearance</a></strong>() =0<br>Adds Themes, Client Tokens and style sheets, and removes the Plugin's own ones.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
@@ -1973,8 +2033,9 @@ summary: What a Plugin is given when it starts: everything it may use and add to
 </code></pre></div>
 <p>What a Plugin is given when it starts: everything it may use and add to. </p>
 <p>Valid from the call of <a href="../classaide_1_1PluginInterface/#function-start">PluginInterface::start()</a> until <a href="../classaide_1_1PluginInterface/#function-stop">PluginInterface::stop()</a> returns, and usable on the GUI thread only; just the loggers work on every thread.</p>
-<p>After stop() or a failed start(), and before it destroys the Plugin object, aIDE removes what the Plugin added through <a href="./#function-actions">actions()</a>, <a href="./#function-menus">menus()</a> and <a href="./#function-toolwindows">toolWindows()</a>. Shortcuts the user changed and the place of Tool Windows stay stored, for the next time the Plugin runs. Additions at any other time or on another thread are refused and logged as errors; the settings don't check that.</p>
-<p>The IDs of a Plugin's actions, submenus and Tool Windows must have its Plugin ID as their first level, see <a href="./#function-makeid">makeId()</a>. Others are refused and logged as errors. </p>
+<p>After stop() or a failed start(), and before it destroys the Plugin object, aIDE removes what the Plugin added through the interfaces below. The user's choices, such as changed shortcuts, the place of Tool Windows, the settings of <a href="../classaide_1_1Notification/">Notification</a> Groups and the saved <a href="../structaide_1_1Theme/">Theme</a>, stay stored, for the next time the Plugin runs. Additions at any other time or on another thread are refused and logged as errors; the settings don't check that.</p>
+<p>The IDs of a Plugin's actions, submenus, Tool Windows and <a href="../classaide_1_1Notification/">Notification</a> Groups must have its Plugin ID as their first level, see <a href="./#function-makeid">makeId()</a>. Others are refused and logged as errors, like changes to what others added. A settings page group, <a href="../structaide_1_1Theme/">Theme</a> name or token name in use stays with its first registration: the Plugin's call returns false and logs an error.</p>
+<p>Replacing the central widget, switching the active <a href="../structaide_1_1Theme/">Theme</a> or font, changing shortcuts of existing actions, Do Not Disturb, clearing the notification log and Tool Window Layouts are left to the client and the user. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-plugincontext">function ~PluginContext<a class="headerlink" href="#function-plugincontext" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">PluginContext</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="k">default</span>
@@ -2039,8 +2100,31 @@ summary: What a Plugin is given when it starts: everything it may use and add to
 <p>Adds Tool Windows, and shows and hides the Plugin's own ones. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ManagedPluginContext/#function-toolwindows">aide::core::ManagedPluginContext::toolWindows</a></p>
 <p>Those of others can only be queried. </p>
+<h3 id="function-settingspages">function settingsPages<a class="headerlink" href="#function-settingspages" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">SettingsPageContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">settingsPages</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Adds pages to the Settings dialog, and removes the Plugin's own ones. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ManagedPluginContext/#function-settingspages">aide::core::ManagedPluginContext::settingsPages</a></p>
+<p>Their groups needn't start with the Plugin ID. The application's Plugins page is applied last, so a Plugin's page is saved before it disappears. </p>
+<h3 id="function-notifications">function notifications<a class="headerlink" href="#function-notifications" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotificationContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notifications</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Registers <a href="../classaide_1_1Notification/">Notification</a> Groups and posts notifications to them. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ManagedPluginContext/#function-notifications">aide::core::ManagedPluginContext::notifications</a></p>
+<p>The Plugin posts to and removes notifications of the groups it registered only. When the Plugin is stopped, its notifications stay in the log, without their buttons, and their balloons are closed. The user's choices for its groups stay stored. </p>
+<h3 id="function-banners">function banners<a class="headerlink" href="#function-banners" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">BannerContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">banners</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ManagedPluginContext/#function-banners">aide::core::ManagedPluginContext::banners</a></p>
+<p>Shows Banners above the main window's central widget, and closes the Plugin's own ones. Those still shown when the Plugin is stopped are closed. </p>
+<h3 id="function-appearance">function appearance<a class="headerlink" href="#function-appearance" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">AppearanceContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Adds Themes, Client Tokens and style sheets, and removes the Plugin's own ones. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ManagedPluginContext/#function-appearance">aide::core::ManagedPluginContext::appearance</a></p>
+<p>What the Plugin adds in start() is applied once, when start() returns; a <a href="../structaide_1_1Theme/">Theme</a> that is the user's saved choice becomes active then. Until then, color(), metric() and colorScheme() return the values from before start(), so a token defined in start() can't be read there yet. When the Plugin is stopped, its Themes, tokens and style sheets are removed and the appearance is applied once; if its <a href="../structaide_1_1Theme/">Theme</a> was active, the System <a href="../structaide_1_1Theme/">Theme</a> takes its place until the Plugin runs again. </p>
 <hr />
-<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
+<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
 
 
 

@@ -1751,6 +1751,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#additional-inherited-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Additional inherited members
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-signals-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2073,7 +2084,7 @@
 
 <h1 id="aideappearancemanager">aide::AppearanceManager<a class="headerlink" href="#aideappearancemanager" title="Permanent link">&para;</a></h1>
 <p><code>#include &lt;appearancemanager.hpp&gt;</code></p>
-<p>Inherits from QObject</p>
+<p>Inherits from QObject, <a href="../classaide_1_1AppearanceContributionsInterface/">aide::AppearanceContributionsInterface</a></p>
 <h2 id="public-signals">Public Signals<a class="headerlink" href="#public-signals" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2115,44 +2126,44 @@
 <td><strong><a href="./#function-appearancemanager">AppearanceManager</a></strong>(std::shared_ptr&lt; <a href="../classaide_1_1SettingsInterface/">SettingsInterface</a> &gt; settings, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger, const <a href="../structaide_1_1AppearanceRegistrations/">AppearanceRegistrations</a> &amp; startup, QObject * parent =nullptr)<br>Registers <code>startup</code> (Client Tokens, client QSS, Themes) before applying anything, then applies the persisted <a href="">Theme</a> once, so a persisted client <a href="">Theme</a> is active without first applying a fallback <a href="">Theme</a>.</td>
 </tr>
 <tr>
-<td>void</td>
-<td><strong><a href="./#function-registertheme">registerTheme</a></strong>(<a href="../structaide_1_1Theme/">Theme</a> theme)<br>Registers <code>theme</code> and applies it if it is the user's saved choice.</td>
+<td>virtual bool</td>
+<td><strong><a href="./#function-registertheme">registerTheme</a></strong>(<a href="../structaide_1_1Theme/">Theme</a> theme) override<br>Registers <code>theme</code> and applies it if it is the user's saved choice.</td>
 </tr>
 <tr>
-<td>bool</td>
-<td><strong><a href="./#function-removetheme">removeTheme</a></strong>(const QString &amp; name)<br>Removes the client <a href="">Theme</a><code>name</code>.</td>
+<td>virtual bool</td>
+<td><strong><a href="./#function-removetheme">removeTheme</a></strong>(const QString &amp; name) override<br>Removes the client <a href="">Theme</a><code>name</code>.</td>
 </tr>
 <tr>
 <td>void</td>
 <td><strong><a href="./#function-addiconsearchpath">addIconSearchPath</a></strong>(const QString &amp; themeName, const QString &amp; searchPath)</td>
 </tr>
 <tr>
-<td>QStringList</td>
-<td><strong><a href="./#function-themenames">themeNames</a></strong>() const</td>
+<td>virtual QStringList</td>
+<td><strong><a href="./#function-themenames">themeNames</a></strong>() const override</td>
 </tr>
 <tr>
-<td>QString</td>
-<td><strong><a href="./#function-activethemename">activeThemeName</a></strong>() const</td>
+<td>virtual QString</td>
+<td><strong><a href="./#function-activethemename">activeThemeName</a></strong>() const override</td>
 </tr>
 <tr>
 <td>QFont</td>
 <td><strong><a href="./#function-activefont">activeFont</a></strong>() const</td>
 </tr>
 <tr>
-<td><a href="../namespaceaide/#enum-colorscheme">ColorScheme</a></td>
-<td><strong><a href="./#function-colorscheme">colorScheme</a></strong>() const</td>
+<td>virtual <a href="../namespaceaide/#enum-colorscheme">ColorScheme</a></td>
+<td><strong><a href="./#function-colorscheme">colorScheme</a></strong>() const override</td>
 </tr>
 <tr>
 <td>QColor</td>
 <td><strong><a href="./#function-severitycolor">severityColor</a></strong>(<a href="../namespaceaide/#enum-notificationtype">NotificationType</a> type) const</td>
 </tr>
 <tr>
-<td>QColor</td>
-<td><strong><a href="./#function-color">color</a></strong>(const QString &amp; tokenName) const<br>The active <a href="">Theme</a>'s value of the colour Design Token <code>tokenName</code> (kebab-case, e.g. <code>"accent"</code>, <code>"severity-error"</code>).</td>
+<td>virtual QColor</td>
+<td><strong><a href="./#function-color">color</a></strong>(const QString &amp; tokenName) const override<br>The active <a href="">Theme</a>'s value of the colour Design Token <code>tokenName</code> (kebab-case, e.g. <code>"accent"</code>, <code>"severity-error"</code>).</td>
 </tr>
 <tr>
-<td>int</td>
-<td><strong><a href="./#function-metric">metric</a></strong>(const QString &amp; tokenName) const<br>The active <a href="">Theme</a>'s value, in pixels, of the metric Design Token <code>tokenName</code> (e.g. <code>"radius-control"</code>, <code>"space-md"</code>).</td>
+<td>virtual int</td>
+<td><strong><a href="./#function-metric">metric</a></strong>(const QString &amp; tokenName) const override<br>The active <a href="">Theme</a>'s value, in pixels, of the metric Design Token <code>tokenName</code> (e.g. <code>"radius-control"</code>, <code>"space-md"</code>).</td>
 </tr>
 <tr>
 <td>void</td>
@@ -2163,20 +2174,20 @@
 <td><strong><a href="./#function-applyfont">applyFont</a></strong>(const QString &amp; fontFamily, int fontSizePoints)<br>Applies and saves the font only.</td>
 </tr>
 <tr>
-<td>void</td>
-<td><strong><a href="./#function-definetoken">defineToken</a></strong>(const QString &amp; name, const QColor &amp; lightValue, const QColor &amp; darkValue)<br>Defines the Client Token <code>name</code> with one value per Color Scheme.</td>
+<td>virtual bool</td>
+<td><strong><a href="./#function-definetoken">defineToken</a></strong>(const QString &amp; name, const QColor &amp; lightValue, const QColor &amp; darkValue) override<br>Defines the Client Token <code>name</code> with one value per Color Scheme.</td>
 </tr>
 <tr>
-<td>bool</td>
-<td><strong><a href="./#function-removetoken">removeToken</a></strong>(const QString &amp; name)<br>Removes the Client Token <code>name</code>, re-applies the active <a href="">Theme</a> and emits <a href="">appearanceChanged()</a>.</td>
+<td>virtual bool</td>
+<td><strong><a href="./#function-removetoken">removeToken</a></strong>(const QString &amp; name) override<br>Removes the Client Token <code>name</code>, re-applies the active <a href="">Theme</a> and emits <a href="">appearanceChanged()</a>.</td>
 </tr>
 <tr>
-<td><a href="../structaide_1_1StyleSheetHandle/">StyleSheetHandle</a></td>
-<td><strong><a href="./#function-addstylesheet">addStyleSheet</a></strong>(const QString &amp; qss)<br>Appends the client QSS <code>qss</code> after aIDE's style sheet, for every <a href="">Theme</a>, so client rules win at equal specificity.</td>
+<td>virtual <a href="../structaide_1_1StyleSheetHandle/">StyleSheetHandle</a></td>
+<td><strong><a href="./#function-addstylesheet">addStyleSheet</a></strong>(const QString &amp; qss) override<br>Appends the client QSS <code>qss</code> after aIDE's style sheet, for every <a href="">Theme</a>, so client rules win at equal specificity.</td>
 </tr>
 <tr>
-<td>bool</td>
-<td><strong><a href="./#function-removestylesheet">removeStyleSheet</a></strong>(<a href="../structaide_1_1StyleSheetHandle/">StyleSheetHandle</a> handle)<br>Removes the style sheet that <a href="./#function-addstylesheet">addStyleSheet()</a> returned <code>handle</code> for, re-applies the active <a href="">Theme</a> and emits <a href="">appearanceChanged()</a>.</td>
+<td>virtual bool</td>
+<td><strong><a href="./#function-removestylesheet">removeStyleSheet</a></strong>(<a href="../structaide_1_1StyleSheetHandle/">StyleSheetHandle</a> handle) override<br>Removes the style sheet that <a href="./#function-addstylesheet">addStyleSheet()</a> returned <code>handle</code> for, re-applies the active <a href="">Theme</a> and emits <a href="">appearanceChanged()</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -2192,6 +2203,22 @@
 <tr>
 <td>class</td>
 <td><strong><a href="./#friend-appearancebatch">AppearanceBatch</a></strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="additional-inherited-members">Additional inherited members<a class="headerlink" href="#additional-inherited-members" title="Permanent link">&para;</a></h2>
+<p><strong>Public Functions inherited from <a href="../classaide_1_1AppearanceContributionsInterface/">aide::AppearanceContributionsInterface</a></strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>virtual</td>
+<td><strong><a href="../classaide_1_1AppearanceContributionsInterface/#function-~appearancecontributionsinterface">~AppearanceContributionsInterface</a></strong>() =default</td>
 </tr>
 </tbody>
 </table>
@@ -2228,18 +2255,21 @@
 <p>Registers <code>startup</code> (Client Tokens, client QSS, Themes) before applying anything, then applies the persisted <a href="">Theme</a> once, so a persisted client <a href="">Theme</a> is active without first applying a fallback <a href="">Theme</a>. </p>
 <p>Invalid registrations log warnings as the corresponding runtime calls do. </p>
 <h3 id="function-registertheme">function registerTheme<a class="headerlink" href="#function-registertheme" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">registerTheme</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">registerTheme</span><span class="p">(</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">Theme</span><span class="w"> </span><span class="n">theme</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Registers <code>theme</code> and applies it if it is the user's saved choice. </p>
-<p>A name that is already registered logs a warning and is ignored. </p>
+<p><strong>Return</strong>: whether the <a href="../structaide_1_1Theme/">Theme</a> was registered. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-registertheme">aide::AppearanceContributionsInterface::registerTheme</a></p>
+<p>A name that is already registered logs a warning and is ignored. Inside an <a href="../classaide_1_1AppearanceBatch/">AppearanceBatch</a> the saved <a href="../structaide_1_1Theme/">Theme</a> becomes active at once and is applied at the end of the batch.</p>
 <h3 id="function-removetheme">function removeTheme<a class="headerlink" href="#function-removetheme" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">removeTheme</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">removeTheme</span><span class="p">(</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Removes the client <a href="">Theme</a><code>name</code>. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-removetheme">aide::AppearanceContributionsInterface::removeTheme</a></p>
 <p>If it is active, the System <a href="../structaide_1_1Theme/">Theme</a> is applied instead. The user's saved choice is kept, so the <a href="../structaide_1_1Theme/">Theme</a> is applied again when it is registered again, unless the user picked another one meanwhile.</p>
 <p>Logs a warning and returns false for a built-in or unknown <a href="../structaide_1_1Theme/">Theme</a>. </p>
 <h3 id="function-addiconsearchpath">function addIconSearchPath<a class="headerlink" href="#function-addiconsearchpath" title="Permanent link">&para;</a></h3>
@@ -2249,35 +2279,40 @@
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-themenames">function themeNames<a class="headerlink" href="#function-themenames" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">themeNames</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="n">themeNames</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-themenames">aide::AppearanceContributionsInterface::themeNames</a></p>
 <h3 id="function-activethemename">function activeThemeName<a class="headerlink" href="#function-activethemename" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">activeThemeName</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="n">activeThemeName</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-activethemename">aide::AppearanceContributionsInterface::activeThemeName</a></p>
 <h3 id="function-activefont">function activeFont<a class="headerlink" href="#function-activefont" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">QFont</span><span class="w"> </span><span class="n">activeFont</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <h3 id="function-colorscheme">function colorScheme<a class="headerlink" href="#function-colorscheme" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">ColorScheme</span><span class="w"> </span><span class="n">colorScheme</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">ColorScheme</span><span class="w"> </span><span class="n">colorScheme</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-colorscheme">aide::AppearanceContributionsInterface::colorScheme</a></p>
 <h3 id="function-severitycolor">function severityColor<a class="headerlink" href="#function-severitycolor" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">severityColor</span><span class="p">(</span>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">NotificationType</span><span class="w"> </span><span class="n">type</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <h3 id="function-color">function color<a class="headerlink" href="#function-color" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QColor</span><span class="w"> </span><span class="n">color</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="n">color</span><span class="p">(</span>
 <a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tokenName</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The active <a href="">Theme</a>'s value of the colour Design Token <code>tokenName</code> (kebab-case, e.g. <code>"accent"</code>, <code>"severity-error"</code>). </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-color">aide::AppearanceContributionsInterface::color</a></p>
 <p>Logs a warning and returns an invalid QColor for an unknown token name. </p>
 <h3 id="function-metric">function metric<a class="headerlink" href="#function-metric" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">metric</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">metric</span><span class="p">(</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">tokenName</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The active <a href="">Theme</a>'s value, in pixels, of the metric Design Token <code>tokenName</code> (e.g. <code>"radius-control"</code>, <code>"space-md"</code>). </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-metric">aide::AppearanceContributionsInterface::metric</a></p>
 <p>Logs a warning and returns 0 for an unknown token name. </p>
 <h3 id="function-applyappearance">function applyAppearance<a class="headerlink" href="#function-applyappearance" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">applyAppearance</span><span class="p">(</span>
@@ -2296,35 +2331,40 @@
 <p>Applies and saves the font only. </p>
 <p>Unlike <a href="./#function-applyappearance">applyAppearance()</a>, this doesn't pick a <a href="../structaide_1_1Theme/">Theme</a>: a saved <a href="../structaide_1_1Theme/">Theme</a> that is not registered at the moment stays the user's choice. </p>
 <h3 id="function-definetoken">function defineToken<a class="headerlink" href="#function-definetoken" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">defineToken</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">defineToken</span><span class="p">(</span>
 <a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
 <a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">lightValue</span><span class="p">,</span>
 <a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QColor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">darkValue</span>
-<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="p">)</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Defines the Client Token <code>name</code> with one value per Color Scheme. </p>
-<p>Every <a href="../structaide_1_1Theme/">Theme</a> resolves the token by its Color Scheme (the System <a href="../structaide_1_1Theme/">Theme</a> by the OS preference) unless it overrides it in <a href="../structaide_1_1Theme/#variable-clientcolors">Theme::clientColors</a>; <a href="./#function-color">color()</a> returns the active value. Re-applies the active <a href="../structaide_1_1Theme/">Theme</a> and emits <a href="./#signal-appearancechanged">appearanceChanged()</a>. A name that is already an aIDE Design Token or a defined Client Token logs a warning and is ignored. </p>
+<p><strong>Return</strong>: whether the token was defined. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-definetoken">aide::AppearanceContributionsInterface::defineToken</a></p>
+<p>Every <a href="../structaide_1_1Theme/">Theme</a> resolves the token by its Color Scheme (the System <a href="../structaide_1_1Theme/">Theme</a> by the OS preference) unless it overrides it in <a href="../structaide_1_1Theme/#variable-clientcolors">Theme::clientColors</a>; <a href="./#function-color">color()</a> returns the active value. Re-applies the active <a href="../structaide_1_1Theme/">Theme</a> and emits <a href="./#signal-appearancechanged">appearanceChanged()</a>. A name that is already an aIDE Design Token or a defined Client Token logs a warning and is ignored.</p>
 <h3 id="function-removetoken">function removeToken<a class="headerlink" href="#function-removetoken" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">removeToken</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">removeToken</span><span class="p">(</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span>
-<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Removes the Client Token <code>name</code>, re-applies the active <a href="">Theme</a> and emits <a href="">appearanceChanged()</a>. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-removetoken">aide::AppearanceContributionsInterface::removeToken</a></p>
 <p>Remove style sheets that use the token too, within one <a href="../classaide_1_1AppearanceBatch/">AppearanceBatch</a>; otherwise their placeholders become unknown. Logs a warning and returns false for an aIDE Design Token or an unknown name. </p>
 <h3 id="function-addstylesheet">function addStyleSheet<a class="headerlink" href="#function-addstylesheet" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">StyleSheetHandle</span><span class="w"> </span><span class="n">addStyleSheet</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">StyleSheetHandle</span><span class="w"> </span><span class="n">addStyleSheet</span><span class="p">(</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">qss</span>
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Appends the client QSS <code>qss</code> after aIDE's style sheet, for every <a href="">Theme</a>, so client rules win at equal specificity. </p>
 <p><strong>Return</strong>: a handle for <a href="./#function-removestylesheet">removeStyleSheet()</a>; ignore it for a style sheet that stays. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-addstylesheet">aide::AppearanceContributionsInterface::addStyleSheet</a></p>
 <p><code>${token-name}</code> placeholders resolve against the active <a href="../structaide_1_1Theme/">Theme</a>'s aIDE Design Tokens and Client Tokens and re-resolve on every <a href="../structaide_1_1Theme/">Theme</a> switch. An unknown placeholder logs a warning and is left as it is. Style sheets apply in registration order. Re-applies the active <a href="../structaide_1_1Theme/">Theme</a> and emits <a href="./#signal-appearancechanged">appearanceChanged()</a>.</p>
 <h3 id="function-removestylesheet">function removeStyleSheet<a class="headerlink" href="#function-removestylesheet" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">removeStyleSheet</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">removeStyleSheet</span><span class="p">(</span>
 <a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="n">StyleSheetHandle</span><span class="w"> </span><span class="n">handle</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Removes the style sheet that <a href="./#function-addstylesheet">addStyleSheet()</a> returned <code>handle</code> for, re-applies the active <a href="">Theme</a> and emits <a href="">appearanceChanged()</a>. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1AppearanceContributionsInterface/#function-removestylesheet">aide::AppearanceContributionsInterface::removeStyleSheet</a></p>
 <p>Logs a warning and returns false if there is no such style sheet. </p>
 <h2 id="friends_1">Friends<a class="headerlink" href="#friends_1" title="Permanent link">&para;</a></h2>
 <h3 id="friend-appearancebatch">friend AppearanceBatch<a class="headerlink" href="#friend-appearancebatch" title="Permanent link">&para;</a></h3>
@@ -2333,7 +2373,7 @@
 <a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">);</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
+<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
 
 
 

@@ -2446,6 +2446,22 @@
 <td>Registering, showing and hiding its <a href="../../ui/tool-windows/">Tool Windows</a></td>
 </tr>
 <tr>
+<td><code>settingsPages()</code></td>
+<td>Adding <a href="../../core/settings/adding-settings-pages/">settings pages</a> and removing its own</td>
+</tr>
+<tr>
+<td><code>notifications()</code></td>
+<td>Registering its <a href="../../core/notifications/">Notification Groups</a> and posting to them</td>
+</tr>
+<tr>
+<td><code>banners()</code></td>
+<td>Showing Banners above the central widget</td>
+</tr>
+<tr>
+<td><code>appearance()</code></td>
+<td>Adding <a href="../../core/themes/">Themes, Client Tokens and style sheets</a>, and reading the active appearance</td>
+</tr>
+<tr>
 <td><code>logger()</code>, <code>logger(name)</code></td>
 <td>The logger <code>&lt;Plugin ID&gt;</code>, and loggers <code>&lt;Plugin ID&gt;.&lt;name&gt;</code> for its parts</td>
 </tr>
@@ -2460,12 +2476,70 @@
 </tbody>
 </table>
 <ul>
-<li>After <code>stop()</code> or a failed <code>start()</code>, and before it destroys the Plugin object, aIDE removes the Plugin's actions (from the registry, menus and toolbars), menu entries and Tool Windows, whose content, title actions and options menu entries are destroyed. The Plugin still owns its <code>QAction</code>s. Shortcuts the user changed, the places of the Tool Windows and the Plugin's settings are kept.</li>
-<li>The Plugin cleans up what aIDE can't see: its threads, timers, connections and own windows.</li>
-<li>The first level of the IDs of actions, submenus and Tool Windows must be the Plugin ID. Others are refused and logged as errors. So is changing the actions and Tool Windows of others.</li>
-<li>The Plugin can add and remove things from <code>start()</code> until <code>stop()</code> returns, on the GUI thread only. Loggers work on every thread, also after <code>stop()</code>.</li>
-<li><code>actions()</code>, <code>menus()</code> and <code>toolWindows()</code> return the interfaces <code>ActionContributionsInterface</code>, <code>MenuContributionsInterface</code> and <code>ToolWindowContributionsInterface</code>. <code>ActionRegistryInterface</code> and <code>ToolWindowManagerInterface</code> extend them, so a helper function that takes one of them works for your application and for Plugins.</li>
+<li>After <code>stop()</code> or a failed <code>start()</code>, and before it destroys the Plugin object, aIDE removes what the Plugin added. The Plugin still owns its <code>QAction</code>s. The user's choices are kept.</li>
 </ul>
+<table>
+<thead>
+<tr>
+<th>Contribution</th>
+<th>On removal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Actions</td>
+<td>Removed from the registry, menus and toolbars; shortcuts the user changed are kept</td>
+</tr>
+<tr>
+<td>Menu entries</td>
+<td>Removed</td>
+</tr>
+<tr>
+<td>Tool Windows</td>
+<td>Closed, content, title actions and options menu entries destroyed; place kept</td>
+</tr>
+<tr>
+<td>Settings pages</td>
+<td>Removed, also from an open Settings dialog</td>
+</tr>
+<tr>
+<td>Notification Groups</td>
+<td>Removed from the Notifications page; the user's choices are kept. Their notifications stay in the log without their buttons; their balloons are closed</td>
+</tr>
+<tr>
+<td>Banners</td>
+<td>Closed</td>
+</tr>
+<tr>
+<td>Themes, Client Tokens, style sheets</td>
+<td>Removed, and the appearance applied once. An active Theme of the Plugin falls back to System; the user's saved choice applies again when the Plugin runs again</td>
+</tr>
+<tr>
+<td>- The Plugin cleans up what aIDE can't see: its threads, timers, connections and own windows.</td>
+<td></td>
+</tr>
+<tr>
+<td>- The first level of the IDs of actions, submenus, Tool Windows and Notification Groups must be the Plugin ID. Others are refused and logged as errors. So is changing or removing what others added. Settings page groups and Theme names are free, but the first registration keeps a settings page group, a Theme name or a token name: the Plugin's call then returns <code>false</code> and logs an error naming the Plugin, which keeps running. A Plugin posts only to the Notification Groups it registered.</td>
+<td></td>
+</tr>
+<tr>
+<td>- What a Plugin adds to the appearance in <code>start()</code> is applied once, when <code>start()</code> returns; a Theme of the Plugin that is the user's saved choice becomes active then.</td>
+<td></td>
+</tr>
+<tr>
+<td>- The Plugin Context leaves out what only your application and the user decide: replacing the central widget, switching the active Theme or font, changing shortcuts of existing actions, Do Not Disturb, clearing the notification log, and applying or editing Tool Window Layouts.</td>
+<td></td>
+</tr>
+<tr>
+<td>- The Plugin can add and remove things from <code>start()</code> until <code>stop()</code> returns, on the GUI thread only. Loggers work on every thread, also after <code>stop()</code>.</td>
+<td></td>
+</tr>
+<tr>
+<td>- <code>actions()</code>, <code>menus()</code>, <code>toolWindows()</code>, <code>notifications()</code>, <code>banners()</code> and <code>appearance()</code> return the interfaces <code>ActionContributionsInterface</code>, <code>MenuContributionsInterface</code>, <code>ToolWindowContributionsInterface</code>, <code>NotificationContributionsInterface</code>, <code>BannerContributionsInterface</code> and <code>AppearanceContributionsInterface</code>. <code>ActionRegistryInterface</code>, <code>ToolWindowManagerInterface</code>, <code>NotificationManagerInterface</code>, <code>MainWindowInterface</code> and <code>AppearanceManager</code> extend them, so a helper function that takes one of them works for your application and for Plugins. <code>settingsPages()</code> returns a <code>SettingsPageContributionsInterface</code>, whose <code>addPage()</code> returns <code>false</code> where <code>SettingsPageRegistry::addPage()</code> throws.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h3 id="installing-a-plugin">Installing a Plugin<a class="headerlink" href="#installing-a-plugin" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">aide_install_plugin</span><span class="p">(</span>
 <a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="s">myplugin</span>
