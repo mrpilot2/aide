@@ -26,10 +26,8 @@ Banner* PluginBanners::addBanner(NotificationType type, const QString& message)
 
 void PluginBanners::removeBanner(Banner* banner)
 {
-    if (m_banners == nullptr || !m_gate.canRemove()) { return; }
-    if (!m_banners->shows(banner)) {
-        m_gate.refuse("it can remove only its own Banners");
-        return;
+    // Ignores Banners of others, like those the user closed.
+    if (m_banners != nullptr && m_gate.canRemove()) {
+        m_banners->removeBanner(banner);
     }
-    m_banners->removeBanner(banner);
 }

@@ -21,7 +21,8 @@ namespace aide
          *
          * @return false, adding nothing and logging an error, when a page
          *         with the same group is already registered: the first
-         *         registration keeps it.
+         *         registration keeps it. The same for the group of aIDE's
+         *         Plugins page, constants::Constants::SETTINGS_PLUGINS.
          */
         virtual bool addPage(core::SettingsPagePtr page) = 0;
 

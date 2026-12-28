@@ -1,4 +1,5 @@
 #include <utility>
+#include <vector>
 
 #include <aide/notificationmanager.hpp>
 #include <aide/settingsinterface.hpp>
@@ -31,12 +32,16 @@ bool NotificationManager::removeGroup(const HierarchicalId& id)
 
     // Their handlers may belong to whoever goes with the group, such as a
     // stopped plugin.
+    std::vector<NotificationId> updated;
     for (auto& [notificationId, entry] : m_log) {
-        if (entry.notification.groupId != id ||
-            entry.notification.actions.empty()) {
-            continue;
+        if (entry.notification.groupId == id &&
+            !entry.notification.actions.empty()) {
+            entry.notification.actions.clear();
+            updated.push_back(notificationId);
         }
-        entry.notification.actions.clear();
+    }
+    // After the loop: a slot may change the log.
+    for (const auto notificationId : updated) {
         emit notificationUpdated(notificationId);
     }
 

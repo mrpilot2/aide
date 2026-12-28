@@ -47,11 +47,6 @@ namespace aide::core
         /// Logs an error about the refused call of the plugin.
         void refuse(const std::string& why) const;
 
-        [[nodiscard]] const char* pluginId() const;
-
-        /// For what aIDE has to say about the plugin.
-        [[nodiscard]] const LoggerPtr& logger() const;
-
     private:
         const char* m_pluginId;
         LoggerPtr m_logger;

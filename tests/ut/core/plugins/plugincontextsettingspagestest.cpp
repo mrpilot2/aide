@@ -92,6 +92,20 @@ TEST_CASE_METHOD(SettingsPagesFixture,
 }
 
 TEST_CASE_METHOD(SettingsPagesFixture,
+                 "A plugin can't take the group of the Plugins page",
+                 "[Plugins][PluginContext]")
+{
+    run();
+
+    REQUIRE_FALSE(context->settingsPages().addPage(
+        std::make_shared<MockSettingsPage>(HierarchicalId("Plugins"))));
+    REQUIRE(context->settingsPages().addPage(std::make_shared<MockSettingsPage>(
+        HierarchicalId("Plugins")("Models"))));
+
+    REQUIRE(logger->hasErrorMentioning("Plugins"));
+}
+
+TEST_CASE_METHOD(SettingsPagesFixture,
                  "A plugin can't remove the client's settings pages",
                  "[Plugins][PluginContext]")
 {

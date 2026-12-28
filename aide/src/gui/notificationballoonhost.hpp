@@ -1,6 +1,7 @@
 #ifndef AIDE_NOTIFICATION_BALLOON_HOST_HPP
 #define AIDE_NOTIFICATION_BALLOON_HOST_HPP
 
+#include <map>
 #include <vector>
 
 #include <QObject>
@@ -75,8 +76,9 @@ namespace aide::gui
         QWidget* m_anchorWidget;
 
         std::vector<aide::widgets::NotificationBalloon*> m_balloons;
-        // The group of each balloon in m_balloons.
-        std::vector<aide::HierarchicalId> m_balloonGroups;
+        // The group of the notification each balloon shows.
+        std::map<aide::widgets::NotificationBalloon*, aide::HierarchicalId>
+            m_balloonGroups;
     };
 } // namespace aide::gui
 

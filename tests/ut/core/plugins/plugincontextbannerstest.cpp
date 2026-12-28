@@ -67,5 +67,19 @@ TEST_CASE_METHOD(PluginContextFixture,
     context->banners().removeBanner(clientBanner);
 
     REQUIRE(bannerHost.banners() == std::vector<Banner*>{clientBanner});
-    REQUIRE(logger->hasErrorMentioning("com.acme.a"));
+}
+
+TEST_CASE_METHOD(PluginContextFixture,
+                 "A plugin may remove its banner after the user closed it",
+                 "[Plugins][PluginContext]")
+{
+    run();
+    auto* banner =
+        context->banners().addBanner(NotificationType::Warning, "Licence");
+    emit banner->closed();
+
+    context->banners().removeBanner(banner);
+
+    REQUIRE(bannerHost.banners().empty());
+    REQUIRE_FALSE(logger->hasErrorMentioning("com.acme.a"));
 }

@@ -16,7 +16,8 @@ namespace aide::gui
      * @brief Shows Banners through another BannerContributionsInterface, and
      * remembers them to remove them all at once.
      *
-     * removeBanner() removes only Banners shown through this object.
+     * removeBanner() removes only Banners shown through this object that are
+     * still shown, and ignores others.
      */
     class TrackedBanners : public core::RemovableBanners
     {
@@ -30,8 +31,6 @@ namespace aide::gui
                                    const QString& message) override;
 
         void removeBanner(widgets::Banner* banner) override;
-
-        [[nodiscard]] bool shows(const widgets::Banner* banner) const override;
 
     private:
         BannerContributionsInterface& m_host;

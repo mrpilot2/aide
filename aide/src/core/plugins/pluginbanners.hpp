@@ -17,10 +17,6 @@ namespace aide::core
         /// Removes the Banners shown through this object that are still
         /// shown.
         virtual void removeAll() = 0;
-
-        /// Whether @p banner was shown through this object and still is.
-        [[nodiscard]] virtual bool shows(
-            const widgets::Banner* banner) const = 0;
     };
 
     using RemovableBannersFactory =

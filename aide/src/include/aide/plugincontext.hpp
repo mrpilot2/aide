@@ -140,10 +140,12 @@ namespace aide
          *
          * What the Plugin adds in start() is applied once, when start()
          * returns; a Theme that is the user's saved choice becomes active
-         * then. When the Plugin is stopped, its Themes, tokens and style
-         * sheets are removed and the appearance is applied once; if its Theme
-         * was active, the System Theme takes its place until the Plugin runs
-         * again.
+         * then. Until then, color(), metric() and colorScheme() return the
+         * values from before start(), so a token defined in start() can't be
+         * read there yet. When the Plugin is stopped, its Themes, tokens and
+         * style sheets are removed and the appearance is applied once; if its
+         * Theme was active, the System Theme takes its place until the Plugin
+         * runs again.
          */
         [[nodiscard]] virtual AppearanceContributionsInterface&
         appearance() = 0;

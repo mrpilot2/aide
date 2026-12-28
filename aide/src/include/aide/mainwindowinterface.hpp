@@ -7,14 +7,11 @@
 
 #include <aide/aidecore_export.h>
 #include <aide/bannercontributionsinterface.hpp>
-#include <aide/notificationtype.hpp>
 
-class QString;
 class QWidget;
 
 namespace aide::widgets
 {
-    class Banner;
     class NotificationView;
 } // namespace aide::widgets
 
