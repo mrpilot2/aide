@@ -43,9 +43,9 @@ namespace aide::core
         struct Entry
         {
             CloseCheckHandle handle;
-            std::uint64_t precedence;
+            std::uint64_t precedence{};
             // Null for the client's.
-            const char* pluginId;
+            const char* pluginId{};
             // Shared, so that running a copy of the list keeps the state a
             // check holds.
             std::shared_ptr<const CloseCheck> check;
