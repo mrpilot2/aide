@@ -8,18 +8,18 @@
 # Usage: tools/tidy-changed.sh [base-ref] [build-dir]
 #   base-ref   git ref to diff against (default: HEAD; e.g. main)
 #   build-dir  configured build dir with compile_commands.json
-#              (default: build/dev-unix-static-debug); it need not be built
+#              (default: build/dev-unix-shared-debug); it need not be built
 set -euo pipefail
 
 repo_root=$(git rev-parse --show-toplevel)
 cd "$repo_root"
 
 base_ref=${1:-HEAD}
-build_dir=${2:-build/dev-unix-static-debug}
+build_dir=${2:-build/dev-unix-shared-debug}
 
 if [[ ! -f "$build_dir/compile_commands.json" ]]; then
     echo "No $build_dir/compile_commands.json - configure the dev preset once first:" >&2
-    echo "  cmake --preset dev-unix-static-debug" >&2
+    echo "  cmake --preset dev-unix-shared-debug" >&2
     exit 2
 fi
 
