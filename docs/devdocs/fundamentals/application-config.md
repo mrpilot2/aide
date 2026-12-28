@@ -232,6 +232,7 @@ aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
 | `notifications()` | Registering its [Notification Groups](../core/notifications.md) and posting to them |
 | `banners()` | Showing Banners above the central widget |
 | `appearance()` | Adding [Themes, Client Tokens and style sheets](../core/themes.md), and reading the active appearance |
+| `closeChecks()` | Registering [Close Checks](application-lifecycle.md#close-checks), which run before the application's own |
 | `logger()`, `logger(name)` | The logger `<Plugin ID>`, and loggers `<Plugin ID>.<name>` for its parts |
 | `versionableSettings()`, `unversionableSettings()` | Its own part `Plugins/<Plugin ID>` of [both stores](../core/settings/settings-interface.md#the-two-settings-stores) |
 | `dialogParent()` | The parent for its dialogs |

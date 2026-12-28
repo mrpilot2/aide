@@ -1,6 +1,7 @@
 #include "closecheckregistry.hpp"
 
 #include <algorithm>
+#include <cstdint>
 #include <exception>
 #include <memory>
 #include <utility>
@@ -15,15 +16,28 @@ CloseCheckRegistry::CloseCheckRegistry(LoggerPtr logger)
 
 CloseCheckHandle CloseCheckRegistry::registerCloseCheck(CloseCheck check)
 {
+    return registerCloseCheck(std::move(check), 0);
+}
+
+CloseCheckHandle CloseCheckRegistry::registerCloseCheck(
+    CloseCheck check, std::uint64_t precedence)
+{
     if (!check) {
         m_logger->warn("An empty Close Check was not registered");
         return {};
     }
 
     const CloseCheckHandle handle{m_nextHandle++};
-    m_entries.push_back(
-        {.handle = handle,
-         .check  = std::make_shared<const CloseCheck>(std::move(check))});
+    // The entries are sorted by descending precedence.
+    const auto position =
+        std::ranges::find_if(m_entries, [precedence](const Entry& entry) {
+            return entry.precedence < precedence;
+        });
+    m_entries.insert(
+        position,
+        {.handle     = handle,
+         .precedence = precedence,
+         .check      = std::make_shared<const CloseCheck>(std::move(check))});
     return handle;
 }
 

@@ -24,6 +24,7 @@
 
 #include "fakebannerhost.hpp"
 #include "inmemorypluginloader.hpp"
+#include "mainwindow/closecheckregistry.hpp"
 #include "mocksettings.hpp"
 #include "plugins/enabledchoices.hpp"
 #include "plugins/managedplugincontext.hpp"
@@ -64,7 +65,8 @@ namespace aide::test
                             return std::make_unique<gui::TrackedBanners>(
                                 bannerHost);
                         },
-                    .appearanceManager = appearance,
+                    .appearanceManager  = appearance,
+                    .closeCheckRegistry = closeChecks,
                     .createLogger =
                         [this](const std::string& name) -> LoggerPtr {
                         return pluginLogger(name);
@@ -116,6 +118,7 @@ namespace aide::test
         std::map<std::string, std::shared_ptr<RecordingLogger>> pluginLoggers;
         std::shared_ptr<RecordingLogger> logger{
             std::make_shared<RecordingLogger>()};
+        core::CloseCheckRegistry closeChecks{logger};
     };
 } // namespace aide::test
 

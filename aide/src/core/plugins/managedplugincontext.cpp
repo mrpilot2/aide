@@ -1,5 +1,6 @@
 #include "managedplugincontext.hpp"
 
+#include <cstdint>
 #include <set>
 #include <utility>
 
@@ -10,6 +11,7 @@
 using aide::ActionContributionsInterface;
 using aide::AppearanceContributionsInterface;
 using aide::BannerContributionsInterface;
+using aide::CloseCheckRegistryInterface;
 using aide::HierarchicalId;
 using aide::LoggerPtr;
 using aide::MenuContributionsInterface;
@@ -34,6 +36,7 @@ namespace
 
 ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
                                            PluginContextResources resources,
+                                           std::uint64_t closeCheckPrecedence,
                                            LoggerPtr logger)
     : m_descriptor{std::move(descriptor)}
     , m_idLevel{permanentText(m_descriptor.id())}
@@ -41,7 +44,7 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
     , m_pluginLogger{m_resources.createLogger(m_idLevel)}
     , m_versionableSettings{m_resources.versionableSettings, m_idLevel}
     , m_unversionableSettings{m_resources.unversionableSettings, m_idLevel}
-    , m_gate{m_idLevel, std::move(logger)}
+    , m_gate{m_idLevel, logger}
     , m_contributions{m_gate, m_resources.actionRegistry,
                       m_resources.toolWindowManager}
     , m_settingsPages{m_gate, m_resources.settingsPageRegistry}
@@ -49,6 +52,8 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
     , m_banners{m_gate, m_resources.createBanners ? m_resources.createBanners()
                                                   : nullptr}
     , m_appearance{m_gate, m_resources.appearanceManager}
+    , m_closeChecks{m_gate, m_resources.closeCheckRegistry,
+                    closeCheckPrecedence, m_idLevel, std::move(logger)}
 {}
 
 void ManagedPluginContext::removeContributions()
@@ -56,6 +61,7 @@ void ManagedPluginContext::removeContributions()
     // First, so that plugin code that runs meanwhile, such as the destructor of
     // a Tool Window's content, changes nothing.
     m_gate.close();
+    m_closeChecks.removeAll();
     m_banners.removeAll();
     m_notifications.removeAll();
     m_contributions.removeAll();
@@ -131,4 +137,9 @@ BannerContributionsInterface& ManagedPluginContext::banners()
 AppearanceContributionsInterface& ManagedPluginContext::appearance()
 {
     return m_appearance;
+}
+
+CloseCheckRegistryInterface& ManagedPluginContext::closeChecks()
+{
+    return m_closeChecks;
 }

@@ -50,6 +50,7 @@ target_sources(
     plugins/applicationlibraries.cpp
     plugins/pluginappearance.cpp
     plugins/pluginbanners.cpp
+    plugins/pluginclosechecks.cpp
     plugins/buildvalues.cpp
     plugins/contributiongate.cpp
     plugins/enabledchoices.cpp

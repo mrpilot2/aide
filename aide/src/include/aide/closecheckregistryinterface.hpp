@@ -51,9 +51,9 @@ namespace aide
 
         /**
          * @brief Registers \p check. Close Checks run in registration order,
-         * before aIDE's exit confirmation; the first one that answers
-         * CloseCheckAnswer::StayOpen keeps the application open, and later
-         * ones don't run.
+         * after those of the Plugins and before aIDE's exit confirmation; the
+         * first one that answers CloseCheckAnswer::StayOpen keeps the
+         * application open, and later ones don't run.
          *
          * @return a handle for unregisterCloseCheck(); ignore it for a Close
          * Check that stays. An empty \p check is not registered: a warning is
