@@ -68,5 +68,5 @@ endforeach()
 unset(_aide_build_values_file)
 unset(_aide_build_values_files)
 
-# aide_add_plugin()
+# aide_add_plugin(), aide_install_plugin()
 include("${CMAKE_CURRENT_LIST_DIR}/AidePluginHelpers.cmake")

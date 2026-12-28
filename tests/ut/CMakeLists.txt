@@ -161,6 +161,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/notifications/notificationmanagertest.cpp
       core/platform/desktopentrynameresolvertest.cpp
       core/platform/urllauncherresolvertest.cpp
+      core/plugins/applicationlibrariestest.cpp
       core/plugins/buildvaluestest.cpp
       core/plugins/enabledchoicestest.cpp
       core/plugins/pluginproblemsnotifiertest.cpp
@@ -427,6 +428,18 @@ if(BUILD_SHARED_LIBS)
     )
   endforeach()
 
+  add_subdirectory(plugins/privatelibrary EXCLUDE_FROM_ALL)
+  set(installed_plugins "${CMAKE_CURRENT_BINARY_DIR}/installed-plugins")
+  add_custom_target(
+    aide_test_installed_plugins
+    COMMAND
+      ${CMAKE_COMMAND} --install
+      ${CMAKE_CURRENT_BINARY_DIR}/plugins/privatelibrary --prefix
+      ${installed_plugins} --config $<CONFIG>
+    DEPENDS aide_test_plugin_privatelibrary aide_test_private_library
+    VERBATIM
+  )
+
   add_executable(ut.aide.plugins)
   target_sources(ut.aide.plugins PRIVATE application/pluginsapplicationtest.cpp)
   if(NOT PROJECT_IS_TOP_LEVEL)
@@ -443,6 +456,7 @@ if(BUILD_SHARED_LIBS)
     ut.aide.plugins
     PRIVATE
       AIDE_TEST_PLUGINS_DIR="${CMAKE_BINARY_DIR}/plugins"
+      AIDE_TEST_INSTALLED_PLUGINS_DIR="${installed_plugins}/plugins"
       AIDE_TEST_OTHER_LIBRARY="$<TARGET_FILE:Aide::AideCore>"
   )
   target_link_libraries(
@@ -465,7 +479,7 @@ if(BUILD_SHARED_LIBS)
       Aide::AideUtils
       Aide::AideWidgets
   )
-  add_dependencies(ut.aide.plugins ${test_plugins})
+  add_dependencies(ut.aide.plugins ${test_plugins} aide_test_installed_plugins)
   if(APPLE)
     add_custom_command(
       TARGET ut.aide.plugins
@@ -535,6 +549,13 @@ add_test(
     ${CMAKE_COMMAND} -DHELPERS=${aide_plugin_helpers}
     -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/descriptorvalidation -P
     ${CMAKE_CURRENT_SOURCE_DIR}/plugins/descriptorvalidationtest.cmake
+)
+add_test(
+  NAME "aide_install_plugin() refuses what it can't install"
+  COMMAND
+    ${CMAKE_COMMAND} -DHELPERS=${aide_plugin_helpers}
+    -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/installarguments -P
+    ${CMAKE_CURRENT_SOURCE_DIR}/plugins/installargumentstest.cmake
 )
 
 # The Plugin SDK package as plugin authors use it: install it, then build a

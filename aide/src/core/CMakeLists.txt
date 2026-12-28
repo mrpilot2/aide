@@ -47,6 +47,7 @@ target_sources(
     platform/osfilemanagerlauncher.cpp
     platform/osurllauncher.cpp
     platform/urllauncherresolver.cpp
+    plugins/applicationlibraries.cpp
     plugins/buildvalues.cpp
     plugins/enabledchoices.cpp
     plugins/installlocations.cpp

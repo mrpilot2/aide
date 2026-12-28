@@ -18,6 +18,8 @@ namespace aide::core
         /// The JSON aide_add_plugin() embedded in it, see
         /// readPluginDescriptor().
         QJsonObject metadata;
+        /// The names of the other files and folders in its folder.
+        QStringList neighbours;
     };
 
     /// The libraries in an Install Location.

@@ -28,6 +28,7 @@ aide_add_plugin(
   HEADER outoftreeplugin.hpp
   SOURCES outoftreeplugin.cpp
 )
+aide_install_plugin(outoftree DESTINATION plugins)
 
 # What the application compares, read from the generated metadata.
 file(

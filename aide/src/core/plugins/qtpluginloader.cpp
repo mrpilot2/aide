@@ -5,6 +5,13 @@
 #include <QPluginLoader>
 #include <QStringList>
 
+#ifdef Q_OS_WIN
+#include <string>
+
+#include <QScopeGuard>
+#include <qt_windows.h>
+#endif
+
 #include <aide/pluginfactoryinterface.hpp>
 
 using aide::PluginFactoryInterface;
@@ -27,6 +34,34 @@ namespace
         return {QStringLiteral("*.so")};
 #endif
     }
+
+    // Lets the library find the libraries in its own folder. Elsewhere its run
+    // path does that, see aide_install_plugin().
+    bool loadLibrary(QPluginLoader& loader)
+    {
+#ifdef Q_OS_WIN
+        // Qt loads without searching that folder. Load the library first, from
+        // exactly the path Qt uses: Qt then gets the module already loaded.
+        // Unlike SetDllDirectory(), the flags affect only this one call.
+        const std::wstring path =
+            QDir::toNativeSeparators(loader.fileName()).toStdWString();
+        // As Qt does: no message boxes about broken libraries.
+        DWORD errorMode{};
+        SetThreadErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX,
+                           &errorMode);
+        const HMODULE handle =
+            LoadLibraryExW(path.c_str(), nullptr,
+                           LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR |
+                               LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+        SetThreadErrorMode(errorMode, nullptr);
+        // Qt holds the module itself once it has loaded it.
+        const auto release = qScopeGuard([handle] {
+            if (handle != nullptr) { FreeLibrary(handle); }
+        });
+#endif
+        // Also after a failure, for the error text.
+        return loader.load();
+    }
 } // namespace
 
 InstallLocationContent QtPluginLoader::findLibraries(
@@ -46,6 +81,8 @@ InstallLocationContent QtPluginLoader::findLibraries(
     for (const auto& folder : folders) {
         const auto files = QDir{folder.absoluteFilePath()}.entryInfoList(
             libraryNameFilters(), QDir::Files, QDir::Name);
+        const auto content = QDir{folder.absoluteFilePath()}.entryList(
+            QDir::Files | QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name);
         for (const auto& file : files) {
             // metaData() reads the file without loading the library.
             const auto metaData =
@@ -55,10 +92,13 @@ InstallLocationContent QtPluginLoader::findLibraries(
                     qobject_interface_iid<PluginFactoryInterface*>()}) {
                 continue;
             }
+            auto neighbours = content;
+            neighbours.removeOne(file.fileName());
             result.plugins.push_back(
                 {.path = file.absoluteFilePath(),
                  .metadata =
-                     metaData.value(QLatin1String{"MetaData"}).toObject()});
+                     metaData.value(QLatin1String{"MetaData"}).toObject(),
+                 .neighbours = neighbours});
         }
     }
     return result;
@@ -73,7 +113,9 @@ PluginLoadResult QtPluginLoader::load(const QString& libraryPath)
     loader.setLoadHints(QLibrary::ResolveAllSymbolsHint |
                         QLibrary::PreventUnloadHint);
     const auto* factory =
-        qobject_cast<PluginFactoryInterface*>(loader.instance());
+        loadLibrary(loader)
+            ? qobject_cast<PluginFactoryInterface*>(loader.instance())
+            : nullptr;
     if (factory == nullptr) {
         return {.plugin = nullptr, .error = loader.errorString()};
     }

@@ -181,8 +181,104 @@ ${checks}"
   target_include_directories(${target} PRIVATE "${generated_dir}/${config_dir}")
   target_link_libraries(${target} PRIVATE "${arg_SDK}" Aide::AideCore Qt6::Core)
 
-  set_target_properties(${target} PROPERTIES AUTOMOC ON)
+  set_target_properties(
+    ${target}
+    PROPERTIES
+      AUTOMOC ON
+      # aide_install_plugin() reads it.
+      AIDE_PLUGIN_ID "${plugin_id}"
+  )
   _aide_set_plugin_output(${target} "${plugin_id}")
+endfunction()
+
+# Installs a Plugin created with aide_add_plugin() into a folder of its own.
+#
+#   aide_install_plugin(
+#     <target>
+#     DESTINATION <directory>
+#     [LIBRARIES <shared library target>...]
+#   )
+#
+# Installs the plugin into <directory>/<Plugin ID>/, so <directory> is the
+# Install Location. A relative one is below CMAKE_INSTALL_PREFIX.
+#
+# LIBRARIES are shared libraries of this project that the plugin needs. They are
+# installed next to it, and it finds them there on every platform. Install
+# prebuilt ones with install(FILES) into the same folder. What the plugin needs
+# besides these is not collected.
+#
+# Installed, the plugin and LIBRARIES look for libraries in their own folder
+# only. Qt, aIDE, spdlog and fmt are the ones the application has loaded, so
+# they can't be LIBRARIES.
+function(aide_install_plugin target)
+  set(caller "aide_install_plugin(${target})")
+  cmake_parse_arguments(PARSE_ARGV 1 arg "" "DESTINATION" "LIBRARIES")
+  if(arg_UNPARSED_ARGUMENTS)
+    message(
+      FATAL_ERROR
+      "${caller}: unknown arguments ${arg_UNPARSED_ARGUMENTS}"
+    )
+  endif()
+  if(arg_KEYWORDS_MISSING_VALUES)
+    message(
+      FATAL_ERROR
+      "${caller}: no value for ${arg_KEYWORDS_MISSING_VALUES}"
+    )
+  endif()
+  if(NOT arg_DESTINATION)
+    message(FATAL_ERROR "${caller} needs DESTINATION")
+  endif()
+
+  set(plugin_id "")
+  if(TARGET "${target}")
+    get_target_property(plugin_id "${target}" AIDE_PLUGIN_ID)
+  endif()
+  if(NOT plugin_id)
+    message(
+      FATAL_ERROR
+      "${caller}: ${target} is no plugin created with aide_add_plugin()"
+    )
+  endif()
+
+  _aide_shared_libraries("${caller}" "${arg_LIBRARIES}" libraries)
+  foreach(library IN LISTS libraries)
+    # Targets of this project if it builds aIDE itself, e.g. with FetchContent.
+    if(
+      library
+        MATCHES
+        "^(Aide(BuildInformation|Core|Gui|Logger|Utils|Qt6Application|Qt6Widgets)|spdlog|fmt)$"
+    )
+      message(
+        FATAL_ERROR
+        "${caller}: ${library} must not be installed with a plugin, which uses "
+        "the application's"
+      )
+    endif()
+  endforeach()
+
+  if(APPLE)
+    set(own_folder "@loader_path")
+  else()
+    set(own_folder "$ORIGIN")
+  endif()
+  set_target_properties(
+    ${target}
+    ${libraries}
+    PROPERTIES
+      INSTALL_RPATH "${own_folder}"
+      INSTALL_RPATH_USE_LINK_PATH OFF
+      INSTALL_REMOVE_ENVIRONMENT_RPATH ON
+      # Install names on macOS.
+      MACOSX_RPATH ON
+      INSTALL_NAME_DIR "@rpath"
+  )
+  # No ARCHIVE: a plugin folder needs no import libraries.
+  set(folder "${arg_DESTINATION}/${plugin_id}")
+  install(
+    TARGETS ${target} ${libraries}
+    LIBRARY DESTINATION "${folder}" NAMELINK_SKIP
+    RUNTIME DESTINATION "${folder}"
+  )
 endfunction()
 
 # Creates a client application's Plugin SDK: what plugins for it are built with.
@@ -293,28 +389,8 @@ function(aide_add_plugin_sdk target)
       )
     endif()
   endif()
-  # Exporting needs the libraries' real names.
-  set(libraries "")
-  foreach(library IN LISTS arg_LIBRARIES)
-    if(NOT TARGET "${library}")
-      message(FATAL_ERROR "${caller}: LIBRARIES: there is no target ${library}")
-    endif()
-    get_target_property(aliased "${library}" ALIASED_TARGET)
-    if(aliased)
-      set(library "${aliased}")
-    endif()
-    get_target_property(type "${library}" TYPE)
-    get_target_property(imported "${library}" IMPORTED)
-    # The application and each plugin would have their own copy of a static one.
-    if(imported OR NOT type STREQUAL "SHARED_LIBRARY")
-      message(
-        FATAL_ERROR
-        "${caller}: LIBRARIES must be shared libraries built by this project, "
-        "but ${library} isn't one"
-      )
-    endif()
-    list(APPEND libraries "${library}")
-  endforeach()
+  # The application and each plugin would have their own copy of a static one.
+  _aide_shared_libraries("${caller}" "${arg_LIBRARIES}" libraries)
   _aide_require_shared_aide("${caller}")
 
   string(TOLOWER "${arg_NAMESPACE}" cpp_namespace)
@@ -419,6 +495,33 @@ function(_aide_install_plugin_sdk package namespace generated_dir)
       "${generated_dir}/${package}ConfigVersion.cmake"
     DESTINATION "${package_dir}"
   )
+endfunction()
+
+# Sets <out_libraries> to the real names of the targets <names>. Stops <caller>
+# unless they are shared libraries built by this project, which is what can be
+# installed and shared.
+function(_aide_shared_libraries caller names out_libraries)
+  set(libraries "")
+  foreach(library IN LISTS names)
+    if(NOT TARGET "${library}")
+      message(FATAL_ERROR "${caller}: LIBRARIES: there is no target ${library}")
+    endif()
+    get_target_property(aliased "${library}" ALIASED_TARGET)
+    if(aliased)
+      set(library "${aliased}")
+    endif()
+    get_target_property(type "${library}" TYPE)
+    get_target_property(imported "${library}" IMPORTED)
+    if(imported OR NOT type STREQUAL "SHARED_LIBRARY")
+      message(
+        FATAL_ERROR
+        "${caller}: LIBRARIES must be shared libraries built by this project, "
+        "but ${library} isn't one"
+      )
+    endif()
+    list(APPEND libraries "${library}")
+  endforeach()
+  set(${out_libraries} "${libraries}" PARENT_SCOPE)
 endfunction()
 
 # Stops <caller> if aIDE is static: plugins need a shared one (ADR 0005).

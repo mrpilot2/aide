@@ -58,6 +58,10 @@ namespace aide::test
                         const QJsonObject& metadata, InMemoryPlugin plugin = {},
                         const QString& folder = {});
 
+        /// Puts a file next to the plugin that addPlugin() added.
+        void addNeighbour(const QString& installLocation, const QString& id,
+                          const QString& fileName);
+
         /// Adds a library that lies directly in the Install Location.
         void addMisplacedLibrary(const QString& installLocation,
                                  const QString& path);

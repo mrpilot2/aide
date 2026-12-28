@@ -146,7 +146,7 @@ target_link_libraries(myapplication PRIVATE MyApplication::PluginSdk)
 
 Link the target to your application too, so that both sides use the same headers. The generated header `<MyApplicationPluginSdk/pluginsdkinfo.hpp>` defines `pluginSdkInfo()` in the C++ namespace `myapplication`, which is `NAMESPACE` in lower case. Pass its result to `setPluginSdk()`: without it no Plugin runs, and an error is logged.
 
-Installing your project installs the package. Its version is your `PROJECT_VERSION`, and only that exact version is compatible. It requires exactly the aIDE you built with and brings `aide_add_plugin()`, so it is usually all a Plugin author has to find. Only if your `LIBRARIES` publicly link something else than aIDE, `Qt6::Core` and `Qt6::Widgets`, for example `Qt6::Network`, must the author find that before your package.
+Installing your project installs the package. Its version is your `PROJECT_VERSION`, and only that exact version is compatible. It requires exactly the aIDE you built with and brings `aide_add_plugin()` and `aide_install_plugin()`, so it is usually all a Plugin author has to find. Only if your `LIBRARIES` publicly link something else than aIDE, `Qt6::Core` and `Qt6::Widgets`, for example `Qt6::Network`, must the author find that before your package.
 
 Use a `PROJECT_VERSION` of at most three parts: CMake ignores a fourth one when it compares the versions of packages.
 
@@ -194,6 +194,31 @@ namespace acme
 `start()` returns `aide::PluginStartResult::success()`, or `failure(reason)` with a text for the user. The `aide::PluginContext` gives the Plugin its own descriptor and stays valid until `stop()` returns.
 
 The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development.
+
+### Installing a Plugin
+
+```cmake
+aide_install_plugin(
+  myplugin
+  DESTINATION plugins
+  LIBRARIES myplugin_engine
+)
+```
+
+This installs the Plugin into `plugins/<Plugin ID>/`, so `plugins` is the Install Location; a relative one is below the install prefix. `LIBRARIES` are shared libraries of your project that the Plugin needs. They are installed next to it.
+
+A Plugin finds the libraries in its own folder on every platform, and that folder isn't searched for anything else in the process:
+
+| Platform | How |
+|----------|-----|
+| Linux, macOS | `aide_install_plugin()` sets the run path of the Plugin and its `LIBRARIES` to their own folder (`$ORIGIN`, `@loader_path`), and on macOS their install names to `@rpath/…` |
+| Windows | aIDE searches the Plugin's folder while it loads the Plugin. In the build folder, put the DLLs next to the Plugin yourself, for example with `RUNTIME_OUTPUT_DIRECTORY` |
+
+- Install prebuilt libraries into the same folder with `install(FILES)`. `aide_install_plugin()` doesn't collect what else the Plugin needs.
+- Never bring Qt, aIDE, spdlog or fmt: Plugins use the application's copies. `aide_install_plugin()` refuses them as `LIBRARIES`, and the application logs a warning if it finds one in a Plugin's folder.
+- If the application or another Plugin has already loaded a library of the same name, yours may not be used, whatever its version. Link libraries statically, with hidden symbols, where you can.
+
+A Plugin that the system can't load, because a library is missing or macOS refuses its signature, has failed, and its reason is the system's text. Windows doesn't name the missing library.
 
 ### Plugin Descriptor
 
