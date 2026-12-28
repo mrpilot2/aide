@@ -2,12 +2,18 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QApplication>
+#include <QByteArray>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QLocale>
 #include <QStringList>
 #include <QUrl>
+
+#include <aide/appearancemanager.hpp>
+#include <aide/notificationmanager.hpp>
+#include <aide/settings/settingspageregistry.hpp>
 
 #ifdef Q_OS_WIN
 #include <algorithm>
@@ -113,6 +119,14 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
     QtPluginLoader loader;
     MockSettings settings;
     ToolWindowSession session;
+    // The Plugin Contexts reach the appearance, which needs an application.
+    int argc{1};
+    QByteArray name{"aide_test"};
+    std::array<char*, 2> argv{name.data(), nullptr};
+    const QApplication app{argc, argv.data()};
+    aide::core::SettingsPageRegistry settingsPages;
+    aide::NotificationManager notifications{settings};
+    aide::AppearanceManager appearance{std::make_shared<MockSettings>()};
     const auto logger = std::make_shared<RecordingLogger>();
 
     PluginManager manager{loader,
@@ -128,6 +142,10 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
                            .versionableSettings   = settings,
                            .unversionableSettings = settings,
                            .dialogParent          = nullptr,
+                           .settingsPageRegistry  = settingsPages,
+                           .notificationManager   = notifications,
+                           .createBanners         = {},
+                           .appearanceManager     = appearance,
                            .createLogger          = {}},
                           logger};
     REQUIRE(manager.startPlugins().empty());

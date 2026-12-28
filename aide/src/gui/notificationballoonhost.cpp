@@ -1,7 +1,7 @@
 #include "notificationballoonhost.hpp"
 
 #include <algorithm>
-#include <iterator>
+#include <vector>
 
 #include <QEvent>
 #include <QGuiApplication>
@@ -98,10 +98,8 @@ void NotificationBalloonHost::onGroupRemoved(
     const aide::HierarchicalId& groupId)
 {
     std::vector<NotificationBalloon*> closing;
-    for (std::size_t i = 0; i < m_balloons.size(); ++i) {
-        if (m_balloonGroups.at(i) == groupId) {
-            closing.push_back(m_balloons.at(i));
-        }
+    for (const auto& [balloon, group] : m_balloonGroups) {
+        if (group == groupId) { closing.push_back(balloon); }
     }
     for (auto* balloon : closing) {
         removeBalloon(balloon);
@@ -146,7 +144,7 @@ void NotificationBalloonHost::showBalloon(const Notification& notification,
             [this, balloon]() { removeBalloon(balloon); });
 
     m_balloons.push_back(balloon);
-    m_balloonGroups.push_back(notification.groupId);
+    m_balloonGroups.emplace(balloon, notification.groupId);
     relayout(true);
 }
 
@@ -155,8 +153,7 @@ void NotificationBalloonHost::removeBalloon(NotificationBalloon* balloon)
     const auto it = std::ranges::find(m_balloons, balloon);
     if (it == m_balloons.end()) { return; }
 
-    m_balloonGroups.erase(m_balloonGroups.begin() +
-                          std::distance(m_balloons.begin(), it));
+    m_balloonGroups.erase(balloon);
     m_balloons.erase(it);
     balloon->setParent(nullptr);
     balloon->deleteLater();

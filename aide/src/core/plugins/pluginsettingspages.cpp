@@ -5,6 +5,7 @@
 #include <ranges>
 #include <utility>
 
+#include <aide/aideconstants.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 
@@ -33,6 +34,10 @@ bool PluginSettingsPages::addPage(SettingsPagePtr page)
     if (page == nullptr || !m_gate.canContribute()) { return false; }
 
     const auto& group = page->group();
+    if (group == constants::CONSTANTS().SETTINGS_PLUGINS) {
+        m_gate.refuse(R"(the settings page group "Plugins" is aIDE's)");
+        return false;
+    }
     if (std::ranges::any_of(m_registry.settingsPages(),
                             [&group](const auto& registered) {
                                 return registered->group() == group;

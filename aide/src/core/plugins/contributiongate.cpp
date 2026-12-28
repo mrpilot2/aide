@@ -66,13 +66,3 @@ void ContributionGate::refuse(const std::string& why) const
 {
     m_logger->error("Refusing a call of plugin {}: {}", m_pluginId, why);
 }
-
-const char* ContributionGate::pluginId() const
-{
-    return m_pluginId;
-}
-
-const LoggerPtr& ContributionGate::logger() const
-{
-    return m_logger;
-}

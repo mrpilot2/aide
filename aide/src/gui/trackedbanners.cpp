@@ -30,12 +30,6 @@ Banner* TrackedBanners::addBanner(NotificationType type, const QString& message)
     return banner;
 }
 
-bool TrackedBanners::shows(const Banner* banner) const
-{
-    return banner != nullptr &&
-           std::ranges::find(m_banners, banner) != m_banners.end();
-}
-
 void TrackedBanners::removeBanner(Banner* banner)
 {
     if (banner == nullptr || std::erase(m_banners, banner) == 0) { return; }
