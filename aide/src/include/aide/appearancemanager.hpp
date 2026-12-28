@@ -11,6 +11,7 @@
 #include <QStringList>
 
 #include <aide/aidecore_export.h>
+#include <aide/appearancecontributionsinterface.hpp>
 #include <aide/appearanceregistrations.hpp>
 #include <aide/colorscheme.hpp>
 #include <aide/loggerinterface.hpp>
@@ -23,7 +24,9 @@ namespace aide
 {
     class SettingsInterface;
 
-    class AIDECORE_EXPORT AppearanceManager : public QObject
+    class AIDECORE_EXPORT AppearanceManager
+        : public QObject
+        , public AppearanceContributionsInterface
     {
         Q_OBJECT
 
@@ -56,8 +59,12 @@ namespace aide
          * choice.
          *
          * A name that is already registered logs a warning and is ignored.
+         * Inside an AppearanceBatch the saved Theme becomes active at once
+         * and is applied at the end of the batch.
+         *
+         * @return whether the Theme was registered.
          */
-        void registerTheme(Theme theme);
+        bool registerTheme(Theme theme) override;
 
         /**
          * @brief Removes the client Theme \p name.
@@ -68,16 +75,16 @@ namespace aide
          *
          * Logs a warning and returns false for a built-in or unknown Theme.
          */
-        bool removeTheme(const QString& name);
+        bool removeTheme(const QString& name) override;
 
         void addIconSearchPath(const QString& themeName,
                                const QString& searchPath);
 
-        [[nodiscard]] QStringList themeNames() const;
+        [[nodiscard]] QStringList themeNames() const override;
         // cppcheck-suppress returnByReference
-        [[nodiscard]] QString activeThemeName() const;
+        [[nodiscard]] QString activeThemeName() const override;
         [[nodiscard]] QFont activeFont() const;
-        [[nodiscard]] ColorScheme colorScheme() const;
+        [[nodiscard]] ColorScheme colorScheme() const override;
         [[nodiscard]] QColor severityColor(NotificationType type) const;
 
         /**
@@ -87,7 +94,7 @@ namespace aide
          * Logs a warning and returns an invalid QColor for an unknown
          * token name.
          */
-        [[nodiscard]] QColor color(const QString& tokenName) const;
+        [[nodiscard]] QColor color(const QString& tokenName) const override;
 
         /**
          * @brief The active Theme's value, in pixels, of the metric Design
@@ -95,7 +102,7 @@ namespace aide
          *
          * Logs a warning and returns 0 for an unknown token name.
          */
-        [[nodiscard]] int metric(const QString& tokenName) const;
+        [[nodiscard]] int metric(const QString& tokenName) const override;
 
         /**
          * @brief Applies the Theme \p themeName and the font, and saves them
@@ -122,9 +129,11 @@ namespace aide
          * the active Theme and emits appearanceChanged(). A name that is
          * already an aIDE Design Token or a defined Client Token logs a
          * warning and is ignored.
+         *
+         * @return whether the token was defined.
          */
-        void defineToken(const QString& name, const QColor& lightValue,
-                         const QColor& darkValue);
+        bool defineToken(const QString& name, const QColor& lightValue,
+                         const QColor& darkValue) override;
 
         /**
          * @brief Removes the Client Token \p name, re-applies the active Theme
@@ -135,7 +144,7 @@ namespace aide
          * a warning and returns false for an aIDE Design Token or an unknown
          * name.
          */
-        bool removeToken(const QString& name);
+        bool removeToken(const QString& name) override;
 
         /**
          * @brief Appends the client QSS \p qss after aIDE's style sheet, for
@@ -150,7 +159,7 @@ namespace aide
          * @return a handle for removeStyleSheet(); ignore it for a style sheet
          * that stays.
          */
-        StyleSheetHandle addStyleSheet(const QString& qss);
+        StyleSheetHandle addStyleSheet(const QString& qss) override;
 
         /**
          * @brief Removes the style sheet that addStyleSheet() returned
@@ -159,7 +168,7 @@ namespace aide
          *
          * Logs a warning and returns false if there is no such style sheet.
          */
-        bool removeStyleSheet(StyleSheetHandle handle);
+        bool removeStyleSheet(StyleSheetHandle handle) override;
 
     signals:
         void colorSchemeChanged(aide::ColorScheme scheme);

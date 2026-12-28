@@ -6,6 +6,7 @@
 #include <vector>
 
 #include <aide/notification.hpp>
+#include <aide/notificationcontributionsinterface.hpp>
 #include <aide/notificationdisplaytype.hpp>
 #include <aide/notificationgroup.hpp>
 #include <aide/notificationid.hpp>
@@ -14,29 +15,14 @@ namespace aide
 {
     class HierarchicalId;
 
+    // Registering groups, posting and removing notifications are inherited
+    // from NotificationContributionsInterface.
     class NotificationManagerInterface
+        : public NotificationContributionsInterface
     {
     public:
-        virtual ~NotificationManagerInterface() = default;
-
-        // groups
-        virtual void registerGroup(NotificationGroup group) = 0;
-
-        // Removes the group from groups() and the settings page; false if it
-        // is not registered. The user's saved choices for the group and its
-        // notifications in the log are kept.
-        virtual bool removeGroup(const HierarchicalId& id) = 0;
-
-        [[nodiscard]] virtual std::optional<NotificationGroup> group(
-            const HierarchicalId& id) const = 0;
-
         // all registered groups, in id order (settings page, #154)
         [[nodiscard]] virtual std::vector<NotificationGroup> groups() const = 0;
-
-        // emit
-        virtual NotificationId post(Notification notification) = 0;
-
-        virtual void remove(NotificationId id) = 0;
 
         virtual void markRead(NotificationId id) = 0;
 

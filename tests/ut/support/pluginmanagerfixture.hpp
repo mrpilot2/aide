@@ -13,12 +13,16 @@
 #include <QStringList>
 #include <QWidget>
 
+#include <aide/appearancemanager.hpp>
+#include <aide/notificationmanager.hpp>
 #include <aide/plugindescriptor.hpp>
 #include <aide/pluginid.hpp>
 #include <aide/pluginrecord.hpp>
 #include <aide/pluginrules.hpp>
 #include <aide/pluginsdkinfo.hpp>
+#include <aide/settings/settingspageregistry.hpp>
 
+#include "fakebannerhost.hpp"
 #include "inmemorypluginloader.hpp"
 #include "mocksettings.hpp"
 #include "plugins/enabledchoices.hpp"
@@ -26,6 +30,7 @@
 #include "plugins/pluginmanager.hpp"
 #include "recordinglogger.hpp"
 #include "toolwindowsession.hpp"
+#include "trackedbanners.hpp"
 
 namespace aide::test
 {
@@ -52,6 +57,14 @@ namespace aide::test
                     .versionableSettings   = settings,
                     .unversionableSettings = unversionableSettings,
                     .dialogParent          = &mainWindow,
+                    .settingsPageRegistry  = settingsPages,
+                    .notificationManager   = notifications,
+                    .createBanners =
+                        [this] {
+                            return std::make_unique<gui::TrackedBanners>(
+                                bannerHost);
+                        },
+                    .appearanceManager = appearance,
                     .createLogger =
                         [this](const std::string& name) -> LoggerPtr {
                         return pluginLogger(name);
@@ -93,6 +106,12 @@ namespace aide::test
         MockSettings settings;
         MockSettings unversionableSettings;
         ToolWindowSession session;
+        core::SettingsPageRegistry settingsPages;
+        NotificationManager notifications{settings};
+        FakeBannerHost bannerHost;
+        std::shared_ptr<MockSettings> appearanceSettings{
+            std::make_shared<MockSettings>()};
+        AppearanceManager appearance{appearanceSettings};
         QWidget mainWindow;
         std::map<std::string, std::shared_ptr<RecordingLogger>> pluginLoggers;
         std::shared_ptr<RecordingLogger> logger{

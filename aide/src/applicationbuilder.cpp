@@ -16,6 +16,7 @@
 #include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"
 #include "gui/settings/notifications/notificationssettingspage.hpp"
+#include "gui/trackedbanners.hpp"
 
 using aide::ApplicationBuilder;
 using aide::LoggerPtr;
@@ -129,6 +130,10 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                      &aide::NotificationManager::notificationPosted,
                      m_notificationBalloonHost.get(),
                      &gui::NotificationBalloonHost::onNotificationPosted);
+    QObject::connect(m_notificationManager.get(),
+                     &aide::NotificationManager::groupRemoved,
+                     m_notificationBalloonHost.get(),
+                     &gui::NotificationBalloonHost::onGroupRemoved);
 
     if (m_config.isEnabled(ApplicationConfig::Feature::Plugins)) {
         m_pluginManager = std::make_unique<core::PluginManager>(
@@ -147,7 +152,15 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                     *(AideSettingsProvider::versionableSettings()),
                 .unversionableSettings =
                     *(AideSettingsProvider::unversionableSettings()),
-                .dialogParent = m_mainWindow.get(),
+                .dialogParent         = m_mainWindow.get(),
+                .settingsPageRegistry = m_settingsPageRegistry,
+                .notificationManager  = *m_notificationManager,
+                .createBanners =
+                    [this] {
+                        return std::make_unique<gui::TrackedBanners>(
+                            *m_mainWindow);
+                    },
+                .appearanceManager = m_appearanceManager,
                 .createLogger =
                     [](const std::string& name) {
                         return setupLogger(name);

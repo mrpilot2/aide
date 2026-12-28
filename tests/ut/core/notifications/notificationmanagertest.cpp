@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -111,6 +112,40 @@ TEST_CASE("Removing a notification group keeps its notifications in the log",
     manager.removeGroup(HierarchicalId("build"));
 
     REQUIRE(manager.notification(id).has_value());
+}
+
+TEST_CASE(
+    "Removing a notification group removes the buttons of its "
+    "notifications",
+    "[NotificationManager]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    manager.registerGroup(makeGroup("build"));
+    manager.registerGroup(makeGroup("vcs"));
+    auto withButton = [](const char* group) {
+        auto notification = makeNotification(HierarchicalId(group));
+        notification.actions.push_back({.title = "Open", .handler = [] {
+                                        }});
+        return notification;
+    };
+    const auto build = manager.post(withButton("build"));
+    const auto vcs   = manager.post(withButton("vcs"));
+    const QSignalSpy updated{&manager,
+                             &NotificationManager::notificationUpdated};
+
+    manager.removeGroup(HierarchicalId("build"));
+
+    // The number of buttons, if the notification is in the log.
+    auto buttonsOf = [&manager](aide::NotificationId id) {
+        const auto notification = manager.notification(id);
+        return notification ? std::optional{notification->actions.size()}
+                            : std::nullopt;
+    };
+    REQUIRE(buttonsOf(build) == 0U);
+    REQUIRE(buttonsOf(vcs) == 1U);
+    REQUIRE(updated.size() == 1);
+    REQUIRE(updated.at(0).at(0).value<aide::NotificationId>() == build);
 }
 
 TEST_CASE("A notification group registered again has the user's saved choice",

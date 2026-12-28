@@ -6,6 +6,7 @@
 #include <QObject>
 
 #include <aide/aidegui_export.h>
+#include <aide/hierarchicalid.hpp>
 #include <aide/notification.hpp>
 #include <aide/notificationballoonplacement.hpp>
 #include <aide/notificationid.hpp>
@@ -54,6 +55,9 @@ namespace aide::gui
     public slots:
         void onNotificationPosted(aide::NotificationId id);
 
+        /// Closes the balloons of the notifications in the group.
+        void onGroupRemoved(const aide::HierarchicalId& groupId);
+
     protected:
         bool eventFilter(QObject* watched, QEvent* event) override;
 
@@ -71,6 +75,8 @@ namespace aide::gui
         QWidget* m_anchorWidget;
 
         std::vector<aide::widgets::NotificationBalloon*> m_balloons;
+        // The group of each balloon in m_balloons.
+        std::vector<aide::HierarchicalId> m_balloonGroups;
     };
 } // namespace aide::gui
 

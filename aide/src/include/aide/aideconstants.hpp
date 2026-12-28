@@ -105,6 +105,9 @@ namespace aide::constants
         // built-in settings pages
         const HierarchicalId SETTINGS_NOTIFICATIONS{
             HierarchicalId("Appearance & Behavior")("Notifications")};
+        // Applied after every other page: applying it can stop a plugin,
+        // which removes the plugin's own page.
+        const HierarchicalId SETTINGS_PLUGINS{HierarchicalId("Plugins")};
     };
 
     const static Constants& CONSTANTS()
