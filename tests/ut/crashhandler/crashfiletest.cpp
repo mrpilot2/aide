@@ -33,6 +33,14 @@ namespace
     constexpr quint32 otherThread{100};
     constexpr quint32 crashingThread{101};
 
+    // The symbol _ZN4acme4saveEi as the Crash Reporter shows it. MSVC can't
+    // make such names readable, but doesn't produce them either.
+#if __has_include(<cxxabi.h>)
+    constexpr auto saveFunction = "acme::save(int)";
+#else
+    constexpr auto saveFunction = "_ZN4acme4saveEi";
+#endif
+
     template <std::integral T>
     void append(QByteArray& bytes, T value)
     {
@@ -191,7 +199,7 @@ TEST_CASE("A crash file gives the functions of the crashing thread")
 {
     const auto trace = readableStackTrace();
 
-    CHECK(trace.at(0).function == "acme::save(int)");
+    CHECK(trace.at(0).function == saveFunction);
     CHECK(trace.at(1).function.isEmpty());
     CHECK(trace.at(2).function == "main");
 }
@@ -218,9 +226,10 @@ TEST_CASE("A crash file gives the offset into the library and its build ID")
 TEST_CASE("A stack trace as text has one line per frame")
 {
     CHECK(toText(readableStackTrace()).toStdString() ==
-          "#0  acme::save(int) in editor +0x123 (build ID 0a1b2c)\n"
-          "#1  ?? in libc.so.6 +0x456 (no build ID)\n"
-          "#2  main at 0x99999 (unknown library)\n");
+          std::string{"#0  "} + saveFunction +
+              " in editor +0x123 (build ID 0a1b2c)\n"
+              "#1  ?? in libc.so.6 +0x456 (no build ID)\n"
+              "#2  main at 0x99999 (unknown library)\n");
 }
 
 TEST_CASE("A file that is no crash file gives an error message")
