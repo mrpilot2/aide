@@ -93,6 +93,9 @@ namespace aide
          * @brief Registers and unregisters Close Checks, which run when the
          * user closes the main window or quits the application, and can keep
          * it open.
+         *
+         * They run in registration order, after those of the Plugins. An
+         * empty Close Check or an unknown handle is logged as a warning.
          */
         [[nodiscard]] CloseCheckRegistryInterface& closeCheckRegistry() const;
 

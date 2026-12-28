@@ -44,7 +44,7 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
     , m_pluginLogger{m_resources.createLogger(m_idLevel)}
     , m_versionableSettings{m_resources.versionableSettings, m_idLevel}
     , m_unversionableSettings{m_resources.unversionableSettings, m_idLevel}
-    , m_gate{m_idLevel, logger}
+    , m_gate{m_idLevel, std::move(logger)}
     , m_contributions{m_gate, m_resources.actionRegistry,
                       m_resources.toolWindowManager}
     , m_settingsPages{m_gate, m_resources.settingsPageRegistry}
@@ -53,7 +53,7 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
                                                   : nullptr}
     , m_appearance{m_gate, m_resources.appearanceManager}
     , m_closeChecks{m_gate, m_resources.closeCheckRegistry,
-                    closeCheckPrecedence, m_idLevel, std::move(logger)}
+                    closeCheckPrecedence}
 {}
 
 void ManagedPluginContext::removeContributions()

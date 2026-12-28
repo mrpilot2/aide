@@ -5,7 +5,6 @@
 #include <vector>
 
 #include <aide/closecheckregistryinterface.hpp>
-#include <aide/loggerinterface.hpp>
 
 namespace aide::core
 {
@@ -16,15 +15,12 @@ namespace aide::core
     class PluginCloseChecks : public CloseCheckRegistryInterface
     {
     public:
-        /// @param gate must outlive this object, like the registry.
+        /// @param gate and @p registry must outlive this object.
         /// @param precedence of the Plugin's Close Checks, see
         /// CloseCheckRegistry::registerCloseCheck().
-        /// @param pluginId must outlive this object and the Close Checks.
-        /// @param logger for the Close Checks that throw.
         PluginCloseChecks(const ContributionGate& gate,
                           CloseCheckRegistry& registry,
-                          std::uint64_t precedence, const char* pluginId,
-                          LoggerPtr logger);
+                          std::uint64_t precedence);
 
         /// Removes the Plugin's Close Checks. Close the gate before.
         void removeAll();
@@ -37,8 +33,6 @@ namespace aide::core
         const ContributionGate& m_gate;
         CloseCheckRegistry& m_registry;
         std::uint64_t m_precedence;
-        const char* m_pluginId;
-        LoggerPtr m_logger;
         std::vector<CloseCheckHandle> m_handles;
     };
 } // namespace aide::core

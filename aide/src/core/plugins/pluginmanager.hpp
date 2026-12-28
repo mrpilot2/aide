@@ -155,8 +155,9 @@ namespace aide::core
         LoggerPtr m_logger;
         std::vector<Entry> m_entries;
         bool m_startRequested{false};
-        // The starts so far; a later start's Close Checks run first.
-        std::uint64_t m_startCount{0};
+        // The number of the last start of a plugin, the precedence of its
+        // Close Checks: a later start's run first.
+        std::uint64_t m_lastStartNumber{0};
     };
 } // namespace aide::core
 

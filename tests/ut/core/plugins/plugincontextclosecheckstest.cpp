@@ -111,6 +111,21 @@ TEST_CASE_METHOD(CloseCheckFixture,
 }
 
 TEST_CASE_METHOD(CloseCheckFixture,
+                 "A plugin's Close Check the client unregistered is not "
+                 "unregistered again when the plugin stops",
+                 "[Plugins][PluginContext][CloseCheck]")
+{
+    run();
+    const auto handle =
+        context->closeChecks().registerCloseCheck(check("plugin"));
+    REQUIRE(closeChecks.unregisterCloseCheck(handle));
+
+    manager->stopPlugins();
+
+    REQUIRE_FALSE(logger->hasWarningMentioning("Close Check"));
+}
+
+TEST_CASE_METHOD(CloseCheckFixture,
                  "The Close Checks of a plugin whose start() failed are "
                  "removed",
                  "[Plugins][PluginContext][CloseCheck]")

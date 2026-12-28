@@ -15,17 +15,21 @@ namespace aide::core
     public:
         explicit CloseCheckRegistry(LoggerPtr logger);
 
-        /// Registers \p check with the precedence 0.
+        /// Registers a Close Check of the client, with the precedence 0.
         CloseCheckHandle registerCloseCheck(CloseCheck check) override;
 
         /**
          * @brief Registers \p check to run before the Close Checks with a
          * lower \p precedence, and after those with the same or a higher one.
          *
-         * The client's have the precedence 0, a Plugin's a higher one.
+         * The client's Close Checks have the precedence 0, a Plugin's a
+         * higher one.
+         * @param pluginId of the Plugin that registers it, to name it in the
+         * log; must outlive the Close Check.
          */
         CloseCheckHandle registerCloseCheck(CloseCheck check,
-                                            std::uint64_t precedence);
+                                            std::uint64_t precedence,
+                                            const char* pluginId);
 
         bool unregisterCloseCheck(CloseCheckHandle handle) override;
 
@@ -33,17 +37,19 @@ namespace aide::core
         /// if one did.
         [[nodiscard]] bool runCloseChecks() const;
 
+        [[nodiscard]] bool isRegistered(CloseCheckHandle handle) const;
+
     private:
         struct Entry
         {
             CloseCheckHandle handle;
             std::uint64_t precedence;
+            // Null for the client's.
+            const char* pluginId;
             // Shared, so that running a copy of the list keeps the state a
             // check holds.
             std::shared_ptr<const CloseCheck> check;
         };
-
-        [[nodiscard]] bool isRegistered(CloseCheckHandle handle) const;
 
         [[nodiscard]] CloseCheckAnswer ask(const Entry& entry) const;
 

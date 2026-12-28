@@ -4,11 +4,23 @@
 #include <cstdint>
 #include <exception>
 #include <memory>
+#include <string>
 #include <utility>
 
 using aide::CloseCheckAnswer;
 using aide::CloseCheckHandle;
 using aide::core::CloseCheckRegistry;
+
+namespace
+{
+    // Who registered the Close Check, for the log.
+    template <typename Entry>
+    std::string ownerOf(const Entry& entry)
+    {
+        if (entry.pluginId == nullptr) { return {}; }
+        return std::string{" of plugin "} + entry.pluginId;
+    }
+} // namespace
 
 CloseCheckRegistry::CloseCheckRegistry(LoggerPtr logger)
     : m_logger{std::move(logger)}
@@ -16,11 +28,11 @@ CloseCheckRegistry::CloseCheckRegistry(LoggerPtr logger)
 
 CloseCheckHandle CloseCheckRegistry::registerCloseCheck(CloseCheck check)
 {
-    return registerCloseCheck(std::move(check), 0);
+    return registerCloseCheck(std::move(check), 0, nullptr);
 }
 
 CloseCheckHandle CloseCheckRegistry::registerCloseCheck(
-    CloseCheck check, std::uint64_t precedence)
+    CloseCheck check, std::uint64_t precedence, const char* pluginId)
 {
     if (!check) {
         m_logger->warn("An empty Close Check was not registered");
@@ -37,6 +49,7 @@ CloseCheckHandle CloseCheckRegistry::registerCloseCheck(
         position,
         {.handle     = handle,
          .precedence = precedence,
+         .pluginId   = pluginId,
          .check      = std::make_shared<const CloseCheck>(std::move(check))});
     return handle;
 }
@@ -78,13 +91,14 @@ CloseCheckAnswer CloseCheckRegistry::ask(const Entry& entry) const
     }
     catch (const std::exception& e) {
         m_logger->error(
-            "Close Check {} threw an exception and counts as \"go on\": {}",
-            entry.handle.value, e.what());
+            "Close Check {}{} threw an exception and counts as \"go on\": {}",
+            entry.handle.value, ownerOf(entry), e.what());
     }
     catch (...) {
         m_logger->error(
-            "Close Check {} threw an unknown exception and counts as \"go on\"",
-            entry.handle.value);
+            "Close Check {}{} threw an unknown exception and counts as \"go "
+            "on\"",
+            entry.handle.value, ownerOf(entry));
     }
     return CloseCheckAnswer::GoOn;
 }
