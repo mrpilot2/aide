@@ -228,15 +228,31 @@ aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
 | `actions()` | Registering its actions, see [Action Registry](../core/action-registry.md) |
 | `menus()` | Adding actions, separators and its own submenus to any menu, see [Extending an existing menu](../core/action-registry.md#extending-an-existing-menu) |
 | `toolWindows()` | Registering, showing and hiding its [Tool Windows](../ui/tool-windows.md) |
+| `settingsPages()` | Adding [settings pages](../core/settings/adding-settings-pages.md) and removing its own |
+| `notifications()` | Registering its [Notification Groups](../core/notifications.md) and posting to them |
+| `banners()` | Showing Banners above the central widget |
+| `appearance()` | Adding [Themes, Client Tokens and style sheets](../core/themes.md), and reading the active appearance |
 | `logger()`, `logger(name)` | The logger `<Plugin ID>`, and loggers `<Plugin ID>.<name>` for its parts |
 | `versionableSettings()`, `unversionableSettings()` | Its own part `Plugins/<Plugin ID>` of [both stores](../core/settings/settings-interface.md#the-two-settings-stores) |
 | `dialogParent()` | The parent for its dialogs |
 
-- After `stop()` or a failed `start()`, and before it destroys the Plugin object, aIDE removes the Plugin's actions (from the registry, menus and toolbars), menu entries and Tool Windows, whose content, title actions and options menu entries are destroyed. The Plugin still owns its `QAction`s. Shortcuts the user changed, the places of the Tool Windows and the Plugin's settings are kept.
+- After `stop()` or a failed `start()`, and before it destroys the Plugin object, aIDE removes what the Plugin added. The Plugin still owns its `QAction`s. The user's choices are kept.
+
+  | Contribution | On removal |
+  |--------------|------------|
+  | Actions | Removed from the registry, menus and toolbars; shortcuts the user changed are kept |
+  | Menu entries | Removed |
+  | Tool Windows | Closed, content, title actions and options menu entries destroyed; place kept |
+  | Settings pages | Removed, also from an open Settings dialog |
+  | Notification Groups | Removed from the Notifications page; the user's choices are kept. Their notifications stay in the log without their buttons; their balloons are closed |
+  | Banners | Closed |
+  | Themes, Client Tokens, style sheets | Removed, and the appearance applied once. An active Theme of the Plugin falls back to System; the user's saved choice applies again when the Plugin runs again |
 - The Plugin cleans up what aIDE can't see: its threads, timers, connections and own windows.
-- The first level of the IDs of actions, submenus and Tool Windows must be the Plugin ID. Others are refused and logged as errors. So is changing the actions and Tool Windows of others.
+- The first level of the IDs of actions, submenus, Tool Windows and Notification Groups must be the Plugin ID. Others are refused and logged as errors. So is changing or removing what others added. Settings page groups and Theme names are free, but the first registration keeps a settings page group, a Theme name or a token name: the Plugin's call then returns `false` and logs an error naming the Plugin, which keeps running. A Plugin posts only to the Notification Groups it registered.
+- What a Plugin adds to the appearance in `start()` is applied once, when `start()` returns; a Theme of the Plugin that is the user's saved choice becomes active then.
+- The Plugin Context leaves out what only your application and the user decide: replacing the central widget, switching the active Theme or font, changing shortcuts of existing actions, Do Not Disturb, clearing the notification log, and applying or editing Tool Window Layouts.
 - The Plugin can add and remove things from `start()` until `stop()` returns, on the GUI thread only. Loggers work on every thread, also after `stop()`.
-- `actions()`, `menus()` and `toolWindows()` return the interfaces `ActionContributionsInterface`, `MenuContributionsInterface` and `ToolWindowContributionsInterface`. `ActionRegistryInterface` and `ToolWindowManagerInterface` extend them, so a helper function that takes one of them works for your application and for Plugins.
+- `actions()`, `menus()`, `toolWindows()`, `notifications()`, `banners()` and `appearance()` return the interfaces `ActionContributionsInterface`, `MenuContributionsInterface`, `ToolWindowContributionsInterface`, `NotificationContributionsInterface`, `BannerContributionsInterface` and `AppearanceContributionsInterface`. `ActionRegistryInterface`, `ToolWindowManagerInterface`, `NotificationManagerInterface`, `MainWindowInterface` and `AppearanceManager` extend them, so a helper function that takes one of them works for your application and for Plugins. `settingsPages()` returns a `SettingsPageContributionsInterface`, whose `addPage()` returns `false` where `SettingsPageRegistry::addPage()` throws.
 
 ### Installing a Plugin
 

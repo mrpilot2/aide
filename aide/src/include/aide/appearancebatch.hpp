@@ -11,14 +11,15 @@ namespace aide
      * @brief Applies the appearance once for several changes made while the
      * batch exists.
      *
-     * Adding or removing a Client Token or style sheet, or removing the
-     * active Theme, re-applies the active Theme. Inside a batch that happens
+     * Adding or removing a Client Token or style sheet, removing the active
+     * Theme, or registering the user's saved Theme, which makes it active,
+     * re-applies the active Theme. Inside a batch that happens
      * once, when the outermost batch is destroyed, and not at all if nothing
      * changed. Until then color(), metric(), colorScheme() and the application
      * style sheet keep their previous values.
      *
-     * AppearanceManager::applyAppearance() still applies at once, and so does
-     * registering the user's saved Theme. The manager must outlive the batch.
+     * AppearanceManager::applyAppearance() still applies at once. The manager
+     * must outlive the batch.
      */
     class AIDECORE_EXPORT AppearanceBatch
     {

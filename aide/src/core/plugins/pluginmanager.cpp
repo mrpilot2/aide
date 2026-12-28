@@ -14,6 +14,7 @@
 #include <QElapsedTimer>
 #include <QFileInfo>
 
+#include <aide/appearancebatch.hpp>
 #include <type_traits>
 
 #include "applicationlibraries.hpp"
@@ -483,6 +484,9 @@ std::optional<PluginRecord> PluginManager::plugin(const PluginId& id) const
 
 void PluginManager::start(Entry& entry)
 {
+    // What the plugin adds, or what is removed after it failed, is applied
+    // once.
+    const AppearanceBatch appearance{m_contextResources.appearanceManager};
     QElapsedTimer timer;
     timer.start();
     const auto failure  = tryStart(entry);

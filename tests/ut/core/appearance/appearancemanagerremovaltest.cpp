@@ -303,3 +303,29 @@ TEST_CASE("AppearanceManager reports a Color Scheme change of the fallback",
     REQUIRE(spy.count() == 1);
     REQUIRE(manager.colorScheme() == systemScheme);
 }
+
+TEST_CASE(
+    "AppearanceManager applies a saved Theme registered in a batch once, "
+    "at its end",
+    "[AppearanceManager]")
+{
+    auto settings = std::make_shared<MockSettings>();
+    settings->setValue(HierarchicalId("Appearance")("Theme"), PLUGIN_THEME);
+    AppearanceManager manager{settings};
+    REQUIRE(manager.activeThemeName() == "System");
+    const QSignalSpy applied(&manager, &AppearanceManager::appearanceChanged);
+
+    {
+        const AppearanceBatch batch{manager};
+        manager.defineToken("diff-added", QColor("#00ff00"), QColor("#008800"));
+        manager.registerTheme(pluginTheme());
+        manager.addStyleSheet("QLabel { color: ${diff-added}; }");
+        REQUIRE(applied.count() == 0);
+    }
+
+    REQUIRE(applied.count() == 1);
+    REQUIRE(manager.activeThemeName() == PLUGIN_THEME);
+    REQUIRE(manager.color("accent") == QColor("#123456"));
+    REQUIRE(manager.colorScheme() == ColorScheme::Dark);
+    REQUIRE(qApp->styleSheet().contains("QLabel { color: #008800; }"));
+}

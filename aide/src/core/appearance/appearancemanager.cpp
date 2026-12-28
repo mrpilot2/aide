@@ -112,13 +112,14 @@ AppearanceManager::AppearanceManager(
     restoreFromSettings();
 }
 
-void AppearanceManager::registerTheme(Theme theme)
+bool AppearanceManager::registerTheme(Theme theme)
 {
     const auto themeName = theme.name;
-    if (!addTheme(std::move(theme))) { return; }
+    if (!addTheme(std::move(theme))) { return false; }
 
     honorPersistedThemeIfPending(themeName);
     emit themesChanged();
+    return true;
 }
 
 bool AppearanceManager::removeTheme(const QString& name)
@@ -160,20 +161,14 @@ void AppearanceManager::honorPersistedThemeIfPending(const QString& themeName)
 {
     // The saved Theme may be missing for a while: when it is registered only
     // after the constructor ran restoreFromSettings(), or when it was removed.
-    // System stands in for it until it is (back) here.
+    // System stands in for it until it is (back) here. The saved font is
+    // active already.
     const auto savedTheme = savedThemeName();
     if (savedTheme != themeName || m_activeThemeName == savedTheme) { return; }
 
-    const auto appFont = QApplication::font();
-    const QString family =
-        m_settings
-            ->value(settingsKeys().fontFamily,
-                    aide::design::preferredBodyFamily(appFont.family()))
-            .toString();
-    const int size =
-        m_settings->value(settingsKeys().fontSize, appFont.pointSize()).toInt();
-
-    applyAppearance(savedTheme, family, size);
+    m_activeThemeName = savedTheme;
+    updateSystemThemeConnection();
+    refreshAppearance();
 }
 
 void AppearanceManager::addIconSearchPath(const QString& themeName,
@@ -240,16 +235,17 @@ QColor AppearanceManager::color(const QString& tokenName) const
     return {};
 }
 
-void AppearanceManager::defineToken(const QString& name,
+bool AppearanceManager::defineToken(const QString& name,
                                     const QColor& lightValue,
                                     const QColor& darkValue)
 {
     if (!addClientToken(
             {.name = name, .light = lightValue, .dark = darkValue})) {
-        return;
+        return false;
     }
 
     refreshAppearance();
+    return true;
 }
 
 bool AppearanceManager::removeToken(const QString& name)

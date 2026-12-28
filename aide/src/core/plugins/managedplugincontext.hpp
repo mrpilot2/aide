@@ -11,20 +11,29 @@
 #include <aide/plugincontext.hpp>
 #include <aide/plugindescriptor.hpp>
 
+#include "contributiongate.hpp"
+#include "pluginappearance.hpp"
+#include "pluginbanners.hpp"
 #include "plugincontributions.hpp"
+#include "pluginnotifications.hpp"
 #include "pluginsettings.hpp"
+#include "pluginsettingspages.hpp"
 
 class QWidget;
 
 namespace aide
 {
     class ActionRegistryInterface;
+    class AppearanceManager;
+    class NotificationManagerInterface;
     class SettingsInterface;
     class ToolWindowManagerInterface;
 } // namespace aide
 
 namespace aide::core
 {
+    class SettingsPageRegistry;
+
     /// What Plugins get access to, limited by their Plugin Contexts. The
     /// referenced objects must outlive the contexts.
     struct PluginContextResources
@@ -34,6 +43,11 @@ namespace aide::core
         SettingsInterface& versionableSettings;
         SettingsInterface& unversionableSettings;
         QPointer<QWidget> dialogParent;
+        SettingsPageRegistry& settingsPageRegistry;
+        NotificationManagerInterface& notificationManager;
+        /// Shows the Banners of one Plugin; empty if there are none.
+        RemovableBannersFactory createBanners;
+        AppearanceManager& appearanceManager;
         /// Returns the logger with the given name, the same one for the same
         /// name. Called on any thread.
         std::function<LoggerPtr(const std::string&)> createLogger;
@@ -72,6 +86,16 @@ namespace aide::core
 
         [[nodiscard]] ToolWindowContributionsInterface& toolWindows() override;
 
+        [[nodiscard]] SettingsPageContributionsInterface& settingsPages()
+            override;
+
+        [[nodiscard]] NotificationContributionsInterface& notifications()
+            override;
+
+        [[nodiscard]] BannerContributionsInterface& banners() override;
+
+        [[nodiscard]] AppearanceContributionsInterface& appearance() override;
+
     private:
         PluginDescriptor m_descriptor;
         // The Plugin ID as a level of HierarchicalIds, which don't copy it.
@@ -80,7 +104,12 @@ namespace aide::core
         LoggerPtr m_pluginLogger;
         PluginSettings m_versionableSettings;
         PluginSettings m_unversionableSettings;
+        ContributionGate m_gate;
         PluginContributions m_contributions;
+        PluginSettingsPages m_settingsPages;
+        PluginNotifications m_notifications;
+        PluginBanners m_banners;
+        PluginAppearance m_appearance;
     };
 } // namespace aide::core
 

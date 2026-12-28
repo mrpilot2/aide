@@ -4,11 +4,15 @@
 #include <string>
 
 #include <aide/actioncontributionsinterface.hpp>
+#include <aide/appearancecontributionsinterface.hpp>
+#include <aide/bannercontributionsinterface.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/loggerinterface.hpp>
 #include <aide/menucontributionsinterface.hpp>
+#include <aide/notificationcontributionsinterface.hpp>
 #include <aide/plugindescriptor.hpp>
 #include <aide/settingsinterface.hpp>
+#include <aide/settingspagecontributionsinterface.hpp>
 #include <aide/toolwindowcontributionsinterface.hpp>
 
 class QWidget;
@@ -24,15 +28,24 @@ namespace aide
      * just the loggers work on every thread.
      *
      * After stop() or a failed start(), and before it destroys the Plugin
-     * object, aIDE removes what the Plugin added through actions(), menus()
-     * and toolWindows(). Shortcuts the user changed and the place of Tool
-     * Windows stay stored, for the next time the Plugin runs. Additions at any
-     * other time or on another thread are refused and logged as errors; the
-     * settings don't check that.
+     * object, aIDE removes what the Plugin added through the interfaces
+     * below. The user's choices, such as changed shortcuts, the place of Tool
+     * Windows, the settings of Notification Groups and the saved Theme, stay
+     * stored, for the next time the Plugin runs. Additions at any other time
+     * or on another thread are refused and logged as errors; the settings
+     * don't check that.
      *
-     * The IDs of a Plugin's actions, submenus and Tool Windows must have its
-     * Plugin ID as their first level, see makeId(). Others are refused and
-     * logged as errors.
+     * The IDs of a Plugin's actions, submenus, Tool Windows and Notification
+     * Groups must have its Plugin ID as their first level, see makeId().
+     * Others are refused and logged as errors, like changes to what others
+     * added. A settings page group, Theme name or token name in use stays with
+     * its first registration: the Plugin's call returns false and logs an
+     * error.
+     *
+     * Replacing the central widget, switching the active Theme or font,
+     * changing shortcuts of existing actions, Do Not Disturb, clearing the
+     * notification log and Tool Window Layouts are left to the client and the
+     * user.
      */
     class PluginContext
     {
@@ -92,6 +105,48 @@ namespace aide
          */
         [[nodiscard]] virtual ToolWindowContributionsInterface&
         toolWindows() = 0;
+
+        /**
+         * @brief Adds pages to the Settings dialog, and removes the
+         * Plugin's own ones.
+         *
+         * Their groups needn't start with the Plugin ID. The application's
+         * Plugins page is applied last, so a Plugin's page is saved before
+         * it disappears.
+         */
+        [[nodiscard]] virtual SettingsPageContributionsInterface&
+        settingsPages() = 0;
+
+        /**
+         * @brief Registers Notification Groups and posts notifications to
+         * them.
+         *
+         * The Plugin posts to and removes notifications of the groups it
+         * registered only. When the Plugin is stopped, its notifications stay
+         * in the log, without their buttons, and their balloons are closed.
+         * The user's choices for its groups stay stored.
+         */
+        [[nodiscard]] virtual NotificationContributionsInterface&
+        notifications() = 0;
+
+        /// Shows Banners above the main window's central widget, and closes
+        /// the Plugin's own ones. Those still shown when the Plugin is
+        /// stopped are closed.
+        [[nodiscard]] virtual BannerContributionsInterface& banners() = 0;
+
+        /**
+         * @brief Adds Themes, Client Tokens and style sheets, and removes the
+         * Plugin's own ones.
+         *
+         * What the Plugin adds in start() is applied once, when start()
+         * returns; a Theme that is the user's saved choice becomes active
+         * then. When the Plugin is stopped, its Themes, tokens and style
+         * sheets are removed and the appearance is applied once; if its Theme
+         * was active, the System Theme takes its place until the Plugin runs
+         * again.
+         */
+        [[nodiscard]] virtual AppearanceContributionsInterface&
+        appearance() = 0;
     };
 } // namespace aide
 

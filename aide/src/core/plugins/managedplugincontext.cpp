@@ -8,12 +8,16 @@
 #include <aide/pluginid.hpp>
 
 using aide::ActionContributionsInterface;
+using aide::AppearanceContributionsInterface;
+using aide::BannerContributionsInterface;
 using aide::HierarchicalId;
 using aide::LoggerPtr;
 using aide::MenuContributionsInterface;
+using aide::NotificationContributionsInterface;
 using aide::PluginDescriptor;
 using aide::PluginId;
 using aide::SettingsInterface;
+using aide::SettingsPageContributionsInterface;
 using aide::ToolWindowContributionsInterface;
 using aide::core::ManagedPluginContext;
 
@@ -37,13 +41,26 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
     , m_pluginLogger{m_resources.createLogger(m_idLevel)}
     , m_versionableSettings{m_resources.versionableSettings, m_idLevel}
     , m_unversionableSettings{m_resources.unversionableSettings, m_idLevel}
-    , m_contributions{m_idLevel, m_resources.actionRegistry,
-                      m_resources.toolWindowManager, std::move(logger)}
+    , m_gate{m_idLevel, std::move(logger)}
+    , m_contributions{m_gate, m_resources.actionRegistry,
+                      m_resources.toolWindowManager}
+    , m_settingsPages{m_gate, m_resources.settingsPageRegistry}
+    , m_notifications{m_gate, m_resources.notificationManager}
+    , m_banners{m_gate, m_resources.createBanners ? m_resources.createBanners()
+                                                  : nullptr}
+    , m_appearance{m_gate, m_resources.appearanceManager}
 {}
 
 void ManagedPluginContext::removeContributions()
 {
+    // First, so that plugin code that runs meanwhile, such as the destructor of
+    // a Tool Window's content, changes nothing.
+    m_gate.close();
+    m_banners.removeAll();
+    m_notifications.removeAll();
     m_contributions.removeAll();
+    m_settingsPages.removeAll();
+    m_appearance.removeAll();
 }
 
 const PluginDescriptor& ManagedPluginContext::descriptor() const
@@ -94,4 +111,24 @@ MenuContributionsInterface& ManagedPluginContext::menus()
 ToolWindowContributionsInterface& ManagedPluginContext::toolWindows()
 {
     return m_contributions;
+}
+
+SettingsPageContributionsInterface& ManagedPluginContext::settingsPages()
+{
+    return m_settingsPages;
+}
+
+NotificationContributionsInterface& ManagedPluginContext::notifications()
+{
+    return m_notifications;
+}
+
+BannerContributionsInterface& ManagedPluginContext::banners()
+{
+    return m_banners;
+}
+
+AppearanceContributionsInterface& ManagedPluginContext::appearance()
+{
+    return m_appearance;
 }

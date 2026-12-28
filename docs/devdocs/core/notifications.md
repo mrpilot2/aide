@@ -41,7 +41,7 @@ Register groups before posting to them, normally once at startup.
 app.notificationManager().removeGroup(aide::HierarchicalId("myapp.build"));
 ```
 
-The group leaves the Notifications settings page at once, also while the Settings dialog is open. The user's saved choices for it are kept and apply again if you register the group again. Its notifications stay in the log.
+The group leaves the Notifications settings page at once, also while the Settings dialog is open. The user's saved choices for it are kept and apply again if you register the group again. Its notifications stay in the log but lose their buttons, whose handlers may belong to what was switched off, and their balloons are closed.
 
 ### Posting
 

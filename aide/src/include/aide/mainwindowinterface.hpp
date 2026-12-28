@@ -6,6 +6,7 @@
 #include <QMainWindow>
 
 #include <aide/aidecore_export.h>
+#include <aide/bannercontributionsinterface.hpp>
 #include <aide/notificationtype.hpp>
 
 class QString;
@@ -19,7 +20,11 @@ namespace aide::widgets
 
 namespace aide::core
 {
-    class AIDECORE_EXPORT MainWindowInterface : public QMainWindow
+    // addBanner() and removeBanner() are inherited from
+    // BannerContributionsInterface.
+    class AIDECORE_EXPORT MainWindowInterface
+        : public QMainWindow
+        , public BannerContributionsInterface
     {
     public:
         explicit MainWindowInterface(QWidget* parent = nullptr);
@@ -60,11 +65,6 @@ namespace aide::core
 
         virtual void restoreGeometryAndState(QByteArray geometry,
                                              QByteArray state) = 0;
-
-        virtual aide::widgets::Banner* addBanner(NotificationType type,
-                                                 const QString& message) = 0;
-
-        virtual void removeBanner(aide::widgets::Banner* banner) = 0;
 
         /**
          * @brief The aIDE-owned notification log view (#155), already wired

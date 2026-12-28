@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <ranges>
+#include <utility>
 
 #include <aide/notificationmanager.hpp>
 
@@ -90,6 +91,9 @@ void NotificationLogModel::onNotificationUpdated(NotificationId id)
     const int row = rowOf(id);
     if (row < 0) { return; }
 
+    if (auto notification = m_manager.notification(id)) {
+        m_entries.at(static_cast<std::size_t>(row)) = std::move(*notification);
+    }
     const QModelIndex changed = index(row);
     emit dataChanged(changed, changed);
 }

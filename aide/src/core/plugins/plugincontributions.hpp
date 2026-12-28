@@ -11,12 +11,11 @@
 
 #include <aide/actioncontributionsinterface.hpp>
 #include <aide/hierarchicalid.hpp>
-#include <aide/loggerinterface.hpp>
 #include <aide/menucontributionsinterface.hpp>
 #include <aide/menuentryhandle.hpp>
 #include <aide/toolwindowcontributionsinterface.hpp>
 
-class QThread;
+#include "contributiongate.hpp"
 
 namespace aide
 {
@@ -30,8 +29,7 @@ namespace aide::core
      * @brief Passes what a Plugin adds on to the application's registries, and
      * remembers it to remove it again.
      *
-     * Refuses IDs that don't belong to the Plugin, calls on other threads
-     * than the one it was created on, and calls after removeAll().
+     * Refuses what @p gate refuses, and IDs that don't belong to the Plugin.
      */
     class PluginContributions
         : public ActionContributionsInterface
@@ -39,13 +37,12 @@ namespace aide::core
         , public ToolWindowContributionsInterface
     {
     public:
-        /// @param pluginId must outlive this object, like the registries.
-        PluginContributions(const char* pluginId,
+        /// @param gate must outlive this object, like the registries.
+        PluginContributions(const ContributionGate& gate,
                             ActionRegistryInterface& actionRegistry,
-                            ToolWindowManagerInterface& toolWindowManager,
-                            LoggerPtr logger);
+                            ToolWindowManagerInterface& toolWindowManager);
 
-        /// Removes everything the Plugin added and accepts nothing more.
+        /// Removes everything the Plugin added. Close the gate before.
         void removeAll();
 
         void registerAction(QAction* action,
@@ -103,21 +100,6 @@ namespace aide::core
             const HierarchicalId& id) override;
 
     private:
-        /// Whether the plugin may add something now; logs an error if not.
-        [[nodiscard]] bool canContribute() const;
-
-        /// The same for something with the given ID.
-        [[nodiscard]] bool canContribute(const HierarchicalId& id) const;
-
-        /// Whether to remove what the plugin says: not again while or after
-        /// removeAll() does, which is no error.
-        [[nodiscard]] bool canRemove() const;
-
-        [[nodiscard]] bool isOnGuiThread() const;
-
-        /// Whether the ID starts with the Plugin ID; logs an error if not.
-        [[nodiscard]] bool isOwn(const HierarchicalId& id) const;
-
         MenuEntryHandle remember(MenuEntryHandle entry);
 
         /// Remembers the Tool Window that @p add adds; returns whether it did.
@@ -128,13 +110,9 @@ namespace aide::core
         /// destroy it before the plugin object.
         void watch(QObject* object);
 
-        const char* m_pluginId;
+        const ContributionGate& m_gate;
         ActionRegistryInterface& m_actionRegistry;
         ToolWindowManagerInterface& m_toolWindowManager;
-        LoggerPtr m_logger;
-        // The application uses plugins on the GUI thread only.
-        const QThread* m_guiThread;
-        bool m_open{true};
         std::vector<HierarchicalId> m_actions;
         std::vector<MenuEntryHandle> m_menuEntries;
         std::vector<HierarchicalId> m_toolWindows;

@@ -48,7 +48,10 @@ target_sources(
     platform/osurllauncher.cpp
     platform/urllauncherresolver.cpp
     plugins/applicationlibraries.cpp
+    plugins/pluginappearance.cpp
+    plugins/pluginbanners.cpp
     plugins/buildvalues.cpp
+    plugins/contributiongate.cpp
     plugins/enabledchoices.cpp
     plugins/installlocations.cpp
     plugins/managedplugincontext.cpp
@@ -57,9 +60,11 @@ target_sources(
     plugins/plugindescriptorreader.cpp
     plugins/pluginlistinterface.cpp
     plugins/pluginmanager.cpp
+    plugins/pluginnotifications.cpp
     plugins/pluginproblemsnotifier.cpp
     plugins/pluginrecord.cpp
     plugins/pluginsettings.cpp
+    plugins/pluginsettingspages.cpp
     plugins/qtpluginloader.cpp
     # Icon theme resource lives with AppearanceManager, which activates
     # the aide-dark / aide-light themes and must be able to resolve
@@ -115,6 +120,8 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/aideconstants.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/aidesettingsprovider.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearancebatch.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearancecontributionsinterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/bannercontributionsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearancemanager.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/appearanceregistrations.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/applicationconfig.hpp
@@ -135,6 +142,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationdisplaytype.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationgroup.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationid.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationcontributionsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationmanager.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationmanagerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationtype.hpp
@@ -148,6 +156,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginrules.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginsdkinfo.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingsinterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingspagecontributionsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/stylesheethandle.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/theme.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/themetokens.hpp

@@ -166,7 +166,8 @@ The same three calls exist on `app.appearanceManager()` for contributions made
 later, for example by a plugin: `defineToken()`, `addStyleSheet()` and
 `registerTheme()`. Each re-applies the active Theme immediately and emits
 `appearanceChanged()`. A Theme registered at runtime that is the persisted
-choice is applied when it is registered.
+choice is applied when it is registered. `registerTheme()` and `defineToken()`
+return `false` when the name is in use: the first registration keeps it.
 
 ### Removing contributions
 
@@ -201,8 +202,10 @@ Each returns `false` if there was nothing to remove. On its own, each call
 re-applies the active Theme if the change affects it. An `AppearanceBatch`
 (`aide/appearancebatch.hpp`) puts that off until the batch is destroyed, which
 also avoids warnings about a token that is removed before the style sheet using
-it. It works the same for adding tokens and style sheets; registering the
-user's saved Theme still applies at once.
+it. It works the same for adding tokens and style sheets, and for registering
+the user's saved Theme: it becomes active at once and is applied with the rest
+at the end of the batch. aIDE applies what a plugin adds in `start()` this way,
+so a plugin's saved Theme appears without a flash of another one.
 
 ### Errors
 

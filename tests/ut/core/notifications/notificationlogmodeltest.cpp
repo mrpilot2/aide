@@ -3,6 +3,7 @@
 #include <QSignalSpy>
 
 #include <aide/hierarchicalid.hpp>
+#include <aide/notificationgroup.hpp>
 #include <aide/notificationmanager.hpp>
 
 #include "mocksettings.hpp"
@@ -10,6 +11,7 @@
 
 using aide::HierarchicalId;
 using aide::Notification;
+using aide::NotificationGroup;
 using aide::NotificationManager;
 using aide::NotificationType;
 using aide::core::NotificationLogModel;
@@ -117,4 +119,26 @@ TEST_CASE("A live NotificationLogModel", "[NotificationLogModel]")
 
         REQUIRE(spy.count() == 1);
     }
+}
+
+TEST_CASE(
+    "A NotificationLogModel entry loses its buttons when its group is "
+    "removed",
+    "[NotificationLogModel]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    const HierarchicalId groupId{"build"};
+    const NotificationLogModel model{manager};
+    manager.registerGroup(
+        NotificationGroup{.id = groupId, .displayName = "Build"});
+    auto notification = makeNotification(groupId, "First");
+    notification.actions.push_back({.title = "Open", .handler = [] {
+                                    }});
+    manager.post(notification);
+
+    manager.removeGroup(groupId);
+
+    REQUIRE(model.notificationAt(0).title == "First");
+    REQUIRE(model.notificationAt(0).actions.empty());
 }

@@ -54,6 +54,7 @@ target_sources(
     notificationstoolwindow.cpp
     thirdpartylicensesdialog.cpp
     toolwindowlayoutnamedialog.cpp
+    trackedbanners.cpp
     settings/appearancepage.cpp
     settings/changedetector.cpp
     settings/settingsdialog.cpp

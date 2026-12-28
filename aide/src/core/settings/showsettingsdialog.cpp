@@ -495,7 +495,13 @@ void ShowSettingsDialog::resetModifiedSettingsPages() const
 
 void ShowSettingsDialog::applyModifiedSettingsPages()
 {
-    for (const auto& page : pagesSnapshot()) {
+    // The Plugins page last: applying it can stop a plugin, whose own page
+    // must have been saved before it disappears.
+    auto pages = pagesSnapshot();
+    std::ranges::stable_partition(pages, [](const auto& page) {
+        return page->group() != constants::CONSTANTS().SETTINGS_PLUGINS;
+    });
+    for (const auto& page : pages) {
         // A page removed by an earlier page's apply() is skipped: its owner
         // (e.g. a stopped plugin) may no longer expect calls.
         if (page->isModified() && isRegistered(page)) {

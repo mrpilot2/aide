@@ -29,6 +29,17 @@ bool NotificationManager::removeGroup(const HierarchicalId& id)
 {
     if (m_groups.erase(id) == 0) { return false; }
 
+    // Their handlers may belong to whoever goes with the group, such as a
+    // stopped plugin.
+    for (auto& [notificationId, entry] : m_log) {
+        if (entry.notification.groupId != id ||
+            entry.notification.actions.empty()) {
+            continue;
+        }
+        entry.notification.actions.clear();
+        emit notificationUpdated(notificationId);
+    }
+
     emit groupRemoved(id);
     return true;
 }

@@ -163,3 +163,29 @@ TEST_CASE("A NotificationBalloonHost's placement setting",
         REQUIRE(liveBalloonCount(anchor) == before + 1);
     }
 }
+
+TEST_CASE("A NotificationBalloonHost closes the balloons of a removed group",
+          "[NotificationBalloonHost]")
+{
+    MockSettings settings;
+    NotificationManager manager{settings};
+    QWidget anchor;
+    const NotificationBalloonHost host{manager, settings, &anchor};
+    QObject::connect(&manager, &NotificationManager::notificationPosted, &host,
+                     &NotificationBalloonHost::onNotificationPosted);
+    QObject::connect(&manager, &NotificationManager::groupRemoved, &host,
+                     &NotificationBalloonHost::onGroupRemoved);
+    for (const auto* id : {"build", "vcs"}) {
+        manager.registerGroup(NotificationGroup{
+            .id                 = HierarchicalId(id),
+            .displayName        = id,
+            .defaultDisplayType = NotificationDisplayType::StickyBalloon});
+    }
+    manager.post(makeNotification(HierarchicalId("build")));
+    manager.post(makeNotification(HierarchicalId("vcs")));
+    manager.post(makeNotification(HierarchicalId("build")));
+
+    manager.removeGroup(HierarchicalId("build"));
+
+    REQUIRE(liveBalloonCount(anchor) == 1);
+}

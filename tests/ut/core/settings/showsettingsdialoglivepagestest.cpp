@@ -263,6 +263,32 @@ TEST_CASE("Removing a page during OK skips the removed page")
     REQUIRE(third->wasApplyCalled());
 }
 
+TEST_CASE("The Plugins page is applied after every other page")
+{
+    Fixture fix;
+    auto& registry           = fix.registry;
+    const auto pluginsPage   = fix.addPage("Plugins");
+    const auto pluginOwnPage = fix.addPage("Models");
+    bool ownPageAppliedFirst{false};
+    // Disabling the plugin removes its page.
+    pluginsPage->setApplyHook(
+        [&registry, &pluginOwnPage, &ownPageAppliedFirst] {
+            ownPageAppliedFirst = pluginOwnPage->wasApplyCalled();
+            registry.removePage(HierarchicalId("Models"));
+        });
+
+    fix.view->simulateUserAcceptsDialog(true);
+    fix.view->simulateWhileOpen([&pluginsPage, &pluginOwnPage] {
+        pluginsPage->simulateModified(true);
+        pluginOwnPage->simulateModified(true);
+    });
+
+    fix.useCase.showSettingsDialog();
+
+    REQUIRE(pluginsPage->wasApplyCalled());
+    REQUIRE(ownPageAppliedFirst);
+}
+
 TEST_CASE("A closed settings dialog releases the selected page when removed")
 {
     Fixture fix;

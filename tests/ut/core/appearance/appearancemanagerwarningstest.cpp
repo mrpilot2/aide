@@ -170,3 +170,22 @@ TEST_CASE("AppearanceManager known lookups log no warning",
 
     REQUIRE_FALSE(logger->hasWarning());
 }
+
+TEST_CASE(
+    "AppearanceManager tells whether a Theme or Client Token was "
+    "registered",
+    "[AppearanceManager]")
+{
+    AppearanceManager manager{std::make_shared<MockSettings>()};
+
+    REQUIRE(manager.registerTheme(plainTheme("Solarized")));
+    REQUIRE(manager.defineToken("diff-added", QColor("#00ff00"),
+                                QColor("#008800")));
+
+    REQUIRE_FALSE(manager.registerTheme(plainTheme("Solarized")));
+    REQUIRE_FALSE(manager.registerTheme(plainTheme("Dark")));
+    REQUIRE_FALSE(manager.defineToken("diff-added", QColor("#ff0000"),
+                                      QColor("#880000")));
+    REQUIRE_FALSE(
+        manager.defineToken("accent", QColor("#ff0000"), QColor("#880000")));
+}

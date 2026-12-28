@@ -166,6 +166,11 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/enabledchoicestest.cpp
       core/plugins/pluginproblemsnotifiertest.cpp
       core/plugins/installlocationstest.cpp
+      core/plugins/plugincontextappearancetest.cpp
+      core/plugins/plugincontextbannerstest.cpp
+      core/plugins/plugincontextnotificationstest.cpp
+      core/plugins/plugincontextreservedtest.cpp
+      core/plugins/plugincontextsettingspagestest.cpp
       core/plugins/plugincontexttest.cpp
       core/plugins/plugindescriptorreadertest.cpp
       core/plugins/pluginmanagertest.cpp
