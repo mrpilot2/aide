@@ -646,6 +646,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#install-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Locations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-plugins-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which Plugins run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#plugin-sdk" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -661,6 +683,28 @@
     <span class="md-ellipsis">
       
         Writing a Plugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plugin-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin Context
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing a Plugin
       
     </span>
   </a>
@@ -1930,6 +1974,28 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#install-locations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Install Locations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-plugins-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which Plugins run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#plugin-sdk" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1945,6 +2011,28 @@
     <span class="md-ellipsis">
       
         Writing a Plugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plugin-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin Context
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#installing-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing a Plugin
       
     </span>
   </a>
@@ -2161,33 +2249,83 @@
 <hr />
 <h2 id="plugins">Plugins<a class="headerlink" href="#plugins" title="Permanent link">&para;</a></h2>
 <p>A Plugin is a separately built shared library that adds to your application at run time. Plugins need aIDE built as shared libraries (<code>BUILD_SHARED_LIBS=ON</code>); with a static aIDE, enabling <code>Feature::Plugins</code> logs a warning and the application runs without Plugins.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">config</span><span class="p">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="o">::</span><span class="n">Feature</span><span class="o">::</span><span class="n">Plugins</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">      </span><span class="p">.</span><span class="n">addPluginLocation</span><span class="p">(</span><span class="s">"plugins"</span><span class="p">)</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">      </span><span class="p">.</span><span class="n">setPluginSdk</span><span class="p">(</span><span class="n">myapplication</span><span class="o">::</span><span class="n">pluginSdkInfo</span><span class="p">());</span><span class="w"> </span><span class="c1">// see "Plugin SDK" below</span>
-<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>
-<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="w"> </span><span class="nf">app</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
-<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
-<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">app</span><span class="p">.</span><span class="n">startPlugins</span><span class="p">();</span>
-<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">exec</span><span class="p">();</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/pluginrecord.hpp&gt;</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">config</span><span class="p">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="o">::</span><span class="n">Feature</span><span class="o">::</span><span class="n">Plugins</span><span class="p">,</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">      </span><span class="p">.</span><span class="n">addPluginLocation</span><span class="p">(</span><span class="s">"plugins"</span><span class="p">)</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">      </span><span class="p">.</span><span class="n">setPluginSdk</span><span class="p">(</span><span class="n">myapplication</span><span class="o">::</span><span class="n">pluginSdkInfo</span><span class="p">());</span><span class="w"> </span><span class="c1">// see "Plugin SDK" below</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="w"> </span><span class="nf">app</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="n">app</span><span class="p">.</span><span class="n">mainWindow</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">startPlugins</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="c1">// A Required Plugin that isn't running, see "Which Plugins run" below.</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="p">}</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">exec</span><span class="p">();</span>
 </code></pre></div>
-<p>An Install Location is an absolute path or relative to the application's folder. aIDE looks for one folder per Plugin directly inside it, and there is no default Install Location. See <a href="../application-lifecycle/#plugins">Application Lifecycle</a> for when Plugins start and stop.</p>
+<p>See <a href="../application-lifecycle/#plugins">Application Lifecycle</a> for when Plugins start and stop, and how to read their states.</p>
+<h3 id="install-locations">Install Locations<a class="headerlink" href="#install-locations" title="Permanent link">&para;</a></h3>
+<p>An Install Location is an absolute path or relative to the application's folder. aIDE looks for one folder per Plugin directly inside it. There is no default Install Location; a folder that doesn't exist is skipped, and an empty path is ignored with a warning in the log.</p>
+<p>The environment variable <code>AIDE_PLUGIN_LOCATIONS</code> adds folders before yours, for example to run a Plugin from its build folder. It takes several paths separated like those in <code>PATH</code> (<code>:</code>, or <code>;</code> on Windows), and each one is logged. Relative paths are relative to the application's folder here too. Turn it off with <code>setPluginLocationsFromEnvironment(false)</code>.</p>
+<p>The order of the Install Locations matters when several hold a Plugin with the same Plugin ID:</p>
+<ul>
+<li>The first copy that is valid, compatible and accepted by your filter is used. The others are never loaded or listed, only logged.</li>
+<li>If no copy is usable, the first one is listed with the reason.</li>
+<li>Two copies in the same Install Location are both invalid; a usable copy in a later one is still used.</li>
+</ul>
+<h3 id="which-plugins-run">Which Plugins run<a class="headerlink" href="#which-plugins-run" title="Permanent link">&para;</a></h3>
+<p>A Plugin runs unless the user disabled it. Only choices the user made are saved, as <code>PluginChoices/&lt;Plugin ID&gt;</code> in the versionable settings, so all other Plugins follow your current configuration:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">config</span><span class="p">.</span><span class="n">requirePlugin</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginId</span><span class="p">{</span><span class="s">"com.example.core"</span><span class="p">})</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">      </span><span class="p">.</span><span class="n">setPluginDisabledByDefault</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginId</span><span class="p">{</span><span class="s">"com.example.experimental"</span><span class="p">})</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">      </span><span class="p">.</span><span class="n">setPluginFilter</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginDescriptor</span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">QString</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">          </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">isLicensed</span><span class="p">(</span><span class="n">plugin</span><span class="p">.</span><span class="n">id</span><span class="p">()))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">          </span><span class="k">return</span><span class="w"> </span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"Not included in your license"</span><span class="p">);</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">      </span><span class="p">})</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">      </span><span class="p">.</span><span class="n">setPluginGroupDisplayName</span><span class="p">(</span><span class="s">"Build Tools"</span><span class="p">,</span><span class="w"> </span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"Build Tools"</span><span class="p">));</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requirePlugin()</code></td>
+<td>A Required Plugin runs whatever the user chose; their choice is kept. It wins over <code>setPluginDisabledByDefault()</code>, with a warning in the log. <code>startPlugins()</code> returns the Required Plugins that aren't running, with the reasons</td>
+</tr>
+<tr>
+<td><code>setPluginDisabledByDefault()</code></td>
+<td>The Plugin runs only once the user enables it</td>
+</tr>
+<tr>
+<td><code>setPluginFilter()</code></td>
+<td>Called for each valid, compatible Plugin before any of its code runs. If it returns a reason, the Plugin is incompatible, with that reason. Refusing a Required Plugin is logged as an error and ignored</td>
+</tr>
+<tr>
+<td><code>setPluginGroupDisplayName()</code></td>
+<td>The translated name of a Plugin Group, which Plugins give in English</td>
+</tr>
+</tbody>
+</table>
+<p>A malformed Plugin ID is ignored with a warning in the log.</p>
 <h3 id="plugin-sdk">Plugin SDK<a class="headerlink" href="#plugin-sdk" title="Permanent link">&para;</a></h3>
 <p>Plugins are built against your application's Plugin SDK: a CMake package with the headers of your Services, your application ID and your Plugin API Version. One call creates it:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nb">project</span><span class="p">(</span><span class="s">MyApplication</span><span class="w"> </span><span class="s">VERSION</span><span class="w"> </span><span class="s">2.3.1</span><span class="p">)</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">aide_add_plugin_sdk</span><span class="p">(</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">  </span><span class="s">PluginSdk</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="s">NAMESPACE</span><span class="w"> </span><span class="s">MyApplication::</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">  </span><span class="s">PACKAGE</span><span class="w"> </span><span class="s">MyApplicationPluginSdk</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="s">APPLICATION_ID</span><span class="w"> </span><span class="s">com.example.myapplication</span>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="s">PLUGIN_API_VERSION</span><span class="w"> </span><span class="s">4</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="s">HEADERS</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">    </span><span class="s">BASE_DIRS</span><span class="w"> </span><span class="s">include</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="w">    </span><span class="s">FILES</span><span class="w"> </span><span class="s">include/myapplication/documentservice.hpp</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="w">  </span><span class="s">LIBRARIES</span><span class="w"> </span><span class="s">myapplication_services</span>
-<a id="__codelineno-5-13" name="__codelineno-5-13" href="#__codelineno-5-13"></a><span class="p">)</span>
-<a id="__codelineno-5-14" name="__codelineno-5-14" href="#__codelineno-5-14"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">myapplication</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">MyApplication::PluginSdk</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">project</span><span class="p">(</span><span class="s">MyApplication</span><span class="w"> </span><span class="s">VERSION</span><span class="w"> </span><span class="s">2.3.1</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">aide_add_plugin_sdk</span><span class="p">(</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="s">PluginSdk</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="s">NAMESPACE</span><span class="w"> </span><span class="s">MyApplication::</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">  </span><span class="s">PACKAGE</span><span class="w"> </span><span class="s">MyApplicationPluginSdk</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span><span class="s">APPLICATION_ID</span><span class="w"> </span><span class="s">com.example.myapplication</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="w">  </span><span class="s">PLUGIN_API_VERSION</span><span class="w"> </span><span class="s">4</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">  </span><span class="s">HEADERS</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="w">    </span><span class="s">BASE_DIRS</span><span class="w"> </span><span class="s">include</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="w">    </span><span class="s">FILES</span><span class="w"> </span><span class="s">include/myapplication/documentservice.hpp</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">  </span><span class="s">LIBRARIES</span><span class="w"> </span><span class="s">myapplication_services</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="p">)</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">myapplication</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">MyApplication::PluginSdk</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -2220,43 +2358,147 @@
 </tbody>
 </table>
 <p>Link the target to your application too, so that both sides use the same headers. The generated header <code>&lt;MyApplicationPluginSdk/pluginsdkinfo.hpp&gt;</code> defines <code>pluginSdkInfo()</code> in the C++ namespace <code>myapplication</code>, which is <code>NAMESPACE</code> in lower case. Pass its result to <code>setPluginSdk()</code>: without it no Plugin runs, and an error is logged.</p>
-<p>Installing your project installs the package. Its version is your <code>PROJECT_VERSION</code>, and only that exact version is compatible. It requires exactly the aIDE you built with and brings <code>aide_add_plugin()</code>, so it is usually all a Plugin author has to find. Only if your <code>LIBRARIES</code> publicly link something else than aIDE, <code>Qt6::Core</code> and <code>Qt6::Widgets</code>, for example <code>Qt6::Network</code>, must the author find that before your package.</p>
+<p>Installing your project installs the package. Its version is your <code>PROJECT_VERSION</code>, and only that exact version is compatible. It requires exactly the aIDE you built with and brings <code>aide_add_plugin()</code> and <code>aide_install_plugin()</code>, so it is usually all a Plugin author has to find. Only if your <code>LIBRARIES</code> publicly link something else than aIDE, <code>Qt6::Core</code> and <code>Qt6::Widgets</code>, for example <code>Qt6::Network</code>, must the author find that before your package.</p>
 <p>Use a <code>PROJECT_VERSION</code> of at most three parts: CMake ignores a fourth one when it compares the versions of packages.</p>
 <h3 id="writing-a-plugin">Writing a Plugin<a class="headerlink" href="#writing-a-plugin" title="Permanent link">&para;</a></h3>
 <p>A Plugin implements <code>aide::PluginInterface</code> (<code>aide/plugininterface.hpp</code>), describes itself in a <code>plugin.json</code>, and is built with <code>aide_add_plugin()</code>:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"com.acme.myplugin"</span><span class="p">,</span>
-<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Plugin"</span><span class="p">,</span>
-<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
-<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">  </span><span class="nt">"vendor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme"</span>
-<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"com.acme.myplugin"</span><span class="p">,</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">  </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"My Plugin"</span><span class="p">,</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.0.0"</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="nt">"vendor"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Acme"</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="p">}</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nb">find_package</span><span class="p">(</span><span class="s">MyApplicationPluginSdk</span><span class="w"> </span><span class="s">2.3.1</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nb">aide_add_plugin</span><span class="p">(</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="s">myplugin</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="s">SDK</span><span class="w"> </span><span class="s">MyApplication::PluginSdk</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">  </span><span class="s">DESCRIPTOR</span><span class="w"> </span><span class="s">plugin.json</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">  </span><span class="s">CLASS</span><span class="w"> </span><span class="s">acme::MyPlugin</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">  </span><span class="s">HEADER</span><span class="w"> </span><span class="s">myplugin.hpp</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">  </span><span class="s">SOURCES</span><span class="w"> </span><span class="s">myplugin.cpp</span>
-<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">find_package</span><span class="p">(</span><span class="s">MyApplicationPluginSdk</span><span class="w"> </span><span class="s">2.3.1</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="nb">aide_add_plugin</span><span class="p">(</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">  </span><span class="s">myplugin</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">  </span><span class="s">SDK</span><span class="w"> </span><span class="s">MyApplication::PluginSdk</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">  </span><span class="s">DESCRIPTOR</span><span class="w"> </span><span class="s">plugin.json</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span><span class="s">CLASS</span><span class="w"> </span><span class="s">acme::MyPlugin</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span><span class="s">HEADER</span><span class="w"> </span><span class="s">myplugin.hpp</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">  </span><span class="s">SOURCES</span><span class="w"> </span><span class="s">myplugin.cpp</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="p">)</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1">// myplugin.hpp</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/plugininterface.hpp&gt;</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">acme</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="p">{</span>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">MyPlugin</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginInterface</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="k">public</span><span class="o">:</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="w"> </span><span class="n">start</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">stop</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="p">};</span>
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="p">}</span><span class="w"> </span><span class="c1">// namespace acme</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">// myplugin.hpp</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/plugininterface.hpp&gt;</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">acme</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">{</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="k">class</span><span class="w"> </span><span class="nc">MyPlugin</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginInterface</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="k">public</span><span class="o">:</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="w"> </span><span class="n">start</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">        </span><span class="kt">void</span><span class="w"> </span><span class="nf">stop</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="p">};</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="p">}</span><span class="w"> </span><span class="c1">// namespace acme</span>
 </code></pre></div>
-<p><code>start()</code> returns <code>aide::PluginStartResult::success()</code>, or <code>failure(reason)</code> with a text for the user. The <code>aide::PluginContext</code> gives the Plugin its own descriptor and stays valid until <code>stop()</code> returns.</p>
+<p><code>start()</code> returns <code>aide::PluginStartResult::success()</code>, or <code>failure(reason)</code> with a text for the user. The <a href="#plugin-context">Plugin Context</a> gives the Plugin access to your application and stays valid until <code>stop()</code> returns.</p>
 <p>The library is written to <code>${CMAKE_BINARY_DIR}/plugins/&lt;Plugin ID&gt;/</code>, so <code>${CMAKE_BINARY_DIR}/plugins</code> works as an Install Location during development.</p>
+<h3 id="plugin-context">Plugin Context<a class="headerlink" href="#plugin-context" title="Permanent link">&para;</a></h3>
+<p><code>start()</code> receives an <code>aide::PluginContext</code> (<code>aide/plugincontext.hpp</code>), through which the Plugin does everything that concerns your application. Reaching the <code>Application</code> through <code>qApp</code> instead is not supported.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="w"> </span><span class="nf">MyPlugin::start</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">{</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="c1">// m_open is a QAction member of the Plugin.</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">open</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">makeId</span><span class="p">(</span><span class="s">"open-model"</span><span class="p">);</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">tools</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">makeId</span><span class="p">(</span><span class="s">"tools"</span><span class="p">);</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="n">actions</span><span class="p">().</span><span class="n">registerAction</span><span class="p">(</span><span class="o">&amp;</span><span class="n">m_open</span><span class="p">,</span><span class="w"> </span><span class="n">open</span><span class="p">,</span><span class="w"> </span><span class="s">"Opens a model"</span><span class="p">,</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">                                     </span><span class="p">{</span><span class="n">QKeySequence</span><span class="p">(</span><span class="n">Qt</span><span class="o">::</span><span class="n">CTRL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">Qt</span><span class="o">::</span><span class="n">Key_M</span><span class="p">)});</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="n">menus</span><span class="p">().</span><span class="n">addSubmenu</span><span class="p">(</span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">MENU_FILE</span><span class="p">,</span><span class="w"> </span><span class="n">tools</span><span class="p">,</span><span class="w"> </span><span class="n">tr</span><span class="p">(</span><span class="s">"CAD"</span><span class="p">),</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">                               </span><span class="n">CONSTANTS</span><span class="p">().</span><span class="n">FILE_QUIT</span><span class="p">);</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="n">menus</span><span class="p">().</span><span class="n">addActionToMenu</span><span class="p">(</span><span class="n">tools</span><span class="p">,</span><span class="w"> </span><span class="n">open</span><span class="p">);</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="n">toolWindows</span><span class="p">().</span><span class="n">registerToolWindow</span><span class="p">(</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">ToolWindowDescriptor</span><span class="p">{</span><span class="n">context</span><span class="p">.</span><span class="n">makeId</span><span class="p">(</span><span class="s">"parts"</span><span class="p">),</span><span class="w"> </span><span class="n">tr</span><span class="p">(</span><span class="s">"Parts"</span><span class="p">)},</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">        </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">PartsView</span><span class="p">;</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">versionableSettings</span><span class="p">().</span><span class="n">value</span><span class="p">(</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"unit"</span><span class="p">),</span><span class="w"> </span><span class="s">"mm"</span><span class="p">);</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="n">logger</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">info</span><span class="p">(</span><span class="s">"Using {}"</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">.</span><span class="n">toString</span><span class="p">().</span><span class="n">toStdString</span><span class="p">());</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="o">::</span><span class="n">success</span><span class="p">();</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Gives the Plugin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>descriptor()</code></td>
+<td>Its own Plugin Descriptor</td>
+</tr>
+<tr>
+<td><code>makeId()</code></td>
+<td>IDs that start with its Plugin ID</td>
+</tr>
+<tr>
+<td><code>actions()</code></td>
+<td>Registering its actions, see <a href="../../core/action-registry/">Action Registry</a></td>
+</tr>
+<tr>
+<td><code>menus()</code></td>
+<td>Adding actions, separators and its own submenus to any menu, see <a href="../../core/action-registry/#extending-an-existing-menu">Extending an existing menu</a></td>
+</tr>
+<tr>
+<td><code>toolWindows()</code></td>
+<td>Registering, showing and hiding its <a href="../../ui/tool-windows/">Tool Windows</a></td>
+</tr>
+<tr>
+<td><code>logger()</code>, <code>logger(name)</code></td>
+<td>The logger <code>&lt;Plugin ID&gt;</code>, and loggers <code>&lt;Plugin ID&gt;.&lt;name&gt;</code> for its parts</td>
+</tr>
+<tr>
+<td><code>versionableSettings()</code>, <code>unversionableSettings()</code></td>
+<td>Its own part <code>Plugins/&lt;Plugin ID&gt;</code> of <a href="../../core/settings/settings-interface/#the-two-settings-stores">both stores</a></td>
+</tr>
+<tr>
+<td><code>dialogParent()</code></td>
+<td>The parent for its dialogs</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>After <code>stop()</code> or a failed <code>start()</code>, and before it destroys the Plugin object, aIDE removes the Plugin's actions (from the registry, menus and toolbars), menu entries and Tool Windows, whose content, title actions and options menu entries are destroyed. The Plugin still owns its <code>QAction</code>s. Shortcuts the user changed, the places of the Tool Windows and the Plugin's settings are kept.</li>
+<li>The Plugin cleans up what aIDE can't see: its threads, timers, connections and own windows.</li>
+<li>The first level of the IDs of actions, submenus and Tool Windows must be the Plugin ID. Others are refused and logged as errors. So is changing the actions and Tool Windows of others.</li>
+<li>The Plugin can add and remove things from <code>start()</code> until <code>stop()</code> returns, on the GUI thread only. Loggers work on every thread, also after <code>stop()</code>.</li>
+<li><code>actions()</code>, <code>menus()</code> and <code>toolWindows()</code> return the interfaces <code>ActionContributionsInterface</code>, <code>MenuContributionsInterface</code> and <code>ToolWindowContributionsInterface</code>. <code>ActionRegistryInterface</code> and <code>ToolWindowManagerInterface</code> extend them, so a helper function that takes one of them works for your application and for Plugins.</li>
+</ul>
+<h3 id="installing-a-plugin">Installing a Plugin<a class="headerlink" href="#installing-a-plugin" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">aide_install_plugin</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="s">myplugin</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">plugins</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="s">LIBRARIES</span><span class="w"> </span><span class="s">myplugin_engine</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="p">)</span>
+</code></pre></div>
+<p>This installs the Plugin into <code>plugins/&lt;Plugin ID&gt;/</code>, so <code>plugins</code> is the Install Location; a relative one is below the install prefix. <code>LIBRARIES</code> are shared libraries of your project that the Plugin needs. They are installed next to it.</p>
+<p>A Plugin finds the libraries in its own folder on every platform, and that folder isn't searched for anything else in the process:</p>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux, macOS</td>
+<td><code>aide_install_plugin()</code> sets the run path of the Plugin and its <code>LIBRARIES</code> to their own folder (<code>$ORIGIN</code>, <code>@loader_path</code>), and on macOS their install names to <code>@rpath/…</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>aIDE searches the Plugin's folder while it loads the Plugin. In the build folder, put the DLLs next to the Plugin yourself, for example with <code>RUNTIME_OUTPUT_DIRECTORY</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Install prebuilt libraries into the same folder with <code>install(FILES)</code>. <code>aide_install_plugin()</code> doesn't collect what else the Plugin needs.</li>
+<li>Never bring Qt, aIDE, spdlog or fmt: Plugins use the application's copies. <code>aide_install_plugin()</code> refuses them as <code>LIBRARIES</code>, and the application logs a warning if it finds one in a Plugin's folder.</li>
+<li>If the application or another Plugin has already loaded a library of the same name, yours may not be used, whatever its version. Link libraries statically, with hidden symbols, where you can.</li>
+</ul>
+<p>A Plugin that the system can't load, because a library is missing or macOS refuses its signature, has failed, and its reason is the system's text. Windows doesn't name the missing library.</p>
 <h3 id="plugin-descriptor">Plugin Descriptor<a class="headerlink" href="#plugin-descriptor" title="Permanent link">&para;</a></h3>
 <p><code>plugin.json</code> is a JSON object whose values are all texts:</p>
 <table>
@@ -2385,37 +2627,37 @@
 <hr />
 <h2 id="overriding-the-url-launcher">Overriding the URL launcher<a class="headerlink" href="#overriding-the-url-launcher" title="Permanent link">&para;</a></h2>
 <p><code>ReportBugAction</code> (and any other feature that opens a URL) uses an OS-backed launcher by default. Substitute your own:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyUrlLauncher</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">UrlLauncherInterface</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">{</span>
-<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">public</span><span class="o">:</span>
-<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">openUrl</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">url</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
-<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">        </span><span class="c1">// custom handling, e.g. routing through an embedded browser</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
-<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="p">};</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>
-<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
-<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="n">config</span><span class="p">.</span><span class="n">setUrlLauncher</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MyUrlLauncher</span><span class="o">&gt;</span><span class="p">());</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyUrlLauncher</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">UrlLauncherInterface</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="p">{</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">public</span><span class="o">:</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">openUrl</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">url</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">        </span><span class="c1">// custom handling, e.g. routing through an embedded browser</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="p">};</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="n">config</span><span class="p">.</span><span class="n">setUrlLauncher</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MyUrlLauncher</span><span class="o">&gt;</span><span class="p">());</span>
 </code></pre></div>
 <p><code>urlLauncher()</code> returns <code>nullptr</code> if no override was set, in which case callers fall back to the default OS-backed launcher.</p>
 <hr />
 <h2 id="help">Help<a class="headerlink" href="#help" title="Permanent link">&para;</a></h2>
 <p>Help opens Help Pages from the client's own web help in the browser. It is <strong>active</strong> only when <code>Feature::Help</code> is enabled (the default) <strong>and</strong> a Help Base URL is set:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="n">config</span><span class="p">.</span><span class="n">setHelpBaseUrl</span><span class="p">(</span><span class="n">QUrl</span><span class="p">(</span><span class="s">"https://example.com/help"</span><span class="p">))</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">      </span><span class="p">.</span><span class="n">remapHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"keymap"</span><span class="p">},</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"shortcuts"</span><span class="p">})</span>
-<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">      </span><span class="p">.</span><span class="n">disableHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"notifications"</span><span class="p">})</span>
-<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">      </span><span class="p">.</span><span class="n">declareHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"workspace"</span><span class="p">});</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">config</span><span class="p">.</span><span class="n">setHelpBaseUrl</span><span class="p">(</span><span class="n">QUrl</span><span class="p">(</span><span class="s">"https://example.com/help"</span><span class="p">))</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">      </span><span class="p">.</span><span class="n">remapHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"keymap"</span><span class="p">},</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"shortcuts"</span><span class="p">})</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">      </span><span class="p">.</span><span class="n">disableHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"notifications"</span><span class="p">})</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">      </span><span class="p">.</span><span class="n">declareHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"workspace"</span><span class="p">});</span>
 </code></pre></div>
 <p>The help calls on <code>ApplicationConfig</code> are <code>setHelpBaseUrl()</code> / <code>helpBaseUrl()</code>, <code>remapHelpTopic()</code> / <code>remappedHelpTopic()</code>, <code>disableHelpTopic()</code> / <code>isHelpTopicDisabled()</code> and <code>declareHelpTopic()</code> / <code>declaredWidgetHelpTopics()</code>. Their rules, together with Help Topic IDs, settings page and widget topics and the matching <code>Application</code> calls, are described in the <a href="../../help/">Help API</a> chapter.</p>
 <hr />
 <h2 id="appearance">Appearance<a class="headerlink" href="#appearance" title="Permanent link">&para;</a></h2>
 <p>Client Tokens, client QSS and Themes registered on the config are in place before aIDE applies the persisted Theme for the first time, so it is applied once, complete, at startup:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">config</span><span class="p">.</span><span class="n">defineToken</span><span class="p">(</span><span class="s">"dps-bar"</span><span class="p">,</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">lightDpsBar</span><span class="p">),</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">darkDpsBar</span><span class="p">))</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">      </span><span class="p">.</span><span class="n">addStyleSheet</span><span class="p">(</span><span class="s">"QProgressBar#dpsBar::chunk { background: ${dps-bar}; }"</span><span class="p">)</span>
-<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">      </span><span class="p">.</span><span class="n">registerTheme</span><span class="p">(</span><span class="n">myTheme</span><span class="p">());</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">config</span><span class="p">.</span><span class="n">defineToken</span><span class="p">(</span><span class="s">"dps-bar"</span><span class="p">,</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">lightDpsBar</span><span class="p">),</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">darkDpsBar</span><span class="p">))</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">      </span><span class="p">.</span><span class="n">addStyleSheet</span><span class="p">(</span><span class="s">"QProgressBar#dpsBar::chunk { background: ${dps-bar}; }"</span><span class="p">)</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">      </span><span class="p">.</span><span class="n">registerTheme</span><span class="p">(</span><span class="n">myTheme</span><span class="p">());</span>
 </code></pre></div>
 <p><code>appearanceRegistrations()</code> returns everything registered, in order. Writing Themes, Client Tokens and client QSS is described in <a href="../../core/themes/">Themes and Styling</a>.</p>
 <hr />

@@ -12,7 +12,7 @@
         <meta name="author" content="Markus Reitböck">
       
       
-        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1PluginRecord/">
+        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1MenuContributionsInterface/">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>aide::core::PluginRecord - aIDE Developer Guide</title>
+        <title>classaide 1 1MenuContributionsInterface - aIDE Developer Guide</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#aidecorepluginrecord" class="md-skip">
+        <a href="#aidemenucontributionsinterface" class="md-skip">
           Skip to content
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              aide::core::PluginRecord
+              classaide 1 1MenuContributionsInterface
             
           </span>
         </div>
@@ -1729,10 +1729,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#public-attributes" class="md-nav__link">
+  <a href="#detailed-description" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Public Attributes
+        Detailed Description
       
     </span>
   </a>
@@ -1752,38 +1752,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#function-displayname" class="md-nav__link">
+  <a href="#function-menucontributionsinterface" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function displayName
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#public-attributes-documentation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Public Attributes Documentation
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Public Attributes Documentation">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#variable-librarypath" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        variable libraryPath
+        function ~MenuContributionsInterface
       
     </span>
   </a>
@@ -1791,10 +1763,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-descriptor" class="md-nav__link">
+  <a href="#function-addactiontomenu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable descriptor
+        function addActionToMenu
       
     </span>
   </a>
@@ -1802,10 +1774,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-state" class="md-nav__link">
+  <a href="#function-addseparatortomenu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable state
+        function addSeparatorToMenu
       
     </span>
   </a>
@@ -1813,10 +1785,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-reason" class="md-nav__link">
+  <a href="#function-addsubmenu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable reason
+        function addSubmenu
       
     </span>
   </a>
@@ -1824,10 +1796,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#variable-details" class="md-nav__link">
+  <a href="#function-removefrommenu" class="md-nav__link">
     <span class="md-ellipsis">
       
-        variable details
+        function removeFromMenu
       
     </span>
   </a>
@@ -1867,8 +1839,14 @@
   
 
 
-<h1 id="aidecorepluginrecord">aide::core::PluginRecord<a class="headerlink" href="#aidecorepluginrecord" title="Permanent link">&para;</a></h1>
-<p><code>#include &lt;pluginmanager.hpp&gt;</code></p>
+<hr />
+<p>title: aide::MenuContributionsInterface
+summary: Adds to existing menus: the part of the ActionRegistryInterface for menus that is open to Plugins too. </p>
+<hr />
+<h1 id="aidemenucontributionsinterface">aide::MenuContributionsInterface<a class="headerlink" href="#aidemenucontributionsinterface" title="Permanent link">&para;</a></h1>
+<p>Adds to existing menus: the part of the <a href="../classaide_1_1ActionRegistryInterface/">ActionRegistryInterface</a> for menus that is open to Plugins too.  <a href="#detailed-description">More...</a></p>
+<p><code>#include &lt;menucontributionsinterface.hpp&gt;</code></p>
+<p>Inherited by <a href="../classaide_1_1ActionRegistryInterface/">aide::ActionRegistryInterface</a>, <a href="../classaide_1_1core_1_1PluginContributions/">aide::core::PluginContributions</a></p>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1879,77 +1857,82 @@
 </thead>
 <tbody>
 <tr>
-<td>QString</td>
-<td><strong><a href="./#function-displayname">displayName</a></strong>() const<br>The Plugin's name, or the file name if it has no usable one.</td>
+<td>virtual</td>
+<td><strong><a href="./#function-~menucontributionsinterface">~MenuContributionsInterface</a></strong>() =default</td>
+</tr>
+<tr>
+<td>virtual <a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a></td>
+<td><strong><a href="./#function-addactiontomenu">addActionToMenu</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; menuId, const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; actionId, const std::optional&lt; <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &gt; &amp; before =std::nullopt) =0<br>Adds the action registered under <code>actionId</code>.</td>
+</tr>
+<tr>
+<td>virtual <a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a></td>
+<td><strong><a href="./#function-addseparatortomenu">addSeparatorToMenu</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; menuId, const std::optional&lt; <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &gt; &amp; before =std::nullopt) =0</td>
+</tr>
+<tr>
+<td>virtual <a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a></td>
+<td><strong><a href="./#function-addsubmenu">addSubmenu</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; menuId, const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; submenuId, const QString &amp; title, const std::optional&lt; <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &gt; &amp; before =std::nullopt) =0<br>Creates the menu <code>submenuId</code>, shown as <code>title</code>, and adds it as a submenu. Fill it through these functions too, with <code>submenuId</code> as the menu ID.</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-removefrommenu">removeFromMenu</a></strong>(<a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a> handle) =0<br>Removes what the call that returned <code>handle</code> added, and nothing else; does nothing if it is already gone.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="public-attributes">Public Attributes<a class="headerlink" href="#public-attributes" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Name</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>QString</td>
-<td><strong><a href="./#variable-librarypath">libraryPath</a></strong></td>
-</tr>
-<tr>
-<td><a href="../classaide_1_1PluginDescriptor/">PluginDescriptor</a></td>
-<td><strong><a href="./#variable-descriptor">descriptor</a></strong> <br>If the Plugin is Invalid, required fields may be empty.</td>
-</tr>
-<tr>
-<td><a href="../namespaceaide_1_1core/#enum-pluginstate">PluginState</a></td>
-<td><strong><a href="./#variable-state">state</a></strong></td>
-</tr>
-<tr>
-<td>QString</td>
-<td><strong><a href="./#variable-reason">reason</a></strong></td>
-</tr>
-<tr>
-<td>QStringList</td>
-<td><strong><a href="./#variable-details">details</a></strong> <br>The further reasons why it is Invalid or Incompatible.</td>
-</tr>
-</tbody>
-</table>
+<h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">MenuContributionsInterface</span><span class="p">;</span>
+</code></pre></div>
+<p>Adds to existing menus: the part of the <a href="../classaide_1_1ActionRegistryInterface/">ActionRegistryInterface</a> for menus that is open to Plugins too. </p>
+<p>These add to the menu created under <code>menuId</code> without needing its QMenu. The new entry goes before the action registered under <code>before</code>, or to the end of the menu when <code>before</code> is empty or that action is not in the menu (the latter logs a warning).</p>
+<p>Each returns a handle for <a href="./#function-removefrommenu">removeFromMenu()</a>, or a default-constructed one, with a logged warning, when nothing was added, for example because there is no menu <code>menuId</code>.</p>
+<p>Don't add to the Tool Windows menu in the Window menu or to the menus of saved Tool Window Layouts: aIDE empties and refills them, which drops what others added. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-displayname">function displayName<a class="headerlink" href="#function-displayname" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">displayName</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-menucontributionsinterface">function ~MenuContributionsInterface<a class="headerlink" href="#function-menucontributionsinterface" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">MenuContributionsInterface</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="k">default</span>
 </code></pre></div>
-<p>The Plugin's name, or the file name if it has no usable one. </p>
-<h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="variable-librarypath">variable libraryPath<a class="headerlink" href="#variable-librarypath" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">libraryPath</span><span class="p">;</span>
+<h3 id="function-addactiontomenu">function addActionToMenu<a class="headerlink" href="#function-addactiontomenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuEntryHandle</span><span class="w"> </span><span class="n">addActionToMenu</span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">menuId</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">actionId</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
-<h3 id="variable-descriptor">variable descriptor<a class="headerlink" href="#variable-descriptor" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">PluginDescriptor</span><span class="w"> </span><span class="n">descriptor</span><span class="p">;</span>
+<p>Adds the action registered under <code>actionId</code>. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1ActionRegistry/#function-addactiontomenu">aide::ActionRegistry::addActionToMenu</a>, <a href="../classaide_1_1core_1_1PluginContributions/#function-addactiontomenu">aide::core::PluginContributions::addActionToMenu</a></p>
+<p>Adds nothing when that action is not registered or already in the menu. </p>
+<h3 id="function-addseparatortomenu">function addSeparatorToMenu<a class="headerlink" href="#function-addseparatortomenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuEntryHandle</span><span class="w"> </span><span class="n">addSeparatorToMenu</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">menuId</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
-<p>If the Plugin is Invalid, required fields may be empty. </p>
-<h3 id="variable-state">variable state<a class="headerlink" href="#variable-state" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">PluginState</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="p">{</span><span class="n">PluginState</span><span class="o">::</span><span class="n">NotRunning</span><span class="p">};</span>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1ActionRegistry/#function-addseparatortomenu">aide::ActionRegistry::addSeparatorToMenu</a>, <a href="../classaide_1_1core_1_1PluginContributions/#function-addseparatortomenu">aide::core::PluginContributions::addSeparatorToMenu</a></p>
+<h3 id="function-addsubmenu">function addSubmenu<a class="headerlink" href="#function-addsubmenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuEntryHandle</span><span class="w"> </span><span class="n">addSubmenu</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">menuId</span><span class="p">,</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">submenuId</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">title</span><span class="p">,</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">before</span><span class="w"> </span><span class="o">=</span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
-<h3 id="variable-reason">variable reason<a class="headerlink" href="#variable-reason" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">reason</span><span class="p">;</span>
+<p>Creates the menu <code>submenuId</code>, shown as <code>title</code>, and adds it as a submenu. Fill it through these functions too, with <code>submenuId</code> as the menu ID. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1ActionRegistry/#function-addsubmenu">aide::ActionRegistry::addSubmenu</a>, <a href="../classaide_1_1core_1_1PluginContributions/#function-addsubmenu">aide::core::PluginContributions::addSubmenu</a></p>
+<p>Adds nothing when there already is a menu <code>submenuId</code>. </p>
+<h3 id="function-removefrommenu">function removeFromMenu<a class="headerlink" href="#function-removefrommenu" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">removeFromMenu</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">MenuEntryHandle</span><span class="w"> </span><span class="n">handle</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
-<p>Why the Plugin is Invalid, Incompatible or Failed, for the user; empty in the other states. </p>
-<h3 id="variable-details">variable details<a class="headerlink" href="#variable-details" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">details</span><span class="p">;</span>
-</code></pre></div>
-<p>The further reasons why it is Invalid or Incompatible. </p>
+<p>Removes what the call that returned <code>handle</code> added, and nothing else; does nothing if it is already gone. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1ActionRegistry/#function-removefrommenu">aide::ActionRegistry::removeFromMenu</a>, <a href="../classaide_1_1core_1_1PluginContributions/#function-removefrommenu">aide::core::PluginContributions::removeFromMenu</a></p>
+<p>An action stays registered and in other menus. A submenu is destroyed together with everything added to it through these functions; actions in it stay registered. </p>
 <hr />
-<p>Updated on 2026-12-26 at 21:26:47 +0000</p>
+<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
 
 
 
 
 
 
-
-  
-  
 
 
 

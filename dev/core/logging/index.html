@@ -2127,6 +2127,7 @@
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">auto</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">LoggerFactory</span><span class="o">::</span><span class="n">createLogger</span><span class="p">(</span><span class="s">"my_module"</span><span class="p">);</span>
 </code></pre></div>
+<p>This also returns the same logger for the same name, and can be called on any thread.</p>
 <hr />
 <h2 id="log-levels">Log levels<a class="headerlink" href="#log-levels" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">log</span><span class="o">-&gt;</span><span class="n">trace</span><span class="p">(</span><span class="s">"Very detailed, high-frequency trace: value={}"</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">);</span>

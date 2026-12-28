@@ -2066,6 +2066,94 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-setpluginlocationsfromenvironment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setPluginLocationsFromEnvironment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-pluginlocationsfromenvironment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function pluginLocationsFromEnvironment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-requireplugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function requirePlugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-setplugindisabledbydefault" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setPluginDisabledByDefault
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-setpluginfilter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setPluginFilter
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-pluginrules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function pluginRules
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-setplugingroupdisplayname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setPluginGroupDisplayName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-plugingroupdisplayname" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function pluginGroupDisplayName
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-setpluginsdk" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2246,6 +2334,38 @@
 <tr>
 <td>QStringList</td>
 <td><strong><a href="./#function-pluginlocations">pluginLocations</a></strong>() const<br>The paths passed to <a href="./#function-addpluginlocation">addPluginLocation()</a>, in that order.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-setpluginlocationsfromenvironment">setPluginLocationsFromEnvironment</a></strong>(bool enabled)<br>Whether the environment variable AIDE_PLUGIN_LOCATIONS adds Install Locations before those passed to <a href="./#function-addpluginlocation">addPluginLocation()</a>; on by default.</td>
+</tr>
+<tr>
+<td>bool</td>
+<td><strong><a href="./#function-pluginlocationsfromenvironment">pluginLocationsFromEnvironment</a></strong>() const<br>What was passed to <a href="./#function-setpluginlocationsfromenvironment">setPluginLocationsFromEnvironment()</a>; true by default.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-requireplugin">requirePlugin</a></strong>(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp; id)<br>Makes the Plugin <code>id</code> a Required Plugin: it runs whatever the user's Enabled Choice is, and the user can't disable it.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-setplugindisabledbydefault">setPluginDisabledByDefault</a></strong>(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp; id)<br>Makes the Plugin <code>id</code> run only once the user has enabled it. Other Plugins run until the user disables them.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-setpluginfilter">setPluginFilter</a></strong>(<a href="../namespaceaide/#using-pluginfilter">PluginFilter</a> filter)<br>Sets a function that can refuse Plugins.</td>
+</tr>
+<tr>
+<td>const <a href="../structaide_1_1PluginRules/">PluginRules</a> &amp;</td>
+<td><strong><a href="./#function-pluginrules">pluginRules</a></strong>() const<br>Everything passed to <a href="./#function-requireplugin">requirePlugin()</a>, <a href="./#function-setplugindisabledbydefault">setPluginDisabledByDefault()</a> and <a href="./#function-setpluginfilter">setPluginFilter()</a>.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-setplugingroupdisplayname">setPluginGroupDisplayName</a></strong>(const QString &amp; group, const QString &amp; displayName)<br>Sets the name shown for the Plugin Group <code>group</code>.</td>
+</tr>
+<tr>
+<td>QString</td>
+<td><strong><a href="./#function-plugingroupdisplayname">pluginGroupDisplayName</a></strong>(const QString &amp; group) const<br>The name to show for the Plugin Group <code>group:</code> what was passed to <a href="./#function-setplugingroupdisplayname">setPluginGroupDisplayName()</a>, or else <code>group</code> itself.</td>
 </tr>
 <tr>
 <td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
@@ -2466,20 +2586,79 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">pluginLocations</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>The paths passed to <a href="./#function-addpluginlocation">addPluginLocation()</a>, in that order. </p>
-<h3 id="function-setpluginsdk">function setPluginSdk<a class="headerlink" href="#function-setpluginsdk" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setPluginSdk</span><span class="p">(</span>
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginSdkInfo</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">sdk</span>
+<h3 id="function-setpluginlocationsfromenvironment">function setPluginLocationsFromEnvironment<a class="headerlink" href="#function-setpluginlocationsfromenvironment" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setPluginLocationsFromEnvironment</span><span class="p">(</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span>
 <a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Whether the environment variable AIDE_PLUGIN_LOCATIONS adds Install Locations before those passed to <a href="./#function-addpluginlocation">addPluginLocation()</a>; on by default. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p>It holds paths like those <a href="./#function-addpluginlocation">addPluginLocation()</a> takes, separated like the ones in PATH. Each one is logged. </p>
+<h3 id="function-pluginlocationsfromenvironment">function pluginLocationsFromEnvironment<a class="headerlink" href="#function-pluginlocationsfromenvironment" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">pluginLocationsFromEnvironment</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>What was passed to <a href="./#function-setpluginlocationsfromenvironment">setPluginLocationsFromEnvironment()</a>; true by default. </p>
+<h3 id="function-requireplugin">function requirePlugin<a class="headerlink" href="#function-requireplugin" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">requirePlugin</span><span class="p">(</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Makes the Plugin <code>id</code> a Required Plugin: it runs whatever the user's Enabled Choice is, and the user can't disable it. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p>Wins over <a href="./#function-setplugindisabledbydefault">setPluginDisabledByDefault()</a>. <a href="../classaide_1_1Application/#function-startplugins">Application::startPlugins()</a> returns the Required Plugins that aren't running. A malformed ID is ignored; the <a href="../classaide_1_1Application/">Application</a> logs a warning. </p>
+<h3 id="function-setplugindisabledbydefault">function setPluginDisabledByDefault<a class="headerlink" href="#function-setplugindisabledbydefault" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setPluginDisabledByDefault</span><span class="p">(</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Makes the Plugin <code>id</code> run only once the user has enabled it. Other Plugins run until the user disables them. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p>A malformed ID is ignored; the <a href="../classaide_1_1Application/">Application</a> logs a warning. </p>
+<h3 id="function-setpluginfilter">function setPluginFilter<a class="headerlink" href="#function-setpluginfilter" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setPluginFilter</span><span class="p">(</span>
+<a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a><span class="w">    </span><span class="n">PluginFilter</span><span class="w"> </span><span class="n">filter</span>
+<a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Sets a function that can refuse Plugins. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p>It is called while the <a href="../classaide_1_1Application/">Application</a> is constructed, for each Plugin that is valid and compatible, before any of its code runs. If it returns a reason, the Plugin is incompatible with that reason. It can't refuse a Required Plugin: that is logged as an error and ignored. </p>
+<h3 id="function-pluginrules">function pluginRules<a class="headerlink" href="#function-pluginrules" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">const</span><span class="w"> </span><span class="n">PluginRules</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">pluginRules</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>Everything passed to <a href="./#function-requireplugin">requirePlugin()</a>, <a href="./#function-setplugindisabledbydefault">setPluginDisabledByDefault()</a> and <a href="./#function-setpluginfilter">setPluginFilter()</a>. </p>
+<h3 id="function-setplugingroupdisplayname">function setPluginGroupDisplayName<a class="headerlink" href="#function-setplugingroupdisplayname" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setPluginGroupDisplayName</span><span class="p">(</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">group</span><span class="p">,</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">displayName</span>
+<a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="p">)</span>
+</code></pre></div>
+<p>Sets the name shown for the Plugin Group <code>group</code>. </p>
+<p><strong>Parameters</strong>: </p>
+<ul>
+<li><strong>group</strong> as Plugin authors write it in their descriptors, in English. </li>
+<li><strong>displayName</strong> in the application's language. </li>
+</ul>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<h3 id="function-plugingroupdisplayname">function pluginGroupDisplayName<a class="headerlink" href="#function-plugingroupdisplayname" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">pluginGroupDisplayName</span><span class="p">(</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">group</span>
+<a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The name to show for the Plugin Group <code>group:</code> what was passed to <a href="./#function-setplugingroupdisplayname">setPluginGroupDisplayName()</a>, or else <code>group</code> itself. </p>
+<h3 id="function-setpluginsdk">function setPluginSdk<a class="headerlink" href="#function-setpluginsdk" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setPluginSdk</span><span class="p">(</span>
+<a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginSdkInfo</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">sdk</span>
+<a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Sets the Plugin SDK that Plugins must have been built with. </p>
 <p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
 <p>Pass what the function generated by aide_add_plugin_sdk() returns. A Plugin built for another application ID or Plugin API Version is incompatible and doesn't run. With <a href="./#enumvalue-plugins">Feature::Plugins</a> on and no Plugin SDK set, no Plugin runs and an error is logged. </p>
 <h3 id="function-pluginsdk">function pluginSdk<a class="headerlink" href="#function-pluginsdk" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">PluginSdkInfo</span><span class="w"> </span><span class="n">pluginSdk</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">PluginSdkInfo</span><span class="w"> </span><span class="n">pluginSdk</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>What was passed to <a href="./#function-setpluginsdk">setPluginSdk()</a>; empty texts by default. </p>
 <hr />
-<p>Updated on 2026-12-26 at 21:26:47 +0000</p>
+<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
 
 
 

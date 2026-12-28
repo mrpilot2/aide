@@ -12,7 +12,7 @@
         <meta name="author" content="Markus Reitböck">
       
       
-        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1IncompatiblePluginsNotifier/">
+        <link rel="canonical" href="https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1PluginContextResources/">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>classaide 1 1core 1 1IncompatiblePluginsNotifier - aIDE Developer Guide</title>
+        <title>aide::core::PluginContextResources - aIDE Developer Guide</title>
       
     
     
@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#aidecoreincompatiblepluginsnotifier" class="md-skip">
+        <a href="#aidecoreplugincontextresources" class="md-skip">
           Skip to content
         </a>
       
@@ -118,7 +118,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              classaide 1 1core 1 1IncompatiblePluginsNotifier
+              aide::core::PluginContextResources
             
           </span>
         </div>
@@ -1718,10 +1718,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#public-functions" class="md-nav__link">
+  <a href="#public-attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Public Functions
+        Public Attributes
       
     </span>
   </a>
@@ -1729,22 +1729,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#public-functions-documentation" class="md-nav__link">
+  <a href="#detailed-description" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Public Functions Documentation
+        Detailed Description
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Public Functions Documentation">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#public-attributes-documentation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Public Attributes Documentation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public Attributes Documentation">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#function-incompatiblepluginsnotifier" class="md-nav__link">
+  <a href="#variable-actionregistry" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function IncompatiblePluginsNotifier
+        variable actionRegistry
       
     </span>
   </a>
@@ -1752,10 +1763,54 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-notify" class="md-nav__link">
+  <a href="#variable-toolwindowmanager" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function notify
+        variable toolWindowManager
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-versionablesettings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable versionableSettings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-unversionablesettings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable unversionableSettings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-dialogparent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable dialogParent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-createlogger" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable createLogger
       
     </span>
   </a>
@@ -1795,14 +1850,10 @@
   
 
 
-<hr />
-<p>title: aide::core::IncompatiblePluginsNotifier
-summary: Tells the user which Plugins are Incompatible: once, and again only when other Plugins are. </p>
-<hr />
-<h1 id="aidecoreincompatiblepluginsnotifier">aide::core::IncompatiblePluginsNotifier<a class="headerlink" href="#aidecoreincompatiblepluginsnotifier" title="Permanent link">&para;</a></h1>
-<p>Tells the user which Plugins are Incompatible: once, and again only when other Plugins are. </p>
-<p><code>#include &lt;incompatiblepluginsnotifier.hpp&gt;</code></p>
-<h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
+<h1 id="aidecoreplugincontextresources">aide::core::PluginContextResources<a class="headerlink" href="#aidecoreplugincontextresources" title="Permanent link">&para;</a></h1>
+<p><a href="#detailed-description">More...</a></p>
+<p><code>#include &lt;managedplugincontext.hpp&gt;</code></p>
+<h2 id="public-attributes">Public Attributes<a class="headerlink" href="#public-attributes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1812,41 +1863,66 @@ summary: Tells the user which Plugins are Incompatible: once, and again only whe
 </thead>
 <tbody>
 <tr>
-<td></td>
-<td><strong><a href="./#function-incompatiblepluginsnotifier">IncompatiblePluginsNotifier</a></strong>(<a href="../classaide_1_1NotificationManagerInterface/">NotificationManagerInterface</a> &amp; notifications, <a href="../classaide_1_1SettingsInterface/">SettingsInterface</a> &amp; settings)</td>
+<td><a href="../classaide_1_1ActionRegistryInterface/">ActionRegistryInterface</a> &amp;</td>
+<td><strong><a href="./#variable-actionregistry">actionRegistry</a></strong></td>
 </tr>
 <tr>
-<td>void</td>
-<td><strong><a href="./#function-notify">notify</a></strong>(const std::vector&lt; <a href="../structaide_1_1core_1_1PluginRecord/">PluginRecord</a> &gt; &amp; plugins) const</td>
+<td><a href="../classaide_1_1ToolWindowManagerInterface/">ToolWindowManagerInterface</a> &amp;</td>
+<td><strong><a href="./#variable-toolwindowmanager">toolWindowManager</a></strong></td>
+</tr>
+<tr>
+<td><a href="../classaide_1_1SettingsInterface/">SettingsInterface</a> &amp;</td>
+<td><strong><a href="./#variable-versionablesettings">versionableSettings</a></strong></td>
+</tr>
+<tr>
+<td><a href="../classaide_1_1SettingsInterface/">SettingsInterface</a> &amp;</td>
+<td><strong><a href="./#variable-unversionablesettings">unversionableSettings</a></strong></td>
+</tr>
+<tr>
+<td>QPointer&lt; QWidget &gt;</td>
+<td><strong><a href="./#variable-dialogparent">dialogParent</a></strong></td>
+</tr>
+<tr>
+<td>std::function&lt; <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a>(const std::string &amp;)&gt;</td>
+<td><strong><a href="./#variable-createlogger">createLogger</a></strong></td>
 </tr>
 </tbody>
 </table>
-<h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
-<h3 id="function-incompatiblepluginsnotifier">function IncompatiblePluginsNotifier<a class="headerlink" href="#function-incompatiblepluginsnotifier" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">IncompatiblePluginsNotifier</span><span class="p">(</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">NotificationManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notifications</span><span class="p">,</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">settings</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">)</span>
+<h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">PluginContextResources</span><span class="p">;</span>
 </code></pre></div>
-<p><strong>Parameters</strong>: </p>
-<ul>
-<li><strong>settings</strong> remembers which Plugins the user was told about. </li>
-</ul>
-<p>Registers the <a href="../classaide_1_1Notification/">Notification</a> Group "Plugins". </p>
-<h3 id="function-notify">function notify<a class="headerlink" href="#function-notify" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">notify</span><span class="p">(</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginRecord</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugins</span>
-<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<p>What Plugins get access to, limited by their Plugin Contexts. The referenced objects must outlive the contexts. </p>
+<h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
+<h3 id="variable-actionregistry">variable actionRegistry<a class="headerlink" href="#variable-actionregistry" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ActionRegistryInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">actionRegistry</span><span class="p">;</span>
 </code></pre></div>
-<p>Posts one notification for all Incompatible Plugins among <code>plugins</code>, unless the last one was about the same Plugins. </p>
+<h3 id="variable-toolwindowmanager">variable toolWindowManager<a class="headerlink" href="#variable-toolwindowmanager" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">ToolWindowManagerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">toolWindowManager</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-versionablesettings">variable versionableSettings<a class="headerlink" href="#variable-versionablesettings" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">versionableSettings</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-unversionablesettings">variable unversionableSettings<a class="headerlink" href="#variable-unversionablesettings" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">unversionableSettings</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-dialogparent">variable dialogParent<a class="headerlink" href="#variable-dialogparent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">dialogParent</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="variable-createlogger">variable createLogger<a class="headerlink" href="#variable-createlogger" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createLogger</span><span class="p">;</span>
+</code></pre></div>
+<p>Returns the logger with the given name, the same one for the same name. Called on any thread. </p>
 <hr />
-<p>Updated on 2026-12-26 at 21:26:47 +0000</p>
+<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
 
 
 
 
 
 
+
+  
+  
 
 
 

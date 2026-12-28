@@ -1798,6 +1798,7 @@
 <li><strong>namespace <a href="../namespaceads/">ads</a></strong> </li>
 <li><strong>namespace <a href="../namespaceaide/">aide</a></strong> <ul>
 <li><strong>struct <a href="../structaide_1_1Action/">Action</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1ActionContributionsInterface/">ActionContributionsInterface</a></strong> <br>Adds actions to the application and removes them again: the part of the <a href="">ActionRegistryInterface</a> that is open to Plugins too. </li>
 <li><strong>class <a href="../classaide_1_1ActionRegistry/">ActionRegistry</a></strong> <ul>
 <li><strong>struct <a href="../structaide_1_1ActionRegistry_1_1MenuEntry/">MenuEntry</a></strong> <ul>
 <li><strong>struct <a href="../structaide_1_1ActionRegistry_1_1MenuEntry_1_1RegisteredAction/">RegisteredAction</a></strong> </li>
@@ -1807,7 +1808,7 @@
 </li>
 </ul>
 </li>
-<li><strong>class <a href="../classaide_1_1ActionRegistryInterface/">ActionRegistryInterface</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1ActionRegistryInterface/">ActionRegistryInterface</a></strong> <br>All actions and menus of the application. The functions Plugins may use too are in the base classes. </li>
 <li><strong>class <a href="../classaide_1_1AideSettingsProvider/">AideSettingsProvider</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1AppearanceBatch/">AppearanceBatch</a></strong> <br>Applies the appearance once for several changes made while the batch exists. </li>
 <li><strong>class <a href="../classaide_1_1AppearanceManager/">AppearanceManager</a></strong> <ul>
@@ -1831,7 +1832,8 @@
 <li><strong>struct <a href="../structaide_1_1LoggerName/">LoggerName</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1MenuContainer/">MenuContainer</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1MenuContainerInterface/">MenuContainerInterface</a></strong> </li>
-<li><strong>struct <a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a></strong> <br>Identifies one action, separator or submenu added to a menu with <a href="../classaide_1_1ActionRegistryInterface/#function-addactiontomenu">ActionRegistryInterface::addActionToMenu()</a>, addSeparatorToMenu() or addSubmenu(), to remove it again with <a href="../classaide_1_1ActionRegistryInterface/#function-removefrommenu">ActionRegistryInterface::removeFromMenu()</a>. </li>
+<li><strong>class <a href="../classaide_1_1MenuContributionsInterface/">MenuContributionsInterface</a></strong> <br>Adds to existing menus: the part of the <a href="../classaide_1_1ActionRegistryInterface/">ActionRegistryInterface</a> for menus that is open to Plugins too. </li>
+<li><strong>struct <a href="../structaide_1_1MenuEntryHandle/">MenuEntryHandle</a></strong> <br>Identifies one action, separator or submenu added to a menu with <a href="../classaide_1_1MenuContributionsInterface/#function-addactiontomenu">ActionRegistryInterface::addActionToMenu()</a>, addSeparatorToMenu() or addSubmenu(), to remove it again with <a href="../classaide_1_1MenuContributionsInterface/#function-removefrommenu">ActionRegistryInterface::removeFromMenu()</a>. </li>
 <li><strong>struct <a href="../structaide_1_1MetricTokenSet/">MetricTokenSet</a></strong> <br>aIDE's metric Design Tokens (pixels), one field per token. </li>
 <li><strong>class <a href="../classaide_1_1Notification/">Notification</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1NotificationAction/">NotificationAction</a></strong> </li>
@@ -1843,7 +1845,7 @@
 </li>
 <li><strong>class <a href="../classaide_1_1NotificationManagerInterface/">NotificationManagerInterface</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1PlatformIconBaseline/">PlatformIconBaseline</a></strong> </li>
-<li><strong>class <a href="../classaide_1_1PluginContext/">PluginContext</a></strong> <br>What a Plugin is given when it starts. </li>
+<li><strong>class <a href="../classaide_1_1PluginContext/">PluginContext</a></strong> <br>What a Plugin is given when it starts: everything it may use and add to. </li>
 <li><strong>class <a href="../classaide_1_1PluginDescriptor/">PluginDescriptor</a></strong> <br>What a Plugin declares about itself in its plugin.json; readable without running the Plugin. <ul>
 <li><strong>struct <a href="../structaide_1_1PluginDescriptor_1_1OptionalFields/">OptionalFields</a></strong> <br>What a Plugin may leave out; empty if it does. </li>
 </ul>
@@ -1851,6 +1853,9 @@
 <li><strong>class <a href="../classaide_1_1PluginFactoryInterface/">PluginFactoryInterface</a></strong> <br>The entry point of a plugin library. aide_add_plugin() generates the class that implements it; Plugin authors don't use it. </li>
 <li><strong>class <a href="../classaide_1_1PluginId/">PluginId</a></strong> <br>Identifies a Plugin: a dot-separated text such as <code>com.acme.myplugin</code>, unique and never changed once published. </li>
 <li><strong>class <a href="../classaide_1_1PluginInterface/">PluginInterface</a></strong> <br>The class a Plugin implements; aide_add_plugin() names it in CLASS. It needs a default constructor, but needn't be a QObject. </li>
+<li><strong>class <a href="../classaide_1_1PluginListInterface/">PluginListInterface</a></strong> <br>The Plugins and their Plugin States, read-only. </li>
+<li><strong>struct <a href="../structaide_1_1PluginRecord/">PluginRecord</a></strong> <br>A Plugin aIDE found, or a Required Plugin it didn't find. </li>
+<li><strong>struct <a href="../structaide_1_1PluginRules/">PluginRules</a></strong> <br>Which Plugins the client application wants to run. </li>
 <li><strong>struct <a href="../structaide_1_1PluginSdkInfo/">PluginSdkInfo</a></strong> <br>What a Plugin must have been built for to run in a client application. aide_add_plugin_sdk() generates a function that returns it, for <a href="../classaide_1_1ApplicationConfig/#function-setpluginsdk">ApplicationConfig::setPluginSdk()</a>; don't write the values by hand. </li>
 <li><strong>class <a href="../classaide_1_1PluginStartResult/">PluginStartResult</a></strong> <br>Whether a Plugin started; if not, with the reason for the user. </li>
 <li><strong>class <a href="../classaide_1_1QtLogSink/">QtLogSink</a></strong> <br>A thread-safe spdlog sink that makes log records available to Qt code. </li>
@@ -1858,6 +1863,7 @@
 <li><strong>class <a href="../classaide_1_1SettingsInterface/">SettingsInterface</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1StyleSheetHandle/">StyleSheetHandle</a></strong> <br>Identifies one style sheet added with <a href="../classaide_1_1AppearanceManager/#function-addstylesheet">AppearanceManager::addStyleSheet()</a>, to remove it again with <a href="../classaide_1_1AppearanceManager/#function-removestylesheet">AppearanceManager::removeStyleSheet()</a>. </li>
 <li><strong>struct <a href="../structaide_1_1Theme/">Theme</a></strong> <br>A named look: a declared Color Scheme, the colour Design Tokens that differ from that scheme's built-in set, and an icon theme. </li>
+<li><strong>class <a href="../classaide_1_1ToolWindowContributionsInterface/">ToolWindowContributionsInterface</a></strong> <br>Adds Tool Windows and shows and hides them: the part of the <a href="">ToolWindowManagerInterface</a> that is open to Plugins too. </li>
 <li><strong>class <a href="../classaide_1_1ToolWindowDescriptor/">ToolWindowDescriptor</a></strong> <br>Everything the Tool Window Manager needs to know about a Tool Window before its content exists: its Tool Window ID, title and defaults. </li>
 <li><strong>class <a href="../classaide_1_1ToolWindowManagerInterface/">ToolWindowManagerInterface</a></strong> <br>The Tool Window Manager: registers Tool Windows and knows where each one is placed and whether it is shown. </li>
 <li><strong>struct <a href="../structaide_1_1ToolWindowPlace/">ToolWindowPlace</a></strong> <br>One of the six places a Tool Window can live: an Anchor and a Split. </li>
@@ -1883,9 +1889,10 @@
 <li><strong>class <a href="../classaide_1_1core_1_1DeferredSave/">DeferredSave</a></strong> <br>Runs a save a short while after the last request, so a burst of changes (a drag, a window resize) is written once and a crash loses at most that short while. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1DesktopEntryNameResolver/">DesktopEntryNameResolver</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1DiagnosticTextBuilder/">DiagnosticTextBuilder</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1core_1_1EnabledChoices/">EnabledChoices</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1FileManagerLauncher/">FileManagerLauncher</a></strong> </li>
-<li><strong>class <a href="../classaide_1_1core_1_1IncompatiblePluginsNotifier/">IncompatiblePluginsNotifier</a></strong> <br>Tells the user which Plugins are Incompatible: once, and again only when other Plugins are. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1InstallLocationContent/">InstallLocationContent</a></strong> <br>The libraries in an Install Location. </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1InstallLocationSources/">InstallLocationSources</a></strong> <br>Where the Install Locations come from. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1InvalidReason/">InvalidReason</a></strong> <br>Why a Plugin is Invalid. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1KeyMapPageWidgetInterface/">KeyMapPageWidgetInterface</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1KeyMapTreeModel/">KeyMapTreeModel</a></strong> </li>
@@ -1896,6 +1903,8 @@
 <li><strong>class <a href="../classaide_1_1core_1_1MainWindowGeometryAndState/">MainWindowGeometryAndState</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1MainWindowGeometryAndStateController/">MainWindowGeometryAndStateController</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1MainWindowInterface/">MainWindowInterface</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1core_1_1ManagedPluginContext/">ManagedPluginContext</a></strong> <br>The Plugin Context of one start of a Plugin. </li>
+<li><strong>class <a href="../classaide_1_1core_1_1NoPlugins/">NoPlugins</a></strong> <br>The empty list of an application without Feature::Plugins. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1NotificationGroupTableModel/">NotificationGroupTableModel</a></strong> <ul>
 <li><strong>struct <a href="../structaide_1_1core_1_1NotificationGroupTableModel_1_1Row/">Row</a></strong> </li>
 </ul>
@@ -1904,6 +1913,8 @@
 <li><strong>class <a href="../classaide_1_1core_1_1OsFileManagerLauncher/">OsFileManagerLauncher</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1OsUrlLauncher/">OsUrlLauncher</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PendingKeymapState/">PendingKeymapState</a></strong> </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1PluginContextResources/">PluginContextResources</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginContributions/">PluginContributions</a></strong> <br>Passes what a Plugin adds on to the application's registries, and remembers it to remove it again. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginDescriptorResult/">PluginDescriptorResult</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginLibrary/">PluginLibrary</a></strong> <br>A plugin library in an Install Location that has not been loaded. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginLoadResult/">PluginLoadResult</a></strong> </li>
@@ -1912,7 +1923,8 @@
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginManager_1_1Entry/">Entry</a></strong> </li>
 </ul>
 </li>
-<li><strong>struct <a href="../structaide_1_1core_1_1PluginRecord/">PluginRecord</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginProblemsNotifier/">PluginProblemsNotifier</a></strong> <br>Tells the user which Plugins can't run: about Incompatible ones once, and again only when other Plugins are; about Failed ones at each start. </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginSettings/">PluginSettings</a></strong> <br>The part <code>Plugins/&lt;Plugin ID&gt;</code> of a settings store. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1QtPluginLoader/">QtPluginLoader</a></strong> <br>The <a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> for real libraries, built with aide_add_plugin(). </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ReportBugUseCase/">ReportBugUseCase</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1RunningApplication/">RunningApplication</a></strong> <br>What a Plugin must fit to run. </li>
@@ -2062,7 +2074,7 @@
 </li>
 </ul>
 <hr />
-<p>Updated on 2026-12-26 at 21:26:47 +0000</p>
+<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
 
 
 

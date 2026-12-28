@@ -1729,6 +1729,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#additional-inherited-members" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Additional inherited members
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-functions-documentation" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1818,6 +1829,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-wasstartrequested" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function wasStartRequested
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-stopplugins" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1833,6 +1855,17 @@
     <span class="md-ellipsis">
       
         function plugins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function plugin
       
     </span>
   </a>
@@ -1875,6 +1908,7 @@
 <h1 id="aidecorepluginmanager">aide::core::PluginManager<a class="headerlink" href="#aidecorepluginmanager" title="Permanent link">&para;</a></h1>
 <p>Finds the Plugins in the Install Locations when it is created, and starts and stops them. Used on the GUI thread only. </p>
 <p><code>#include &lt;pluginmanager.hpp&gt;</code></p>
+<p>Inherits from <a href="../classaide_1_1PluginListInterface/">aide::PluginListInterface</a>, QObject</p>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1886,11 +1920,11 @@
 <tbody>
 <tr>
 <td></td>
-<td><strong><a href="./#function-pluginmanager">PluginManager</a></strong>(<a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> &amp; loader, const QStringList &amp; installLocations, <a href="../structaide_1_1core_1_1RunningApplication/">RunningApplication</a> application, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger)</td>
+<td><strong><a href="./#function-pluginmanager">PluginManager</a></strong>(<a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> &amp; loader, const QStringList &amp; installLocations, <a href="../structaide_1_1core_1_1RunningApplication/">RunningApplication</a> application, <a href="../structaide_1_1PluginRules/">PluginRules</a> rules, <a href="../classaide_1_1core_1_1EnabledChoices/">EnabledChoices</a> choices, <a href="../structaide_1_1core_1_1PluginContextResources/">PluginContextResources</a> contextResources, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger)</td>
 </tr>
 <tr>
 <td></td>
-<td><strong><a href="./#function-~pluginmanager">~PluginManager</a></strong>()<br>Stops the Plugins that are still running.</td>
+<td><strong><a href="./#function-~pluginmanager">~PluginManager</a></strong>() override<br>Stops the Plugins that are still running, without signalling it.</td>
 </tr>
 <tr>
 <td></td>
@@ -1909,16 +1943,67 @@
 <td><strong><a href="./#function-operator=">operator=</a></strong>(<a href="./#function-pluginmanager">PluginManager</a> &amp;&amp; ) =delete</td>
 </tr>
 <tr>
-<td>void</td>
+<td>std::vector&lt; <a href="../structaide_1_1PluginRecord/">PluginRecord</a> &gt;</td>
 <td><strong><a href="./#function-startplugins">startPlugins</a></strong>()</td>
+</tr>
+<tr>
+<td>bool</td>
+<td><strong><a href="./#function-wasstartrequested">wasStartRequested</a></strong>() const<br>Whether <a href="./#function-startplugins">startPlugins()</a> has been called, also while it runs.</td>
 </tr>
 <tr>
 <td>void</td>
 <td><strong><a href="./#function-stopplugins">stopPlugins</a></strong>()<br>Stops the running Plugins in the reverse order.</td>
 </tr>
 <tr>
-<td>std::vector&lt; <a href="../structaide_1_1core_1_1PluginRecord/">PluginRecord</a> &gt;</td>
-<td><strong><a href="./#function-plugins">plugins</a></strong>() const<br>The Plugins found, sorted by Plugin ID.</td>
+<td>virtual std::vector&lt; <a href="../structaide_1_1PluginRecord/">PluginRecord</a> &gt;</td>
+<td><strong><a href="./#function-plugins">plugins</a></strong>() const override</td>
+</tr>
+<tr>
+<td>virtual std::optional&lt; <a href="../structaide_1_1PluginRecord/">PluginRecord</a> &gt;</td>
+<td><strong><a href="./#function-plugin">plugin</a></strong>(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp; id) const override</td>
+</tr>
+</tbody>
+</table>
+<h2 id="additional-inherited-members">Additional inherited members<a class="headerlink" href="#additional-inherited-members" title="Permanent link">&para;</a></h2>
+<p><strong>Public Signals inherited from <a href="../classaide_1_1PluginListInterface/">aide::PluginListInterface</a></strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>void</td>
+<td><strong><a href="../classaide_1_1PluginListInterface/#signal-pluginstatechanged">pluginStateChanged</a></strong>(const <a href="../classaide_1_1PluginId/">aide::PluginId</a> &amp; id)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Public Functions inherited from <a href="../classaide_1_1PluginListInterface/">aide::PluginListInterface</a></strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1PluginListInterface/#function-pluginlistinterface">PluginListInterface</a></strong>() =default</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1PluginListInterface/#function-~pluginlistinterface">~PluginListInterface</a></strong>() override</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1PluginListInterface/#function-pluginlistinterface">PluginListInterface</a></strong>(const PluginListInterface &amp; ) =delete</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1PluginListInterface/#function-pluginlistinterface">PluginListInterface</a></strong>(PluginListInterface &amp;&amp; ) =delete</td>
 </tr>
 </tbody>
 </table>
@@ -1928,19 +2013,23 @@
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="n">PluginLoader</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">loader</span><span class="p">,</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">installLocations</span><span class="p">,</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">RunningApplication</span><span class="w"> </span><span class="n">application</span><span class="p">,</span>
-<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span>
-<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">PluginRules</span><span class="w"> </span><span class="n">rules</span><span class="p">,</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">EnabledChoices</span><span class="w"> </span><span class="n">choices</span><span class="p">,</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">PluginContextResources</span><span class="w"> </span><span class="n">contextResources</span><span class="p">,</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters</strong>: </p>
 <ul>
 <li><strong>installLocations</strong> absolute paths. </li>
 <li><strong>application</strong> what the Plugins must have been built for; without Plugin SDK info they are all Incompatible. </li>
+<li><strong>contextResources</strong> what the Plugin Contexts give access to. </li>
 </ul>
 <p>Finds the Plugins, without running their code. </p>
 <h3 id="function-pluginmanager_1">function ~PluginManager<a class="headerlink" href="#function-pluginmanager_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">~</span><span class="n">PluginManager</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="o">~</span><span class="n">PluginManager</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
-<p>Stops the Plugins that are still running. </p>
+<p>Stops the Plugins that are still running, without signalling it. </p>
 <h3 id="function-pluginmanager_2">function PluginManager<a class="headerlink" href="#function-pluginmanager_2" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">PluginManager</span><span class="p">(</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginManager</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span>
@@ -1962,19 +2051,32 @@
 <a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="k">delete</span>
 </code></pre></div>
 <h3 id="function-startplugins">function startPlugins<a class="headerlink" href="#function-startplugins" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">startPlugins</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginRecord</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">startPlugins</span><span class="p">()</span>
 </code></pre></div>
-<p>Loads and starts every Plugin that is NotRunning, in the order of their Plugin IDs. </p>
+<p><strong>Return</strong>: the Required Plugins that aren't running now. </p>
+<p>Loads and starts every Plugin that is NotRunning and enabled or required, in the order of their Plugin IDs. Only the first call does. </p>
+<h3 id="function-wasstartrequested">function wasStartRequested<a class="headerlink" href="#function-wasstartrequested" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">wasStartRequested</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>Whether <a href="./#function-startplugins">startPlugins()</a> has been called, also while it runs. </p>
 <h3 id="function-stopplugins">function stopPlugins<a class="headerlink" href="#function-stopplugins" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">stopPlugins</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">stopPlugins</span><span class="p">()</span>
 </code></pre></div>
 <p>Stops the running Plugins in the reverse order. </p>
 <h3 id="function-plugins">function plugins<a class="headerlink" href="#function-plugins" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginRecord</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">plugins</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginRecord</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">plugins</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
-<p>The Plugins found, sorted by Plugin ID. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginListInterface/#function-plugins">aide::PluginListInterface::plugins</a></p>
+<p>Every Plugin found in the Install Locations and the Required Plugins that are missing, sorted by Plugin ID. </p>
+<h3 id="function-plugin">function plugin<a class="headerlink" href="#function-plugin" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginRecord</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">plugin</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginListInterface/#function-plugin">aide::PluginListInterface::plugin</a></p>
+<p>The Plugin with this ID; the first one if several Invalid Plugins have it. </p>
 <hr />
-<p>Updated on 2026-12-26 at 21:26:47 +0000</p>
+<p>Updated on 2026-12-28 at 15:08:02 +0000</p>
 
 
 
