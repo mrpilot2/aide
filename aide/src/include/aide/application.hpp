@@ -156,7 +156,7 @@ namespace aide
          *         that aren't running, each with the reason; the client
          *         decides whether it can go on without them. Empty with
          *         Feature::Plugins off, also if it isn't available. Include
-         *         aide/pluginrecord.hpp to use it.
+         *         the header of PluginRecord to use it.
          */
         [[nodiscard]] std::vector<PluginRecord> startPlugins();
 
