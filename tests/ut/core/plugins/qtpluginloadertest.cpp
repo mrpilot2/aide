@@ -13,10 +13,15 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
-#include <psapi.h>
+#include <filesystem>
 #include <vector>
 
+#include <system_error>
+
+// clang-format off: psapi.h needs the types of windows.h.
 #include <qt_windows.h>
+#include <psapi.h>
+// clang-format on
 #endif
 
 #include "mocksettings.hpp"
@@ -54,12 +59,14 @@ namespace
             static_cast<DWORD>(modules.size() * sizeof(HMODULE)), &size));
         modules.resize(std::min(maximum, size / sizeof(HMODULE)));
 
-        const auto expected = QFileInfo{path}.canonicalFilePath();
+        // Not by comparing paths: a second module of the same file may have
+        // been loaded under another spelling.
+        const std::filesystem::path expected{path.toStdWString()};
         return std::ranges::count_if(modules, [&](HMODULE handle) {
             std::array<wchar_t, MAX_PATH> file{};
             GetModuleFileNameW(handle, file.data(), MAX_PATH);
-            return QFileInfo{QString::fromWCharArray(file.data())}
-                       .canonicalFilePath() == expected;
+            std::error_code error;
+            return std::filesystem::equivalent(expected, file.data(), error);
         });
     }
 } // namespace

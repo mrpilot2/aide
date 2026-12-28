@@ -1035,7 +1035,8 @@ TEST_CASE_METHOD(PluginManagerFixture,
                  "system's text",
                  "[Plugins]")
 {
-    // What macOS says if library validation refuses a library.
+    // What macOS says if library validation refuses a library, put together
+    // from the sources of Qt and dyld; the part after "process:" is reported.
     const QString refusal{
         "Cannot load library /plugins/com.acme.a/com.acme.a.dylib: "
         "dlopen(/plugins/com.acme.a/com.acme.a.dylib, 0x0085): code signature "
