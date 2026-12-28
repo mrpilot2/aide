@@ -168,6 +168,44 @@ TEST_CASE_METHOD(PluginsFixture,
     REQUIRE(app->notificationManager().notifications().empty());
 }
 
+// One test, because the private library stays loaded once it was found, and
+// would then be found without the plugin's folder.
+TEST_CASE_METHOD(PluginsFixture,
+                 "An installed plugin finds its libraries in its own folder "
+                 "only",
+                 "[Application][Plugins]")
+{
+    const StoredSettingsGuard settings;
+    const PluginId id{"test.privatelibrary"};
+
+    QDir incomplete{location.copyInstalled(id.value())};
+    // The plugin and its library, nothing that only builds need.
+    REQUIRE(incomplete.entryList(QDir::Files).size() == 2);
+    const auto privateLibrary =
+        incomplete.entryList({"*aide_test_private_library*"}, QDir::Files);
+    REQUIRE(privateLibrary.size() == 1);
+    REQUIRE(incomplete.remove(privateLibrary.front()));
+
+    auto app = createApplication(configFor(location.path()));
+    REQUIRE(app->startPlugins().empty());
+
+    const auto failed = app->plugins().plugin(id);
+    REQUIRE((failed && failed->state == PluginState::Failed));
+    REQUIRE_FALSE(failed->reason.isEmpty());
+#ifndef Q_OS_WIN // which doesn't name the missing library
+    REQUIRE(failed->reason.contains("aide_test_private_library"));
+#endif
+    REQUIRE(takePluginEvents().isEmpty());
+
+    app.reset();
+    TemporaryInstallLocation complete;
+    complete.copyInstalled(id.value());
+    app = createApplication(configFor(complete.path()));
+    REQUIRE(app->startPlugins().empty());
+
+    REQUIRE(takePluginEvents() == Events{"start with private library"});
+}
+
 TEST_CASE("The generated Plugin SDK info is what the client declared",
           "[Plugins]")
 {

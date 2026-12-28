@@ -32,6 +32,7 @@ using aide::PluginState;
 using aide::core::EnabledChoices;
 using aide::core::PluginManager;
 using aide::core::RunningApplication;
+using aide::test::InMemoryPlugin;
 using aide::test::InMemoryPluginLoader;
 using aide::test::MockSettings;
 using aide::test::RecordingLogger;
@@ -994,4 +995,65 @@ TEST_CASE_METHOD(PluginManagerFixture,
     static_cast<void>(manager->startPlugins());
 
     REQUIRE(record(*manager, "com.acme.a").state == PluginState::NotRunning);
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A plugin that brings a library of the application runs with "
+                 "a warning",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    loader.addNeighbour("/plugins", "com.acme.a", "libfmt.so.12");
+    loader.addNeighbour("/plugins", "com.acme.a", "libacme.so");
+
+    const auto manager = createManager();
+    static_cast<void>(manager->startPlugins());
+
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
+    REQUIRE(logger->hasWarningMentioning("/plugins/com.acme.a/com.acme.a"));
+    REQUIRE(logger->hasWarningMentioning("libfmt.so.12"));
+    REQUIRE_FALSE(logger->hasWarningMentioning("libacme.so"));
+}
+
+TEST_CASE_METHOD(
+    PluginManagerFixture,
+    "A plugin that brings its own libraries runs without a warning",
+    "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    loader.addNeighbour("/plugins", "com.acme.a", "libacme.so");
+
+    const auto manager = createManager();
+    static_cast<void>(manager->startPlugins());
+
+    REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
+    REQUIRE_FALSE(logger->hasWarning());
+}
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "A plugin the system refuses to load is Failed with the "
+                 "system's text",
+                 "[Plugins]")
+{
+    // What macOS says if library validation refuses a library.
+    const QString refusal{
+        "Cannot load library /plugins/com.acme.a/com.acme.a.dylib: "
+        "dlopen(/plugins/com.acme.a/com.acme.a.dylib, 0x0085): code signature "
+        "in <4C4C44B6-5555-3144-A1B0-0F2D4F4F4F4F> "
+        "'/plugins/com.acme.a/com.acme.a.dylib' not valid for use in process: "
+        "mapping process and mapped file (non-platform) have different Team "
+        "IDs"};
+    InMemoryPlugin plugin;
+    plugin.loadError = refusal;
+    loader.addPlugin("/plugins", "com.acme.a", plugin);
+    loader.addPlugin("/plugins", "com.acme.b");
+
+    const auto manager = createManager();
+    static_cast<void>(manager->startPlugins());
+
+    const auto refused = record(*manager, "com.acme.a");
+    REQUIRE(refused.state == PluginState::Failed);
+    REQUIRE(refused.reason == refusal);
+    REQUIRE(logger->hasErrorMentioning("not valid for use in process"));
+    REQUIRE(record(*manager, "com.acme.b").state == PluginState::Running);
 }

@@ -2,10 +2,22 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QLocale>
+#include <QStringList>
 #include <QUrl>
+
+#ifdef Q_OS_WIN
+#include <algorithm>
+#include <array>
+#include <cstddef>
+#include <psapi.h>
+#include <vector>
+
+#include <qt_windows.h>
+#endif
 
 #include "mocksettings.hpp"
 #include "pluginevents.hpp"
@@ -27,6 +39,31 @@ using aide::test::MockSettings;
 using aide::test::RecordingLogger;
 using aide::test::takePluginEvents;
 using aide::test::TemporaryInstallLocation;
+
+#ifdef Q_OS_WIN
+namespace
+{
+    // How many modules of this process come from the file @p path.
+    std::ptrdiff_t loadedModules(const QString& path)
+    {
+        constexpr std::size_t maximum{4096};
+        std::vector<HMODULE> modules(maximum);
+        DWORD size{};
+        REQUIRE(EnumProcessModules(
+            GetCurrentProcess(), modules.data(),
+            static_cast<DWORD>(modules.size() * sizeof(HMODULE)), &size));
+        modules.resize(std::min(maximum, size / sizeof(HMODULE)));
+
+        const auto expected = QFileInfo{path}.canonicalFilePath();
+        return std::ranges::count_if(modules, [&](HMODULE handle) {
+            std::array<wchar_t, MAX_PATH> file{};
+            GetModuleFileNameW(handle, file.data(), MAX_PATH);
+            return QFileInfo{QString::fromWCharArray(file.data())}
+                       .canonicalFilePath() == expected;
+        });
+    }
+} // namespace
+#endif
 
 TEST_CASE("The plugin loader reads the descriptor of a real library",
           "[Plugins]")
@@ -131,6 +168,65 @@ TEST_CASE("The plugin loader ignores files that are not aIDE plugins",
     REQUIRE(found.plugins.size() == 1);
     REQUIRE(QFileInfo{found.plugins.front().path}.path() == folder);
 }
+
+TEST_CASE("The plugin loader names what else is in a plugin's folder",
+          "[Plugins]")
+{
+    TemporaryInstallLocation location;
+    const auto folder = location.install("test.minimal");
+    const auto helper = location.installLibrary(AIDE_TEST_OTHER_LIBRARY,
+                                                "test.minimal", "helper");
+    REQUIRE(QDir{folder}.mkdir("QtCore.framework"));
+
+    const auto found = QtPluginLoader{}.findLibraries(location.path());
+
+    REQUIRE(found.plugins.size() == 1);
+    auto neighbours = found.plugins.front().neighbours;
+    neighbours.sort();
+    REQUIRE(neighbours ==
+            QStringList{"QtCore.framework", QFileInfo{helper}.fileName()});
+}
+
+TEST_CASE("The plugin loader reads the descriptor of a loaded library",
+          "[Plugins]")
+{
+    TemporaryInstallLocation location;
+    location.install("test.minimal");
+    QtPluginLoader loader;
+    const auto before = loader.findLibraries(location.path()).plugins.front();
+    REQUIRE(loader.load(before.path).plugin != nullptr);
+
+    const auto after = QtPluginLoader{}.findLibraries(location.path());
+
+    REQUIRE(after.plugins.size() == 1);
+    REQUIRE(after.plugins.front().metadata == before.metadata);
+}
+
+#ifdef Q_OS_WIN
+// The loader loads a library itself before Qt does. Were Qt not to get the same
+// module, the plugin would be in the process twice.
+TEST_CASE("The plugin loader loads a library once, however its path is spelled",
+          "[Plugins]")
+{
+    TemporaryInstallLocation location;
+    location.install("test.minimal");
+    QtPluginLoader loader;
+    const auto path =
+        loader.findLibraries(location.path()).plugins.front().path;
+    std::array<wchar_t, MAX_PATH> shortPath{};
+    REQUIRE(
+        GetShortPathNameW(QDir::toNativeSeparators(path).toStdWString().c_str(),
+                          shortPath.data(), MAX_PATH) != 0);
+
+    for (const auto& spelling :
+         {path, QDir::toNativeSeparators(path), path.toUpper(), path.toLower(),
+          QString::fromWCharArray(shortPath.data())}) {
+        CAPTURE(spelling.toStdString());
+        REQUIRE(loader.load(spelling).plugin != nullptr);
+        REQUIRE(loadedModules(path) == 1);
+    }
+}
+#endif
 
 TEST_CASE("A missing Install Location has no plugins", "[Plugins]")
 {

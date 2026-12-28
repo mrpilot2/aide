@@ -106,8 +106,20 @@ void InMemoryPluginLoader::addLibrary(const QString& installLocation,
                          (folder.isEmpty() ? fileName : folder) + "/" +
                          fileName;
     m_locations[installLocation].plugins.push_back(
-        {.path = path, .metadata = metadata});
+        {.path = path, .metadata = metadata, .neighbours = {}});
     m_libraries[path] = {.id = fileName, .plugin = std::move(plugin)};
+}
+
+void InMemoryPluginLoader::addNeighbour(const QString& installLocation,
+                                        const QString& id,
+                                        const QString& fileName)
+{
+    const QString folder = installLocation + "/" + id + "/";
+    for (auto& library : m_locations.at(installLocation).plugins) {
+        if (library.path.startsWith(folder)) {
+            library.neighbours.append(fileName);
+        }
+    }
 }
 
 void InMemoryPluginLoader::addMisplacedLibrary(const QString& installLocation,

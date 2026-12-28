@@ -16,6 +16,7 @@
 
 #include <type_traits>
 
+#include "applicationlibraries.hpp"
 #include "buildvalues.hpp"
 #include "plugindescriptorreader.hpp"
 #include "pluginloader.hpp"
@@ -322,6 +323,13 @@ PluginRecord PluginManager::createRecord(
         m_logger->debug(
             "Ignoring unknown fields of the plugin {}: {}", path,
             read.unknownFields.join(QStringLiteral(", ")).toStdString());
+    }
+    const auto duplicated = applicationLibrariesIn(library.neighbours);
+    if (!duplicated.isEmpty()) {
+        m_logger->warn(
+            "The folder of the plugin {} contains libraries that it must not "
+            "bring, because it uses the application's: {}",
+            path, duplicated.join(QStringLiteral(", ")).toStdString());
     }
 
     PluginRecord record{.libraryPath = library.path,

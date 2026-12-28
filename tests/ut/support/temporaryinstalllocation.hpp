@@ -27,19 +27,15 @@ namespace aide::test
         /// @p folder, by default one named after the plugin; returns it.
         QString install(const QString& pluginId, const QString& folder = {})
         {
-            const QDir source{QStringLiteral(AIDE_TEST_PLUGINS_DIR "/") +
-                              pluginId};
-            const auto target =
-                m_dir.filePath(folder.isEmpty() ? pluginId : folder);
-            REQUIRE(QDir{}.mkpath(target));
+            return copyPlugin(AIDE_TEST_PLUGINS_DIR, pluginId, folder);
+        }
 
-            const auto files = source.entryInfoList(QDir::Files);
-            REQUIRE_FALSE(files.isEmpty());
-            for (const auto& file : files) {
-                REQUIRE(QFile::copy(file.filePath(),
-                                    target + "/" + file.fileName()));
-            }
-            return target;
+        /// The same with the folder aide_install_plugin() wrote.
+        QString copyInstalled(const QString& pluginId,
+                              const QString& folder = {})
+        {
+            return copyPlugin(AIDE_TEST_INSTALLED_PLUGINS_DIR, pluginId,
+                              folder);
         }
 
         /// Copies the library file @p source to @p folder under the name
@@ -55,6 +51,23 @@ namespace aide::test
         }
 
     private:
+        QString copyPlugin(const QString& from, const QString& pluginId,
+                           const QString& folder)
+        {
+            const QDir source{from + "/" + pluginId};
+            const auto target =
+                m_dir.filePath(folder.isEmpty() ? pluginId : folder);
+            REQUIRE(QDir{}.mkpath(target));
+
+            const auto files = source.entryInfoList(QDir::Files);
+            REQUIRE_FALSE(files.isEmpty());
+            for (const auto& file : files) {
+                REQUIRE(QFile::copy(file.filePath(),
+                                    target + "/" + file.fileName()));
+            }
+            return target;
+        }
+
         // The suffix of plugin libraries on this platform.
         static QString pluginSuffix()
         {
