@@ -29,6 +29,7 @@
 #include "plugins/enabledchoices.hpp"
 #include "plugins/managedplugincontext.hpp"
 #include "plugins/pluginmanager.hpp"
+#include "plugins/serviceregistry.hpp"
 #include "recordinglogger.hpp"
 #include "toolwindowsession.hpp"
 #include "trackedbanners.hpp"
@@ -67,6 +68,7 @@ namespace aide::test
                         },
                     .appearanceManager  = appearance,
                     .closeCheckRegistry = closeChecks,
+                    .serviceRegistry    = services,
                     .createLogger =
                         [this](const std::string& name) -> LoggerPtr {
                         return pluginLogger(name);
@@ -119,6 +121,7 @@ namespace aide::test
         std::shared_ptr<RecordingLogger> logger{
             std::make_shared<RecordingLogger>()};
         core::CloseCheckRegistry closeChecks{logger};
+        core::ServiceRegistry services{logger};
     };
 } // namespace aide::test
 

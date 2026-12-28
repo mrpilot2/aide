@@ -519,6 +519,7 @@ std::optional<QString> PluginManager::tryStart(Entry& entry)
         // Before start(), so that destroy() destroys it if that fails.
         entry.plugin      = std::move(loaded.plugin);
         const auto result = entry.plugin->start(*entry.context);
+        entry.context->endStart();
         if (!result.succeeded()) { return result.reason(); }
         return std::nullopt;
     });

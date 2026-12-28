@@ -22,6 +22,7 @@ namespace aide
     class CloseCheckRegistryInterface;
     class NotificationManagerInterface;
     class PluginListInterface;
+    class ServicePublisherInterface;
     class ToolWindowManagerInterface;
     struct PluginRecord;
 
@@ -162,6 +163,19 @@ namespace aide
          *         the header of PluginRecord to use it.
          */
         [[nodiscard]] std::vector<PluginRecord> startPlugins();
+
+        /**
+         * @brief Publishes the client's Services, which Plugins find through
+         * PluginContext::services().
+         *
+         * Publish them before startPlugins(); later ones are refused and
+         * logged as errors, as are IDs with the reserved prefix `aide.`. The
+         * client keeps owning the objects, which must live until the Plugins
+         * have stopped: until the application quit or the Application was
+         * destroyed. GUI thread only. Include the header of
+         * ServicePublisherInterface to use it.
+         */
+        [[nodiscard]] ServicePublisherInterface& services() const;
 
         /**
          * @brief The Plugins with their Plugin States, and a signal for
