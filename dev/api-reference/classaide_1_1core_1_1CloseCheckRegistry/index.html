@@ -1774,6 +1774,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-registerclosecheck_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function registerCloseCheck
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-unregisterclosecheck" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1789,6 +1800,17 @@
     <span class="md-ellipsis">
       
         function runCloseChecks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-isregistered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function isRegistered
       
     </span>
   </a>
@@ -1846,7 +1868,11 @@
 </tr>
 <tr>
 <td>virtual <a href="../structaide_1_1CloseCheckHandle/">CloseCheckHandle</a></td>
-<td><strong><a href="./#function-registerclosecheck">registerCloseCheck</a></strong>(<a href="../namespaceaide/#using-closecheck">CloseCheck</a> check) override<br>Registers <code>check</code>. Close Checks run in registration order, before aIDE's exit confirmation; the first one that answers <a href="../namespaceaide/#enumvalue-stayopen">CloseCheckAnswer::StayOpen</a> keeps the application open, and later ones don't run.</td>
+<td><strong><a href="./#function-registerclosecheck">registerCloseCheck</a></strong>(<a href="../namespaceaide/#using-closecheck">CloseCheck</a> check) override<br>Registers a Close Check of the client, with the precedence 0.</td>
+</tr>
+<tr>
+<td><a href="../structaide_1_1CloseCheckHandle/">CloseCheckHandle</a></td>
+<td><strong><a href="./#function-registerclosecheck">registerCloseCheck</a></strong>(<a href="../namespaceaide/#using-closecheck">CloseCheck</a> check, std::uint64_t precedence, const char * pluginId)<br>Registers <code>check</code> to run before the Close Checks with a lower <code>precedence</code>, and after those with the same or a higher one.</td>
 </tr>
 <tr>
 <td>virtual bool</td>
@@ -1855,6 +1881,10 @@
 <tr>
 <td>bool</td>
 <td><strong><a href="./#function-runclosechecks">runCloseChecks</a></strong>() const</td>
+</tr>
+<tr>
+<td>bool</td>
+<td><strong><a href="./#function-isregistered">isRegistered</a></strong>(<a href="../structaide_1_1CloseCheckHandle/">CloseCheckHandle</a> handle) const</td>
 </tr>
 </tbody>
 </table>
@@ -1885,23 +1915,40 @@
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">CloseCheck</span><span class="w"> </span><span class="n">check</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
-<p>Registers <code>check</code>. Close Checks run in registration order, before aIDE's exit confirmation; the first one that answers <a href="../namespaceaide/#enumvalue-stayopen">CloseCheckAnswer::StayOpen</a> keeps the application open, and later ones don't run. </p>
-<p><strong>Return</strong>: a handle for <a href="./#function-unregisterclosecheck">unregisterCloseCheck()</a>; ignore it for a Close Check that stays. An empty <code>check</code> is not registered: a warning is logged and a default-constructed handle returned. </p>
+<p>Registers a Close Check of the client, with the precedence 0. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1CloseCheckRegistryInterface/#function-registerclosecheck">aide::CloseCheckRegistryInterface::registerCloseCheck</a></p>
+<h3 id="function-registerclosecheck_1">function registerCloseCheck<a class="headerlink" href="#function-registerclosecheck_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">CloseCheckHandle</span><span class="w"> </span><span class="n">registerCloseCheck</span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">CloseCheck</span><span class="w"> </span><span class="n">check</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">precedence</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pluginId</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">)</span>
+</code></pre></div>
+<p>Registers <code>check</code> to run before the Close Checks with a lower <code>precedence</code>, and after those with the same or a higher one. </p>
+<p><strong>Parameters</strong>: </p>
+<ul>
+<li><strong>pluginId</strong> of the Plugin that registers it, to name it in the log; must outlive the Close Check. </li>
+</ul>
+<p>The client's Close Checks have the precedence 0, a Plugin's a higher one. </p>
 <h3 id="function-unregisterclosecheck">function unregisterCloseCheck<a class="headerlink" href="#function-unregisterclosecheck" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">unregisterCloseCheck</span><span class="p">(</span>
-<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">CloseCheckHandle</span><span class="w"> </span><span class="n">handle</span>
-<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">unregisterCloseCheck</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">CloseCheckHandle</span><span class="w"> </span><span class="n">handle</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Removes the Close Check that <a href="./#function-registerclosecheck">registerCloseCheck()</a> returned <code>handle</code> for. Also allowed while Close Checks run; a removed one whose turn has not come is skipped. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1CloseCheckRegistryInterface/#function-unregisterclosecheck">aide::CloseCheckRegistryInterface::unregisterCloseCheck</a></p>
-<p>Logs a warning and returns false if there is no such Close Check. </p>
+<p>Logs it and returns false if there is no such Close Check. </p>
 <h3 id="function-runclosechecks">function runCloseChecks<a class="headerlink" href="#function-runclosechecks" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">runCloseChecks</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">runCloseChecks</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Runs the Close Checks in order until one answers StayOpen; false if one did. </p>
+<h3 id="function-isregistered">function isRegistered<a class="headerlink" href="#function-isregistered" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isRegistered</span><span class="p">(</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="n">CloseCheckHandle</span><span class="w"> </span><span class="n">handle</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
 <hr />
-<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
+<p>Updated on 2026-12-28 at 21:23:18 +0000</p>
 
 
 

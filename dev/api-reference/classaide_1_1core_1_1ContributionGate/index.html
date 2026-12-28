@@ -1829,6 +1829,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-pluginid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function pluginId
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-refuse" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1913,6 +1924,10 @@
 <td><strong><a href="./#function-isown">isOwn</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) const<br>Whether the ID starts with the Plugin ID; logs an error if not.</td>
 </tr>
 <tr>
+<td>const char *</td>
+<td><strong><a href="./#function-pluginid">pluginId</a></strong>() const<br>The Plugin ID; it outlives this object.</td>
+</tr>
+<tr>
 <td>void</td>
 <td><strong><a href="./#function-refuse">refuse</a></strong>(const std::string &amp; why) const<br>Logs an error about the refused call of the plugin.</td>
 </tr>
@@ -1932,7 +1947,7 @@
 </code></pre></div>
 <p><strong>Parameters</strong>: </p>
 <ul>
-<li><strong>pluginId</strong> must outlive this object. </li>
+<li><strong>pluginId</strong> must outlive this object and the Plugin's Close Checks. </li>
 </ul>
 <h3 id="function-close">function close<a class="headerlink" href="#function-close" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">close</span><span class="p">()</span>
@@ -1962,14 +1977,18 @@
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Whether the ID starts with the Plugin ID; logs an error if not. </p>
+<h3 id="function-pluginid">function pluginId<a class="headerlink" href="#function-pluginid" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pluginId</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The Plugin ID; it outlives this object. </p>
 <h3 id="function-refuse">function refuse<a class="headerlink" href="#function-refuse" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">refuse</span><span class="p">(</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">why</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">refuse</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">why</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Logs an error about the refused call of the plugin. </p>
 <hr />
-<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
+<p>Updated on 2026-12-28 at 21:23:18 +0000</p>
 
 
 

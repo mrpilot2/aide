@@ -2154,11 +2154,11 @@
 </code></pre></div>
 <ul>
 <li><strong>When they run:</strong> when the user closes the main window and when they choose <strong>File → Quit</strong> (<code>CONSTANTS().FILE_QUIT</code>), also while the main window is hidden. To quit from your own code with the same checks, trigger that action; <code>QApplication::quit()</code> skips them while the main window is hidden, and <code>QApplication::exit()</code> always does.</li>
-<li><strong>Order:</strong> in the order they were registered, before aIDE's own exit confirmation. The first <code>StayOpen</code> keeps the application open; later Close Checks and the exit confirmation don't run.</li>
+<li><strong>Order:</strong> first those of the Plugins (through <code>PluginContext::closeChecks()</code>), those of a Plugin that started later first; then the application's; each in the order they were registered, and all before aIDE's own exit confirmation. The first <code>StayOpen</code> keeps the application open; later Close Checks and the exit confirmation don't run.</li>
 <li><strong>Don't discard data:</strong> a Close Check may save, but must not throw data away, because a later one or the exit confirmation can still keep the application open.</li>
 <li><strong>Exceptions:</strong> a Close Check that throws is logged as an error and counts as <code>GoOn</code>, so a broken one can't keep the user from closing the application.</li>
 </ul>
-<p>Call <code>unregisterCloseCheck(handle)</code> before anything the Close Check uses is destroyed. It returns <code>false</code> and logs a warning if the handle is not registered.</p>
+<p>Call <code>unregisterCloseCheck(handle)</code> before anything the Close Check uses is destroyed. It returns <code>false</code> and logs a warning if the handle is not registered. A Plugin's Close Checks are removed when it stops; a Plugin can unregister only its own.</p>
 <hr />
 <h2 id="shutdown">Shutdown<a class="headerlink" href="#shutdown" title="Permanent link">&para;</a></h2>
 <p>Cleanup happens automatically when <code>Application</code> goes out of scope. There is no explicit shutdown API.</p>

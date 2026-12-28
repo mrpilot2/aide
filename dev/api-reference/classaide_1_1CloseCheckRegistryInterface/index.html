@@ -1809,7 +1809,7 @@
 <h1 id="aideclosecheckregistryinterface">aide::CloseCheckRegistryInterface<a class="headerlink" href="#aideclosecheckregistryinterface" title="Permanent link">&para;</a></h1>
 <p>The Close Checks that run when the user closes the main window or quits the application. GUI thread only. </p>
 <p><code>#include &lt;closecheckregistryinterface.hpp&gt;</code></p>
-<p>Inherited by <a href="../classaide_1_1core_1_1CloseCheckRegistry/">aide::core::CloseCheckRegistry</a></p>
+<p>Inherited by <a href="../classaide_1_1core_1_1CloseCheckRegistry/">aide::core::CloseCheckRegistry</a>, <a href="../classaide_1_1core_1_1PluginCloseChecks/">aide::core::PluginCloseChecks</a></p>
 <h2 id="public-functions">Public Functions<a class="headerlink" href="#public-functions" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -1825,7 +1825,7 @@
 </tr>
 <tr>
 <td>virtual <a href="../structaide_1_1CloseCheckHandle/">CloseCheckHandle</a></td>
-<td><strong><a href="./#function-registerclosecheck">registerCloseCheck</a></strong>(<a href="../namespaceaide/#using-closecheck">CloseCheck</a> check) =0<br>Registers <code>check</code>. Close Checks run in registration order, before aIDE's exit confirmation; the first one that answers <a href="../namespaceaide/#enumvalue-stayopen">CloseCheckAnswer::StayOpen</a> keeps the application open, and later ones don't run.</td>
+<td><strong><a href="./#function-registerclosecheck">registerCloseCheck</a></strong>(<a href="../namespaceaide/#using-closecheck">CloseCheck</a> check) =0<br>Registers <code>check</code>. Close Checks run before aIDE's exit confirmation, in the order <a href="../classaide_1_1Application/#function-closecheckregistry">Application::closeCheckRegistry()</a> and <a href="">PluginContext::closeChecks()</a> describe; the first one that answers <a href="../namespaceaide/#enumvalue-stayopen">CloseCheckAnswer::StayOpen</a> keeps the application open, and later ones don't run.</td>
 </tr>
 <tr>
 <td>virtual bool</td>
@@ -1842,19 +1842,19 @@
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="n">CloseCheck</span><span class="w"> </span><span class="n">check</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
-<p>Registers <code>check</code>. Close Checks run in registration order, before aIDE's exit confirmation; the first one that answers <a href="../namespaceaide/#enumvalue-stayopen">CloseCheckAnswer::StayOpen</a> keeps the application open, and later ones don't run. </p>
-<p><strong>Return</strong>: a handle for <a href="./#function-unregisterclosecheck">unregisterCloseCheck()</a>; ignore it for a Close Check that stays. An empty <code>check</code> is not registered: a warning is logged and a default-constructed handle returned. </p>
-<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1CloseCheckRegistry/#function-registerclosecheck">aide::core::CloseCheckRegistry::registerCloseCheck</a></p>
+<p>Registers <code>check</code>. Close Checks run before aIDE's exit confirmation, in the order <a href="../classaide_1_1Application/#function-closecheckregistry">Application::closeCheckRegistry()</a> and <a href="">PluginContext::closeChecks()</a> describe; the first one that answers <a href="../namespaceaide/#enumvalue-stayopen">CloseCheckAnswer::StayOpen</a> keeps the application open, and later ones don't run. </p>
+<p><strong>Return</strong>: a handle for <a href="./#function-unregisterclosecheck">unregisterCloseCheck()</a>; ignore it for a Close Check that stays. An empty <code>check</code> is not registered: that is logged and a default-constructed handle returned. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1CloseCheckRegistry/#function-registerclosecheck">aide::core::CloseCheckRegistry::registerCloseCheck</a>, <a href="../classaide_1_1core_1_1PluginCloseChecks/#function-registerclosecheck">aide::core::PluginCloseChecks::registerCloseCheck</a></p>
 <h3 id="function-unregisterclosecheck">function unregisterCloseCheck<a class="headerlink" href="#function-unregisterclosecheck" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">unregisterCloseCheck</span><span class="p">(</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">CloseCheckHandle</span><span class="w"> </span><span class="n">handle</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p>Removes the Close Check that <a href="./#function-registerclosecheck">registerCloseCheck()</a> returned <code>handle</code> for. Also allowed while Close Checks run; a removed one whose turn has not come is skipped. </p>
-<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1CloseCheckRegistry/#function-unregisterclosecheck">aide::core::CloseCheckRegistry::unregisterCloseCheck</a></p>
-<p>Logs a warning and returns false if there is no such Close Check. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1CloseCheckRegistry/#function-unregisterclosecheck">aide::core::CloseCheckRegistry::unregisterCloseCheck</a>, <a href="../classaide_1_1core_1_1PluginCloseChecks/#function-unregisterclosecheck">aide::core::PluginCloseChecks::unregisterCloseCheck</a></p>
+<p>Logs it and returns false if there is no such Close Check. </p>
 <hr />
-<p>Updated on 2026-12-28 at 18:42:41 +0000</p>
+<p>Updated on 2026-12-28 at 21:23:18 +0000</p>
 
 
 
