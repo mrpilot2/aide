@@ -368,16 +368,16 @@ TEST_CASE_METHOD(PluginContextFixture,
 {
     const HierarchicalId foreign{HierarchicalId("com.acme.ab")("tools")};
     const ToolWindowDescriptor descriptor{foreign, "Tools"};
-    const QPointer<QWidget> content{new QWidget};
+    const QPointer<QWidget> foreignContent{new QWidget};
     run();
     auto& toolWindows = context->toolWindows();
 
-    REQUIRE_FALSE(toolWindows.registerToolWindow(descriptor, content));
+    REQUIRE_FALSE(toolWindows.registerToolWindow(descriptor, foreignContent));
     REQUIRE_FALSE(
         toolWindows.registerToolWindow(descriptor, [] { return new QWidget; }));
 
     REQUIRE_FALSE(session.manager.isRegistered(foreign));
-    REQUIRE(content.isNull());
+    REQUIRE(foreignContent.isNull());
     REQUIRE(logger->hasErrorMentioning(foreign.name()));
 }
 
