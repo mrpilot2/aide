@@ -436,8 +436,8 @@ TEST_CASE_METHOD(PluginsFixture,
 }
 
 TEST_CASE_METHOD(PluginsFixture,
-                 "The content of a plugin's Tool Window is destroyed before "
-                 "the plugin",
+                 "What is in a plugin's Tool Window is destroyed before the "
+                 "plugin",
                  "[Application][Plugins][PluginContext]")
 {
     if (!ApplicationConfig::isAvailable(
@@ -456,8 +456,12 @@ TEST_CASE_METHOD(PluginsFixture,
 
     runEventLoop(*app);
 
-    REQUIRE(takePluginEvents() ==
-            Events{"stop", "destroy content", "destroy plugin"});
+    auto events = takePluginEvents();
+    REQUIRE(events.size() > 2);
+    // The order of what is in the Tool Window doesn't matter.
+    std::sort(events.begin() + 1, events.end() - 1);
+    REQUIRE(events == Events{"stop", "destroy content", "destroy menu entry",
+                             "destroy title action", "destroy plugin"});
     REQUIRE_FALSE(app->toolWindowManager().isRegistered(tools));
 }
 

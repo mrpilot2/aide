@@ -5,9 +5,12 @@
 
 #include <QAction>
 #include <QKeySequence>
+#include <QMenu>
 #include <QThread>
+#include <QWidget>
 
 #include <aide/actionregistryinterface.hpp>
+#include <aide/menucontainerinterface.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 #include <string_view>
 
@@ -53,10 +56,10 @@ void PluginContributions::removeAll()
     for (const auto& id : std::views::reverse(m_toolWindows)) {
         m_toolWindowManager.unregisterToolWindow(id);
     }
-    // The Tool Window Manager may destroy the contents only once the event loop
-    // runs, but they need the plugin object.
-    for (const auto& content : m_contents) {
-        delete content.data();
+    // The Tool Windows may destroy these only once the event loop runs, but
+    // they can need the plugin object.
+    for (const auto& object : m_inToolWindows) {
+        delete object.data();
     }
     for (const auto& id : std::views::reverse(m_actions)) {
         m_actionRegistry.unregisterAction(id);
@@ -64,7 +67,7 @@ void PluginContributions::removeAll()
 
     m_menuEntries.clear();
     m_toolWindows.clear();
-    m_contents.clear();
+    m_inToolWindows.clear();
     m_actions.clear();
 }
 
@@ -147,16 +150,14 @@ bool PluginContributions::registerToolWindow(
     if (factory) {
         factory = [this, create = std::move(factory)] {
             auto* content = create();
-            watchContent(content);
+            watch(content);
             return content;
         };
     }
-    if (!m_toolWindowManager.registerToolWindow(descriptor,
-                                                std::move(factory))) {
-        return false;
-    }
-    m_toolWindows.push_back(descriptor.id());
-    return true;
+    return remember(descriptor.id(), [&] {
+        return m_toolWindowManager.registerToolWindow(descriptor,
+                                                      std::move(factory));
+    });
 }
 
 bool PluginContributions::registerToolWindow(
@@ -166,12 +167,10 @@ bool PluginContributions::registerToolWindow(
         discard(content);
         return false;
     }
-    if (!m_toolWindowManager.registerToolWindow(descriptor, content)) {
-        return false;
-    }
-    m_toolWindows.push_back(descriptor.id());
-    watchContent(content);
-    return true;
+    watch(content);
+    return remember(descriptor.id(), [&] {
+        return m_toolWindowManager.registerToolWindow(descriptor, content);
+    });
 }
 
 bool PluginContributions::unregisterToolWindow(const HierarchicalId& id)
@@ -213,13 +212,19 @@ bool PluginContributions::addTitleAction(const HierarchicalId& id,
         discard(action);
         return false;
     }
-    return m_toolWindowManager.addTitleAction(id, action);
+    const bool added = m_toolWindowManager.addTitleAction(id, action);
+    if (added) { watch(action); }
+    return added;
 }
 
 MenuContainerInterface* PluginContributions::optionsMenu(
     const HierarchicalId& id)
 {
-    return canContribute(id) ? m_toolWindowManager.optionsMenu(id) : nullptr;
+    if (!canContribute(id)) { return nullptr; }
+    auto* container = m_toolWindowManager.optionsMenu(id);
+    // With what the plugin adds to it.
+    if (container != nullptr) { watch(container->menu()); }
+    return container;
 }
 
 bool PluginContributions::canContribute() const
@@ -272,9 +277,24 @@ MenuEntryHandle PluginContributions::remember(MenuEntryHandle entry)
     return entry;
 }
 
-void PluginContributions::watchContent(QWidget* content)
+bool PluginContributions::remember(const HierarchicalId& toolWindow,
+                                   const std::function<bool()>& add)
 {
-    std::erase_if(m_contents,
-                  [](const auto& watched) { return watched.isNull(); });
-    m_contents.emplace_back(content);
+    // The Tool Window Manager refuses an ID that is in use.
+    if (m_toolWindowManager.isRegistered(toolWindow)) { return add(); }
+
+    // Before adding it: that can run the factory, which may throw and leave
+    // the Tool Window behind.
+    m_toolWindows.push_back(toolWindow);
+    if (add()) { return true; }
+    std::erase(m_toolWindows, toolWindow);
+    return false;
+}
+
+void PluginContributions::watch(QObject* object)
+{
+    std::erase_if(m_inToolWindows, [object](const auto& watched) {
+        return watched.isNull() || watched == object;
+    });
+    m_inToolWindows.emplace_back(object);
 }

@@ -26,8 +26,9 @@ namespace aide
      * After stop() or a failed start(), and before it destroys the Plugin
      * object, aIDE removes what the Plugin added through actions(), menus()
      * and toolWindows(). Shortcuts the user changed and the place of Tool
-     * Windows stay stored, for the next time the Plugin runs. Calls at any
-     * other time or on another thread are refused and logged as errors.
+     * Windows stay stored, for the next time the Plugin runs. Additions at any
+     * other time or on another thread are refused and logged as errors; the
+     * settings don't check that.
      *
      * The IDs of a Plugin's actions, submenus and Tool Windows must have its
      * Plugin ID as their first level, see makeId(). Others are refused and

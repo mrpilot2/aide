@@ -232,7 +232,7 @@ aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
 | `versionableSettings()`, `unversionableSettings()` | Its own part `Plugins/<Plugin ID>` of [both stores](../core/settings/settings-interface.md#the-two-settings-stores) |
 | `dialogParent()` | The parent for its dialogs |
 
-- After `stop()` or a failed `start()`, and before it destroys the Plugin object, aIDE removes the Plugin's actions (from the registry, menus and toolbars), menu entries and Tool Windows, whose content is destroyed. The Plugin still owns its `QAction`s. Shortcuts the user changed, the places of the Tool Windows and the Plugin's settings are kept.
+- After `stop()` or a failed `start()`, and before it destroys the Plugin object, aIDE removes the Plugin's actions (from the registry, menus and toolbars), menu entries and Tool Windows, whose content, title actions and options menu entries are destroyed. The Plugin still owns its `QAction`s. Shortcuts the user changed, the places of the Tool Windows and the Plugin's settings are kept.
 - The Plugin cleans up what aIDE can't see: its threads, timers, connections and own windows.
 - The first level of the IDs of actions, submenus and Tool Windows must be the Plugin ID. Others are refused and logged as errors. So is changing the actions and Tool Windows of others.
 - The Plugin can add and remove things from `start()` until `stop()` returns, on the GUI thread only. Loggers work on every thread, also after `stop()`.

@@ -1,12 +1,13 @@
 #ifndef AIDE_PLUGIN_CONTRIBUTIONS_HPP
 #define AIDE_PLUGIN_CONTRIBUTIONS_HPP
 
+#include <functional>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include <QObject>
 #include <QPointer>
-#include <QWidget>
 
 #include <aide/actioncontributionsinterface.hpp>
 #include <aide/hierarchicalid.hpp>
@@ -119,8 +120,13 @@ namespace aide::core
 
         MenuEntryHandle remember(MenuEntryHandle entry);
 
-        /// Keeps track of the content of a Tool Window, to destroy it in time.
-        void watchContent(QWidget* content);
+        /// Remembers the Tool Window that @p add adds; returns whether it did.
+        bool remember(const HierarchicalId& toolWindow,
+                      const std::function<bool()>& add);
+
+        /// Remembers something that belongs to a Tool Window of the plugin, to
+        /// destroy it before the plugin object.
+        void watch(QObject* object);
 
         const char* m_pluginId;
         ActionRegistryInterface& m_actionRegistry;
@@ -132,7 +138,7 @@ namespace aide::core
         std::vector<HierarchicalId> m_actions;
         std::vector<MenuEntryHandle> m_menuEntries;
         std::vector<HierarchicalId> m_toolWindows;
-        std::vector<QPointer<QWidget>> m_contents;
+        std::vector<QPointer<QObject>> m_inToolWindows;
     };
 } // namespace aide::core
 
