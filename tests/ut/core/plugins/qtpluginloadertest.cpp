@@ -188,10 +188,11 @@ TEST_CASE("The plugin loader names what else is in a plugin's folder",
     const auto found = QtPluginLoader{}.findLibraries(location.path());
 
     REQUIRE(found.plugins.size() == 1);
-    auto neighbours = found.plugins.front().neighbours;
-    neighbours.sort();
-    REQUIRE(neighbours ==
-            QStringList{"QtCore.framework", QFileInfo{helper}.fileName()});
+    // Some linkers put further files next to the plugin, such as a PDB.
+    const auto& [path, metadata, neighbours] = found.plugins.front();
+    REQUIRE(neighbours.contains("QtCore.framework"));
+    REQUIRE(neighbours.contains(QFileInfo{helper}.fileName()));
+    REQUIRE_FALSE(neighbours.contains(QFileInfo{path}.fileName()));
 }
 
 TEST_CASE("The plugin loader reads the descriptor of a loaded library",
