@@ -64,9 +64,11 @@ target_sources(
     plugins/pluginnotifications.cpp
     plugins/pluginproblemsnotifier.cpp
     plugins/pluginrecord.cpp
+    plugins/pluginservices.cpp
     plugins/pluginsettings.cpp
     plugins/pluginsettingspages.cpp
     plugins/qtpluginloader.cpp
+    plugins/serviceregistry.cpp
     # Icon theme resource lives with AppearanceManager, which activates
     # the aide-dark / aide-light themes and must be able to resolve
     # :/aide/icons regardless of whether the GUI layer is linked.
@@ -156,6 +158,10 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginrecord.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginrules.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/pluginsdkinfo.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/registration.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/serviceid.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/servicepublisherinterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/servicesinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/settingspagecontributionsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/stylesheethandle.hpp

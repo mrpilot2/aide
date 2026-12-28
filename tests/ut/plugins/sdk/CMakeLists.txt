@@ -9,15 +9,19 @@ add_library(aide_test_service SHARED src/greeting.cpp)
 add_library(AideTest::aide_test_service ALIAS aide_test_service)
 target_sources(
   aide_test_service
-  PUBLIC FILE_SET HEADERS BASE_DIRS include FILES include/aidetest/greeting.hpp
+  PUBLIC
+    FILE_SET HEADERS
+      BASE_DIRS include
+      FILES include/aidetest/greeting.hpp include/aidetest/newsservice.hpp
 )
 set_target_properties(
   aide_test_service
-  PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON
+  PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON AUTOMOC ON
 )
+target_compile_definitions(aide_test_service PRIVATE AIDE_TEST_SERVICE_LIBRARY)
 target_link_libraries(
   aide_test_service
-  PUBLIC Qt::Core
+  PUBLIC Qt::Core Aide::AideCore
   PRIVATE
     $<BUILD_LOCAL_INTERFACE:aide_options>
     $<BUILD_LOCAL_INTERFACE:aide_warnings>

@@ -38,6 +38,7 @@
 #include "plugins/plugindescriptorreader.hpp"
 #include "plugins/pluginmanager.hpp"
 #include "plugins/qtpluginloader.hpp"
+#include "plugins/serviceregistry.hpp"
 #include "recordinglogger.hpp"
 #include "temporaryinstalllocation.hpp"
 #include "toolwindowsession.hpp"
@@ -130,6 +131,7 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
     aide::AppearanceManager appearance{std::make_shared<MockSettings>()};
     const auto logger = std::make_shared<RecordingLogger>();
     aide::core::CloseCheckRegistry closeChecks{logger};
+    aide::core::ServiceRegistry services{logger};
 
     PluginManager manager{loader,
                           {location.path()},
@@ -149,6 +151,7 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
                            .createBanners         = {},
                            .appearanceManager     = appearance,
                            .closeCheckRegistry    = closeChecks,
+                           .serviceRegistry       = services,
                            .createLogger          = {}},
                           logger};
     REQUIRE(manager.startPlugins().empty());

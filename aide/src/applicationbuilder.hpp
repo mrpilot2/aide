@@ -20,6 +20,7 @@
 #include "core/plugins/pluginmanager.hpp"
 #include "core/plugins/pluginproblemsnotifier.hpp"
 #include "core/plugins/qtpluginloader.hpp"
+#include "core/plugins/serviceregistry.hpp"
 #include "core/toolwindows/toolwindowappearance.hpp"
 #include "core/toolwindows/toolwindowcommands.hpp"
 #include "core/toolwindows/toolwindowlayoutcommands.hpp"
@@ -65,6 +66,8 @@ namespace aide
         [[nodiscard]] aide::ToolWindowManagerInterface& toolWindowManager();
 
         [[nodiscard]] aide::CloseCheckRegistryInterface& closeCheckRegistry();
+
+        [[nodiscard]] aide::ServicePublisherInterface& services();
 
         bool enableNotificationsToolWindow(
             const BuiltInToolWindowOptions& options);
@@ -116,6 +119,10 @@ namespace aide
         std::shared_ptr<aide::gui::SettingsDialog> m_settingsDialog;
 
         aide::core::CloseCheckRegistry m_closeCheckRegistry;
+
+        // The client's Services must outlive the plugins, which stop before
+        // this is destroyed.
+        aide::core::ServiceRegistry m_serviceRegistry;
 
         aide::core::ApplicationClose m_applicationClose;
 

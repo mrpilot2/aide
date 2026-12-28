@@ -171,10 +171,12 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/plugincontextclosecheckstest.cpp
       core/plugins/plugincontextnotificationstest.cpp
       core/plugins/plugincontextreservedtest.cpp
+      core/plugins/plugincontextservicestest.cpp
       core/plugins/plugincontextsettingspagestest.cpp
       core/plugins/plugincontexttest.cpp
       core/plugins/plugindescriptorreadertest.cpp
       core/plugins/pluginmanagertest.cpp
+      core/plugins/registrationtest.cpp
       core/settings/aidesettingsprovidertest.cpp
       core/settings/qtsettingstest.cpp
       core/settings/searchhistorytest.cpp
@@ -384,6 +386,14 @@ if(BUILD_SHARED_LIBS)
     HEADER plugins/contributing/contributingplugin.hpp
     SOURCES plugins/contributing/contributingplugin.cpp
   )
+  aide_add_plugin(
+    aide_test_plugin_services
+    SDK AideTest::aide_test_plugin_sdk
+    DESCRIPTOR plugins/services/plugin.json
+    CLASS aide::test::ServicesPlugin
+    HEADER plugins/services/servicesplugin.hpp
+    SOURCES plugins/services/servicesplugin.cpp
+  )
   # The minimal plugin again, but seemingly built with another Qt and spdlog.
   set(_AIDE_TEST_PLUGIN_BUILD_VALUES [[{"qt": "6.0.0", "spdlog": "1.0.0"}]])
   aide_add_plugin(
@@ -401,6 +411,7 @@ if(BUILD_SHARED_LIBS)
     aide_test_plugin_contributing
     aide_test_plugin_failing
     aide_test_plugin_incompatible
+    aide_test_plugin_services
   )
   # Without aide_add_plugin(), which would refuse its descriptor.
   qt6_add_plugin(

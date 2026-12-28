@@ -18,6 +18,7 @@
 #include "pluginclosechecks.hpp"
 #include "plugincontributions.hpp"
 #include "pluginnotifications.hpp"
+#include "pluginservices.hpp"
 #include "pluginsettings.hpp"
 #include "pluginsettingspages.hpp"
 
@@ -35,6 +36,7 @@ namespace aide
 namespace aide::core
 {
     class CloseCheckRegistry;
+    class ServiceRegistry;
     class SettingsPageRegistry;
 
     /// What Plugins get access to, limited by their Plugin Contexts. The
@@ -52,6 +54,7 @@ namespace aide::core
         RemovableBannersFactory createBanners;
         AppearanceManager& appearanceManager;
         CloseCheckRegistry& closeCheckRegistry;
+        ServiceRegistry& serviceRegistry;
         /// Returns the logger with the given name, the same one for the same
         /// name. Called on any thread.
         std::function<LoggerPtr(const std::string&)> createLogger;
@@ -72,6 +75,10 @@ namespace aide::core
         /// Removes everything the Plugin added and accepts nothing more. Call
         /// it before destroying the Plugin object.
         void removeContributions();
+
+        /// Refuses the Plugin's Services from now on. Call it when its
+        /// start() returned.
+        void endStart();
 
         [[nodiscard]] const PluginDescriptor& descriptor() const override;
 
@@ -105,6 +112,8 @@ namespace aide::core
 
         [[nodiscard]] CloseCheckRegistryInterface& closeChecks() override;
 
+        [[nodiscard]] ServicesInterface& services() override;
+
     private:
         PluginDescriptor m_descriptor;
         // The Plugin ID as a level of HierarchicalIds, which don't copy it.
@@ -120,6 +129,7 @@ namespace aide::core
         PluginBanners m_banners;
         PluginAppearance m_appearance;
         PluginCloseChecks m_closeChecks;
+        PluginServices m_services;
     };
 } // namespace aide::core
 

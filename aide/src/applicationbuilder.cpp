@@ -59,6 +59,7 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
           *(AideSettingsProvider::versionableSettings()), m_mainWindow.get()))
     , m_settingsDialog(std::make_shared<SettingsDialog>(m_mainWindow.get()))
     , m_closeCheckRegistry(m_logger)
+    , m_serviceRegistry(m_logger)
     , m_applicationClose(m_mainWindow,
                          *(AideSettingsProvider::versionableSettings()),
                          m_closeCheckRegistry)
@@ -162,6 +163,7 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                     },
                 .appearanceManager  = m_appearanceManager,
                 .closeCheckRegistry = m_closeCheckRegistry,
+                .serviceRegistry    = m_serviceRegistry,
                 .createLogger =
                     [](const std::string& name) {
                         return setupLogger(name);
@@ -176,6 +178,7 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
 
 std::vector<aide::PluginRecord> ApplicationBuilder::startPlugins()
 {
+    m_serviceRegistry.closeClientPublishing();
     if (m_pluginManager == nullptr) { return {}; }
     const bool isFirstCall = !m_pluginManager->wasStartRequested();
     auto notRunning        = m_pluginManager->startPlugins();
@@ -224,6 +227,11 @@ aide::ToolWindowManagerInterface& ApplicationBuilder::toolWindowManager()
 aide::CloseCheckRegistryInterface& ApplicationBuilder::closeCheckRegistry()
 {
     return m_closeCheckRegistry;
+}
+
+aide::ServicePublisherInterface& ApplicationBuilder::services()
+{
+    return m_serviceRegistry;
 }
 
 bool ApplicationBuilder::enableNotificationsToolWindow(

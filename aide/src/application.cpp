@@ -8,6 +8,7 @@
 #include <aide/mainwindowinterface.hpp>
 #include <aide/pluginlistinterface.hpp>
 #include <aide/pluginrecord.hpp>
+#include <aide/servicepublisherinterface.hpp>
 
 #include "applicationbuilder.hpp"
 #include "gui/mainwindow.hpp"
@@ -144,6 +145,11 @@ aide::CloseCheckRegistryInterface& Application::closeCheckRegistry() const
 std::vector<aide::PluginRecord> Application::startPlugins()
 {
     return m_appBuilder->startPlugins();
+}
+
+aide::ServicePublisherInterface& Application::services() const
+{
+    return m_appBuilder->services();
 }
 
 const aide::PluginListInterface& Application::plugins() const

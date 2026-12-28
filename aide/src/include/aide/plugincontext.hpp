@@ -12,6 +12,7 @@
 #include <aide/menucontributionsinterface.hpp>
 #include <aide/notificationcontributionsinterface.hpp>
 #include <aide/plugindescriptor.hpp>
+#include <aide/servicesinterface.hpp>
 #include <aide/settingsinterface.hpp>
 #include <aide/settingspagecontributionsinterface.hpp>
 #include <aide/toolwindowcontributionsinterface.hpp>
@@ -162,6 +163,16 @@ namespace aide
          * stopped.
          */
         [[nodiscard]] virtual CloseCheckRegistryInterface& closeChecks() = 0;
+
+        /**
+         * @brief Finds the client's Services and those of other Plugins, and
+         * publishes the Plugin's own, during its start() only.
+         *
+         * The IDs of the Plugin's Services must start with its Plugin ID.
+         * What it finds in start() stays valid until its stop() returns.
+         * Its Services are withdrawn after its stop() or a failed start().
+         */
+        [[nodiscard]] virtual ServicesInterface& services() = 0;
     };
 } // namespace aide
 

@@ -18,6 +18,7 @@ using aide::MenuContributionsInterface;
 using aide::NotificationContributionsInterface;
 using aide::PluginDescriptor;
 using aide::PluginId;
+using aide::ServicesInterface;
 using aide::SettingsInterface;
 using aide::SettingsPageContributionsInterface;
 using aide::ToolWindowContributionsInterface;
@@ -54,6 +55,7 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
     , m_appearance{m_gate, m_resources.appearanceManager}
     , m_closeChecks{m_gate, m_resources.closeCheckRegistry,
                     closeCheckPrecedence}
+    , m_services{m_gate, m_resources.serviceRegistry}
 {}
 
 void ManagedPluginContext::removeContributions()
@@ -67,6 +69,13 @@ void ManagedPluginContext::removeContributions()
     m_contributions.removeAll();
     m_settingsPages.removeAll();
     m_appearance.removeAll();
+    // Last: what runs while the rest is removed may still use them.
+    m_services.removeAll();
+}
+
+void ManagedPluginContext::endStart()
+{
+    m_services.endStart();
 }
 
 const PluginDescriptor& ManagedPluginContext::descriptor() const
@@ -142,4 +151,9 @@ AppearanceContributionsInterface& ManagedPluginContext::appearance()
 CloseCheckRegistryInterface& ManagedPluginContext::closeChecks()
 {
     return m_closeChecks;
+}
+
+ServicesInterface& ManagedPluginContext::services()
+{
+    return m_services;
 }
