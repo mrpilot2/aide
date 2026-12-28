@@ -16,7 +16,7 @@ namespace aide
      * Service ID and version has one provider; one provider may publish
      * several versions of a Service side by side. Nobody withdraws a Service
      * by hand, so there are no notifications about Services that come and
-     * go: what changes, such as the open document, belongs into the Service.
+     * go: what changes, such as the open document, belongs in the Service.
      */
     class ServicePublisherInterface
     {

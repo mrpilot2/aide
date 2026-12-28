@@ -63,6 +63,7 @@ auto& notifManager  = app.notificationManager();  // NotificationManagerInterfac
 auto& appearance    = app.appearanceManager();    // AppearanceManager&
 auto& toolWindows   = app.toolWindowManager();    // ToolWindowManagerInterface&
 auto& closeChecks   = app.closeCheckRegistry();   // CloseCheckRegistryInterface&
+auto& services      = app.services();             // ServicePublisherInterface&
 const auto& plugins = app.plugins();              // const PluginListInterface&
 const auto& config  = app.config();               // const ApplicationConfig&
 ```
@@ -113,6 +114,66 @@ With [`Feature::Plugins`](application-config.md#plugins) on, constructing `Appli
 - If the event loop runs and you haven't called `startPlugins()`, a warning is logged. This includes the event loop of a dialog you show before it.
 - Plugins stop in the reverse order when the application quits (`QCoreApplication::aboutToQuit`), or when `Application` is destroyed if the event loop never ran.
 - aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.
+
+### Services
+
+A Service is a plain C++ interface that your application or a Plugin publishes, and that Plugins look up by type. It needs no `QObject` or macro, only its Service ID: an ID text and a whole-number version.
+
+```cpp
+#include <aide/serviceid.hpp>
+
+class CadModelInterface
+{
+public:
+    static constexpr aide::ServiceId serviceId{"com.acme.cad-model", 1};
+
+    virtual ~CadModelInterface() = default;
+    // ...
+};
+```
+
+Publish your application's Services before `startPlugins()`; later ones are refused and logged as errors:
+
+```cpp
+#include <aide/servicepublisherinterface.hpp>
+
+app.services().publish<CadModelInterface>(model); // false if refused
+```
+
+A Plugin finds them in `start()` and keeps the pointer until `stop()` returns:
+
+```cpp
+#include <aide/servicesinterface.hpp>
+
+auto* model = context.services().find<CadModelInterface>();
+if (model == nullptr) {
+    return aide::PluginStartResult::failure(tr("The CAD model is missing"));
+}
+```
+
+- Services are matched by the ID text, and the version must be the same; a mismatch finds nothing and logs both versions. Publish several versions side by side to keep older Plugins working. Every failed lookup is logged with the Service ID and the reason.
+- Each Service ID and version has one provider: a second `publish()` returns `false` and logs an error. If many Plugins should contribute something, such as file importers, publish a registry Service that each of them registers with.
+- The provider owns the object; aIDE only keeps a pointer. Your Service objects must live until the Plugins have stopped: until the application quit or `Application` was destroyed.
+- The prefix `aide.` is reserved. A Plugin's Service IDs must start with its Plugin ID, and it publishes them during its own `start()` only. aIDE withdraws them after its `stop()` or a failed `start()`, before it destroys the Plugin object.
+- Nobody withdraws a Service by hand, so there are no notifications about Services that come and go. What changes, such as the open model, belongs in the Service, for example `currentModel()` and a signal.
+- Publish and find on the GUI thread only. A Service's own functions are GUI-thread only unless its documentation says otherwise.
+- Put the headers of your Services into your Plugin SDK. A Service with signals or other compiled code goes into a shared library that your application links too, and that exports the class.
+
+#### Registration
+
+`aide::Registration` (`aide/registration.hpp`) is a move-only handle that undoes a registration when it is destroyed. Return it from the functions of a registry Service; the Plugin keeps it as a member, so nothing calls into a stopped Plugin:
+
+```cpp
+aide::Registration ImporterRegistry::addImporter(ImporterInterface& importer)
+{
+    m_importers.push_back(&importer);
+    return aide::Registration{[this, &importer] { std::erase(m_importers, &importer); }};
+}
+```
+
+`reset()` undoes it early; a default-constructed or moved-from Registration undoes nothing. The function it is given must not throw.
+
+### The list of Plugins
 
 `app.plugins()` is a read-only list of every Plugin found, and of the Required Plugins that are missing:
 

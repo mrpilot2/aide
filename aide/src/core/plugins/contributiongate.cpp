@@ -11,6 +11,12 @@ using aide::HierarchicalId;
 using aide::LoggerPtr;
 using aide::core::ContributionGate;
 
+namespace
+{
+    constexpr const char* OFF_GUI_THREAD{
+        "it can use its Plugin Context only on the GUI thread"};
+} // namespace
+
 ContributionGate::ContributionGate(const char* pluginId, LoggerPtr logger)
     : m_pluginId{pluginId}
     , m_logger{std::move(logger)}
@@ -24,13 +30,19 @@ void ContributionGate::close()
 
 bool ContributionGate::canContribute() const
 {
-    if (!isOnGuiThread()) { return false; }
+    const auto why = whyClosed();
+    if (why) { refuse(*why); }
+    return !why;
+}
+
+std::optional<std::string> ContributionGate::whyClosed() const
+{
+    if (QThread::currentThread() != m_guiThread) { return OFF_GUI_THREAD; }
     if (!m_open) {
-        refuse(
-            "it can use its Plugin Context only from start() until stop() "
-            "returns");
+        return "it can use its Plugin Context only from start() until stop() "
+               "returns";
     }
-    return m_open;
+    return std::nullopt;
 }
 
 bool ContributionGate::canContribute(const HierarchicalId& id) const
@@ -46,7 +58,7 @@ bool ContributionGate::canRemove() const
 bool ContributionGate::isOnGuiThread() const
 {
     if (QThread::currentThread() == m_guiThread) { return true; }
-    refuse("it can use its Plugin Context only on the GUI thread");
+    refuse(OFF_GUI_THREAD);
     return false;
 }
 

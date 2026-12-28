@@ -104,6 +104,10 @@ _Avoid_: Status, enabled state
 An interface that the client application or a **Plugin** publishes for **Plugins** to look up and use, such as access to the open document.
 _Avoid_: Extension point, interaction point, plugin API
 
+**Service ID**:
+The dot-separated text and the whole-number version that identify a **Service**. The text of a **Plugin**'s **Services** starts with its **Plugin ID**; a lookup finds only the same version. Not the **Plugin API Version**.
+_Avoid_: Service name, service key, interface ID
+
 **Plugin Context**:
 What a **Plugin** is given when it starts: its own **Plugin Descriptor**, log and settings, and access to everything it may contribute to or use. Whatever a **Plugin** adds through it is removed when the **Plugin** stops.
 _Avoid_: Plugin host, plugin environment, application (for what a plugin receives)
