@@ -15,6 +15,7 @@
 #include "actions/actionregistry.hpp"
 #include "core/help/showhelpusecase.hpp"
 #include "core/mainwindow/closecheckregistry.hpp"
+#include "core/plugins/managedplugincontext.hpp"
 #include "core/plugins/noplugins.hpp"
 #include "core/plugins/pluginmanager.hpp"
 #include "core/plugins/pluginproblemsnotifier.hpp"

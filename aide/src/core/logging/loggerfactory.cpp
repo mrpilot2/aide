@@ -1,6 +1,7 @@
 
 
 #include <iostream>
+#include <mutex>
 #include <vector>
 
 #include <QApplication>
@@ -29,9 +30,14 @@ LoggerPtr LoggerFactory::createLogger()
 
 LoggerPtr LoggerFactory::createLogger(const std::string& loggerName)
 {
-    getLoggers().insert({loggerName, setupLogger(loggerName)});
+    static std::mutex mutex;
+    const std::scoped_lock lock{mutex};
 
-    return getLoggers().at(loggerName);
+    auto& loggers = getLoggers();
+    if (const auto it = loggers.find(loggerName); it != loggers.end()) {
+        return it->second;
+    }
+    return loggers.emplace(loggerName, setupLogger(loggerName)).first->second;
 }
 
 LoggerPtr LoggerFactory::setupLogger(const std::string& loggerName)

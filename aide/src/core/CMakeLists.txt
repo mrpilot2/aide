@@ -51,12 +51,15 @@ target_sources(
     plugins/buildvalues.cpp
     plugins/enabledchoices.cpp
     plugins/installlocations.cpp
+    plugins/managedplugincontext.cpp
+    plugins/plugincontributions.cpp
     plugins/plugindescriptor.cpp
     plugins/plugindescriptorreader.cpp
     plugins/pluginlistinterface.cpp
     plugins/pluginmanager.cpp
     plugins/pluginproblemsnotifier.cpp
     plugins/pluginrecord.cpp
+    plugins/pluginsettings.cpp
     plugins/qtpluginloader.cpp
     # Icon theme resource lives with AppearanceManager, which activates
     # the aide-dark / aide-light themes and must be able to resolve
@@ -107,6 +110,7 @@ target_sources(
     FILE_SET HEADERS
       BASE_DIRS ${CMAKE_CURRENT_SOURCE_DIR}/../include
       FILES
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/actioncontributionsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/actionregistryinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/aideconstants.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/aidesettingsprovider.hpp
@@ -124,6 +128,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/qtlogsink.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/mainwindowinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menucontainerinterface.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menucontributionsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menuentryhandle.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notification.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/notificationaction.hpp
@@ -146,6 +151,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/stylesheethandle.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/theme.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/themetokens.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowcontributionsinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowdescriptor.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/toolwindowmanagerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/urllauncherinterface.hpp

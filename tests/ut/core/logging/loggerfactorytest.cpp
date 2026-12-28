@@ -1,9 +1,13 @@
+#include <algorithm>
+#include <cstddef>
 #include <filesystem>
 #include <fstream>
 #include <optional>
 #include <sstream>
 #include <string>
+#include <thread>
 #include <utility>
+#include <vector>
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
@@ -147,4 +151,37 @@ TEST_CASE(
     std::filesystem::current_path(previousWorkingDir);
     std::error_code ignored;
     std::filesystem::remove_all(workingDir, ignored);
+}
+
+TEST_CASE("LoggerFactory::createLogger can be called on several threads",
+          "[LoggerFactory]")
+{
+    const QTemporaryDir sandbox;
+    REQUIRE(sandbox.isValid());
+    const StandardPathsTestModeGuard testModeGuard;
+    const EnvVarGuard homeGuard("HOME", sandbox.path());
+
+    constexpr std::size_t numberOfThreads{8};
+    constexpr int loggersPerThread{20};
+    // One for each thread, with the logger that all threads ask for.
+    std::vector<aide::LoggerPtr> shared(numberOfThreads);
+    std::vector<std::thread> threads;
+    threads.reserve(numberOfThreads);
+    for (std::size_t i = 0; i < numberOfThreads; ++i) {
+        threads.emplace_back([i, &shared] {
+            const auto name = "logger_factory_thread_" + std::to_string(i);
+            for (int part = 0; part < loggersPerThread; ++part) {
+                LoggerFactory::createLogger(name + "_" + std::to_string(part));
+            }
+            shared[i] = LoggerFactory::createLogger("logger_factory_shared");
+        });
+    }
+    for (auto& thread : threads) {
+        thread.join();
+    }
+
+    REQUIRE(shared.front() != nullptr);
+    REQUIRE(std::ranges::all_of(shared, [&shared](const auto& logger) {
+        return logger == shared.front();
+    }));
 }

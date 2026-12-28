@@ -33,6 +33,7 @@
 #include "plugins/qtpluginloader.hpp"
 #include "recordinglogger.hpp"
 #include "temporaryinstalllocation.hpp"
+#include "toolwindowsession.hpp"
 
 using aide::PluginId;
 using aide::PluginState;
@@ -44,6 +45,7 @@ using aide::test::MockSettings;
 using aide::test::RecordingLogger;
 using aide::test::takePluginEvents;
 using aide::test::TemporaryInstallLocation;
+using aide::test::ToolWindowSession;
 
 #ifdef Q_OS_WIN
 namespace
@@ -110,6 +112,7 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
     takePluginEvents();
     QtPluginLoader loader;
     MockSettings settings;
+    ToolWindowSession session;
     const auto logger = std::make_shared<RecordingLogger>();
 
     PluginManager manager{loader,
@@ -120,6 +123,12 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
                            .buildValues = aide::core::aideBuildValues()},
                           {},
                           EnabledChoices{settings},
+                          {.actionRegistry        = *session.registry,
+                           .toolWindowManager     = session.manager,
+                           .versionableSettings   = settings,
+                           .unversionableSettings = settings,
+                           .dialogParent          = nullptr,
+                           .createLogger          = {}},
                           logger};
     REQUIRE(manager.startPlugins().empty());
 

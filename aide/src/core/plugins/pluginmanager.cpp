@@ -26,6 +26,8 @@ using aide::PluginId;
 using aide::PluginRecord;
 using aide::PluginState;
 using aide::core::InvalidReason;
+using aide::core::ManagedPluginContext;
+using aide::core::PluginContextResources;
 using aide::core::PluginDescriptorResult;
 using aide::core::PluginLibrary;
 using aide::core::PluginManager;
@@ -33,22 +35,6 @@ using aide::core::RunningApplication;
 
 namespace
 {
-    class Context : public aide::PluginContext
-    {
-    public:
-        explicit Context(PluginDescriptor descriptor)
-            : m_descriptor{std::move(descriptor)}
-        {}
-
-        [[nodiscard]] const PluginDescriptor& descriptor() const override
-        {
-            return m_descriptor;
-        }
-
-    private:
-        PluginDescriptor m_descriptor;
-    };
-
     // Calls plugin code, which returns the reason if it failed. An exception
     // counts as a failure.
     template <typename Function>
@@ -145,13 +131,16 @@ namespace
 PluginManager::PluginManager(PluginLoader& loader,
                              const QStringList& installLocations,
                              RunningApplication application, PluginRules rules,
-                             EnabledChoices choices, LoggerPtr logger)
+                             EnabledChoices choices,
+                             PluginContextResources contextResources,
+                             LoggerPtr logger)
     : m_loader{loader}
     , m_application{std::move(application)}
     , m_requiredValues{withPluginSdk(m_application.buildValues,
                                      m_application.sdk)}
     , m_rules{std::move(rules)}
     , m_choices{choices}
+    , m_contextResources{std::move(contextResources)}
     , m_logger{std::move(logger)}
 {
     if (!hasPluginSdk()) {
@@ -500,7 +489,7 @@ void PluginManager::start(Entry& entry)
     const auto duration = timer.elapsed();
 
     if (failure) {
-        entry.context.reset();
+        destroy(entry);
         entry.record.state  = PluginState::Failed;
         entry.record.reason = *failure;
         m_logger->error("Plugin {} failed to start after {} ms: {}",
@@ -515,18 +504,26 @@ void PluginManager::start(Entry& entry)
 
 std::optional<QString> PluginManager::tryStart(Entry& entry)
 {
-    entry.context = std::make_unique<Context>(entry.record.descriptor);
+    entry.context = std::make_unique<ManagedPluginContext>(
+        entry.record.descriptor, m_contextResources, m_logger);
 
     return callPlugin([&]() -> std::optional<QString> {
         auto loaded = m_loader.load(entry.record.libraryPath);
         if (loaded.plugin == nullptr) { return loaded.error; }
 
-        const auto result = loaded.plugin->start(*entry.context);
+        // Before start(), so that destroy() destroys it if that fails.
+        entry.plugin      = std::move(loaded.plugin);
+        const auto result = entry.plugin->start(*entry.context);
         if (!result.succeeded()) { return result.reason(); }
-
-        entry.plugin = std::move(loaded.plugin);
         return std::nullopt;
     });
+}
+
+void PluginManager::destroy(Entry& entry)
+{
+    entry.context->removeContributions();
+    entry.plugin.reset();
+    entry.context.reset();
 }
 
 void PluginManager::stop(Entry& entry)
@@ -541,8 +538,7 @@ void PluginManager::stop(Entry& entry)
         return std::nullopt;
     });
     const auto duration = timer.elapsed();
-    entry.plugin.reset();
-    entry.context.reset();
+    destroy(entry);
 
     if (failure) {
         entry.record.state  = PluginState::Failed;

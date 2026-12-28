@@ -29,9 +29,10 @@ namespace
         {
             try {
                 m_events->push_back("destroy " + m_id);
+                if (m_hooks.onDestroy) { m_hooks.onDestroy(); }
             }
             catch (...) {
-                // Out of memory: the test can't go on without the event.
+                // The test can't go on without the event or the hook.
                 std::terminate();
             }
         }

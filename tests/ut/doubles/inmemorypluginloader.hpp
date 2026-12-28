@@ -16,12 +16,15 @@
 
 namespace aide::test
 {
-    /// A plugin of the InMemoryPluginLoader. Every hook may throw.
+    /// A plugin of the InMemoryPluginLoader. Every hook but onDestroy may
+    /// throw.
     struct InMemoryPlugin
     {
         std::function<void()> onConstruct;
         std::function<PluginStartResult(PluginContext&)> onStart;
         std::function<void()> onStop;
+        /// Runs in the plugin object's destructor, so it must not throw.
+        std::function<void()> onDestroy;
         /// Set to make loading the library fail with this text.
         QString loadError;
     };

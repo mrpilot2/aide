@@ -10,7 +10,6 @@
 #include <QStringList>
 
 #include <aide/loggerinterface.hpp>
-#include <aide/plugincontext.hpp>
 #include <aide/pluginid.hpp>
 #include <aide/plugininterface.hpp>
 #include <aide/pluginlistinterface.hpp>
@@ -19,6 +18,7 @@
 #include <aide/pluginsdkinfo.hpp>
 
 #include "enabledchoices.hpp"
+#include "managedplugincontext.hpp"
 
 namespace aide::core
 {
@@ -49,9 +49,12 @@ namespace aide::core
         /// @param installLocations absolute paths.
         /// @param application what the Plugins must have been built for;
         /// without Plugin SDK info they are all Incompatible.
+        /// @param contextResources what the Plugin Contexts give access to.
         PluginManager(PluginLoader& loader, const QStringList& installLocations,
                       RunningApplication application, PluginRules rules,
-                      EnabledChoices choices, LoggerPtr logger);
+                      EnabledChoices choices,
+                      PluginContextResources contextResources,
+                      LoggerPtr logger);
 
         /// Stops the Plugins that are still running, without signalling it.
         ~PluginManager() override;
@@ -83,7 +86,7 @@ namespace aide::core
         {
             PluginRecord record;
             // Before the plugin, which may use it until it is destroyed.
-            std::unique_ptr<PluginContext> context;
+            std::unique_ptr<ManagedPluginContext> context;
             PluginPtr plugin;
         };
 
@@ -134,6 +137,10 @@ namespace aide::core
 
         void stop(Entry& entry);
 
+        /// Removes what the plugin added, then destroys the plugin object if
+        /// there is one.
+        static void destroy(Entry& entry);
+
         /// Loads and starts the plugin; the reason if that failed.
         [[nodiscard]] std::optional<QString> tryStart(Entry& entry);
 
@@ -143,6 +150,7 @@ namespace aide::core
         QJsonObject m_requiredValues;
         PluginRules m_rules;
         EnabledChoices m_choices;
+        PluginContextResources m_contextResources;
         LoggerPtr m_logger;
         std::vector<Entry> m_entries;
         bool m_startRequested{false};
