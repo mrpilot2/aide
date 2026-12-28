@@ -168,6 +168,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/installlocationstest.cpp
       core/plugins/plugincontextappearancetest.cpp
       core/plugins/plugincontextbannerstest.cpp
+      core/plugins/plugincontextclosecheckstest.cpp
       core/plugins/plugincontextnotificationstest.cpp
       core/plugins/plugincontextreservedtest.cpp
       core/plugins/plugincontextsettingspagestest.cpp

@@ -163,11 +163,11 @@ const auto handle = app.closeCheckRegistry().registerCloseCheck([&] {
 ```
 
 - **When they run:** when the user closes the main window and when they choose **File → Quit** (`CONSTANTS().FILE_QUIT`), also while the main window is hidden. To quit from your own code with the same checks, trigger that action; `QApplication::quit()` skips them while the main window is hidden, and `QApplication::exit()` always does.
-- **Order:** in the order they were registered, before aIDE's own exit confirmation. The first `StayOpen` keeps the application open; later Close Checks and the exit confirmation don't run.
+- **Order:** first those of the Plugins (through `PluginContext::closeChecks()`), those of a Plugin that started later first; then the application's; each in the order they were registered, and all before aIDE's own exit confirmation. The first `StayOpen` keeps the application open; later Close Checks and the exit confirmation don't run.
 - **Don't discard data:** a Close Check may save, but must not throw data away, because a later one or the exit confirmation can still keep the application open.
 - **Exceptions:** a Close Check that throws is logged as an error and counts as `GoOn`, so a broken one can't keep the user from closing the application.
 
-Call `unregisterCloseCheck(handle)` before anything the Close Check uses is destroyed. It returns `false` and logs a warning if the handle is not registered.
+Call `unregisterCloseCheck(handle)` before anything the Close Check uses is destroyed. It returns `false` and logs a warning if the handle is not registered. A Plugin's Close Checks are removed when it stops; a Plugin can unregister only its own.
 
 ---
 

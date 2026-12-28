@@ -30,6 +30,7 @@
 // clang-format on
 #endif
 
+#include "mainwindow/closecheckregistry.hpp"
 #include "mocksettings.hpp"
 #include "pluginevents.hpp"
 #include "plugins/buildvalues.hpp"
@@ -128,6 +129,7 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
     aide::NotificationManager notifications{settings};
     aide::AppearanceManager appearance{std::make_shared<MockSettings>()};
     const auto logger = std::make_shared<RecordingLogger>();
+    aide::core::CloseCheckRegistry closeChecks{logger};
 
     PluginManager manager{loader,
                           {location.path()},
@@ -146,6 +148,7 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
                            .notificationManager   = notifications,
                            .createBanners         = {},
                            .appearanceManager     = appearance,
+                           .closeCheckRegistry    = closeChecks,
                            .createLogger          = {}},
                           logger};
     REQUIRE(manager.startPlugins().empty());

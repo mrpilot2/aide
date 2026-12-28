@@ -6,6 +6,7 @@
 #include <aide/actioncontributionsinterface.hpp>
 #include <aide/appearancecontributionsinterface.hpp>
 #include <aide/bannercontributionsinterface.hpp>
+#include <aide/closecheckregistryinterface.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/loggerinterface.hpp>
 #include <aide/menucontributionsinterface.hpp>
@@ -149,6 +150,18 @@ namespace aide
          */
         [[nodiscard]] virtual AppearanceContributionsInterface&
         appearance() = 0;
+
+        /**
+         * @brief Registers Close Checks, and unregisters the Plugin's own
+         * ones.
+         *
+         * They run before the client's, those of a Plugin that started later
+         * first, and those of one Plugin in registration order. One that
+         * throws is logged as an error naming the Plugin and counts as
+         * CloseCheckAnswer::GoOn. They are removed when the Plugin is
+         * stopped.
+         */
+        [[nodiscard]] virtual CloseCheckRegistryInterface& closeChecks() = 0;
     };
 } // namespace aide
 

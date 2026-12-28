@@ -1,6 +1,7 @@
 #ifndef AIDE_MANAGED_PLUGIN_CONTEXT_HPP
 #define AIDE_MANAGED_PLUGIN_CONTEXT_HPP
 
+#include <cstdint>
 #include <functional>
 #include <string>
 
@@ -14,6 +15,7 @@
 #include "contributiongate.hpp"
 #include "pluginappearance.hpp"
 #include "pluginbanners.hpp"
+#include "pluginclosechecks.hpp"
 #include "plugincontributions.hpp"
 #include "pluginnotifications.hpp"
 #include "pluginsettings.hpp"
@@ -32,6 +34,7 @@ namespace aide
 
 namespace aide::core
 {
+    class CloseCheckRegistry;
     class SettingsPageRegistry;
 
     /// What Plugins get access to, limited by their Plugin Contexts. The
@@ -48,6 +51,7 @@ namespace aide::core
         /// Shows the Banners of one Plugin; empty if there are none.
         RemovableBannersFactory createBanners;
         AppearanceManager& appearanceManager;
+        CloseCheckRegistry& closeCheckRegistry;
         /// Returns the logger with the given name, the same one for the same
         /// name. Called on any thread.
         std::function<LoggerPtr(const std::string&)> createLogger;
@@ -57,9 +61,12 @@ namespace aide::core
     class ManagedPluginContext : public PluginContext
     {
     public:
+        /// @param closeCheckPrecedence of the Plugin's Close Checks, see
+        /// CloseCheckRegistry::registerCloseCheck().
         /// @param logger for what aIDE has to say about the Plugin.
         ManagedPluginContext(PluginDescriptor descriptor,
                              PluginContextResources resources,
+                             std::uint64_t closeCheckPrecedence,
                              LoggerPtr logger);
 
         /// Removes everything the Plugin added and accepts nothing more. Call
@@ -96,6 +103,8 @@ namespace aide::core
 
         [[nodiscard]] AppearanceContributionsInterface& appearance() override;
 
+        [[nodiscard]] CloseCheckRegistryInterface& closeChecks() override;
+
     private:
         PluginDescriptor m_descriptor;
         // The Plugin ID as a level of HierarchicalIds, which don't copy it.
@@ -110,6 +119,7 @@ namespace aide::core
         PluginNotifications m_notifications;
         PluginBanners m_banners;
         PluginAppearance m_appearance;
+        PluginCloseChecks m_closeChecks;
     };
 } // namespace aide::core
 

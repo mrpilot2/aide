@@ -1,6 +1,7 @@
 #ifndef AIDE_PLUGIN_MANAGER_HPP
 #define AIDE_PLUGIN_MANAGER_HPP
 
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -154,6 +155,8 @@ namespace aide::core
         LoggerPtr m_logger;
         std::vector<Entry> m_entries;
         bool m_startRequested{false};
+        // The starts so far; a later start's Close Checks run first.
+        std::uint64_t m_startCount{0};
     };
 } // namespace aide::core
 

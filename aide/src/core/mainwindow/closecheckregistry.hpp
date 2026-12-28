@@ -1,6 +1,7 @@
 #ifndef AIDE_CLOSE_CHECK_REGISTRY_HPP
 #define AIDE_CLOSE_CHECK_REGISTRY_HPP
 
+#include <cstdint>
 #include <memory>
 #include <vector>
 
@@ -14,7 +15,17 @@ namespace aide::core
     public:
         explicit CloseCheckRegistry(LoggerPtr logger);
 
+        /// Registers \p check with the precedence 0.
         CloseCheckHandle registerCloseCheck(CloseCheck check) override;
+
+        /**
+         * @brief Registers \p check to run before the Close Checks with a
+         * lower \p precedence, and after those with the same or a higher one.
+         *
+         * The client's have the precedence 0, a Plugin's a higher one.
+         */
+        CloseCheckHandle registerCloseCheck(CloseCheck check,
+                                            std::uint64_t precedence);
 
         bool unregisterCloseCheck(CloseCheckHandle handle) override;
 
@@ -26,6 +37,7 @@ namespace aide::core
         struct Entry
         {
             CloseCheckHandle handle;
+            std::uint64_t precedence;
             // Shared, so that running a copy of the list keeps the state a
             // check holds.
             std::shared_ptr<const CloseCheck> check;

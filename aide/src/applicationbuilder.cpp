@@ -160,7 +160,8 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                         return std::make_unique<gui::TrackedBanners>(
                             *m_mainWindow);
                     },
-                .appearanceManager = m_appearanceManager,
+                .appearanceManager  = m_appearanceManager,
+                .closeCheckRegistry = m_closeCheckRegistry,
                 .createLogger =
                     [](const std::string& name) {
                         return setupLogger(name);
