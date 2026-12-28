@@ -140,6 +140,18 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
             m_config.pluginRules(),
             core::EnabledChoices{
                 *(AideSettingsProvider::versionableSettings())},
+            core::PluginContextResources{
+                .actionRegistry    = *m_actionRegistry,
+                .toolWindowManager = m_toolWindowManager,
+                .versionableSettings =
+                    *(AideSettingsProvider::versionableSettings()),
+                .unversionableSettings =
+                    *(AideSettingsProvider::unversionableSettings()),
+                .dialogParent = m_mainWindow.get(),
+                .createLogger =
+                    [](const std::string& name) {
+                        return setupLogger(name);
+                    }},
             m_logger);
         m_pluginProblemsNotifier =
             std::make_unique<core::PluginProblemsNotifier>(

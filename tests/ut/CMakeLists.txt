@@ -166,6 +166,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/enabledchoicestest.cpp
       core/plugins/pluginproblemsnotifiertest.cpp
       core/plugins/installlocationstest.cpp
+      core/plugins/plugincontexttest.cpp
       core/plugins/plugindescriptorreadertest.cpp
       core/plugins/pluginmanagertest.cpp
       core/settings/aidesettingsprovidertest.cpp
@@ -369,6 +370,14 @@ if(BUILD_SHARED_LIBS)
     HEADER plugins/failing/failingplugin.hpp
     SOURCES plugins/failing/failingplugin.cpp
   )
+  aide_add_plugin(
+    aide_test_plugin_contributing
+    SDK AideTest::aide_test_plugin_sdk
+    DESCRIPTOR plugins/contributing/plugin.json
+    CLASS aide::test::ContributingPlugin
+    HEADER plugins/contributing/contributingplugin.hpp
+    SOURCES plugins/contributing/contributingplugin.cpp
+  )
   # The minimal plugin again, but seemingly built with another Qt and spdlog.
   set(_AIDE_TEST_PLUGIN_BUILD_VALUES [[{"qt": "6.0.0", "spdlog": "1.0.0"}]])
   aide_add_plugin(
@@ -383,6 +392,7 @@ if(BUILD_SHARED_LIBS)
   set(
     test_plugins
     aide_test_plugin_minimal
+    aide_test_plugin_contributing
     aide_test_plugin_failing
     aide_test_plugin_incompatible
   )
@@ -445,7 +455,11 @@ if(BUILD_SHARED_LIBS)
   if(NOT PROJECT_IS_TOP_LEVEL)
     target_sources(
       ut.aide.plugins
-      PRIVATE core/plugins/qtpluginloadertest.cpp doubles/recordinglogger.cpp
+      PRIVATE
+        core/plugins/qtpluginloadertest.cpp
+        doubles/inmemorytoolwindowview.cpp
+        doubles/nulllogger.cpp
+        doubles/recordinglogger.cpp
     )
   endif()
   target_include_directories(

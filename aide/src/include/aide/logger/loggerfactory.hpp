@@ -24,6 +24,7 @@ namespace aide::core
     public:
         static LoggerPtr createLogger();
 
+        // The same name gives the same logger. Can be called on any thread.
         static LoggerPtr createLogger(const std::string& loggerName);
 
         // Returns the resolved, absolute log file path currently in use, or

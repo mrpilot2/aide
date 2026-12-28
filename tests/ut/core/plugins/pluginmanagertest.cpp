@@ -14,76 +14,25 @@
 #include <aide/plugincontext.hpp>
 
 #include "inmemorypluginloader.hpp"
-#include "mocksettings.hpp"
+#include "pluginmanagerfixture.hpp"
 #include "plugins/enabledchoices.hpp"
 #include "plugins/pluginmanager.hpp"
-#include "recordinglogger.hpp"
 
 using aide::HierarchicalId;
 using aide::PluginContext;
 using aide::PluginDescriptor;
 using aide::PluginId;
 using aide::PluginListInterface;
-using aide::PluginRecord;
-using aide::PluginRules;
 using aide::PluginSdkInfo;
 using aide::PluginStartResult;
 using aide::PluginState;
 using aide::core::EnabledChoices;
 using aide::core::PluginManager;
-using aide::core::RunningApplication;
 using aide::test::InMemoryPlugin;
 using aide::test::InMemoryPluginLoader;
-using aide::test::MockSettings;
-using aide::test::RecordingLogger;
+using aide::test::PluginManagerFixture;
 
 using Events = std::vector<std::string>;
-
-namespace
-{
-    struct PluginManagerFixture
-    {
-        [[nodiscard]] std::unique_ptr<PluginManager> createManager(
-            const QStringList& locations = {"/plugins"},
-            const PluginSdkInfo& sdk     = {
-                    .applicationId    = "com.example.myapplication",
-                    .pluginApiVersion = "4"})
-        {
-            return std::make_unique<PluginManager>(
-                loader, locations,
-                RunningApplication{
-                    .displayName = "MyApplication",
-                    .sdk         = sdk,
-                    .buildValues = InMemoryPluginLoader::aideBuildValues()},
-                rules, EnabledChoices{settings}, logger);
-        }
-
-        // The first plugin with the given ID; fails the test if there is none.
-        static PluginRecord record(const PluginManager& manager,
-                                   const QString& id)
-        {
-            const auto plugin = manager.plugin(PluginId{id});
-            if (plugin) { return *plugin; }
-            FAIL("no plugin " << id.toStdString());
-            throw std::logic_error("unreachable");
-        }
-
-        static aide::PluginFilter refuse(const QString& id)
-        {
-            return [id](const PluginDescriptor& descriptor)
-                       -> std::optional<QString> {
-                if (descriptor.id() == PluginId{id}) { return "Not licensed"; }
-                return std::nullopt;
-            };
-        }
-
-        InMemoryPluginLoader loader;
-        PluginRules rules;
-        MockSettings settings;
-        std::shared_ptr<RecordingLogger> logger{
-            std::make_shared<RecordingLogger>()};
-    };
-} // namespace
 
 TEST_CASE_METHOD(PluginManagerFixture,
                  "Finding plugins reads descriptors without loading",
@@ -460,6 +409,7 @@ TEST_CASE_METHOD(PluginManagerFixture,
                  return PluginStartResult::success();
              },
          .onStop    = [&] { names.push_back(given->descriptor().name()); },
+         .onDestroy = {},
          .loadError = {}});
     const auto manager = createManager();
 

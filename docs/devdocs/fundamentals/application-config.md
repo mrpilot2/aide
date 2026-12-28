@@ -191,9 +191,52 @@ namespace acme
 } // namespace acme
 ```
 
-`start()` returns `aide::PluginStartResult::success()`, or `failure(reason)` with a text for the user. The `aide::PluginContext` gives the Plugin its own descriptor and stays valid until `stop()` returns.
+`start()` returns `aide::PluginStartResult::success()`, or `failure(reason)` with a text for the user. The [Plugin Context](#plugin-context) gives the Plugin access to your application and stays valid until `stop()` returns.
 
 The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development.
+
+### Plugin Context
+
+`start()` receives an `aide::PluginContext` (`aide/plugincontext.hpp`), through which the Plugin does everything that concerns your application. Reaching the `Application` through `qApp` instead is not supported.
+
+```cpp
+aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
+{
+    // m_open is a QAction member of the Plugin.
+    const auto open  = context.makeId("open-model");
+    const auto tools = context.makeId("tools");
+    context.actions().registerAction(&m_open, open, "Opens a model",
+                                     {QKeySequence(Qt::CTRL | Qt::Key_M)});
+    context.menus().addSubmenu(CONSTANTS().MENU_FILE, tools, tr("CAD"),
+                               CONSTANTS().FILE_QUIT);
+    context.menus().addActionToMenu(tools, open);
+    context.toolWindows().registerToolWindow(
+        aide::ToolWindowDescriptor{context.makeId("parts"), tr("Parts")},
+        [] { return new PartsView; });
+
+    const auto unit = context.versionableSettings().value(
+        aide::HierarchicalId("unit"), "mm");
+    context.logger()->info("Using {}", unit.toString().toStdString());
+    return aide::PluginStartResult::success();
+}
+```
+
+| Function | Gives the Plugin |
+|----------|------------------|
+| `descriptor()` | Its own Plugin Descriptor |
+| `makeId()` | IDs that start with its Plugin ID |
+| `actions()` | Registering its actions, see [Action Registry](../core/action-registry.md) |
+| `menus()` | Adding actions, separators and its own submenus to any menu, see [Extending an existing menu](../core/action-registry.md#extending-an-existing-menu) |
+| `toolWindows()` | Registering, showing and hiding its [Tool Windows](../ui/tool-windows.md) |
+| `logger()`, `logger(name)` | The logger `<Plugin ID>`, and loggers `<Plugin ID>.<name>` for its parts |
+| `versionableSettings()`, `unversionableSettings()` | Its own part `Plugins/<Plugin ID>` of [both stores](../core/settings/settings-interface.md#the-two-settings-stores) |
+| `dialogParent()` | The parent for its dialogs |
+
+- After `stop()` or a failed `start()`, and before it destroys the Plugin object, aIDE removes the Plugin's actions (from the registry, menus and toolbars), menu entries and Tool Windows, whose content is destroyed. The Plugin still owns its `QAction`s. Shortcuts the user changed, the places of the Tool Windows and the Plugin's settings are kept.
+- The Plugin cleans up what aIDE can't see: its threads, timers, connections and own windows.
+- The first level of the IDs of actions, submenus and Tool Windows must be the Plugin ID. Others are refused and logged as errors. So is changing the actions and Tool Windows of others.
+- The Plugin can add and remove things from `start()` until `stop()` returns, on the GUI thread only. Loggers work on every thread, also after `stop()`.
+- `actions()`, `menus()` and `toolWindows()` return the interfaces `ActionContributionsInterface`, `MenuContributionsInterface` and `ToolWindowContributionsInterface`. `ActionRegistryInterface` and `ToolWindowManagerInterface` extend them, so a helper function that takes one of them works for your application and for Plugins.
 
 ### Installing a Plugin
 
