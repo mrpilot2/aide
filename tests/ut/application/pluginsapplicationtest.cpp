@@ -187,6 +187,7 @@ TEST_CASE_METHOD(PluginsFixture,
 
 // One test, because the private library stays loaded once it was found, and
 // would then be found without the plugin's folder.
+// NOLINTNEXTLINE(readability-function-cognitive-complexity)
 TEST_CASE_METHOD(PluginsFixture,
                  "An installed plugin finds its libraries in its own folder "
                  "only",
@@ -208,8 +209,10 @@ TEST_CASE_METHOD(PluginsFixture,
 
     const auto failed = app->plugins().plugin(id);
     REQUIRE((failed && failed->state == PluginState::Failed));
+    // NOLINTNEXTLINE(bugprone-unchecked-optional-access)
     REQUIRE_FALSE(failed->reason.isEmpty());
 #ifndef Q_OS_WIN // which doesn't name the missing library
+    // NOLINTNEXTLINE(bugprone-unchecked-optional-access)
     REQUIRE(failed->reason.contains("aide_test_private_library"));
 #endif
     REQUIRE(takePluginEvents().isEmpty());
