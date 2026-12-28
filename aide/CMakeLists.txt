@@ -45,9 +45,24 @@ add_feature_info(
   "Dockable Tool Windows based on Qt-Advanced-Docking-System."
 )
 
+# Crash handler build component (ADR 0008), defined early for the same reason.
+option(
+  AIDE_ENABLE_CRASH_HANDLER
+  "Build the crash handler component (requires sentry-crashpad)"
+  OFF
+)
+add_feature_info(
+  CrashHandler
+  AIDE_ENABLE_CRASH_HANDLER
+  "Crash handler based on Sentry's fork of Crashpad."
+)
+
 include(dependencies/Qt.cmake)
 if(AIDE_ENABLE_TOOL_WINDOWS)
   include(dependencies/AdvancedDockingSystem.cmake)
+endif()
+if(AIDE_ENABLE_CRASH_HANDLER)
+  include(dependencies/Crashpad.cmake)
 endif()
 add_subdirectory(dependencies)
 

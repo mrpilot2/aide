@@ -517,6 +517,23 @@ function(aide_find_system_ads out_dir)
   set(${out_dir} "${_dir}" PARENT_SCOPE)
 endfunction()
 
+# aIDE: exports the recipe conan/recipes/<name> to the local Conan cache.
+function(aide_conan_export name version channel)
+  set(_recipe "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/conan/recipes/${name}")
+  message(STATUS "CMake-Conan: exporting ${_recipe}")
+  execute_process(
+    COMMAND
+      ${CONAN_COMMAND} export ${_recipe} --version ${version} --user aide
+      --channel ${channel}
+    RESULT_VARIABLE _export_result
+    OUTPUT_QUIET
+    ERROR_VARIABLE _export_stderr
+  )
+  if(NOT _export_result EQUAL 0)
+    message(FATAL_ERROR "Conan export failed: ${_export_stderr}")
+  endif()
+endfunction()
+
 # aIDE: the Tool Windows build component (AIDE_ENABLE_TOOL_WINDOWS). Uses an
 # installed qtadvanceddocking-qt6 when there is one. Otherwise exports the local
 # qt-advanced-docking-system recipe, which builds against the system Qt, and
@@ -540,23 +557,20 @@ function(aide_conan_tool_windows_args out_args)
       FORCE
     )
   elseif(AIDE_ENABLE_TOOL_WINDOWS)
-    set(
-      _recipe
-      "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/conan/recipes/qt-advanced-docking-system"
-    )
-    message(STATUS "CMake-Conan: exporting ${_recipe}")
-    execute_process(
-      COMMAND
-        ${CONAN_COMMAND} export ${_recipe} --version 5.1.1 --user aide --channel
-        system-qt
-      RESULT_VARIABLE _export_result
-      OUTPUT_QUIET
-      ERROR_VARIABLE _export_stderr
-    )
-    if(NOT _export_result EQUAL 0)
-      message(FATAL_ERROR "Conan export failed: ${_export_stderr}")
-    endif()
+    aide_conan_export(qt-advanced-docking-system 5.1.1 system-qt)
     set(_args "-o;&:tool_windows=True")
+  endif()
+  set(${out_args} "${_args}" PARENT_SCOPE)
+endfunction()
+
+# aIDE: the crash handler build component (AIDE_ENABLE_CRASH_HANDLER). Exports
+# the local sentry-crashpad recipe, which turns stack traces on, and returns the
+# conanfile.py option that requires it.
+function(aide_conan_crash_handler_args out_args)
+  set(_args "")
+  if(AIDE_ENABLE_CRASH_HANDLER)
+    aide_conan_export(sentry-crashpad 0.17.8 stacktrace)
+    set(_args "-o;&:crash_handler=True")
   endif()
   set(${out_args} "${_args}" PARENT_SCOPE)
 endfunction()
@@ -565,8 +579,15 @@ function(conan_install)
   cmake_parse_arguments(ARGS CONAN_ARGS ${ARGN})
   set(CONAN_OUTPUT_FOLDER ${CMAKE_BINARY_DIR}/conan)
   # Invoke "conan install" with the provided arguments
-  aide_conan_tool_windows_args(_aide_args)
-  set(CONAN_ARGS ${CONAN_ARGS} -of=${CONAN_OUTPUT_FOLDER} ${_aide_args})
+  aide_conan_tool_windows_args(_tool_windows_args)
+  aide_conan_crash_handler_args(_crash_handler_args)
+  set(
+    CONAN_ARGS
+    ${CONAN_ARGS}
+    -of=${CONAN_OUTPUT_FOLDER}
+    ${_tool_windows_args}
+    ${_crash_handler_args}
+  )
   message(
     STATUS
     "CMake-Conan: conan install ${CMAKE_CURRENT_FUNCTION_LIST_DIR} ${CONAN_ARGS} ${ARGN}"

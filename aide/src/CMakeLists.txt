@@ -62,4 +62,8 @@ if(MINIMAL_RUNTIME AND NOT CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
   )
 endif()
 
+if(AIDE_ENABLE_CRASH_HANDLER)
+  add_subdirectory(crashhandler)
+endif()
+
 add_subdirectory(buildinformation)

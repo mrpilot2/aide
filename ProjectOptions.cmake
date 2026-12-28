@@ -236,6 +236,19 @@ macro(aide_local_options)
     configure_linker(aide_options)
   endif()
 
+  # The crash handler stays off in sanitizer builds.
+  if(
+    AIDE_ENABLE_SANITIZER_ADDRESS
+    OR AIDE_ENABLE_SANITIZER_LEAK
+    OR AIDE_ENABLE_SANITIZER_UNDEFINED
+    OR AIDE_ENABLE_SANITIZER_THREAD
+    OR AIDE_ENABLE_SANITIZER_MEMORY
+  )
+    set(AIDE_SANITIZER_BUILD ON)
+  else()
+    set(AIDE_SANITIZER_BUILD OFF)
+  endif()
+
   include(Sanitizers)
   aide_enable_sanitizers(
       aide_options ${AIDE_ENABLE_SANITIZER_ADDRESS} ${AIDE_ENABLE_SANITIZER_LEAK}

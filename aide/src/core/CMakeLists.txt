@@ -165,6 +165,9 @@ target_link_libraries(
 if(AIDE_ENABLE_TOOL_WINDOWS)
   target_compile_definitions(AideCore PRIVATE AIDE_HAS_TOOL_WINDOWS)
 endif()
+if(AIDE_ENABLE_CRASH_HANDLER)
+  target_compile_definitions(AideCore PRIVATE AIDE_HAS_CRASH_HANDLER)
+endif()
 
 # What a plugin must have been built with too.
 include(RecordBuildValues)
