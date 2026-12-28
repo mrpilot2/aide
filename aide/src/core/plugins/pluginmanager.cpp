@@ -509,7 +509,8 @@ void PluginManager::start(Entry& entry)
 std::optional<QString> PluginManager::tryStart(Entry& entry)
 {
     entry.context = std::make_unique<ManagedPluginContext>(
-        entry.record.descriptor, m_contextResources, ++m_startCount, m_logger);
+        entry.record.descriptor, m_contextResources, ++m_lastStartNumber,
+        m_logger);
 
     return callPlugin([&]() -> std::optional<QString> {
         auto loaded = m_loader.load(entry.record.libraryPath);

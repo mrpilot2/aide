@@ -21,7 +21,8 @@ namespace aide::core
     class AIDECORE_EXPORT ContributionGate
     {
     public:
-        /// @param pluginId must outlive this object.
+        /// @param pluginId must outlive this object and the Plugin's Close
+        /// Checks.
         ContributionGate(const char* pluginId, LoggerPtr logger);
 
         /// Refuses everything from now on.
@@ -43,6 +44,9 @@ namespace aide::core
 
         /// Whether the ID starts with the Plugin ID; logs an error if not.
         [[nodiscard]] bool isOwn(const HierarchicalId& id) const;
+
+        /// The Plugin ID; it outlives this object.
+        [[nodiscard]] const char* pluginId() const;
 
         /// Logs an error about the refused call of the plugin.
         void refuse(const std::string& why) const;

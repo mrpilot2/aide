@@ -50,13 +50,14 @@ namespace aide
         virtual ~CloseCheckRegistryInterface() = default;
 
         /**
-         * @brief Registers \p check. Close Checks run in registration order,
-         * after those of the Plugins and before aIDE's exit confirmation; the
-         * first one that answers CloseCheckAnswer::StayOpen keeps the
-         * application open, and later ones don't run.
+         * @brief Registers \p check. Close Checks run before aIDE's exit
+         * confirmation, in the order Application::closeCheckRegistry() and
+         * PluginContext::closeChecks() describe; the first one that answers
+         * CloseCheckAnswer::StayOpen keeps the application open, and later
+         * ones don't run.
          *
          * @return a handle for unregisterCloseCheck(); ignore it for a Close
-         * Check that stays. An empty \p check is not registered: a warning is
+         * Check that stays. An empty \p check is not registered: that is
          * logged and a default-constructed handle returned.
          */
         virtual CloseCheckHandle registerCloseCheck(CloseCheck check) = 0;
@@ -66,7 +67,7 @@ namespace aide
          * \p handle for. Also allowed while Close Checks run; a removed one
          * whose turn has not come is skipped.
          *
-         * Logs a warning and returns false if there is no such Close Check.
+         * Logs it and returns false if there is no such Close Check.
          */
         virtual bool unregisterCloseCheck(CloseCheckHandle handle) = 0;
     };

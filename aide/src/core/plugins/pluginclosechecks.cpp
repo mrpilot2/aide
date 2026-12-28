@@ -1,6 +1,5 @@
 #include "pluginclosechecks.hpp"
 
-#include <exception>
 #include <format>
 #include <ranges>
 #include <utility>
@@ -13,19 +12,19 @@ using aide::core::PluginCloseChecks;
 
 PluginCloseChecks::PluginCloseChecks(const ContributionGate& gate,
                                      CloseCheckRegistry& registry,
-                                     std::uint64_t precedence,
-                                     const char* pluginId, LoggerPtr logger)
+                                     std::uint64_t precedence)
     : m_gate{gate}
     , m_registry{registry}
     , m_precedence{precedence}
-    , m_pluginId{pluginId}
-    , m_logger{std::move(logger)}
 {}
 
 void PluginCloseChecks::removeAll()
 {
     for (const auto handle : std::views::reverse(m_handles)) {
-        m_registry.unregisterCloseCheck(handle);
+        // The client may have unregistered it.
+        if (m_registry.isRegistered(handle)) {
+            m_registry.unregisterCloseCheck(handle);
+        }
     }
     m_handles.clear();
 }
@@ -38,27 +37,8 @@ CloseCheckHandle PluginCloseChecks::registerCloseCheck(CloseCheck check)
         return {};
     }
 
-    // Catches here, to name the plugin in the log.
     const auto handle = m_registry.registerCloseCheck(
-        [check = std::move(check), pluginId = m_pluginId, logger = m_logger]() {
-            try {
-                return check();
-            }
-            catch (const std::exception& e) {
-                logger->error(
-                    "A Close Check of plugin {} threw an exception and counts "
-                    "as \"go on\": {}",
-                    pluginId, e.what());
-            }
-            catch (...) {
-                logger->error(
-                    "A Close Check of plugin {} threw an unknown exception "
-                    "and counts as \"go on\"",
-                    pluginId);
-            }
-            return CloseCheckAnswer::GoOn;
-        },
-        m_precedence);
+        std::move(check), m_precedence, m_gate.pluginId());
     m_handles.push_back(handle);
     return handle;
 }
