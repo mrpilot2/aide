@@ -5,7 +5,6 @@
 #include <string>
 
 #include <QPointer>
-#include <QWidget>
 
 #include <aide/hierarchicalid.hpp>
 #include <aide/loggerinterface.hpp>
@@ -14,6 +13,8 @@
 
 #include "plugincontributions.hpp"
 #include "pluginsettings.hpp"
+
+class QWidget;
 
 namespace aide
 {

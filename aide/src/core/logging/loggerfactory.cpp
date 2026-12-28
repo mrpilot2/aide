@@ -57,7 +57,8 @@ LoggerPtr LoggerFactory::setupLogger(const std::string& loggerName)
         }
         return logger;
     }
-    return std::make_shared<Logger>(FileName("aide.log"), LoggerName("aide"),
+    return std::make_shared<Logger>(FileName("aide.log"),
+                                    LoggerName(loggerName),
                                     std::vector{logSink().spdlogSink()});
 }
 

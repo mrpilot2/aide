@@ -1,10 +1,13 @@
 #include "contributingplugin.hpp"
 
+#include <QAction>
+#include <QMenu>
 #include <QObject>
 #include <QWidget>
 
 #include <aide/aideconstants.hpp>
 #include <aide/hierarchicalid.hpp>
+#include <aide/menucontainerinterface.hpp>
 #include <aide/plugincontext.hpp>
 
 #include "pluginevents.hpp"
@@ -36,6 +39,17 @@ PluginStartResult ContributingPlugin::start(PluginContext& context)
     if (context.toolWindows().registerToolWindow(
             ToolWindowDescriptor{tools, "Tools"}, content)) {
         context.toolWindows().show(tools);
+
+        auto* titleAction = new QAction{"Refresh"};
+        QObject::connect(titleAction, &QObject::destroyed,
+                         [] { recordPluginEvent("destroy title action"); });
+        context.toolWindows().addTitleAction(tools, titleAction);
+
+        auto* menu  = context.toolWindows().optionsMenu(tools)->menu();
+        auto* entry = new QAction{"Filter", menu};
+        QObject::connect(entry, &QObject::destroyed,
+                         [] { recordPluginEvent("destroy menu entry"); });
+        menu->addAction(entry);
     }
 
     const HierarchicalId key{"greeting"};

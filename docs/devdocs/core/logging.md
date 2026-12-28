@@ -40,6 +40,8 @@ To create a named logger outside of an `Application` (e.g. in a library componen
 auto log = aide::core::LoggerFactory::createLogger("my_module");
 ```
 
+This also returns the same logger for the same name, and can be called on any thread.
+
 ---
 
 ## Log levels

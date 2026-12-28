@@ -285,6 +285,41 @@ TEST_CASE_METHOD(PluginContextFixture,
     REQUIRE(record(*manager, "com.acme.a").reason == "No license");
 }
 
+TEST_CASE_METHOD(
+    PluginContextFixture,
+    "A Tool Window whose factory throws while the plugin starts is "
+    "removed",
+    "[Plugins][PluginContext]")
+{
+    InMemoryPlugin plugin;
+    plugin.onStart = [this](PluginContext& given) {
+        given.toolWindows().registerToolWindow(
+            ToolWindowDescriptor{TOOLS, "Tools"}.setInitiallyVisible(true),
+            []() -> QWidget* { throw std::runtime_error("No content"); });
+        return PluginStartResult::success();
+    };
+    loader.addPlugin("/plugins", "com.acme.a", plugin);
+    manager = createManager();
+
+    static_cast<void>(manager->startPlugins());
+
+    REQUIRE(record(*manager, "com.acme.a").reason == "No content");
+    REQUIRE_FALSE(session.manager.isRegistered(TOOLS));
+}
+
+TEST_CASE_METHOD(PluginContextFixture,
+                 "A Tool Window the plugin registered twice is removed",
+                 "[Plugins][PluginContext]")
+{
+    run([this](PluginContext& given) { contribute(given); });
+    REQUIRE_FALSE(context->toolWindows().registerToolWindow(
+        ToolWindowDescriptor{TOOLS, "Again"}, [] { return new QWidget; }));
+
+    manager->stopPlugins();
+
+    REQUIRE(isEverythingRemoved());
+}
+
 TEST_CASE_METHOD(PluginContextFixture,
                  "The user's shortcut and Tool Window place are back when the "
                  "plugin runs again",

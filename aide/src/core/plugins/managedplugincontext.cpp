@@ -3,6 +3,8 @@
 #include <set>
 #include <utility>
 
+#include <QWidget>
+
 #include <aide/pluginid.hpp>
 
 using aide::ActionContributionsInterface;

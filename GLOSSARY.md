@@ -143,7 +143,7 @@ _Avoid_: Safe mode
 ### Tool Windows
 
 **Tool Window**:
-A dockable panel with a title bar that surrounds the client's central area, identified by a **Tool Window ID**; contributed by the client or built into aIDE.
+A dockable panel with a title bar that surrounds the client's central area, identified by a **Tool Window ID**; contributed by the client or a **Plugin**, or built into aIDE.
 _Avoid_: Dock widget, panel, pane, view (for the container)
 
 **Tool Window ID**:
@@ -151,7 +151,7 @@ The hierarchical identifier of a **Tool Window** (e.g. `aide.toolwindow.notifica
 _Avoid_: Tool window name, dock name
 
 **Tool Window Manager**:
-The registry through which a client adds and removes **Tool Windows** and that knows where each one is placed.
+The registry through which **Tool Windows** are added and removed and that knows where each one is placed.
 _Avoid_: Tool manager, dock manager
 
 **Anchor**:
