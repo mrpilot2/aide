@@ -1,6 +1,7 @@
 #ifndef AIDE_CONTRIBUTION_GATE_HPP
 #define AIDE_CONTRIBUTION_GATE_HPP
 
+#include <optional>
 #include <string>
 
 #include <aide/aidecore_export.h>
@@ -30,6 +31,10 @@ namespace aide::core
 
         /// Whether the plugin may add something now.
         [[nodiscard]] bool canContribute() const;
+
+        /// Why the plugin may not add or use anything now, without logging
+        /// it; nothing if it may.
+        [[nodiscard]] std::optional<std::string> whyClosed() const;
 
         /// The same for something with the given ID, which must be the
         /// plugin's own (see isOwn()).

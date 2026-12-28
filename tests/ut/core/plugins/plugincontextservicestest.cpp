@@ -288,5 +288,29 @@ TEST_CASE_METHOD(ServicesFixture, "A stopped plugin finds no Services",
     manager->stopPlugins();
 
     REQUIRE(afterStop == nullptr);
-    REQUIRE(logger->hasErrorMentioning("com.acme.a"));
+    REQUIRE(logger->hasErrorMentioning(
+        "found no Service com.example.greeter version 1"));
+}
+
+TEST_CASE_METHOD(ServicesFixture,
+                 "A plugin finds and publishes Services on the GUI thread only",
+                 "[Plugins][PluginContext][Services]")
+{
+    REQUIRE(services.publish<Greeter>(greeter));
+    Greeter* foundInThread{&greeter};
+    bool published{true};
+    run([&](PluginContext& given) {
+        std::thread{[&] {
+            foundInThread = given.services().find<Greeter>();
+            published     = given.services().publish<Counter>(counter);
+        }}.join();
+    });
+
+    REQUIRE(foundInThread == nullptr);
+    REQUIRE_FALSE(published);
+    REQUIRE(logger->hasErrorMentioning(
+        "found no Service com.example.greeter version 1: it can use its "
+        "Plugin Context only on the GUI thread"));
+    REQUIRE(logger->hasErrorMentioning(
+        "can't publish Service com.acme.a.counter version 1"));
 }

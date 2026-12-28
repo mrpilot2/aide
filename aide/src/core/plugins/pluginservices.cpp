@@ -28,7 +28,11 @@ void PluginServices::removeAll()
 
 bool PluginServices::publishService(const ServiceId& id, void* service)
 {
-    if (!m_gate.canContribute()) { return false; }
+    if (const auto why = m_gate.whyClosed()) {
+        m_gate.refuse(std::format("it can't publish Service {} version {}: {}",
+                                  id.id, id.version, *why));
+        return false;
+    }
     if (!m_starting) {
         m_gate.refuse(std::format(
             "it can publish Services, such as {}, only during its start()",
@@ -49,6 +53,10 @@ bool PluginServices::publishService(const ServiceId& id, void* service)
 
 void* PluginServices::findService(const ServiceId& id)
 {
-    if (!m_gate.canContribute()) { return nullptr; }
+    if (const auto why = m_gate.whyClosed()) {
+        m_gate.refuse(std::format("it found no Service {} version {}: {}",
+                                  id.id, id.version, *why));
+        return nullptr;
+    }
     return m_registry.find(id, m_gate.pluginId());
 }

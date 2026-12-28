@@ -39,6 +39,8 @@ bool ServiceRegistry::publishForPlugin(const ServiceId& id, void* service,
 void* ServiceRegistry::find(const ServiceId& id,
                             std::string_view requester) const
 {
+    // TODO(#298): find another plugin's Services only for a plugin that
+    // declares a dependency on it, and log the dependency to declare.
     const auto found = m_services.find(keyOf(id));
     if (found != m_services.end()) { return found->second.service; }
 

@@ -233,6 +233,7 @@ aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
 | `banners()` | Showing Banners above the central widget |
 | `appearance()` | Adding [Themes, Client Tokens and style sheets](../core/themes.md), and reading the active appearance |
 | `closeChecks()` | Registering [Close Checks](application-lifecycle.md#close-checks), which run before the application's own |
+| `services()` | Finding the [Services](application-lifecycle.md#services) of your application and of other Plugins, and publishing its own during `start()` |
 | `logger()`, `logger(name)` | The logger `<Plugin ID>`, and loggers `<Plugin ID>.<name>` for its parts |
 | `versionableSettings()`, `unversionableSettings()` | Its own part `Plugins/<Plugin ID>` of [both stores](../core/settings/settings-interface.md#the-two-settings-stores) |
 | `dialogParent()` | The parent for its dialogs |
@@ -248,6 +249,7 @@ aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
   | Notification Groups | Removed from the Notifications page; the user's choices are kept. Their notifications stay in the log without their buttons; their balloons are closed |
   | Banners | Closed |
   | Themes, Client Tokens, style sheets | Removed, and the appearance applied once. An active Theme of the Plugin falls back to System; the user's saved choice applies again when the Plugin runs again |
+  | Services | Withdrawn, after everything else |
 - The Plugin cleans up what aIDE can't see: its threads, timers, connections and own windows.
 - The first level of the IDs of actions, submenus, Tool Windows and Notification Groups must be the Plugin ID. Others are refused and logged as errors. So is changing or removing what others added. Settings page groups and Theme names are free, but the first registration keeps a settings page group, a Theme name or a token name: the Plugin's call then returns `false` and logs an error naming the Plugin, which keeps running. A Plugin posts only to the Notification Groups it registered.
 - What a Plugin adds to the appearance in `start()` is applied once, when `start()` returns; a Theme of the Plugin that is the user's saved choice becomes active then.
