@@ -41,8 +41,9 @@ TEST_CASE("A moved Registration is undone once, by its new owner",
     {
         auto first = counting(undone);
         const Registration second{std::move(first)};
+        // The test checks the moved-from Registration on purpose.
         // NOLINTNEXTLINE(bugprone-use-after-move,clang-analyzer-cplusplus.Move)
-        REQUIRE_FALSE(first.isActive());
+        REQUIRE_FALSE(first.isActive()); // cppcheck-suppress accessMoved
         REQUIRE(second.isActive());
     }
 
@@ -56,6 +57,8 @@ TEST_CASE("Assigning to a Registration undoes the one it held",
     int undoneSecond{0};
     auto registration = counting(undoneFirst);
 
+    // Overwriting it undoes it, which the test checks.
+    // cppcheck-suppress redundantInitialization
     registration = counting(undoneSecond);
 
     REQUIRE(undoneFirst == 1);
