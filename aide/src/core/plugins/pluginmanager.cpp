@@ -810,10 +810,10 @@ bool PluginManager::wasStartRequested() const
 
 void PluginManager::stopPlugins()
 {
-    // A copy: stop() changes it.
-    const auto running = m_runOrder;
-    for (auto* entry : std::views::reverse(running)) {
-        if (entry->record.state == PluginState::Running) { stop(*entry); }
+    // stop() takes the plugin out of the run order. No copy of it: the
+    // destructor calls this, and copying could throw.
+    while (!m_runOrder.empty()) {
+        stop(*m_runOrder.back());
     }
 }
 
