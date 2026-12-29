@@ -50,6 +50,14 @@ namespace aide::test
         return record;
     }
 
+    // A Plugin the user or the client disabled.
+    inline PluginRecord disabled(PluginRecord record)
+    {
+        record.state   = PluginState::NotRunning;
+        record.enabled = false;
+        return record;
+    }
+
     // A Required Plugin that wasn't found, as PluginManager lists it.
     inline PluginRecord missingRequiredPlugin(const QString& id)
     {

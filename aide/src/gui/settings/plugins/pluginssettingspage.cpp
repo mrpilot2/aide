@@ -5,6 +5,7 @@
 #include <QHBoxLayout>
 #include <QItemSelectionModel>
 #include <QPalette>
+#include <QScrollBar>
 #include <QSplitter>
 #include <QTextBrowser>
 #include <QUrl>
@@ -16,6 +17,7 @@
 #include <aide/gui/widgets/searchlineedit.hpp>
 #include <aide/pluginlistinterface.hpp>
 
+#include "appearance/designtokens.hpp"
 #include "settings/plugins/plugindetails.hpp"
 #include "settings/plugins/pluginrowdelegate.hpp"
 #include "settings/searchpattern.hpp"
@@ -45,6 +47,16 @@ namespace
         if (!color.isValid()) { return escaped(text); }
         return QStringLiteral("<span style=\"color:%1\">%2</span>")
             .arg(color.name(), escaped(text));
+    }
+
+    // In the Data font of the design system, like every version and ID.
+    QString dataText(const QString& text)
+    {
+        if (text.isEmpty()) { return {}; }
+        return QStringLiteral("<span style=\"font-family:'%1'\">%2</span>")
+            .arg(aide::design::dataFont(QFont{}).families().join(
+                     QStringLiteral("','")),
+                 escaped(text));
     }
 
     QString link(const QUrl& url, const QString& text)
@@ -164,26 +176,30 @@ double PluginsSettingsPage::score(const QStringList& words)
 
 void PluginsSettingsPage::reload()
 {
-    const auto selected = selectedPlugin();
+    const auto selected       = selectedPlugin();
+    const auto scrollPosition = m_tree->verticalScrollBar()->value();
     m_model->setPlugins(m_plugins.plugins());
-    restoreSelection(selected);
+    restoreView(selected, scrollPosition);
 }
 
 void PluginsSettingsPage::filter(const QString& pattern)
 {
-    const auto selected = selectedPlugin();
+    const auto selected       = selectedPlugin();
+    const auto scrollPosition = m_tree->verticalScrollBar()->value();
     m_model->setFilter(pattern);
-    restoreSelection(selected);
+    restoreView(selected, scrollPosition);
 }
 
-void PluginsSettingsPage::restoreSelection(const PluginId& id)
+void PluginsSettingsPage::restoreView(const PluginId& id, int scrollPosition)
 {
     m_tree->expandAll();
+    m_tree->verticalScrollBar()->setValue(scrollPosition);
     auto index = m_model->indexOf(id);
     if (!index.isValid() && m_model->rowCount() > 0) {
         index = m_model->index(0, 0, m_model->index(0, 0));
     }
-    m_tree->setCurrentIndex(index);
+    m_tree->selectionModel()->setCurrentIndex(
+        index, QItemSelectionModel::ClearAndSelect);
     showDetails();
 }
 
@@ -229,17 +245,17 @@ QString PluginsSettingsPage::detailsHtml(const PluginDetails& details) const
                     .arg(quiet.name(), escaped(label), valueHtml);
     };
 
-    addRow(tr("Version"), escaped(details.version));
+    addRow(tr("Version"), dataText(details.version));
     addRow(tr("Vendor"), escaped(details.vendor));
     addRow(tr("Group"), escaped(details.group));
-    addRow(tr("Plugin ID"), escaped(details.pluginId));
+    addRow(tr("Plugin ID"), dataText(details.pluginId));
 
     QStringList dependencies;
     for (const auto& dependency : details.dependencies) {
         QString text = escaped(dependency.name);
         if (!dependency.minimumVersion.isNull()) {
             text += QStringLiteral(" ≥ %1").arg(
-                escaped(dependency.minimumVersion.toString()));
+                dataText(dependency.minimumVersion.toString()));
         }
         if (dependency.optional) {
             text += QLatin1Char(' ') + tr("(optional)");
@@ -262,7 +278,7 @@ QString PluginsSettingsPage::detailsHtml(const PluginDetails& details) const
     addRow(tr("Links"), links.join(QStringLiteral(" · ")));
     addRow(tr("Copyright"), escaped(details.copyright));
     addRow(tr("License"), escaped(details.license));
-    addRow(tr("Library"), escaped(details.libraryPath));
+    addRow(tr("Library"), dataText(details.libraryPath));
 
     QStringList problems;
     for (const auto& problem : details.problems) {
@@ -280,20 +296,20 @@ QString PluginsSettingsPage::detailsHtml(const PluginDetails& details) const
 
 QColor PluginsSettingsPage::toneColor(PluginStatusTone tone) const
 {
-    if (tone == PluginStatusTone::Neutral || m_appearance == nullptr) {
-        return palette().color(tone == PluginStatusTone::Neutral
-                                   ? QPalette::PlaceholderText
-                                   : QPalette::Text);
-    }
-    switch (tone) {
-    case PluginStatusTone::Success:
-        return m_appearance->color(QStringLiteral("severity-success"));
-    case PluginStatusTone::Warning:
-        return m_appearance->color(QStringLiteral("severity-warning"));
-    case PluginStatusTone::Error:
-        return m_appearance->color(QStringLiteral("severity-error"));
-    case PluginStatusTone::Neutral:
-        break;
-    }
-    return palette().color(QPalette::Text);
+    const auto token = [tone]() -> QString {
+        switch (tone) {
+        case PluginStatusTone::Success:
+            return QStringLiteral("severity-success");
+        case PluginStatusTone::Warning:
+            return QStringLiteral("severity-warning");
+        case PluginStatusTone::Error:
+            return QStringLiteral("severity-error");
+        case PluginStatusTone::Neutral:
+            break;
+        }
+        return {};
+    }();
+    if (token.isEmpty()) { return palette().color(QPalette::PlaceholderText); }
+    if (m_appearance.isNull()) { return palette().color(QPalette::Text); }
+    return m_appearance->color(token);
 }

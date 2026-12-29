@@ -20,21 +20,23 @@ namespace
     bool isDisabled(const PluginRecord& record)
     {
         return record.state == PluginState::NotRunning &&
-               record.reason.isEmpty();
+               record.reason.isEmpty() && !record.enabled;
     }
 } // namespace
 
 bool aide::core::needsAttention(const PluginRecord& record)
 {
-    return record.state != PluginState::Running && !isDisabled(record);
+    // An enabled Plugin that isn't running without a reason hasn't been
+    // started yet, or was stopped.
+    if (record.state == PluginState::NotRunning) {
+        return !record.reason.isEmpty();
+    }
+    return record.state != PluginState::Running;
 }
 
 QString aide::core::pluginStateText(const PluginRecord& record)
 {
-    if (isMissing(record)) {
-        return QCoreApplication::translate("aide::core::PluginStatus",
-                                           "Not installed");
-    }
+    if (isMissing(record)) { return pluginNotInstalledText(); }
     switch (record.state) {
     case PluginState::Running:
         return QCoreApplication::translate("aide::core::PluginStatus",
@@ -78,8 +80,8 @@ PluginStatusTone aide::core::pluginStatusTone(const PluginRecord& record)
     case PluginState::Failed:
         return PluginStatusTone::Error;
     case PluginState::NotRunning:
-        if (isDisabled(record)) { return PluginStatusTone::Neutral; }
-        return PluginStatusTone::Warning;
+        return record.reason.isEmpty() ? PluginStatusTone::Neutral
+                                       : PluginStatusTone::Warning;
     case PluginState::Invalid:
     case PluginState::Incompatible:
         return PluginStatusTone::Warning;
@@ -111,4 +113,10 @@ QString aide::core::pluginName(const PluginId& id,
         return record.descriptor.id() == id;
     });
     return it == all.end() ? id.value() : it->displayName();
+}
+
+QString aide::core::pluginNotInstalledText()
+{
+    return QCoreApplication::translate("aide::core::PluginStatus",
+                                       "Not installed");
 }

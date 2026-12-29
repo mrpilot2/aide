@@ -8,15 +8,18 @@
 #include <QUrl>
 
 #include <aide/aideconstants.hpp>
+#include <aide/appearancemanager.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/plugindescriptor.hpp>
 
 #include "fakepluginlist.hpp"
+#include "mocksettings.hpp"
 #include "mockurllauncher.hpp"
 #include "pluginrecords.hpp"
 #include "settings/plugins/pluginlistmodel.hpp"
 #include "settings/plugins/pluginssettingspage.hpp"
 
+using aide::AppearanceManager;
 using aide::HelpTopicId;
 using aide::PluginDescriptor;
 using aide::PluginId;
@@ -25,6 +28,7 @@ using aide::constants::CONSTANTS;
 using aide::core::PluginListModel;
 using aide::gui::PluginsSettingsPage;
 using aide::test::FakePluginList;
+using aide::test::MockSettings;
 using aide::test::MockUrlLauncher;
 using aide::test::pluginRecord;
 
@@ -149,4 +153,22 @@ TEST_CASE("The Plugins page has its own search", "[PluginsSettingsPage]")
 
     REQUIRE(statusOf(page, "com.acme.pie") == "Running");
     REQUIRE(statusOf(page, "org.other.grep").isEmpty());
+}
+
+TEST_CASE("The Plugins page paints its rows in the Theme's colours",
+          "[PluginsSettingsPage]")
+{
+    auto plugins = twoPlugins();
+    const AppearanceManager appearance{std::make_shared<MockSettings>()};
+    PluginsSettingsPage page{plugins, sameName,
+                             std::make_shared<MockUrlLauncher>(), &appearance};
+    plugins.changeState(PluginId{"org.other.grep"}, PluginState::Failed,
+                        "start() failed");
+
+    page.widget()->show();
+    page.widget()->repaint();
+    pluginTree(page).viewport()->repaint();
+
+    // The failed plugin comes first, under Needs attention.
+    REQUIRE(detailText(page).contains("Failed — start() failed"));
 }

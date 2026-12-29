@@ -2,6 +2,7 @@
 #define AIDE_PLUGINS_SETTINGS_PAGE_HPP
 
 #include <QColor>
+#include <QPointer>
 #include <QWidget>
 
 #include <aide/settings/settingspage.hpp>
@@ -63,7 +64,9 @@ namespace aide::gui
     private:
         void reload();
         void filter(const QString& pattern);
-        void restoreSelection(const PluginId& id);
+        // After a reset of the model: expands the sections, scrolls back to
+        // @p scrollPosition and selects @p id, or else the first Plugin.
+        void restoreView(const PluginId& id, int scrollPosition);
         void showDetails();
         [[nodiscard]] PluginId selectedPlugin() const;
         [[nodiscard]] QString detailsHtml(
@@ -72,7 +75,7 @@ namespace aide::gui
 
         const PluginListInterface& m_plugins;
         UrlLauncherPtr m_urlLauncher;
-        const AppearanceManager* m_appearance;
+        QPointer<const AppearanceManager> m_appearance;
 
         core::PluginListModel* m_model{nullptr};
         widgets::SearchLineEdit* m_search{nullptr};

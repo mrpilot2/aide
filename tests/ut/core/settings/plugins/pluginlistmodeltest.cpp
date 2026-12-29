@@ -17,6 +17,7 @@ using aide::PluginRecord;
 using aide::PluginState;
 using aide::core::PluginListModel;
 using aide::core::PluginStatusTone;
+using aide::test::disabled;
 using aide::test::missingRequiredPlugin;
 using aide::test::pluginRecord;
 using aide::test::withState;
@@ -74,7 +75,8 @@ TEST_CASE(
 
     model.setPlugins(
         {pluginRecord("com.acme.running", "Running"),
-         withState(pluginRecord("com.acme.disabled", "Disabled"),
+         disabled(pluginRecord("com.acme.disabled", "Disabled")),
+         withState(pluginRecord("com.acme.idle", "Idle"),
                    PluginState::NotRunning),
          withState(pluginRecord("com.acme.failed", "Failed"),
                    PluginState::Failed, "start() failed"),
@@ -88,7 +90,7 @@ TEST_CASE(
 
     REQUIRE(outline(model) ==
             "Needs attention: com.acme.gone, Failed, Invalid, Needy, Old | "
-            "Other: Disabled, Running");
+            "Other: Disabled, Idle, Running");
 }
 
 TEST_CASE("A plugin row shows version and vendor", "[PluginListModel]")
@@ -118,8 +120,7 @@ TEST_CASE("A plugin row shows its status in the tone of its Plugin State",
     const auto [record, status, tone] = GENERATE(
         Expected{pluginRecord("com.acme.running", "Running"), "Running",
                  PluginStatusTone::Success},
-        Expected{withState(pluginRecord("com.acme.disabled", "Disabled"),
-                           PluginState::NotRunning),
+        Expected{disabled(pluginRecord("com.acme.disabled", "Disabled")),
                  "Disabled", PluginStatusTone::Neutral},
         Expected{withState(pluginRecord("com.acme.failed", "Failed"),
                            PluginState::Failed, "start() failed"),
@@ -135,6 +136,9 @@ TEST_CASE("A plugin row shows its status in the tone of its Plugin State",
                            "Needs Charts, which is disabled"),
                  "Not running — Needs Charts, which is disabled",
                  PluginStatusTone::Warning},
+        Expected{withState(pluginRecord("com.acme.idle", "Idle"),
+                           PluginState::NotRunning),
+                 "Not running", PluginStatusTone::Neutral},
         Expected{missingRequiredPlugin("com.acme.gone"),
                  "Not running — Not installed", PluginStatusTone::Warning});
 

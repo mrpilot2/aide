@@ -7,6 +7,7 @@
 #include <QPainter>
 #include <QPainterPath>
 
+#include "appearance/designtokens.hpp"
 #include "settings/plugins/pluginlistmodel.hpp"
 
 using aide::core::PluginListModel;
@@ -19,7 +20,8 @@ namespace
     constexpr int sectionTopPadding{8};
     constexpr int tagSpacing{6};
     constexpr int tagPadding{4};
-    constexpr qreal tagRadius{3.0};
+    // The design system's radius-control.
+    constexpr qreal tagRadius{4.0};
 
     bool isSection(const QModelIndex& index)
     {
@@ -89,7 +91,6 @@ void PluginRowDelegate::paintPlugin(QPainter* painter,
     int left =
         area.left() + QFontMetrics{bold}.horizontalAdvance(name) + tagSpacing;
 
-    painter->setFont(option.font);
     QStringList facts;
     for (const auto role :
          {PluginListModel::VersionRole, PluginListModel::VendorRole}) {
@@ -98,11 +99,15 @@ void PluginRowDelegate::paintPlugin(QPainter* painter,
         }
     }
     if (!facts.isEmpty()) {
-        const auto text = facts.join(QStringLiteral(" · "));
+        // Versions are data: in the Data font.
+        const auto dataFont = aide::design::dataFont(option.font);
+        const auto text     = facts.join(QStringLiteral(" · "));
+        painter->setFont(dataFont);
         painter->setPen(quietColor);
         painter->drawText(left, area.top() + metrics.ascent(), text);
-        left += metrics.horizontalAdvance(text) + tagSpacing;
+        left += QFontMetrics{dataFont}.horizontalAdvance(text) + tagSpacing;
     }
+    painter->setFont(option.font);
 
     for (const auto& tag :
          index.data(PluginListModel::TagsRole).toStringList()) {

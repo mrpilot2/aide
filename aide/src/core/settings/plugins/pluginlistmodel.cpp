@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <iterator>
-#include <map>
 #include <utility>
 
 #include <QFileInfo>
@@ -161,7 +160,7 @@ void PluginListModel::rebuildSections()
 {
     Section attention{.title = tr("Needs attention"), .plugins = {}};
     Section other{.title = tr("Other"), .plugins = {}};
-    std::map<QString, Section> groups;
+    std::vector<Section> groups;
 
     for (std::size_t i = 0; i < m_plugins.size(); ++i) {
         const auto& record = m_plugins[i];
@@ -172,22 +171,22 @@ void PluginListModel::rebuildSections()
             other.plugins.push_back(i);
         } else {
             const auto title = groupTitle(record);
-            groups.try_emplace(title, Section{.title = title, .plugins = {}})
-                .first->second.plugins.push_back(i);
+            auto group = std::ranges::find(groups, title, &Section::title);
+            if (group == groups.end()) {
+                group = groups.insert(groups.end(),
+                                      Section{.title = title, .plugins = {}});
+            }
+            group->plugins.push_back(i);
         }
     }
-
-    std::vector<Section> sections;
-    sections.push_back(std::move(attention));
-    std::vector<Section> sortedGroups;
-    sortedGroups.reserve(groups.size());
-    for (auto& [title, section] : groups) {
-        sortedGroups.push_back(std::move(section));
-    }
-    std::ranges::sort(sortedGroups, [](const auto& lhs, const auto& rhs) {
+    std::ranges::sort(groups, [](const auto& lhs, const auto& rhs) {
         return lhs.title.localeAwareCompare(rhs.title) < 0;
     });
-    std::ranges::move(sortedGroups, std::back_inserter(sections));
+
+    std::vector<Section> sections;
+    sections.reserve(groups.size() + 2);
+    sections.push_back(std::move(attention));
+    std::ranges::move(groups, std::back_inserter(sections));
     sections.push_back(std::move(other));
 
     std::erase_if(sections,

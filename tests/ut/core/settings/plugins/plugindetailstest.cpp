@@ -19,6 +19,7 @@ using aide::PluginId;
 using aide::PluginState;
 using aide::core::pluginDetails;
 using aide::core::PluginStatusTone;
+using aide::test::disabled;
 using aide::test::missingRequiredPlugin;
 using aide::test::pluginRecord;
 using aide::test::withState;
@@ -88,8 +89,7 @@ TEST_CASE("Plugin details list the dependencies with their states",
                          .optional       = false}};
     const auto record = pluginRecord("com.acme.pie", "Pie", fields);
     const std::vector all{record, pluginRecord("com.acme.base", "Base"),
-                          withState(pluginRecord("com.acme.extras", "Extras"),
-                                    PluginState::NotRunning)};
+                          disabled(pluginRecord("com.acme.extras", "Extras"))};
 
     const auto details = pluginDetails(record, all, "Other");
 

@@ -15,7 +15,8 @@ namespace aide::core
     /// How the Plugins settings page colours a Plugin's status.
     enum class PluginStatusTone : std::uint8_t
     {
-        /// Disabled by the user or the client.
+        /// Nothing is wrong, but it doesn't run, e.g. because it is
+        /// disabled.
         Neutral,
         Success,
         Warning,
@@ -23,13 +24,14 @@ namespace aide::core
     };
 
     /// Whether the Plugin belongs under "Needs attention": it can't run for
-    /// a reason other than being disabled.
+    /// a reason other than being disabled or not started yet.
     [[nodiscard]] bool needsAttention(const PluginRecord& record);
 
-    /// The Plugin State alone, e.g. "Running", "Disabled", "Not installed".
+    /// The status without its reason, e.g. "Running", "Disabled" or "Not
+    /// installed"; finer than the Plugin State.
     [[nodiscard]] QString pluginStateText(const PluginRecord& record);
 
-    /// The Plugin State and the reason, e.g. "Not running — Needs Charts,
+    /// The status and its reason, e.g. "Not running — Needs Charts,
     /// which is disabled".
     [[nodiscard]] QString pluginStatusText(const PluginRecord& record);
 
@@ -39,6 +41,9 @@ namespace aide::core
     /// gives the names of the Plugins it mentions.
     [[nodiscard]] QStringList pluginTags(const PluginRecord& record,
                                          const std::vector<PluginRecord>& all);
+
+    /// "Not installed", for a Plugin that wasn't found.
+    [[nodiscard]] QString pluginNotInstalledText();
 
     /// The name of the Plugin with @p id in @p all, or @p id itself.
     [[nodiscard]] QString pluginName(const PluginId& id,
