@@ -39,10 +39,12 @@ namespace
     {
         // The notifications posted at that start.
         std::vector<aide::Notification> start(
-            const std::vector<PluginRecord>& plugins)
+            const std::vector<PluginRecord>& plugins,
+            const std::vector<PluginRecord>& notRunning = {})
         {
             NotificationManager notifications{settings};
-            PluginProblemsNotifier{notifications, settings}.notify(plugins);
+            PluginProblemsNotifier{notifications, settings}.notify(plugins,
+                                                                   notRunning);
             return notifications.notifications();
         }
 
@@ -139,4 +141,42 @@ TEST_CASE_METHOD(NotifierFixture,
 
     REQUIRE(notifications.groups().size() == 1);
     REQUIRE(notifications.groups().front().displayName == "Plugins");
+}
+
+TEST_CASE_METHOD(NotifierFixture,
+                 "One notification covers the plugins that can't run because "
+                 "of their dependencies",
+                 "[Plugins][Dependencies]")
+{
+    const std::vector notRunning{
+        makeRecord("com.acme.a", PluginState::NotRunning),
+        makeRecord("com.acme.b", PluginState::NotRunning)};
+
+    const auto posted = start({}, notRunning);
+
+    REQUIRE(posted.size() == 1);
+    REQUIRE(posted.front().type == NotificationType::Warning);
+    REQUIRE(posted.front().title == "Plugins that can't run");
+    REQUIRE(posted.front().content ==
+            "Name of com.acme.a: Reason of com.acme.a\n"
+            "Name of com.acme.b: Reason of com.acme.b");
+    REQUIRE(start({}, notRunning).size() == 1);
+}
+
+TEST_CASE_METHOD(NotifierFixture,
+                 "The notifications say which plugins are required",
+                 "[Plugins][Dependencies]")
+{
+    auto failed      = makeRecord("com.acme.a", PluginState::Failed);
+    failed.required  = true;
+    auto blocked     = makeRecord("com.acme.b", PluginState::NotRunning);
+    blocked.required = true;
+
+    const auto posted = start({failed}, {blocked});
+
+    REQUIRE(posted.size() == 2);
+    REQUIRE(posted[0].content ==
+            "Name of com.acme.a (required): Reason of com.acme.a");
+    REQUIRE(posted[1].content ==
+            "Name of com.acme.b (required): Reason of com.acme.b");
 }

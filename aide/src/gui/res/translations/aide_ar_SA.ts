@@ -314,12 +314,56 @@
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>لا توضّح لأي إصدارات من aIDE وQt بُنيت</translation>
     </message>
+    <message>
+        <source>Dependency cycle: %1</source>
+        <translation>دورة تبعيات: %1</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2, found %3</source>
+        <translation>يحتاج إلى %1 ≥ %2، وُجد %3</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2 and &lt; %3, found %4</source>
+        <translation>يحتاج إلى %1 ≥ %2 و&lt; %3، وُجد %4</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t installed</source>
+        <translation>يحتاج إلى %1، وهي غير مثبّتة</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is invalid</source>
+        <translation>يحتاج إلى %1، وهي غير صالحة</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is incompatible</source>
+        <translation>يحتاج إلى %1، وهي غير متوافقة</translation>
+    </message>
+    <message>
+        <source>Needs %1, which failed</source>
+        <translation>يحتاج إلى %1، وقد تعذّر بدء تشغيلها</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is disabled</source>
+        <translation>يحتاج إلى %1، وهي معطّلة</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t running</source>
+        <translation>يحتاج إلى %1، وهي لا تعمل</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::PluginProblemsNotifier</name>
     <message>
+        <source>%1 (required)</source>
+        <translation>%1 (مطلوبة)</translation>
+    </message>
+    <message>
         <source>Plugins</source>
         <translation>الإضافات</translation>
+    </message>
+    <message>
+        <source>Plugins that can&apos;t run</source>
+        <translation>إضافات لا يمكن تشغيلها</translation>
     </message>
     <message>
         <source>Incompatible plugins</source>

@@ -2,6 +2,7 @@
 
 #include <aide/plugindescriptor.hpp>
 
+using aide::PluginDependency;
 using aide::PluginDescriptor;
 using aide::PluginId;
 
@@ -73,4 +74,16 @@ const QString& PluginDescriptor::copyright() const
 const QString& PluginDescriptor::license() const
 {
     return m_data->optional.license;
+}
+
+const std::vector<PluginDependency>& PluginDescriptor::dependencies() const
+{
+    return m_data->optional.dependencies;
+}
+
+bool PluginDependency::accepts(const QVersionNumber& version) const
+{
+    if (minimumVersion.isNull()) { return true; }
+    return version.majorVersion() == minimumVersion.majorVersion() &&
+           version >= minimumVersion;
 }

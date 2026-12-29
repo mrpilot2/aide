@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <set>
 #include <string>
 
 #include <QPointer>
@@ -66,10 +67,13 @@ namespace aide::core
     public:
         /// @param closeCheckPrecedence of the Plugin's Close Checks, see
         /// CloseCheckRegistry::registerCloseCheck().
+        /// @param dependencies the Plugin IDs of the running dependencies,
+        /// whose Services the Plugin may find.
         /// @param logger for what aIDE has to say about the Plugin.
         ManagedPluginContext(PluginDescriptor descriptor,
                              PluginContextResources resources,
                              std::uint64_t closeCheckPrecedence,
+                             std::set<std::string, std::less<>> dependencies,
                              LoggerPtr logger);
 
         /// Removes everything the Plugin added and accepts nothing more. Call

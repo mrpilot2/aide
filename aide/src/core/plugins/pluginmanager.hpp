@@ -1,9 +1,13 @@
 #ifndef AIDE_PLUGIN_MANAGER_HPP
 #define AIDE_PLUGIN_MANAGER_HPP
 
+#include <cstddef>
 #include <cstdint>
+#include <functional>
 #include <memory>
 #include <optional>
+#include <set>
+#include <string>
 #include <vector>
 
 #include <QJsonObject>
@@ -66,16 +70,23 @@ namespace aide::core
         PluginManager& operator=(PluginManager&&)      = delete;
 
         /// Loads and starts every Plugin that is NotRunning and enabled or
-        /// required, in the order of their Plugin IDs. Only the first call
-        /// does.
+        /// required, and whose required dependencies run, in dependency order
+        /// with ties broken by Plugin ID. Makes the members of dependency
+        /// cycles Failed. Only the first call does.
         /// @return the Required Plugins that aren't running now.
         [[nodiscard]] std::vector<PluginRecord> startPlugins();
 
         /// Whether startPlugins() has been called, also while it runs.
         [[nodiscard]] bool wasStartRequested() const;
 
-        /// Stops the running Plugins in the reverse order.
+        /// Stops the running Plugins in the exact reverse of their start order.
         void stopPlugins();
+
+        /// The Plugins that should run but don't, for a reason the user
+        /// didn't choose: missing Required Plugins and Plugins whose required
+        /// dependencies are missing, invalid, incompatible, the wrong version
+        /// or failed.
+        [[nodiscard]] std::vector<PluginRecord> unexpectedlyNotRunning() const;
 
         [[nodiscard]] std::vector<PluginRecord> plugins() const override;
 
@@ -89,7 +100,50 @@ namespace aide::core
             // Before the plugin, which may use it until it is destroyed.
             std::unique_ptr<ManagedPluginContext> context;
             PluginPtr plugin;
+            // Whether it doesn't run only because the user disabled one of
+            // its dependencies.
+            bool blockedByChoice{false};
         };
+
+        /// Why a Plugin's required dependencies keep it from running.
+        struct Blocker
+        {
+            QString reason;
+            bool chosenByUser{false};
+        };
+
+        [[nodiscard]] Entry* find(const PluginId& id);
+        [[nodiscard]] const Entry* find(const PluginId& id) const;
+
+        /// Makes the required dependencies of the Required Plugins required
+        /// too, transitively.
+        void lockDependenciesOfRequiredPlugins();
+
+        /// The indexes of the usable Plugins among the dependencies of the
+        /// usable Plugin with the index; none if it isn't usable.
+        [[nodiscard]] std::vector<std::size_t> usableDependencies(
+            std::size_t index) const;
+
+        /// A dependency cycle from the Plugin with the index back to it; empty
+        /// if there is none.
+        [[nodiscard]] std::vector<std::size_t> cycleThrough(
+            std::size_t start) const;
+
+        /// Makes the members of dependency cycles Failed.
+        void failCycles();
+
+        /// The Plugins in dependency order, with ties broken by Plugin ID.
+        [[nodiscard]] std::vector<Entry*> startOrder();
+
+        [[nodiscard]] std::optional<Blocker> whyBlocked(
+            const Entry& entry) const;
+
+        /// The Plugin IDs of the running dependencies in their version range,
+        /// logging those that aren't.
+        [[nodiscard]] std::set<std::string, std::less<>> usedDependencies(
+            const Entry& entry) const;
+
+        void logRequiredNotRunning() const;
 
         /// Whether the client declared what Plugins must be built for.
         [[nodiscard]] bool hasPluginSdk() const;
@@ -134,7 +188,8 @@ namespace aide::core
         /// it isn't required.
         void applyFilter(PluginRecord& record) const;
 
-        void start(Entry& entry);
+        void start(Entry& entry,
+                   std::set<std::string, std::less<>> dependencies);
 
         void stop(Entry& entry);
 
@@ -143,7 +198,8 @@ namespace aide::core
         static void destroy(Entry& entry);
 
         /// Loads and starts the plugin; the reason if that failed.
-        [[nodiscard]] std::optional<QString> tryStart(Entry& entry);
+        [[nodiscard]] std::optional<QString> tryStart(
+            Entry& entry, std::set<std::string, std::less<>> dependencies);
 
         PluginLoader& m_loader;
         RunningApplication m_application;
@@ -153,7 +209,10 @@ namespace aide::core
         EnabledChoices m_choices;
         PluginContextResources m_contextResources;
         LoggerPtr m_logger;
+        // By Plugin ID; not added to or removed from after the constructor.
         std::vector<Entry> m_entries;
+        // The running Plugins, in the order they started.
+        std::vector<Entry*> m_runOrder;
         bool m_startRequested{false};
         // The number of the last start of a plugin, the precedence of its
         // Close Checks: a later start's run first.

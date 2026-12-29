@@ -314,12 +314,56 @@
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>यह नहीं बताता कि इसे aIDE और Qt के किन संस्करणों के लिए बनाया गया था</translation>
     </message>
+    <message>
+        <source>Dependency cycle: %1</source>
+        <translation>निर्भरता चक्र: %1</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2, found %3</source>
+        <translation>%1 ≥ %2 आवश्यक है, %3 मिला</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2 and &lt; %3, found %4</source>
+        <translation>%1 ≥ %2 और &lt; %3 आवश्यक है, %4 मिला</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t installed</source>
+        <translation>%1 आवश्यक है, जो इंस्टॉल नहीं है</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is invalid</source>
+        <translation>%1 आवश्यक है, जो अमान्य है</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is incompatible</source>
+        <translation>%1 आवश्यक है, जो असंगत है</translation>
+    </message>
+    <message>
+        <source>Needs %1, which failed</source>
+        <translation>%1 आवश्यक है, जो विफल रहा</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is disabled</source>
+        <translation>%1 आवश्यक है, जो अक्षम है</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t running</source>
+        <translation>%1 आवश्यक है, जो नहीं चल रहा है</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::PluginProblemsNotifier</name>
     <message>
+        <source>%1 (required)</source>
+        <translation>%1 (आवश्यक)</translation>
+    </message>
+    <message>
         <source>Plugins</source>
         <translation>प्लगइन</translation>
+    </message>
+    <message>
+        <source>Plugins that can&apos;t run</source>
+        <translation>प्लगइन जो नहीं चल सकते</translation>
     </message>
     <message>
         <source>Incompatible plugins</source>

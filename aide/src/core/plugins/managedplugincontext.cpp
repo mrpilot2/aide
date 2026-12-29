@@ -35,10 +35,10 @@ namespace
     }
 } // namespace
 
-ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
-                                           PluginContextResources resources,
-                                           std::uint64_t closeCheckPrecedence,
-                                           LoggerPtr logger)
+ManagedPluginContext::ManagedPluginContext(
+    PluginDescriptor descriptor, PluginContextResources resources,
+    std::uint64_t closeCheckPrecedence,
+    std::set<std::string, std::less<>> dependencies, LoggerPtr logger)
     : m_descriptor{std::move(descriptor)}
     , m_idLevel{permanentText(m_descriptor.id())}
     , m_resources{std::move(resources)}
@@ -55,7 +55,7 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
     , m_appearance{m_gate, m_resources.appearanceManager}
     , m_closeChecks{m_gate, m_resources.closeCheckRegistry,
                     closeCheckPrecedence}
-    , m_services{m_gate, m_resources.serviceRegistry}
+    , m_services{m_gate, m_resources.serviceRegistry, std::move(dependencies)}
 {}
 
 void ManagedPluginContext::removeContributions()

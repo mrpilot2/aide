@@ -183,7 +183,9 @@ std::vector<aide::PluginRecord> ApplicationBuilder::startPlugins()
     const bool isFirstCall = !m_pluginManager->wasStartRequested();
     auto notRunning        = m_pluginManager->startPlugins();
     if (isFirstCall) {
-        m_pluginProblemsNotifier->notify(m_pluginManager->plugins());
+        m_pluginProblemsNotifier->notify(
+            m_pluginManager->plugins(),
+            m_pluginManager->unexpectedlyNotRunning());
     }
     return notRunning;
 }

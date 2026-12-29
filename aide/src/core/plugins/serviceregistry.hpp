@@ -1,7 +1,9 @@
 #ifndef AIDE_SERVICE_REGISTRY_HPP
 #define AIDE_SERVICE_REGISTRY_HPP
 
+#include <functional>
 #include <map>
+#include <set>
 #include <string>
 
 #include <aide/aidecore_export.h>
@@ -38,8 +40,12 @@ namespace aide::core
 
         /// The Service with the ID and version; else nullptr, logging why the
         /// Plugin @p requester gets none.
-        [[nodiscard]] void* find(const ServiceId& id,
-                                 std::string_view requester) const;
+        /// @param dependencies the Plugin IDs of the running dependencies of
+        /// @p requester, whose Services it may use besides the client's and
+        /// its own.
+        [[nodiscard]] void* find(
+            const ServiceId& id, std::string_view requester,
+            const std::set<std::string, std::less<>>& dependencies) const;
 
         [[nodiscard]] bool isPublished(const ServiceId& id) const;
 

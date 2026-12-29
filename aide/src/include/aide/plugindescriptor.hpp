@@ -2,6 +2,7 @@
 #define AIDE_PLUGIN_DESCRIPTOR_HPP
 
 #include <memory>
+#include <vector>
 
 #include <QString>
 #include <QUrl>
@@ -12,6 +13,21 @@
 
 namespace aide
 {
+    /// A Plugin that another one declares in the "dependencies" of its
+    /// plugin.json.
+    struct AIDECORE_EXPORT PluginDependency
+    {
+        PluginId id;
+        /// Null if any version will do; otherwise the same major version and
+        /// at least this one.
+        QVersionNumber minimumVersion;
+        /// Whether the Plugin runs without it too.
+        bool optional{false};
+
+        /// Whether a Plugin of @p version satisfies the dependency.
+        [[nodiscard]] bool accepts(const QVersionNumber& version) const;
+    };
+
     /**
      * @brief What a Plugin declares about itself in its plugin.json;
      * readable without running the Plugin.
@@ -30,6 +46,7 @@ namespace aide
             QUrl docsUrl;
             QString copyright;
             QString license;
+            std::vector<PluginDependency> dependencies;
         };
 
         PluginDescriptor(PluginId id, QString name, QVersionNumber version,
@@ -61,6 +78,9 @@ namespace aide
 
         /// Preferably an SPDX identifier.
         [[nodiscard]] const QString& license() const;
+
+        /// In the order the Plugin declares them.
+        [[nodiscard]] const std::vector<PluginDependency>& dependencies() const;
 
     private:
         struct Data;

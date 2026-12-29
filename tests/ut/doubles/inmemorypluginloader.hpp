@@ -42,6 +42,13 @@ namespace aide::test
                        InMemoryPlugin plugin          = {},
                        const QJsonObject& builtValues = buildValues());
 
+        /// Adds a plugin like addPlugin(), whose descriptor has @p fields
+        /// too, or instead of the defaults.
+        void addPluginWithFields(
+            const QString& installLocation, const QString& id,
+            const QJsonObject& fields, InMemoryPlugin plugin = {},
+            const QJsonObject& builtValues = buildValues());
+
         /// What an aIDE that runs the plugins added without other build values
         /// was built with.
         [[nodiscard]] static QJsonObject aideBuildValues();

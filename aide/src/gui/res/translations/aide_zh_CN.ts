@@ -314,12 +314,56 @@
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>未说明是为哪个版本的 aIDE 和 Qt 构建的</translation>
     </message>
+    <message>
+        <source>Dependency cycle: %1</source>
+        <translation>依赖循环：%1</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2, found %3</source>
+        <translation>需要 %1 ≥ %2，但找到的是 %3</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2 and &lt; %3, found %4</source>
+        <translation>需要 %1 ≥ %2 且 &lt; %3，但找到的是 %4</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t installed</source>
+        <translation>需要 %1，但它未安装</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is invalid</source>
+        <translation>需要 %1，但它无效</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is incompatible</source>
+        <translation>需要 %1，但它不兼容</translation>
+    </message>
+    <message>
+        <source>Needs %1, which failed</source>
+        <translation>需要 %1，但它启动失败</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is disabled</source>
+        <translation>需要 %1，但它已被禁用</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t running</source>
+        <translation>需要 %1，但它未在运行</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::PluginProblemsNotifier</name>
     <message>
+        <source>%1 (required)</source>
+        <translation>%1（必需）</translation>
+    </message>
+    <message>
         <source>Plugins</source>
         <translation>插件</translation>
+    </message>
+    <message>
+        <source>Plugins that can&apos;t run</source>
+        <translation>无法运行的插件</translation>
     </message>
     <message>
         <source>Incompatible plugins</source>

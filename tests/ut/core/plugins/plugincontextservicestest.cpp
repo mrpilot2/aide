@@ -2,6 +2,9 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QJsonArray>
+#include <QJsonObject>
+
 #include <aide/plugincontext.hpp>
 #include <aide/serviceid.hpp>
 #include <aide/servicesinterface.hpp>
@@ -73,7 +76,8 @@ namespace
             loader.addPlugin("/plugins", "com.acme.a", std::move(plugin));
         }
 
-        // com.acme.b, which notes in found what it finds of com.acme.a.
+        // com.acme.b, which depends on com.acme.a and notes in found what it
+        // finds of it.
         void addFinder()
         {
             InMemoryPlugin plugin;
@@ -81,7 +85,11 @@ namespace
                 found = given.services().find<Counter>();
                 return PluginStartResult::success();
             };
-            loader.addPlugin("/plugins", "com.acme.b", std::move(plugin));
+            loader.addPluginWithFields(
+                "/plugins", "com.acme.b",
+                {{"dependencies",
+                  QJsonArray{QJsonObject{{"id", "com.acme.a"}}}}},
+                std::move(plugin));
         }
 
         // Used by the tests, which cppcheck doesn't see.

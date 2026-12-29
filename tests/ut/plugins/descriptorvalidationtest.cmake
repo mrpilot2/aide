@@ -151,6 +151,60 @@ foreach(
   check_field(REFUSED "${field}" "\"A\"" "\"${field}\"")
 endforeach()
 
+check_field(
+  ACCEPTED
+  dependencies
+  [=[[{"id": "com.acme.core", "version": "1.2.0", "optional": true}, {"id": "com.acme.b", "optional": false}]]=]
+  "read"
+)
+check_field(ACCEPTED dependencies "[]" "read")
+check_field(
+  REFUSED
+  dependencies
+  [=[{"id": "com.acme.core"}]=]
+  "\"dependencies\" must be an array"
+)
+check_field(REFUSED dependencies "\"com.acme.core\"" "must be an array")
+check_field(REFUSED dependencies "[1]" "entry 0 must be an object")
+check_field(REFUSED dependencies "[{}]" "entry 0: \"id\" is missing")
+check_field(
+  REFUSED
+  dependencies
+  [=[[{"id": "com.acme.b"}, {"id": "core"}]]=]
+  "entry 1: \"id\" must be"
+)
+check_field(REFUSED dependencies [=[[{"id": 1}]]=] "\"id\" must be")
+check_field(
+  REFUSED
+  dependencies
+  [=[[{"id": "com.acme.a"}]]=]
+  "can't depend on itself"
+)
+check_field(
+  REFUSED
+  dependencies
+  [=[[{"id": "com.acme.b"}, {"id": "com.acme.b"}]]=]
+  "com.acme.b is listed twice"
+)
+check_field(
+  REFUSED
+  dependencies
+  [=[[{"id": "com.acme.b", "version": "1.2"}]]=]
+  "\"version\" must be major.minor.patch"
+)
+check_field(
+  REFUSED
+  dependencies
+  [=[[{"id": "com.acme.b", "optional": "yes"}]]=]
+  "\"optional\" must be true or false"
+)
+check_field(
+  REFUSED
+  dependencies
+  [=[[{"id": "com.acme.b", "min": "1.2.0"}]]=]
+  "\"min\" is unknown"
+)
+
 foreach(field IN ITEMS icon Name vendor[de])
   check_field(REFUSED "${field}" "\"A\"" "\"${field}\" is unknown")
 endforeach()

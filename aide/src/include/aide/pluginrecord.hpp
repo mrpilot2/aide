@@ -2,6 +2,7 @@
 #define AIDE_PLUGIN_RECORD_HPP
 
 #include <cstdint>
+#include <vector>
 
 #include <QString>
 #include <QStringList>
@@ -43,10 +44,16 @@ namespace aide
         /// The user's Enabled Choice, or the client's default if the user
         /// made none. A Required Plugin runs even if this is false.
         bool enabled{true};
-        /// Whether it is a Required Plugin.
+        /// Whether it is a Required Plugin, or a required dependency of one.
         bool required{false};
         /// Whether a changed Enabled Choice takes effect only after a restart.
         bool restartRequired{false};
+        /// The Required Plugins that need it, directly or through other
+        /// Plugins, which makes it required too; empty if the client requires
+        /// it itself or nothing does.
+        // Initialized, so that designated initializers may leave it out.
+        // NOLINTNEXTLINE(readability-redundant-member-init)
+        std::vector<PluginId> requiredBy{};
 
         /// The Plugin's name; the file name if it has no usable one, the
         /// Plugin ID if it is missing.

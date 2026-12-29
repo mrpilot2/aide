@@ -176,6 +176,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/plugincontexttest.cpp
       core/plugins/plugindescriptorreadertest.cpp
       core/plugins/pluginmanagertest.cpp
+      core/plugins/pluginmanagerdependenciestest.cpp
       core/plugins/registrationtest.cpp
       core/settings/aidesettingsprovidertest.cpp
       core/settings/qtsettingstest.cpp

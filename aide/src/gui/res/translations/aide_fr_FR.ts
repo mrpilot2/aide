@@ -314,12 +314,56 @@
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>N’indique pas pour quelles versions d’aIDE et de Qt il a été compilé</translation>
     </message>
+    <message>
+        <source>Dependency cycle: %1</source>
+        <translation>Cycle de dépendances : %1</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2, found %3</source>
+        <translation>Nécessite %1 ≥ %2, trouvé %3</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2 and &lt; %3, found %4</source>
+        <translation>Nécessite %1 ≥ %2 et &lt; %3, trouvé %4</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t installed</source>
+        <translation>Nécessite %1, qui n’est pas installé</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is invalid</source>
+        <translation>Nécessite %1, qui n’est pas valide</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is incompatible</source>
+        <translation>Nécessite %1, qui est incompatible</translation>
+    </message>
+    <message>
+        <source>Needs %1, which failed</source>
+        <translation>Nécessite %1, qui a échoué</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is disabled</source>
+        <translation>Nécessite %1, qui est désactivé</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t running</source>
+        <translation>Nécessite %1, qui ne s’exécute pas</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::PluginProblemsNotifier</name>
     <message>
+        <source>%1 (required)</source>
+        <translation>%1 (requis)</translation>
+    </message>
+    <message>
         <source>Plugins</source>
         <translation>Plugins</translation>
+    </message>
+    <message>
+        <source>Plugins that can&apos;t run</source>
+        <translation>Plugins ne pouvant pas s’exécuter</translation>
     </message>
     <message>
         <source>Incompatible plugins</source>
