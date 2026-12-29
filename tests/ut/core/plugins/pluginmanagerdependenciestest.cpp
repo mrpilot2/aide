@@ -429,8 +429,8 @@ TEST_CASE_METHOD(DependenciesFixture,
 }
 
 TEST_CASE_METHOD(DependenciesFixture,
-                 "The required dependencies of a Required Plugin are locked, "
-                 "transitively",
+                 "The required dependencies of a Required Plugin are required "
+                 "too, transitively",
                  "[Plugins][Dependencies]")
 {
     rules.required = {PluginId{"com.acme.r"}};
@@ -478,11 +478,11 @@ TEST_CASE_METHOD(DependenciesFixture,
     REQUIRE(record(*manager, "com.acme.r").reason ==
             "Needs Name of com.acme.d, which failed");
     REQUIRE(
-        logger->hasErrorMentioning("The required plugin com.acme.r isn't "
-                                   "running: Needs Name of com.acme.d"));
+        logger->hasErrorMentioning("The required plugin com.acme.r doesn't "
+                                   "run: Needs com.acme.d, which failed"));
     REQUIRE(
         logger->hasErrorMentioning("The required plugin com.acme.d isn't "
-                                   "running: Broken"));
+                                   "running: it failed"));
     REQUIRE(idsOf(manager->unexpectedlyNotRunning()) ==
             std::vector<QString>{"com.acme.r"});
 }

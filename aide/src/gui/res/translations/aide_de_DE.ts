@@ -410,7 +410,7 @@
     </message>
     <message>
         <source>Plugins that failed to start</source>
-        <translation>Plugins, die nicht gestartet werden konnten</translation>
+        <translation type="vanished">Plugins, die nicht gestartet werden konnten</translation>
     </message>
 </context>
 <context>

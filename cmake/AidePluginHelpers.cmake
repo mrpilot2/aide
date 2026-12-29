@@ -15,7 +15,8 @@
 # application ID and Plugin API Version: the plugin only runs in an application
 # with the same ones.
 #
-# DESCRIPTOR is the Plugin Descriptor, a JSON object of texts, and of:
+# DESCRIPTOR is the Plugin Descriptor, a JSON object whose values are texts,
+# except dependencies:
 #   id           the Plugin ID: at least two segments of a-z, 0-9, _ and -,
 #                separated by dots. The prefix "aide." is reserved
 #   name

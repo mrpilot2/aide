@@ -16,6 +16,9 @@ class QThread;
 
 namespace aide::core
 {
+    /// The Plugin IDs of the dependencies whose Services a Plugin may find.
+    using DependencyIds = std::set<std::string, std::less<>>;
+
     /**
      * @brief The published Services of the client and the Plugins. Used on
      * the GUI thread only, the thread it was created on.
@@ -43,9 +46,9 @@ namespace aide::core
         /// @param dependencies the Plugin IDs of the running dependencies of
         /// @p requester, whose Services it may use besides the client's and
         /// its own.
-        [[nodiscard]] void* find(
-            const ServiceId& id, std::string_view requester,
-            const std::set<std::string, std::less<>>& dependencies) const;
+        [[nodiscard]] void* find(const ServiceId& id,
+                                 std::string_view requester,
+                                 const DependencyIds& dependencies) const;
 
         [[nodiscard]] bool isPublished(const ServiceId& id) const;
 

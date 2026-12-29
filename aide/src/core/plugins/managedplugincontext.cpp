@@ -35,10 +35,11 @@ namespace
     }
 } // namespace
 
-ManagedPluginContext::ManagedPluginContext(
-    PluginDescriptor descriptor, PluginContextResources resources,
-    std::uint64_t closeCheckPrecedence,
-    std::set<std::string, std::less<>> dependencies, LoggerPtr logger)
+ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
+                                           PluginContextResources resources,
+                                           std::uint64_t closeCheckPrecedence,
+                                           DependencyIds dependencies,
+                                           LoggerPtr logger)
     : m_descriptor{std::move(descriptor)}
     , m_idLevel{permanentText(m_descriptor.id())}
     , m_resources{std::move(resources)}

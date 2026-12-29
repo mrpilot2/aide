@@ -346,7 +346,6 @@ TEST_CASE("A Plugin Descriptor with a malformed dependency is invalid",
                  R"([{"id": "core"}])", R"([{"id": 1}])",
                  R"([{"id": "com.acme.core", "version": "1.2"}])",
                  R"([{"id": "com.acme.core", "optional": "yes"}])",
-                 R"([{"id": "com.acme.core", "min": "1.2.0"}])",
                  R"([{"id": "com.acme.myplugin"}])",
                  R"([{"id": "com.acme.core"}, {"id": "com.acme.core"}])");
     const auto value =
@@ -380,4 +379,15 @@ TEST_CASE("A dependency accepts the same major version from its minimum on",
                                    .minimumVersion = {},
                                    .optional       = false}
                 .accepts({7, 0, 0}));
+}
+
+TEST_CASE("Unknown fields of a dependency are ignored and listed", "[Plugins]")
+{
+    const auto result = read(validFieldsAnd(
+        "dependencies",
+        QJsonArray{QJsonObject{{"id", "com.acme.core"}, {"min", "1.2.0"}}}));
+
+    REQUIRE(result.errors.empty());
+    REQUIRE(result.descriptor.dependencies().size() == 1);
+    REQUIRE(result.unknownFields == QStringList{"dependencies[0].min"});
 }

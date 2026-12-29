@@ -3,7 +3,6 @@
 
 #include <cstdint>
 #include <functional>
-#include <set>
 #include <string>
 
 #include <QPointer>
@@ -73,8 +72,7 @@ namespace aide::core
         ManagedPluginContext(PluginDescriptor descriptor,
                              PluginContextResources resources,
                              std::uint64_t closeCheckPrecedence,
-                             std::set<std::string, std::less<>> dependencies,
-                             LoggerPtr logger);
+                             DependencyIds dependencies, LoggerPtr logger);
 
         /// Removes everything the Plugin added and accepts nothing more. Call
         /// it before destroying the Plugin object.

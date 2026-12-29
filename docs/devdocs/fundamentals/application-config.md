@@ -284,7 +284,7 @@ A Plugin that the system can't load, because a library is missing or macOS refus
 
 ### Plugin Descriptor
 
-`plugin.json` is a JSON object whose values are all texts:
+`plugin.json` is a JSON object whose values are texts, except `dependencies`:
 
 | Field | Required | Rule |
 |-------|----------|------|
@@ -296,6 +296,7 @@ A Plugin that the system can't load, because a library is missing or macOS refus
 | `group` | no | The Plugin Group, in English |
 | `projectUrl`, `docsUrl` | no | `http` or `https` |
 | `copyright`, `license` | no | Preferably an SPDX identifier for `license` |
+| `dependencies` | no | The Plugins it needs, see [Plugin Dependencies](#plugin-dependencies) |
 
 A URL must not have a user name, and characters such as spaces must be percent-encoded.
 
@@ -309,6 +310,25 @@ Translations are further fields with the language in brackets, such as `"name[de
 | An optional field is malformed | Ignores the field and logs a warning |
 | A field is unknown | Ignores the field and logs it at debug level |
 | The descriptor was written in a newer format than this aIDE knows | The Plugin is incompatible |
+
+#### Plugin Dependencies
+
+`dependencies` lists the Plugins that a Plugin needs, by Plugin ID:
+
+```json
+"dependencies": [
+  { "id": "com.acme.core", "version": "1.2.0" },
+  { "id": "com.acme.charts", "optional": true }
+]
+```
+
+- `version` asks for the same major version and at least that one, here 1.2.0 up to, but not including, 2.0.0. Without it any version will do.
+- A Plugin runs only while its required dependencies run. Otherwise it isn't loaded, and it is Not running with a reason that names the dependency, such as "Needs Acme Core ≥ 1.2.0, found 1.1.0". Its Enabled Choice stays as it is.
+- With `"optional": true` the Plugin runs without the dependency too. If the dependency runs and has a version in the range, it starts first; otherwise the Plugin starts without it, and an out-of-range version is logged.
+- A Plugin finds the Services of the other Plugins only if it depends on them. Without a dependency `find()` returns `nullptr`, and the log names the dependency to declare.
+- `aide_add_plugin()` refuses a malformed entry, a dependency of a Plugin on itself and a Plugin ID listed twice. The application treats them as a malformed required field, and ignores unknown fields of an entry.
+- Dependency cycles, optional dependencies included, make every Plugin in the cycle Failed, with the cycle as the reason.
+- The required dependencies of a [Required Plugin](#which-plugins-run) are required too, transitively, and record which Required Plugins need them in `PluginRecord::requiredBy`. Optional ones aren't.
 
 Each Plugin needs a folder of its own directly inside an Install Location; the folder's name doesn't matter. Other libraries in that folder are left alone, but two Plugins in one folder are both invalid, which usually means that an update left an old library behind. Libraries that lie directly in the Install Location are ignored with a warning in the log.
 

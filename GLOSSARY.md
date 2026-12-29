@@ -93,7 +93,7 @@ The user's saved decision whether a **Plugin** should run; kept when the **Plugi
 _Avoid_: Plugin state, active flag, activation
 
 **Required Plugin**:
-A **Plugin** that the client application makes run whatever the user's **Enabled Choice** is, and that the user can't disable.
+A **Plugin** that the client application makes run whatever the user's **Enabled Choice** is, and that the user can't disable. The required **Plugin Dependencies** of a Required Plugin are Required Plugins too.
 _Avoid_: Mandatory plugin, core plugin, locked plugin
 
 **Plugin State**:

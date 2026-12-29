@@ -371,7 +371,7 @@
     </message>
     <message>
         <source>Plugins that failed to start</source>
-        <translation>无法启动的插件</translation>
+        <translation type="vanished">无法启动的插件</translation>
     </message>
 </context>
 <context>
