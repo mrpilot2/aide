@@ -1,7 +1,10 @@
 #include "plugindescriptorreader.hpp"
 
 #include <algorithm>
+#include <set>
 #include <utility>
+#include <variant>
+#include <vector>
 
 #include <QCoreApplication>
 #include <QHash>
@@ -12,6 +15,7 @@
 #include <QUrl>
 #include <QVersionNumber>
 
+using aide::PluginDependency;
 using aide::PluginDescriptor;
 using aide::PluginId;
 using aide::core::InvalidReason;
@@ -75,6 +79,70 @@ namespace
         return tag.section(QLatin1Char{'_'}, 0, 0);
     }
 
+    // The dependency the entry of "dependencies" declares, or what is wrong
+    // with it.
+    std::variant<PluginDependency, QString> readDependency(
+        const QJsonValue& value)
+    {
+        if (!value.isObject()) { return QStringLiteral("not an object"); }
+        auto entry      = value.toObject();
+        const auto id   = entry.take(QLatin1String{"id"});
+        const auto text = id.toString();
+        if (!aide::core::isPluginId(text)) {
+            return QStringLiteral("\"id\" is no Plugin ID");
+        }
+
+        QVersionNumber minimumVersion;
+        if (const auto version = entry.take(QLatin1String{"version"});
+            !version.isUndefined()) {
+            minimumVersion = parseVersion(version.toString());
+            if (minimumVersion.isNull()) {
+                return QStringLiteral("\"version\" is not major.minor.patch");
+            }
+        }
+
+        const auto optional = entry.take(QLatin1String{"optional"});
+        if (!optional.isUndefined() && !optional.isBool()) {
+            return QStringLiteral("\"optional\" is not true or false");
+        }
+        if (!entry.isEmpty()) {
+            return QStringLiteral("it has unknown fields");
+        }
+        return PluginDependency{.id             = PluginId{text},
+                                .minimumVersion = minimumVersion,
+                                .optional       = optional.toBool()};
+    }
+
+    // The dependencies, or what is wrong with them.
+    std::variant<std::vector<PluginDependency>, QString> readDependencies(
+        const QJsonValue& value, const QString& ownId)
+    {
+        if (!value.isArray()) { return QStringLiteral("not an array"); }
+        std::vector<PluginDependency> result;
+        std::set<PluginId> ids;
+        const auto entries = value.toArray();
+        for (qsizetype i = 0; i < entries.size(); ++i) {
+            auto read = readDependency(entries[i]);
+            if (const auto* problem = std::get_if<QString>(&read)) {
+                return QStringLiteral("entry %1: %2").arg(i).arg(*problem);
+            }
+            auto& dependency = std::get<PluginDependency>(read);
+            if (!ownId.isEmpty() && dependency.id == PluginId{ownId}) {
+                return QStringLiteral(
+                           "entry %1: a plugin can't depend on "
+                           "itself")
+                    .arg(i);
+            }
+            if (!ids.insert(dependency.id).second) {
+                return QStringLiteral("entry %1: %2 is listed twice")
+                    .arg(i)
+                    .arg(dependency.id.value());
+            }
+            result.push_back(std::move(dependency));
+        }
+        return result;
+    }
+
     // Reads the fields of a descriptor and collects what is wrong with them.
     class FieldReader
     {
@@ -132,10 +200,7 @@ namespace
         void addError(const QString& field, const QJsonValue& value)
         {
             m_errors.push_back(
-                {.reason = QCoreApplication::translate(
-                               "aide::core::PluginDescriptorReader",
-                               "Its Plugin Descriptor has no valid \"%1\"")
-                               .arg(field),
+                {.reason  = invalidFieldReason(field),
                  .logText = value.isUndefined()
                                 ? QStringLiteral("\"%1\" is missing").arg(field)
                                 : malformed(field, value)});
@@ -151,6 +216,24 @@ namespace
                      QStringLiteral("the prefix \"aide.\" of the Plugin ID %1 "
                                     "is reserved")
                          .arg(id)});
+        }
+
+        // A malformed value makes the descriptor Invalid.
+        std::vector<PluginDependency> dependencies(const QString& ownId)
+        {
+            const QString field{QStringLiteral("dependencies")};
+            const auto value = take(field);
+            if (value.isUndefined()) { return {}; }
+            auto read = readDependencies(value, ownId);
+            if (auto* dependencies =
+                    std::get_if<std::vector<PluginDependency>>(&read)) {
+                return std::move(*dependencies);
+            }
+            m_errors.push_back(
+                {.reason  = invalidFieldReason(field),
+                 .logText = QStringLiteral("%1 (%2)").arg(
+                     malformed(field, value), std::get<QString>(read))});
+            return {};
         }
 
         [[nodiscard]] const std::vector<InvalidReason>& errors() const
@@ -194,6 +277,14 @@ namespace
             m_warnings.append(malformed(field, value));
         }
 
+        static QString invalidFieldReason(const QString& field)
+        {
+            return QCoreApplication::translate(
+                       "aide::core::PluginDescriptorReader",
+                       "Its Plugin Descriptor has no valid \"%1\"")
+                .arg(field);
+        }
+
         static QString malformed(const QString& field, const QJsonValue& value)
         {
             return QStringLiteral("\"%1\" is malformed: %2")
@@ -206,6 +297,7 @@ namespace
     };
 
     PluginDescriptor::OptionalFields readOptionalFields(FieldReader& reader,
+                                                        const QString& id,
                                                         const QLocale& locale)
     {
         const auto description =
@@ -219,7 +311,8 @@ namespace
             .docsUrl =
                 QUrl{reader.optional(QStringLiteral("docsUrl"), isWebUrl)},
             .copyright = reader.optional(QStringLiteral("copyright"), isText),
-            .license   = reader.optional(QStringLiteral("license"), isText)};
+            .license   = reader.optional(QStringLiteral("license"), isText),
+            .dependencies = reader.dependencies(id)};
     }
 } // namespace
 
@@ -253,7 +346,7 @@ PluginDescriptorResult aide::core::readPluginDescriptor(
     QStringList unknownFields;
     if (format <= PLUGIN_DESCRIPTOR_FORMAT) {
         name          = reader.translated(QStringLiteral("name"), name, locale);
-        optional      = readOptionalFields(reader, locale);
+        optional      = readOptionalFields(reader, id, locale);
         errors        = reader.errors();
         unknownFields = reader.remaining();
     }

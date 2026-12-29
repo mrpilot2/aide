@@ -314,11 +314,55 @@
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation></translation>
     </message>
+    <message>
+        <source>Dependency cycle: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2, found %3</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2 and &lt; %3, found %4</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t installed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs %1, which is invalid</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs %1, which is incompatible</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs %1, which failed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs %1, which is disabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t running</source>
+        <translation></translation>
+    </message>
 </context>
 <context>
     <name>aide::core::PluginProblemsNotifier</name>
     <message>
+        <source>%1 (required)</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Plugins</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Plugins that can&apos;t run</source>
         <translation></translation>
     </message>
     <message>

@@ -2,6 +2,7 @@
 #include <catch2/generators/catch_generators.hpp>
 
 #include <QJsonArray>
+#include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocale>
 #include <QString>
@@ -305,4 +306,78 @@ TEST_CASE("Metadata without a descriptor format is invalid", "[Plugins]")
 TEST_CASE("Metadata without a Plugin Descriptor is invalid", "[Plugins]")
 {
     REQUIRE_FALSE(readPluginDescriptor({}).errors.empty());
+}
+
+TEST_CASE("The dependencies of a Plugin Descriptor are read", "[Plugins]")
+{
+    const auto result = read(validFieldsAnd(
+        "dependencies",
+        QJsonArray{
+            QJsonObject{{"id", "com.acme.core"}, {"version", "1.2.0"}},
+            QJsonObject{{"id", "com.acme.charts"}, {"optional", true}},
+            QJsonObject{{"id", "com.acme.export"}, {"optional", false}}}));
+
+    REQUIRE(result.errors.empty());
+    REQUIRE(result.unknownFields.isEmpty());
+    const auto& dependencies = result.descriptor.dependencies();
+    REQUIRE(dependencies.size() == 3);
+    REQUIRE(dependencies[0].id == PluginId{"com.acme.core"});
+    REQUIRE(dependencies[0].minimumVersion == QVersionNumber(1, 2, 0));
+    REQUIRE_FALSE(dependencies[0].optional);
+    REQUIRE(dependencies[1].id == PluginId{"com.acme.charts"});
+    REQUIRE(dependencies[1].minimumVersion.isNull());
+    REQUIRE(dependencies[1].optional);
+    REQUIRE_FALSE(dependencies[2].optional);
+}
+
+TEST_CASE("A Plugin Descriptor without dependencies has none", "[Plugins]")
+{
+    REQUIRE(read(validFields()).descriptor.dependencies().empty());
+    REQUIRE(read(validFieldsAnd("dependencies", QJsonArray{}))
+                .descriptor.dependencies()
+                .empty());
+}
+
+TEST_CASE("A Plugin Descriptor with a malformed dependency is invalid",
+          "[Plugins]")
+{
+    const char* dependencies =
+        GENERATE(R"({"id": "com.acme.core"})", R"([1])", R"([{}])",
+                 R"([{"id": "core"}])", R"([{"id": 1}])",
+                 R"([{"id": "com.acme.core", "version": "1.2"}])",
+                 R"([{"id": "com.acme.core", "optional": "yes"}])",
+                 R"([{"id": "com.acme.core", "min": "1.2.0"}])",
+                 R"([{"id": "com.acme.myplugin"}])",
+                 R"([{"id": "com.acme.core"}, {"id": "com.acme.core"}])");
+    const auto value =
+        QJsonDocument::fromJson(QByteArray{"{\"d\": "} + dependencies + "}")
+            .object()
+            .value("d");
+    REQUIRE_FALSE(value.isUndefined());
+
+    const auto result = read(validFieldsAnd("dependencies", value));
+
+    REQUIRE(result.errors.size() == 1);
+    REQUIRE(result.errors.front().reason ==
+            "Its Plugin Descriptor has no valid \"dependencies\"");
+    REQUIRE(result.errors.front().logText.contains("dependencies"));
+    REQUIRE(result.descriptor.dependencies().empty());
+}
+
+TEST_CASE("A dependency accepts the same major version from its minimum on",
+          "[Plugins]")
+{
+    const aide::PluginDependency dependency{.id = PluginId{"com.acme.core"},
+                                            .minimumVersion = {1, 2, 0},
+                                            .optional       = false};
+
+    REQUIRE(dependency.accepts({1, 2, 0}));
+    REQUIRE(dependency.accepts({1, 10, 0}));
+    REQUIRE_FALSE(dependency.accepts({1, 1, 9}));
+    REQUIRE_FALSE(dependency.accepts({2, 0, 0}));
+    REQUIRE_FALSE(dependency.accepts({0, 9, 0}));
+    REQUIRE(aide::PluginDependency{.id             = PluginId{"com.acme.core"},
+                                   .minimumVersion = {},
+                                   .optional       = false}
+                .accepts({7, 0, 0}));
 }

@@ -70,6 +70,22 @@ void InMemoryPluginLoader::addPlugin(const QString& installLocation,
                std::move(plugin));
 }
 
+void InMemoryPluginLoader::addPluginWithFields(const QString& installLocation,
+                                               const QString& id,
+                                               const QJsonObject& fields,
+                                               InMemoryPlugin plugin,
+                                               const QJsonObject& builtValues)
+{
+    auto withFields  = metadata(id, builtValues);
+    auto descriptor  = withFields["descriptor"].toObject();
+    const auto names = fields.keys();
+    for (const auto& name : names) {
+        descriptor[name] = fields[name];
+    }
+    withFields["descriptor"] = descriptor;
+    addLibrary(installLocation, id, withFields, std::move(plugin));
+}
+
 QJsonObject InMemoryPluginLoader::metadata(const QString& id,
                                            const QJsonObject& builtValues)
 {

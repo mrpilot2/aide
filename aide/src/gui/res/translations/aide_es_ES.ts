@@ -314,12 +314,56 @@
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>No indica para qué versiones de aIDE y Qt se compiló</translation>
     </message>
+    <message>
+        <source>Dependency cycle: %1</source>
+        <translation>Ciclo de dependencias: %1</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2, found %3</source>
+        <translation>Necesita %1 ≥ %2, se encontró %3</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2 and &lt; %3, found %4</source>
+        <translation>Necesita %1 ≥ %2 y &lt; %3, se encontró %4</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t installed</source>
+        <translation>Necesita %1, que no está instalado</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is invalid</source>
+        <translation>Necesita %1, que no es válido</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is incompatible</source>
+        <translation>Necesita %1, que es incompatible</translation>
+    </message>
+    <message>
+        <source>Needs %1, which failed</source>
+        <translation>Necesita %1, que ha fallado</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is disabled</source>
+        <translation>Necesita %1, que está desactivado</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t running</source>
+        <translation>Necesita %1, que no se está ejecutando</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::PluginProblemsNotifier</name>
     <message>
+        <source>%1 (required)</source>
+        <translation>%1 (obligatorio)</translation>
+    </message>
+    <message>
         <source>Plugins</source>
         <translation>Complementos</translation>
+    </message>
+    <message>
+        <source>Plugins that can&apos;t run</source>
+        <translation>Complementos que no se pueden ejecutar</translation>
     </message>
     <message>
         <source>Incompatible plugins</source>

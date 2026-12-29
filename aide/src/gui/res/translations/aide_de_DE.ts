@@ -353,12 +353,56 @@
         <source>Doesn&apos;t tell which versions of aIDE and Qt it was built for</source>
         <translation>Gibt nicht an, für welche Versionen von aIDE und Qt es gebaut wurde</translation>
     </message>
+    <message>
+        <source>Dependency cycle: %1</source>
+        <translation>Abhängigkeitszyklus: %1</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2, found %3</source>
+        <translation>Benötigt %1 ≥ %2, gefunden %3</translation>
+    </message>
+    <message>
+        <source>Needs %1 ≥ %2 and &lt; %3, found %4</source>
+        <translation>Benötigt %1 ≥ %2 und &lt; %3, gefunden %4</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t installed</source>
+        <translation>Benötigt %1, das nicht installiert ist</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is invalid</source>
+        <translation>Benötigt %1, das ungültig ist</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is incompatible</source>
+        <translation>Benötigt %1, das inkompatibel ist</translation>
+    </message>
+    <message>
+        <source>Needs %1, which failed</source>
+        <translation>Benötigt %1, das fehlgeschlagen ist</translation>
+    </message>
+    <message>
+        <source>Needs %1, which is disabled</source>
+        <translation>Benötigt %1, das deaktiviert ist</translation>
+    </message>
+    <message>
+        <source>Needs %1, which isn&apos;t running</source>
+        <translation>Benötigt %1, das nicht läuft</translation>
+    </message>
 </context>
 <context>
     <name>aide::core::PluginProblemsNotifier</name>
     <message>
+        <source>%1 (required)</source>
+        <translation>%1 (erforderlich)</translation>
+    </message>
+    <message>
         <source>Plugins</source>
         <translation>Plugins</translation>
+    </message>
+    <message>
+        <source>Plugins that can&apos;t run</source>
+        <translation>Plugins, die nicht laufen können</translation>
     </message>
     <message>
         <source>Incompatible plugins</source>

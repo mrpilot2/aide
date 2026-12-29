@@ -15,7 +15,7 @@
 # application ID and Plugin API Version: the plugin only runs in an application
 # with the same ones.
 #
-# DESCRIPTOR is the Plugin Descriptor, a JSON object of texts:
+# DESCRIPTOR is the Plugin Descriptor, a JSON object of texts, and of:
 #   id           the Plugin ID: at least two segments of a-z, 0-9, _ and -,
 #                separated by dots. The prefix "aide." is reserved
 #   name
@@ -23,6 +23,12 @@
 #   vendor
 #   description, group, copyright, license   optional
 #   projectUrl, docsUrl                      optional, http or https
+#   dependencies optional, an array of the Plugins it needs, e.g.
+#                [{"id": "com.acme.core", "version": "1.2.0"},
+#                 {"id": "com.acme.charts", "optional": true}]
+#                "version" (optional) asks for the same major version and at
+#                least that one; "optional": true lets the plugin run without
+#                it. A plugin can't depend on itself or list a Plugin ID twice
 # name[<language>] and description[<language>] are translations, e.g.
 # "name[de]". Anything missing, malformed or unknown is an error.
 #
@@ -603,12 +609,16 @@ function(_aide_read_plugin_descriptor caller file out_descriptor out_plugin_id)
       string(JSON field MEMBER "${descriptor}" ${index})
       string(JSON type TYPE "${descriptor}" "${field}")
       string(JSON value GET "${descriptor}" "${field}")
-      _aide_check_plugin_descriptor_field(
-        "${field}"
-        "${type}"
-        "${value}"
-        problem
-      )
+      if(field STREQUAL "dependencies")
+        _aide_check_plugin_dependencies("${descriptor}" problem)
+      else()
+        _aide_check_plugin_descriptor_field(
+          "${field}"
+          "${type}"
+          "${value}"
+          problem
+        )
+      endif()
       if(problem)
         if(field STREQUAL "version")
           string(APPEND problem "${version_origin}")
@@ -624,6 +634,98 @@ function(_aide_read_plugin_descriptor caller file out_descriptor out_plugin_id)
   string(JSON plugin_id GET "${descriptor}" id)
   set(${out_descriptor} "${descriptor}" PARENT_SCOPE)
   set(${out_plugin_id} "${plugin_id}" PARENT_SCOPE)
+endfunction()
+
+# Sets <out_problem> to what is wrong with the "dependencies" of the plugin.json
+# <descriptor>, or to an empty text.
+function(_aide_check_plugin_dependencies descriptor out_problem)
+  string(JSON type TYPE "${descriptor}" dependencies)
+  if(NOT type STREQUAL "ARRAY")
+    set(
+      ${out_problem}
+      "must be an array of objects such as {\"id\": \"com.acme.core\", \"version\": \"1.2.0\", \"optional\": true}"
+      PARENT_SCOPE
+    )
+    return()
+  endif()
+
+  string(JSON own_id ERROR_VARIABLE no_id GET "${descriptor}" id)
+  # aIDE reads the numbers as int, so allow nine digits.
+  set(number "[0-9][0-9]?[0-9]?[0-9]?[0-9]?[0-9]?[0-9]?[0-9]?[0-9]?")
+  set(problems "")
+  set(seen "")
+  string(JSON count LENGTH "${descriptor}" dependencies)
+  if(count GREATER 0)
+    math(EXPR last "${count} - 1")
+    foreach(index RANGE ${last})
+      string(JSON entry_type TYPE "${descriptor}" dependencies ${index})
+      if(NOT entry_type STREQUAL "OBJECT")
+        list(APPEND problems "entry ${index} must be an object")
+        continue()
+      endif()
+      string(JSON entry GET "${descriptor}" dependencies ${index})
+
+      string(JSON keys LENGTH "${entry}")
+      if(keys GREATER 0)
+        math(EXPR last_key "${keys} - 1")
+        foreach(key_index RANGE ${last_key})
+          string(JSON key MEMBER "${entry}" ${key_index})
+          if(NOT key MATCHES "^(id|version|optional)$")
+            list(APPEND problems "entry ${index}: \"${key}\" is unknown")
+          endif()
+        endforeach()
+      endif()
+
+      string(JSON id_type ERROR_VARIABLE missing TYPE "${entry}" id)
+      if(missing)
+        list(APPEND problems "entry ${index}: \"id\" is missing")
+      else()
+        string(JSON id GET "${entry}" id)
+        if(
+          NOT id_type STREQUAL "STRING"
+          OR NOT id MATCHES "^[a-z0-9_-]+(\\.[a-z0-9_-]+)+$"
+        )
+          list(
+            APPEND problems
+            "entry ${index}: \"id\" must be a Plugin ID such as com.acme.core, not '${id}'"
+          )
+        elseif(NOT no_id AND id STREQUAL own_id)
+          list(
+            APPEND problems
+            "entry ${index}: a plugin can't depend on itself"
+          )
+        elseif(id IN_LIST seen)
+          list(APPEND problems "entry ${index}: ${id} is listed twice")
+        else()
+          list(APPEND seen "${id}")
+        endif()
+      endif()
+
+      string(JSON version_type ERROR_VARIABLE missing TYPE "${entry}" version)
+      if(NOT missing)
+        string(JSON version GET "${entry}" version)
+        if(
+          NOT version_type STREQUAL "STRING"
+          OR NOT version MATCHES "^${number}\\.${number}\\.${number}$"
+        )
+          list(
+            APPEND problems
+            "entry ${index}: \"version\" must be major.minor.patch, not '${version}'"
+          )
+        endif()
+      endif()
+
+      string(JSON optional_type ERROR_VARIABLE missing TYPE "${entry}" optional)
+      if(NOT missing AND NOT optional_type STREQUAL "BOOLEAN")
+        list(
+          APPEND problems
+          "entry ${index}: \"optional\" must be true or false"
+        )
+      endif()
+    endforeach()
+  endif()
+  list(JOIN problems "; " problem)
+  set(${out_problem} "${problem}" PARENT_SCOPE)
 endfunction()
 
 # Sets <out_problem> to what is wrong with the field of a plugin.json, whose

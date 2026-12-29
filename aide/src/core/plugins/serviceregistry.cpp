@@ -36,13 +36,24 @@ bool ServiceRegistry::publishForPlugin(const ServiceId& id, void* service,
     return add(id, service, provider);
 }
 
-void* ServiceRegistry::find(const ServiceId& id,
-                            std::string_view requester) const
+void* ServiceRegistry::find(
+    const ServiceId& id, std::string_view requester,
+    const std::set<std::string, std::less<>>& dependencies) const
 {
-    // TODO(#298): find another plugin's Services only for a plugin that
-    // declares a dependency on it, and log the dependency to declare.
     const auto found = m_services.find(keyOf(id));
-    if (found != m_services.end()) { return found->second.service; }
+    if (found != m_services.end()) {
+        const auto& provider = found->second.provider;
+        if (provider.empty() || provider == requester ||
+            dependencies.contains(provider)) {
+            return found->second.service;
+        }
+        m_logger->warn(
+            "Plugin {} found no Service {} version {}: plugin {} publishes it, "
+            "which isn't among its running dependencies; declare a dependency "
+            "on {} in its plugin.json",
+            requester, id.id, id.version, provider, provider);
+        return nullptr;
+    }
 
     std::string versions;
     for (const auto& [key, published] : m_services) {

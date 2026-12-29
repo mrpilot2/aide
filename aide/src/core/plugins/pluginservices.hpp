@@ -1,6 +1,10 @@
 #ifndef AIDE_PLUGIN_SERVICES_HPP
 #define AIDE_PLUGIN_SERVICES_HPP
 
+#include <functional>
+#include <set>
+#include <string>
+
 #include <aide/serviceid.hpp>
 #include <aide/servicesinterface.hpp>
 
@@ -14,7 +18,10 @@ namespace aide::core
     {
     public:
         /// @param gate and @p registry must outlive this object.
-        PluginServices(const ContributionGate& gate, ServiceRegistry& registry);
+        /// @param dependencies the Plugin IDs of the running dependencies,
+        /// whose Services the Plugin may find.
+        PluginServices(const ContributionGate& gate, ServiceRegistry& registry,
+                       std::set<std::string, std::less<>> dependencies);
 
         /// Refuses the Plugin's Services from now on; called when its start()
         /// returned.
@@ -31,6 +38,7 @@ namespace aide::core
     private:
         const ContributionGate& m_gate;
         ServiceRegistry& m_registry;
+        std::set<std::string, std::less<>> m_dependencies;
         bool m_starting{true};
     };
 } // namespace aide::core

@@ -1,6 +1,7 @@
 #include "pluginservices.hpp"
 
 #include <format>
+#include <utility>
 
 #include <string_view>
 
@@ -11,9 +12,11 @@ using aide::ServiceId;
 using aide::core::PluginServices;
 
 PluginServices::PluginServices(const ContributionGate& gate,
-                               ServiceRegistry& registry)
+                               ServiceRegistry& registry,
+                               std::set<std::string, std::less<>> dependencies)
     : m_gate{gate}
     , m_registry{registry}
+    , m_dependencies{std::move(dependencies)}
 {}
 
 void PluginServices::endStart()
@@ -58,5 +61,5 @@ void* PluginServices::findService(const ServiceId& id)
                                   id.id, id.version, *why));
         return nullptr;
     }
-    return m_registry.find(id, m_gate.pluginId());
+    return m_registry.find(id, m_gate.pluginId(), m_dependencies);
 }
