@@ -289,6 +289,17 @@
     </message>
 </context>
 <context>
+    <name>aide::core::PluginListModel</name>
+    <message>
+        <source>Other</source>
+        <translation>अन्य</translation>
+    </message>
+    <message>
+        <source>Needs attention</source>
+        <translation>ध्यान देने की आवश्यकता</translation>
+    </message>
+</context>
+<context>
     <name>aide::core::PluginManager</name>
     <message>
         <source>Its folder holds more than one plugin: %1</source>
@@ -372,6 +383,49 @@
     <message>
         <source>Plugins that failed to start</source>
         <translation type="vanished">प्लगइन जो प्रारंभ नहीं हो सके</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::PluginStatus</name>
+    <message>
+        <source>Not installed</source>
+        <translation>इंस्टॉल नहीं है</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>चल रहा है</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>अक्षम</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>नहीं चल रहा</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>विफल</translation>
+    </message>
+    <message>
+        <source>Invalid</source>
+        <translation>अमान्य</translation>
+    </message>
+    <message>
+        <source>Incompatible</source>
+        <translation>असंगत</translation>
+    </message>
+    <message>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <source>Required by the application</source>
+        <translation>एप्लिकेशन के लिए आवश्यक</translation>
+    </message>
+    <message>
+        <source>Required by %1</source>
+        <translation>%1 के लिए आवश्यक</translation>
     </message>
 </context>
 <context>
@@ -783,6 +837,89 @@
     <message>
         <source>Notifications</source>
         <translation>सूचनाएं</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::PluginsSettingsPage</name>
+    <message>
+        <source>Search by name, ID, vendor, group, description or file</source>
+        <translation>नाम, ID, विक्रेता, समूह, विवरण या फ़ाइल से खोजें</translation>
+    </message>
+    <message>
+        <source>No plugins</source>
+        <translation>कोई प्लगइन नहीं</translation>
+    </message>
+    <message>
+        <source>Plugins</source>
+        <translation>प्लगइन</translation>
+    </message>
+    <message>
+        <source>Select a plugin to see its details.</source>
+        <translation>विवरण देखने के लिए कोई प्लगइन चुनें।</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>संस्करण</translation>
+    </message>
+    <message>
+        <source>Vendor</source>
+        <translation>विक्रेता</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>समूह</translation>
+    </message>
+    <message>
+        <source>Plugin ID</source>
+        <translation>प्लगइन ID</translation>
+    </message>
+    <message>
+        <source>(optional)</source>
+        <translation>(वैकल्पिक)</translation>
+    </message>
+    <message>
+        <source>Depends on</source>
+        <translation>इन पर निर्भर</translation>
+    </message>
+    <message>
+        <source>Used by</source>
+        <translation>इनके द्वारा उपयोग किया गया</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>प्रोजेक्ट</translation>
+    </message>
+    <message>
+        <source>Documentation</source>
+        <translation>दस्तावेज़ीकरण</translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation>लिंक</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>कॉपीराइट</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>लाइसेंस</translation>
+    </message>
+    <message>
+        <source>Library</source>
+        <translation>लाइब्रेरी</translation>
+    </message>
+    <message>
+        <source>Problems</source>
+        <translation>समस्याएँ</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>नोट</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling it takes effect after a restart</source>
+        <translation>सक्षम या अक्षम करना पुनः आरंभ के बाद प्रभावी होता है</translation>
     </message>
 </context>
 <context>

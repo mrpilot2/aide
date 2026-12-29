@@ -328,6 +328,17 @@
     </message>
 </context>
 <context>
+    <name>aide::core::PluginListModel</name>
+    <message>
+        <source>Other</source>
+        <translation>Sonstige</translation>
+    </message>
+    <message>
+        <source>Needs attention</source>
+        <translation>Erfordert Aufmerksamkeit</translation>
+    </message>
+</context>
+<context>
     <name>aide::core::PluginManager</name>
     <message>
         <source>Its folder holds more than one plugin: %1</source>
@@ -411,6 +422,49 @@
     <message>
         <source>Plugins that failed to start</source>
         <translation type="vanished">Plugins, die nicht gestartet werden konnten</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::PluginStatus</name>
+    <message>
+        <source>Not installed</source>
+        <translation>Nicht installiert</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>Läuft</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Deaktiviert</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>Läuft nicht</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>Fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Invalid</source>
+        <translation>Ungültig</translation>
+    </message>
+    <message>
+        <source>Incompatible</source>
+        <translation>Inkompatibel</translation>
+    </message>
+    <message>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <source>Required by the application</source>
+        <translation>Von der Anwendung benötigt</translation>
+    </message>
+    <message>
+        <source>Required by %1</source>
+        <translation>Benötigt von %1</translation>
     </message>
 </context>
 <context>
@@ -822,6 +876,89 @@
     <message>
         <source>Notifications</source>
         <translation>Benachrichtigungen</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::PluginsSettingsPage</name>
+    <message>
+        <source>Search by name, ID, vendor, group, description or file</source>
+        <translation>Nach Name, ID, Anbieter, Gruppe, Beschreibung oder Datei suchen</translation>
+    </message>
+    <message>
+        <source>No plugins</source>
+        <translation>Keine Plugins</translation>
+    </message>
+    <message>
+        <source>Plugins</source>
+        <translation>Plugins</translation>
+    </message>
+    <message>
+        <source>Select a plugin to see its details.</source>
+        <translation>Wählen Sie ein Plugin aus, um seine Details zu sehen.</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <source>Vendor</source>
+        <translation>Anbieter</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Gruppe</translation>
+    </message>
+    <message>
+        <source>Plugin ID</source>
+        <translation>Plugin-ID</translation>
+    </message>
+    <message>
+        <source>(optional)</source>
+        <translation>(optional)</translation>
+    </message>
+    <message>
+        <source>Depends on</source>
+        <translation>Hängt ab von</translation>
+    </message>
+    <message>
+        <source>Used by</source>
+        <translation>Verwendet von</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projekt</translation>
+    </message>
+    <message>
+        <source>Documentation</source>
+        <translation>Dokumentation</translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation>Links</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>Copyright</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Lizenz</translation>
+    </message>
+    <message>
+        <source>Library</source>
+        <translation>Bibliothek</translation>
+    </message>
+    <message>
+        <source>Problems</source>
+        <translation>Probleme</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>Hinweis</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling it takes effect after a restart</source>
+        <translation>Aktivieren oder Deaktivieren wird erst nach einem Neustart wirksam</translation>
     </message>
 </context>
 <context>

@@ -195,6 +195,8 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/settings/keymap/keymaptreemodeltest.cpp
       core/settings/keymap/pendingkeymapstatetest.cpp
       core/settings/notifications/notificationgrouptablemodeltest.cpp
+      core/settings/plugins/plugindetailstest.cpp
+      core/settings/plugins/pluginlistmodeltest.cpp
       core/toolwindows/builtintoolwindowoptionstest.cpp
       core/toolwindows/toolwindowcommandstest.cpp
       core/toolwindows/toolwindowmanagertest.cpp
@@ -222,6 +224,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       gui/settings/keymap/keymappagewidgetcontrollertest.cpp
       gui/settings/keymap/keymappagewidgettest.cpp
       gui/settings/notifications/notificationssettingspagetest.cpp
+      gui/settings/plugins/pluginssettingspagetest.cpp
       gui/widgets/aidedialogtest.cpp
       gui/widgets/multicolumnsortfilterproxymodeltest.cpp
       gui/widgets/notificationlogitemdelegatetest.cpp

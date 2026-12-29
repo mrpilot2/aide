@@ -12,9 +12,11 @@
 #include "mockkeymappagewidget.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"
+#include "plugins/noplugins.hpp"
 #include "settings/appearancepage.hpp"
 #include "settings/keymap/keymappage.hpp"
 #include "settings/notifications/notificationssettingspage.hpp"
+#include "settings/plugins/pluginssettingspage.hpp"
 
 using aide::ActionRegistry;
 using aide::AppearanceManager;
@@ -23,6 +25,7 @@ using aide::NotificationManager;
 using aide::core::KeymapPage;
 using aide::gui::AppearancePage;
 using aide::gui::NotificationsSettingsPage;
+using aide::gui::PluginsSettingsPage;
 using aide::test::MockKeyMapPageWidget;
 using aide::test::MockSettings;
 using aide::test::NullLogger;
@@ -47,13 +50,17 @@ TEST_CASE("Built-in settings pages declare exactly the stable help topics",
     const NotificationsSettingsPage notificationsPage{notificationManager,
                                                       *settings};
 
-    const std::set<HelpTopicId> declared{appearancePage.helpTopicId(),
-                                         keymapPage.helpTopicId(),
-                                         notificationsPage.helpTopicId()};
+    const aide::core::NoPlugins plugins;
+    const PluginsSettingsPage pluginsPage{
+        plugins, [](const QString& group) { return group; }, nullptr};
 
-    const std::set<HelpTopicId> expected{HelpTopicId{"appearance"},
-                                         HelpTopicId{"keymap"},
-                                         HelpTopicId{"notifications"}};
+    const std::set<HelpTopicId> declared{
+        appearancePage.helpTopicId(), keymapPage.helpTopicId(),
+        notificationsPage.helpTopicId(), pluginsPage.helpTopicId()};
+
+    const std::set<HelpTopicId> expected{
+        HelpTopicId{"appearance"}, HelpTopicId{"keymap"},
+        HelpTopicId{"notifications"}, HelpTopicId{"plugins"}};
 
     REQUIRE(declared == expected);
 }

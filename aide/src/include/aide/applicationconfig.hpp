@@ -81,6 +81,11 @@ namespace aide
             /// Defaults to disabled, and stays disabled unless aIDE is built
             /// as shared libraries (see isAvailable()).
             Plugins,
+
+            /// The built-in Plugins page of the Settings dialog, which lists
+            /// every Plugin with its Plugin State. Defaults to enabled; only
+            /// takes effect together with Feature::Plugins.
+            PluginsSettingsPage,
         };
 
         /**

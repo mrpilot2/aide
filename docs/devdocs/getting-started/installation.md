@@ -76,7 +76,7 @@ aIDE headers are namespaced under `aide/`. A minimal include set for a typical c
 ## End-User Help pages
 
 aIDE ships End-User Help pages for its built-in Help Topics (`appearance.md`,
-`keymap.md`, `notifications.md`, `notifications-tool-window.md`,
+`keymap.md`, `notifications.md`, `plugins.md`, `notifications-tool-window.md`,
 `log-tool-window.md`) and a general `tool-windows.md`, pinned to the linked aIDE version. The CMake
 variable **`AIDE_HELP_DIR`** holds the absolute path of their directory, both
 after `FetchContent_MakeAvailable(aide)` and after `find_package(AideQt6)`;
