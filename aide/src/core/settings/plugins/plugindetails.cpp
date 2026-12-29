@@ -2,8 +2,6 @@
 
 #include <algorithm>
 
-#include <QCoreApplication>
-
 using aide::PluginDependency;
 using aide::PluginRecord;
 using aide::core::PluginDependencyDetails;
@@ -27,10 +25,9 @@ namespace
                 return record.descriptor.id() == dependency.id;
             });
         if (it == all.end() || it->libraryPath.isEmpty()) {
-            details.state = QCoreApplication::translate(
-                "aide::core::PluginStatus", "Not installed");
-            details.tone = dependency.optional ? PluginStatusTone::Neutral
-                                               : PluginStatusTone::Warning;
+            details.state = aide::core::pluginNotInstalledText();
+            details.tone  = dependency.optional ? PluginStatusTone::Neutral
+                                                : PluginStatusTone::Warning;
         } else {
             details.state = aide::core::pluginStateText(*it);
             details.tone  = aide::core::pluginStatusTone(*it);
