@@ -342,6 +342,14 @@
         <translation>يحتاج إلى %1، وهي غير مثبّتة</translation>
     </message>
     <message>
+        <source>%1 starts and stops only with the application</source>
+        <translation>يبدأ %1 ويتوقف مع التطبيق فقط</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t stop now: %2</source>
+        <translation>لا يمكن إيقاف %1 الآن: %2</translation>
+    </message>
+    <message>
         <source>Needs %1, which is invalid</source>
         <translation>يحتاج إلى %1، وهي غير صالحة</translation>
     </message>
@@ -426,6 +434,14 @@
     <message>
         <source>Required by %1</source>
         <translation>مطلوبة من %1</translation>
+    </message>
+    <message>
+        <source>restart required</source>
+        <translation>يلزم إعادة التشغيل</translation>
+    </message>
+    <message>
+        <source>changed, not applied</source>
+        <translation>تم التغيير، لم يُطبَّق</translation>
     </message>
 </context>
 <context>
@@ -852,6 +868,42 @@
     <message>
         <source>Plugins</source>
         <translation>الإضافات</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>مُفعَّل</translation>
+    </message>
+    <message>
+        <source>Disabling %1 also stops %2.</source>
+        <translation>تعطيل %1 يوقف أيضًا %2.</translation>
+    </message>
+    <message>
+        <source>Also enable %1?</source>
+        <translation>هل تريد تفعيل %1 أيضًا؟</translation>
+    </message>
+    <message>
+        <source>These can&apos;t run: %1</source>
+        <translation>لا يمكن تشغيل هذه: %1</translation>
+    </message>
+    <message>
+        <source>The changes take effect after a restart of the application:</source>
+        <translation>ستسري التغييرات بعد إعادة تشغيل التطبيق:</translation>
+    </message>
+    <message>
+        <source>%1 failed to start: %2</source>
+        <translation>تعذّر بدء %1: %2</translation>
+    </message>
+    <message>
+        <source>Changes not applied: %1</source>
+        <translation>تغييرات لم تُطبَّق: %1</translation>
+    </message>
+    <message>
+        <source>Restart the application to apply the changes to: %1</source>
+        <translation>أعد تشغيل التطبيق لتطبيق التغييرات على: %1</translation>
+    </message>
+    <message>
+        <source>Restart Now</source>
+        <translation>إعادة التشغيل الآن</translation>
     </message>
     <message>
         <source>Select a plugin to see its details.</source>

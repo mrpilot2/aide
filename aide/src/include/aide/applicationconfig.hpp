@@ -2,6 +2,7 @@
 #ifndef AIDE_APPLICATION_CONFIG_HPP
 #define AIDE_APPLICATION_CONFIG_HPP
 
+#include <functional>
 #include <memory>
 #include <vector>
 
@@ -347,6 +348,23 @@ namespace aide
          * @brief What was passed to setPluginSdk(); empty texts by default.
          */
         [[nodiscard]] PluginSdkInfo pluginSdk() const;
+
+        /**
+         * @brief Sets a function that restarts the application, e.g. by
+         * starting a new process and quitting this one.
+         *
+         * aIDE never restarts the application itself. With a restart function,
+         * the Plugins settings page offers "Restart Now" when a changed
+         * Enabled Choice takes effect only after a restart; without one, it
+         * only asks the user to restart.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& setRestartFunction(std::function<void()> restart);
+
+        /**
+         * @brief What was passed to setRestartFunction(); empty by default.
+         */
+        [[nodiscard]] std::function<void()> restartFunction() const;
 
     private:
         class Impl;

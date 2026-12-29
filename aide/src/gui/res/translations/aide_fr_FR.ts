@@ -342,6 +342,14 @@
         <translation>Nécessite %1, qui n’est pas installé</translation>
     </message>
     <message>
+        <source>%1 starts and stops only with the application</source>
+        <translation>%1 ne démarre et ne s’arrête qu’avec l’application</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t stop now: %2</source>
+        <translation>%1 ne peut pas s’arrêter maintenant : %2</translation>
+    </message>
+    <message>
         <source>Needs %1, which is invalid</source>
         <translation>Nécessite %1, qui n’est pas valide</translation>
     </message>
@@ -426,6 +434,14 @@
     <message>
         <source>Required by %1</source>
         <translation>Requis par %1</translation>
+    </message>
+    <message>
+        <source>restart required</source>
+        <translation>redémarrage requis</translation>
+    </message>
+    <message>
+        <source>changed, not applied</source>
+        <translation>modifié, non appliqué</translation>
     </message>
 </context>
 <context>
@@ -852,6 +868,42 @@
     <message>
         <source>Plugins</source>
         <translation>Plugins</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Activé</translation>
+    </message>
+    <message>
+        <source>Disabling %1 also stops %2.</source>
+        <translation>Désactiver %1 arrête aussi %2.</translation>
+    </message>
+    <message>
+        <source>Also enable %1?</source>
+        <translation>Activer aussi %1 ?</translation>
+    </message>
+    <message>
+        <source>These can&apos;t run: %1</source>
+        <translation>Ceux-ci ne peuvent pas s’exécuter : %1</translation>
+    </message>
+    <message>
+        <source>The changes take effect after a restart of the application:</source>
+        <translation>Les modifications prendront effet après un redémarrage de l’application :</translation>
+    </message>
+    <message>
+        <source>%1 failed to start: %2</source>
+        <translation>%1 n’a pas pu démarrer : %2</translation>
+    </message>
+    <message>
+        <source>Changes not applied: %1</source>
+        <translation>Modifications non appliquées : %1</translation>
+    </message>
+    <message>
+        <source>Restart the application to apply the changes to: %1</source>
+        <translation>Redémarrez l’application pour appliquer les modifications à : %1</translation>
+    </message>
+    <message>
+        <source>Restart Now</source>
+        <translation>Redémarrer maintenant</translation>
     </message>
     <message>
         <source>Select a plugin to see its details.</source>

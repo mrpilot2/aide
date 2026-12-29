@@ -92,18 +92,30 @@ PluginStatusTone aide::core::pluginStatusTone(const PluginRecord& record)
 QStringList aide::core::pluginTags(const PluginRecord& record,
                                    const std::vector<PluginRecord>& all)
 {
-    if (!record.required) { return {}; }
-    if (record.requiredBy.empty()) {
-        return {QCoreApplication::translate("aide::core::PluginStatus",
-                                            "Required by the application")};
+    QStringList tags;
+    if (record.required && record.requiredBy.empty()) {
+        tags << QCoreApplication::translate("aide::core::PluginStatus",
+                                            "Required by the application");
+    } else if (record.required) {
+        QStringList names;
+        for (const auto& id : record.requiredBy) {
+            names << pluginName(id, all);
+        }
+        tags << QCoreApplication::translate("aide::core::PluginStatus",
+                                            "Required by %1")
+                    .arg(names.join(QStringLiteral(", ")));
     }
-    QStringList names;
-    for (const auto& id : record.requiredBy) {
-        names << pluginName(id, all);
+    if (record.restartRequired) {
+        tags << QCoreApplication::translate("aide::core::PluginStatus",
+                                            "restart required");
     }
-    return {QCoreApplication::translate("aide::core::PluginStatus",
-                                        "Required by %1")
-                .arg(names.join(QStringLiteral(", ")))};
+    return tags;
+}
+
+QString aide::core::pluginChangedTag()
+{
+    return QCoreApplication::translate("aide::core::PluginStatus",
+                                       "changed, not applied");
 }
 
 QString aide::core::pluginName(const PluginId& id,

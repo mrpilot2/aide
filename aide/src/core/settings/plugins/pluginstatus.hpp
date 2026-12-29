@@ -37,10 +37,15 @@ namespace aide::core
 
     [[nodiscard]] PluginStatusTone pluginStatusTone(const PluginRecord& record);
 
-    /// The markers of a Plugin, e.g. "Required by the application"; @p all
-    /// gives the names of the Plugins it mentions.
+    /// The markers of a Plugin, e.g. "Required by the application" or
+    /// "restart required"; @p all gives the names of the Plugins it
+    /// mentions.
     [[nodiscard]] QStringList pluginTags(const PluginRecord& record,
                                          const std::vector<PluginRecord>& all);
+
+    /// "changed, not applied", for a Plugin whose Enabled Choice the user
+    /// changed on the Plugins settings page without applying it.
+    [[nodiscard]] QString pluginChangedTag();
 
     /// "Not installed", for a Plugin that wasn't found.
     [[nodiscard]] QString pluginNotInstalledText();

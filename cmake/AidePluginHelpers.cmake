@@ -16,7 +16,7 @@
 # with the same ones.
 #
 # DESCRIPTOR is the Plugin Descriptor, a JSON object whose values are texts,
-# except dependencies:
+# except dependencies and requiresRestart:
 #   id           the Plugin ID: at least two segments of a-z, 0-9, _ and -,
 #                separated by dots. The prefix "aide." is reserved
 #   name
@@ -30,6 +30,8 @@
 #                "version" (optional) asks for the same major version and at
 #                least that one; "optional": true lets the plugin run without
 #                it. A plugin can't depend on itself or list a Plugin ID twice
+#   requiresRestart optional, true if enabling or disabling the plugin takes
+#                effect only after a restart of the application
 # name[<language>] and description[<language>] are translations, e.g.
 # "name[de]". Anything missing, malformed or unknown is an error.
 #
@@ -741,13 +743,17 @@ function(_aide_check_plugin_descriptor_field field type value out_problem)
     NOT
       field
         MATCHES
-        "^(id|name|version|vendor|description|group|projectUrl|docsUrl|copyright|license)$"
+        "^(id|name|version|vendor|description|group|projectUrl|docsUrl|copyright|license|requiresRestart)$"
   )
     set(problem "is unknown")
   endif()
 
   if(problem)
     # Its value doesn't matter.
+  elseif(field STREQUAL "requiresRestart")
+    if(NOT type STREQUAL "BOOLEAN")
+      set(problem "must be true or false")
+    endif()
   elseif(NOT type STREQUAL "STRING" OR NOT value MATCHES "[^ \t\r\n]")
     set(problem "must be a text")
   elseif(field STREQUAL "id")

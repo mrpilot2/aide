@@ -342,6 +342,14 @@
         <translation>需要 %1，但它未安装</translation>
     </message>
     <message>
+        <source>%1 starts and stops only with the application</source>
+        <translation>%1 仅随应用程序启动和停止</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t stop now: %2</source>
+        <translation>%1 现在无法停止：%2</translation>
+    </message>
+    <message>
         <source>Needs %1, which is invalid</source>
         <translation>需要 %1，但它无效</translation>
     </message>
@@ -426,6 +434,14 @@
     <message>
         <source>Required by %1</source>
         <translation>%1 必需</translation>
+    </message>
+    <message>
+        <source>restart required</source>
+        <translation>需要重启</translation>
+    </message>
+    <message>
+        <source>changed, not applied</source>
+        <translation>已更改，未应用</translation>
     </message>
 </context>
 <context>
@@ -852,6 +868,42 @@
     <message>
         <source>Plugins</source>
         <translation>插件</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>已启用</translation>
+    </message>
+    <message>
+        <source>Disabling %1 also stops %2.</source>
+        <translation>禁用 %1 也会停止 %2。</translation>
+    </message>
+    <message>
+        <source>Also enable %1?</source>
+        <translation>同时启用 %1？</translation>
+    </message>
+    <message>
+        <source>These can&apos;t run: %1</source>
+        <translation>以下插件无法运行：%1</translation>
+    </message>
+    <message>
+        <source>The changes take effect after a restart of the application:</source>
+        <translation>更改将在应用程序重启后生效：</translation>
+    </message>
+    <message>
+        <source>%1 failed to start: %2</source>
+        <translation>%1 启动失败：%2</translation>
+    </message>
+    <message>
+        <source>Changes not applied: %1</source>
+        <translation>未应用的更改：%1</translation>
+    </message>
+    <message>
+        <source>Restart the application to apply the changes to: %1</source>
+        <translation>重启应用程序以应用对以下插件的更改：%1</translation>
+    </message>
+    <message>
+        <source>Restart Now</source>
+        <translation>立即重启</translation>
     </message>
     <message>
         <source>Select a plugin to see its details.</source>

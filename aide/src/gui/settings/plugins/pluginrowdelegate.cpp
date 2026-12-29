@@ -64,11 +64,20 @@ void PluginRowDelegate::paintPlugin(QPainter* painter,
 {
     QStyleOptionViewItem background{option};
     initStyleOption(&background, index);
-    background.text.clear();
     const auto* style = option.widget != nullptr ? option.widget->style()
                                                  : QApplication::style();
+    // Where the style puts it, which is where editorEvent() looks for
+    // clicks on it.
+    const auto checkRect = style->subElementRect(
+        QStyle::SE_ItemViewItemCheckIndicator, &background, option.widget);
+    const bool hasCheck =
+        background.features.testFlag(QStyleOptionViewItem::HasCheckIndicator);
+    const QStyleOptionViewItem check{background};
+    background.text.clear();
+    background.features &= ~QStyleOptionViewItem::HasCheckIndicator;
     style->drawControl(QStyle::CE_ItemViewItem, &background, painter,
                        option.widget);
+    if (hasCheck) { paintCheck(painter, check, checkRect, index); }
 
     const bool selected  = (option.state & QStyle::State_Selected) != 0;
     const auto textColor = option.palette.color(
@@ -78,8 +87,8 @@ void PluginRowDelegate::paintPlugin(QPainter* painter,
 
     painter->save();
     const QFontMetrics metrics{option.font};
-    const auto area =
-        option.rect.adjusted(padding, padding, -padding, -padding);
+    auto area = option.rect.adjusted(padding, padding, -padding, -padding);
+    if (hasCheck) { area.setLeft(checkRect.right() + padding); }
     const int lineHeight = metrics.height();
 
     // First line: name, "version · vendor", tags.
@@ -134,6 +143,24 @@ void PluginRowDelegate::paintPlugin(QPainter* painter,
     painter->drawText(area.left(), area.top() + lineHeight + metrics.ascent(),
                       status);
     painter->restore();
+}
+
+void PluginRowDelegate::paintCheck(QPainter* painter,
+                                   QStyleOptionViewItem check,
+                                   const QRect& rect, const QModelIndex& index)
+{
+    check.rect = rect;
+    check.state &= ~QStyle::State_HasFocus;
+    check.state |=
+        check.checkState == Qt::Checked ? QStyle::State_On : QStyle::State_Off;
+    // A Required Plugin's check box is visibly locked.
+    if (!index.flags().testFlag(Qt::ItemIsUserCheckable)) {
+        check.state &= ~QStyle::State_Enabled;
+    }
+    const auto* style =
+        check.widget != nullptr ? check.widget->style() : QApplication::style();
+    style->drawPrimitive(QStyle::PE_IndicatorItemViewItemCheck, &check, painter,
+                         check.widget);
 }
 
 QSize PluginRowDelegate::sizeHint(const QStyleOptionViewItem& option,

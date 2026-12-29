@@ -77,7 +77,7 @@ PluginDetails aide::core::pluginDetails(const PluginRecord& record,
                           .license         = descriptor.license(),
                           .libraryPath     = record.libraryPath,
                           .problems        = record.details,
-                          .requiresRestart = record.restartRequired};
+                          .requiresRestart = descriptor.requiresRestart()};
     details.dependencies.reserve(descriptor.dependencies().size());
     for (const auto& dependency : descriptor.dependencies()) {
         details.dependencies.push_back(dependencyDetails(dependency, all));

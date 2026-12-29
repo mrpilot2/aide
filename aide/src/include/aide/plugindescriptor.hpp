@@ -47,10 +47,17 @@ namespace aide
             QString copyright;
             QString license;
             std::vector<PluginDependency> dependencies;
+            /// Whether enabling or disabling the Plugin takes effect only
+            /// after a restart of the application.
+            bool requiresRestart{false};
         };
 
         PluginDescriptor(PluginId id, QString name, QVersionNumber version,
-                         QString vendor, OptionalFields optional = {});
+                         QString vendor, OptionalFields optional);
+
+        /// A Plugin Descriptor without any optional field.
+        PluginDescriptor(PluginId id, QString name, QVersionNumber version,
+                         QString vendor);
 
         [[nodiscard]] const PluginId& id() const;
 
@@ -81,6 +88,10 @@ namespace aide
 
         /// In the order the Plugin declares them.
         [[nodiscard]] const std::vector<PluginDependency>& dependencies() const;
+
+        /// Whether enabling or disabling the Plugin takes effect only after a
+        /// restart; "requiresRestart" in plugin.json, false if it is missing.
+        [[nodiscard]] bool requiresRestart() const;
 
     private:
         struct Data;

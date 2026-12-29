@@ -3,6 +3,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <QSignalSpy>
 #include <QString>
 #include <QStringList>
 
@@ -276,4 +277,80 @@ TEST_CASE("The settings search finds the plugin list by plugin names",
     REQUIRE_FALSE(model.matchesAnyName({"acme"}));
     REQUIRE(model.namesScore({"grep"}) > model.namesScore({"pie"}));
     REQUIRE(model.namesScore({"acme"}) == 0.0);
+}
+
+TEST_CASE("A plugin row's check box shows its Enabled Choice",
+          "[PluginListModel]")
+{
+    auto required     = pluginRecord("com.acme.core", "Core");
+    required.required = true;
+    required.enabled  = false;
+    PluginListModel model{groupName};
+    model.setPlugins({pluginRecord("com.acme.pie", "Pie"),
+                      disabled(pluginRecord("com.acme.bar", "Bar")), required});
+
+    const auto checked = [&model](const char* id) {
+        return rowOf(model, id).data(Qt::CheckStateRole).toInt() == Qt::Checked;
+    };
+    const auto checkable = [&model](const char* id) {
+        return model.flags(rowOf(model, id)).testFlag(Qt::ItemIsUserCheckable);
+    };
+    REQUIRE(checked("com.acme.pie"));
+    REQUIRE_FALSE(checked("com.acme.bar"));
+    REQUIRE(checked("com.acme.core"));
+    REQUIRE(checkable("com.acme.pie"));
+    REQUIRE_FALSE(checkable("com.acme.core"));
+}
+
+TEST_CASE("Clicking a check box asks for the choice and changes nothing",
+          "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+    model.setPlugins({pluginRecord("com.acme.pie", "Pie")});
+    const QSignalSpy spy{&model, &PluginListModel::enabledChoiceRequested};
+
+    REQUIRE_FALSE(model.setData(rowOf(model, "com.acme.pie"), Qt::Unchecked,
+                                Qt::CheckStateRole));
+
+    REQUIRE(spy.size() == 1);
+    REQUIRE(spy.at(0).at(0).value<PluginId>() == PluginId{"com.acme.pie"});
+    REQUIRE_FALSE(spy.at(0).at(1).toBool());
+    REQUIRE(model.pendingChoices().empty());
+}
+
+TEST_CASE("A pending choice shows in the check box and a tag",
+          "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+    model.setPlugins({pluginRecord("com.acme.pie", "Pie")});
+
+    model.setPendingChoice(PluginId{"com.acme.pie"}, false);
+
+    const auto row = rowOf(model, "com.acme.pie");
+    REQUIRE(row.data(Qt::CheckStateRole).toInt() == Qt::Unchecked);
+    REQUIRE(row.data(PluginListModel::TagsRole).toStringList() ==
+            QStringList{"changed, not applied"});
+
+    SECTION("switching it back drops it")
+    {
+        model.setPendingChoice(PluginId{"com.acme.pie"}, true);
+        REQUIRE(model.pendingChoices().empty());
+    }
+    SECTION("it is dropped once the Plugin has that Enabled Choice")
+    {
+        model.setPlugins({disabled(pluginRecord("com.acme.pie", "Pie"))});
+        REQUIRE(model.pendingChoices().empty());
+    }
+}
+
+TEST_CASE("A plugin row says when a restart is required", "[PluginListModel]")
+{
+    auto record            = pluginRecord("com.acme.pie", "Pie");
+    record.restartRequired = true;
+    PluginListModel model{groupName};
+    model.setPlugins({record});
+
+    REQUIRE(rowOf(model, "com.acme.pie")
+                .data(PluginListModel::TagsRole)
+                .toStringList() == QStringList{"restart required"});
 }

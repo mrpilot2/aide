@@ -176,13 +176,14 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                 *(AideSettingsProvider::unversionableSettings()));
         if (m_config.isEnabled(
                 ApplicationConfig::Feature::PluginsSettingsPage)) {
-            m_settingsPageRegistry.addPage(
-                std::make_shared<gui::PluginsSettingsPage>(
-                    *m_pluginManager,
-                    [this](const QString& group) {
-                        return m_config.pluginGroupDisplayName(group);
-                    },
-                    m_urlLauncher, &m_appearanceManager));
+            auto page = std::make_shared<gui::PluginsSettingsPage>(
+                *m_pluginManager, *m_pluginManager,
+                [this](const QString& group) {
+                    return m_config.pluginGroupDisplayName(group);
+                },
+                m_urlLauncher, &m_appearanceManager);
+            page->setRestartFunction(m_config.restartFunction());
+            m_settingsPageRegistry.addPage(page);
         }
     }
 }

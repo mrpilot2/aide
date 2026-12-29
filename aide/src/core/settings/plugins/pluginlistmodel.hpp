@@ -12,6 +12,8 @@
 #include <aide/pluginid.hpp>
 #include <aide/pluginrecord.hpp>
 
+#include "settings/plugins/pluginchoices.hpp"
+
 namespace aide::core
 {
     /**
@@ -23,6 +25,11 @@ namespace aide::core
      * alphabetically by their display names, and "Other" with the Plugins
      * without a group comes last. Plugins are sorted by name within a
      * section. Empty sections are left out.
+     *
+     * A Plugin's check box shows its Enabled Choice, or the pending one the
+     * user made and hasn't applied. Clicking it changes nothing by itself:
+     * the model asks with enabledChoiceRequested(), and whoever decides
+     * calls setPendingChoice().
      */
     class PluginListModel : public QAbstractItemModel
     {
@@ -47,7 +54,25 @@ namespace aide::core
         explicit PluginListModel(GroupDisplayName groupDisplayName,
                                  QObject* parent = nullptr);
 
+        /// Keeps the pending choices that still differ from the Plugins'
+        /// Enabled Choices.
         void setPlugins(std::vector<PluginRecord> plugins);
+
+        /// A choice the user made and hasn't applied; one equal to the
+        /// Plugin's Enabled Choice is dropped.
+        void setPendingChoice(const PluginId& id, bool enabled);
+
+        [[nodiscard]] const PendingChoices& pendingChoices() const;
+
+        void clearPendingChoices();
+
+        /// The pending choice for @p record, or else its Enabled Choice;
+        /// true for a Required Plugin.
+        [[nodiscard]] bool isEnabled(const PluginRecord& record) const;
+
+        /// Whether the user can change the Enabled Choice of @p record: not
+        /// for Required Plugins and Plugins without a usable ID.
+        [[nodiscard]] static bool isChoosable(const PluginRecord& record);
 
         [[nodiscard]] const std::vector<PluginRecord>& plugins() const;
 
@@ -84,6 +109,14 @@ namespace aide::core
                                     int role) const override;
         [[nodiscard]] Qt::ItemFlags flags(
             const QModelIndex& index) const override;
+        /// For Qt::CheckStateRole, emits enabledChoiceRequested() and
+        /// changes nothing.
+        bool setData(const QModelIndex& index, const QVariant& value,
+                     int role) override;
+
+    signals:
+        /// The user clicked the check box of the Plugin @p id.
+        void enabledChoiceRequested(const aide::PluginId& id, bool enabled);
 
     private:
         struct Section
@@ -103,6 +136,7 @@ namespace aide::core
         std::vector<PluginRecord> m_plugins;
         QStringList m_filterWords;
         std::vector<Section> m_sections;
+        PendingChoices m_pending;
     };
 } // namespace aide::core
 

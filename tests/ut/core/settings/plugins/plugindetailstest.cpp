@@ -34,9 +34,9 @@ TEST_CASE("Plugin details show what the Plugin Descriptor declares",
     fields.docsUrl         = QUrl{"https://example.org/pie/docs"};
     fields.copyright       = "© 2026 Acme";
     fields.license         = "MIT";
+    fields.requiresRestart = true;
     auto record            = pluginRecord("com.acme.pie", "Pie", fields);
     record.required        = true;
-    record.restartRequired = true;
 
     const auto details = pluginDetails(record, {record}, "Diagramme");
 

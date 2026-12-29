@@ -67,6 +67,21 @@ namespace aide
          * the Plugin's own threads before it returns.
          */
         virtual void stop() = 0;
+
+        /**
+         * @brief Why the Plugin can't stop now, e.g. because it is in the
+         * middle of an operation it can't interrupt; nothing if it can.
+         *
+         * Asked before the user's Enabled Choice stops the Plugin, or
+         * restarts it because an Optional Dependency was switched on or off.
+         * A reason, or an exception, keeps it running until the next start
+         * of the application; the reason is shown to the user. Not asked when
+         * the application quits.
+         */
+        [[nodiscard]] virtual std::optional<QString> cannotStopReason()
+        {
+            return std::nullopt;
+        }
     };
 
     using PluginPtr = std::unique_ptr<PluginInterface>;

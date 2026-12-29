@@ -11,8 +11,9 @@
 namespace aide::gui
 {
     // Paints the rows of core::PluginListModel: a section as a bold title, a
-    // Plugin as its name, version, vendor and tags above its status line,
-    // coloured by its tone.
+    // Plugin as its check box, then its name, version, vendor and tags above
+    // its status line, coloured by its tone. The check box of a Plugin whose
+    // choice can't be changed is drawn disabled.
     class PluginRowDelegate : public QStyledItemDelegate
     {
         Q_OBJECT
@@ -31,6 +32,8 @@ namespace aide::gui
     private:
         void paintPlugin(QPainter* painter, const QStyleOptionViewItem& option,
                          const QModelIndex& index) const;
+        static void paintCheck(QPainter* painter, QStyleOptionViewItem check,
+                               const QRect& rect, const QModelIndex& index);
 
         ToneColor m_toneColor;
     };

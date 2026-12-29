@@ -176,6 +176,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/plugincontexttest.cpp
       core/plugins/plugindescriptorreadertest.cpp
       core/plugins/pluginmanagertest.cpp
+      core/plugins/pluginmanagerchoicestest.cpp
       core/plugins/pluginmanagerdependenciestest.cpp
       core/plugins/registrationtest.cpp
       core/settings/aidesettingsprovidertest.cpp
@@ -195,6 +196,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/settings/keymap/keymaptreemodeltest.cpp
       core/settings/keymap/pendingkeymapstatetest.cpp
       core/settings/notifications/notificationgrouptablemodeltest.cpp
+      core/settings/plugins/pluginchoicestest.cpp
       core/settings/plugins/plugindetailstest.cpp
       core/settings/plugins/pluginlistmodeltest.cpp
       core/toolwindows/builtintoolwindowoptionstest.cpp
