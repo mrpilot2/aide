@@ -48,6 +48,9 @@ namespace aide
         }
 
         /// Undoes the registration now, if it wasn't undone yet.
+        // The empty check rules out std::bad_function_call, which libc++'s
+        // clang-tidy run still reports; undo itself must not throw.
+        // NOLINTNEXTLINE(bugprone-exception-escape)
         void reset() noexcept
         {
             if (auto undo = std::exchange(m_undo, nullptr)) { undo(); }
