@@ -126,9 +126,11 @@ namespace aide::core
         /// too, transitively.
         void requireDependenciesOfRequiredPlugins();
 
-        /// The indexes of the usable Plugins among the dependencies of the
-        /// usable Plugin with the index; none if it isn't usable.
-        [[nodiscard]] std::vector<std::size_t> usableDependencies(
+        /// The indexes of the startable Plugins (usable, and enabled or
+        /// required) among the dependencies of the startable Plugin with the
+        /// index; none if it isn't startable. Only they form dependency cycles
+        /// and the start order.
+        [[nodiscard]] std::vector<std::size_t> startableDependencies(
             std::size_t index) const;
 
         /// A dependency cycle from the Plugin with the index back to it; empty
