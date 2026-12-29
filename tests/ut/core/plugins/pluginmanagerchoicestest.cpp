@@ -206,6 +206,27 @@ TEST_CASE("A plugin that requires a restart changes nothing before it",
     }
 }
 
+TEST_CASE("A plugin waiting for a restart doesn't hold up unrelated choices",
+          "[PluginChoices]")
+{
+    ChoicesFixture fixture;
+    fixture.loader.addPluginWithFields(location, "com.acme.a",
+                                       restartRequiring());
+    fixture.loader.addPlugin(location, "com.acme.c");
+    auto& manager = fixture.started();
+    static_cast<void>(manager.applyChoices({{PluginId{"com.acme.a"}, false}}));
+
+    const auto result = manager.applyChoices({{PluginId{"com.acme.c"}, false}});
+
+    REQUIRE(result.restartReasons.isEmpty());
+    REQUIRE(fixture.eventsSinceStart() == Events{"stop com.acme.c"});
+    REQUIRE_FALSE(
+        PluginManagerFixture::record(manager, "com.acme.c").restartRequired);
+    const auto waiting = PluginManagerFixture::record(manager, "com.acme.a");
+    REQUIRE(waiting.state == PluginState::Running);
+    REQUIRE(waiting.restartRequired);
+}
+
 TEST_CASE("A dependent that can't stop now keeps the whole set running",
           "[PluginChoices]")
 {

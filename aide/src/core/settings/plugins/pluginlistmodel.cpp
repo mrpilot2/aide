@@ -60,7 +60,7 @@ void PluginListModel::setPendingChoice(const PluginId& id, bool enabled)
         m_pending[id] = enabled;
     }
     if (const auto index = indexOf(id); index.isValid()) {
-        emit dataChanged(index, index);
+        emit dataChanged(index, index, {Qt::CheckStateRole, TagsRole});
     }
 }
 
@@ -74,16 +74,14 @@ void PluginListModel::clearPendingChoices()
     const auto pending = std::exchange(m_pending, {});
     for (const auto& [id, enabled] : pending) {
         if (const auto index = indexOf(id); index.isValid()) {
-            emit dataChanged(index, index);
+            emit dataChanged(index, index, {Qt::CheckStateRole, TagsRole});
         }
     }
 }
 
 bool PluginListModel::isEnabled(const PluginRecord& record) const
 {
-    if (record.required) { return true; }
-    const auto it = m_pending.find(record.descriptor.id());
-    return it == m_pending.end() ? record.enabled : it->second;
+    return pendingOrEnabled(record, m_pending);
 }
 
 bool PluginListModel::isChoosable(const PluginRecord& record)

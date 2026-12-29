@@ -8,7 +8,7 @@
 
 #include <aide/pluginlistinterface.hpp>
 
-#include "settings/plugins/pluginchoices.hpp"
+#include "plugins/pluginchoiceapplier.hpp"
 
 namespace aide::test
 {

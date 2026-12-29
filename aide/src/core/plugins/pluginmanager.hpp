@@ -24,8 +24,8 @@
 
 #include "enabledchoices.hpp"
 #include "managedplugincontext.hpp"
+#include "pluginchoiceapplier.hpp"
 #include "serviceregistry.hpp"
-#include "settings/plugins/pluginchoices.hpp"
 
 namespace aide::core
 {
@@ -138,6 +138,10 @@ namespace aide::core
         /// entries.
         struct ChangePlan
         {
+            /// The Plugins whose choice changed and their dependents, direct
+            /// or not; the plan leaves all others as they are, also those
+            /// that wait for a restart.
+            std::set<std::size_t> affected;
             std::set<std::size_t> toStop;
             std::set<std::size_t> toStart;
         };
@@ -153,9 +157,16 @@ namespace aide::core
             std::size_t index, const std::vector<bool>& runs) const;
 
         /// The running Plugins that must stop, and the Plugins that must
-        /// start, so that those in @p runs run.
+        /// start, so that those in @p runs run, among the Plugins in
+        /// @p changed and their dependents.
         [[nodiscard]] ChangePlan planChanges(
-            const std::vector<bool>& runs) const;
+            const std::vector<bool>& runs,
+            const std::set<std::size_t>& changed) const;
+
+        /// @p changed and the Plugins that depend on them, directly or not,
+        /// optionally or not.
+        [[nodiscard]] std::set<std::size_t> withDependents(
+            const std::set<std::size_t>& changed) const;
 
         /// Why the plan can't be carried out before a restart.
         [[nodiscard]] QStringList objectionsTo(const ChangePlan& plan);
@@ -172,7 +183,8 @@ namespace aide::core
 
         /// Starts the startable Plugins in dependency order, or gives them
         /// the reason why they don't run, after failing dependency cycles.
-        void startStartable();
+        /// @param only if given, the indexes of the Plugins to consider.
+        void startStartable(const std::set<std::size_t>* only = nullptr);
 
         [[nodiscard]] std::optional<std::size_t> indexOf(
             const PluginId& id) const;

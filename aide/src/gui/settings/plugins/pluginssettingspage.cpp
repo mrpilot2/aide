@@ -403,8 +403,12 @@ void PluginsSettingsPage::showDetails()
                      palette().color(QPalette::PlaceholderText)));
         return;
     }
-    m_details->setHtml(detailsHtml(core::pluginDetails(
-        *record, m_model->plugins(), m_model->groupTitle(*record))));
+    auto details = core::pluginDetails(*record, m_model->plugins(),
+                                       m_model->groupTitle(*record));
+    if (m_model->pendingChoices().contains(record->descriptor.id())) {
+        details.tags << core::pluginChangedTag();
+    }
+    m_details->setHtml(detailsHtml(details));
 }
 
 PluginId PluginsSettingsPage::selectedPlugin() const
