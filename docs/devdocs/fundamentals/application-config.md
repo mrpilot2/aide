@@ -39,6 +39,7 @@ The active config is readable back via `app.config()`.
 | `Help` | enabled | Web-based End-User Help; only active once a Help Base URL is set (see [Help API](../help/index.md)) |
 | `ToolWindows` | **disabled** | The main window hosts a docking layout for Tool Windows around the central widget; needs the Tool Windows build component |
 | `Plugins` | **disabled** | `Application::startPlugins()` loads and starts the Plugins found in the Install Locations; needs a shared aIDE (see [Plugins](#plugins)) |
+| `PluginsSettingsPage` | enabled | The built-in Plugins page of the Settings dialog, which lists every Plugin with its Plugin State; only with `Plugins` on (see [The Plugins settings page](#the-plugins-settings-page)) |
 
 `ShowLogInFileManagerAction` and `ReportBugAction` default to disabled because they expose concepts (the log file location, aIDE's own issue tracker) that end users of most aIDE-based applications have no reason to know about. Enable them for developer-facing tools.
 
@@ -351,6 +352,18 @@ A Plugin compiled with other settings than aIDE fails to build, with a message t
 The application compares the recorded values before it loads a Plugin. If they differ or are missing, the Plugin is incompatible: none of its code runs, the log names every difference with the expected and the found value, and one notification lists all incompatible Plugins with a plain reason, such as "Built for MyApplication plugin API 3, this version needs 4". It names your application by its display name, so set that before you construct `Application`. The notification appears again only when other Plugins are incompatible. There is no way to load an incompatible Plugin anyway; rebuild it against the application's Plugin SDK.
 
 ---
+
+### The Plugins settings page
+
+With `Feature::Plugins` on, the Settings dialog has a built-in **Plugins** page, unless you turn off `Feature::PluginsSettingsPage`. It lists every Plugin that `app.plugins()` lists, and updates on `pluginStateChanged()`:
+
+- **Needs attention** first: Plugins that are Failed, Invalid or Incompatible, Required Plugins that are missing, and Plugins that aren't running for a reason other than being disabled.
+- Then the Plugin Groups in alphabetical order, under the names you gave with `setPluginGroupDisplayName()`, and **Other** last for Plugins without a group.
+- Each row shows the name, version and vendor, the status coloured by the Theme's severity tokens, and a "Required by …" tag for Required Plugins.
+- A detail pane shows the selected Plugin's status, description, version, vendor, group, Plugin ID, dependencies with their states, the Plugins that use it, its project and docs links (opened through your [URL launcher](#overriding-the-url-launcher)), copyright, license and library path.
+- The page's own search filters by name, Plugin ID, vendor, group, description and library file; the dialog's search finds the page by Plugin names.
+
+The page changes no Enabled Choice yet. Its Help Topic is `plugins`, and aIDE ships the End-User Help page `plugins.md` for it (see [Building the Help Site](../help/help-site.md)). The topic is declared only while the page exists, so an application without it needs no stub for `plugins`.
 
 ## Overriding the URL launcher
 

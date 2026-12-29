@@ -289,6 +289,17 @@
     </message>
 </context>
 <context>
+    <name>aide::core::PluginListModel</name>
+    <message>
+        <source>Other</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Needs attention</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>aide::core::PluginManager</name>
     <message>
         <source>Its folder holds more than one plugin: %1</source>
@@ -367,6 +378,49 @@
     </message>
     <message>
         <source>Incompatible plugins</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::PluginStatus</name>
+    <message>
+        <source>Not installed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Invalid</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Incompatible</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%1 — %2</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Required by the application</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Required by %1</source>
         <translation></translation>
     </message>
 </context>
@@ -778,6 +832,89 @@
     <name>aide::gui::NotificationsToolWindow</name>
     <message>
         <source>Notifications</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::PluginsSettingsPage</name>
+    <message>
+        <source>Search by name, ID, vendor, group, description or file</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No plugins</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Plugins</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Select a plugin to see its details.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Vendor</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Plugin ID</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>(optional)</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Depends on</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Used by</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Documentation</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Library</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Problems</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enabling or disabling it takes effect after a restart</source>
         <translation></translation>
     </message>
 </context>

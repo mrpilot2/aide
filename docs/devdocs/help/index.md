@@ -172,6 +172,7 @@ aIDE's built-in Settings dialog pages declare these topics:
 | `appearance` | Appearance |
 | `keymap` | Keymap |
 | `notifications` | Notifications |
+| `plugins` | Plugins; only with [`Feature::Plugins`](../fundamentals/application-config.md#plugins) and `Feature::PluginsSettingsPage` on |
 
 The built-in Tool Windows declare their own topics when you enable them (see [Tool Windows](../ui/tool-windows.md#built-in-tool-windows)):
 

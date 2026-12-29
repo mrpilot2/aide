@@ -289,6 +289,17 @@
     </message>
 </context>
 <context>
+    <name>aide::core::PluginListModel</name>
+    <message>
+        <source>Other</source>
+        <translation>أخرى</translation>
+    </message>
+    <message>
+        <source>Needs attention</source>
+        <translation>تحتاج إلى انتباه</translation>
+    </message>
+</context>
+<context>
     <name>aide::core::PluginManager</name>
     <message>
         <source>Its folder holds more than one plugin: %1</source>
@@ -372,6 +383,49 @@
     <message>
         <source>Plugins that failed to start</source>
         <translation type="vanished">إضافات تعذّر بدء تشغيلها</translation>
+    </message>
+</context>
+<context>
+    <name>aide::core::PluginStatus</name>
+    <message>
+        <source>Not installed</source>
+        <translation>غير مثبّتة</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>قيد التشغيل</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>معطّلة</translation>
+    </message>
+    <message>
+        <source>Not running</source>
+        <translation>لا تعمل</translation>
+    </message>
+    <message>
+        <source>Failed</source>
+        <translation>فشلت</translation>
+    </message>
+    <message>
+        <source>Invalid</source>
+        <translation>غير صالحة</translation>
+    </message>
+    <message>
+        <source>Incompatible</source>
+        <translation>غير متوافقة</translation>
+    </message>
+    <message>
+        <source>%1 — %2</source>
+        <translation>%1 — %2</translation>
+    </message>
+    <message>
+        <source>Required by the application</source>
+        <translation>مطلوبة من التطبيق</translation>
+    </message>
+    <message>
+        <source>Required by %1</source>
+        <translation>مطلوبة من %1</translation>
     </message>
 </context>
 <context>
@@ -783,6 +837,89 @@
     <message>
         <source>Notifications</source>
         <translation>الإشعارات</translation>
+    </message>
+</context>
+<context>
+    <name>aide::gui::PluginsSettingsPage</name>
+    <message>
+        <source>Search by name, ID, vendor, group, description or file</source>
+        <translation>ابحث بالاسم أو المعرّف أو المورّد أو المجموعة أو الوصف أو الملف</translation>
+    </message>
+    <message>
+        <source>No plugins</source>
+        <translation>لا توجد إضافات</translation>
+    </message>
+    <message>
+        <source>Plugins</source>
+        <translation>الإضافات</translation>
+    </message>
+    <message>
+        <source>Select a plugin to see its details.</source>
+        <translation>اختر إضافة لعرض تفاصيلها.</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>الإصدار</translation>
+    </message>
+    <message>
+        <source>Vendor</source>
+        <translation>المورّد</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>المجموعة</translation>
+    </message>
+    <message>
+        <source>Plugin ID</source>
+        <translation>معرّف الإضافة</translation>
+    </message>
+    <message>
+        <source>(optional)</source>
+        <translation>(اختيارية)</translation>
+    </message>
+    <message>
+        <source>Depends on</source>
+        <translation>تعتمد على</translation>
+    </message>
+    <message>
+        <source>Used by</source>
+        <translation>تستخدمها</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>المشروع</translation>
+    </message>
+    <message>
+        <source>Documentation</source>
+        <translation>التوثيق</translation>
+    </message>
+    <message>
+        <source>Links</source>
+        <translation>الروابط</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>حقوق النشر</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>الترخيص</translation>
+    </message>
+    <message>
+        <source>Library</source>
+        <translation>المكتبة</translation>
+    </message>
+    <message>
+        <source>Problems</source>
+        <translation>المشكلات</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>ملاحظة</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling it takes effect after a restart</source>
+        <translation>يسري التفعيل أو التعطيل بعد إعادة التشغيل</translation>
     </message>
 </context>
 <context>

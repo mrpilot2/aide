@@ -1,0 +1,259 @@
+#include <vector>
+
+#include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
+
+#include <QString>
+#include <QStringList>
+
+#include <aide/pluginrecord.hpp>
+
+#include "pluginrecords.hpp"
+#include "settings/plugins/pluginlistmodel.hpp"
+#include "settings/plugins/pluginstatus.hpp"
+
+using aide::PluginId;
+using aide::PluginRecord;
+using aide::PluginState;
+using aide::core::PluginListModel;
+using aide::core::PluginStatusTone;
+using aide::test::missingRequiredPlugin;
+using aide::test::pluginRecord;
+using aide::test::withState;
+
+namespace
+{
+    QString groupName(const QString& group)
+    {
+        if (group == "Charts") { return "Diagramme"; }
+        return group;
+    }
+
+    // "Section: plugin, plugin | Section: plugin" for the whole model.
+    QString outline(const PluginListModel& model)
+    {
+        QStringList sections;
+        for (int row = 0; row < model.rowCount(); ++row) {
+            const auto section = model.index(row, 0);
+            QStringList names;
+            for (int child = 0; child < model.rowCount(section); ++child) {
+                names << model.index(child, 0, section).data().toString();
+            }
+            sections << section.data().toString() + ": " + names.join(", ");
+        }
+        return sections.join(" | ");
+    }
+
+    QModelIndex rowOf(const PluginListModel& model, const QString& id)
+    {
+        return model.indexOf(PluginId{id});
+    }
+} // namespace
+
+TEST_CASE("The plugin list shows Plugin Groups alphabetically, Other last",
+          "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+
+    model.setPlugins({pluginRecord("com.acme.zeta", "Zeta"),
+                      pluginRecord("com.acme.bar", "Bar", "Tools"),
+                      pluginRecord("com.acme.pie", "Pie", "Charts"),
+                      pluginRecord("com.acme.axe", "Axe", "Tools"),
+                      pluginRecord("com.acme.alpha", "Alpha")});
+
+    REQUIRE(outline(model) ==
+            "Diagramme: Pie | Tools: Axe, Bar | Other: Alpha, Zeta");
+}
+
+TEST_CASE(
+    "The plugin list shows plugins that can't run under Needs attention "
+    "first",
+    "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+
+    model.setPlugins(
+        {pluginRecord("com.acme.running", "Running"),
+         withState(pluginRecord("com.acme.disabled", "Disabled"),
+                   PluginState::NotRunning),
+         withState(pluginRecord("com.acme.failed", "Failed"),
+                   PluginState::Failed, "start() failed"),
+         withState(pluginRecord("com.acme.invalid", "Invalid"),
+                   PluginState::Invalid, "No vendor"),
+         withState(pluginRecord("com.acme.old", "Old", "Tools"),
+                   PluginState::Incompatible, "Built for API 3"),
+         withState(pluginRecord("com.acme.needy", "Needy"),
+                   PluginState::NotRunning, "Needs Charts, which is disabled"),
+         missingRequiredPlugin("com.acme.gone")});
+
+    REQUIRE(outline(model) ==
+            "Needs attention: com.acme.gone, Failed, Invalid, Needy, Old | "
+            "Other: Disabled, Running");
+}
+
+TEST_CASE("A plugin row shows version and vendor", "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+    model.setPlugins({pluginRecord("com.acme.running", "Running"),
+                      missingRequiredPlugin("com.acme.gone")});
+
+    const auto running = rowOf(model, "com.acme.running");
+    REQUIRE(running.data(PluginListModel::VersionRole).toString() == "1.2.3");
+    REQUIRE(running.data(PluginListModel::VendorRole).toString() == "Acme");
+    REQUIRE(rowOf(model, "com.acme.gone")
+                .data(PluginListModel::VersionRole)
+                .toString()
+                .isEmpty());
+}
+
+TEST_CASE("A plugin row shows its status in the tone of its Plugin State",
+          "[PluginListModel]")
+{
+    struct Expected
+    {
+        PluginRecord record;
+        QString status;
+        PluginStatusTone tone;
+    };
+    const auto [record, status, tone] = GENERATE(
+        Expected{pluginRecord("com.acme.running", "Running"), "Running",
+                 PluginStatusTone::Success},
+        Expected{withState(pluginRecord("com.acme.disabled", "Disabled"),
+                           PluginState::NotRunning),
+                 "Disabled", PluginStatusTone::Neutral},
+        Expected{withState(pluginRecord("com.acme.failed", "Failed"),
+                           PluginState::Failed, "start() failed"),
+                 "Failed — start() failed", PluginStatusTone::Error},
+        Expected{withState(pluginRecord("com.acme.invalid", "Invalid"),
+                           PluginState::Invalid, "No vendor"),
+                 "Invalid — No vendor", PluginStatusTone::Warning},
+        Expected{withState(pluginRecord("com.acme.old", "Old"),
+                           PluginState::Incompatible, "Built for API 3"),
+                 "Incompatible — Built for API 3", PluginStatusTone::Warning},
+        Expected{withState(pluginRecord("com.acme.needy", "Needy"),
+                           PluginState::NotRunning,
+                           "Needs Charts, which is disabled"),
+                 "Not running — Needs Charts, which is disabled",
+                 PluginStatusTone::Warning},
+        Expected{missingRequiredPlugin("com.acme.gone"),
+                 "Not running — Not installed", PluginStatusTone::Warning});
+
+    PluginListModel model{groupName};
+    model.setPlugins({record});
+
+    const auto row = model.indexOf(record.descriptor.id());
+    REQUIRE(row.data(PluginListModel::StatusRole).toString() == status);
+    REQUIRE(row.data(PluginListModel::ToneRole).value<PluginStatusTone>() ==
+            tone);
+}
+
+TEST_CASE("A Required Plugin's row says who requires it", "[PluginListModel]")
+{
+    auto byClient       = pluginRecord("com.acme.core", "Core");
+    byClient.required   = true;
+    auto byPlugin       = pluginRecord("com.acme.base", "Base");
+    byPlugin.required   = true;
+    byPlugin.requiredBy = {PluginId{"com.acme.core"}};
+
+    PluginListModel model{groupName};
+    model.setPlugins(
+        {byClient, byPlugin, pluginRecord("com.acme.free", "Free")});
+
+    const auto tags = [&model](const char* id) {
+        return rowOf(model, id).data(PluginListModel::TagsRole).toStringList();
+    };
+    REQUIRE(tags("com.acme.core") ==
+            QStringList{"Required by the application"});
+    REQUIRE(tags("com.acme.base") == QStringList{"Required by Core"});
+    REQUIRE(tags("com.acme.free").isEmpty());
+}
+
+TEST_CASE("The page search filters plugins and drops empty sections",
+          "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+    model.setPlugins(
+        {pluginRecord("com.acme.pie", "Pie", "Charts", "Draws round charts"),
+         pluginRecord("org.other.grep", "Grep", "Tools"),
+         withState(pluginRecord("com.acme.old", "Old"),
+                   PluginState::Incompatible, "Built for API 3")});
+
+    SECTION("by name")
+    {
+        model.setFilter("gre");
+        REQUIRE(outline(model) == "Tools: Grep");
+    }
+    SECTION("by Plugin ID")
+    {
+        model.setFilter("org.other");
+        REQUIRE(outline(model) == "Tools: Grep");
+    }
+    SECTION("by vendor, description and group in any case")
+    {
+        model.setFilter("ROUND");
+        REQUIRE(outline(model) == "Diagramme: Pie");
+        model.setFilter("diagramme");
+        REQUIRE(outline(model) == "Diagramme: Pie");
+        model.setFilter("tools");
+        REQUIRE(outline(model) == "Tools: Grep");
+        // Every test plugin's vendor is Acme.
+        model.setFilter("acme");
+        REQUIRE(outline(model) ==
+                "Needs attention: Old | Diagramme: Pie | Tools: Grep");
+    }
+    SECTION("by library file")
+    {
+        model.setFilter("libcom.acme.old.so");
+        REQUIRE(outline(model) == "Needs attention: Old");
+    }
+    SECTION("with every word")
+    {
+        model.setFilter("acme charts");
+        REQUIRE(outline(model) == "Diagramme: Pie");
+    }
+    SECTION("cleared")
+    {
+        model.setFilter("nothing like it");
+        REQUIRE(model.rowCount() == 0);
+        model.setFilter("");
+        REQUIRE(model.rowCount() == 3);
+    }
+}
+
+TEST_CASE("The plugin list keeps its filter when the plugins change",
+          "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+    model.setPlugins({pluginRecord("com.acme.pie", "Pie")});
+    model.setFilter("grep");
+
+    model.setPlugins({pluginRecord("com.acme.pie", "Pie"),
+                      pluginRecord("org.other.grep", "Grep")});
+
+    REQUIRE(outline(model) == "Other: Grep");
+}
+
+TEST_CASE("The plugin list hands out the record behind a row",
+          "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+    model.setPlugins({pluginRecord("com.acme.pie", "Pie")});
+
+    const auto record = model.recordAt(rowOf(model, "com.acme.pie"));
+    REQUIRE((record.has_value() && record->descriptor.name() == "Pie"));
+    REQUIRE_FALSE(model.recordAt(model.index(0, 0)).has_value());
+    REQUIRE_FALSE(rowOf(model, "com.acme.unknown").isValid());
+}
+
+TEST_CASE("The settings search finds the plugin list by plugin names",
+          "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+    model.setPlugins({pluginRecord("com.acme.pie", "Pie Charts"),
+                      pluginRecord("org.other.grep", "Grep")});
+
+    REQUIRE(model.matchesAnyName({"charts"}));
+    REQUIRE_FALSE(model.matchesAnyName({"acme"}));
+    REQUIRE(model.namesScore({"grep"}) > model.namesScore({"pie"}));
+    REQUIRE(model.namesScore({"acme"}) == 0.0);
+}

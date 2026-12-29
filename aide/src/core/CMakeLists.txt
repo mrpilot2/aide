@@ -99,6 +99,9 @@ target_sources(
     settings/keymap/pendingkeymapstate.cpp
     settings/notifications/notificationgrouptablemodel.cpp
     settings/notifications/notificationsettingskeys.hpp
+    settings/plugins/plugindetails.cpp
+    settings/plugins/pluginlistmodel.cpp
+    settings/plugins/pluginstatus.cpp
     toolwindows/builtintoolwindows.cpp
     toolwindows/toolwindowappearance.cpp
     toolwindows/toolwindowarrangement.cpp

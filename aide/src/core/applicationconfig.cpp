@@ -35,6 +35,7 @@ namespace
         case Feature::ShowLogInFileManagerAction:
         case Feature::ReportBugAction:
         case Feature::Help:
+        case Feature::PluginsSettingsPage:
             return true;
         case Feature::ToolWindows:
             return toolWindowsBuilt;
@@ -64,6 +65,7 @@ namespace
         case Feature::ShowLogInFileManagerAction:
         case Feature::ReportBugAction:
         case Feature::Help:
+        case Feature::PluginsSettingsPage:
             // Always available.
             return;
         }
@@ -203,6 +205,7 @@ private:
         switch (feature) {
         case Feature::ViewFullscreenAction:
         case Feature::Help:
+        case Feature::PluginsSettingsPage:
             return true;
         case Feature::ShowLogInFileManagerAction:
         case Feature::ReportBugAction:

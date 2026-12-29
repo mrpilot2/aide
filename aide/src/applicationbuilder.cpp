@@ -16,6 +16,7 @@
 #include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"
 #include "gui/settings/notifications/notificationssettingspage.hpp"
+#include "gui/settings/plugins/pluginssettingspage.hpp"
 #include "gui/trackedbanners.hpp"
 
 using aide::ApplicationBuilder;
@@ -173,6 +174,16 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
             std::make_unique<core::PluginProblemsNotifier>(
                 *m_notificationManager,
                 *(AideSettingsProvider::unversionableSettings()));
+        if (m_config.isEnabled(
+                ApplicationConfig::Feature::PluginsSettingsPage)) {
+            m_settingsPageRegistry.addPage(
+                std::make_shared<gui::PluginsSettingsPage>(
+                    *m_pluginManager,
+                    [this](const QString& group) {
+                        return m_config.pluginGroupDisplayName(group);
+                    },
+                    m_urlLauncher, &m_appearanceManager));
+        }
     }
 }
 
