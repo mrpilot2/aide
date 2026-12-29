@@ -647,6 +647,51 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Plugins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-list-of-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The list of Plugins
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1920,6 +1965,51 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Plugins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Services
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Services">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-list-of-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The list of Plugins
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -2059,8 +2149,9 @@
 <a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">appearanceManager</span><span class="p">();</span><span class="w">    </span><span class="c1">// AppearanceManager&amp;</span>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">toolWindows</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">toolWindowManager</span><span class="p">();</span><span class="w">    </span><span class="c1">// ToolWindowManagerInterface&amp;</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">closeChecks</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">closeCheckRegistry</span><span class="p">();</span><span class="w">   </span><span class="c1">// CloseCheckRegistryInterface&amp;</span>
-<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">plugins</span><span class="p">();</span><span class="w">              </span><span class="c1">// const PluginListInterface&amp;</span>
-<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">config</span><span class="p">();</span><span class="w">               </span><span class="c1">// const ApplicationConfig&amp;</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">services</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">services</span><span class="p">();</span><span class="w">             </span><span class="c1">// ServicePublisherInterface&amp;</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugins</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">plugins</span><span class="p">();</span><span class="w">              </span><span class="c1">// const PluginListInterface&amp;</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">config</span><span class="p">();</span><span class="w">               </span><span class="c1">// const ApplicationConfig&amp;</span>
 </code></pre></div>
 <p><code>application.hpp</code> only forward-declares most of these types; include the matching header (e.g. <code>aide/mainwindowinterface.hpp</code>) to use them.</p>
 <p><code>Application</code> also opens help (<code>showHelp()</code>, <code>showHelpContents()</code>, see the <a href="../../help/#opening-help-from-code">Help API</a>) and enables the built-in Tool Windows (<code>enableNotificationsToolWindow()</code>, <code>enableLogToolWindow()</code>).</p>
@@ -2091,16 +2182,61 @@
 <li>Plugins stop in the reverse order when the application quits (<code>QCoreApplication::aboutToQuit</code>), or when <code>Application</code> is destroyed if the event loop never ran.</li>
 <li>aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.</li>
 </ul>
-<p><code>app.plugins()</code> is a read-only list of every Plugin found, and of the Required Plugins that are missing:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/pluginlistinterface.hpp&gt;</span>
+<h3 id="services">Services<a class="headerlink" href="#services" title="Permanent link">&para;</a></h3>
+<p>A Service is a plain C++ interface that your application or a Plugin publishes, and that Plugins look up by type. It needs no <code>QObject</code> or macro, only its Service ID: an ID text and a whole-number version.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/serviceid.hpp&gt;</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">app</span><span class="p">.</span><span class="n">plugins</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginListInterface</span><span class="o">::</span><span class="n">pluginStateChanged</span><span class="p">,</span>
-<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">                 </span><span class="o">&amp;</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="n">app</span><span class="p">](</span><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginId</span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">                     </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">plugins</span><span class="p">().</span><span class="n">plugin</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
-<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">                     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">plugin</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="o">-&gt;</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginState</span><span class="o">::</span><span class="n">Failed</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">                         </span><span class="n">showProblem</span><span class="p">(</span><span class="n">plugin</span><span class="o">-&gt;</span><span class="n">displayName</span><span class="p">(),</span><span class="w"> </span><span class="n">plugin</span><span class="o">-&gt;</span><span class="n">reason</span><span class="p">);</span>
-<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">                     </span><span class="p">}</span>
-<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">                 </span><span class="p">});</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">class</span><span class="w"> </span><span class="nc">CadModelInterface</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="p">{</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">public</span><span class="o">:</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ServiceId</span><span class="w"> </span><span class="n">serviceId</span><span class="p">{</span><span class="s">"com.acme.cad-model"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">};</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">CadModelInterface</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">    </span><span class="c1">// ...</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="p">};</span>
+</code></pre></div>
+<p>Publish your application's Services before <code>startPlugins()</code>; later ones are refused and logged as errors:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/servicepublisherinterface.hpp&gt;</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">app</span><span class="p">.</span><span class="n">services</span><span class="p">().</span><span class="n">publish</span><span class="o">&lt;</span><span class="n">CadModelInterface</span><span class="o">&gt;</span><span class="p">(</span><span class="n">model</span><span class="p">);</span><span class="w"> </span><span class="c1">// false if refused</span>
+</code></pre></div>
+<p>A Plugin finds them in <code>start()</code> and keeps the pointer until <code>stop()</code> returns:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/servicesinterface.hpp&gt;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">services</span><span class="p">().</span><span class="n">find</span><span class="o">&lt;</span><span class="n">CadModelInterface</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">model</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="o">::</span><span class="n">failure</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">"The CAD model is missing"</span><span class="p">));</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>Services are matched by the ID text, and the version must be the same; a mismatch finds nothing and logs both versions. Publish several versions side by side to keep older Plugins working. Every failed lookup is logged with the Service ID and the reason.</li>
+<li>Each Service ID and version has one provider: a second <code>publish()</code> returns <code>false</code> and logs an error. If many Plugins should contribute something, such as file importers, publish a registry Service that each of them registers with.</li>
+<li>The provider owns the object; aIDE only keeps a pointer. Your Service objects must live until the Plugins have stopped: until the application quit or <code>Application</code> was destroyed.</li>
+<li>The prefix <code>aide.</code> is reserved. A Plugin's Service IDs must start with its Plugin ID, and it publishes them during its own <code>start()</code> only. aIDE withdraws them after its <code>stop()</code> or a failed <code>start()</code>, before it destroys the Plugin object.</li>
+<li>Nobody withdraws a Service by hand, so there are no notifications about Services that come and go. What changes, such as the open model, belongs in the Service, for example <code>currentModel()</code> and a signal.</li>
+<li>Publish and find on the GUI thread only. A Service's own functions are GUI-thread only unless its documentation says otherwise.</li>
+<li>Put the headers of your Services into your Plugin SDK. A Service with signals or other compiled code goes into a shared library that your application links too, and that exports the class.</li>
+</ul>
+<h4 id="registration">Registration<a class="headerlink" href="#registration" title="Permanent link">&para;</a></h4>
+<p><code>aide::Registration</code> (<code>aide/registration.hpp</code>) is a move-only handle that undoes a registration when it is destroyed. Return it from the functions of a registry Service; the Plugin keeps it as a member, so nothing calls into a stopped Plugin:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">Registration</span><span class="w"> </span><span class="nf">ImporterRegistry::addImporter</span><span class="p">(</span><span class="n">ImporterInterface</span><span class="o">&amp;</span><span class="w"> </span><span class="n">importer</span><span class="p">)</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">{</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">m_importers</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="o">&amp;</span><span class="n">importer</span><span class="p">);</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Registration</span><span class="p">{[</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">importer</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">erase</span><span class="p">(</span><span class="n">m_importers</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">importer</span><span class="p">);</span><span class="w"> </span><span class="p">}};</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">}</span>
+</code></pre></div>
+<p><code>reset()</code> undoes it early; a default-constructed or moved-from Registration undoes nothing. The function it is given must not throw.</p>
+<h3 id="the-list-of-plugins">The list of Plugins<a class="headerlink" href="#the-list-of-plugins" title="Permanent link">&para;</a></h3>
+<p><code>app.plugins()</code> is a read-only list of every Plugin found, and of the Required Plugins that are missing:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/pluginlistinterface.hpp&gt;</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">QObject</span><span class="o">::</span><span class="n">connect</span><span class="p">(</span><span class="o">&amp;</span><span class="n">app</span><span class="p">.</span><span class="n">plugins</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginListInterface</span><span class="o">::</span><span class="n">pluginStateChanged</span><span class="p">,</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">                 </span><span class="o">&amp;</span><span class="n">app</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="n">app</span><span class="p">](</span><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginId</span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">                     </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">plugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">plugins</span><span class="p">().</span><span class="n">plugin</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">                     </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">plugin</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="o">-&gt;</span><span class="n">state</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginState</span><span class="o">::</span><span class="n">Failed</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">                         </span><span class="n">showProblem</span><span class="p">(</span><span class="n">plugin</span><span class="o">-&gt;</span><span class="n">displayName</span><span class="p">(),</span><span class="w"> </span><span class="n">plugin</span><span class="o">-&gt;</span><span class="n">reason</span><span class="p">);</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">                     </span><span class="p">}</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">                 </span><span class="p">});</span>
 </code></pre></div>
 <p>Each <code>aide::PluginRecord</code> has the descriptor, the Plugin State, whether the Plugin is enabled (the user's Enabled Choice, or your default if they made none), the reason why the Plugin doesn't run, and whether it is required or needs a restart. The Plugin State is one of:</p>
 <table>
@@ -2136,21 +2272,21 @@
 <hr />
 <h2 id="close-checks">Close Checks<a class="headerlink" href="#close-checks" title="Permanent link">&para;</a></h2>
 <p>A Close Check is a question aIDE asks before the application closes, for example because of unsaved work. It answers <code>GoOn</code> or <code>StayOpen</code> and may show its own modal dialog first:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/closecheckregistryinterface.hpp&gt;</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">closeCheckRegistry</span><span class="p">().</span><span class="n">registerCloseCheck</span><span class="p">([</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">document</span><span class="p">.</span><span class="n">isModified</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CloseCheckAnswer</span><span class="o">::</span><span class="n">GoOn</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
-<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">reply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">question</span><span class="p">(</span>
-<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">        </span><span class="n">mainWindow</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"Unsaved changes"</span><span class="p">),</span>
-<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">        </span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"Save your changes before closing?"</span><span class="p">),</span>
-<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">        </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Save</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Ignore</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Cancel</span><span class="p">);</span>
-<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>
-<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">reply</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Ignore</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CloseCheckAnswer</span><span class="o">::</span><span class="n">GoOn</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">reply</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Save</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">document</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
-<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a><span class="w">               </span><span class="o">?</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CloseCheckAnswer</span><span class="o">::</span><span class="n">GoOn</span>
-<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">               </span><span class="o">:</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CloseCheckAnswer</span><span class="o">::</span><span class="n">StayOpen</span><span class="p">;</span>
-<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="p">});</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/closecheckregistryinterface.hpp&gt;</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">handle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">closeCheckRegistry</span><span class="p">().</span><span class="n">registerCloseCheck</span><span class="p">([</span><span class="o">&amp;</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">document</span><span class="p">.</span><span class="n">isModified</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CloseCheckAnswer</span><span class="o">::</span><span class="n">GoOn</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">reply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">question</span><span class="p">(</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">        </span><span class="n">mainWindow</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"Unsaved changes"</span><span class="p">),</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">        </span><span class="n">QObject</span><span class="o">::</span><span class="n">tr</span><span class="p">(</span><span class="s">"Save your changes before closing?"</span><span class="p">),</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">        </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Save</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Ignore</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Cancel</span><span class="p">);</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a>
+<a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">reply</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Ignore</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CloseCheckAnswer</span><span class="o">::</span><span class="n">GoOn</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">reply</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">QMessageBox</span><span class="o">::</span><span class="n">Save</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">document</span><span class="p">.</span><span class="n">save</span><span class="p">()</span>
+<a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a><span class="w">               </span><span class="o">?</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CloseCheckAnswer</span><span class="o">::</span><span class="n">GoOn</span>
+<a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="w">               </span><span class="o">:</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CloseCheckAnswer</span><span class="o">::</span><span class="n">StayOpen</span><span class="p">;</span>
+<a id="__codelineno-12-15" name="__codelineno-12-15" href="#__codelineno-12-15"></a><span class="p">});</span>
 </code></pre></div>
 <ul>
 <li><strong>When they run:</strong> when the user closes the main window and when they choose <strong>File → Quit</strong> (<code>CONSTANTS().FILE_QUIT</code>), also while the main window is hidden. To quit from your own code with the same checks, trigger that action; <code>QApplication::quit()</code> skips them while the main window is hidden, and <code>QApplication::exit()</code> always does.</li>

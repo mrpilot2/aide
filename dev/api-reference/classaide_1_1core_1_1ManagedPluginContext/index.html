@@ -1774,6 +1774,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-endstart" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function endStart
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-descriptor" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1938,6 +1949,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-services" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function services
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1991,6 +2013,10 @@
 <tr>
 <td>void</td>
 <td><strong><a href="./#function-removecontributions">removeContributions</a></strong>()</td>
+</tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#function-endstart">endStart</a></strong>()</td>
 </tr>
 <tr>
 <td>virtual const <a href="../classaide_1_1PluginDescriptor/">PluginDescriptor</a> &amp;</td>
@@ -2052,6 +2078,10 @@
 <td>virtual <a href="../classaide_1_1CloseCheckRegistryInterface/">CloseCheckRegistryInterface</a> &amp;</td>
 <td><strong><a href="./#function-closechecks">closeChecks</a></strong>() override<br>Registers Close Checks, and unregisters the Plugin's own ones.</td>
 </tr>
+<tr>
+<td>virtual <a href="../classaide_1_1ServicesInterface/">ServicesInterface</a> &amp;</td>
+<td><strong><a href="./#function-services">services</a></strong>() override<br>Finds the client's Services and those of other Plugins, and publishes the Plugin's own, during its start() only.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="additional-inherited-members">Additional inherited members<a class="headerlink" href="#additional-inherited-members" title="Permanent link">&para;</a></h2>
@@ -2088,15 +2118,19 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">removeContributions</span><span class="p">()</span>
 </code></pre></div>
 <p>Removes everything the Plugin added and accepts nothing more. Call it before destroying the Plugin object. </p>
+<h3 id="function-endstart">function endStart<a class="headerlink" href="#function-endstart" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">endStart</span><span class="p">()</span>
+</code></pre></div>
+<p>Refuses the Plugin's Services from now on. Call it when its start() returned. </p>
 <h3 id="function-descriptor">function descriptor<a class="headerlink" href="#function-descriptor" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">PluginDescriptor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">descriptor</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">PluginDescriptor</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">descriptor</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The Plugin's own descriptor. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-descriptor">aide::PluginContext::descriptor</a></p>
 <h3 id="function-makeid">function makeId<a class="headerlink" href="#function-makeid" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">makeId</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">level</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">makeId</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">level</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>An ID for something the Plugin adds: its Plugin ID followed by <code>level</code>. Add further levels to the result as needed. </p>
 <p><strong>Parameters</strong>: </p>
@@ -2105,80 +2139,86 @@
 </ul>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-makeid">aide::PluginContext::makeId</a></p>
 <h3 id="function-logger">function logger<a class="headerlink" href="#function-logger" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-logger">aide::PluginContext::logger</a></p>
 <p>The logger named after the Plugin ID. It can be used on every thread and stays usable after the Plugin was stopped. </p>
 <h3 id="function-logger_1">function logger<a class="headerlink" href="#function-logger_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>A logger for a part of the Plugin, named <code>&lt;Plugin ID&gt;.&lt;name&gt;</code>; the same one for the same <code>name</code>. Can be called and used on every thread. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-logger">aide::PluginContext::logger</a></p>
 <h3 id="function-versionablesettings">function versionableSettings<a class="headerlink" href="#function-versionablesettings" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">versionableSettings</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">versionableSettings</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The Plugin's own part of the application's versionable settings, for the user's preferences. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-versionablesettings">aide::PluginContext::versionableSettings</a></p>
 <p>Every key is below <code>Plugins/&lt;Plugin ID&gt;</code>, which isn't part of the keys used here. The values stay stored when the Plugin stops. </p>
 <h3 id="function-unversionablesettings">function unversionableSettings<a class="headerlink" href="#function-unversionablesettings" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">unversionableSettings</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">unversionableSettings</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-unversionablesettings">aide::PluginContext::unversionableSettings</a></p>
 <p>The same in the unversionable settings, for what is only of use on this computer. </p>
 <h3 id="function-dialogparent">function dialogParent<a class="headerlink" href="#function-dialogparent" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dialogParent</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dialogParent</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>The parent for the Plugin's dialogs. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-dialogparent">aide::PluginContext::dialogParent</a></p>
 <h3 id="function-actions">function actions<a class="headerlink" href="#function-actions" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">ActionContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">actions</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">ActionContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">actions</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Adds actions. The Plugin keeps owning them. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-actions">aide::PluginContext::actions</a></p>
 <h3 id="function-menus">function menus<a class="headerlink" href="#function-menus" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">menus</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">MenuContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">menus</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Adds to the application's menus and to the Plugin's own submenus. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-menus">aide::PluginContext::menus</a></p>
 <h3 id="function-toolwindows">function toolWindows<a class="headerlink" href="#function-toolwindows" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">ToolWindowContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">toolWindows</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">ToolWindowContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">toolWindows</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Adds Tool Windows, and shows and hides the Plugin's own ones. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-toolwindows">aide::PluginContext::toolWindows</a></p>
 <p>Those of others can only be queried. </p>
 <h3 id="function-settingspages">function settingsPages<a class="headerlink" href="#function-settingspages" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">SettingsPageContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">settingsPages</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">SettingsPageContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">settingsPages</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Adds pages to the Settings dialog, and removes the Plugin's own ones. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-settingspages">aide::PluginContext::settingsPages</a></p>
 <p>Their groups needn't start with the Plugin ID. The application's Plugins page is applied last, so a Plugin's page is saved before it disappears. </p>
 <h3 id="function-notifications">function notifications<a class="headerlink" href="#function-notifications" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotificationContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notifications</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">NotificationContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notifications</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Registers <a href="../classaide_1_1Notification/">Notification</a> Groups and posts notifications to them. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-notifications">aide::PluginContext::notifications</a></p>
 <p>The Plugin posts to and removes notifications of the groups it registered only. When the Plugin is stopped, its notifications stay in the log, without their buttons, and their balloons are closed. The user's choices for its groups stay stored. </p>
 <h3 id="function-banners">function banners<a class="headerlink" href="#function-banners" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">BannerContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">banners</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">BannerContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">banners</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-banners">aide::PluginContext::banners</a></p>
 <p>Shows Banners above the main window's central widget, and closes the Plugin's own ones. Those still shown when the Plugin is stopped are closed. </p>
 <h3 id="function-appearance">function appearance<a class="headerlink" href="#function-appearance" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">AppearanceContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">AppearanceContributionsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearance</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Adds Themes, Client Tokens and style sheets, and removes the Plugin's own ones. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-appearance">aide::PluginContext::appearance</a></p>
 <p>What the Plugin adds in start() is applied once, when start() returns; a <a href="../structaide_1_1Theme/">Theme</a> that is the user's saved choice becomes active then. Until then, color(), metric() and colorScheme() return the values from before start(), so a token defined in start() can't be read there yet. When the Plugin is stopped, its Themes, tokens and style sheets are removed and the appearance is applied once; if its <a href="../structaide_1_1Theme/">Theme</a> was active, the System <a href="../structaide_1_1Theme/">Theme</a> takes its place until the Plugin runs again. </p>
 <h3 id="function-closechecks">function closeChecks<a class="headerlink" href="#function-closechecks" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">CloseCheckRegistryInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">closeChecks</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">CloseCheckRegistryInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">closeChecks</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Registers Close Checks, and unregisters the Plugin's own ones. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-closechecks">aide::PluginContext::closeChecks</a></p>
 <p>They run before the client's, those of a Plugin that started later first, and those of one Plugin in registration order. One that throws is logged as an error naming the Plugin and counts as <a href="../namespaceaide/#enumvalue-goon">CloseCheckAnswer::GoOn</a>. They are removed when the Plugin is stopped. </p>
+<h3 id="function-services">function services<a class="headerlink" href="#function-services" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">ServicesInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">services</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Finds the client's Services and those of other Plugins, and publishes the Plugin's own, during its start() only. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-services">aide::PluginContext::services</a></p>
+<p>The IDs of the Plugin's Services must start with its Plugin ID. What it finds in start() stays valid until its stop() returns. Its Services are withdrawn after its stop() or a failed start(). </p>
 <hr />
-<p>Updated on 2026-12-28 at 21:23:18 +0000</p>
+<p>Updated on 2026-12-29 at 21:40:19 +0000</p>
 
 
 
