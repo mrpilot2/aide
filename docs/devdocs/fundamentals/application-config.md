@@ -327,7 +327,7 @@ Translations are further fields with the language in brackets, such as `"name[de
 - With `"optional": true` the Plugin runs without the dependency too. If the dependency runs and has a version in the range, it starts first; otherwise the Plugin starts without it, and an out-of-range version is logged.
 - A Plugin finds the Services of the other Plugins only if it depends on them. Without a dependency `find()` returns `nullptr`, and the log names the dependency to declare.
 - `aide_add_plugin()` refuses a malformed entry, a dependency of a Plugin on itself and a Plugin ID listed twice. The application treats them as a malformed required field, and ignores unknown fields of an entry.
-- Dependency cycles, optional dependencies included, make every Plugin in the cycle Failed, with the cycle as the reason.
+- Dependency cycles, optional dependencies included, make every Plugin in the cycle Failed, with the cycle as the reason. A disabled Plugin is in no cycle: its dependents don't start, or start without it if it is optional.
 - The required dependencies of a [Required Plugin](#which-plugins-run) are required too, transitively, and record which Required Plugins need them in `PluginRecord::requiredBy`. Optional ones aren't.
 
 Each Plugin needs a folder of its own directly inside an Install Location; the folder's name doesn't matter. Other libraries in that folder are left alone, but two Plugins in one folder are both invalid, which usually means that an update left an old library behind. Libraries that lie directly in the Install Location are ignored with a warning in the log.

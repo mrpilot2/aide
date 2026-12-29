@@ -62,6 +62,13 @@ namespace
                !record.libraryPath.isEmpty();
     }
 
+    // Whether the plugin is usable and starts, unless a dependency keeps it
+    // from running.
+    bool isStartable(const PluginRecord& record)
+    {
+        return isUsable(record) && (record.enabled || record.required);
+    }
+
     std::string idOf(const PluginRecord& record)
     {
         return record.descriptor.id().value().toStdString();
@@ -482,15 +489,15 @@ void PluginManager::applyFilter(PluginRecord& record) const
                    idOf(record), refusal->toStdString());
 }
 
-std::vector<std::size_t> PluginManager::usableDependencies(
+std::vector<std::size_t> PluginManager::startableDependencies(
     std::size_t index) const
 {
     const auto& record = m_entries[index].record;
-    if (!isUsable(record)) { return {}; }
+    if (!isStartable(record)) { return {}; }
     std::vector<std::size_t> result;
     for (const auto& dependency : record.descriptor.dependencies()) {
         const auto found = indexOf(dependency.id);
-        if (found && isUsable(m_entries[*found].record)) {
+        if (found && isStartable(m_entries[*found].record)) {
             result.push_back(*found);
         }
     }
@@ -507,7 +514,7 @@ std::vector<std::size_t> PluginManager::cycleThrough(std::size_t start) const
     while (!queue.empty()) {
         const auto current = queue.front();
         queue.pop_front();
-        for (const auto next : usableDependencies(current)) {
+        for (const auto next : startableDependencies(current)) {
             if (next == start) {
                 std::vector<std::size_t> cycle{start};
                 for (auto at = current; at != start; at = previous[at]) {
@@ -560,7 +567,7 @@ std::vector<PluginManager::Entry*> PluginManager::startOrder()
     std::vector<std::size_t> waiting(m_entries.size(), 0);
     std::vector<std::vector<std::size_t>> dependents(m_entries.size());
     for (std::size_t i = 0; i < m_entries.size(); ++i) {
-        for (const auto dependency : usableDependencies(i)) {
+        for (const auto dependency : startableDependencies(i)) {
             ++waiting[i];
             dependents[dependency].push_back(i);
         }
@@ -779,9 +786,7 @@ std::vector<PluginRecord> PluginManager::startPlugins()
         failCycles();
         for (auto* entry : startOrder()) {
             const auto& record = entry->record;
-            if (!isUsable(record) || !(record.enabled || record.required)) {
-                continue;
-            }
+            if (!isStartable(record)) { continue; }
             if (const auto why = whyBlocked(*entry)) {
                 block(*entry, *why);
             } else {

@@ -394,6 +394,46 @@ TEST_CASE_METHOD(DependenciesFixture,
 }
 
 TEST_CASE_METHOD(DependenciesFixture,
+                 "A disabled plugin is no member of a dependency cycle",
+                 "[Plugins][Dependencies]")
+{
+    disable("com.acme.b");
+    loader.addPluginWithFields("/plugins", "com.acme.b",
+                               dependingOn({needs("com.acme.a")}));
+
+    SECTION("which keeps its required dependent from running")
+    {
+        loader.addPluginWithFields("/plugins", "com.acme.a",
+                                   dependingOn({needs("com.acme.b")}));
+        const auto manager = createManager();
+
+        static_cast<void>(manager->startPlugins());
+
+        const auto disabled = record(*manager, "com.acme.b");
+        REQUIRE(disabled.state == PluginState::NotRunning);
+        REQUIRE(disabled.reason.isEmpty());
+        REQUIRE(record(*manager, "com.acme.a").reason ==
+                "Needs Name of com.acme.b, which is disabled");
+        REQUIRE(manager->unexpectedlyNotRunning().empty());
+        REQUIRE_FALSE(logger->hasErrorMentioning("Dependency cycle"));
+    }
+
+    SECTION("whose optional dependent starts without it")
+    {
+        loader.addPluginWithFields(
+            "/plugins", "com.acme.a",
+            dependingOn({optionallyNeeds("com.acme.b")}));
+        const auto manager = createManager();
+
+        static_cast<void>(manager->startPlugins());
+
+        REQUIRE(record(*manager, "com.acme.a").state == PluginState::Running);
+        REQUIRE(record(*manager, "com.acme.b").state ==
+                PluginState::NotRunning);
+    }
+}
+
+TEST_CASE_METHOD(DependenciesFixture,
                  "A plugin finds another plugin's Services only if it depends "
                  "on it",
                  "[Plugins][Dependencies][Services]")
