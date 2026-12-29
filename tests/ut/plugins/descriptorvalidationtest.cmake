@@ -88,6 +88,10 @@ foreach(
   check_field(REFUSED "${field}" "\" \"" "\"${field}\" must be a text")
 endforeach()
 
+check_field(ACCEPTED requiresRestart "true" "read")
+check_field(ACCEPTED requiresRestart "false" "read")
+check_field(REFUSED requiresRestart "\"yes\"" "\"requiresRestart\" must be true or false")
+
 check_field(ACCEPTED id "\"3d.my_plug-in\"" "read 3d.my_plug-in 1.2.3")
 foreach(
   id

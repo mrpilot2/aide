@@ -61,6 +61,28 @@ TEST_CASE("The Plugin Descriptor is read from the embedded metadata",
     REQUIRE(descriptor.docsUrl().isEmpty());
     REQUIRE(descriptor.copyright().isEmpty());
     REQUIRE(descriptor.license().isEmpty());
+    REQUIRE_FALSE(descriptor.requiresRestart());
+}
+
+TEST_CASE("A Plugin Descriptor declares whether it requires a restart",
+          "[Plugins]")
+{
+    const auto result = read(validFieldsAnd("requiresRestart", true));
+
+    REQUIRE(result.errors.empty());
+    REQUIRE(result.warnings.isEmpty());
+    REQUIRE(result.unknownFields.isEmpty());
+    REQUIRE(result.descriptor.requiresRestart());
+}
+
+TEST_CASE("A requiresRestart other than true or false is ignored", "[Plugins]")
+{
+    const auto result = read(validFieldsAnd("requiresRestart", "yes"));
+
+    REQUIRE(result.errors.empty());
+    REQUIRE(result.warnings.size() == 1);
+    REQUIRE(result.warnings.front().contains("requiresRestart"));
+    REQUIRE_FALSE(result.descriptor.requiresRestart());
 }
 
 TEST_CASE("The optional fields of a Plugin Descriptor are read", "[Plugins]")

@@ -115,6 +115,7 @@ With [`Feature::Plugins`](application-config.md#plugins) on, constructing `Appli
 - If the event loop runs and you haven't called `startPlugins()`, a warning is logged. This includes the event loop of a dialog you show before it.
 - Plugins stop in the exact reverse of their start order, so dependents stop first, when the application quits (`QCoreApplication::aboutToQuit`), or when `Application` is destroyed if the event loop never ran.
 - aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.
+- While the application runs, the user enables and disables Plugins on the [Plugins settings page](application-config.md#the-plugins-settings-page). A disabled Plugin stops (`stop()`, then its contributions are removed and its object destroyed) after its running dependents; an enabled one starts with a new object. Before that, aIDE asks every affected Plugin's `cannotStopReason()`; a Plugin that returns a reason, or one with `"requiresRestart": true`, keeps the whole change for the next start. Libraries stay loaded until the application exits.
 
 ### Services
 

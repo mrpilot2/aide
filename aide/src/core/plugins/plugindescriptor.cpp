@@ -26,6 +26,12 @@ PluginDescriptor::PluginDescriptor(PluginId id, QString name,
                                             .optional = std::move(optional)})}
 {}
 
+PluginDescriptor::PluginDescriptor(PluginId id, QString name,
+                                   QVersionNumber version, QString vendor)
+    : PluginDescriptor{std::move(id), std::move(name), std::move(version),
+                       std::move(vendor), OptionalFields{}}
+{}
+
 const PluginId& PluginDescriptor::id() const
 {
     return m_data->id;
@@ -79,6 +85,11 @@ const QString& PluginDescriptor::license() const
 const std::vector<PluginDependency>& PluginDescriptor::dependencies() const
 {
     return m_data->optional.dependencies;
+}
+
+bool PluginDescriptor::requiresRestart() const
+{
+    return m_data->optional.requiresRestart;
 }
 
 bool PluginDependency::accepts(const QVersionNumber& version) const

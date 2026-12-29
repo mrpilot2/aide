@@ -25,6 +25,7 @@
 #include "enabledchoices.hpp"
 #include "managedplugincontext.hpp"
 #include "serviceregistry.hpp"
+#include "settings/plugins/pluginchoices.hpp"
 
 namespace aide::core
 {
@@ -48,7 +49,9 @@ namespace aide::core
      * @brief Finds the Plugins in the Install Locations when it is created,
      * and starts and stops them. Used on the GUI thread only.
      */
-    class PluginManager : public PluginListInterface
+    class PluginManager
+        : public PluginListInterface
+        , public PluginChoiceApplier
     {
     public:
         /// Finds the Plugins, without running their code.
@@ -91,6 +94,16 @@ namespace aide::core
 
         [[nodiscard]] std::vector<PluginRecord> plugins() const override;
 
+        /// Saves the choices; ignores those of Required Plugins and unknown
+        /// Plugin IDs. Before startPlugins(), that is all. Afterwards the
+        /// affected Plugins stop and start, dependents first, unless one of
+        /// them requires a restart or can't stop now: then none does, and
+        /// they are marked "restart required" until a restart or until the
+        /// choices are switched back. Restarts running Plugins whose
+        /// Optional Dependencies start or stop.
+        [[nodiscard]] AppliedChoices applyChoices(
+            const PendingChoices& choices) override;
+
         [[nodiscard]] std::optional<PluginRecord> plugin(
             const PluginId& id) const override;
 
@@ -115,7 +128,51 @@ namespace aide::core
             // Whether it doesn't run only because the user disabled one of
             // its dependencies.
             bool blockedByUserChoice{false};
+            // The dependencies it started with, while it runs.
+            // Initialized, so that designated initializers may leave it out.
+            // NOLINTNEXTLINE(readability-redundant-member-init)
+            DependencyIds dependencies{};
         };
+
+        /// What applying Enabled Choices changes now, by index of the
+        /// entries.
+        struct ChangePlan
+        {
+            std::set<std::size_t> toStop;
+            std::set<std::size_t> toStart;
+        };
+
+        /// Which Plugins would run with the current Enabled Choices, by
+        /// index; the Failed ones in @p retry would run again.
+        [[nodiscard]] std::vector<bool> wouldRun(
+            const std::set<std::size_t>& retry) const;
+
+        /// The dependencies the Plugin with the index would start with if
+        /// those in @p runs ran.
+        [[nodiscard]] DependencyIds wantedDependencies(
+            std::size_t index, const std::vector<bool>& runs) const;
+
+        /// The running Plugins that must stop, and the Plugins that must
+        /// start, so that those in @p runs run.
+        [[nodiscard]] ChangePlan planChanges(
+            const std::vector<bool>& runs) const;
+
+        /// Why the plan can't be carried out before a restart.
+        [[nodiscard]] QStringList objectionsTo(const ChangePlan& plan);
+
+        /// Stops and starts what the plan says.
+        /// @param changed the Plugins whose Enabled Choice changed.
+        /// @return the Plugins that failed to start.
+        [[nodiscard]] std::vector<PluginRecord> carryOut(
+            const ChangePlan& plan, const std::set<std::size_t>& changed);
+
+        /// Marks the Plugins that run but shouldn't, or the other way round,
+        /// or with other dependencies than they would get now.
+        void updateRestartMarkers();
+
+        /// Starts the startable Plugins in dependency order, or gives them
+        /// the reason why they don't run, after failing dependency cycles.
+        void startStartable();
 
         [[nodiscard]] std::optional<std::size_t> indexOf(
             const PluginId& id) const;

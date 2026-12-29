@@ -46,7 +46,10 @@ namespace aide
         bool enabled{true};
         /// Whether it is a Required Plugin, or a required dependency of one.
         bool required{false};
-        /// Whether a changed Enabled Choice takes effect only after a restart.
+        /// "Restart required": the Plugin runs and shouldn't, or the other way
+        /// round, or runs with other Optional Dependencies than it would get
+        /// now, because a changed Enabled Choice takes effect only after a
+        /// restart. Switching the choice back removes it.
         bool restartRequired{false};
         /// The Required Plugins that need it, directly or through other
         /// Plugins, which makes it required too; empty if the client requires

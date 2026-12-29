@@ -9,10 +9,10 @@
 #include <aide/notificationmanager.hpp>
 
 #include "actions/actionregistry.hpp"
+#include "fakepluginlist.hpp"
 #include "mockkeymappagewidget.hpp"
 #include "mocksettings.hpp"
 #include "nulllogger.hpp"
-#include "plugins/noplugins.hpp"
 #include "settings/appearancepage.hpp"
 #include "settings/keymap/keymappage.hpp"
 #include "settings/notifications/notificationssettingspage.hpp"
@@ -50,9 +50,9 @@ TEST_CASE("Built-in settings pages declare exactly the stable help topics",
     const NotificationsSettingsPage notificationsPage{notificationManager,
                                                       *settings};
 
-    const aide::core::NoPlugins plugins;
+    aide::test::FakePluginList plugins;
     const PluginsSettingsPage pluginsPage{
-        plugins, [](const QString& group) { return group; }, nullptr};
+        plugins, plugins, [](const QString& group) { return group; }, nullptr};
 
     const std::set<HelpTopicId> declared{
         appearancePage.helpTopicId(), keymapPage.helpTopicId(),

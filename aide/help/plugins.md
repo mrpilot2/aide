@@ -2,7 +2,8 @@
 
 Plugins add features to the application. The **Plugins** page of the Settings
 dialog lists every plugin that the application found when it started, shows
-whether it runs and, if it doesn't, why not.
+whether it runs and, if it doesn't, why not, and lets you enable and disable
+plugins.
 
 ## Open the page
 
@@ -21,16 +22,22 @@ The list on the left has these sections:
   belongs to, for example the tools for one kind of file.
 - **Other** comes last, with the plugins that name no group.
 
-Each row shows the plugin's name, version and vendor, and below them its
+Each row shows a check box, the plugin's name, version and vendor, and below
+them its
 status, for example "Running" or "Not running — Needs Charts, which is
 disabled". The colour of the status tells running plugins, disabled plugins
 and problems apart at a glance. A plugin that is listed under its file name
 has no usable name.
 
+A **changed, not applied** tag marks a plugin whose check box you changed
+without applying the change yet, and a **restart required** tag a plugin whose
+change takes effect only after a restart.
+
 A **Required by** tag marks a plugin that the application needs. "Required by
 the application" means that the application itself requires it; "Required by"
 followed by plugin names means that those required plugins need it. A
-required plugin runs even if it was disabled.
+required plugin runs even if it was disabled. Its check box is checked and
+can't be changed.
 
 ## Plugin states
 
@@ -45,6 +52,45 @@ required plugin runs even if it was disabled.
 
 A plugin that the application requires but can't find is listed as "Not
 running — Not installed".
+
+## Enable or disable a plugin
+
+1. Select or clear the check box in the plugin's row, or the **Enabled** check
+   box above its details.
+2. Choose **Apply** or **OK** to make the change. **Cancel** discards it.
+
+Until you apply them, an information banner above the list counts your
+changes, and each changed plugin is tagged "changed, not applied". The
+application keeps your choice when it restarts.
+
+Some changes affect other plugins, so the page asks before it makes them:
+
+- Disabling a plugin that other running plugins need also stops those plugins,
+  for example "Disabling Charts also stops Pie." They stay enabled and start
+  again as soon as you enable the plugin they need.
+- Enabling a plugin that needs disabled plugins asks "Also enable …?" for them.
+  Plugins it needs that can't run at all, for example because they aren't
+  installed, are listed as "These can't run: …".
+
+Confirm to change all of them; cancel to leave the check box as it was.
+
+Applied changes take effect immediately: a disabled plugin stops, and an
+enabled plugin starts. If a plugin fails to start, the page shows its error at
+once. A plugin that uses another one only if it is there restarts when you
+enable or disable that other plugin.
+
+## When a restart is required
+
+A change takes effect only after a restart of the application when a plugin it
+affects says that it starts and stops only with the application, or when a
+plugin can't stop right now, for example while it is saving a file. Then the
+application changes none of the affected plugins: it saves your choices, tags
+the plugins "restart required" and tells you why.
+
+A warning banner above the list names the plugins that need a restart. If the
+application can restart itself, the banner has a **Restart Now** button;
+otherwise quit and start the application yourself. If you switch a choice back
+before restarting, its "restart required" tag disappears.
 
 ## Plugin details
 
@@ -69,4 +115,5 @@ the names of its plugins.
 
 The application looks for plugins only when it starts, so a plugin that you
 install or remove appears or disappears after a restart. While the page is
-open, it updates whenever a plugin starts, stops or fails.
+open, it updates whenever a plugin starts, stops or fails, and keeps the
+changes you haven't applied yet.

@@ -285,7 +285,7 @@ A Plugin that the system can't load, because a library is missing or macOS refus
 
 ### Plugin Descriptor
 
-`plugin.json` is a JSON object whose values are texts, except `dependencies`:
+`plugin.json` is a JSON object whose values are texts, except `dependencies` and `requiresRestart`:
 
 | Field | Required | Rule |
 |-------|----------|------|
@@ -298,6 +298,7 @@ A Plugin that the system can't load, because a library is missing or macOS refus
 | `projectUrl`, `docsUrl` | no | `http` or `https` |
 | `copyright`, `license` | no | Preferably an SPDX identifier for `license` |
 | `dependencies` | no | The Plugins it needs, see [Plugin Dependencies](#plugin-dependencies) |
+| `requiresRestart` | no | `true` if enabling or disabling the Plugin takes effect only after a restart, see [The Plugins settings page](#the-plugins-settings-page) |
 
 A URL must not have a user name, and characters such as spaces must be percent-encoded.
 
@@ -359,11 +360,23 @@ With `Feature::Plugins` on, the Settings dialog has a built-in **Plugins** page,
 
 - **Needs attention** first: Plugins that are Failed, Invalid or Incompatible, Required Plugins that are missing, and Plugins that aren't running for a reason other than being disabled.
 - Then the Plugin Groups in alphabetical order, under the names you gave with `setPluginGroupDisplayName()`, and **Other** last for Plugins without a group.
-- Each row shows the name, version and vendor, the status coloured by the Theme's severity tokens, and a "Required by …" tag for Required Plugins.
+- Each row shows a check box with the Enabled Choice, the name, version and vendor, the status coloured by the Theme's severity tokens, and tags: "Required by …" for Required Plugins, whose check box is checked and disabled, "changed, not applied" and "restart required".
 - A detail pane shows the selected Plugin's status, description, version, vendor, group, Plugin ID, dependencies with their states, the Plugins that use it, its project and docs links (opened through your [URL launcher](#overriding-the-url-launcher)), copyright, license and library path.
 - The page's own search filters by name, Plugin ID, vendor, group, description and library file; the dialog's search finds the page by Plugin names.
 
-The page changes no Enabled Choice yet. Its Help Topic is `plugins`, and aIDE ships the End-User Help page `plugins.md` for it (see [Building the Help Site](../help/help-site.md)). The topic is declared only while the page exists, so an application without it needs no stub for `plugins`.
+The user's choices stay pending until **Apply** or **OK**; **Cancel** discards them. Disabling a Plugin whose running dependents stop too, or enabling one with disabled dependencies, asks first. At Apply, aIDE saves the choices and stops and starts the affected Plugins, dependents first; a Plugin whose Optional Dependency starts or stops restarts. It is all or nothing: if one of the affected Plugins declares `"requiresRestart": true` in its `plugin.json`, or its `cannotStopReason()` returns a reason, nothing stops or starts, and the Plugins are marked "restart required" until the next start or until the user switches the choices back.
+
+A warning banner names the Plugins that need a restart. aIDE never restarts the application. To offer **Restart Now** in that banner, pass a function that restarts it:
+
+```cpp
+config.setRestartFunction([] {
+    QProcess::startDetached(QCoreApplication::applicationFilePath(),
+                            QCoreApplication::arguments().mid(1));
+    QCoreApplication::quit();
+});
+```
+
+Its Help Topic is `plugins`, and aIDE ships the End-User Help page `plugins.md` for it (see [Building the Help Site](../help/help-site.md)). The topic is declared only while the page exists, so an application without it needs no stub for `plugins`.
 
 ## Overriding the URL launcher
 

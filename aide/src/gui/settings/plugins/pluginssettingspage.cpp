@@ -2,8 +2,10 @@
 
 #include <utility>
 
-#include <QHBoxLayout>
+#include <QCheckBox>
+#include <QCoreApplication>
 #include <QItemSelectionModel>
+#include <QMessageBox>
 #include <QPalette>
 #include <QScrollBar>
 #include <QSplitter>
@@ -14,7 +16,9 @@
 #include <aide/aideconstants.hpp>
 #include <aide/appearancemanager.hpp>
 #include <aide/gui/widgets/aidetreeview.hpp>
+#include <aide/gui/widgets/banner.hpp>
 #include <aide/gui/widgets/searchlineedit.hpp>
+#include <aide/notificationtype.hpp>
 #include <aide/pluginlistinterface.hpp>
 
 #include "appearance/designtokens.hpp"
@@ -24,12 +28,15 @@
 
 using aide::PluginId;
 using aide::constants::CONSTANTS;
+using aide::core::PluginChoiceCascade;
 using aide::core::PluginDetails;
 using aide::core::PluginListModel;
 using aide::core::PluginStatusTone;
 using aide::gui::PluginRowDelegate;
+using aide::gui::PluginsPagePrompts;
 using aide::gui::PluginsSettingsPage;
 using aide::widgets::AideTreeView;
+using aide::widgets::Banner;
 using aide::widgets::SearchLineEdit;
 
 namespace
@@ -64,22 +71,61 @@ namespace
         return QStringLiteral("<a href=\"%1\">%2</a>")
             .arg(escaped(url.toString()), escaped(text));
     }
+
+    // Asks the user with message boxes.
+    class MessageBoxPrompts : public PluginsPagePrompts
+    {
+    public:
+        explicit MessageBoxPrompts(QWidget* parent)
+            : m_parent{parent}
+        {}
+
+        bool confirm(const QString& text) override
+        {
+            return QMessageBox::question(m_parent, title(), text,
+                                         QMessageBox::Ok | QMessageBox::Cancel,
+                                         QMessageBox::Ok) == QMessageBox::Ok;
+        }
+
+        void inform(const QString& text) override
+        {
+            QMessageBox::information(m_parent, title(), text);
+        }
+
+        void warn(const QString& text) override
+        {
+            QMessageBox::warning(m_parent, title(), text);
+        }
+
+    private:
+        static QString title()
+        {
+            return QCoreApplication::translate("aide::gui::PluginsSettingsPage",
+                                               "Plugins");
+        }
+
+        QPointer<QWidget> m_parent;
+    };
 } // namespace
 
 PluginsSettingsPage::PluginsSettingsPage(
-    const PluginListInterface& plugins,
+    const PluginListInterface& plugins, core::PluginChoiceApplier& applier,
     core::PluginListModel::GroupDisplayName groupName,
     UrlLauncherPtr urlLauncher, const AppearanceManager* appearance,
     QWidget* parent)
     : QWidget(parent)
     , core::SettingsPage(CONSTANTS().SETTINGS_PLUGINS)
     , m_plugins(plugins)
+    , m_applier(applier)
     , m_urlLauncher(std::move(urlLauncher))
+    , m_prompts(std::make_unique<MessageBoxPrompts>(this))
     , m_appearance(appearance)
     , m_model(new PluginListModel(std::move(groupName), this))
     , m_search(new SearchLineEdit(this))
     , m_tree(new AideTreeView(this))
     , m_details(new QTextBrowser(this))
+    , m_enabled(new QCheckBox(tr("Enabled"), this))
+    , m_banners(new QVBoxLayout)
 {
     m_search->setPlaceholderText(
         tr("Search by name, ID, vendor, group, description or file"));
@@ -103,13 +149,20 @@ PluginsSettingsPage::PluginsSettingsPage(
     listLayout->addWidget(m_search);
     listLayout->addWidget(m_tree);
 
+    auto* detailPane   = new QWidget(this);
+    auto* detailLayout = new QVBoxLayout(detailPane);
+    detailLayout->setContentsMargins(0, 0, 0, 0);
+    detailLayout->addWidget(m_enabled);
+    detailLayout->addWidget(m_details);
+
     auto* splitter = new QSplitter(Qt::Horizontal, this);
     splitter->addWidget(list);
-    splitter->addWidget(m_details);
+    splitter->addWidget(detailPane);
     splitter->setStretchFactor(0, listStretch);
     splitter->setStretchFactor(1, detailsStretch);
 
-    auto* layout = new QHBoxLayout(this);
+    auto* layout = new QVBoxLayout(this);
+    layout->addLayout(m_banners);
     layout->addWidget(splitter);
 
     connect(m_search, &SearchLineEdit::textChanged, this,
@@ -125,6 +178,10 @@ PluginsSettingsPage::PluginsSettingsPage(
             });
     connect(&m_plugins, &PluginListInterface::pluginStateChanged, this,
             &PluginsSettingsPage::reload);
+    connect(m_model, &PluginListModel::enabledChoiceRequested, this,
+            &PluginsSettingsPage::requestChoice);
+    connect(m_enabled, &QCheckBox::clicked, this,
+            [this](bool checked) { requestChoice(selectedPlugin(), checked); });
     if (m_appearance != nullptr) {
         connect(m_appearance, &AppearanceManager::appearanceChanged, this,
                 [this] {
@@ -141,9 +198,21 @@ QWidget* PluginsSettingsPage::widget()
     return this;
 }
 
+void PluginsSettingsPage::setRestartFunction(std::function<void()> restart)
+{
+    m_restart = std::move(restart);
+    updateBanners();
+}
+
+void PluginsSettingsPage::setPrompts(
+    std::unique_ptr<PluginsPagePrompts> prompts)
+{
+    m_prompts = std::move(prompts);
+}
+
 bool PluginsSettingsPage::isModified() const
 {
-    return false;
+    return !m_model->pendingChoices().empty();
 }
 
 QStringList PluginsSettingsPage::groupTitles() const
@@ -158,10 +227,130 @@ aide::HelpTopicId PluginsSettingsPage::helpTopicId() const
 
 void PluginsSettingsPage::reset()
 {
+    m_model->clearPendingChoices();
     reload();
 }
 
-void PluginsSettingsPage::apply() {}
+void PluginsSettingsPage::apply()
+{
+    const auto pending = m_model->pendingChoices();
+    if (pending.empty()) { return; }
+    // Before applying: the Plugins that start and stop reload the page.
+    m_model->clearPendingChoices();
+    const auto applied = m_applier.applyChoices(pending);
+    reload();
+    tellAbout(applied);
+}
+
+void PluginsSettingsPage::requestChoice(const PluginId& id, bool enabled)
+{
+    if (id.isEmpty()) { return; }
+    const auto& all = m_model->plugins();
+    if (enabled) {
+        const auto cascade =
+            core::enablingCascade(id, all, m_model->pendingChoices());
+        if (confirmEnabling(cascade)) {
+            for (const auto& changed : cascade.changed) {
+                m_model->setPendingChoice(changed, true);
+            }
+        }
+    } else if (confirmDisabling(id, core::disablingCascade(id, all))) {
+        m_model->setPendingChoice(id, false);
+    }
+    updateBanners();
+    showDetails();
+}
+
+bool PluginsSettingsPage::confirmDisabling(const PluginId& id,
+                                           const PluginChoiceCascade& cascade)
+{
+    if (cascade.stopped.empty()) { return true; }
+    return m_prompts->confirm(tr("Disabling %1 also stops %2.")
+                                  .arg(core::pluginName(id, m_model->plugins()),
+                                       namesOf(cascade.stopped)));
+}
+
+bool PluginsSettingsPage::confirmEnabling(const PluginChoiceCascade& cascade)
+{
+    QStringList parts;
+    if (cascade.changed.size() > 1) {
+        parts << tr("Also enable %1?")
+                     .arg(namesOf({std::next(cascade.changed.begin()),
+                                   cascade.changed.end()}));
+    }
+    if (!cascade.cannotRun.empty()) {
+        parts << tr("These can't run: %1").arg(namesOf(cascade.cannotRun));
+    }
+    if (parts.isEmpty()) { return true; }
+    return m_prompts->confirm(parts.join(QStringLiteral("\n\n")));
+}
+
+QString PluginsSettingsPage::namesOf(const std::vector<PluginId>& ids) const
+{
+    QStringList names;
+    for (const auto& id : ids) {
+        names << core::pluginName(id, m_model->plugins());
+    }
+    return names.join(QStringLiteral(", "));
+}
+
+void PluginsSettingsPage::tellAbout(const core::AppliedChoices& applied)
+{
+    if (!applied.restartReasons.isEmpty()) {
+        m_prompts->inform(
+            tr("The changes take effect after a restart of the application:") +
+            QStringLiteral("\n") +
+            applied.restartReasons.join(QStringLiteral("\n")));
+    }
+    for (const auto& failure : applied.startFailures) {
+        m_prompts->warn(tr("%1 failed to start: %2")
+                            .arg(failure.displayName(), failure.reason));
+    }
+}
+
+void PluginsSettingsPage::updateBanners()
+{
+    delete m_pendingBanner;
+    delete m_restartBanner;
+
+    const auto pending = m_model->pendingChoices().size();
+    if (pending > 0) {
+        m_pendingBanner =
+            new Banner(NotificationType::Information,
+                       tr("Changes not applied: %1").arg(pending), this);
+        m_pendingBanner->setClosable(false);
+        m_banners->addWidget(m_pendingBanner);
+    }
+
+    QStringList names;
+    for (const auto& record : m_model->plugins()) {
+        if (record.restartRequired) { names << record.displayName(); }
+    }
+    if (!names.isEmpty()) {
+        m_restartBanner =
+            new Banner(NotificationType::Warning,
+                       tr("Restart the application to apply the changes to: %1")
+                           .arg(names.join(QStringLiteral(", "))),
+                       this);
+        m_restartBanner->setClosable(false);
+        if (m_restart) {
+            m_restartBanner->addAction(
+                {.title = tr("Restart Now"), .handler = m_restart});
+        }
+        m_banners->addWidget(m_restartBanner);
+    }
+}
+
+void PluginsSettingsPage::updateEnabledBox(
+    const std::optional<PluginRecord>& record)
+{
+    m_enabled->setVisible(record.has_value());
+    if (!record) { return; }
+    m_enabled->setChecked(m_model->isEnabled(*record));
+    m_enabled->setEnabled(PluginListModel::isChoosable(*record));
+    m_enabled->setToolTip(core::pluginTags(*record, m_model->plugins())
+                              .join(QStringLiteral(", ")));
+}
 
 bool PluginsSettingsPage::matches(const QString& pattern)
 {
@@ -180,6 +369,7 @@ void PluginsSettingsPage::reload()
     const auto scrollPosition = m_tree->verticalScrollBar()->value();
     m_model->setPlugins(m_plugins.plugins());
     restoreView(selected, scrollPosition);
+    updateBanners();
 }
 
 void PluginsSettingsPage::filter(const QString& pattern)
@@ -206,6 +396,7 @@ void PluginsSettingsPage::restoreView(const PluginId& id, int scrollPosition)
 void PluginsSettingsPage::showDetails()
 {
     const auto record = m_model->recordAt(m_tree->currentIndex());
+    updateEnabledBox(record);
     if (!record) {
         m_details->setHtml(
             coloured(tr("Select a plugin to see its details."),

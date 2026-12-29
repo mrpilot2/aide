@@ -408,9 +408,10 @@ TEST_CASE_METHOD(PluginManagerFixture,
                  names.push_back(context.descriptor().name());
                  return PluginStartResult::success();
              },
-         .onStop    = [&] { names.push_back(given->descriptor().name()); },
-         .onDestroy = {},
-         .loadError = {}});
+         .onStop       = [&] { names.push_back(given->descriptor().name()); },
+         .onDestroy    = {},
+         .loadError    = {},
+         .onCannotStop = {}});
     const auto manager = createManager();
 
     static_cast<void>(manager->startPlugins());

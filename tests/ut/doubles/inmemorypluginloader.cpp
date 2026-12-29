@@ -55,6 +55,12 @@ namespace
             if (m_hooks.onStop) { m_hooks.onStop(); }
         }
 
+        std::optional<QString> cannotStopReason() override
+        {
+            m_events->push_back("ask " + m_id);
+            return m_hooks.onCannotStop ? m_hooks.onCannotStop() : std::nullopt;
+        }
+
     private:
         std::string m_id;
         InMemoryPlugin m_hooks;

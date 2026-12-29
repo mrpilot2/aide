@@ -49,7 +49,8 @@ namespace aide::core
         QString libraryPath;
         /// The further reasons why the Plugin is Invalid or Incompatible.
         QStringList problems;
-        /// Whether enabling or disabling it takes effect after a restart.
+        /// Whether it declares that enabling or disabling it takes effect
+        /// only after a restart.
         bool requiresRestart{false};
     };
 

@@ -342,6 +342,14 @@
         <translation>%1 आवश्यक है, जो इंस्टॉल नहीं है</translation>
     </message>
     <message>
+        <source>%1 starts and stops only with the application</source>
+        <translation>%1 केवल एप्लिकेशन के साथ शुरू और बंद होता है</translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t stop now: %2</source>
+        <translation>%1 अभी बंद नहीं हो सकता: %2</translation>
+    </message>
+    <message>
         <source>Needs %1, which is invalid</source>
         <translation>%1 आवश्यक है, जो अमान्य है</translation>
     </message>
@@ -426,6 +434,14 @@
     <message>
         <source>Required by %1</source>
         <translation>%1 के लिए आवश्यक</translation>
+    </message>
+    <message>
+        <source>restart required</source>
+        <translation>पुनः आरंभ आवश्यक</translation>
+    </message>
+    <message>
+        <source>changed, not applied</source>
+        <translation>बदला गया, लागू नहीं</translation>
     </message>
 </context>
 <context>
@@ -852,6 +868,42 @@
     <message>
         <source>Plugins</source>
         <translation>प्लगइन</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>सक्षम</translation>
+    </message>
+    <message>
+        <source>Disabling %1 also stops %2.</source>
+        <translation>%1 को अक्षम करने से %2 भी बंद हो जाएगा।</translation>
+    </message>
+    <message>
+        <source>Also enable %1?</source>
+        <translation>%1 को भी सक्षम करें?</translation>
+    </message>
+    <message>
+        <source>These can&apos;t run: %1</source>
+        <translation>ये नहीं चल सकते: %1</translation>
+    </message>
+    <message>
+        <source>The changes take effect after a restart of the application:</source>
+        <translation>बदलाव एप्लिकेशन को पुनः आरंभ करने के बाद लागू होंगे:</translation>
+    </message>
+    <message>
+        <source>%1 failed to start: %2</source>
+        <translation>%1 शुरू नहीं हो सका: %2</translation>
+    </message>
+    <message>
+        <source>Changes not applied: %1</source>
+        <translation>लागू न किए गए बदलाव: %1</translation>
+    </message>
+    <message>
+        <source>Restart the application to apply the changes to: %1</source>
+        <translation>इनमें बदलाव लागू करने के लिए एप्लिकेशन को पुनः आरंभ करें: %1</translation>
+    </message>
+    <message>
+        <source>Restart Now</source>
+        <translation>अभी पुनः आरंभ करें</translation>
     </message>
     <message>
         <source>Select a plugin to see its details.</source>

@@ -342,6 +342,14 @@
         <translation></translation>
     </message>
     <message>
+        <source>%1 starts and stops only with the application</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%1 can&apos;t stop now: %2</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Needs %1, which is invalid</source>
         <translation></translation>
     </message>
@@ -421,6 +429,14 @@
     </message>
     <message>
         <source>Required by %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>restart required</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>changed, not applied</source>
         <translation></translation>
     </message>
 </context>
@@ -847,6 +863,42 @@
     </message>
     <message>
         <source>Plugins</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Disabling %1 also stops %2.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Also enable %1?</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>These can&apos;t run: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The changes take effect after a restart of the application:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%1 failed to start: %2</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Changes not applied: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Restart the application to apply the changes to: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Restart Now</source>
         <translation></translation>
     </message>
     <message>

@@ -1,3 +1,4 @@
+#include <functional>
 #include <map>
 #include <set>
 #include <utility>
@@ -197,6 +198,16 @@ public:
 
     [[nodiscard]] const PluginSdkInfo& pluginSdk() const { return m_pluginSdk; }
 
+    void setRestartFunction(std::function<void()> restart)
+    {
+        m_restartFunction = std::move(restart);
+    }
+
+    [[nodiscard]] const std::function<void()>& restartFunction() const
+    {
+        return m_restartFunction;
+    }
+
 private:
     // Single source of truth for per-feature defaults; a default-off entry
     // makes a feature opt-in without changing the public semantics.
@@ -228,6 +239,7 @@ private:
     PluginRules m_pluginRules;
     std::map<QString, QString> m_pluginGroupNames;
     PluginSdkInfo m_pluginSdk;
+    std::function<void()> m_restartFunction;
 };
 
 ApplicationConfig::ApplicationConfig()
@@ -421,4 +433,16 @@ ApplicationConfig& ApplicationConfig::setPluginSdk(const PluginSdkInfo& sdk)
 aide::PluginSdkInfo ApplicationConfig::pluginSdk() const
 {
     return m_impl->pluginSdk();
+}
+
+ApplicationConfig& ApplicationConfig::setRestartFunction(
+    std::function<void()> restart)
+{
+    m_impl->setRestartFunction(std::move(restart));
+    return *this;
+}
+
+std::function<void()> ApplicationConfig::restartFunction() const
+{
+    return m_impl->restartFunction();
 }

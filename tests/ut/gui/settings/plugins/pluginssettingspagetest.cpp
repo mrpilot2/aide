@@ -1,14 +1,19 @@
 #include <memory>
+#include <vector>
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <QCheckBox>
+#include <QLabel>
 #include <QLineEdit>
 #include <QTextBrowser>
+#include <QToolButton>
 #include <QTreeView>
 #include <QUrl>
 
 #include <aide/aideconstants.hpp>
 #include <aide/appearancemanager.hpp>
+#include <aide/gui/widgets/banner.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/plugindescriptor.hpp>
 
@@ -16,21 +21,31 @@
 #include "mocksettings.hpp"
 #include "mockurllauncher.hpp"
 #include "pluginrecords.hpp"
+#include "settings/plugins/pluginchoices.hpp"
 #include "settings/plugins/pluginlistmodel.hpp"
+#include "settings/plugins/pluginspageprompts.hpp"
 #include "settings/plugins/pluginssettingspage.hpp"
 
 using aide::AppearanceManager;
 using aide::HelpTopicId;
+using aide::PluginDependency;
 using aide::PluginDescriptor;
 using aide::PluginId;
+using aide::PluginRecord;
 using aide::PluginState;
 using aide::constants::CONSTANTS;
+using aide::core::AppliedChoices;
+using aide::core::PendingChoices;
 using aide::core::PluginListModel;
+using aide::gui::PluginsPagePrompts;
 using aide::gui::PluginsSettingsPage;
+using aide::test::disabled;
 using aide::test::FakePluginList;
 using aide::test::MockSettings;
 using aide::test::MockUrlLauncher;
 using aide::test::pluginRecord;
+using aide::test::withState;
+using aide::widgets::Banner;
 
 namespace
 {
@@ -65,6 +80,86 @@ namespace
         return page.widget()->findChild<QTextBrowser*>()->toPlainText();
     }
 
+    // Answers the page's questions with answer and records what it said.
+    class FakePrompts : public PluginsPagePrompts
+    {
+    public:
+        bool confirm(const QString& text) override
+        {
+            questions << text;
+            return answer;
+        }
+
+        void inform(const QString& text) override { information << text; }
+
+        void warn(const QString& text) override { warnings << text; }
+
+        bool answer{true};
+        QStringList questions;
+        QStringList information;
+        QStringList warnings;
+    };
+
+    // The page's prompts, which it owns.
+    FakePrompts& fakePrompts(PluginsSettingsPage& page)
+    {
+        auto prompts = std::make_unique<FakePrompts>();
+        auto& result = *prompts;
+        page.setPrompts(std::move(prompts));
+        return result;
+    }
+
+    PluginListModel& modelOf(PluginsSettingsPage& page)
+    {
+        return dynamic_cast<PluginListModel&>(*pluginTree(page).model());
+    }
+
+    // Clicks the plugin's check box in its row.
+    void setChecked(PluginsSettingsPage& page, const char* id, bool checked)
+    {
+        auto& model = modelOf(page);
+        static_cast<void>(model.setData(model.indexOf(PluginId{id}),
+                                        checked ? Qt::Checked : Qt::Unchecked,
+                                        Qt::CheckStateRole));
+    }
+
+    bool isChecked(PluginsSettingsPage& page, const char* id)
+    {
+        return modelOf(page)
+                   .indexOf(PluginId{id})
+                   .data(Qt::CheckStateRole)
+                   .toInt() == Qt::Checked;
+    }
+
+    QStringList bannerTexts(PluginsSettingsPage& page)
+    {
+        QStringList texts;
+        for (const auto* banner : page.widget()->findChildren<Banner*>()) {
+            for (const auto* label : banner->findChildren<QLabel*>()) {
+                if (!label->text().isEmpty()) { texts << label->text(); }
+            }
+        }
+        return texts;
+    }
+
+    QToolButton* restartButton(PluginsSettingsPage& page)
+    {
+        for (auto* button : page.widget()->findChildren<QToolButton*>()) {
+            if (button->text() == "Restart Now") { return button; }
+        }
+        return nullptr;
+    }
+
+    PluginRecord dependent(const char* id, const char* name,
+                           const char* dependency)
+    {
+        PluginDescriptor::OptionalFields fields;
+        fields.dependencies = {PluginDependency{.id = PluginId{dependency},
+                                                .minimumVersion = {},
+                                                .optional       = false}};
+        return pluginRecord(id, name, fields);
+    }
+
     FakePluginList twoPlugins()
     {
         PluginDescriptor::OptionalFields fields;
@@ -75,11 +170,11 @@ namespace
     }
 } // namespace
 
-TEST_CASE("The Plugins page is aIDE's read-only page with its own Help Topic",
+TEST_CASE("The Plugins page is aIDE's page with its own Help Topic",
           "[PluginsSettingsPage]")
 {
-    const auto plugins = twoPlugins();
-    const PluginsSettingsPage page{plugins, sameName,
+    auto plugins = twoPlugins();
+    const PluginsSettingsPage page{plugins, plugins, sameName,
                                    std::make_shared<MockUrlLauncher>()};
 
     REQUIRE(page.group() == CONSTANTS().SETTINGS_PLUGINS);
@@ -91,8 +186,8 @@ TEST_CASE("The Plugins page is aIDE's read-only page with its own Help Topic",
 TEST_CASE("The settings search finds the Plugins page by plugin names",
           "[PluginsSettingsPage]")
 {
-    const auto plugins = twoPlugins();
-    PluginsSettingsPage page{plugins, sameName,
+    auto plugins = twoPlugins();
+    PluginsSettingsPage page{plugins, plugins, sameName,
                              std::make_shared<MockUrlLauncher>()};
 
     REQUIRE(page.matches("grep"));
@@ -103,8 +198,8 @@ TEST_CASE("The settings search finds the Plugins page by plugin names",
 TEST_CASE("The Plugins page shows the selected plugin's details",
           "[PluginsSettingsPage]")
 {
-    const auto plugins = twoPlugins();
-    PluginsSettingsPage page{plugins, sameName,
+    auto plugins = twoPlugins();
+    PluginsSettingsPage page{plugins, plugins, sameName,
                              std::make_shared<MockUrlLauncher>()};
 
     selectPlugin(page, "com.acme.pie");
@@ -116,9 +211,9 @@ TEST_CASE("The Plugins page shows the selected plugin's details",
 TEST_CASE("The Plugins page opens a plugin's links with the URL launcher",
           "[PluginsSettingsPage]")
 {
-    const auto plugins  = twoPlugins();
+    auto plugins        = twoPlugins();
     const auto launcher = std::make_shared<MockUrlLauncher>();
-    PluginsSettingsPage page{plugins, sameName, launcher};
+    PluginsSettingsPage page{plugins, plugins, sameName, launcher};
     selectPlugin(page, "com.acme.pie");
 
     emit page.widget()->findChild<QTextBrowser*>()->anchorClicked(
@@ -131,7 +226,7 @@ TEST_CASE("The Plugins page follows Plugin State changes",
           "[PluginsSettingsPage]")
 {
     auto plugins = twoPlugins();
-    PluginsSettingsPage page{plugins, sameName,
+    PluginsSettingsPage page{plugins, plugins, sameName,
                              std::make_shared<MockUrlLauncher>()};
     selectPlugin(page, "com.acme.pie");
 
@@ -145,8 +240,8 @@ TEST_CASE("The Plugins page follows Plugin State changes",
 
 TEST_CASE("The Plugins page has its own search", "[PluginsSettingsPage]")
 {
-    const auto plugins = twoPlugins();
-    PluginsSettingsPage page{plugins, sameName,
+    auto plugins = twoPlugins();
+    PluginsSettingsPage page{plugins, plugins, sameName,
                              std::make_shared<MockUrlLauncher>()};
 
     page.widget()->findChild<QLineEdit*>()->setText("round");
@@ -160,7 +255,7 @@ TEST_CASE("The Plugins page paints its rows in the Theme's colours",
 {
     auto plugins = twoPlugins();
     const AppearanceManager appearance{std::make_shared<MockSettings>()};
-    PluginsSettingsPage page{plugins, sameName,
+    PluginsSettingsPage page{plugins, plugins, sameName,
                              std::make_shared<MockUrlLauncher>(), &appearance};
     plugins.changeState(PluginId{"org.other.grep"}, PluginState::Failed,
                         "start() failed");
@@ -171,4 +266,189 @@ TEST_CASE("The Plugins page paints its rows in the Theme's colours",
 
     // The failed plugin comes first, under Needs attention.
     REQUIRE(detailText(page).contains("Failed — start() failed"));
+}
+
+TEST_CASE("An unchecked plugin is pending until Apply", "[PluginsSettingsPage]")
+{
+    auto plugins = twoPlugins();
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+
+    setChecked(page, "com.acme.pie", false);
+
+    REQUIRE(page.isModified());
+    REQUIRE_FALSE(isChecked(page, "com.acme.pie"));
+    REQUIRE(modelOf(page)
+                .indexOf(PluginId{"com.acme.pie"})
+                .data(PluginListModel::TagsRole)
+                .toStringList() == QStringList{"changed, not applied"});
+    REQUIRE(bannerTexts(page) == QStringList{"Changes not applied: 1"});
+    REQUIRE(plugins.applied().empty());
+
+    page.apply();
+
+    REQUIRE(plugins.applied() ==
+            std::vector<PendingChoices>{{{PluginId{"com.acme.pie"}, false}}});
+    REQUIRE_FALSE(page.isModified());
+    REQUIRE_FALSE(isChecked(page, "com.acme.pie"));
+    REQUIRE(bannerTexts(page).isEmpty());
+}
+
+TEST_CASE("Reset discards the pending choices", "[PluginsSettingsPage]")
+{
+    auto plugins = twoPlugins();
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+    setChecked(page, "com.acme.pie", false);
+
+    page.reset();
+
+    REQUIRE_FALSE(page.isModified());
+    REQUIRE(isChecked(page, "com.acme.pie"));
+    REQUIRE(bannerTexts(page).isEmpty());
+    page.apply();
+    REQUIRE(plugins.applied().empty());
+}
+
+TEST_CASE("The detail pane's check box changes the selected plugin's choice",
+          "[PluginsSettingsPage]")
+{
+    auto plugins = twoPlugins();
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+    selectPlugin(page, "com.acme.pie");
+    auto& box = *page.widget()->findChild<QCheckBox*>();
+    REQUIRE(box.isChecked());
+
+    box.click();
+
+    REQUIRE_FALSE(isChecked(page, "com.acme.pie"));
+    REQUIRE(page.isModified());
+    REQUIRE_FALSE(box.isChecked());
+}
+
+TEST_CASE("A Required Plugin's check boxes are checked and locked",
+          "[PluginsSettingsPage]")
+{
+    auto required     = pluginRecord("com.acme.core", "Core");
+    required.required = true;
+    FakePluginList plugins{{required}};
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+    selectPlugin(page, "com.acme.core");
+
+    const auto& box = *page.widget()->findChild<QCheckBox*>();
+    REQUIRE(box.isChecked());
+    REQUIRE_FALSE(box.isEnabled());
+    REQUIRE(box.toolTip() == "Required by the application");
+    REQUIRE_FALSE(modelOf(page)
+                      .flags(modelOf(page).indexOf(PluginId{"com.acme.core"}))
+                      .testFlag(Qt::ItemIsUserCheckable));
+}
+
+TEST_CASE("Disabling a plugin asks before it stops its dependents",
+          "[PluginsSettingsPage]")
+{
+    FakePluginList plugins{
+        {pluginRecord("com.acme.core", "Core"),
+         dependent("com.acme.charts", "Charts", "com.acme.core")}};
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+    auto& prompts = fakePrompts(page);
+
+    SECTION("cancelling restores the check box")
+    {
+        prompts.answer = false;
+        setChecked(page, "com.acme.core", false);
+
+        REQUIRE(prompts.questions ==
+                QStringList{"Disabling Core also stops Charts."});
+        REQUIRE(isChecked(page, "com.acme.core"));
+        REQUIRE_FALSE(page.isModified());
+    }
+    SECTION("confirming disables only the plugin itself")
+    {
+        setChecked(page, "com.acme.core", false);
+        page.apply();
+
+        REQUIRE(plugins.applied() == std::vector<PendingChoices>{
+                                         {{PluginId{"com.acme.core"}, false}}});
+    }
+}
+
+TEST_CASE("Enabling a plugin asks to enable its disabled dependencies",
+          "[PluginsSettingsPage]")
+{
+    FakePluginList plugins{
+        {disabled(pluginRecord("com.acme.core", "Core")),
+         disabled(dependent("com.acme.charts", "Charts", "com.acme.core")),
+         disabled(dependent("com.acme.pie", "Pie", "com.acme.missing"))}};
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+    auto& prompts = fakePrompts(page);
+
+    SECTION("confirming enables the whole set")
+    {
+        setChecked(page, "com.acme.charts", true);
+
+        REQUIRE(prompts.questions == QStringList{"Also enable Core?"});
+        REQUIRE(modelOf(page).pendingChoices() ==
+                PendingChoices{{PluginId{"com.acme.charts"}, true},
+                               {PluginId{"com.acme.core"}, true}});
+        REQUIRE(bannerTexts(page) == QStringList{"Changes not applied: 2"});
+    }
+    SECTION("dependencies that can't run are stated")
+    {
+        setChecked(page, "com.acme.pie", true);
+
+        REQUIRE(prompts.questions ==
+                QStringList{"These can't run: com.acme.missing"});
+    }
+}
+
+TEST_CASE("Apply shows why changes wait for a restart and start failures",
+          "[PluginsSettingsPage]")
+{
+    auto plugins = twoPlugins();
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+    auto& prompts = fakePrompts(page);
+    plugins.setNextResult(AppliedChoices{
+        .restartReasons = {"Grep can't stop now: Searching"},
+        .startFailures  = {withState(pluginRecord("com.acme.pie", "Pie"),
+                                     PluginState::Failed, "No license")}});
+    setChecked(page, "com.acme.pie", false);
+
+    page.apply();
+
+    REQUIRE(prompts.information ==
+            QStringList{"The changes take effect after a restart of the "
+                        "application:\nGrep can't stop now: Searching"});
+    REQUIRE(prompts.warnings == QStringList{"Pie failed to start: No license"});
+}
+
+TEST_CASE("A warning banner names the plugins that need a restart",
+          "[PluginsSettingsPage]")
+{
+    auto plugins = twoPlugins();
+    plugins.setRestartRequiredOnApply(true);
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+    setChecked(page, "com.acme.pie", false);
+    page.apply();
+
+    REQUIRE(
+        bannerTexts(page) ==
+        QStringList{"Restart the application to apply the changes to: Pie"});
+    REQUIRE(restartButton(page) == nullptr);
+
+    SECTION("with Restart Now if the client can restart")
+    {
+        int restarts{0};
+        page.setRestartFunction([&restarts] { ++restarts; });
+
+        restartButton(page)->click();
+
+        REQUIRE(restarts == 1);
+    }
 }

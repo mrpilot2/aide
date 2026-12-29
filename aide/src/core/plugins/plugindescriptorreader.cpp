@@ -176,6 +176,17 @@ namespace
             return {};
         }
 
+        // False if the field is missing; a value other than true or false is
+        // ignored with a warning.
+        bool optionalFlag(const QString& field)
+        {
+            const auto value = take(field);
+            if (value.isUndefined()) { return false; }
+            if (value.isBool()) { return value.toBool(); }
+            addWarning(field, value);
+            return false;
+        }
+
         // The best translation of the field, given as "<field>[<language>]",
         // or @p untranslated.
         QString translated(const QString& field, const QString& untranslated,
@@ -322,7 +333,9 @@ namespace
                 QUrl{reader.optional(QStringLiteral("docsUrl"), isWebUrl)},
             .copyright = reader.optional(QStringLiteral("copyright"), isText),
             .license   = reader.optional(QStringLiteral("license"), isText),
-            .dependencies = reader.dependencies(id)};
+            .dependencies = reader.dependencies(id),
+            .requiresRestart =
+                reader.optionalFlag(QStringLiteral("requiresRestart"))};
     }
 } // namespace
 

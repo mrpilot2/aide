@@ -4,6 +4,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -27,6 +28,8 @@ namespace aide::test
         std::function<void()> onDestroy;
         /// Set to make loading the library fail with this text.
         QString loadError;
+        /// What cannotStopReason() returns; nothing if it isn't set.
+        std::function<std::optional<QString>()> onCannotStop;
     };
 
     /**
@@ -76,8 +79,8 @@ namespace aide::test
         void addMisplacedLibrary(const QString& installLocation,
                                  const QString& path);
 
-        /// "load <id>", "start <id>", "stop <id>" and "destroy <id>", in
-        /// the order they happened.
+        /// "load <id>", "start <id>", "ask <id>" (cannotStopReason()), "stop
+        /// <id>" and "destroy <id>", in the order they happened.
         [[nodiscard]] const std::vector<std::string>& events() const;
 
         [[nodiscard]] core::InstallLocationContent findLibraries(

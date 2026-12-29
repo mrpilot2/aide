@@ -36,8 +36,59 @@ void PluginListModel::setPlugins(std::vector<PluginRecord> plugins)
 {
     beginResetModel();
     m_plugins = std::move(plugins);
+    std::erase_if(m_pending, [this](const auto& choice) {
+        const auto it =
+            std::ranges::find_if(m_plugins, [&choice](const auto& record) {
+                return record.descriptor.id() == choice.first;
+            });
+        return it == m_plugins.end() || it->enabled == choice.second ||
+               !isChoosable(*it);
+    });
     rebuildSections();
     endResetModel();
+}
+
+void PluginListModel::setPendingChoice(const PluginId& id, bool enabled)
+{
+    const auto it = std::ranges::find_if(m_plugins, [&id](const auto& record) {
+        return record.descriptor.id() == id;
+    });
+    if (it == m_plugins.end() || !isChoosable(*it)) { return; }
+    if (it->enabled == enabled) {
+        m_pending.erase(id);
+    } else {
+        m_pending[id] = enabled;
+    }
+    if (const auto index = indexOf(id); index.isValid()) {
+        emit dataChanged(index, index);
+    }
+}
+
+const aide::core::PendingChoices& PluginListModel::pendingChoices() const
+{
+    return m_pending;
+}
+
+void PluginListModel::clearPendingChoices()
+{
+    const auto pending = std::exchange(m_pending, {});
+    for (const auto& [id, enabled] : pending) {
+        if (const auto index = indexOf(id); index.isValid()) {
+            emit dataChanged(index, index);
+        }
+    }
+}
+
+bool PluginListModel::isEnabled(const PluginRecord& record) const
+{
+    if (record.required) { return true; }
+    const auto it = m_pending.find(record.descriptor.id());
+    return it == m_pending.end() ? record.enabled : it->second;
+}
+
+bool PluginListModel::isChoosable(const PluginRecord& record)
+{
+    return !record.required && !record.descriptor.id().isEmpty();
 }
 
 const std::vector<PluginRecord>& PluginListModel::plugins() const
@@ -142,8 +193,16 @@ QVariant PluginListModel::data(const QModelIndex& index, int role) const
         return pluginStatusText(*record);
     case ToneRole:
         return QVariant::fromValue(pluginStatusTone(*record));
+    case Qt::CheckStateRole:
+        return isEnabled(*record) ? Qt::Checked : Qt::Unchecked;
     case TagsRole:
-        return pluginTags(*record, m_plugins);
+    {
+        auto tags = pluginTags(*record, m_plugins);
+        if (m_pending.contains(record->descriptor.id())) {
+            tags << pluginChangedTag();
+        }
+        return tags;
+    }
     default:
         return {};
     }
@@ -153,7 +212,26 @@ Qt::ItemFlags PluginListModel::flags(const QModelIndex& index) const
 {
     if (!index.isValid()) { return Qt::NoItemFlags; }
     if (index.internalId() == sectionId) { return Qt::ItemIsEnabled; }
+    const auto* record = pluginAt(index);
+    if (record != nullptr && isChoosable(*record)) {
+        return Qt::ItemIsEnabled | Qt::ItemIsSelectable |
+               Qt::ItemIsUserCheckable;
+    }
     return Qt::ItemIsEnabled | Qt::ItemIsSelectable;
+}
+
+bool PluginListModel::setData(const QModelIndex& index, const QVariant& value,
+                              int role)
+{
+    const auto* record = pluginAt(index);
+    if (role != Qt::CheckStateRole || record == nullptr ||
+        !isChoosable(*record)) {
+        return false;
+    }
+    // A copy: whoever handles the signal may replace the Plugins.
+    const auto id = record->descriptor.id();
+    emit enabledChoiceRequested(id, value.toInt() == Qt::Checked);
+    return false;
 }
 
 void PluginListModel::rebuildSections()
