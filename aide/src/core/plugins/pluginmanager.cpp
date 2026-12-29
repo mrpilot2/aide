@@ -920,11 +920,15 @@ void PluginManager::stop(Entry& entry)
     emit pluginStateChanged(entry.record.descriptor.id());
 }
 
-void PluginManager::startStartable()
+void PluginManager::startStartable(const std::set<std::size_t>* only)
 {
     failCycles();
     for (auto* entry : startOrder()) {
-        if (!isStartable(entry->record)) { continue; }
+        const auto index = static_cast<std::size_t>(entry - m_entries.data());
+        if (!isStartable(entry->record) ||
+            (only != nullptr && !only->contains(index))) {
+            continue;
+        }
         if (const auto why = whyBlocked(*entry)) {
             block(*entry, *why);
         } else {
@@ -985,7 +989,7 @@ aide::core::AppliedChoices PluginManager::applyChoices(
                 retry.insert(index);
             }
         }
-        const auto plan       = planChanges(wouldRun(retry));
+        const auto plan       = planChanges(wouldRun(retry), changed);
         result.restartReasons = objectionsTo(plan);
         if (result.restartReasons.isEmpty()) {
             result.startFailures = carryOut(plan, changed);
@@ -1059,12 +1063,35 @@ aide::core::DependencyIds PluginManager::wantedDependencies(
     return wanted;
 }
 
-PluginManager::ChangePlan PluginManager::planChanges(
-    const std::vector<bool>& runs) const
+std::set<std::size_t> PluginManager::withDependents(
+    const std::set<std::size_t>& changed) const
 {
-    ChangePlan plan;
+    std::set<std::size_t> result{changed};
+    std::deque<std::size_t> queue{changed.begin(), changed.end()};
+    while (!queue.empty()) {
+        const auto& id = m_entries[queue.front()].record.descriptor.id();
+        queue.pop_front();
+        for (std::size_t i = 0; i < m_entries.size(); ++i) {
+            const auto& dependencies =
+                m_entries[i].record.descriptor.dependencies();
+            const bool depends = std::ranges::any_of(
+                dependencies,
+                [&id](const auto& dependency) { return dependency.id == id; });
+            if (depends && result.insert(i).second) { queue.push_back(i); }
+        }
+    }
+    return result;
+}
+
+PluginManager::ChangePlan PluginManager::planChanges(
+    const std::vector<bool>& runs, const std::set<std::size_t>& changed) const
+{
+    ChangePlan plan{.affected = withDependents(changed),
+                    .toStop   = {},
+                    .toStart  = {}};
     for (const auto* entry : m_runOrder) {
         const auto index = static_cast<std::size_t>(entry - m_entries.data());
+        if (!plan.affected.contains(index)) { continue; }
         if (!runs[index] ||
             entry->dependencies != wantedDependencies(index, runs)) {
             plan.toStop.insert(index);
@@ -1092,7 +1119,7 @@ PluginManager::ChangePlan PluginManager::planChanges(
         }
     }
 
-    for (std::size_t i = 0; i < m_entries.size(); ++i) {
+    for (const auto i : plan.affected) {
         if (runs[i] && (m_entries[i].record.state != PluginState::Running ||
                         plan.toStop.contains(i))) {
             plan.toStart.insert(i);
@@ -1168,7 +1195,7 @@ std::vector<PluginRecord> PluginManager::carryOut(
             wasFailed.insert(entry.record.descriptor.id());
         }
     }
-    startStartable();
+    startStartable(&plan.affected);
 
     std::vector<PluginRecord> failures;
     for (const auto index : plan.toStart) {

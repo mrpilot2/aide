@@ -46,13 +46,15 @@ namespace
         return !dependency.accepts(record->descriptor.version());
     }
 
-    bool isEnabled(const PluginRecord& record, const PendingChoices& pending)
-    {
-        if (record.required) { return true; }
-        const auto it = pending.find(record.descriptor.id());
-        return it == pending.end() ? record.enabled : it->second;
-    }
 } // namespace
+
+bool aide::core::pendingOrEnabled(const PluginRecord& record,
+                                  const PendingChoices& pending)
+{
+    if (record.required) { return true; }
+    const auto it = pending.find(record.descriptor.id());
+    return it == pending.end() ? record.enabled : it->second;
+}
 
 PluginChoiceCascade aide::core::disablingCascade(
     const PluginId& id, const std::vector<PluginRecord>& all)
@@ -101,7 +103,7 @@ PluginChoiceCascade aide::core::enablingCascade(
                 cascade.cannotRun.push_back(dependency.id);
                 continue;
             }
-            if (!isEnabled(*record, pending)) {
+            if (!pendingOrEnabled(*record, pending)) {
                 cascade.changed.push_back(dependency.id);
             }
             queue.push_back(dependency.id);

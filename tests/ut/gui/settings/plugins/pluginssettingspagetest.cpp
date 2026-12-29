@@ -325,6 +325,7 @@ TEST_CASE("The detail pane's check box changes the selected plugin's choice",
     REQUIRE_FALSE(isChecked(page, "com.acme.pie"));
     REQUIRE(page.isModified());
     REQUIRE_FALSE(box.isChecked());
+    REQUIRE(detailText(page).contains("changed, not applied"));
 }
 
 TEST_CASE("A Required Plugin's check boxes are checked and locked",
