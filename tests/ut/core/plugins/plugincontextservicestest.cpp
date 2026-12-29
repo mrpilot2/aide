@@ -84,7 +84,10 @@ namespace
             loader.addPlugin("/plugins", "com.acme.b", std::move(plugin));
         }
 
+        // Used by the tests, which cppcheck doesn't see.
+        // cppcheck-suppress unusedStructMember
         Greeter greeter;
+        // cppcheck-suppress unusedStructMember
         GreeterV2 greeterV2;
         Counter counter;
         Counter* found{nullptr};

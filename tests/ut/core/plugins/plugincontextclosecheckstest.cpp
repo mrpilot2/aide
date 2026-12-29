@@ -34,10 +34,13 @@ namespace
         }
 
         // A plugin whose start() registers a Close Check named after it.
-        InMemoryPlugin checkingPlugin(const std::string& name)
+        InMemoryPlugin checkingPlugin(std::string name)
         {
             InMemoryPlugin plugin;
-            plugin.onStart = [this, name](PluginContext& given) {
+            // Not [name], which would make a const member that moving the
+            // lambda copies.
+            plugin.onStart = [this,
+                              name = std::move(name)](PluginContext& given) {
                 given.closeChecks().registerCloseCheck(check(name));
                 return PluginStartResult::success();
             };
