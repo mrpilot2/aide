@@ -371,7 +371,7 @@
     </message>
     <message>
         <source>Plugins that failed to start</source>
-        <translation>प्लगइन जो प्रारंभ नहीं हो सके</translation>
+        <translation type="vanished">प्लगइन जो प्रारंभ नहीं हो सके</translation>
     </message>
 </context>
 <context>

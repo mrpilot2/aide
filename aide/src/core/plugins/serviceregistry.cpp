@@ -36,9 +36,8 @@ bool ServiceRegistry::publishForPlugin(const ServiceId& id, void* service,
     return add(id, service, provider);
 }
 
-void* ServiceRegistry::find(
-    const ServiceId& id, std::string_view requester,
-    const std::set<std::string, std::less<>>& dependencies) const
+void* ServiceRegistry::find(const ServiceId& id, std::string_view requester,
+                            const DependencyIds& dependencies) const
 {
     const auto found = m_services.find(keyOf(id));
     if (found != m_services.end()) {
@@ -49,8 +48,9 @@ void* ServiceRegistry::find(
         }
         m_logger->warn(
             "Plugin {} found no Service {} version {}: plugin {} publishes it, "
-            "which isn't among its running dependencies; declare a dependency "
-            "on {} in its plugin.json",
+            "which isn't among its running dependencies in their version "
+            "range; if it doesn't declare one, declare a dependency on {} in "
+            "its plugin.json",
             requester, id.id, id.version, provider, provider);
         return nullptr;
     }

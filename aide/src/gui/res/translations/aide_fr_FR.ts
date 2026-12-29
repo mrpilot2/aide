@@ -371,7 +371,7 @@
     </message>
     <message>
         <source>Plugins that failed to start</source>
-        <translation>Plugins n’ayant pas pu démarrer</translation>
+        <translation type="vanished">Plugins n’ayant pas pu démarrer</translation>
     </message>
 </context>
 <context>

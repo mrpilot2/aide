@@ -13,7 +13,7 @@ using aide::core::PluginServices;
 
 PluginServices::PluginServices(const ContributionGate& gate,
                                ServiceRegistry& registry,
-                               std::set<std::string, std::less<>> dependencies)
+                               DependencyIds dependencies)
     : m_gate{gate}
     , m_registry{registry}
     , m_dependencies{std::move(dependencies)}

@@ -25,7 +25,7 @@ namespace
         return HierarchicalId("aide")("plugins");
     }
 
-    // The line of a plugin.
+    // "<name>: <reason>", the name marked if the plugin is required.
     QString lineOf(const PluginRecord& plugin)
     {
         const auto name =
@@ -67,16 +67,7 @@ void PluginProblemsNotifier::notify(
     const std::vector<PluginRecord>& notRunning) const
 {
     notifyIncompatible(plugins);
-    notifyFailed(plugins);
-
-    QStringList lines;
-    for (const auto& plugin : notRunning) {
-        lines.append(lineOf(plugin));
-    }
-    post(NotificationType::Warning,
-         QCoreApplication::translate("aide::core::PluginProblemsNotifier",
-                                     "Plugins that can't run"),
-         lines);
+    notifyCantRun(plugins, notRunning);
 }
 
 void PluginProblemsNotifier::notifyIncompatible(
@@ -100,13 +91,18 @@ void PluginProblemsNotifier::notifyIncompatible(
          reasons(plugins, PluginState::Incompatible));
 }
 
-void PluginProblemsNotifier::notifyFailed(
-    const std::vector<PluginRecord>& plugins) const
+void PluginProblemsNotifier::notifyCantRun(
+    const std::vector<PluginRecord>& plugins,
+    const std::vector<PluginRecord>& notRunning) const
 {
+    auto lines = reasons(plugins, PluginState::Failed);
+    for (const auto& plugin : notRunning) {
+        lines.append(lineOf(plugin));
+    }
     post(NotificationType::Error,
          QCoreApplication::translate("aide::core::PluginProblemsNotifier",
-                                     "Plugins that failed to start"),
-         reasons(plugins, PluginState::Failed));
+                                     "Plugins that can't run"),
+         lines);
 }
 
 void PluginProblemsNotifier::post(NotificationType type, const QString& title,

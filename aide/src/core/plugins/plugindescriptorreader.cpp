@@ -80,9 +80,9 @@ namespace
     }
 
     // The dependency the entry of "dependencies" declares, or what is wrong
-    // with it.
+    // with it. Adds the names of its unknown fields to @p unknownFields.
     std::variant<PluginDependency, QString> readDependency(
-        const QJsonValue& value)
+        const QJsonValue& value, QStringList& unknownFields)
     {
         if (!value.isObject()) { return QStringLiteral("not an object"); }
         auto entry      = value.toObject();
@@ -105,24 +105,29 @@ namespace
         if (!optional.isUndefined() && !optional.isBool()) {
             return QStringLiteral("\"optional\" is not true or false");
         }
-        if (!entry.isEmpty()) {
-            return QStringLiteral("it has unknown fields");
-        }
+        unknownFields.append(entry.keys());
         return PluginDependency{.id             = PluginId{text},
                                 .minimumVersion = minimumVersion,
                                 .optional       = optional.toBool()};
     }
 
-    // The dependencies, or what is wrong with them.
+    // The dependencies, or what is wrong with them. Adds the unknown fields
+    // of the entries to @p unknownFields, e.g. "dependencies[0].min".
     std::variant<std::vector<PluginDependency>, QString> readDependencies(
-        const QJsonValue& value, const QString& ownId)
+        const QJsonValue& value, const QString& ownId,
+        QStringList& unknownFields)
     {
         if (!value.isArray()) { return QStringLiteral("not an array"); }
         std::vector<PluginDependency> result;
         std::set<PluginId> ids;
         const auto entries = value.toArray();
         for (qsizetype i = 0; i < entries.size(); ++i) {
-            auto read = readDependency(entries[i]);
+            QStringList unknown;
+            auto read = readDependency(entries[i], unknown);
+            for (const auto& name : unknown) {
+                unknownFields.append(
+                    QStringLiteral("dependencies[%1].%2").arg(i).arg(name));
+            }
             if (const auto* problem = std::get_if<QString>(&read)) {
                 return QStringLiteral("entry %1: %2").arg(i).arg(*problem);
             }
@@ -224,7 +229,7 @@ namespace
             const QString field{QStringLiteral("dependencies")};
             const auto value = take(field);
             if (value.isUndefined()) { return {}; }
-            auto read = readDependencies(value, ownId);
+            auto read = readDependencies(value, ownId, m_unknownFields);
             if (auto* dependencies =
                     std::get_if<std::vector<PluginDependency>>(&read)) {
                 return std::move(*dependencies);
@@ -244,7 +249,10 @@ namespace
         [[nodiscard]] const QStringList& warnings() const { return m_warnings; }
 
         // The fields that nobody asked for.
-        [[nodiscard]] QStringList remaining() const { return m_fields.keys(); }
+        [[nodiscard]] QStringList remaining() const
+        {
+            return m_fields.keys() + m_unknownFields;
+        }
 
     private:
         QJsonValue take(const QString& field) { return m_fields.take(field); }
@@ -294,6 +302,8 @@ namespace
         QJsonObject m_fields;
         std::vector<InvalidReason> m_errors;
         QStringList m_warnings;
+        // Those inside fields, which m_fields doesn't hold.
+        QStringList m_unknownFields;
     };
 
     PluginDescriptor::OptionalFields readOptionalFields(FieldReader& reader,

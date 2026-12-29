@@ -371,7 +371,7 @@
     </message>
     <message>
         <source>Plugins that failed to start</source>
-        <translation>إضافات تعذّر بدء تشغيلها</translation>
+        <translation type="vanished">إضافات تعذّر بدء تشغيلها</translation>
     </message>
 </context>
 <context>

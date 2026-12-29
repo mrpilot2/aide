@@ -144,22 +144,24 @@ TEST_CASE_METHOD(NotifierFixture,
 }
 
 TEST_CASE_METHOD(NotifierFixture,
-                 "One notification covers the plugins that can't run because "
-                 "of their dependencies",
+                 "The plugins whose dependencies can't run are in the "
+                 "notification of those that failed",
                  "[Plugins][Dependencies]")
 {
     const std::vector notRunning{
-        makeRecord("com.acme.a", PluginState::NotRunning),
-        makeRecord("com.acme.b", PluginState::NotRunning)};
+        makeRecord("com.acme.b", PluginState::NotRunning),
+        makeRecord("com.acme.c", PluginState::NotRunning)};
 
-    const auto posted = start({}, notRunning);
+    const auto posted =
+        start({makeRecord("com.acme.a", PluginState::Failed)}, notRunning);
 
     REQUIRE(posted.size() == 1);
-    REQUIRE(posted.front().type == NotificationType::Warning);
+    REQUIRE(posted.front().type == NotificationType::Error);
     REQUIRE(posted.front().title == "Plugins that can't run");
     REQUIRE(posted.front().content ==
             "Name of com.acme.a: Reason of com.acme.a\n"
-            "Name of com.acme.b: Reason of com.acme.b");
+            "Name of com.acme.b: Reason of com.acme.b\n"
+            "Name of com.acme.c: Reason of com.acme.c");
     REQUIRE(start({}, notRunning).size() == 1);
 }
 
@@ -174,9 +176,8 @@ TEST_CASE_METHOD(NotifierFixture,
 
     const auto posted = start({failed}, {blocked});
 
-    REQUIRE(posted.size() == 2);
-    REQUIRE(posted[0].content ==
-            "Name of com.acme.a (required): Reason of com.acme.a");
-    REQUIRE(posted[1].content ==
+    REQUIRE(posted.size() == 1);
+    REQUIRE(posted.front().content ==
+            "Name of com.acme.a (required): Reason of com.acme.a\n"
             "Name of com.acme.b (required): Reason of com.acme.b");
 }

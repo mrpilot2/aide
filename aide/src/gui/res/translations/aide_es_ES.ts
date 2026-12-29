@@ -371,7 +371,7 @@
     </message>
     <message>
         <source>Plugins that failed to start</source>
-        <translation>Complementos que no se pudieron iniciar</translation>
+        <translation type="vanished">Complementos que no se pudieron iniciar</translation>
     </message>
 </context>
 <context>

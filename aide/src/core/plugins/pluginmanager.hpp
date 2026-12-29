@@ -24,6 +24,7 @@
 
 #include "enabledchoices.hpp"
 #include "managedplugincontext.hpp"
+#include "serviceregistry.hpp"
 
 namespace aide::core
 {
@@ -93,6 +94,17 @@ namespace aide::core
         [[nodiscard]] std::optional<PluginRecord> plugin(
             const PluginId& id) const override;
 
+        /// Why a Plugin's required dependencies keep it from running.
+        struct Blocker
+        {
+            /// For the user.
+            QString reason;
+            QString logText;
+            /// Whether the user disabled the dependency that doesn't run, or
+            /// one that it needs.
+            bool byUserChoice{false};
+        };
+
     private:
         struct Entry
         {
@@ -102,22 +114,17 @@ namespace aide::core
             PluginPtr plugin;
             // Whether it doesn't run only because the user disabled one of
             // its dependencies.
-            bool blockedByChoice{false};
+            bool blockedByUserChoice{false};
         };
 
-        /// Why a Plugin's required dependencies keep it from running.
-        struct Blocker
-        {
-            QString reason;
-            bool chosenByUser{false};
-        };
-
+        [[nodiscard]] std::optional<std::size_t> indexOf(
+            const PluginId& id) const;
         [[nodiscard]] Entry* find(const PluginId& id);
         [[nodiscard]] const Entry* find(const PluginId& id) const;
 
         /// Makes the required dependencies of the Required Plugins required
         /// too, transitively.
-        void lockDependenciesOfRequiredPlugins();
+        void requireDependenciesOfRequiredPlugins();
 
         /// The indexes of the usable Plugins among the dependencies of the
         /// usable Plugin with the index; none if it isn't usable.
@@ -140,8 +147,10 @@ namespace aide::core
 
         /// The Plugin IDs of the running dependencies in their version range,
         /// logging those that aren't.
-        [[nodiscard]] std::set<std::string, std::less<>> usedDependencies(
-            const Entry& entry) const;
+        [[nodiscard]] DependencyIds usedDependencies(const Entry& entry) const;
+
+        /// Gives the Plugin the reason why it doesn't run, and logs it.
+        void block(Entry& entry, const Blocker& blocker) const;
 
         void logRequiredNotRunning() const;
 
@@ -188,8 +197,7 @@ namespace aide::core
         /// it isn't required.
         void applyFilter(PluginRecord& record) const;
 
-        void start(Entry& entry,
-                   std::set<std::string, std::less<>> dependencies);
+        void start(Entry& entry, DependencyIds dependencies);
 
         void stop(Entry& entry);
 
@@ -199,7 +207,7 @@ namespace aide::core
 
         /// Loads and starts the plugin; the reason if that failed.
         [[nodiscard]] std::optional<QString> tryStart(
-            Entry& entry, std::set<std::string, std::less<>> dependencies);
+            Entry& entry, DependencyIds dependencies);
 
         PluginLoader& m_loader;
         RunningApplication m_application;

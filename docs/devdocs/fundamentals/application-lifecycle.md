@@ -105,14 +105,15 @@ This is the standard `QApplication::exec()` — it blocks until the application 
 
 ## Plugins
 
-With [`Feature::Plugins`](application-config.md#plugins) on, constructing `Application` finds the Plugins and reads their descriptors without running any of their code. Call `app.startPlugins()` before `exec()` to load and start them, in the order of their Plugin IDs.
+With [`Feature::Plugins`](application-config.md#plugins) on, constructing `Application` finds the Plugins and reads their descriptors without running any of their code. Call `app.startPlugins()` before `exec()` to load and start them, in [dependency order](application-config.md#plugin-dependencies), with ties broken by Plugin ID.
 
 - A Plugin that was built for another application, Plugin API Version, aIDE or Qt is never loaded; the user gets a notification (see [Compatibility](application-config.md#compatibility)).
-- A Plugin that can't be loaded, returns a failure from `start()` or throws is logged as an error with the reason, and one notification lists all of them. The other Plugins and the application carry on.
+- A Plugin that can't be loaded, returns a failure from `start()` or throws is logged as an error with the reason, and one notification lists all of them, together with the Plugins whose required dependencies are missing, invalid, incompatible, the wrong version or failed. The other Plugins and the application carry on.
+- A Plugin whose dependency the user disabled doesn't start, and isn't in that notification.
 - Plugins that are [disabled](application-config.md#which-plugins-run) don't start.
-- `startPlugins()` returns the Required Plugins that aren't running. Decide there whether your application can go on without them.
+- `startPlugins()` returns the Required Plugins that aren't running, including the required dependencies of Required Plugins. Decide there whether your application can go on without them.
 - If the event loop runs and you haven't called `startPlugins()`, a warning is logged. This includes the event loop of a dialog you show before it.
-- Plugins stop in the reverse order when the application quits (`QCoreApplication::aboutToQuit`), or when `Application` is destroyed if the event loop never ran.
+- Plugins stop in the exact reverse of their start order, so dependents stop first, when the application quits (`QCoreApplication::aboutToQuit`), or when `Application` is destroyed if the event loop never ran.
 - aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.
 
 ### Services
@@ -189,15 +190,15 @@ QObject::connect(&app.plugins(), &aide::PluginListInterface::pluginStateChanged,
                  });
 ```
 
-Each `aide::PluginRecord` has the descriptor, the Plugin State, whether the Plugin is enabled (the user's Enabled Choice, or your default if they made none), the reason why the Plugin doesn't run, and whether it is required or needs a restart. The Plugin State is one of:
+Each `aide::PluginRecord` has the descriptor, the Plugin State, whether the Plugin is enabled (the user's Enabled Choice, or your default if they made none), the reason why the Plugin doesn't run, whether it is required (`requiredBy` names the Required Plugins that need it, if the client doesn't require it itself) or needs a restart. The Plugin State is one of:
 
 | `PluginState` | Meaning |
 |---------------|---------|
 | `Invalid` | Its descriptor is unusable, or it shares its folder or its Plugin ID with another Plugin in the same Install Location |
 | `Incompatible` | Built for something else than this application, or refused by your filter |
-| `NotRunning` | Not started yet, stopped, disabled, or a missing Required Plugin |
+| `NotRunning` | Not started yet, stopped, disabled, a missing Required Plugin, or a required dependency doesn't run |
 | `Running` | Started |
-| `Failed` | Couldn't be loaded, started or stopped |
+| `Failed` | Couldn't be loaded, started or stopped, or is in a dependency cycle |
 
 ---
 

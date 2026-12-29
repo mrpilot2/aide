@@ -158,7 +158,7 @@ PluginManager::PluginManager(PluginLoader& loader,
     std::ranges::stable_sort(m_entries, {}, [](const Entry& entry) {
         return entry.record.descriptor.id();
     });
-    lockDependenciesOfRequiredPlugins();
+    requireDependenciesOfRequiredPlugins();
 }
 
 PluginManager::~PluginManager()
@@ -221,32 +221,29 @@ bool PluginManager::isEnabled(const PluginId& id) const
     return m_choices.choice(id).value_or(enabledByDefault);
 }
 
-namespace
+std::optional<std::size_t> PluginManager::indexOf(const PluginId& id) const
 {
-    // The entry with the Plugin ID; null if there is none.
-    template <typename Entries>
-    auto* findIn(Entries& entries, const PluginId& id)
-    {
-        using Entry = std::remove_reference_t<decltype(*entries.data())>;
-        if (id.isEmpty()) { return static_cast<Entry*>(nullptr); }
-        const auto it = std::ranges::find(entries, id, [](const Entry& entry) {
-            return entry.record.descriptor.id();
-        });
-        return it == entries.end() ? static_cast<Entry*>(nullptr) : &*it;
-    }
-} // namespace
+    if (id.isEmpty()) { return std::nullopt; }
+    const auto it = std::ranges::find(m_entries, id, [](const Entry& entry) {
+        return entry.record.descriptor.id();
+    });
+    if (it == m_entries.end()) { return std::nullopt; }
+    return static_cast<std::size_t>(std::distance(m_entries.begin(), it));
+}
 
 PluginManager::Entry* PluginManager::find(const PluginId& id)
 {
-    return findIn(m_entries, id);
+    const auto index = indexOf(id);
+    return index ? &m_entries[*index] : nullptr;
 }
 
 const PluginManager::Entry* PluginManager::find(const PluginId& id) const
 {
-    return findIn(m_entries, id);
+    const auto index = indexOf(id);
+    return index ? &m_entries[*index] : nullptr;
 }
 
-void PluginManager::lockDependenciesOfRequiredPlugins()
+void PluginManager::requireDependenciesOfRequiredPlugins()
 {
     for (const auto& required : m_rules.required) {
         std::set<PluginId> visited{required};
@@ -262,12 +259,12 @@ void PluginManager::lockDependenciesOfRequiredPlugins()
                     continue;
                 }
                 queue.push_back(dependency.id);
-                auto* locked = find(dependency.id);
-                if (locked == nullptr || isRequired(dependency.id)) {
+                auto* needed = find(dependency.id);
+                if (needed == nullptr || isRequired(dependency.id)) {
                     continue;
                 }
-                locked->record.required = true;
-                locked->record.requiredBy.push_back(required);
+                needed->record.required = true;
+                needed->record.requiredBy.push_back(required);
             }
         }
     }
@@ -492,10 +489,9 @@ std::vector<std::size_t> PluginManager::usableDependencies(
     if (!isUsable(record)) { return {}; }
     std::vector<std::size_t> result;
     for (const auto& dependency : record.descriptor.dependencies()) {
-        const auto* found = find(dependency.id);
-        if (found != nullptr && isUsable(found->record)) {
-            result.push_back(
-                static_cast<std::size_t>(found - m_entries.data()));
+        const auto found = indexOf(dependency.id);
+        if (found && isUsable(m_entries[*found].record)) {
+            result.push_back(*found);
         }
     }
     return result;
@@ -504,6 +500,8 @@ std::vector<std::size_t> PluginManager::usableDependencies(
 std::vector<std::size_t> PluginManager::cycleThrough(std::size_t start) const
 {
     // Breadth first, so that the shortest cycle is named.
+    // Only a node found before has an entry, which gives operator[] nothing
+    // to add.
     std::map<std::size_t, std::size_t> previous;
     std::deque<std::size_t> queue{start};
     while (!queue.empty()) {
@@ -512,7 +510,7 @@ std::vector<std::size_t> PluginManager::cycleThrough(std::size_t start) const
         for (const auto next : usableDependencies(current)) {
             if (next == start) {
                 std::vector<std::size_t> cycle{start};
-                for (auto at = current; at != start; at = previous.at(at)) {
+                for (auto at = current; at != start; at = previous[at]) {
                     cycle.push_back(at);
                 }
                 std::ranges::reverse(std::ranges::subrange(
@@ -586,27 +584,87 @@ std::vector<PluginManager::Entry*> PluginManager::startOrder()
 
 namespace
 {
-    QString wrongVersionReason(const QString& name,
-                               const aide::PluginDependency& dependency,
-                               const QVersionNumber& found)
+    // Why the dependency keeps a dependent from running, with "%1" for its
+    // name.
+    PluginManager::Blocker blocker(const char* text,
+                                   const aide::PluginRecord& dependency,
+                                   bool byUserChoice)
     {
-        const auto& minimum = dependency.minimumVersion;
-        if (found.majorVersion() == minimum.majorVersion()) {
-            return QCoreApplication::translate("aide::core::PluginManager",
-                                               "Needs %1 ≥ %2, found %3")
-                .arg(name, minimum.toString(), found.toString());
-        }
-        return QCoreApplication::translate("aide::core::PluginManager",
-                                           "Needs %1 ≥ %2 and < %3, found %4")
-            .arg(name, minimum.toString(),
-                 QVersionNumber{minimum.majorVersion() + 1, 0, 0}.toString(),
-                 found.toString());
+        return {.reason = QCoreApplication::translate(
+                              "aide::core::PluginManager", text)
+                              .arg(dependency.displayName()),
+                .logText = QString::fromUtf8(text).arg(
+                    dependency.descriptor.id().value()),
+                .byUserChoice = byUserChoice};
     }
 
-    QString needsReason(const char* text, const QString& name)
+    PluginManager::Blocker wrongVersionBlocker(
+        const aide::PluginRecord& found,
+        const aide::PluginDependency& dependency)
     {
-        return QCoreApplication::translate("aide::core::PluginManager", text)
-            .arg(name);
+        const auto& minimum = dependency.minimumVersion;
+        const auto& version = found.descriptor.version();
+        const auto name     = found.displayName();
+        const auto id       = found.descriptor.id().value();
+        if (version.majorVersion() == minimum.majorVersion()) {
+            return {
+                .reason =
+                    QCoreApplication::translate("aide::core::PluginManager",
+                                                "Needs %1 ≥ %2, found %3")
+                        .arg(name, minimum.toString(), version.toString()),
+                .logText = QStringLiteral("Needs %1 ≥ %2, found %3")
+                               .arg(id, minimum.toString(), version.toString()),
+                .byUserChoice = false};
+        }
+        const auto next =
+            QVersionNumber{minimum.majorVersion() + 1, 0, 0}.toString();
+        return {
+            .reason =
+                QCoreApplication::translate("aide::core::PluginManager",
+                                            "Needs %1 ≥ %2 and < %3, found %4")
+                    .arg(name, minimum.toString(), next, version.toString()),
+            .logText =
+                QStringLiteral("Needs %1 ≥ %2 and < %3, found %4")
+                    .arg(id, minimum.toString(), next, version.toString()),
+            .byUserChoice = false};
+    }
+
+    // Why a dependency in a state that is neither Running nor NotRunning
+    // keeps its dependents from running.
+    const char* blockingStateText(PluginState state)
+    {
+        switch (state) {
+        case PluginState::Invalid:
+            return QT_TRANSLATE_NOOP("aide::core::PluginManager",
+                                     "Needs %1, which is invalid");
+        case PluginState::Incompatible:
+            return QT_TRANSLATE_NOOP("aide::core::PluginManager",
+                                     "Needs %1, which is incompatible");
+        case PluginState::Failed:
+        case PluginState::NotRunning:
+        case PluginState::Running:
+            break;
+        }
+        return QT_TRANSLATE_NOOP("aide::core::PluginManager",
+                                 "Needs %1, which failed");
+    }
+
+    // What the state of a Required Plugin that isn't running means, for the
+    // log.
+    const char* notRunningLogText(PluginState state)
+    {
+        switch (state) {
+        case PluginState::Invalid:
+            return "it is invalid";
+        case PluginState::Incompatible:
+            return "it is incompatible";
+        case PluginState::Failed:
+            return "it failed";
+        case PluginState::NotRunning:
+        case PluginState::Running:
+            break;
+        }
+        return "it doesn't run";
     }
 } // namespace
 
@@ -617,71 +675,49 @@ std::optional<PluginManager::Blocker> PluginManager::whyBlocked(
         if (dependency.optional) { continue; }
         const auto* found = find(dependency.id);
         if (found == nullptr || found->record.libraryPath.isEmpty()) {
+            const auto* const text = QT_TRANSLATE_NOOP(
+                "aide::core::PluginManager", "Needs %1, which isn't installed");
             return Blocker{
-                .reason = needsReason(
-                    QT_TRANSLATE_NOOP("aide::core::PluginManager",
-                                      "Needs %1, which isn't installed"),
-                    dependency.id.value()),
-                .chosenByUser = false};
+                .reason = QCoreApplication::translate(
+                              "aide::core::PluginManager", text)
+                              .arg(dependency.id.value()),
+                .logText = QString::fromUtf8(text).arg(dependency.id.value()),
+                .byUserChoice = false};
         }
 
         const auto& record = found->record;
-        const auto name    = record.displayName();
         if (record.state != PluginState::Invalid &&
             !dependency.accepts(record.descriptor.version())) {
-            return Blocker{.reason = wrongVersionReason(
-                               name, dependency, record.descriptor.version()),
-                           .chosenByUser = false};
+            return wrongVersionBlocker(record, dependency);
         }
-        switch (record.state) {
-        case PluginState::Running:
-            continue;
-        case PluginState::Invalid:
-            return Blocker{.reason = needsReason(
-                               QT_TRANSLATE_NOOP("aide::core::PluginManager",
-                                                 "Needs %1, which is invalid"),
-                               name),
-                           .chosenByUser = false};
-        case PluginState::Incompatible:
-            return Blocker{
-                .reason = needsReason(
-                    QT_TRANSLATE_NOOP("aide::core::PluginManager",
-                                      "Needs %1, which is incompatible"),
-                    name),
-                .chosenByUser = false};
-        case PluginState::Failed:
-            return Blocker{.reason = needsReason(
-                               QT_TRANSLATE_NOOP("aide::core::PluginManager",
-                                                 "Needs %1, which failed"),
-                               name),
-                           .chosenByUser = false};
-        case PluginState::NotRunning:
-            if (!record.enabled && !record.required) {
-                return Blocker{
-                    .reason = needsReason(
-                        QT_TRANSLATE_NOOP("aide::core::PluginManager",
-                                          "Needs %1, which is disabled"),
-                        name),
-                    .chosenByUser = true};
-            }
-            return Blocker{
-                .reason = needsReason(
-                    QT_TRANSLATE_NOOP("aide::core::PluginManager",
-                                      "Needs %1, which isn't running"),
-                    name),
-                .chosenByUser = found->blockedByChoice};
+        if (record.state == PluginState::Running) { continue; }
+        if (record.state != PluginState::NotRunning) {
+            return blocker(blockingStateText(record.state), record, false);
         }
+        if (!record.enabled && !record.required) {
+            return blocker(QT_TRANSLATE_NOOP("aide::core::PluginManager",
+                                             "Needs %1, which is disabled"),
+                           record, true);
+        }
+        return blocker(QT_TRANSLATE_NOOP("aide::core::PluginManager",
+                                         "Needs %1, which isn't running"),
+                       record, found->blockedByUserChoice);
     }
     return std::nullopt;
 }
 
-std::set<std::string, std::less<>> PluginManager::usedDependencies(
+aide::core::DependencyIds PluginManager::usedDependencies(
     const Entry& entry) const
 {
-    std::set<std::string, std::less<>> used;
+    DependencyIds used;
     for (const auto& dependency : entry.record.descriptor.dependencies()) {
+        const auto id = dependency.id.value().toStdString();
+        // whyBlocked() made sure that the required ones run.
+        if (!dependency.optional) {
+            used.insert(id);
+            continue;
+        }
         const auto* found = find(dependency.id);
-        const auto id     = dependency.id.value().toStdString();
         if (found == nullptr || found->record.state != PluginState::Running) {
             m_logger->debug(
                 "Plugin {} starts without its optional dependency {}, which "
@@ -705,17 +741,33 @@ std::set<std::string, std::less<>> PluginManager::usedDependencies(
     return used;
 }
 
+void PluginManager::block(Entry& entry, const Blocker& blocker) const
+{
+    auto& record              = entry.record;
+    record.reason             = blocker.reason;
+    entry.blockedByUserChoice = blocker.byUserChoice;
+    const auto why            = blocker.logText.toStdString();
+    if (record.required) {
+        m_logger->error("The required plugin {} doesn't run: {}", idOf(record),
+                        why);
+    } else if (blocker.byUserChoice) {
+        m_logger->info("Plugin {} doesn't run: {}", idOf(record), why);
+    } else {
+        m_logger->warn("Plugin {} doesn't run: {}", idOf(record), why);
+    }
+}
+
 void PluginManager::logRequiredNotRunning() const
 {
     for (const auto& entry : m_entries) {
         const auto& record = entry.record;
-        // A missing one was logged when it wasn't found.
+        // A missing or blocked one was logged already.
         if (!record.required || record.state == PluginState::Running ||
-            record.libraryPath.isEmpty()) {
+            record.state == PluginState::NotRunning) {
             continue;
         }
         m_logger->error("The required plugin {} isn't running: {}",
-                        idOf(record), record.reason.toStdString());
+                        idOf(record), notRunningLogText(record.state));
     }
 }
 
@@ -726,23 +778,15 @@ std::vector<PluginRecord> PluginManager::startPlugins()
     if (!std::exchange(m_startRequested, true)) {
         failCycles();
         for (auto* entry : startOrder()) {
-            auto& record = entry->record;
+            const auto& record = entry->record;
             if (!isUsable(record) || !(record.enabled || record.required)) {
                 continue;
             }
-            if (const auto blocker = whyBlocked(*entry)) {
-                record.reason          = blocker->reason;
-                entry->blockedByChoice = blocker->chosenByUser;
-                if (blocker->chosenByUser) {
-                    m_logger->info("Plugin {} doesn't run: {}", idOf(record),
-                                   blocker->reason.toStdString());
-                } else {
-                    m_logger->warn("Plugin {} doesn't run: {}", idOf(record),
-                                   blocker->reason.toStdString());
-                }
-                continue;
+            if (const auto why = whyBlocked(*entry)) {
+                block(*entry, *why);
+            } else {
+                start(*entry, usedDependencies(*entry));
             }
-            start(*entry, usedDependencies(*entry));
         }
         logRequiredNotRunning();
     }
@@ -775,7 +819,7 @@ std::vector<PluginRecord> PluginManager::unexpectedlyNotRunning() const
         const auto& record = entry.record;
         if (record.state == PluginState::NotRunning &&
             (record.enabled || record.required) && !record.reason.isEmpty() &&
-            !entry.blockedByChoice) {
+            !entry.blockedByUserChoice) {
             result.push_back(record);
         }
     }
@@ -798,8 +842,7 @@ std::optional<PluginRecord> PluginManager::plugin(const PluginId& id) const
     return found->record;
 }
 
-void PluginManager::start(Entry& entry,
-                          std::set<std::string, std::less<>> dependencies)
+void PluginManager::start(Entry& entry, DependencyIds dependencies)
 {
     // What the plugin adds, or what is removed after it failed, is applied
     // once.
@@ -824,8 +867,8 @@ void PluginManager::start(Entry& entry,
     emit pluginStateChanged(entry.record.descriptor.id());
 }
 
-std::optional<QString> PluginManager::tryStart(
-    Entry& entry, std::set<std::string, std::less<>> dependencies)
+std::optional<QString> PluginManager::tryStart(Entry& entry,
+                                               DependencyIds dependencies)
 {
     entry.context = std::make_unique<ManagedPluginContext>(
         entry.record.descriptor, m_contextResources, ++m_lastStartNumber,

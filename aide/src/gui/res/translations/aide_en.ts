@@ -369,10 +369,6 @@
         <source>Incompatible plugins</source>
         <translation></translation>
     </message>
-    <message>
-        <source>Plugins that failed to start</source>
-        <translation></translation>
-    </message>
 </context>
 <context>
     <name>aide::core::SettingsPageGroupTreeModel</name>
