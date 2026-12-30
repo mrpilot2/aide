@@ -183,7 +183,11 @@ target_include_directories(
 
 target_link_libraries(
   AideCore
-  PUBLIC Qt::Core Qt::Widgets Aide::AideLogger
+  PUBLIC
+    Qt::Core
+    Qt::Widgets
+    Aide::AideLogger
+    $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_pch>:aide_pch>>
   PRIVATE
     Aide::AideBuildInformation
     Aide::AideUtils
