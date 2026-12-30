@@ -793,7 +793,7 @@ std::vector<PluginRecord> PluginManager::startPlugins()
     // client could call this again.
     if (!std::exchange(m_startRequested, true)) {
         if (m_crashRecovery.startWithoutPlugins) {
-            startWithoutPlugins();
+            startNoPlugin();
         } else {
             recoverFromCrash();
             startStartable();
@@ -811,11 +811,6 @@ std::vector<PluginRecord> PluginManager::startPlugins()
 bool PluginManager::wasStartRequested() const
 {
     return m_startRequested;
-}
-
-bool PluginManager::startsWithoutPlugins() const
-{
-    return m_crashRecovery.startWithoutPlugins;
 }
 
 namespace
@@ -842,7 +837,7 @@ namespace
     }
 } // namespace
 
-void PluginManager::startWithoutPlugins()
+void PluginManager::startNoPlugin()
 {
     if (m_crashRecovery.markers != nullptr) {
         static_cast<void>(m_crashRecovery.markers->takeStale());
@@ -854,6 +849,8 @@ void PluginManager::startWithoutPlugins()
         if (!record.required || !isUsable(record)) { continue; }
         record.reason = QCoreApplication::translate("aide::core::PluginManager",
                                                     "Started without plugins");
+        // As if the user disabled it: the user or the client chose to start
+        // without plugins, which needs no notification.
         entry.blockedByUserChoice = true;
         m_logger->warn(
             "The required plugin {} doesn't run: the application started "
@@ -871,12 +868,11 @@ void PluginManager::recoverFromCrash()
 
     std::vector<CrashSuspect> suspects;
     suspects.reserve(found.size());
-    for (const auto& [index, suspect] : found) {
-        suspects.push_back(suspect);
-    }
+    std::ranges::transform(found, std::back_inserter(suspects),
+                           &FoundSuspect::suspect);
     const auto decisions = decide(suspects);
     for (std::size_t i = 0; i < found.size(); ++i) {
-        auto& entry = m_entries[found[i].first];
+        auto& entry = m_entries[found[i].index];
         auto decision =
             i < decisions.size() ? decisions[i] : defaultDecision(suspects[i]);
         if (decision == CrashDecision::Disable && entry.record.required) {
@@ -890,10 +886,10 @@ void PluginManager::recoverFromCrash()
     }
 }
 
-std::vector<std::pair<std::size_t, CrashSuspect>> PluginManager::crashSuspects(
+std::vector<PluginManager::FoundSuspect> PluginManager::crashSuspects(
     const std::vector<CrashMarker>& markers) const
 {
-    std::vector<std::pair<std::size_t, CrashSuspect>> result;
+    std::vector<FoundSuspect> result;
     for (const auto& marker : markers) {
         const auto id    = marker.id.value().toStdString();
         const auto index = indexOf(marker.id);
@@ -921,8 +917,8 @@ std::vector<std::pair<std::size_t, CrashSuspect>> PluginManager::crashSuspects(
             marker.version.toString().toStdString());
         if (!isStartable(record)) { continue; }
 
-        const auto known = std::ranges::find(
-            result, *index, &std::pair<std::size_t, CrashSuspect>::first);
+        const auto known =
+            std::ranges::find(result, *index, &FoundSuspect::index);
         // The markers are oldest first: the last crash is named.
         const CrashSuspect suspect{.id         = marker.id,
                                    .name       = record.displayName(),
@@ -931,9 +927,9 @@ std::vector<std::pair<std::size_t, CrashSuspect>> PluginManager::crashSuspects(
                                    .time       = marker.time,
                                    .required   = record.required};
         if (known == result.end()) {
-            result.emplace_back(*index, suspect);
+            result.push_back({.index = *index, .suspect = suspect});
         } else {
-            known->second = suspect;
+            known->suspect = suspect;
         }
     }
     return result;

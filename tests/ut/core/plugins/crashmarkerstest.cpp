@@ -156,3 +156,29 @@ TEST_CASE("The marker of a running process isn't stale", "[Plugins]")
     REQUIRE(
         QFile::exists(CrashMarkers::markerPath(running.directory(), otherPid)));
 }
+
+TEST_CASE("A marker with the own process ID from an earlier process is stale",
+          "[Plugins]")
+{
+    MarkersFixture fixture;
+    auto& markers = *fixture.markers;
+    QDir{}.mkpath(markers.directory());
+    QFile marker{CrashMarkers::markerPath(markers.directory(), ownPid)};
+    REQUIRE(marker.open(QIODevice::WriteOnly));
+    marker.write(R"({"pluginId": "com.acme.a", "version": "1.2.3", )"
+                 R"("entryPoint": "start", "time": "2026-12-30T10:00:00Z"})");
+    marker.close();
+    // The earlier process had the same ID, so QLockFile would take its lock
+    // for a live one.
+    QFile lock{
+        QStringLiteral("%1/%2.lock").arg(markers.directory()).arg(ownPid)};
+    REQUIRE(lock.open(QIODevice::WriteOnly));
+    lock.write(QByteArray::number(ownPid));
+    lock.close();
+
+    const auto stale = markers.takeStale();
+
+    REQUIRE(stale.size() == 1);
+    REQUIRE(stale.front().id == PluginId{"com.acme.a"});
+    REQUIRE(QDir{markers.directory()}.isEmpty());
+}

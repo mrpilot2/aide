@@ -104,7 +104,7 @@ choose one of these:
 | Choice | Effect |
 |---|---|
 | **Disable** | The plugin doesn't run until you enable it again on the Plugins page. This is the default. |
-| **Skip this time** | The plugin doesn't run until the application starts again; plugins that need it don't run either. It stays enabled. |
+| **Skip this time** | The plugin doesn't run until the application starts again, or until you disable and enable it again on the Plugins page; plugins that need it don't run either. It stays enabled. |
 | **Keep enabled** | The plugin runs as usual. Choose this if you think that the plugin wasn't the cause, for example after a power cut. |
 
 Choose **Continue** to go on. A plugin that the application requires can't be

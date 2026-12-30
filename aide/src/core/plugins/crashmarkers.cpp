@@ -25,6 +25,12 @@ using aide::core::CrashMarkers;
 
 namespace
 {
+    // The keys of a marker file.
+    constexpr QLatin1String pluginIdKey{"pluginId"};
+    constexpr QLatin1String versionKey{"version"};
+    constexpr QLatin1String entryPointKey{"entryPoint"};
+    constexpr QLatin1String timeKey{"time"};
+
     struct EntryPointName
     {
         PluginEntryPoint entryPoint;
@@ -180,18 +186,19 @@ void CrashMarkers::lock()
     // Held as long as the process runs.
     m_lock->setStaleLockTime(0);
     if (!m_lock->tryLock(0)) {
-        m_logger->debug("Can't lock the plugin crash marker {}",
-                        lockPath(m_pid).toStdString());
+        m_logger->warn(
+            "Can't lock the plugin crash marker {}: another instance of the "
+            "application may take a crash marker of this one for stale",
+            lockPath(m_pid).toStdString());
     }
 }
 
 bool CrashMarkers::write(const CrashMarker& marker) const
 {
-    const QJsonObject json{
-        {QStringLiteral("pluginId"), marker.id.value()},
-        {QStringLiteral("version"), marker.version.toString()},
-        {QStringLiteral("entryPoint"), nameOf(marker.entryPoint)},
-        {QStringLiteral("time"), marker.time.toString(Qt::ISODateWithMs)}};
+    const QJsonObject json{{pluginIdKey, marker.id.value()},
+                           {versionKey, marker.version.toString()},
+                           {entryPointKey, nameOf(marker.entryPoint)},
+                           {timeKey, marker.time.toString(Qt::ISODateWithMs)}};
     QSaveFile file{markerPath(m_directory, m_pid)};
     if (!file.open(QIODevice::WriteOnly)) { return false; }
     file.write(QJsonDocument{json}.toJson(QJsonDocument::Compact));
@@ -214,10 +221,14 @@ std::vector<CrashMarker> CrashMarkers::takeStale()
             continue;
         }
 
+        // Files with the own process ID, before it wrote any, are left by
+        // an earlier process that had the same ID; QLockFile would take
+        // their lock for the own one.
+        const bool isOwnPid = *pid == m_pid;
         QLockFile lock{lockPath(*pid)};
         lock.setStaleLockTime(0);
         // Removes the lock of a process that is gone.
-        if (!lock.tryLock(0)) { continue; }
+        if (!isOwnPid && !lock.tryLock(0)) { continue; }
         if (isMarker) {
             if (auto marker = read(file.filePath())) {
                 result.push_back(std::move(*marker));
@@ -227,8 +238,12 @@ std::vector<CrashMarker> CrashMarkers::takeStale()
             }
             QFile::remove(file.filePath());
         }
-        // Removes the lock file.
-        lock.unlock();
+        if (isOwnPid) {
+            QFile::remove(lockPath(*pid));
+        } else {
+            // Removes the lock file.
+            lock.unlock();
+        }
     }
     std::ranges::stable_sort(result, {}, &CrashMarker::time);
     return result;

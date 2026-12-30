@@ -350,7 +350,6 @@ TEST_CASE_METHOD(CrashFixture, "Start Without Plugins starts no plugin",
 
     const auto notRunning = manager->startPlugins();
 
-    REQUIRE(manager->startsWithoutPlugins());
     REQUIRE(loader.events().empty());
     REQUIRE(asked.empty());
     REQUIRE_FALSE(markersLeft());

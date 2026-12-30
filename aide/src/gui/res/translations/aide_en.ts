@@ -689,6 +689,11 @@
         <translation></translation>
     </message>
     <message>
+        <source>%1 %2</source>
+        <extracomment>The name and version of a plugin.</extracomment>
+        <translation></translation>
+    </message>
+    <message>
         <source>%1, %2</source>
         <translation></translation>
     </message>

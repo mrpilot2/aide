@@ -8,7 +8,6 @@
 #include <optional>
 #include <set>
 #include <string>
-#include <utility>
 #include <vector>
 
 #include <QJsonObject>
@@ -103,9 +102,6 @@ namespace aide::core
 
         /// Whether startPlugins() has been called, also while it runs.
         [[nodiscard]] bool wasStartRequested() const;
-
-        /// Whether no Plugin starts in this session (Start Without Plugins).
-        [[nodiscard]] bool startsWithoutPlugins() const;
 
         /// Stops the running Plugins in the exact reverse of their start order.
         void stopPlugins();
@@ -261,10 +257,16 @@ namespace aide::core
         /// Decides about the Crash Suspects that stale markers name.
         void recoverFromCrash();
 
-        /// The suspects with the indexes of their entries, for the stale
-        /// markers.
-        [[nodiscard]] std::vector<std::pair<std::size_t, CrashSuspect>>
-        crashSuspects(const std::vector<CrashMarker>& markers) const;
+        /// A Crash Suspect with the index of its entry.
+        struct FoundSuspect
+        {
+            std::size_t index{0};
+            CrashSuspect suspect;
+        };
+
+        /// The suspects that the stale markers name.
+        [[nodiscard]] std::vector<FoundSuspect> crashSuspects(
+            const std::vector<CrashMarker>& markers) const;
 
         /// What the client's handler decides, or else the default.
         [[nodiscard]] std::vector<CrashDecision> decide(
@@ -273,8 +275,8 @@ namespace aide::core
         void apply(CrashDecision decision, Entry& entry);
 
         /// Start Without Plugins: deletes the stale markers and gives the
-        /// Required Plugins their reason.
-        void startWithoutPlugins();
+        /// Required Plugins the reason why they don't run.
+        void startNoPlugin();
 
         /// Marks the call into the Plugin's code, if there are markers.
         [[nodiscard]] std::optional<CrashMarkers::Scope> mark(
