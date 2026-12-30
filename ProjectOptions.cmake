@@ -217,6 +217,47 @@ macro(aide_global_options)
   endif()
 endmacro()
 
+# Whether the build can use AIDE_ENABLE_PCH. Coverage builds skip it: gcov
+# miscounts the lines of precompiled headers. With clang-tidy, the compiler
+# must be the LLVM clang clang-tidy comes from: clang-tidy reads the PCH and
+# refuses one from GCC, MSVC, Apple clang or another clang version.
+function(aide_pch_usable out_var)
+  set(${out_var} ${AIDE_ENABLE_PCH} PARENT_SCOPE)
+  if(NOT AIDE_ENABLE_PCH)
+    return()
+  endif()
+  if(AIDE_ENABLE_COVERAGE)
+    message(STATUS "Precompiled headers disabled: coverage is enabled")
+    set(${out_var} OFF PARENT_SCOPE)
+    return()
+  endif()
+  if(NOT AIDE_ENABLE_CLANG_TIDY)
+    return()
+  endif()
+  find_program(CLANGTIDY clang-tidy)
+  if(NOT CLANGTIDY)
+    return()
+  endif()
+  execute_process(
+    COMMAND ${CLANGTIDY} --version
+    OUTPUT_VARIABLE clang_tidy_version_output
+    ERROR_QUIET
+  )
+  string(REGEX MATCH "LLVM version ([0-9]+)" _ "${clang_tidy_version_output}")
+  set(clang_tidy_major "${CMAKE_MATCH_1}")
+  string(REGEX MATCH "^[0-9]+" compiler_major "${CMAKE_CXX_COMPILER_VERSION}")
+  if(
+    NOT CMAKE_CXX_COMPILER_ID STREQUAL "Clang"
+    OR NOT clang_tidy_major STREQUAL compiler_major
+  )
+    message(
+      STATUS
+      "Precompiled headers disabled: clang-tidy ${clang_tidy_major} cannot read a PCH from ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}"
+    )
+    set(${out_var} OFF PARENT_SCOPE)
+  endif()
+endfunction()
+
 macro(aide_local_options)
   if(PROJECT_IS_TOP_LEVEL)
     include(StandardProjectSettings)
@@ -248,11 +289,39 @@ macro(aide_local_options)
     PROPERTIES UNITY_BUILD ${AIDE_ENABLE_UNITY_BUILD}
   )
 
-  if(AIDE_ENABLE_PCH)
+  # Two precompiled headers: aide_options carries the standard library
+  # headers every target can take; aide_pch adds Qt and the project headers
+  # most sources include. AideCore links aide_pch PUBLIC, so it reaches only
+  # the targets that see Qt and the aIDE include path (not AideLogger or
+  # AideUtils).
+  add_library(aide_pch INTERFACE)
+  aide_pch_usable(AIDE_USE_PCH)
+  if(AIDE_USE_PCH)
     target_precompile_headers(
       aide_options
-      INTERFACE <vector> <string> <utility>
+      INTERFACE
+        <algorithm>
+        <array>
+        <functional>
+        <memory>
+        <optional>
+        <string>
+        <utility>
+        <vector>
     )
+    target_precompile_headers(
+      aide_pch
+      INTERFACE <QObject> <QString> <QStringList> <aide/hierarchicalid.hpp>
+    )
+    # A PCH that clang stamps with the headers' modification times cannot be
+    # cached by ccache (cmake/Cache.cmake sets the matching sloppiness).
+    foreach(pch_target aide_options aide_pch)
+      target_compile_options(
+        ${pch_target}
+        INTERFACE
+          "$<$<CXX_COMPILER_ID:Clang,AppleClang>:-Xclang=-fno-pch-timestamp>"
+      )
+    endforeach()
   endif()
 
   if(AIDE_ENABLE_CACHE)
