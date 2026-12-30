@@ -2172,14 +2172,15 @@
 <p>This is the standard <code>QApplication::exec()</code> — it blocks until the application quits.</p>
 <hr />
 <h2 id="plugins">Plugins<a class="headerlink" href="#plugins" title="Permanent link">&para;</a></h2>
-<p>With <a href="../application-config/#plugins"><code>Feature::Plugins</code></a> on, constructing <code>Application</code> finds the Plugins and reads their descriptors without running any of their code. Call <code>app.startPlugins()</code> before <code>exec()</code> to load and start them, in the order of their Plugin IDs.</p>
+<p>With <a href="../application-config/#plugins"><code>Feature::Plugins</code></a> on, constructing <code>Application</code> finds the Plugins and reads their descriptors without running any of their code. Call <code>app.startPlugins()</code> before <code>exec()</code> to load and start them, in <a href="../application-config/#plugin-dependencies">dependency order</a>, with ties broken by Plugin ID.</p>
 <ul>
 <li>A Plugin that was built for another application, Plugin API Version, aIDE or Qt is never loaded; the user gets a notification (see <a href="../application-config/#compatibility">Compatibility</a>).</li>
-<li>A Plugin that can't be loaded, returns a failure from <code>start()</code> or throws is logged as an error with the reason, and one notification lists all of them. The other Plugins and the application carry on.</li>
+<li>A Plugin that can't be loaded, returns a failure from <code>start()</code> or throws is logged as an error with the reason, and one notification lists all of them, together with the Plugins whose required dependencies are missing, invalid, incompatible, the wrong version or failed. The other Plugins and the application carry on.</li>
+<li>A Plugin whose dependency the user disabled doesn't start, and isn't in that notification.</li>
 <li>Plugins that are <a href="../application-config/#which-plugins-run">disabled</a> don't start.</li>
-<li><code>startPlugins()</code> returns the Required Plugins that aren't running. Decide there whether your application can go on without them.</li>
+<li><code>startPlugins()</code> returns the Required Plugins that aren't running, including the required dependencies of Required Plugins. Decide there whether your application can go on without them.</li>
 <li>If the event loop runs and you haven't called <code>startPlugins()</code>, a warning is logged. This includes the event loop of a dialog you show before it.</li>
-<li>Plugins stop in the reverse order when the application quits (<code>QCoreApplication::aboutToQuit</code>), or when <code>Application</code> is destroyed if the event loop never ran.</li>
+<li>Plugins stop in the exact reverse of their start order, so dependents stop first, when the application quits (<code>QCoreApplication::aboutToQuit</code>), or when <code>Application</code> is destroyed if the event loop never ran.</li>
 <li>aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.</li>
 </ul>
 <h3 id="services">Services<a class="headerlink" href="#services" title="Permanent link">&para;</a></h3>
@@ -2238,7 +2239,7 @@
 <a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">                     </span><span class="p">}</span>
 <a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">                 </span><span class="p">});</span>
 </code></pre></div>
-<p>Each <code>aide::PluginRecord</code> has the descriptor, the Plugin State, whether the Plugin is enabled (the user's Enabled Choice, or your default if they made none), the reason why the Plugin doesn't run, and whether it is required or needs a restart. The Plugin State is one of:</p>
+<p>Each <code>aide::PluginRecord</code> has the descriptor, the Plugin State, whether the Plugin is enabled (the user's Enabled Choice, or your default if they made none), the reason why the Plugin doesn't run, whether it is required (<code>requiredBy</code> names the Required Plugins that need it, if the client doesn't require it itself) or needs a restart. The Plugin State is one of:</p>
 <table>
 <thead>
 <tr>
@@ -2257,7 +2258,7 @@
 </tr>
 <tr>
 <td><code>NotRunning</code></td>
-<td>Not started yet, stopped, disabled, or a missing Required Plugin</td>
+<td>Not started yet, stopped, disabled, a missing Required Plugin, or a required dependency doesn't run</td>
 </tr>
 <tr>
 <td><code>Running</code></td>
@@ -2265,7 +2266,7 @@
 </tr>
 <tr>
 <td><code>Failed</code></td>
-<td>Couldn't be loaded, started or stopped</td>
+<td>Couldn't be loaded, started or stopped, or is in a dependency cycle</td>
 </tr>
 </tbody>
 </table>

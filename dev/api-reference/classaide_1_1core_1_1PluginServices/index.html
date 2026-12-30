@@ -1882,7 +1882,7 @@
 <tbody>
 <tr>
 <td></td>
-<td><strong><a href="./#function-pluginservices">PluginServices</a></strong>(const <a href="../classaide_1_1core_1_1ContributionGate/">ContributionGate</a> &amp; gate, <a href="../classaide_1_1core_1_1ServiceRegistry/">ServiceRegistry</a> &amp; registry)</td>
+<td><strong><a href="./#function-pluginservices">PluginServices</a></strong>(const <a href="../classaide_1_1core_1_1ContributionGate/">ContributionGate</a> &amp; gate, <a href="../classaide_1_1core_1_1ServiceRegistry/">ServiceRegistry</a> &amp; registry, <a href="../namespaceaide_1_1core/#using-dependencyids">DependencyIds</a> dependencies)</td>
 </tr>
 <tr>
 <td>void</td>
@@ -1952,12 +1952,14 @@
 <h3 id="function-pluginservices">function PluginServices<a class="headerlink" href="#function-pluginservices" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">PluginServices</span><span class="p">(</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ContributionGate</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">gate</span><span class="p">,</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">ServiceRegistry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">registry</span>
-<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">)</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="n">ServiceRegistry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">registry</span><span class="p">,</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="n">DependencyIds</span><span class="w"> </span><span class="n">dependencies</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters</strong>: </p>
 <ul>
 <li><strong>gate</strong> and <code>registry</code> must outlive this object. </li>
+<li><strong>dependencies</strong> the Plugin IDs of the running dependencies, whose Services the Plugin may find. </li>
 </ul>
 <h3 id="function-endstart">function endStart<a class="headerlink" href="#function-endstart" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">endStart</span><span class="p">()</span>
@@ -1984,7 +1986,7 @@
 <p>The pointer that was published under <code>id</code>, or nullptr. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1ServicesInterface/#function-findservice">aide::ServicesInterface::findService</a></p>
 <hr />
-<p>Updated on 2026-12-29 at 21:40:19 +0000</p>
+<p>Updated on 2026-12-30 at 11:52:10 +0000</p>
 
 
 

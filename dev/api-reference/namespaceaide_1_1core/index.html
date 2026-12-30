@@ -1928,6 +1928,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#using-dependencyids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        using DependencyIds
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#using-contextmenuentries" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2481,7 +2492,7 @@
 </tr>
 <tr>
 <td>class</td>
-<td><strong><a href="../classaide_1_1core_1_1PluginProblemsNotifier/">aide::core::PluginProblemsNotifier</a></strong> <br>Tells the user which Plugins can't run: about Incompatible ones once, and again only when other Plugins are; about Failed ones at each start.</td>
+<td><strong><a href="../classaide_1_1core_1_1PluginProblemsNotifier/">aide::core::PluginProblemsNotifier</a></strong> <br>Tells the user which Plugins can't run: about Incompatible ones once, and again only when other Plugins are; at each start, in one notification, about Failed ones and those whose dependencies can't run. Names Required Plugins as such.</td>
 </tr>
 <tr>
 <td>class</td>
@@ -2705,6 +2716,10 @@
 <tr>
 <td>using std::function&lt; std::unique_ptr&lt; <a href="../classaide_1_1core_1_1RemovableBanners/">RemovableBanners</a> &gt;()&gt;</td>
 <td><strong><a href="./#using-removablebannersfactory">RemovableBannersFactory</a></strong></td>
+</tr>
+<tr>
+<td>using std::set&lt; std::string, std::less&lt;&gt; &gt;</td>
+<td><strong><a href="./#using-dependencyids">DependencyIds</a></strong> <br>The Plugin IDs of the dependencies whose Services a Plugin may find.</td>
 </tr>
 <tr>
 <td>using std::vector&lt; <a href="../structaide_1_1core_1_1ContextMenuEntry/">ContextMenuEntry</a> &gt;</td>
@@ -2985,56 +3000,49 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">RemovableBannersFactory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">RemovableBanners</span><span class="o">&gt;</span><span class="p">()</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
+<h3 id="using-dependencyids">using DependencyIds<a class="headerlink" href="#using-dependencyids" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">DependencyIds</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">less</span><span class="o">&lt;&gt;&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>The Plugin IDs of the dependencies whose Services a Plugin may find. </p>
 <h3 id="using-contextmenuentries">using ContextMenuEntries<a class="headerlink" href="#using-contextmenuentries" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">ContextMenuEntries</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ContextMenuEntry</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">ContextMenuEntries</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">ContextMenuEntry</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="using-keymappagewidgetrawptr">using KeyMapPageWidgetRawPtr<a class="headerlink" href="#using-keymappagewidgetrawptr" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">KeyMapPageWidgetRawPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">KeyMapPageWidgetInterface</span><span class="o">*</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">KeyMapPageWidgetRawPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">KeyMapPageWidgetInterface</span><span class="o">*</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="using-settingsdialogweakptr">using SettingsDialogWeakPtr<a class="headerlink" href="#using-settingsdialogweakptr" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">SettingsDialogWeakPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">weak_ptr</span><span class="o">&lt;</span><span class="n">SettingsDialogInterface</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">SettingsDialogWeakPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">weak_ptr</span><span class="o">&lt;</span><span class="n">SettingsDialogInterface</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="using-treeitemptr">using TreeItemPtr<a class="headerlink" href="#using-treeitemptr" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">TreeItemPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">TreeItem</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">core</span><span class="o">::</span><span class="n">TreeItemPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">TreeItem</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <h2 id="functions-documentation">Functions Documentation<a class="headerlink" href="#functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-applicationlibrariesin">function applicationLibrariesIn<a class="headerlink" href="#function-applicationlibrariesin" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">applicationLibrariesIn</span><span class="p">(</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fileNames</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">applicationLibrariesIn</span><span class="p">(</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fileNames</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Those of <code>fileNames</code> that name a library of Qt, aIDE, spdlog or fmt, on any platform. A plugin uses the application's copies of them and must not bring its own. </p>
 <h3 id="function-aidebuildvalues">function aideBuildValues<a class="headerlink" href="#function-aidebuildvalues" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">QJsonObject</span><span class="w"> </span><span class="n">aideBuildValues</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">QJsonObject</span><span class="w"> </span><span class="n">aideBuildValues</span><span class="p">()</span>
 </code></pre></div>
 <p>The versions and compiler settings this aIDE was built with, as recorded by aide_record_build_values(). aide_add_plugin() writes the same object into a Plugin's metadata, under the key "buildValues", and adds what the Plugin SDK declares, see <a href="">withPluginSdk()</a>. </p>
 <h3 id="function-withpluginsdk">function withPluginSdk<a class="headerlink" href="#function-withpluginsdk" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">QJsonObject</span><span class="w"> </span><span class="n">withPluginSdk</span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">QJsonObject</span><span class="w"> </span><span class="n">buildValues</span><span class="p">,</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginSdkInfo</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">sdk</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">QJsonObject</span><span class="w"> </span><span class="n">withPluginSdk</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">QJsonObject</span><span class="w"> </span><span class="n">buildValues</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginSdkInfo</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">sdk</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span>
 </code></pre></div>
 <p><code>buildValues</code> with the application ID and the Plugin API Version. </p>
 <h3 id="function-comparebuildvalues">function compareBuildValues<a class="headerlink" href="#function-comparebuildvalues" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">BuildValueMismatch</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">compareBuildValues</span><span class="p">(</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QJsonObject</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">expected</span><span class="p">,</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QJsonObject</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">found</span>
-<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">BuildValueMismatch</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">compareBuildValues</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QJsonObject</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">expected</span><span class="p">,</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QJsonObject</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">found</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>The values that must be equal for a Plugin to run but aren't, the most telling one first. "aideRevision" and "compiler" may differ. </p>
 <h3 id="function-plainreason">function plainReason<a class="headerlink" href="#function-plainreason" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">plainReason</span><span class="p">(</span>
-<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">BuildValueMismatch</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mismatches</span><span class="p">,</span>
-<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">applicationName</span>
-<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="p">)</span>
-</code></pre></div>
-<p><strong>Parameters</strong>: </p>
-<ul>
-<li><strong>applicationName</strong> the running application's display name. </li>
-</ul>
-<p>Why a Plugin with these mismatches, at least one, can't run, for a user who doesn't know compiler settings. </p>
-<h3 id="function-furtherreasons">function furtherReasons<a class="headerlink" href="#function-furtherreasons" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">furtherReasons</span><span class="p">(</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">plainReason</span><span class="p">(</span>
 <a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">BuildValueMismatch</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mismatches</span><span class="p">,</span>
 <a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">applicationName</span>
 <a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="p">)</span>
@@ -3043,31 +3051,42 @@
 <ul>
 <li><strong>applicationName</strong> the running application's display name. </li>
 </ul>
+<p>Why a Plugin with these mismatches, at least one, can't run, for a user who doesn't know compiler settings. </p>
+<h3 id="function-furtherreasons">function furtherReasons<a class="headerlink" href="#function-furtherreasons" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">furtherReasons</span><span class="p">(</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">BuildValueMismatch</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mismatches</span><span class="p">,</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">applicationName</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="p">)</span>
+</code></pre></div>
+<p><strong>Parameters</strong>: </p>
+<ul>
+<li><strong>applicationName</strong> the running application's display name. </li>
+</ul>
 <p>The mismatches that <a href="./#function-plainreason">plainReason()</a> doesn't tell, with their values, for the user. </p>
 <h3 id="function-logtext">function logText<a class="headerlink" href="#function-logtext" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">logText</span><span class="p">(</span>
-<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">BuildValueMismatch</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mismatch</span>
-<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">QString</span><span class="w"> </span><span class="n">logText</span><span class="p">(</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">BuildValueMismatch</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">mismatch</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>The mismatch with its values, for the log. </p>
 <h3 id="function-findinstalllocations">function findInstallLocations<a class="headerlink" href="#function-findinstalllocations" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">findInstallLocations</span><span class="p">(</span>
-<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">InstallLocationSources</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">sources</span><span class="p">,</span>
-<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">LoggerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">logger</span>
-<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">QStringList</span><span class="w"> </span><span class="n">findInstallLocations</span><span class="p">(</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">InstallLocationSources</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">sources</span><span class="p">,</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">LoggerInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">logger</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>The absolute paths of the Install Locations that exist, each one once, those from the environment first. </p>
 <h3 id="function-ispluginid">function isPluginId<a class="headerlink" href="#function-ispluginid" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isPluginId</span><span class="p">(</span>
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span>
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isPluginId</span><span class="p">(</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Whether <code>text</code> has the syntax of a Plugin ID; the reserved prefix "aide." is not checked. </p>
 <h3 id="function-readplugindescriptor">function readPluginDescriptor<a class="headerlink" href="#function-readplugindescriptor" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">PluginDescriptorResult</span><span class="w"> </span><span class="n">readPluginDescriptor</span><span class="p">(</span>
-<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QJsonObject</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">metadata</span><span class="p">,</span>
-<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QLocale</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">locale</span><span class="w"> </span><span class="o">=</span><span class="n">QLocale</span><span class="p">{}</span>
-<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">PluginDescriptorResult</span><span class="w"> </span><span class="n">readPluginDescriptor</span><span class="p">(</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QJsonObject</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">metadata</span><span class="p">,</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QLocale</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">locale</span><span class="w"> </span><span class="o">=</span><span class="n">QLocale</span><span class="p">{}</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>Reads the Plugin Descriptor from the JSON that aide_add_plugin() embeds in a plugin library: the author's plugin.json under the key "descriptor" and the number of its format under "format". </p>
 <p><strong>Parameters</strong>: </p>
@@ -3076,54 +3095,54 @@
 </ul>
 <p>aide_add_plugin() checks the same rules, so change them there too.</p>
 <h3 id="function-notificationdonotdisturbkey">function notificationDoNotDisturbKey<a class="headerlink" href="#function-notificationdonotdisturbkey" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">notificationDoNotDisturbKey</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">notificationDoNotDisturbKey</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="function-notificationballoonplacementkey">function notificationBalloonPlacementKey<a class="headerlink" href="#function-notificationballoonplacementkey" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">notificationBalloonPlacementKey</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">notificationBalloonPlacementKey</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="function-notificationdisplaytypekey">function notificationDisplayTypeKey<a class="headerlink" href="#function-notificationdisplaytypekey" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">notificationDisplayTypeKey</span><span class="p">(</span>
-<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupId</span>
-<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="n">notificationDisplayTypeKey</span><span class="p">(</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">groupId</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-tokenizesearchpattern">function tokenizeSearchPattern<a class="headerlink" href="#function-tokenizesearchpattern" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="n">tokenizeSearchPattern</span><span class="p">(</span>
-<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">pattern</span>
-<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kr">inline</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="n">tokenizeSearchPattern</span><span class="p">(</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">pattern</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Splits a search pattern into independent words on whitespace. </p>
 <p>Consecutive whitespace is collapsed and leading/trailing whitespace is ignored, so an empty or all-whitespace pattern yields an empty list. QString::simplified() normalises every run of whitespace (spaces, tabs, newlines) to a single space, so a plain split on the space character is enough - no regular expression is required. </p>
 <h3 id="function-matchesanyword">function matchesAnyWord<a class="headerlink" href="#function-matchesanyword" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">matchesAnyWord</span><span class="p">(</span>
-<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">,</span>
-<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">words</span>
-<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kr">inline</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">matchesAnyWord</span><span class="p">(</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">text</span><span class="p">,</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">words</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>Whether the text contains any of the words (case-insensitive). </p>
 <p>Implements the OR semantics of the settings search: a text matches when at least one search word is a case-insensitive substring of it. An empty word list never matches. </p>
 <h2 id="attributes-documentation">Attributes Documentation<a class="headerlink" href="#attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-plugin_descriptor_format">variable PLUGIN_DESCRIPTOR_FORMAT<a class="headerlink" href="#variable-plugin_descriptor_format" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">PLUGIN_DESCRIPTOR_FORMAT</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="kt">int</span><span class="w"> </span><span class="n">PLUGIN_DESCRIPTOR_FORMAT</span><span class="w"> </span><span class="p">{</span><span class="mi">1</span><span class="p">};</span>
 </code></pre></div>
 <p>The descriptor format this aIDE knows; aide_add_plugin() writes it. </p>
 <h3 id="variable-notifications_settings_root">variable NOTIFICATIONS_SETTINGS_ROOT<a class="headerlink" href="#variable-notifications_settings_root" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_SETTINGS_ROOT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"notifications"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_SETTINGS_ROOT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"notifications"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-notifications_do_not_disturb_key">variable NOTIFICATIONS_DO_NOT_DISTURB_KEY<a class="headerlink" href="#variable-notifications_do_not_disturb_key" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_DO_NOT_DISTURB_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"doNotDisturb"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_DO_NOT_DISTURB_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"doNotDisturb"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-notifications_balloon_placement_key">variable NOTIFICATIONS_BALLOON_PLACEMENT_KEY<a class="headerlink" href="#variable-notifications_balloon_placement_key" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_BALLOON_PLACEMENT_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"balloonPlacement"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_BALLOON_PLACEMENT_KEY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"balloonPlacement"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-notifications_display_type_key_suffix">variable NOTIFICATIONS_DISPLAY_TYPE_KEY_SUFFIX<a class="headerlink" href="#variable-notifications_display_type_key_suffix" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_DISPLAY_TYPE_KEY_SUFFIX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"displayType"</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="k">auto</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">NOTIFICATIONS_DISPLAY_TYPE_KEY_SUFFIX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"displayType"</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-tool_window_stretch_count">variable TOOL_WINDOW_STRETCH_COUNT<a class="headerlink" href="#variable-tool_window_stretch_count" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">TOOL_WINDOW_STRETCH_COUNT</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">};</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">TOOL_WINDOW_STRETCH_COUNT</span><span class="w"> </span><span class="p">{</span><span class="mi">4</span><span class="p">};</span>
 </code></pre></div>
 <p>The number of <a href="./#enum-toolwindowstretch">ToolWindowStretch</a> directions. </p>
 <hr />
-<p>Updated on 2026-12-29 at 21:40:19 +0000</p>
+<p>Updated on 2026-12-30 at 11:52:10 +0000</p>
 
 
 

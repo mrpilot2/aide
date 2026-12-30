@@ -1867,6 +1867,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#variable-requiredby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable requiredBy
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1953,11 +1964,15 @@
 </tr>
 <tr>
 <td>bool</td>
-<td><strong><a href="./#variable-required">required</a></strong> <br>Whether it is a Required Plugin.</td>
+<td><strong><a href="./#variable-required">required</a></strong> <br>Whether it is a Required Plugin, or a required dependency of one.</td>
 </tr>
 <tr>
 <td>bool</td>
 <td><strong><a href="./#variable-restartrequired">restartRequired</a></strong> <br>Whether a changed Enabled Choice takes effect only after a restart.</td>
+</tr>
+<tr>
+<td>std::vector&lt; <a href="../classaide_1_1PluginId/">PluginId</a> &gt;</td>
+<td><strong><a href="./#variable-requiredby">requiredBy</a></strong></td>
 </tr>
 </tbody>
 </table>
@@ -1993,13 +2008,17 @@
 <h3 id="variable-required">variable required<a class="headerlink" href="#variable-required" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">required</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
 </code></pre></div>
-<p>Whether it is a Required Plugin. </p>
+<p>Whether it is a Required Plugin, or a required dependency of one. </p>
 <h3 id="variable-restartrequired">variable restartRequired<a class="headerlink" href="#variable-restartrequired" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">restartRequired</span><span class="w"> </span><span class="p">{</span><span class="nb">false</span><span class="p">};</span>
 </code></pre></div>
 <p>Whether a changed Enabled Choice takes effect only after a restart. </p>
+<h3 id="variable-requiredby">variable requiredBy<a class="headerlink" href="#variable-requiredby" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">requiredBy</span><span class="w"> </span><span class="p">{};</span>
+</code></pre></div>
+<p>The Required Plugins that need it, directly or through other Plugins, which makes it required too; empty if the client requires it itself or nothing does. </p>
 <hr />
-<p>Updated on 2026-12-29 at 21:40:19 +0000</p>
+<p>Updated on 2026-12-30 at 11:52:10 +0000</p>
 
 
 

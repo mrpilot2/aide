@@ -1849,6 +1849,7 @@
 <li><strong>class <a href="../classaide_1_1NotificationManagerInterface/">NotificationManagerInterface</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1PlatformIconBaseline/">PlatformIconBaseline</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1PluginContext/">PluginContext</a></strong> <br>What a Plugin is given when it starts: everything it may use and add to. </li>
+<li><strong>struct <a href="../structaide_1_1PluginDependency/">PluginDependency</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1PluginDescriptor/">PluginDescriptor</a></strong> <br>What a Plugin declares about itself in its plugin.json; readable without running the Plugin. <ul>
 <li><strong>struct <a href="../structaide_1_1PluginDescriptor_1_1OptionalFields/">OptionalFields</a></strong> <br>What a Plugin may leave out; empty if it does. </li>
 </ul>
@@ -1932,11 +1933,12 @@
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginLoadResult/">PluginLoadResult</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a></strong> <br>Finds and loads plugin libraries. The seam between the plugin system's rules and real libraries: <a href="">QtPluginLoader</a> in an application, an in-memory fake in tests. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginManager/">PluginManager</a></strong> <br>Finds the Plugins in the Install Locations when it is created, and starts and stops them. Used on the GUI thread only. <ul>
+<li><strong>struct <a href="../structaide_1_1core_1_1PluginManager_1_1Blocker/">Blocker</a></strong> <br>Why a Plugin's required dependencies keep it from running. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginManager_1_1Entry/">Entry</a></strong> </li>
 </ul>
 </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginNotifications/">PluginNotifications</a></strong> <br>Passes a Plugin's <a href="../classaide_1_1Notification/">Notification</a> Groups and notifications on to the <a href="../classaide_1_1Notification/">Notification</a> Manager, and remembers the groups to remove them again. </li>
-<li><strong>class <a href="../classaide_1_1core_1_1PluginProblemsNotifier/">PluginProblemsNotifier</a></strong> <br>Tells the user which Plugins can't run: about Incompatible ones once, and again only when other Plugins are; about Failed ones at each start. </li>
+<li><strong>class <a href="../classaide_1_1core_1_1PluginProblemsNotifier/">PluginProblemsNotifier</a></strong> <br>Tells the user which Plugins can't run: about Incompatible ones once, and again only when other Plugins are; at each start, in one notification, about Failed ones and those whose dependencies can't run. Names Required Plugins as such. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginServices/">PluginServices</a></strong> <br>Finds Services for a Plugin, and publishes and withdraws its own. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginSettings/">PluginSettings</a></strong> <br>The part <code>Plugins/&lt;Plugin ID&gt;</code> of a settings store. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginSettingsPages/">PluginSettingsPages</a></strong> </li>
@@ -2096,7 +2098,7 @@
 </li>
 </ul>
 <hr />
-<p>Updated on 2026-12-29 at 21:40:19 +0000</p>
+<p>Updated on 2026-12-30 at 11:52:10 +0000</p>
 
 
 

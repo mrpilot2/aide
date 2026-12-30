@@ -1927,7 +1927,7 @@
 </tr>
 <tr>
 <td>void *</td>
-<td><strong><a href="./#function-find">find</a></strong>(const <a href="../structaide_1_1ServiceId/">ServiceId</a> &amp; id, std::string_view requester) const</td>
+<td><strong><a href="./#function-find">find</a></strong>(const <a href="../structaide_1_1ServiceId/">ServiceId</a> &amp; id, std::string_view requester, const <a href="../namespaceaide_1_1core/#using-dependencyids">DependencyIds</a> &amp; dependencies) const</td>
 </tr>
 <tr>
 <td>bool</td>
@@ -2000,9 +2000,14 @@
 <h3 id="function-find">function find<a class="headerlink" href="#function-find" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">find</span><span class="p">(</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ServiceId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">requester</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string_view</span><span class="w"> </span><span class="n">requester</span><span class="p">,</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">DependencyIds</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dependencies</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
+<p><strong>Parameters</strong>: </p>
+<ul>
+<li><strong>dependencies</strong> the Plugin IDs of the running dependencies of <code>requester</code>, whose Services it may use besides the client's and its own. </li>
+</ul>
 <p>The [Service] with the ID and version; else nullptr, logging why the Plugin <code>requester</code> gets none. </p>
 <h3 id="function-ispublished">function isPublished<a class="headerlink" href="#function-ispublished" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isPublished</span><span class="p">(</span>
@@ -2025,7 +2030,7 @@
 <p>Publishes <code>service</code>, a pointer to the interface <code>id</code> names. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1ServicePublisherInterface/#function-publishservice">aide::ServicePublisherInterface::publishService</a></p>
 <hr />
-<p>Updated on 2026-12-29 at 21:40:19 +0000</p>
+<p>Updated on 2026-12-30 at 11:52:10 +0000</p>
 
 
 
