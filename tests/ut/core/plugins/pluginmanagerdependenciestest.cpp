@@ -323,7 +323,11 @@ TEST_CASE_METHOD(DependenciesFixture,
                  "run",
                  "[Plugins][Dependencies]")
 {
-    SECTION("because it is missing") {}
+    SECTION("because it is missing")
+    {
+        // Intentionally no setup: com.acme.z is not added, so it is missing.
+        static_cast<void>(0);
+    }
     SECTION("because it is disabled")
     {
         disable("com.acme.z");
