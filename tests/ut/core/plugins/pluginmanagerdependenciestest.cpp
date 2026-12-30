@@ -3,6 +3,7 @@
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <QJsonArray>
 #include <QJsonObject>
@@ -323,16 +324,26 @@ TEST_CASE_METHOD(DependenciesFixture,
                  "run",
                  "[Plugins][Dependencies]")
 {
-    SECTION("because it is missing") {}
-    SECTION("because it is disabled")
-    {
-        disable("com.acme.z");
-        addPublisher();
-    }
-    SECTION("because it failed")
-    {
-        loader.addPlugin("/plugins", "com.acme.z", failingToStart());
-    }
+    // The setups take the fixture rather than capturing it: Catch2 builds
+    // the table once, while each run gets a new fixture.
+    using SetupFn              = std::function<void(DependenciesFixture&)>;
+    const auto [reason, setup] = GENERATE(table<std::string_view, SetupFn>(
+        {{"because it is missing",
+          [](DependenciesFixture&) {
+          }},
+         {"because it is disabled",
+          [](DependenciesFixture& fixture) {
+              fixture.disable("com.acme.z");
+              fixture.addPublisher();
+          }},
+         {"because it failed", [](DependenciesFixture& fixture) {
+              fixture.loader.addPlugin("/plugins", "com.acme.z",
+                                       failingToStart());
+          }}}));
+
+    CAPTURE(reason);
+    setup(*this);
+
     addFinder(dependingOn({optionallyNeeds("com.acme.z")}));
     const auto manager = createManager();
 
