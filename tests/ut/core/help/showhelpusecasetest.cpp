@@ -94,6 +94,17 @@ TEST_CASE("Showing a help topic launches <base>/<topic-id>/",
     }
 }
 
+TEST_CASE("Showing a help topic at a section adds it as the fragment",
+          "[ShowHelpUseCase]")
+{
+    const Fixture fixture;
+    const auto useCase = fixture.useCase(configWithBase("https://x/help"));
+
+    REQUIRE(useCase.showHelp(HelpTopicId{"plugins"}, "crash-recovery"));
+    REQUIRE(fixture.launcher->lastRequestedUrl ==
+            std::string("https://x/help/plugins/#crash-recovery"));
+}
+
 TEST_CASE("Help with the feature on but no base URL is inactive",
           "[ShowHelpUseCase]")
 {

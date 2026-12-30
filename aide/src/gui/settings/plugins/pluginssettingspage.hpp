@@ -68,6 +68,10 @@ namespace aide::gui
         // Shows "Restart Now" in the restart banner, which calls @p restart.
         void setRestartFunction(std::function<void()> restart);
 
+        // Start Without Plugins: a banner says that no Plugin runs and that
+        // changes take effect after a restart.
+        void setStartedWithoutPlugins(bool startedWithoutPlugins);
+
         // Replaces the message boxes; for tests.
         void setPrompts(std::unique_ptr<PluginsPagePrompts> prompts);
 
@@ -118,6 +122,7 @@ namespace aide::gui
         QVBoxLayout* m_banners{nullptr};
         QPointer<widgets::Banner> m_pendingBanner;
         QPointer<widgets::Banner> m_restartBanner;
+        QPointer<widgets::Banner> m_withoutPluginsBanner;
     };
 } // namespace aide::gui
 

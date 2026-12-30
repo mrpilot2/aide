@@ -342,6 +342,14 @@
         <translation>Necesita %1, que no está instalado</translation>
     </message>
     <message>
+        <source>Started without plugins</source>
+        <translation>Iniciada sin complementos</translation>
+    </message>
+    <message>
+        <source>Skipped after a crash</source>
+        <translation>Omitido tras un bloqueo</translation>
+    </message>
+    <message>
         <source>%1 starts and stops only with the application</source>
         <translation>%1 solo se inicia y se detiene con la aplicación</translation>
     </message>
@@ -655,6 +663,57 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::CrashRecoveryDialog</name>
+    <message>
+        <source>Plugin Crash</source>
+        <translation>Bloqueo de complemento</translation>
+    </message>
+    <message>
+        <source>%1 closed unexpectedly while it was running the code of a plugin. Choose what to do before the plugins start:</source>
+        <translation>%1 se cerró inesperadamente mientras ejecutaba el código de un complemento. Elija qué hacer antes de que se inicien los complementos:</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Continuar</translation>
+    </message>
+    <message>
+        <source>While loading it</source>
+        <translation>Al cargarlo</translation>
+    </message>
+    <message>
+        <source>While starting it</source>
+        <translation>Al iniciarlo</translation>
+    </message>
+    <message>
+        <source>While asking whether it can stop</source>
+        <translation>Al preguntar si puede detenerse</translation>
+    </message>
+    <message>
+        <source>While stopping it</source>
+        <translation>Al detenerlo</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>The application requires this plugin, so it can&apos;t be disabled.</source>
+        <translation>La aplicación necesita este complemento, por lo que no se puede desactivar.</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>Desactivar</translation>
+    </message>
+    <message>
+        <source>Skip this time</source>
+        <translation>Omitir esta vez</translation>
+    </message>
+    <message>
+        <source>Keep enabled</source>
+        <translation>Mantener activado</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -872,6 +931,10 @@
     <message>
         <source>Enabled</source>
         <translation>Activado</translation>
+    </message>
+    <message>
+        <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>
+        <translation>La aplicación se inició sin complementos: no se ejecuta ningún complemento y los cambios surten efecto tras reiniciar.</translation>
     </message>
     <message>
         <source>Disabling %1 also stops %2.</source>

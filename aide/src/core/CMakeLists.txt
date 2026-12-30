@@ -53,6 +53,7 @@ target_sources(
     plugins/pluginclosechecks.cpp
     plugins/buildvalues.cpp
     plugins/contributiongate.cpp
+    plugins/crashmarkers.cpp
     plugins/enabledchoices.cpp
     plugins/installlocations.cpp
     plugins/managedplugincontext.cpp
@@ -135,6 +136,7 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/builtintoolwindows.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/closecheckregistryinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/colorscheme.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/crashsuspect.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/githubrepository.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/helptopicid.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/hierarchicalid.hpp

@@ -204,6 +204,21 @@ void PluginsSettingsPage::setRestartFunction(std::function<void()> restart)
     updateBanners();
 }
 
+void PluginsSettingsPage::setStartedWithoutPlugins(bool startedWithoutPlugins)
+{
+    delete m_withoutPluginsBanner;
+    if (!startedWithoutPlugins) { return; }
+    m_withoutPluginsBanner = new Banner(
+        NotificationType::Information,
+        tr("The application started without plugins: no plugin runs, and "
+           "changes take effect after a restart."),
+        this);
+    m_withoutPluginsBanner->setObjectName(
+        QStringLiteral("aide_startedWithoutPlugins"));
+    m_withoutPluginsBanner->setClosable(false);
+    m_banners->insertWidget(0, m_withoutPluginsBanner);
+}
+
 void PluginsSettingsPage::setPrompts(
     std::unique_ptr<PluginsPagePrompts> prompts)
 {

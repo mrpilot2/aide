@@ -8,12 +8,14 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <QJsonObject>
 #include <QString>
 #include <QStringList>
 
+#include <aide/crashsuspect.hpp>
 #include <aide/loggerinterface.hpp>
 #include <aide/pluginid.hpp>
 #include <aide/plugininterface.hpp>
@@ -22,6 +24,7 @@
 #include <aide/pluginrules.hpp>
 #include <aide/pluginsdkinfo.hpp>
 
+#include "crashmarkers.hpp"
 #include "enabledchoices.hpp"
 #include "managedplugincontext.hpp"
 #include "pluginchoiceapplier.hpp"
@@ -45,6 +48,19 @@ namespace aide::core
         QJsonObject buildValues;
     };
 
+    /// How the PluginManager handles crashes in Plugins' code.
+    struct CrashRecovery
+    {
+        /// Where the calls into Plugins' code are marked; nothing is marked
+        /// or recovered if null.
+        CrashMarkers* markers{nullptr};
+        /// Decides about the Crash Suspects; without it, each one gets the
+        /// default decision.
+        CrashRecoveryHandler decide;
+        /// Start Without Plugins.
+        bool startWithoutPlugins{false};
+    };
+
     /**
      * @brief Finds the Plugins in the Install Locations when it is created,
      * and starts and stops them. Used on the GUI thread only.
@@ -59,11 +75,12 @@ namespace aide::core
         /// @param application what the Plugins must have been built for;
         /// without Plugin SDK info they are all Incompatible.
         /// @param contextResources what the Plugin Contexts give access to.
+        /// @param crashRecovery must outlive the manager.
         PluginManager(PluginLoader& loader, const QStringList& installLocations,
                       RunningApplication application, PluginRules rules,
                       EnabledChoices choices,
-                      PluginContextResources contextResources,
-                      LoggerPtr logger);
+                      PluginContextResources contextResources, LoggerPtr logger,
+                      CrashRecovery crashRecovery = {});
 
         /// Stops the Plugins that are still running, without signalling it.
         ~PluginManager() override;
@@ -77,11 +94,18 @@ namespace aide::core
         /// required, and whose required dependencies run, in dependency order
         /// with ties broken by Plugin ID. Makes the members of dependency
         /// cycles Failed. Only the first call does.
+        ///
+        /// Before that, it decides about the Crash Suspects that stale crash
+        /// markers name. With Start Without Plugins, it starts none and
+        /// deletes the stale markers.
         /// @return the Required Plugins that aren't running now.
         [[nodiscard]] std::vector<PluginRecord> startPlugins();
 
         /// Whether startPlugins() has been called, also while it runs.
         [[nodiscard]] bool wasStartRequested() const;
+
+        /// Whether no Plugin starts in this session (Start Without Plugins).
+        [[nodiscard]] bool startsWithoutPlugins() const;
 
         /// Stops the running Plugins in the exact reverse of their start order.
         void stopPlugins();
@@ -132,6 +156,11 @@ namespace aide::core
             // Initialized, so that designated initializers may leave it out.
             // NOLINTNEXTLINE(readability-redundant-member-init)
             DependencyIds dependencies{};
+            // Whether the user chose to skip it in this session after it
+            // crashed the application.
+            bool skippedAfterCrash{false};
+            // Its Enabled Choice when the session started.
+            bool enabledAtStart{true};
         };
 
         /// What applying Enabled Choices changes now, by index of the
@@ -181,6 +210,10 @@ namespace aide::core
         /// or with other dependencies than they would get now.
         void updateRestartMarkers();
 
+        /// Start Without Plugins: nothing runs before the next start, so
+        /// marks the Plugins whose Enabled Choice changed since the start.
+        void markChangedChoices();
+
         /// Starts the startable Plugins in dependency order, or gives them
         /// the reason why they don't run, after failing dependency cycles.
         /// @param only if given, the indexes of the Plugins to consider.
@@ -224,6 +257,28 @@ namespace aide::core
         void block(Entry& entry, const Blocker& blocker) const;
 
         void logRequiredNotRunning() const;
+
+        /// Decides about the Crash Suspects that stale markers name.
+        void recoverFromCrash();
+
+        /// The suspects with the indexes of their entries, for the stale
+        /// markers.
+        [[nodiscard]] std::vector<std::pair<std::size_t, CrashSuspect>>
+        crashSuspects(const std::vector<CrashMarker>& markers) const;
+
+        /// What the client's handler decides, or else the default.
+        [[nodiscard]] std::vector<CrashDecision> decide(
+            const std::vector<CrashSuspect>& suspects) const;
+
+        void apply(CrashDecision decision, Entry& entry);
+
+        /// Start Without Plugins: deletes the stale markers and gives the
+        /// Required Plugins their reason.
+        void startWithoutPlugins();
+
+        /// Marks the call into the Plugin's code, if there are markers.
+        [[nodiscard]] std::optional<CrashMarkers::Scope> mark(
+            const PluginRecord& record, PluginEntryPoint entryPoint) const;
 
         /// Whether the client declared what Plugins must be built for.
         [[nodiscard]] bool hasPluginSdk() const;
@@ -288,6 +343,7 @@ namespace aide::core
         EnabledChoices m_choices;
         PluginContextResources m_contextResources;
         LoggerPtr m_logger;
+        CrashRecovery m_crashRecovery;
         // By Plugin ID; not added to or removed from after the constructor.
         std::vector<Entry> m_entries;
         // The running Plugins, in the order they started.

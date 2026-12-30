@@ -342,6 +342,14 @@
         <translation></translation>
     </message>
     <message>
+        <source>Started without plugins</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Skipped after a crash</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>%1 starts and stops only with the application</source>
         <translation></translation>
     </message>
@@ -651,6 +659,57 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::CrashRecoveryDialog</name>
+    <message>
+        <source>Plugin Crash</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%1 closed unexpectedly while it was running the code of a plugin. Choose what to do before the plugins start:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>While loading it</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>While starting it</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>While asking whether it can stop</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>While stopping it</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The application requires this plugin, so it can&apos;t be disabled.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Skip this time</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Keep enabled</source>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -867,6 +926,10 @@
     </message>
     <message>
         <source>Enabled</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>
         <translation></translation>
     </message>
     <message>

@@ -73,7 +73,7 @@ namespace aide::test
                         [this](const std::string& name) -> LoggerPtr {
                         return pluginLogger(name);
                     }},
-                logger);
+                logger, crashRecovery);
         }
 
         // The logger plugins get under the given name.
@@ -107,6 +107,8 @@ namespace aide::test
 
         InMemoryPluginLoader loader;
         PluginRules rules;
+        // No crash markers by default.
+        core::CrashRecovery crashRecovery;
         MockSettings settings;
         MockSettings unversionableSettings;
         ToolWindowSession session;

@@ -381,6 +381,14 @@
         <translation>Benötigt %1, das nicht installiert ist</translation>
     </message>
     <message>
+        <source>Started without plugins</source>
+        <translation>Ohne Plugins gestartet</translation>
+    </message>
+    <message>
+        <source>Skipped after a crash</source>
+        <translation>Nach einem Absturz übersprungen</translation>
+    </message>
+    <message>
         <source>%1 starts and stops only with the application</source>
         <translation>%1 startet und stoppt nur mit der Anwendung</translation>
     </message>
@@ -694,6 +702,57 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::CrashRecoveryDialog</name>
+    <message>
+        <source>Plugin Crash</source>
+        <translation>Plugin-Absturz</translation>
+    </message>
+    <message>
+        <source>%1 closed unexpectedly while it was running the code of a plugin. Choose what to do before the plugins start:</source>
+        <translation>%1 wurde unerwartet beendet, während Code eines Plugins lief. Wählen Sie, was geschehen soll, bevor die Plugins starten:</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Fortfahren</translation>
+    </message>
+    <message>
+        <source>While loading it</source>
+        <translation>Beim Laden</translation>
+    </message>
+    <message>
+        <source>While starting it</source>
+        <translation>Beim Starten</translation>
+    </message>
+    <message>
+        <source>While asking whether it can stop</source>
+        <translation>Bei der Frage, ob es beendet werden kann</translation>
+    </message>
+    <message>
+        <source>While stopping it</source>
+        <translation>Beim Beenden</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>The application requires this plugin, so it can&apos;t be disabled.</source>
+        <translation>Die Anwendung benötigt dieses Plugin, daher kann es nicht deaktiviert werden.</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>Deaktivieren</translation>
+    </message>
+    <message>
+        <source>Skip this time</source>
+        <translation>Diesmal überspringen</translation>
+    </message>
+    <message>
+        <source>Keep enabled</source>
+        <translation>Aktiviert lassen</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -911,6 +970,10 @@
     <message>
         <source>Enabled</source>
         <translation>Aktiviert</translation>
+    </message>
+    <message>
+        <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>
+        <translation>Die Anwendung wurde ohne Plugins gestartet: Kein Plugin läuft, und Änderungen werden nach einem Neustart wirksam.</translation>
     </message>
     <message>
         <source>Disabling %1 also stops %2.</source>

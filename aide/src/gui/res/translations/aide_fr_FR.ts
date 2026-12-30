@@ -342,6 +342,14 @@
         <translation>Nécessite %1, qui n’est pas installé</translation>
     </message>
     <message>
+        <source>Started without plugins</source>
+        <translation>Démarrée sans plugins</translation>
+    </message>
+    <message>
+        <source>Skipped after a crash</source>
+        <translation>Ignoré après un plantage</translation>
+    </message>
+    <message>
         <source>%1 starts and stops only with the application</source>
         <translation>%1 ne démarre et ne s’arrête qu’avec l’application</translation>
     </message>
@@ -655,6 +663,57 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::CrashRecoveryDialog</name>
+    <message>
+        <source>Plugin Crash</source>
+        <translation>Plantage d&apos;un plugin</translation>
+    </message>
+    <message>
+        <source>%1 closed unexpectedly while it was running the code of a plugin. Choose what to do before the plugins start:</source>
+        <translation>%1 s&apos;est fermé de manière inattendue pendant l&apos;exécution du code d&apos;un plugin. Choisissez quoi faire avant le démarrage des plugins :</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>Continuer</translation>
+    </message>
+    <message>
+        <source>While loading it</source>
+        <translation>Pendant son chargement</translation>
+    </message>
+    <message>
+        <source>While starting it</source>
+        <translation>Pendant son démarrage</translation>
+    </message>
+    <message>
+        <source>While asking whether it can stop</source>
+        <translation>En lui demandant s&apos;il peut s&apos;arrêter</translation>
+    </message>
+    <message>
+        <source>While stopping it</source>
+        <translation>Pendant son arrêt</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>The application requires this plugin, so it can&apos;t be disabled.</source>
+        <translation>L&apos;application a besoin de ce plugin, il ne peut donc pas être désactivé.</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>Désactiver</translation>
+    </message>
+    <message>
+        <source>Skip this time</source>
+        <translation>Ignorer cette fois</translation>
+    </message>
+    <message>
+        <source>Keep enabled</source>
+        <translation>Laisser activé</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -872,6 +931,10 @@
     <message>
         <source>Enabled</source>
         <translation>Activé</translation>
+    </message>
+    <message>
+        <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>
+        <translation>L&apos;application a démarré sans plugins : aucun plugin ne s&apos;exécute, et les modifications prennent effet après un redémarrage.</translation>
     </message>
     <message>
         <source>Disabling %1 also stops %2.</source>

@@ -15,6 +15,7 @@
 #include "actions/actionregistry.hpp"
 #include "core/help/showhelpusecase.hpp"
 #include "core/mainwindow/closecheckregistry.hpp"
+#include "core/plugins/crashmarkers.hpp"
 #include "core/plugins/managedplugincontext.hpp"
 #include "core/plugins/noplugins.hpp"
 #include "core/plugins/pluginmanager.hpp"
@@ -86,6 +87,9 @@ namespace aide
         static LoggerPtr setupLogger(const std::string& loggerName);
 
     private:
+        // The client's, or else one that asks the user in a dialog.
+        [[nodiscard]] CrashRecoveryHandler crashRecoveryHandler();
+
         // cppcheck-suppress unusedPrivateFunction
         static LoggerPtr setupLogger();
 
@@ -163,6 +167,9 @@ namespace aide
         // manager only with Feature::Plugins on.
         aide::core::NoPlugins m_noPlugins;
         aide::core::QtPluginLoader m_pluginLoader;
+        // Before the manager, which marks its calls into plugin code until it
+        // is destroyed.
+        std::unique_ptr<aide::core::CrashMarkers> m_crashMarkers;
         std::unique_ptr<aide::core::PluginProblemsNotifier>
             m_pluginProblemsNotifier;
         std::unique_ptr<aide::core::PluginManager> m_pluginManager;

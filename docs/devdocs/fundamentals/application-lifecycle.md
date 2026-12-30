@@ -111,6 +111,7 @@ With [`Feature::Plugins`](application-config.md#plugins) on, constructing `Appli
 - A Plugin that can't be loaded, returns a failure from `start()` or throws is logged as an error with the reason, and one notification lists all of them, together with the Plugins whose required dependencies are missing, invalid, incompatible, the wrong version or failed. The other Plugins and the application carry on.
 - A Plugin whose dependency the user disabled doesn't start, and isn't in that notification.
 - Plugins that are [disabled](application-config.md#which-plugins-run) don't start.
+- If a Plugin crashed the application while aIDE ran its code in the last session, `startPlugins()` first asks the user what to do with it, before it loads any Plugin (see [Crash recovery](application-config.md#crash-recovery)). With [Start Without Plugins](application-config.md#start-without-plugins), it loads none.
 - `startPlugins()` returns the Required Plugins that aren't running, including the required dependencies of Required Plugins. Decide there whether your application can go on without them.
 - If the event loop runs and you haven't called `startPlugins()`, a warning is logged. This includes the event loop of a dialog you show before it.
 - Plugins stop in the exact reverse of their start order, so dependents stop first, when the application quits (`QCoreApplication::aboutToQuit`), or when `Application` is destroyed if the event loop never ran.

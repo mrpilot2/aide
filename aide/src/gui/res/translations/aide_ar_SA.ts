@@ -342,6 +342,14 @@
         <translation>يحتاج إلى %1، وهي غير مثبّتة</translation>
     </message>
     <message>
+        <source>Started without plugins</source>
+        <translation>بدأ التشغيل بدون مكونات إضافية</translation>
+    </message>
+    <message>
+        <source>Skipped after a crash</source>
+        <translation>تم تخطيه بعد تعطل</translation>
+    </message>
+    <message>
         <source>%1 starts and stops only with the application</source>
         <translation>يبدأ %1 ويتوقف مع التطبيق فقط</translation>
     </message>
@@ -655,6 +663,57 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::CrashRecoveryDialog</name>
+    <message>
+        <source>Plugin Crash</source>
+        <translation>تعطل مكون إضافي</translation>
+    </message>
+    <message>
+        <source>%1 closed unexpectedly while it was running the code of a plugin. Choose what to do before the plugins start:</source>
+        <translation>أُغلق %1 بشكل غير متوقع أثناء تشغيل شيفرة مكون إضافي. اختر ما يجب فعله قبل بدء تشغيل المكونات الإضافية:</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>متابعة</translation>
+    </message>
+    <message>
+        <source>While loading it</source>
+        <translation>أثناء تحميله</translation>
+    </message>
+    <message>
+        <source>While starting it</source>
+        <translation>أثناء بدء تشغيله</translation>
+    </message>
+    <message>
+        <source>While asking whether it can stop</source>
+        <translation>أثناء السؤال عما إذا كان يمكن إيقافه</translation>
+    </message>
+    <message>
+        <source>While stopping it</source>
+        <translation>أثناء إيقافه</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1، %2</translation>
+    </message>
+    <message>
+        <source>The application requires this plugin, so it can&apos;t be disabled.</source>
+        <translation>يتطلب التطبيق هذا المكون الإضافي، لذا لا يمكن تعطيله.</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>تعطيل</translation>
+    </message>
+    <message>
+        <source>Skip this time</source>
+        <translation>تخطٍّ هذه المرة</translation>
+    </message>
+    <message>
+        <source>Keep enabled</source>
+        <translation>إبقاؤه مفعّلًا</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -872,6 +931,10 @@
     <message>
         <source>Enabled</source>
         <translation>مُفعَّل</translation>
+    </message>
+    <message>
+        <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>
+        <translation>بدأ التطبيق بدون مكونات إضافية: لا يعمل أي مكون إضافي، وتسري التغييرات بعد إعادة التشغيل.</translation>
     </message>
     <message>
         <source>Disabling %1 also stops %2.</source>

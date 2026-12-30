@@ -163,6 +163,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/platform/urllauncherresolvertest.cpp
       core/plugins/applicationlibrariestest.cpp
       core/plugins/buildvaluestest.cpp
+      core/plugins/crashmarkerstest.cpp
       core/plugins/enabledchoicestest.cpp
       core/plugins/pluginproblemsnotifiertest.cpp
       core/plugins/installlocationstest.cpp
@@ -177,6 +178,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/plugindescriptorreadertest.cpp
       core/plugins/pluginmanagertest.cpp
       core/plugins/pluginmanagerchoicestest.cpp
+      core/plugins/pluginmanagercrashtest.cpp
       core/plugins/pluginmanagerdependenciestest.cpp
       core/plugins/registrationtest.cpp
       core/settings/aidesettingsprovidertest.cpp
@@ -213,6 +215,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       doubles/nulllogger.cpp
       $<$<TARGET_EXISTS:Qt::lrelease>:gui/applicationtranslatortest.cpp>
       gui/contexthelptopictest.cpp
+      gui/crashrecoverydialogtest.cpp
       gui/logrecordmodeltest.cpp
       gui/mainwindowcontrollertest.cpp
       gui/mainwindowtest.cpp
@@ -411,8 +414,17 @@ if(BUILD_SHARED_LIBS)
     SOURCES plugins/minimal/minimalplugin.cpp
   )
   unset(_AIDE_TEST_PLUGIN_BUILD_VALUES)
+  aide_add_plugin(
+    aide_test_plugin_crashing
+    SDK AideTest::aide_test_plugin_sdk
+    DESCRIPTOR plugins/crashing/plugin.json
+    CLASS aide::test::CrashingPlugin
+    HEADER plugins/crashing/crashingplugin.hpp
+    SOURCES plugins/crashing/crashingplugin.cpp
+  )
   set(
     test_plugins
+    aide_test_plugin_crashing
     aide_test_plugin_minimal
     aide_test_plugin_contributing
     aide_test_plugin_failing
@@ -473,8 +485,28 @@ if(BUILD_SHARED_LIBS)
     VERBATIM
   )
 
+  # Started by the crash recovery tests, which let a plugin crash it.
+  add_executable(aide_test_crash_host plugins/crashhost/crashhost.cpp)
+  target_link_libraries(
+    aide_test_crash_host
+    PRIVATE
+      AideTest::aide_test_plugin_sdk
+      Aide::AideApplication
+      Aide::AideCore
+      Qt::Core
+      Qt::Widgets
+      aide_options
+      aide_warnings
+      aide_coverage
+  )
+
   add_executable(ut.aide.plugins)
-  target_sources(ut.aide.plugins PRIVATE application/pluginsapplicationtest.cpp)
+  target_sources(
+    ut.aide.plugins
+    PRIVATE
+      application/crashrecoveryapplicationtest.cpp
+      application/pluginsapplicationtest.cpp
+  )
   if(NOT PROJECT_IS_TOP_LEVEL)
     target_sources(
       ut.aide.plugins
@@ -495,6 +527,7 @@ if(BUILD_SHARED_LIBS)
       AIDE_TEST_PLUGINS_DIR="${CMAKE_BINARY_DIR}/plugins"
       AIDE_TEST_INSTALLED_PLUGINS_DIR="${installed_plugins}/plugins"
       AIDE_TEST_OTHER_LIBRARY="$<TARGET_FILE:Aide::AideCore>"
+      AIDE_TEST_CRASH_HOST="$<TARGET_FILE:aide_test_crash_host>"
   )
   target_link_libraries(
     ut.aide.plugins
@@ -516,7 +549,12 @@ if(BUILD_SHARED_LIBS)
       Aide::AideUtils
       Aide::AideWidgets
   )
-  add_dependencies(ut.aide.plugins ${test_plugins} aide_test_installed_plugins)
+  add_dependencies(
+    ut.aide.plugins
+    ${test_plugins}
+    aide_test_installed_plugins
+    aide_test_crash_host
+  )
   if(APPLE)
     add_custom_command(
       TARGET ut.aide.plugins
@@ -524,6 +562,13 @@ if(BUILD_SHARED_LIBS)
       COMMAND
         ${CMAKE_INSTALL_NAME_TOOL} -add_rpath "${Qt6_DIR}/../../"
         $<TARGET_FILE:ut.aide.plugins>
+    )
+    add_custom_command(
+      TARGET aide_test_crash_host
+      POST_BUILD
+      COMMAND
+        ${CMAKE_INSTALL_NAME_TOOL} -add_rpath "${Qt6_DIR}/../../"
+        $<TARGET_FILE:aide_test_crash_host>
     )
   endif()
 endif()
