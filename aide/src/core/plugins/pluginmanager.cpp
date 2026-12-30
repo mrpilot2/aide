@@ -23,10 +23,15 @@
 #include "plugindescriptorreader.hpp"
 #include "pluginloader.hpp"
 
+using aide::CrashDecision;
+using aide::CrashSuspect;
 using aide::PluginDescriptor;
+using aide::PluginEntryPoint;
 using aide::PluginId;
 using aide::PluginRecord;
 using aide::PluginState;
+using aide::core::CrashMarker;
+using aide::core::CrashMarkers;
 using aide::core::InvalidReason;
 using aide::core::ManagedPluginContext;
 using aide::core::PluginContextResources;
@@ -142,7 +147,7 @@ PluginManager::PluginManager(PluginLoader& loader,
                              RunningApplication application, PluginRules rules,
                              EnabledChoices choices,
                              PluginContextResources contextResources,
-                             LoggerPtr logger)
+                             LoggerPtr logger, CrashRecovery crashRecovery)
     : m_loader{loader}
     , m_application{std::move(application)}
     , m_requiredValues{withPluginSdk(m_application.buildValues,
@@ -151,6 +156,7 @@ PluginManager::PluginManager(PluginLoader& loader,
     , m_choices{choices}
     , m_contextResources{std::move(contextResources)}
     , m_logger{std::move(logger)}
+    , m_crashRecovery{std::move(crashRecovery)}
 {
     if (!hasPluginSdk()) {
         m_logger->error(
@@ -166,6 +172,9 @@ PluginManager::PluginManager(PluginLoader& loader,
         return entry.record.descriptor.id();
     });
     requireDependenciesOfRequiredPlugins();
+    for (auto& entry : m_entries) {
+        entry.enabledAtStart = entry.record.enabled;
+    }
 }
 
 PluginManager::~PluginManager()
@@ -783,8 +792,13 @@ std::vector<PluginRecord> PluginManager::startPlugins()
     // Before starting: a plugin's start() may run an event loop, from which the
     // client could call this again.
     if (!std::exchange(m_startRequested, true)) {
-        startStartable();
-        logRequiredNotRunning();
+        if (m_crashRecovery.startWithoutPlugins) {
+            startWithoutPlugins();
+        } else {
+            recoverFromCrash();
+            startStartable();
+            logRequiredNotRunning();
+        }
     }
 
     auto result = plugins();
@@ -797,6 +811,187 @@ std::vector<PluginRecord> PluginManager::startPlugins()
 bool PluginManager::wasStartRequested() const
 {
     return m_startRequested;
+}
+
+bool PluginManager::startsWithoutPlugins() const
+{
+    return m_crashRecovery.startWithoutPlugins;
+}
+
+namespace
+{
+    const char* logNameOf(PluginEntryPoint entryPoint)
+    {
+        switch (entryPoint) {
+        case PluginEntryPoint::Load:
+            return "loading it";
+        case PluginEntryPoint::Start:
+            return "starting it";
+        case PluginEntryPoint::CannotStopQuery:
+            return "asking whether it can stop";
+        case PluginEntryPoint::Stop:
+            return "stopping it";
+        }
+        return "running it";
+    }
+
+    CrashDecision defaultDecision(const CrashSuspect& suspect)
+    {
+        return suspect.required ? CrashDecision::SkipThisTime
+                                : CrashDecision::Disable;
+    }
+} // namespace
+
+void PluginManager::startWithoutPlugins()
+{
+    if (m_crashRecovery.markers != nullptr) {
+        static_cast<void>(m_crashRecovery.markers->takeStale());
+    }
+    m_logger->info("Starting without plugins");
+    for (auto& entry : m_entries) {
+        auto& record = entry.record;
+        // A missing one keeps saying that it isn't installed.
+        if (!record.required || !isUsable(record)) { continue; }
+        record.reason = QCoreApplication::translate("aide::core::PluginManager",
+                                                    "Started without plugins");
+        entry.blockedByUserChoice = true;
+        m_logger->warn(
+            "The required plugin {} doesn't run: the application started "
+            "without plugins",
+            idOf(record));
+        emit pluginStateChanged(record.descriptor.id());
+    }
+}
+
+void PluginManager::recoverFromCrash()
+{
+    if (m_crashRecovery.markers == nullptr) { return; }
+    const auto found = crashSuspects(m_crashRecovery.markers->takeStale());
+    if (found.empty()) { return; }
+
+    std::vector<CrashSuspect> suspects;
+    suspects.reserve(found.size());
+    for (const auto& [index, suspect] : found) {
+        suspects.push_back(suspect);
+    }
+    const auto decisions = decide(suspects);
+    for (std::size_t i = 0; i < found.size(); ++i) {
+        auto& entry = m_entries[found[i].first];
+        auto decision =
+            i < decisions.size() ? decisions[i] : defaultDecision(suspects[i]);
+        if (decision == CrashDecision::Disable && entry.record.required) {
+            m_logger->warn(
+                "Skipping the required plugin {} instead of disabling it after "
+                "the crash: it can't be disabled",
+                idOf(entry.record));
+            decision = CrashDecision::SkipThisTime;
+        }
+        apply(decision, entry);
+    }
+}
+
+std::vector<std::pair<std::size_t, CrashSuspect>> PluginManager::crashSuspects(
+    const std::vector<CrashMarker>& markers) const
+{
+    std::vector<std::pair<std::size_t, CrashSuspect>> result;
+    for (const auto& marker : markers) {
+        const auto id    = marker.id.value().toStdString();
+        const auto index = indexOf(marker.id);
+        if (!index || m_entries[*index].record.libraryPath.isEmpty()) {
+            m_logger->debug(
+                "Ignoring the crash marker of plugin {}: it is no longer "
+                "installed",
+                id);
+            continue;
+        }
+        const auto& record = m_entries[*index].record;
+        if (record.descriptor.version() != marker.version) {
+            m_logger->info(
+                "The application closed unexpectedly while {} plugin {} {}, "
+                "which has been replaced by version {} since",
+                logNameOf(marker.entryPoint), id,
+                marker.version.toString().toStdString(),
+                record.descriptor.version().toString().toStdString());
+            continue;
+        }
+        m_logger->warn(
+            "The application closed unexpectedly at {} while {} plugin {} {}",
+            marker.time.toString(Qt::ISODateWithMs).toStdString(),
+            logNameOf(marker.entryPoint), id,
+            marker.version.toString().toStdString());
+        if (!isStartable(record)) { continue; }
+
+        const auto known = std::ranges::find(
+            result, *index, &std::pair<std::size_t, CrashSuspect>::first);
+        // The markers are oldest first: the last crash is named.
+        const CrashSuspect suspect{.id         = marker.id,
+                                   .name       = record.displayName(),
+                                   .version    = marker.version,
+                                   .entryPoint = marker.entryPoint,
+                                   .time       = marker.time,
+                                   .required   = record.required};
+        if (known == result.end()) {
+            result.emplace_back(*index, suspect);
+        } else {
+            known->second = suspect;
+        }
+    }
+    return result;
+}
+
+std::vector<CrashDecision> PluginManager::decide(
+    const std::vector<CrashSuspect>& suspects) const
+{
+    if (m_crashRecovery.decide) {
+        try {
+            return m_crashRecovery.decide(suspects);
+        }
+        catch (const std::exception& e) {
+            m_logger->error(
+                "The crash recovery handler failed, using the default "
+                "decisions: {}",
+                e.what());
+        }
+        catch (...) {
+            m_logger->error(
+                "The crash recovery handler failed, using the default "
+                "decisions");
+        }
+    }
+    std::vector<CrashDecision> result;
+    std::ranges::transform(suspects, std::back_inserter(result),
+                           defaultDecision);
+    return result;
+}
+
+void PluginManager::apply(CrashDecision decision, Entry& entry)
+{
+    auto& record = entry.record;
+    switch (decision) {
+    case CrashDecision::Disable:
+        record.enabled       = false;
+        entry.enabledAtStart = false;
+        m_choices.save(record.descriptor.id(), false);
+        m_logger->info("Disabled plugin {} after the crash", idOf(record));
+        emit pluginStateChanged(record.descriptor.id());
+        return;
+    case CrashDecision::SkipThisTime:
+        entry.skippedAfterCrash = true;
+        m_logger->info("Skipping plugin {} in this session after the crash",
+                       idOf(record));
+        return;
+    case CrashDecision::KeepEnabled:
+        m_logger->info("Keeping plugin {} enabled after the crash",
+                       idOf(record));
+        return;
+    }
+}
+
+std::optional<CrashMarkers::Scope> PluginManager::mark(
+    const PluginRecord& record, PluginEntryPoint entryPoint) const
+{
+    if (m_crashRecovery.markers == nullptr) { return std::nullopt; }
+    return m_crashRecovery.markers->enter(record.descriptor, entryPoint);
 }
 
 void PluginManager::stopPlugins()
@@ -850,7 +1045,11 @@ void PluginManager::start(Entry& entry, DependencyIds dependencies)
     const auto duration = timer.elapsed();
 
     if (failure) {
-        destroy(entry);
+        {
+            // Destroying the plugin object runs its code.
+            const auto marker = mark(entry.record, PluginEntryPoint::Start);
+            destroy(entry);
+        }
         entry.record.state  = PluginState::Failed;
         entry.record.reason = *failure;
         m_logger->error("Plugin {} failed to start after {} ms: {}",
@@ -873,11 +1072,15 @@ std::optional<QString> PluginManager::tryStart(Entry& entry,
         std::move(dependencies), m_logger);
 
     return callPlugin([&]() -> std::optional<QString> {
-        auto loaded = m_loader.load(entry.record.libraryPath);
+        auto loaded = [&] {
+            const auto marker = mark(entry.record, PluginEntryPoint::Load);
+            return m_loader.load(entry.record.libraryPath);
+        }();
         if (loaded.plugin == nullptr) { return loaded.error; }
 
         // Before start(), so that destroy() destroys it if that fails.
         entry.plugin      = std::move(loaded.plugin);
+        const auto marker = mark(entry.record, PluginEntryPoint::Start);
         const auto result = entry.plugin->start(*entry.context);
         entry.context->endStart();
         if (!result.succeeded()) { return result.reason(); }
@@ -901,12 +1104,14 @@ void PluginManager::stop(Entry& entry)
 
     QElapsedTimer timer;
     timer.start();
+    auto marker         = mark(entry.record, PluginEntryPoint::Stop);
     const auto failure  = callPlugin([&]() -> std::optional<QString> {
         entry.plugin->stop();
         return std::nullopt;
     });
     const auto duration = timer.elapsed();
     destroy(entry);
+    marker.reset();
 
     if (failure) {
         entry.record.state  = PluginState::Failed;
@@ -929,7 +1134,13 @@ void PluginManager::startStartable(const std::set<std::size_t>* only)
             (only != nullptr && !only->contains(index))) {
             continue;
         }
-        if (const auto why = whyBlocked(*entry)) {
+        if (entry->skippedAfterCrash) {
+            block(*entry,
+                  {.reason = QCoreApplication::translate(
+                       "aide::core::PluginManager", "Skipped after a crash"),
+                   .logText      = QStringLiteral("skipped after a crash"),
+                   .byUserChoice = true});
+        } else if (const auto why = whyBlocked(*entry)) {
             block(*entry, *why);
         } else {
             start(*entry, usedDependencies(*entry));
@@ -977,12 +1188,16 @@ aide::core::AppliedChoices PluginManager::applyChoices(
         record.enabled = enabled;
         m_choices.save(id, enabled);
         changed.insert(*index);
+        // Changing the choice ends the skipping.
+        m_entries[*index].skippedAfterCrash = false;
         m_logger->info("The user {} plugin {}",
                        enabled ? "enabled" : "disabled", idOf(record));
     }
 
     AppliedChoices result;
-    if (!changed.empty() && m_startRequested) {
+    if (!changed.empty() && m_crashRecovery.startWithoutPlugins) {
+        markChangedChoices();
+    } else if (!changed.empty() && m_startRequested) {
         std::set<std::size_t> retry;
         for (const auto index : changed) {
             if (m_entries[index].record.state == PluginState::Failed) {
@@ -1016,7 +1231,7 @@ std::vector<bool> PluginManager::wouldRun(
     for (std::size_t i = 0; i < m_entries.size(); ++i) {
         const auto& record = m_entries[i].record;
         const bool usable =
-            !record.libraryPath.isEmpty() &&
+            !record.libraryPath.isEmpty() && !m_entries[i].skippedAfterCrash &&
             (record.state == PluginState::NotRunning ||
              record.state == PluginState::Running ||
              (record.state == PluginState::Failed && retry.contains(i)));
@@ -1147,6 +1362,8 @@ QStringList PluginManager::objectionsTo(const ChangePlan& plan)
     for (const auto index : plan.toStop) {
         auto& entry       = m_entries[index];
         const auto reason = callPlugin([&]() -> std::optional<QString> {
+            const auto marker =
+                mark(entry.record, PluginEntryPoint::CannotStopQuery);
             return entry.plugin->cannotStopReason();
         });
         if (!reason) { continue; }
@@ -1206,6 +1423,14 @@ std::vector<PluginRecord> PluginManager::carryOut(
         }
     }
     return failures;
+}
+
+void PluginManager::markChangedChoices()
+{
+    for (auto& entry : m_entries) {
+        entry.record.restartRequired =
+            entry.record.enabled != entry.enabledAtStart;
+    }
 }
 
 void PluginManager::updateRestartMarkers()

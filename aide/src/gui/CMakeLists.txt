@@ -45,6 +45,7 @@ target_sources(
     aboutaidedialog.cpp
     centralarea.cpp
     contexthelptopic.cpp
+    crashrecoverydialog.cpp
     mainwindow.cpp
     mainwindowcontroller.cpp
     notificationballoonhost.cpp

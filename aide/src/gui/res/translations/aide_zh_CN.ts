@@ -342,6 +342,14 @@
         <translation>需要 %1，但它未安装</translation>
     </message>
     <message>
+        <source>Started without plugins</source>
+        <translation>已在无插件模式下启动</translation>
+    </message>
+    <message>
+        <source>Skipped after a crash</source>
+        <translation>崩溃后已跳过</translation>
+    </message>
+    <message>
         <source>%1 starts and stops only with the application</source>
         <translation>%1 仅随应用程序启动和停止</translation>
     </message>
@@ -655,6 +663,57 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::CrashRecoveryDialog</name>
+    <message>
+        <source>Plugin Crash</source>
+        <translation>插件崩溃</translation>
+    </message>
+    <message>
+        <source>%1 closed unexpectedly while it was running the code of a plugin. Choose what to do before the plugins start:</source>
+        <translation>%1 在运行某个插件的代码时意外关闭。请在插件启动前选择如何处理：</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <source>While loading it</source>
+        <translation>加载时</translation>
+    </message>
+    <message>
+        <source>While starting it</source>
+        <translation>启动时</translation>
+    </message>
+    <message>
+        <source>While asking whether it can stop</source>
+        <translation>询问能否停止时</translation>
+    </message>
+    <message>
+        <source>While stopping it</source>
+        <translation>停止时</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1，%2</translation>
+    </message>
+    <message>
+        <source>The application requires this plugin, so it can&apos;t be disabled.</source>
+        <translation>应用程序需要此插件，因此无法将其禁用。</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>禁用</translation>
+    </message>
+    <message>
+        <source>Skip this time</source>
+        <translation>本次跳过</translation>
+    </message>
+    <message>
+        <source>Keep enabled</source>
+        <translation>保持启用</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -872,6 +931,10 @@
     <message>
         <source>Enabled</source>
         <translation>已启用</translation>
+    </message>
+    <message>
+        <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>
+        <translation>应用程序已在无插件模式下启动：没有插件在运行，更改将在重新启动后生效。</translation>
     </message>
     <message>
         <source>Disabling %1 also stops %2.</source>

@@ -48,6 +48,10 @@ namespace aide::core
         // launching nothing, when the topic is not available.
         bool showHelp(const HelpTopicId& id) const;
 
+        // The same, scrolled to the section @p fragment of the Help Page:
+        // <Help Base URL>/<topic-id>/#<fragment>.
+        bool showHelp(const HelpTopicId& id, const QString& fragment) const;
+
         // Opens the Help Base URL root. Returns false, launching nothing,
         // when help is inactive.
         bool showHelpContents() const;

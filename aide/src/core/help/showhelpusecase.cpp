@@ -38,10 +38,17 @@ HelpTopicId ShowHelpUseCase::resolvedHelpTopic(const HelpTopicId& id) const
 
 bool ShowHelpUseCase::showHelp(const HelpTopicId& id) const
 {
+    return showHelp(id, {});
+}
+
+bool ShowHelpUseCase::showHelp(const HelpTopicId& id,
+                               const QString& fragment) const
+{
     if (!isHelpAvailable(id)) { return false; }
 
     QUrl url = baseUrlWithTrailingSlash();
     url.setPath(url.path() + resolvedHelpTopic(id).value() + '/');
+    if (!fragment.isEmpty()) { url.setFragment(fragment); }
     return open(url);
 }
 

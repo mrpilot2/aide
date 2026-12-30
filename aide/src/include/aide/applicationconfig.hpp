@@ -11,6 +11,7 @@
 
 #include <aide/aidecore_export.h>
 #include <aide/appearanceregistrations.hpp>
+#include <aide/crashsuspect.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/pluginid.hpp>
 #include <aide/pluginrules.hpp>
@@ -365,6 +366,46 @@ namespace aide
          * @brief What was passed to setRestartFunction(); empty by default.
          */
         [[nodiscard]] std::function<void()> restartFunction() const;
+
+        /**
+         * @brief Sets a function that decides about the Crash Suspects instead
+         * of aIDE's crash recovery dialog.
+         *
+         * When a Plugin crashed the application while aIDE ran its code,
+         * Application::startPlugins() calls it with every Crash Suspect before
+         * it loads any Plugin, and applies the decisions it returns (see
+         * CrashRecoveryHandler). Without one, aIDE asks the user in a dialog.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& setCrashRecoveryHandler(
+            CrashRecoveryHandler handler);
+
+        /**
+         * @brief What was passed to setCrashRecoveryHandler(); empty by
+         * default.
+         */
+        [[nodiscard]] CrashRecoveryHandler crashRecoveryHandler() const;
+
+        /**
+         * @brief Starts no Plugin in this session, Required Plugins included
+         * (Start Without Plugins), for example for a "--no-plugins" option of
+         * the client. The environment variable AIDE_DISABLE_PLUGINS=1 does the
+         * same, whatever is set here.
+         *
+         * Application::startPlugins() then returns every Required Plugin as
+         * "Not running — Started without plugins". No Enabled Choice changes,
+         * no crash recovery question is asked, and the Plugins settings page
+         * says that changes take effect after a restart. aIDE reads no
+         * command-line arguments itself.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& setStartWithoutPlugins(bool enabled);
+
+        /**
+         * @brief What was passed to setStartWithoutPlugins(); false by default.
+         * Ignores AIDE_DISABLE_PLUGINS.
+         */
+        [[nodiscard]] bool startWithoutPlugins() const;
 
     private:
         class Impl;

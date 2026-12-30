@@ -453,3 +453,32 @@ TEST_CASE("A warning banner names the plugins that need a restart",
         REQUIRE(restarts == 1);
     }
 }
+
+TEST_CASE("A banner says when the application started without plugins",
+          "[PluginsSettingsPage]")
+{
+    auto plugins = twoPlugins();
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+
+    page.setStartedWithoutPlugins(true);
+
+    REQUIRE(bannerTexts(page) ==
+            QStringList{"The application started without plugins: no plugin "
+                        "runs, and changes take effect after a restart."});
+
+    SECTION("and stays above the other banners")
+    {
+        setChecked(page, "com.acme.pie", false);
+
+        REQUIRE(bannerTexts(page).size() == 2);
+        REQUIRE(bannerTexts(page).front().startsWith(
+            "The application started without plugins"));
+    }
+    SECTION("and goes away again")
+    {
+        page.setStartedWithoutPlugins(false);
+
+        REQUIRE(bannerTexts(page).isEmpty());
+    }
+}

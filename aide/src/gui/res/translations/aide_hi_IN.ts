@@ -342,6 +342,14 @@
         <translation>%1 आवश्यक है, जो इंस्टॉल नहीं है</translation>
     </message>
     <message>
+        <source>Started without plugins</source>
+        <translation>प्लगइन के बिना शुरू किया गया</translation>
+    </message>
+    <message>
+        <source>Skipped after a crash</source>
+        <translation>क्रैश के बाद छोड़ा गया</translation>
+    </message>
+    <message>
         <source>%1 starts and stops only with the application</source>
         <translation>%1 केवल एप्लिकेशन के साथ शुरू और बंद होता है</translation>
     </message>
@@ -655,6 +663,57 @@
     </message>
 </context>
 <context>
+    <name>aide::gui::CrashRecoveryDialog</name>
+    <message>
+        <source>Plugin Crash</source>
+        <translation>प्लगइन क्रैश</translation>
+    </message>
+    <message>
+        <source>%1 closed unexpectedly while it was running the code of a plugin. Choose what to do before the plugins start:</source>
+        <translation>%1 किसी प्लगइन का कोड चलाते समय अचानक बंद हो गया। प्लगइन शुरू होने से पहले चुनें कि क्या करना है:</translation>
+    </message>
+    <message>
+        <source>Continue</source>
+        <translation>जारी रखें</translation>
+    </message>
+    <message>
+        <source>While loading it</source>
+        <translation>इसे लोड करते समय</translation>
+    </message>
+    <message>
+        <source>While starting it</source>
+        <translation>इसे शुरू करते समय</translation>
+    </message>
+    <message>
+        <source>While asking whether it can stop</source>
+        <translation>यह पूछते समय कि क्या यह रुक सकता है</translation>
+    </message>
+    <message>
+        <source>While stopping it</source>
+        <translation>इसे रोकते समय</translation>
+    </message>
+    <message>
+        <source>%1, %2</source>
+        <translation>%1, %2</translation>
+    </message>
+    <message>
+        <source>The application requires this plugin, so it can&apos;t be disabled.</source>
+        <translation>एप्लिकेशन को इस प्लगइन की आवश्यकता है, इसलिए इसे अक्षम नहीं किया जा सकता।</translation>
+    </message>
+    <message>
+        <source>Disable</source>
+        <translation>अक्षम करें</translation>
+    </message>
+    <message>
+        <source>Skip this time</source>
+        <translation>इस बार छोड़ें</translation>
+    </message>
+    <message>
+        <source>Keep enabled</source>
+        <translation>सक्षम रखें</translation>
+    </message>
+</context>
+<context>
     <name>aide::gui::DockingToolWindowView</name>
     <message>
         <source>Hide</source>
@@ -872,6 +931,10 @@
     <message>
         <source>Enabled</source>
         <translation>सक्षम</translation>
+    </message>
+    <message>
+        <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>
+        <translation>एप्लिकेशन प्लगइन के बिना शुरू हुआ: कोई प्लगइन नहीं चल रहा है, और बदलाव पुनः आरंभ के बाद लागू होंगे।</translation>
     </message>
     <message>
         <source>Disabling %1 also stops %2.</source>

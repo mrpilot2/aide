@@ -1,0 +1,7 @@
+{
+  "id": "test.crashing",
+  "name": "Crashing",
+  "version": "2.0.0",
+  "vendor": "aIDE tests",
+  "description": "Crashes the application in start() when AIDE_TEST_CRASH is 1"
+}

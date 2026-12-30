@@ -378,6 +378,45 @@ config.setRestartFunction([] {
 
 Its Help Topic is `plugins`, and aIDE ships the End-User Help page `plugins.md` for it (see [Building the Help Site](../help/help-site.md)). The topic is declared only while the page exists, so an application without it needs no stub for `plugins`.
 
+### Crash recovery
+
+While aIDE runs a Plugin's code (loading its library and creating the plugin object, `start()`, `cannotStopReason()`, `stop()` and destroying the object), a marker file names the Plugin. If the application ends during such a call, because it crashed or was killed, the marker stays behind, and the next `startPlugins()` names that Plugin as Crash Suspect before it loads any Plugin. By default a dialog asks the user, for each suspect:
+
+| Choice | Effect |
+|--------|--------|
+| **Disable** (default) | Saved as the user's Enabled Choice |
+| **Skip this time** | Not started in this session: "Not running — Skipped after a crash"; Plugins that need it don't run either |
+| **Keep enabled** | Starts as usual |
+
+A Required Plugin can only be skipped (the default) or kept; a skipped one is among the Plugins `startPlugins()` returns. Nothing but **Disable** is saved, and aIDE keeps no crash history. aIDE asks nothing about a Plugin that is no longer installed, and only logs a crash of another version than the installed one. Crashes in a Plugin's slots, timers or threads aren't attributed to it, because aIDE isn't calling into the Plugin then.
+
+The dialog's **Help** button opens the section `crash-recovery` of the Help Topic `plugins`, when help is available and the Plugins page exists. To decide yourself, for example in your own dialog, set a crash recovery handler. It receives every suspect with its Plugin ID, name, version, entry point, time and whether it is required, and returns one `aide::CrashDecision` per suspect:
+
+```cpp
+#include <aide/crashsuspect.hpp>
+
+config.setCrashRecoveryHandler([](const std::vector<aide::CrashSuspect>& suspects) {
+    return std::vector<aide::CrashDecision>(suspects.size(),
+                                            aide::CrashDecision::SkipThisTime);
+});
+```
+
+A missing decision counts as the default; `Disable` for a Required Plugin counts as `SkipThisTime`. If the handler throws, the defaults apply and an error is logged.
+
+The markers are in `<AppLocalDataLocation>/plugin-markers/`. While aIDE runs a Plugin's code, `<pid>.json` holds one JSON object, for example `{"pluginId": "com.acme.charts", "version": "1.2.0", "entryPoint": "start", "time": "2026-12-30T10:00:00.000Z"}`, with the entry points `load`, `start`, `cannotStopReason` and `stop`. From its first call into a Plugin on, the process holds `<pid>.lock` with a `QLockFile`; a clean exit removes both files. A crash handler of your own may read the marker of the crashed process to name the Plugin in its report, but must leave the file in place, so that the next start can ask about it.
+
+### Start Without Plugins
+
+When a Plugin keeps the application from starting at all, Start Without Plugins helps: no Plugin is loaded, Required Plugins included. Offer it through an option of your own, since aIDE reads no command-line arguments:
+
+```cpp
+if (QCoreApplication::arguments().contains("--no-plugins")) {
+    config.setStartWithoutPlugins(true);
+}
+```
+
+The environment variable `AIDE_DISABLE_PLUGINS=1` does the same, whatever you set. `startPlugins()` then returns the Required Plugins with the reason "Started without plugins", no Enabled Choice changes, and stale crash markers are deleted without asking. The Plugins page shows a banner, and the choices the user changes there are marked "restart required".
+
 ## Overriding the URL launcher
 
 `ReportBugAction` (and any other feature that opens a URL) uses an OS-backed launcher by default. Substitute your own:

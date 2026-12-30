@@ -208,6 +208,26 @@ public:
         return m_restartFunction;
     }
 
+    void setCrashRecoveryHandler(CrashRecoveryHandler handler)
+    {
+        m_crashRecoveryHandler = std::move(handler);
+    }
+
+    [[nodiscard]] const CrashRecoveryHandler& crashRecoveryHandler() const
+    {
+        return m_crashRecoveryHandler;
+    }
+
+    void setStartWithoutPlugins(bool enabled)
+    {
+        m_startWithoutPlugins = enabled;
+    }
+
+    [[nodiscard]] bool startWithoutPlugins() const
+    {
+        return m_startWithoutPlugins;
+    }
+
 private:
     // Single source of truth for per-feature defaults; a default-off entry
     // makes a feature opt-in without changing the public semantics.
@@ -240,6 +260,8 @@ private:
     std::map<QString, QString> m_pluginGroupNames;
     PluginSdkInfo m_pluginSdk;
     std::function<void()> m_restartFunction;
+    CrashRecoveryHandler m_crashRecoveryHandler;
+    bool m_startWithoutPlugins{false};
 };
 
 ApplicationConfig::ApplicationConfig()
@@ -445,4 +467,27 @@ ApplicationConfig& ApplicationConfig::setRestartFunction(
 std::function<void()> ApplicationConfig::restartFunction() const
 {
     return m_impl->restartFunction();
+}
+
+ApplicationConfig& ApplicationConfig::setCrashRecoveryHandler(
+    CrashRecoveryHandler handler)
+{
+    m_impl->setCrashRecoveryHandler(std::move(handler));
+    return *this;
+}
+
+aide::CrashRecoveryHandler ApplicationConfig::crashRecoveryHandler() const
+{
+    return m_impl->crashRecoveryHandler();
+}
+
+ApplicationConfig& ApplicationConfig::setStartWithoutPlugins(bool enabled)
+{
+    m_impl->setStartWithoutPlugins(enabled);
+    return *this;
+}
+
+bool ApplicationConfig::startWithoutPlugins() const
+{
+    return m_impl->startWithoutPlugins();
 }

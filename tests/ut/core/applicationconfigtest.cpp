@@ -2,11 +2,13 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <vector>
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
 #include <aide/applicationconfig.hpp>
+#include <aide/crashsuspect.hpp>
 
 #include "capturedmacrolog.hpp"
 #include "mockurllauncher.hpp"
@@ -363,4 +365,34 @@ TEST_CASE("An application config's help settings")
             original.isHelpTopicDisabled(aide::HelpTopicId{"appearance"}));
         REQUIRE(copy.isHelpTopicDisabled(aide::HelpTopicId{"keymap"}));
     }
+}
+
+TEST_CASE(
+    "An application config's crash recovery settings are off by "
+    "default")
+{
+    const ApplicationConfig config;
+
+    REQUIRE_FALSE(config.crashRecoveryHandler());
+    REQUIRE_FALSE(config.startWithoutPlugins());
+}
+
+TEST_CASE(
+    "An application config's crash recovery settings are what was set, "
+    "also in a copy")
+{
+    ApplicationConfig config;
+    config
+        .setCrashRecoveryHandler(
+            [](const std::vector<aide::CrashSuspect>& suspects) {
+                return std::vector<aide::CrashDecision>(
+                    suspects.size(), aide::CrashDecision::KeepEnabled);
+            })
+        .setStartWithoutPlugins(true);
+
+    const ApplicationConfig copy{config};
+
+    REQUIRE(copy.startWithoutPlugins());
+    REQUIRE(copy.crashRecoveryHandler()({aide::CrashSuspect{}}) ==
+            std::vector{aide::CrashDecision::KeepEnabled});
 }

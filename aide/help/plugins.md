@@ -51,7 +51,9 @@ can't be changed.
 | **Incompatible** | The plugin was built for another version of the application, or the application refuses it. Install a version of the plugin that matches the application. |
 
 A plugin that the application requires but can't find is listed as "Not
-running — Not installed".
+running — Not installed". A plugin that you chose to skip after a crash is
+listed as "Not running — Skipped after a crash" until the application starts
+again.
 
 ## Enable or disable a plugin
 
@@ -91,6 +93,37 @@ A warning banner above the list names the plugins that need a restart. If the
 application can restart itself, the banner has a **Restart Now** button;
 otherwise quit and start the application yourself. If you switch a choice back
 before restarting, its "restart required" tag disappears.
+
+## Crash recovery
+
+If the application closes unexpectedly while a plugin is starting, stopping or
+doing other work for the application, the application names that plugin the
+next time it starts, before it starts any plugin. For each plugin it names,
+choose one of these:
+
+| Choice | Effect |
+|---|---|
+| **Disable** | The plugin doesn't run until you enable it again on the Plugins page. This is the default. |
+| **Skip this time** | The plugin doesn't run until the application starts again; plugins that need it don't run either. It stays enabled. |
+| **Keep enabled** | The plugin runs as usual. Choose this if you think that the plugin wasn't the cause, for example after a power cut. |
+
+Choose **Continue** to go on. A plugin that the application requires can't be
+disabled: you can only skip it this time or keep it.
+
+If the plugin has been updated since, the application asks nothing and starts
+the new version.
+
+## Start without plugins
+
+If a plugin keeps the application from starting at all, start the application
+without plugins. How you do this depends on the application, for example with a
+command-line option. Then no plugin runs, not even the ones the application
+requires, and the application asks nothing about earlier crashes.
+
+The Plugins page shows a banner that says that the application started without
+plugins. You can still enable and disable plugins there: your changes are saved
+and tagged "restart required", and they take effect when you start the
+application normally again.
 
 ## Plugin details
 

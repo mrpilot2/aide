@@ -12,6 +12,7 @@
 #include "core/plugins/buildvalues.hpp"
 #include "core/plugins/enabledchoices.hpp"
 #include "core/plugins/installlocations.hpp"
+#include "gui/crashrecoverydialog.hpp"
 #include "gui/logtoolwindow.hpp"
 #include "gui/notificationstoolwindow.hpp"
 #include "gui/settings/appearancepage.hpp"
@@ -41,6 +42,20 @@ namespace
              .client            = config.pluginLocations(),
              .applicationFolder = QCoreApplication::applicationDirPath()},
             logger);
+    }
+
+    // Start Without Plugins: what the client set, or the environment variable
+    // AIDE_DISABLE_PLUGINS=1.
+    bool startsWithoutPlugins(const aide::ApplicationConfig& config,
+                              const aide::LoggerInterface& logger)
+    {
+        if (config.startWithoutPlugins()) { return true; }
+        if (qEnvironmentVariable("AIDE_DISABLE_PLUGINS") !=
+            QLatin1String{"1"}) {
+            return false;
+        }
+        logger.info("AIDE_DISABLE_PLUGINS=1: starting without plugins");
+        return true;
     }
 } // namespace
 
@@ -138,6 +153,10 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                      &gui::NotificationBalloonHost::onGroupRemoved);
 
     if (m_config.isEnabled(ApplicationConfig::Feature::Plugins)) {
+        m_crashMarkers = std::make_unique<core::CrashMarkers>(
+            core::CrashMarkers::defaultDirectory(), m_logger);
+        const bool withoutPlugins = startsWithoutPlugins(m_config, *m_logger);
+
         m_pluginManager = std::make_unique<core::PluginManager>(
             m_pluginLoader, installLocations(m_config, *m_logger),
             core::RunningApplication{
@@ -169,7 +188,10 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                     [](const std::string& name) {
                         return setupLogger(name);
                     }},
-            m_logger);
+            m_logger,
+            core::CrashRecovery{.markers             = m_crashMarkers.get(),
+                                .decide              = crashRecoveryHandler(),
+                                .startWithoutPlugins = withoutPlugins});
         m_pluginProblemsNotifier =
             std::make_unique<core::PluginProblemsNotifier>(
                 *m_notificationManager,
@@ -183,9 +205,30 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                 },
                 m_urlLauncher, &m_appearanceManager);
             page->setRestartFunction(m_config.restartFunction());
+            page->setStartedWithoutPlugins(withoutPlugins);
             m_settingsPageRegistry.addPage(page);
         }
     }
+}
+
+aide::CrashRecoveryHandler ApplicationBuilder::crashRecoveryHandler()
+{
+    if (auto handler = m_config.crashRecoveryHandler()) { return handler; }
+    return [this](const std::vector<CrashSuspect>& suspects) {
+        const HelpTopicId topic{QStringLiteral("plugins")};
+        std::function<void()> showHelp;
+        // The Plugins page declares the topic.
+        if (m_config.isEnabled(
+                ApplicationConfig::Feature::PluginsSettingsPage) &&
+            m_showHelpUseCase.isHelpAvailable(topic)) {
+            showHelp = [this, topic] {
+                m_showHelpUseCase.showHelp(topic,
+                                           QStringLiteral("crash-recovery"));
+            };
+        }
+        return gui::CrashRecoveryDialog::ask(suspects, std::move(showHelp),
+                                             m_mainWindow.get());
+    };
 }
 
 std::vector<aide::PluginRecord> ApplicationBuilder::startPlugins()
