@@ -15,7 +15,7 @@ Preset naming: `{role}-{platform}-{linkage}-{build-type}`
 | Role | What it enables |
 |------|----------------|
 | `client` | Plain build, no extras |
-| `dev` | clang, warnings-as-errors, sanitizers (ASAN+UBSAN), coverage, clang-tidy, cppcheck |
+| `dev` | clang, warnings-as-errors, sanitizers (ASAN+UBSAN), clang-tidy, cppcheck |
 | `ci-strict` | clang (MSVC `cl` on Windows), warnings-as-errors, sanitizers |
 | `ci-static` | clang, warnings-as-errors, clang-tidy, cppcheck |
 
