@@ -73,24 +73,37 @@ TEST_CASE(
 {
     PluginListModel model{groupName};
 
-    model.setPlugins(
-        {pluginRecord("com.acme.running", "Running"),
-         disabled(pluginRecord("com.acme.disabled", "Disabled")),
-         withState(pluginRecord("com.acme.idle", "Idle"),
-                   PluginState::NotRunning),
-         withState(pluginRecord("com.acme.failed", "Failed"),
-                   PluginState::Failed, "start() failed"),
-         withState(pluginRecord("com.acme.invalid", "Invalid"),
-                   PluginState::Invalid, "No vendor"),
-         withState(pluginRecord("com.acme.old", "Old", "Tools"),
-                   PluginState::Incompatible, "Built for API 3"),
-         withState(pluginRecord("com.acme.needy", "Needy"),
-                   PluginState::NotRunning, "Needs Charts, which is disabled"),
-         missingRequiredPlugin("com.acme.gone")});
+    model.setPlugins({pluginRecord("com.acme.running", "Running"),
+                      disabled(pluginRecord("com.acme.disabled", "Disabled")),
+                      withState(pluginRecord("com.acme.idle", "Idle"),
+                                PluginState::NotRunning),
+                      withState(pluginRecord("com.acme.failed", "Failed"),
+                                PluginState::Failed, "start() failed"),
+                      withState(pluginRecord("com.acme.invalid", "Invalid"),
+                                PluginState::Invalid, "No vendor"),
+                      withState(pluginRecord("com.acme.old", "Old", "Tools"),
+                                PluginState::Incompatible, "Built for API 3"),
+                      withState(pluginRecord("com.acme.needy", "Needy"),
+                                PluginState::NotRunning,
+                                "Needs Charts, which is disabled")});
 
     REQUIRE(outline(model) ==
-            "Needs attention: com.acme.gone, Failed, Invalid, Needy, Old | "
+            "Needs attention: Failed, Invalid, Needy, Old | "
             "Other: Disabled, Idle, Running");
+}
+
+// Kept apart from the ordering test above: a missing plugin shows its
+// lowercase id, whose place among capitalised names depends on the locale.
+TEST_CASE("A missing Required Plugin is listed under Needs attention",
+          "[PluginListModel]")
+{
+    PluginListModel model{groupName};
+
+    model.setPlugins({pluginRecord("com.acme.running", "Running"),
+                      missingRequiredPlugin("com.acme.gone")});
+
+    REQUIRE(outline(model) ==
+            "Needs attention: com.acme.gone | Other: Running");
 }
 
 TEST_CASE("A plugin row shows version and vendor", "[PluginListModel]")
@@ -114,8 +127,11 @@ TEST_CASE("A plugin row shows its status in the tone of its Plugin State",
     struct Expected
     {
         PluginRecord record;
+        // Read through the structured binding, which cppcheck doesn't see.
+        // cppcheck-suppress unusedStructMember
         QString status;
-        PluginStatusTone tone;
+        // cppcheck-suppress unusedStructMember
+        PluginStatusTone tone{PluginStatusTone::Neutral};
     };
     const auto [record, status, tone] = GENERATE(
         Expected{pluginRecord("com.acme.running", "Running"), "Running",
