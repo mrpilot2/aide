@@ -30,9 +30,10 @@ Checks:          '-*,
                   -modernize-use-trailing-return-type,
                   -performance-enum-size,
                   -readability-redundant-access-specifiers'
-# LLVM regexes have no lookahead, so exclude uic's ui_*.h separately.
+# LLVM regexes have no lookahead, so exclude generated code separately: uic's
+# ui_*.h and the *.moc a source includes for its own Q_OBJECT classes.
 HeaderFilterRegex: '.*'
-ExcludeHeaderFilterRegex: '.*/ui_[^/]*\.h'
+ExcludeHeaderFilterRegex: '.*/ui_[^/]*\.h|.*\.moc'
 FormatStyle:     none
 CheckOptions:
   # Interfaces only declare a defaulted virtual destructor.
