@@ -68,16 +68,16 @@ jobs:
           key: ctcache-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: ctcache-${{ matrix.os }}-
 
-      # Static Debug
-      - name: "Static Debug: Static analysis"
-        run: cmake --workflow --preset=workflow-ci-static-unix-static-debug
+      # Shared Debug
+      - name: "Shared Debug: Static analysis"
+        run: cmake --workflow --preset=workflow-ci-static-unix-shared-debug
         env:
           QT_QPA_PLATFORM: offscreen
           CTCACHE_STATS_DIR: ${{ runner.temp }}/ctcache-stats
 
       - name: Print clang-tidy cache statistics
         if: always()
-        run: python3 build/ci-static-unix-static-debug/ctcache/clang_tidy_cache.py --show-stats | grep local || true
+        run: python3 build/ci-static-unix-shared-debug/ctcache/clang_tidy_cache.py --show-stats | grep local || true
         env:
           CTCACHE_STATS_DIR: ${{ runner.temp }}/ctcache-stats
 

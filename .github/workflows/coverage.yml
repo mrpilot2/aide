@@ -49,8 +49,7 @@ jobs:
         if: runner.os == 'Linux'
         run: sudo apt install lcov
 
-      # Static Debug
-      - name: "Coverage Workflow (static debug)"
+      - name: "Coverage Workflow (shared debug)"
         run: cmake --workflow --preset workflow-ci-coverage-unix
         env:
           QT_QPA_PLATFORM: offscreen

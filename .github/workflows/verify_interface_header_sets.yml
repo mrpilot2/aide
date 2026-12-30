@@ -22,9 +22,9 @@ jobs:
         with:
           cache_key: header-sets
 
-      # Static Debug
-      - name: "Static Debug: Configure"
-        run: cmake --preset ci-strict-unix-static-debug
+      # Shared Debug
+      - name: "Shared Debug: Configure"
+        run: cmake --preset ci-strict-unix-shared-debug
 
-      - name: "Static Debug: Verify header file sets"
-        run: cmake --build --preset build-ci-strict-unix-static-debug --target all_verify_interface_header_sets
+      - name: "Shared Debug: Verify header file sets"
+        run: cmake --build --preset build-ci-strict-unix-shared-debug --target all_verify_interface_header_sets

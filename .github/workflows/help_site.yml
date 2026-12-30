@@ -49,15 +49,15 @@ jobs:
 
       - name: Build demo help test
         run: |
-          cmake --preset client-unix-static-debug
-          cmake --build --preset build-client-unix-static-debug --target ut.aide.demo.application
+          cmake --preset client-unix-shared-debug
+          cmake --build --preset build-client-unix-shared-debug --target ut.aide.demo.application
 
       # Runs the test binary directly instead of through ctest: ctest reports
       # a skipped test (Catch2 exit code 4, e.g. when the site dir variable is
       # missing) as passed, here any non-zero exit code fails the job.
       - name: Check every demo Help Topic has a page
         run: |
-          build/client-unix-static-debug/bin/ut.aide.demo.application \
+          build/client-unix-shared-debug/bin/ut.aide.demo.application \
             "Every demo Help Topic has a page in the demo help site"
         env:
           AIDE_DEMO_HELP_SITE_DIR: ${{ env.SITE_DIR }}
