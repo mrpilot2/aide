@@ -68,8 +68,8 @@ namespace
 void CrashRecoveryDialog::addSuspect(const CrashSuspect& suspect)
 {
     auto* const box = new QGroupBox(
-        QStringLiteral("%1 %2").arg(suspect.name, suspect.version.toString()),
-        this);
+        //: The name and version of a plugin.
+        tr("%1 %2").arg(suspect.name, suspect.version.toString()), this);
     box->setObjectName(QStringLiteral("aide_crashSuspect_") +
                        suspect.id.value());
     auto* const layout = new QVBoxLayout(box);

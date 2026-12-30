@@ -693,6 +693,11 @@
         <translation>停止时</translation>
     </message>
     <message>
+        <source>%1 %2</source>
+        <extracomment>The name and version of a plugin.</extracomment>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
         <source>%1, %2</source>
         <translation>%1，%2</translation>
     </message>
