@@ -546,11 +546,13 @@ TEST_CASE_METHOD(DependenciesFixture,
                  "[Plugins][Dependencies]")
 {
     std::vector<std::string> asked;
-    const auto registering = [&asked](const std::string& name) {
+    // A const char* capture keeps the lambdas trivially copyable: a
+    // std::string one trips bugprone-exception-escape (macOS clang-tidy 21).
+    const auto registering = [&asked](const char* name) {
         InMemoryPlugin plugin;
         plugin.onStart = [&asked, name](PluginContext& given) {
             given.closeChecks().registerCloseCheck([&asked, name] {
-                asked.push_back(name);
+                asked.emplace_back(name);
                 return CloseCheckAnswer::GoOn;
             });
             return PluginStartResult::success();
