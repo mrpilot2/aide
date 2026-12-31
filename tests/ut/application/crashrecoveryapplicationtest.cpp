@@ -90,9 +90,12 @@ namespace
             process.start(AIDE_TEST_CRASH_HOST, arguments);
             REQUIRE(process.waitForFinished(timeoutInMs));
 
+            // Without '\r': std::cout ends lines with "\r\n" on Windows. Not
+            // trimmed: a line may end with a space.
             Run result{
                 .exitCode = process.exitCode(),
                 .lines    = QString::fromUtf8(process.readAllStandardOutput())
+                             .remove('\r')
                              .split('\n', Qt::SkipEmptyParts)};
             const QString dataPrefix{"data "};
             for (const auto& line : result.lines) {
