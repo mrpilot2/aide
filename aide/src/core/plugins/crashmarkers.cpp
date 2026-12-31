@@ -33,7 +33,7 @@ namespace
 
     struct EntryPointName
     {
-        PluginEntryPoint entryPoint;
+        PluginEntryPoint entryPoint{};
         QLatin1String name;
     };
 
@@ -49,19 +49,20 @@ namespace
 
     QString nameOf(PluginEntryPoint entryPoint)
     {
-        const auto* const it = std::ranges::find(entryPointNames, entryPoint,
-                                                 &EntryPointName::entryPoint);
-        return it == entryPointNames.end() ? QString{} : QString{it->name};
+        // A loop, not std::ranges::find(): the iterator of std::array is a
+        // pointer in some standard libraries only.
+        for (const auto& entry : entryPointNames) {
+            if (entry.entryPoint == entryPoint) { return QString{entry.name}; }
+        }
+        return {};
     }
 
     std::optional<PluginEntryPoint> entryPointNamed(const QString& name)
     {
-        const auto* const it = std::ranges::find_if(
-            entryPointNames, [&name](const EntryPointName& entry) {
-                return entry.name == name;
-            });
-        if (it == entryPointNames.end()) { return std::nullopt; }
-        return it->entryPoint;
+        for (const auto& entry : entryPointNames) {
+            if (entry.name == name) { return entry.entryPoint; }
+        }
+        return std::nullopt;
     }
 
     // The process ID in a marker or lock file name; nothing if it has none.
