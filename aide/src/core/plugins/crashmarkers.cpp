@@ -122,7 +122,7 @@ QString CrashMarkers::lockPath(qint64 pid) const
     return QStringLiteral("%1/%2.lock").arg(m_directory).arg(pid);
 }
 
-QString CrashMarkers::directory() const
+const QString& CrashMarkers::directory() const
 {
     return m_directory;
 }

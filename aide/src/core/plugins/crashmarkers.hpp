@@ -99,7 +99,7 @@ namespace aide::core
         [[nodiscard]] static std::optional<CrashMarker> read(
             const QString& path);
 
-        [[nodiscard]] QString directory() const;
+        [[nodiscard]] const QString& directory() const;
 
         /// Writes the marker for a call into the Plugin's code. Calls may
         /// nest: when the inner one returns, the marker names the outer one
@@ -123,7 +123,7 @@ namespace aide::core
 
         QString m_directory;
         LoggerPtr m_logger;
-        qint64 m_pid;
+        qint64 m_pid{0};
         std::unique_ptr<QLockFile> m_lock;
         std::vector<CrashMarker> m_calls;
         bool m_warned{false};
