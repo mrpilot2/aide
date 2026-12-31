@@ -55,15 +55,38 @@ void ApplicationTranslator::addAdditionalTranslationFilePath(
     installNewTranslator(path, fileName);
 }
 
+void ApplicationTranslator::installTranslations(const QDir& path,
+                                                const QString& fileName)
+{
+    installNewTranslator(path, fileName);
+}
+
+void ApplicationTranslator::removeTranslations(const QDir& path,
+                                               const QString& fileName)
+{
+    // A QTranslator removes itself from the application when destroyed.
+    m_translators.erase({path.absolutePath(), fileName});
+
+    const auto found =
+        m_translationFilePaths.find(path.absolutePath().toStdString());
+    if (found != m_translationFilePaths.end() &&
+        found->second == fileName.toStdString()) {
+        m_translationFilePaths.erase(found);
+    }
+}
+
 void ApplicationTranslator::installNewTranslator(const QDir& path,
                                                  const QString& fileName)
 {
-    const auto currentTranslator =
-        m_translator.emplace_back(std::make_shared<QTranslator>());
-    if (currentTranslator->load(QLocale(), fileName, QLatin1String("_"),
-                                path.absolutePath())) {
-        QApplication::installTranslator(currentTranslator.get());
+    auto translator = std::make_unique<QTranslator>();
+    // Follows QLocale(): Qt's lookup of its UI languages, else the source
+    // texts, which are English.
+    if (translator->load(QLocale(), fileName, QLatin1String("_"),
+                         path.absolutePath())) {
+        QApplication::installTranslator(translator.get());
     }
+    m_translators.insert_or_assign({path.absolutePath(), fileName},
+                                   std::move(translator));
 }
 
 std::set<std::string> ApplicationTranslator::getAvailableTranslations() const

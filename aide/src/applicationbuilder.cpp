@@ -3,9 +3,12 @@
 #include <utility>
 
 #include <QCoreApplication>
+#include <QDir>
 #include <QGuiApplication>
 
+#include <aide/gui/translatorinterface.hpp>
 #include <aide/logger/loggerfactory.hpp>
+#include <aide/pluginid.hpp>
 #include <settings/keymap/keymappage.hpp>
 
 #include "core/platform/urllauncherresolver.hpp"
@@ -22,6 +25,7 @@
 
 using aide::ApplicationBuilder;
 using aide::LoggerPtr;
+using aide::PluginId;
 using aide::core::KeymapPage;
 using aide::core::UrlLauncherResolver;
 using aide::gui::KeymapPageWidget;
@@ -56,6 +60,14 @@ namespace
         }
         logger.info("AIDE_DISABLE_PLUGINS=1: starting without plugins");
         return true;
+    }
+
+    // Where aide_add_plugin() puts the plugin's .qm files, named
+    // <Plugin ID>_<language>.qm.
+    QDir pluginTranslationsFolder(const aide::PluginId& id)
+    {
+        return QDir{QStringLiteral(":/aide/plugins/") + id.value() +
+                    QStringLiteral("/translations")};
     }
 } // namespace
 
@@ -185,8 +197,19 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                 .closeCheckRegistry = m_closeCheckRegistry,
                 .serviceRegistry    = m_serviceRegistry,
                 .createLogger =
-                    [](const std::string& name) {
-                        return setupLogger(name);
+                    [](const std::string& name) { return setupLogger(name); },
+                // The translator outlives the plugins it translates.
+                .installTranslations =
+                    [translator =
+                         m_mainWindow->translator()](const PluginId& id) {
+                        translator->installTranslations(
+                            pluginTranslationsFolder(id), id.value());
+                    },
+                .removeTranslations =
+                    [translator =
+                         m_mainWindow->translator()](const PluginId& id) {
+                        translator->removeTranslations(
+                            pluginTranslationsFolder(id), id.value());
                     }},
             m_logger,
             core::CrashRecovery{.markers             = m_crashMarkers.get(),

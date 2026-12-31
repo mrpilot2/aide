@@ -180,6 +180,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/pluginmanagerchoicestest.cpp
       core/plugins/pluginmanagercrashtest.cpp
       core/plugins/pluginmanagerdependenciestest.cpp
+      core/plugins/pluginmanagertranslationstest.cpp
       core/plugins/registrationtest.cpp
       core/settings/aidesettingsprovidertest.cpp
       core/settings/qtsettingstest.cpp
@@ -403,6 +404,17 @@ if(BUILD_SHARED_LIBS)
     HEADER plugins/services/servicesplugin.hpp
     SOURCES plugins/services/servicesplugin.cpp
   )
+  if(TARGET Qt6::lrelease)
+    aide_add_plugin(
+      aide_test_plugin_translated
+      SDK AideTest::aide_test_plugin_sdk
+      DESCRIPTOR plugins/translated/plugin.json
+      CLASS aide::test::TranslatedPlugin
+      HEADER plugins/translated/translatedplugin.hpp
+      SOURCES plugins/translated/translatedplugin.cpp
+      TS_FILES plugins/translated/test.translated_de.ts
+    )
+  endif()
   # The minimal plugin again, but seemingly built with another Qt and spdlog.
   set(_AIDE_TEST_PLUGIN_BUILD_VALUES [[{"qt": "6.0.0", "spdlog": "1.0.0"}]])
   aide_add_plugin(
@@ -431,6 +443,9 @@ if(BUILD_SHARED_LIBS)
     aide_test_plugin_incompatible
     aide_test_plugin_services
   )
+  if(TARGET aide_test_plugin_translated)
+    list(APPEND test_plugins aide_test_plugin_translated)
+  endif()
   # Without aide_add_plugin(), which would refuse its descriptor.
   qt6_add_plugin(
     aide_test_plugin_invalid
@@ -509,6 +524,7 @@ if(BUILD_SHARED_LIBS)
     PRIVATE
       application/crashrecoveryapplicationtest.cpp
       application/pluginsapplicationtest.cpp
+      $<$<TARGET_EXISTS:aide_test_plugin_translated>:application/plugintranslationsapplicationtest.cpp>
   )
   if(NOT PROJECT_IS_TOP_LEVEL)
     target_sources(
@@ -634,6 +650,12 @@ add_test(
     ${CMAKE_COMMAND} -DHELPERS=${aide_plugin_helpers}
     -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/descriptorvalidation -P
     ${CMAKE_CURRENT_SOURCE_DIR}/plugins/descriptorvalidationtest.cmake
+)
+add_test(
+  NAME "aide_add_plugin() refuses badly named translation files"
+  COMMAND
+    ${CMAKE_COMMAND} -DHELPERS=${aide_plugin_helpers} -P
+    ${CMAKE_CURRENT_SOURCE_DIR}/plugins/translationfilestest.cmake
 )
 add_test(
   NAME "aide_install_plugin() refuses what it can't install"

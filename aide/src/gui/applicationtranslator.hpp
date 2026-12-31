@@ -5,7 +5,7 @@
 #include <memory>
 #include <set>
 #include <string>
-#include <vector>
+#include <utility>
 
 #include <QString>
 #include <QTranslator>
@@ -25,6 +25,12 @@ namespace aide::gui
         void addAdditionalTranslationFilePath(const QDir& path,
                                               const QString& fileName) override;
 
+        void installTranslations(const QDir& path,
+                                 const QString& fileName) override;
+
+        void removeTranslations(const QDir& path,
+                                const QString& fileName) override;
+
         [[nodiscard]] std::set<std::string> getAvailableTranslations()
             const override;
 
@@ -39,7 +45,9 @@ namespace aide::gui
         LoggerPtr logger;
 
         QTranslator m_qtTranslator;
-        std::vector<std::shared_ptr<QTranslator>> m_translator;
+        // By absolute path and file name.
+        std::map<std::pair<QString, QString>, std::unique_ptr<QTranslator>>
+            m_translators;
         std::map<std::string, std::string> m_translationFilePaths;
     };
 } // namespace aide::gui

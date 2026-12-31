@@ -152,7 +152,9 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
                            .appearanceManager     = appearance,
                            .closeCheckRegistry    = closeChecks,
                            .serviceRegistry       = services,
-                           .createLogger          = {}},
+                           .createLogger          = {},
+                           .installTranslations   = {},
+                           .removeTranslations    = {}},
                           logger};
     REQUIRE(manager.startPlugins().empty());
 

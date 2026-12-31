@@ -1075,7 +1075,12 @@ std::optional<QString> PluginManager::tryStart(Entry& entry,
         if (loaded.plugin == nullptr) { return loaded.error; }
 
         // Before start(), so that destroy() destroys it if that fails.
-        entry.plugin      = std::move(loaded.plugin);
+        entry.plugin = std::move(loaded.plugin);
+        if (m_contextResources.installTranslations) {
+            m_contextResources.installTranslations(
+                entry.record.descriptor.id());
+            entry.hasTranslations = true;
+        }
         const auto marker = mark(entry.record, PluginEntryPoint::Start);
         const auto result = entry.plugin->start(*entry.context);
         entry.context->endStart();
@@ -1084,12 +1089,19 @@ std::optional<QString> PluginManager::tryStart(Entry& entry,
     });
 }
 
-void PluginManager::destroy(Entry& entry)
+void PluginManager::destroy(Entry& entry) const
 {
     entry.context->removeContributions();
     entry.plugin.reset();
     entry.context.reset();
     entry.dependencies.clear();
+    // Last: the plugin's destructor may still translate.
+    if (entry.hasTranslations) {
+        entry.hasTranslations = false;
+        if (m_contextResources.removeTranslations) {
+            m_contextResources.removeTranslations(entry.record.descriptor.id());
+        }
+    }
 }
 
 void PluginManager::stop(Entry& entry)

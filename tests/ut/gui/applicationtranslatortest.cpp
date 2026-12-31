@@ -2,6 +2,7 @@
 
 #include <QApplication>
 #include <QDir>
+#include <QLocale>
 
 #include "applicationtranslator.hpp"
 #include "nulllogger.hpp"
@@ -69,4 +70,81 @@ TEST_CASE("ApplicationTranslator with additional path")
         REQUIRE(QApplication::translate("Unit Test", "Translation") ==
                 QString("Översättning"));
     }
+}
+
+namespace
+{
+    // Switches the application language to Swedish, which the unit test
+    // translations have, until destroyed.
+    struct SwedishFixture
+    {
+        SwedishFixture() { QLocale::setDefault(QLocale(QLocale::Swedish)); }
+
+        ~SwedishFixture() { QLocale::setDefault(previous); }
+
+        SwedishFixture(const SwedishFixture&)            = delete;
+        SwedishFixture& operator=(const SwedishFixture&) = delete;
+        SwedishFixture(SwedishFixture&&)                 = delete;
+        SwedishFixture& operator=(SwedishFixture&&)      = delete;
+
+        QLocale previous;
+    };
+} // namespace
+
+TEST_CASE_METHOD(SwedishFixture,
+                 "Installed translations translate to the application language")
+{
+    ApplicationTranslator translator(std::make_shared<NullLogger>());
+
+    translator.installTranslations(QDir(":/ut_translations"), QString("ut"));
+
+    REQUIRE(QApplication::translate("Unit Test", "Translation") ==
+            QString("Översättning"));
+}
+
+TEST_CASE_METHOD(SwedishFixture,
+                 "Installed translations don't offer their languages")
+{
+    ApplicationTranslator translator(std::make_shared<NullLogger>());
+
+    translator.installTranslations(QDir(":/ut_translations"), QString("ut"));
+
+    REQUIRE_FALSE(
+        translator.getAvailableTranslations().contains("Swedish (Sweden)"));
+    REQUIRE(translator.getAvailableTranslations().contains("German (Germany)"));
+}
+
+TEST_CASE_METHOD(SwedishFixture, "Removed translations translate no more")
+{
+    ApplicationTranslator translator(std::make_shared<NullLogger>());
+    translator.installTranslations(QDir(":/ut_translations"), QString("ut"));
+
+    translator.removeTranslations(QDir(":/ut_translations"), QString("ut"));
+
+    REQUIRE(QApplication::translate("Unit Test", "Translation") ==
+            QString("Translation"));
+}
+
+TEST_CASE_METHOD(SwedishFixture,
+                 "ApplicationTranslator removes an additional path")
+{
+    ApplicationTranslator translator(std::make_shared<NullLogger>());
+    translator.addAdditionalTranslationFilePath(QDir(":/ut_translations"),
+                                                QString("ut"));
+
+    translator.removeTranslations(QDir(":/ut_translations"), QString("ut"));
+
+    REQUIRE(QApplication::translate("Unit Test", "Translation") ==
+            QString("Translation"));
+    REQUIRE_FALSE(
+        translator.getAvailableTranslations().contains("Swedish (Sweden)"));
+}
+
+TEST_CASE("ApplicationTranslator ignores removing what it didn't install")
+{
+    ApplicationTranslator translator(std::make_shared<NullLogger>());
+
+    translator.removeTranslations(QDir(":/nothing"), QString("none"));
+
+    REQUIRE(translator.getAvailableTranslations().size() >= 2);
 }

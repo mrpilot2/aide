@@ -21,3 +21,11 @@ std::set<std::string> ApplicationTranslator::getAvailableTranslations() const
 void ApplicationTranslator::addAdditionalTranslationFilePath(
     [[maybe_unused]] const QDir& path, [[maybe_unused]] const QString& fileName)
 {}
+
+void ApplicationTranslator::installTranslations(
+    [[maybe_unused]] const QDir& path, [[maybe_unused]] const QString& fileName)
+{}
+
+void ApplicationTranslator::removeTranslations(
+    [[maybe_unused]] const QDir& path, [[maybe_unused]] const QString& fileName)
+{}

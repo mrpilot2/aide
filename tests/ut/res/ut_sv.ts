@@ -26,4 +26,11 @@
         <translation>Avsluta</translation>
     </message>
 </context>
+<context>
+    <name>aide::test::TranslatedPlugin</name>
+    <message>
+        <source>Hello</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
 </TS>

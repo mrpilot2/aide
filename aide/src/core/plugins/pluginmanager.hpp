@@ -157,6 +157,8 @@ namespace aide::core
             bool skippedAfterCrash{false};
             // Its Enabled Choice when the session started.
             bool enabledAtStart{true};
+            // Whether its translations are installed.
+            bool hasTranslations{false};
         };
 
         /// What applying Enabled Choices changes now, by index of the
@@ -330,8 +332,8 @@ namespace aide::core
         void stop(Entry& entry);
 
         /// Removes what the plugin added, then destroys the plugin object if
-        /// there is one.
-        static void destroy(Entry& entry);
+        /// there is one, then removes its translations.
+        void destroy(Entry& entry) const;
 
         /// Loads and starts the plugin; the reason if that failed.
         [[nodiscard]] std::optional<QString> tryStart(
