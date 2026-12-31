@@ -41,7 +41,7 @@ using aide::CrashSuspect;
 namespace
 {
     constexpr int minimumArguments{5};
-    constexpr int requiredArgument{5};
+    constexpr std::size_t requiredArgument{5};
 
     void print(const QString& line)
     {
@@ -99,24 +99,25 @@ int main(int argc, char* argv[])
                      "disable|skip|keep [required]\n";
         return EXIT_FAILURE;
     }
-    std::vector<QString> arguments;
-    for (const auto* argument :
-         std::span{argv, static_cast<std::size_t>(argc)}) {
-        arguments.push_back(QString::fromLocal8Bit(argument));
-    }
-    const auto decision = decisionNamed(arguments[4]);
+    // Converted when needed: filling a container in main() could throw
+    // (bugprone-exception-escape).
+    const std::span rawArguments{argv, static_cast<std::size_t>(argc)};
+    const auto argument = [&rawArguments](std::size_t index) {
+        return QString::fromLocal8Bit(rawArguments[index]);
+    };
+    const auto decision = decisionNamed(argument(4));
 
-    keepSettingsIn(arguments[1]);
+    keepSettingsIn(argument(1));
     // Keeps the crash markers away from the user's real application data.
     QStandardPaths::setTestModeEnabled(true);
-    Application::setApplicationName(arguments[2]);
+    Application::setApplicationName(argument(2));
     Application::setOrganizationName(QStringLiteral("aide_company"));
     Application::disableLoggingToConsole();
 
     auto config =
         ApplicationConfig{}
             .setEnabled(ApplicationConfig::Feature::Plugins, true)
-            .addPluginLocation(arguments[3])
+            .addPluginLocation(argument(3))
             .setPluginLocationsFromEnvironment(false)
             .setPluginSdk(aidetest::pluginSdkInfo())
             .setCrashRecoveryHandler(
@@ -132,8 +133,8 @@ int main(int argc, char* argv[])
                     return std::vector<CrashDecision>(suspects.size(),
                                                       decision);
                 });
-    if (argc > requiredArgument &&
-        arguments[requiredArgument] == QLatin1String{"required"}) {
+    if (rawArguments.size() > requiredArgument &&
+        argument(requiredArgument) == QLatin1String{"required"}) {
         config.requirePlugin(aide::PluginId{QStringLiteral("test.crashing")});
     }
 
