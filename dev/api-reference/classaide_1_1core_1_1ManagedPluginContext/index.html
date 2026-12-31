@@ -1960,6 +1960,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-declarehelptopic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function declareHelpTopic
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2081,6 +2092,10 @@
 <tr>
 <td>virtual <a href="../classaide_1_1ServicesInterface/">ServicesInterface</a> &amp;</td>
 <td><strong><a href="./#function-services">services</a></strong>() override<br>Finds the client's Services and those of other Plugins, and publishes the Plugin's own, during its start() only.</td>
+</tr>
+<tr>
+<td>virtual bool</td>
+<td><strong><a href="./#function-declarehelptopic">declareHelpTopic</a></strong>(const <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &amp; id) override<br>Declares the Help Topic <code>id</code>, which the Plugin's widgets, settings pages or Tool Windows use, so that <a href="../classaide_1_1Application/#function-declaredhelptopics">Application::declaredHelpTopics()</a> lists it.</td>
 </tr>
 </tbody>
 </table>
@@ -2219,8 +2234,17 @@
 <p>Finds the client's Services and those of other Plugins, and publishes the Plugin's own, during its start() only. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-services">aide::PluginContext::services</a></p>
 <p>The IDs of the Plugin's Services must start with its Plugin ID. What it finds in start() stays valid until its stop() returns. Its Services are withdrawn after its stop() or a failed start(). </p>
+<h3 id="function-declarehelptopic">function declareHelpTopic<a class="headerlink" href="#function-declarehelptopic" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">declareHelpTopic</span><span class="p">(</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p>Declares the Help Topic <code>id</code>, which the Plugin's widgets, settings pages or Tool Windows use, so that <a href="../classaide_1_1Application/#function-declaredhelptopics">Application::declaredHelpTopics()</a> lists it. </p>
+<p><strong>Return</strong>: whether <code>id</code> was declared. </p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginContext/#function-declarehelptopic">aide::PluginContext::declareHelpTopic</a></p>
+<p><code>id</code> must be <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code>; others are refused and logged as errors. With a "helpBaseUrl" in its plugin.json, the Plugin's topics open on <code>&lt;helpBaseUrl&gt;/&lt;rest&gt;/</code>, otherwise on the client's help site at <code>&lt;client Help Base URL&gt;/&lt;Plugin ID&gt;/&lt;rest&gt;/</code>, in both cases after the client's remaps, and not at all if the client disabled them. The declarations are removed when the Plugin is stopped. </p>
 <hr />
-<p>Updated on 2026-12-31 at 16:10:57 +0000</p>
+<p>Updated on 2026-12-31 at 17:54:29 +0000</p>
 
 
 

@@ -1994,10 +1994,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-enablehelp" class="md-nav__link">
+  <a href="#function-sethelpenabled" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function enableHelp
+        function setHelpEnabled
       
     </span>
   </a>
@@ -2226,7 +2226,7 @@
 </tr>
 <tr>
 <td>virtual void</td>
-<td><strong><a href="./#function-enablehelp">enableHelp</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id) override<br>Offers Help in the Tool Window's options menu.</td>
+<td><strong><a href="./#function-sethelpenabled">setHelpEnabled</a></strong>(const <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a> &amp; id, bool enabled) override</td>
 </tr>
 <tr>
 <td>virtual void</td>
@@ -2441,13 +2441,14 @@
 </code></pre></div>
 <p>The client's part of the Tool Window's options menu. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-optionsmenu">aide::core::ToolWindowView::optionsMenu</a></p>
-<h3 id="function-enablehelp">function enableHelp<a class="headerlink" href="#function-enablehelp" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">enableHelp</span><span class="p">(</span>
-<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<h3 id="function-sethelpenabled">function setHelpEnabled<a class="headerlink" href="#function-sethelpenabled" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setHelpEnabled</span><span class="p">(</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
-<p>Offers Help in the Tool Window's options menu. </p>
-<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-enablehelp">aide::core::ToolWindowView::enableHelp</a></p>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1ToolWindowView/#function-sethelpenabled">aide::core::ToolWindowView::setHelpEnabled</a></p>
+<p>Offers Help in the Tool Window's options menu, or stops offering it. </p>
 <h3 id="function-setcommandactions">function setCommandActions<a class="headerlink" href="#function-setcommandactions" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setCommandActions</span><span class="p">(</span>
 <a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">core</span><span class="o">::</span><span class="n">ToolWindowCommandActions</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">actions</span>
@@ -2502,7 +2503,7 @@
 <a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-31 at 16:10:57 +0000</p>
+<p>Updated on 2026-12-31 at 17:54:29 +0000</p>
 
 
 

@@ -1873,6 +1873,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-help" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable help
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-createlogger" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1995,6 +2006,10 @@
 <td><strong><a href="./#variable-serviceregistry">serviceRegistry</a></strong></td>
 </tr>
 <tr>
+<td><a href="../classaide_1_1core_1_1ShowHelpUseCase/">ShowHelpUseCase</a> &amp;</td>
+<td><strong><a href="./#variable-help">help</a></strong> <br>Opens the Plugins' Help Topics on their help sites.</td>
+</tr>
+<tr>
 <td>std::function&lt; <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a>(const std::string &amp;)&gt;</td>
 <td><strong><a href="./#variable-createlogger">createLogger</a></strong></td>
 </tr>
@@ -2047,20 +2062,24 @@
 <h3 id="variable-serviceregistry">variable serviceRegistry<a class="headerlink" href="#variable-serviceregistry" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">ServiceRegistry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">serviceRegistry</span><span class="p">;</span>
 </code></pre></div>
+<h3 id="variable-help">variable help<a class="headerlink" href="#variable-help" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">ShowHelpUseCase</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">help</span><span class="p">;</span>
+</code></pre></div>
+<p>Opens the Plugins' Help Topics on their help sites. </p>
 <h3 id="variable-createlogger">variable createLogger<a class="headerlink" href="#variable-createlogger" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createLogger</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createLogger</span><span class="p">;</span>
 </code></pre></div>
 <p>Returns the logger with the given name, the same one for the same name. Called on any thread. </p>
 <h3 id="variable-installtranslations">variable installTranslations<a class="headerlink" href="#variable-installtranslations" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">installTranslations</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">installTranslations</span><span class="p">;</span>
 </code></pre></div>
 <p>Installs the translations compiled into the Plugin with the given ID, for the application's language; called after the library is loaded, before start(). May be empty. </p>
 <h3 id="variable-removetranslations">variable removeTranslations<a class="headerlink" href="#variable-removetranslations" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">removeTranslations</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">removeTranslations</span><span class="p">;</span>
 </code></pre></div>
 <p>Removes what installTranslations installed, after the Plugin object is destroyed. May be empty. </p>
 <hr />
-<p>Updated on 2026-12-31 at 16:10:57 +0000</p>
+<p>Updated on 2026-12-31 at 17:54:29 +0000</p>
 
 
 

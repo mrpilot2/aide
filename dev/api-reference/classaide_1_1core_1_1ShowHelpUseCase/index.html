@@ -1802,6 +1802,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-hashelpcontents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function hasHelpContents
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-ishelpavailable" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1857,6 +1868,50 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-addplugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function addPlugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-declarepluginhelptopic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function declarePluginHelpTopic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-removeplugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function removePlugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-sethelpsiteschangedhandler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setHelpSitesChangedHandler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-addhelptopicsource" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1879,10 +1934,32 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-declaredhelptopics_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function declaredHelpTopics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-ishelpactive_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         function isHelpActive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-hashelpcontents_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function hasHelpContents
       
     </span>
   </a>
@@ -1958,6 +2035,10 @@
 </tr>
 <tr>
 <td>bool</td>
+<td><strong><a href="./#function-hashelpcontents">hasHelpContents</a></strong>() const</td>
+</tr>
+<tr>
+<td>bool</td>
 <td><strong><a href="./#function-ishelpavailable">isHelpAvailable</a></strong>(const <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &amp; id) const</td>
 </tr>
 <tr>
@@ -1978,6 +2059,22 @@
 </tr>
 <tr>
 <td>void</td>
+<td><strong><a href="./#function-addplugin">addPlugin</a></strong>(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp; id, const QUrl &amp; helpBaseUrl)</td>
+</tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#function-declarepluginhelptopic">declarePluginHelpTopic</a></strong>(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp; id, const <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &amp; topic)</td>
+</tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#function-removeplugin">removePlugin</a></strong>(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp; id)</td>
+</tr>
+<tr>
+<td>void</td>
+<td><strong><a href="./#function-sethelpsiteschangedhandler">setHelpSitesChangedHandler</a></strong>(std::function&lt; void()&gt; handler)</td>
+</tr>
+<tr>
+<td>void</td>
 <td><strong><a href="./#function-addhelptopicsource">addHelpTopicSource</a></strong>(<a href="./#using-helptopicsource">HelpTopicSource</a> source)</td>
 </tr>
 <tr>
@@ -1985,8 +2082,16 @@
 <td><strong><a href="./#function-declaredhelptopics">declaredHelpTopics</a></strong>() const</td>
 </tr>
 <tr>
+<td>std::vector&lt; <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &gt;</td>
+<td><strong><a href="./#function-declaredhelptopics">declaredHelpTopics</a></strong>(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp; id) const</td>
+</tr>
+<tr>
 <td>bool</td>
 <td><strong><a href="./#function-ishelpactive">isHelpActive</a></strong>(const <a href="../classaide_1_1ApplicationConfig/">ApplicationConfig</a> &amp; config)</td>
+</tr>
+<tr>
+<td>bool</td>
+<td><strong><a href="./#function-hashelpcontents">hasHelpContents</a></strong>(const <a href="../classaide_1_1ApplicationConfig/">ApplicationConfig</a> &amp; config)</td>
 </tr>
 </tbody>
 </table>
@@ -2006,45 +2111,80 @@
 <h3 id="function-ishelpactive">function isHelpActive<a class="headerlink" href="#function-ishelpactive" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpActive</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
-<h3 id="function-ishelpavailable">function isHelpAvailable<a class="headerlink" href="#function-ishelpavailable" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpAvailable</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<h3 id="function-hashelpcontents">function hasHelpContents<a class="headerlink" href="#function-hashelpcontents" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">hasHelpContents</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
-<h3 id="function-showhelp">function showHelp<a class="headerlink" href="#function-showhelp" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelp</span><span class="p">(</span>
+<h3 id="function-ishelpavailable">function isHelpAvailable<a class="headerlink" href="#function-ishelpavailable" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpAvailable</span><span class="p">(</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
-<h3 id="function-showhelp_1">function showHelp<a class="headerlink" href="#function-showhelp_1" title="Permanent link">&para;</a></h3>
+<h3 id="function-showhelp">function showHelp<a class="headerlink" href="#function-showhelp" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelp</span><span class="p">(</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fragment</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<h3 id="function-showhelp_1">function showHelp<a class="headerlink" href="#function-showhelp_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelp</span><span class="p">(</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fragment</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <h3 id="function-showhelpcontents">function showHelpContents<a class="headerlink" href="#function-showhelpcontents" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelpContents</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelpContents</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <h3 id="function-showcontexthelp">function showContextHelp<a class="headerlink" href="#function-showcontexthelp" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showContextHelp</span><span class="p">(</span>
-<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">resolvedTopic</span>
-<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showContextHelp</span><span class="p">(</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">resolvedTopic</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<h3 id="function-addplugin">function addPlugin<a class="headerlink" href="#function-addplugin" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">addPlugin</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QUrl</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">helpBaseUrl</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">)</span>
+</code></pre></div>
+<h3 id="function-declarepluginhelptopic">function declarePluginHelpTopic<a class="headerlink" href="#function-declarepluginhelptopic" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">declarePluginHelpTopic</span><span class="p">(</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">topic</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">)</span>
+</code></pre></div>
+<h3 id="function-removeplugin">function removePlugin<a class="headerlink" href="#function-removeplugin" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">removePlugin</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span>
+</code></pre></div>
+<h3 id="function-sethelpsiteschangedhandler">function setHelpSitesChangedHandler<a class="headerlink" href="#function-sethelpsiteschangedhandler" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">setHelpSitesChangedHandler</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">handler</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-addhelptopicsource">function addHelpTopicSource<a class="headerlink" href="#function-addhelptopicsource" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">addHelpTopicSource</span><span class="p">(</span>
-<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="n">HelpTopicSource</span><span class="w"> </span><span class="n">source</span>
-<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">addHelpTopicSource</span><span class="p">(</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">HelpTopicSource</span><span class="w"> </span><span class="n">source</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-declaredhelptopics">function declaredHelpTopics<a class="headerlink" href="#function-declaredhelptopics" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredHelpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredHelpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<h3 id="function-declaredhelptopics_1">function declaredHelpTopics<a class="headerlink" href="#function-declaredhelptopics_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredHelpTopics</span><span class="p">(</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <h3 id="function-ishelpactive_1">function isHelpActive<a class="headerlink" href="#function-ishelpactive_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpActive</span><span class="p">(</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpActive</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span>
+</code></pre></div>
+<h3 id="function-hashelpcontents_1">function hasHelpContents<a class="headerlink" href="#function-hashelpcontents_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">hasHelpContents</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-31 at 16:10:57 +0000</p>
+<p>Updated on 2026-12-31 at 17:54:29 +0000</p>
 
 
 

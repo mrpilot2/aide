@@ -1851,10 +1851,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#function-enablehelp" class="md-nav__link">
+  <a href="#function-sethelpenabled" class="md-nav__link">
     <span class="md-ellipsis">
       
-        function enableHelp
+        function setHelpEnabled
       
     </span>
   </a>
@@ -1975,7 +1975,7 @@ summary: The options menu of one Tool Window: what its "⋮" button and a right-
 </tr>
 <tr>
 <td>void</td>
-<td><strong><a href="./#function-enablehelp">enableHelp</a></strong>()<br>Adds Help as the last entry.</td>
+<td><strong><a href="./#function-sethelpenabled">setHelpEnabled</a></strong>(bool enabled)<br>Adds Help as the last entry, or leaves it out.</td>
 </tr>
 <tr>
 <td>void</td>
@@ -1987,7 +1987,7 @@ summary: The options menu of one Tool Window: what its "⋮" button and a right-
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">gui</span><span class="o">::</span><span class="n">ToolWindowOptionsMenu</span><span class="p">;</span>
 </code></pre></div>
 <p>The options menu of one Tool Window: what its "⋮" button and a right-click on its title bar open. </p>
-<p>It is filled each time it opens: the client's entries (<a href="./#function-clientmenu">clientMenu()</a>), a separator, View Mode, Move To, Resize, Remove from Sidebar and, once enabled, Help. What the user picks goes to the handlers. </p>
+<p>It is filled each time it opens: the client's entries (<a href="./#function-clientmenu">clientMenu()</a>), a separator, View Mode, Move To, Resize, Remove from Sidebar and, while enabled, Help. What the user picks goes to the handlers. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-toolwindowoptionsmenu">function ToolWindowOptionsMenu<a class="headerlink" href="#function-toolwindowoptionsmenu" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">ToolWindowOptionsMenu</span><span class="p">(</span>
@@ -2028,10 +2028,12 @@ summary: The options menu of one Tool Window: what its "⋮" button and a right-
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">MenuContainerInterface</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">clientMenu</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>The client's part, which comes first. </p>
-<h3 id="function-enablehelp">function enableHelp<a class="headerlink" href="#function-enablehelp" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">enableHelp</span><span class="p">()</span>
+<h3 id="function-sethelpenabled">function setHelpEnabled<a class="headerlink" href="#function-sethelpenabled" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">setHelpEnabled</span><span class="p">(</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">)</span>
 </code></pre></div>
-<p>Adds Help as the last entry. </p>
+<p>Adds Help as the last entry, or leaves it out. </p>
 <h3 id="function-popup">function popup<a class="headerlink" href="#function-popup" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">popup</span><span class="p">(</span>
 <a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QPoint</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">globalPos</span>
@@ -2039,7 +2041,7 @@ summary: The options menu of one Tool Window: what its "⋮" button and a right-
 </code></pre></div>
 <p>Opens the options menu at <code>globalPos</code>. </p>
 <hr />
-<p>Updated on 2026-12-31 at 16:10:57 +0000</p>
+<p>Updated on 2026-12-31 at 17:54:29 +0000</p>
 
 
 

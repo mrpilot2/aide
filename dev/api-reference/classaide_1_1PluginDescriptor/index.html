@@ -1873,6 +1873,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-helpbaseurl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function helpBaseUrl
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-copyright" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2017,6 +2028,10 @@
 <td><strong><a href="./#function-docsurl">docsUrl</a></strong>() const<br>An http or https URL; not the Plugin's Help Base URL.</td>
 </tr>
 <tr>
+<td>const QUrl &amp;</td>
+<td><strong><a href="./#function-helpbaseurl">helpBaseUrl</a></strong>() const<br>The Plugin's Help Base URL: an http or https URL without a query or fragment, or empty.</td>
+</tr>
+<tr>
 <td>const QString &amp;</td>
 <td><strong><a href="./#function-copyright">copyright</a></strong>() const</td>
 </tr>
@@ -2088,23 +2103,28 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QUrl</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">docsUrl</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>An http or https URL; not the Plugin's Help Base URL. </p>
+<h3 id="function-helpbaseurl">function helpBaseUrl<a class="headerlink" href="#function-helpbaseurl" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QUrl</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">helpBaseUrl</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The Plugin's Help Base URL: an http or https URL without a query or fragment, or empty. </p>
+<p>The Plugin's Help Topic <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code> opens on <code>&lt;[helpBaseUrl](classaide_1_1PluginDescriptor.md#function-helpbaseurl)&gt;/&lt;rest&gt;/</code>; without it, on the client's help site at <code>&lt;client Help Base URL&gt;/&lt;Plugin ID&gt;/&lt;rest&gt;/</code>. </p>
 <h3 id="function-copyright">function copyright<a class="headerlink" href="#function-copyright" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">copyright</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">copyright</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <h3 id="function-license">function license<a class="headerlink" href="#function-license" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">license</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">license</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Preferably an SPDX identifier. </p>
 <h3 id="function-dependencies">function dependencies<a class="headerlink" href="#function-dependencies" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginDependency</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dependencies</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginDependency</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">dependencies</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>In the order the Plugin declares them. </p>
 <h3 id="function-requiresrestart">function requiresRestart<a class="headerlink" href="#function-requiresrestart" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">requiresRestart</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">requiresRestart</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Whether enabling or disabling the Plugin takes effect only after a restart; "requiresRestart" in plugin.json, false if it is missing. </p>
 <hr />
-<p>Updated on 2026-12-31 at 16:10:57 +0000</p>
+<p>Updated on 2026-12-31 at 17:54:29 +0000</p>
 
 
 

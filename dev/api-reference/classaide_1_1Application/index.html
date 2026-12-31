@@ -1983,6 +1983,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-declaredhelptopics_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function declaredHelpTopics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-logger" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2146,6 +2157,10 @@
 <td><strong><a href="./#function-declaredhelptopics">declaredHelpTopics</a></strong>() const<br>Every Help Topic the application can open, so a test can check each one has a Help Page.</td>
 </tr>
 <tr>
+<td>std::vector&lt; <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &gt;</td>
+<td><strong><a href="./#function-declaredhelptopics">declaredHelpTopics</a></strong>(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp; id) const<br>The topics of <a href="./#function-declaredhelptopics">declaredHelpTopics()</a> that open on the help site of the running Plugin <code>id</code> instead, so the Plugin's tests can check each one has a Help Page.</td>
+</tr>
+<tr>
 <td><a href="../namespaceaide/#using-loggerptr">aide::LoggerPtr</a></td>
 <td><strong><a href="./#function-logger">logger</a></strong>()</td>
 </tr>
@@ -2252,37 +2267,44 @@
 </code></pre></div>
 <p>Opens the Help Page of a Help Topic in the browser. </p>
 <p><strong>Return</strong>: false, launching nothing, when <a href="./#function-ishelpavailable">isHelpAvailable()</a> is false; otherwise whether the launcher reported success. </p>
-<p>The topic resolves to <code>&lt;Help Base URL&gt;/&lt;topic-id&gt;/</code> after any remap from the <a href="../classaide_1_1ApplicationConfig/">ApplicationConfig</a>, and is opened through the config's <a href="../classaide_1_1UrlLauncherInterface/">UrlLauncherInterface</a> (the OS launcher if none was set). </p>
+<p>The topic resolves to <code>&lt;Help Base URL&gt;/&lt;topic-id&gt;/</code> after any remap from the <a href="../classaide_1_1ApplicationConfig/">ApplicationConfig</a>, and is opened through the config's <a href="../classaide_1_1UrlLauncherInterface/">UrlLauncherInterface</a> (the OS launcher if none was set). After the remap, a topic <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code> of a running Plugin with a "helpBaseUrl" in its plugin.json opens on <code>&lt;helpBaseUrl&gt;/&lt;rest&gt;/</code> instead. </p>
 <h3 id="function-ishelpavailable">function isHelpAvailable<a class="headerlink" href="#function-ishelpavailable" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">isHelpAvailable</span><span class="p">(</span>
 <a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
 <a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Whether <a href="./#function-showhelp">showHelp()</a> would open a page for <code>id</code>. </p>
-<p><strong>Return</strong>: true when help is active (Feature::Help enabled and a Help Base URL set) and the topic is non-empty and not disabled. </p>
+<p><strong>Return</strong>: true when Feature::Help is enabled, the topic is non-empty and not disabled, and the site it opens on is known: the Help Base URL, or a running Plugin's own help site. </p>
 <h3 id="function-showhelpcontents">function showHelpContents<a class="headerlink" href="#function-showhelpcontents" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">showHelpContents</span><span class="p">()</span>
 </code></pre></div>
 <p>Opens Help Contents, the page at the Help Base URL itself. </p>
-<p><strong>Return</strong>: false, launching nothing, when help is inactive; otherwise whether the launcher reported success. </p>
+<p><strong>Return</strong>: false, launching nothing, when Feature::Help is disabled or no Help Base URL is set (Plugins' help sites don't count); otherwise whether the launcher reported success. </p>
 <h3 id="function-declaredhelptopics">function declaredHelpTopics<a class="headerlink" href="#function-declaredhelptopics" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredHelpTopics</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>Every Help Topic the application can open, so a test can check each one has a Help Page. </p>
-<p>Collects the registered settings pages' topics and those declared with <a href="../classaide_1_1ApplicationConfig/#function-declarehelptopic">ApplicationConfig::declareHelpTopic()</a>, drops disabled ones (checked against the declared ID), applies remaps one step, and returns the result sorted and de-duplicated. Independent of whether help is active (Feature::Help or a Help Base URL). </p>
+<p>Collects the registered settings pages' and Tool Windows' topics, those declared with <a href="../classaide_1_1ApplicationConfig/#function-declarehelptopic">ApplicationConfig::declareHelpTopic()</a> and those the running Plugins declared with <a href="../classaide_1_1PluginContext/#function-declarehelptopic">PluginContext::declareHelpTopic()</a>, drops disabled ones (checked against the declared ID), applies remaps one step, and returns those that open on the client's help site, sorted and de-duplicated: with the topics of Plugins without a "helpBaseUrl" and Plugin topics remapped onto the client's site. Independent of whether help is active (Feature::Help or a Help Base URL). </p>
+<h3 id="function-declaredhelptopics_1">function declaredHelpTopics<a class="headerlink" href="#function-declaredhelptopics_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">declaredHelpTopics</span><span class="p">(</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>The topics of <a href="./#function-declaredhelptopics">declaredHelpTopics()</a> that open on the help site of the running Plugin <code>id</code> instead, so the Plugin's tests can check each one has a Help Page. </p>
+<p>Full IDs after the remap, <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code>, whose Help Page is <code>&lt;helpBaseUrl&gt;/&lt;rest&gt;/</code>. Empty if the Plugin isn't running or has no "helpBaseUrl". </p>
 <h3 id="function-logger">function logger<a class="headerlink" href="#function-logger" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">static</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">static</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">()</span>
 </code></pre></div>
 <h3 id="function-logger_1">function logger<a class="headerlink" href="#function-logger_1" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">static</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">(</span>
-<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">loggerName</span>
-<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">static</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">(</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">loggerName</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="p">)</span>
 </code></pre></div>
 <h3 id="function-disableloggingtoconsole">function disableLoggingToConsole<a class="headerlink" href="#function-disableloggingtoconsole" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">disableLoggingToConsole</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">disableLoggingToConsole</span><span class="p">()</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-31 at 16:10:57 +0000</p>
+<p>Updated on 2026-12-31 at 17:54:29 +0000</p>
 
 
 

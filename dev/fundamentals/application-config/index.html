@@ -2618,6 +2618,10 @@
 <td>Finding the <a href="../application-lifecycle/#services">Services</a> of your application and of other Plugins, and publishing its own during <code>start()</code></td>
 </tr>
 <tr>
+<td><code>declareHelpTopic(id)</code></td>
+<td>Declaring its <a href="../../help/#plugin-help-topics">Help Topics</a> <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code></td>
+</tr>
+<tr>
 <td><code>logger()</code>, <code>logger(name)</code></td>
 <td>The logger <code>&lt;Plugin ID&gt;</code>, and loggers <code>&lt;Plugin ID&gt;.&lt;name&gt;</code> for its parts</td>
 </tr>
@@ -2669,6 +2673,10 @@
 <tr>
 <td>Themes, Client Tokens, style sheets</td>
 <td>Removed, and the appearance applied once. An active Theme of the Plugin falls back to System; the user's saved choice applies again when the Plugin runs again</td>
+</tr>
+<tr>
+<td>Declared Help Topics</td>
+<td>Removed; the Plugin's topics no longer open on its help site</td>
 </tr>
 <tr>
 <td>Services</td>
@@ -2778,6 +2786,11 @@
 <td><code>projectUrl</code>, <code>docsUrl</code></td>
 <td>no</td>
 <td><code>http</code> or <code>https</code></td>
+</tr>
+<tr>
+<td><code>helpBaseUrl</code></td>
+<td>no</td>
+<td><code>http</code> or <code>https</code> without <code>?</code> or <code>#</code>: the Plugin's help site, see <a href="../../help/#plugin-help-topics">Plugin Help Topics</a></td>
 </tr>
 <tr>
 <td><code>copyright</code>, <code>license</code></td>

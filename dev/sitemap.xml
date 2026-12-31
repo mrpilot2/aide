@@ -333,6 +333,10 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1PluginHelpTopics/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1PluginListModel/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -966,6 +970,14 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1SettingsDialogGeometryAndStateData/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ShowHelpUseCase_1_1PluginHelp/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1ShowHelpUseCase_1_1SiteOwner/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>

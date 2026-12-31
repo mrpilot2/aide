@@ -1156,6 +1156,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#plugin-help-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin Help Topics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#built-in-help-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2002,6 +2013,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#plugin-help-topics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin Help Topics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#built-in-help-topics" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2086,7 +2108,8 @@
 <li>the Help menu's <strong>Help Contents</strong> action, a <strong>Context Help</strong> action (F1 by default) and a <strong>Help</strong> button in the Settings dialog;</li>
 <li>C++ calls to bind <strong>Help Topics</strong> to settings pages and widgets, and to remap or disable them;</li>
 <li>End-User Help pages for its own Settings dialog pages and Tool Windows, to include in your site (see <a href="help-site/">Building the Help Site</a>);</li>
-<li><code>Application::declaredHelpTopics()</code>, so a test can check that every topic has a page (see <a href="coverage-test/">Help Coverage Test</a>).</li>
+<li><code>Application::declaredHelpTopics()</code>, so a test can check that every topic has a page (see <a href="coverage-test/">Help Coverage Test</a>);</li>
+<li><a href="#plugin-help-topics">Help Topics for Plugins</a>, on their own help site or on yours.</li>
 </ul>
 <p>aIDE never checks at runtime that a page exists, and never adds a version to a URL. Versioning and fallback for unknown topics are your docs server's job (see <a href="versioning/">Versioned Help</a>).</p>
 <hr />
@@ -2105,10 +2128,10 @@
 <li><code>ApplicationConfig::Feature::Help</code> is enabled. It is enabled by default.</li>
 <li>A Help Base URL is set with <code>setHelpBaseUrl()</code>.</li>
 </ul>
-<p>With the feature on but no URL, help stays inactive and this is logged once; it is not an error. To switch the whole help system off, even with a URL set, disable the feature:</p>
+<p>With the feature on but no URL, help stays inactive and this is logged once; it is not an error. With <a href="../fundamentals/application-config/#plugins"><code>Feature::Plugins</code></a> on as well, the Help Topics of Plugins with their own help site still open, see <a href="#plugin-help-topics">Plugin Help Topics</a>. To switch the whole help system off, even with a URL set, disable the feature:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">config</span><span class="p">.</span><span class="n">setEnabled</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="o">::</span><span class="n">Feature</span><span class="o">::</span><span class="n">Help</span><span class="p">,</span><span class="w"> </span><span class="nb">false</span><span class="p">);</span>
 </code></pre></div>
-<p>While help is inactive, aIDE shows no help UI at all: the Help Contents and Context Help actions are neither created nor registered (so they are absent from the menu and the Keymap), and the Settings dialog's Help button is hidden.</p>
+<p>While help is inactive, aIDE shows no help UI at all: the Help Contents and Context Help actions are neither created nor registered (so they are absent from the menu and the Keymap), and the Settings dialog's Help button is hidden. When only Plugin topics can open, the Context Help action and the Help button are there, but Help Contents isn't.</p>
 <p><code>helpBaseUrl()</code> returns the URL that was set, or an empty <code>QUrl</code>.</p>
 <hr />
 <h2 id="help-topic-ids">Help Topic IDs<a class="headerlink" href="#help-topic-ids" title="Permanent link">&para;</a></h2>
@@ -2178,15 +2201,19 @@
 </tr>
 <tr>
 <td><code>bool isHelpAvailable(const HelpTopicId&amp; id) const</code></td>
-<td><code>true</code> when help is active and <code>id</code> is non-empty and not disabled.</td>
+<td><code>true</code> when <code>Feature::Help</code> is on, <code>id</code> is non-empty and not disabled, and the site it opens on is known: your Help Base URL, or a running Plugin's help site.</td>
 </tr>
 <tr>
 <td><code>bool showHelpContents()</code></td>
-<td>Opens the Help Base URL itself. Returns <code>false</code> when help is inactive.</td>
+<td>Opens the Help Base URL itself. Returns <code>false</code> when help is inactive or no Help Base URL is set.</td>
 </tr>
 <tr>
 <td><code>std::vector&lt;HelpTopicId&gt; declaredHelpTopics() const</code></td>
-<td>Every topic the application can open, see below.</td>
+<td>Every topic that opens on your help site, see below.</td>
+</tr>
+<tr>
+<td><code>std::vector&lt;HelpTopicId&gt; declaredHelpTopics(const PluginId&amp; id) const</code></td>
+<td>Every topic that opens on the help site of the running Plugin <code>id</code>, see <a href="#plugin-help-topics">Plugin Help Topics</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -2196,11 +2223,12 @@
 <p>URLs open through the configured URL launcher (see <a href="../fundamentals/application-config/#overriding-the-url-launcher">Overriding the URL launcher</a>); without one, the operating system's default browser is used.</p>
 <p>The Help menu's <strong>Help Contents</strong> action (<code>HELP_CONTENTS</code>) heads the Help menu and opens the Help Base URL, like <code>showHelpContents()</code>. It has no default shortcut; users can assign one in the Keymap.</p>
 <h3 id="listing-every-topic">Listing every topic<a class="headerlink" href="#listing-every-topic" title="Permanent link">&para;</a></h3>
-<p><code>declaredHelpTopics()</code> lists every Help Topic the application can open, so a test can check that each one has a page. It:</p>
+<p><code>declaredHelpTopics()</code> lists every Help Topic that opens on your help site, so a test can check that each one has a page. It:</p>
 <ol>
-<li>collects the <code>helpTopicId()</code> of every registered settings page plus the topics passed to <code>declareHelpTopic()</code>;</li>
+<li>collects the <code>helpTopicId()</code> of every registered settings page and Tool Window, the topics passed to <code>declareHelpTopic()</code> and those the running Plugins declared;</li>
 <li>drops disabled IDs (checked against the declared ID);</li>
 <li>applies remaps, one step;</li>
+<li>drops the topics that open on a Plugin's own help site;</li>
 <li>returns the result <strong>sorted and de-duplicated</strong>.</li>
 </ol>
 <p>It ignores whether help is active: the list is the same with no Help Base URL or with <code>Feature::Help</code> off. Call it after your settings pages are registered.</p>
@@ -2208,6 +2236,45 @@
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">app</span><span class="p">.</span><span class="n">declaredHelpTopics</span><span class="p">();</span><span class="w"> </span><span class="c1">// appearance, editor/tabs, keymap, notifications, workspace</span>
 </code></pre></div>
 <p>With <code>disableHelpTopic(keymap)</code>, <code>keymap</code> is left out. With <code>remapHelpTopic(keymap, settings/keys)</code>, <code>settings/keys</code> takes its place. Two topics remapped onto one target appear once.</p>
+<hr />
+<h2 id="plugin-help-topics">Plugin Help Topics<a class="headerlink" href="#plugin-help-topics" title="Permanent link">&para;</a></h2>
+<p>A <a href="../fundamentals/application-config/#plugins">Plugin</a> declares its Help Topics with <code>PluginContext::declareHelpTopic()</code> in <code>start()</code>, so that <code>declaredHelpTopics()</code> lists them; they are removed when the Plugin stops. Its widgets, settings pages and Tool Windows use them like yours. A Plugin's Help Topic IDs start with its Plugin ID and <code>/</code>; <code>declareHelpTopic()</code> refuses others, logs an error and returns <code>false</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="w"> </span><span class="nf">ChartsPlugin::start</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">{</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="n">declareHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"com.acme.charts/import"</span><span class="p">});</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">setHelpTopic</span><span class="p">(</span><span class="n">m_importPanel</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">                       </span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"com.acme.charts/import"</span><span class="p">});</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="o">::</span><span class="n">success</span><span class="p">();</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="p">}</span>
+</code></pre></div>
+<p>Where a topic opens depends on its owner, found <strong>after</strong> your remaps:</p>
+<table>
+<thead>
+<tr>
+<th>The topic, after the remap</th>
+<th>Opens on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Plugin ID&gt;/&lt;rest&gt;</code> of a running Plugin with <code>"helpBaseUrl"</code> in its <code>plugin.json</code></td>
+<td><code>&lt;helpBaseUrl&gt;/&lt;rest&gt;/</code></td>
+</tr>
+<tr>
+<td>Any other, also <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code> of a Plugin without <code>"helpBaseUrl"</code></td>
+<td><code>&lt;your Help Base URL&gt;/&lt;topic-id&gt;/</code></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">"helpBaseUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://help.acme.example/charts"</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1">// com.acme.charts/import             -&gt; https://help.acme.example/charts/import/</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1">// remapHelpTopic(com.acme.charts/import, charts/import)</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="c1">//                                    -&gt; https://example.com/help/charts/import/</span>
+</code></pre></div>
+<p>Your remaps and <code>disableHelpTopic()</code> apply to Plugin topics like to your own, so you can move a Plugin's page into your site, or turn it off.</p>
+<p>Without your Help Base URL, but with <code>Feature::Help</code> and <code>Feature::Plugins</code> on, help opens Plugin topics only: Context Help opens the topic if a running Plugin's help site has it and does nothing otherwise, the Settings dialog's Help button works on such topics, and there are no Help Contents.</p>
+<p><code>declaredHelpTopics()</code> includes the topics of running Plugins without <code>"helpBaseUrl"</code> and Plugin topics you remapped onto your site. <code>Application::declaredHelpTopics(const PluginId&amp;)</code> lists those that open on a running Plugin's own help site, as full IDs after the remap, so the Plugin's tests can check each <code>&lt;helpBaseUrl&gt;/&lt;rest&gt;/</code> has a page; it is empty for a Plugin that isn't running or has no <code>"helpBaseUrl"</code>.</p>
 <hr />
 <h2 id="built-in-help-topics">Built-in Help Topics<a class="headerlink" href="#built-in-help-topics" title="Permanent link">&para;</a></h2>
 <p>aIDE's built-in Settings dialog pages declare these topics:</p>
