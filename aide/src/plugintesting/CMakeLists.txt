@@ -22,6 +22,9 @@ target_sources(
 target_link_libraries(
   AidePluginTesting
   PUBLIC Aide::AideApplication Aide::AideCore Qt::Core
+  # An installed Aide::AideGui hands its ADS to the test, whose RUNPATH then
+  # finds it; a RUNPATH doesn't cover the libraries libAideGui needs.
+  INTERFACE $<LINK_ONLY:Aide::AideGui>
   PRIVATE
     $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_coverage>:aide_coverage>>
     $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_options>:aide_options>>
