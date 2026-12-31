@@ -1968,7 +1968,7 @@
 <tbody>
 <tr>
 <td></td>
-<td><strong><a href="./#function-pluginmanager">PluginManager</a></strong>(<a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> &amp; loader, const QStringList &amp; installLocations, <a href="../structaide_1_1core_1_1RunningApplication/">RunningApplication</a> application, <a href="../structaide_1_1PluginRules/">PluginRules</a> rules, <a href="../classaide_1_1core_1_1EnabledChoices/">EnabledChoices</a> choices, <a href="../structaide_1_1core_1_1PluginContextResources/">PluginContextResources</a> contextResources, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger)</td>
+<td><strong><a href="./#function-pluginmanager">PluginManager</a></strong>(<a href="../classaide_1_1core_1_1PluginLoader/">PluginLoader</a> &amp; loader, const QStringList &amp; installLocations, <a href="../structaide_1_1core_1_1RunningApplication/">RunningApplication</a> application, <a href="../structaide_1_1PluginRules/">PluginRules</a> rules, <a href="../classaide_1_1core_1_1EnabledChoices/">EnabledChoices</a> choices, <a href="../structaide_1_1core_1_1PluginContextResources/">PluginContextResources</a> contextResources, <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a> logger, <a href="../structaide_1_1core_1_1CrashRecovery/">CrashRecovery</a> crashRecovery ={})</td>
 </tr>
 <tr>
 <td></td>
@@ -2099,14 +2099,16 @@
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="n">PluginRules</span><span class="w"> </span><span class="n">rules</span><span class="p">,</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="n">EnabledChoices</span><span class="w"> </span><span class="n">choices</span><span class="p">,</span>
 <a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="n">PluginContextResources</span><span class="w"> </span><span class="n">contextResources</span><span class="p">,</span>
-<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span>
-<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="n">LoggerPtr</span><span class="w"> </span><span class="n">logger</span><span class="p">,</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="n">CrashRecovery</span><span class="w"> </span><span class="n">crashRecovery</span><span class="w"> </span><span class="o">=</span><span class="p">{}</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p">)</span>
 </code></pre></div>
 <p><strong>Parameters</strong>: </p>
 <ul>
 <li><strong>installLocations</strong> absolute paths. </li>
 <li><strong>application</strong> what the Plugins must have been built for; without Plugin SDK info they are all Incompatible. </li>
 <li><strong>contextResources</strong> what the Plugin Contexts give access to. </li>
+<li><strong>crashRecovery</strong> must outlive the manager. </li>
 </ul>
 <p>Finds the Plugins, without running their code. </p>
 <h3 id="function-pluginmanager_1">function ~PluginManager<a class="headerlink" href="#function-pluginmanager_1" title="Permanent link">&para;</a></h3>
@@ -2137,7 +2139,8 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginRecord</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">startPlugins</span><span class="p">()</span>
 </code></pre></div>
 <p><strong>Return</strong>: the Required Plugins that aren't running now. </p>
-<p>Loads and starts every Plugin that is NotRunning and enabled or required, and whose required dependencies run, in dependency order with ties broken by Plugin ID. Makes the members of dependency cycles Failed. Only the first call does. </p>
+<p>Loads and starts every Plugin that is NotRunning and enabled or required, and whose required dependencies run, in dependency order with ties broken by Plugin ID. Makes the members of dependency cycles Failed. Only the first call does.</p>
+<p>Before that, it decides about the Crash Suspects that stale crash markers name. With Start Without Plugins, it starts none and deletes the stale markers. </p>
 <h3 id="function-wasstartrequested">function wasStartRequested<a class="headerlink" href="#function-wasstartrequested" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">wasStartRequested</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
@@ -2170,7 +2173,7 @@
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginListInterface/#function-plugin">aide::PluginListInterface::plugin</a></p>
 <p>The Plugin with this ID; the first one if several Invalid Plugins have it. </p>
 <hr />
-<p>Updated on 2026-12-31 at 10:34:09 +0000</p>
+<p>Updated on 2026-12-31 at 14:20:45 +0000</p>
 
 
 

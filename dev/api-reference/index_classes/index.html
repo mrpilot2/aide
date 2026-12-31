@@ -1825,6 +1825,7 @@
 <li><strong>struct <a href="../structaide_1_1CloseCheckHandle/">CloseCheckHandle</a></strong> <br>Identifies one Close Check registered with <a href="">CloseCheckRegistryInterface::registerCloseCheck()</a>, to unregister it again with <a href="">CloseCheckRegistryInterface::unregisterCloseCheck()</a>. </li>
 <li><strong>class <a href="../classaide_1_1CloseCheckRegistryInterface/">CloseCheckRegistryInterface</a></strong> <br>The Close Checks that run when the user closes the main window or quits the application. GUI thread only. </li>
 <li><strong>struct <a href="../structaide_1_1ColorTokenSet/">ColorTokenSet</a></strong> <br>aIDE's colour Design Tokens, one field per token. </li>
+<li><strong>struct <a href="../structaide_1_1CrashSuspect/">CrashSuspect</a></strong> <br>A Plugin whose code aIDE was running when the application last closed unexpectedly. </li>
 <li><strong>struct <a href="../structaide_1_1FileName/">FileName</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a></strong> <br>Identifies a Help Topic: a relative path that, unless the client remaps it, is the topic's location under the Help Base URL (e.g. <code>keymap</code>, <code>settings/keymap</code>). </li>
 <li><strong>class <a href="../classaide_1_1HierarchicalId/">HierarchicalId</a></strong> </li>
@@ -1897,6 +1898,12 @@
 </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1ContextMenuEntry/">ContextMenuEntry</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1ContributionGate/">ContributionGate</a></strong> <br>Decides whether a Plugin may add or remove something through its Plugin Context now, and logs an error naming the Plugin if not. </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1CrashMarker/">CrashMarker</a></strong> </li>
+<li><strong>class <a href="../classaide_1_1core_1_1CrashMarkers/">CrashMarkers</a></strong> <br>The marker files of the running process, and those that crashed processes left behind. <ul>
+<li><strong>class <a href="../classaide_1_1core_1_1CrashMarkers_1_1Scope/">Scope</a></strong> <br>Marks the call into plugin code until it is destroyed. </li>
+</ul>
+</li>
+<li><strong>struct <a href="../structaide_1_1core_1_1CrashRecovery/">CrashRecovery</a></strong> <br>How the <a href="">PluginManager</a> handles crashes in Plugins' code. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1DeferredSave/">DeferredSave</a></strong> <br>Runs a save a short while after the last request, so a burst of changes (a drag, a window resize) is written once and a crash loses at most that short while. </li>
 <li><strong>class <a href="../classaide_1_1core_1_1DesktopEntryNameResolver/">DesktopEntryNameResolver</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1core_1_1DiagnosticTextBuilder/">DiagnosticTextBuilder</a></strong> </li>
@@ -1945,6 +1952,7 @@
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginManager_1_1Blocker/">Blocker</a></strong> <br>Why a Plugin's required dependencies keep it from running. </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginManager_1_1ChangePlan/">ChangePlan</a></strong> </li>
 <li><strong>struct <a href="../structaide_1_1core_1_1PluginManager_1_1Entry/">Entry</a></strong> </li>
+<li><strong>struct <a href="../structaide_1_1core_1_1PluginManager_1_1FoundSuspect/">FoundSuspect</a></strong> <br>A Crash Suspect with the index of its entry. </li>
 </ul>
 </li>
 <li><strong>class <a href="../classaide_1_1core_1_1PluginNotifications/">PluginNotifications</a></strong> <br>Passes a Plugin's <a href="../classaide_1_1Notification/">Notification</a> Groups and notifications on to the <a href="../classaide_1_1Notification/">Notification</a> Manager, and remembers the groups to remove them again. </li>
@@ -2040,6 +2048,10 @@
 </li>
 <li><strong>class <a href="../classaide_1_1gui_1_1ApplicationTranslator/">ApplicationTranslator</a></strong> </li>
 <li><strong>class <a href="../classaide_1_1gui_1_1CentralArea/">CentralArea</a></strong> <br>Where the main window keeps the client's central widget. </li>
+<li><strong>class <a href="../classaide_1_1gui_1_1CrashRecoveryDialog/">CrashRecoveryDialog</a></strong> <br>aIDE's crash recovery dialog: names the Crash Suspects and asks what to do with each of them. <ul>
+<li><strong>struct <a href="../structaide_1_1gui_1_1CrashRecoveryDialog_1_1Choice/">Choice</a></strong> </li>
+</ul>
+</li>
 <li><strong>class <a href="../classaide_1_1gui_1_1DockingCentralArea/">DockingCentralArea</a></strong> <br>The central area of the Tool Windows docking layout. </li>
 <li><strong>class <a href="../classaide_1_1gui_1_1DockingToolWindowView/">DockingToolWindowView</a></strong> <br>Presents Tool Windows as ADS dock widgets around the central area (ADR 0002, 0003). </li>
 <li><strong>class <a href="../classaide_1_1gui_1_1KeyMapPageWidgetController/">KeyMapPageWidgetController</a></strong> </li>
@@ -2111,7 +2123,7 @@
 </li>
 </ul>
 <hr />
-<p>Updated on 2026-12-31 at 10:34:09 +0000</p>
+<p>Updated on 2026-12-31 at 14:20:46 +0000</p>
 
 
 

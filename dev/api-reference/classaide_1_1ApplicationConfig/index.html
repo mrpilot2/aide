@@ -2197,6 +2197,50 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-setcrashrecoveryhandler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setCrashRecoveryHandler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-crashrecoveryhandler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function crashRecoveryHandler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-setstartwithoutplugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setStartWithoutPlugins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-startwithoutplugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function startWithoutPlugins
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2404,6 +2448,22 @@
 <tr>
 <td>std::function&lt; void()&gt;</td>
 <td><strong><a href="./#function-restartfunction">restartFunction</a></strong>() const<br>What was passed to <a href="./#function-setrestartfunction">setRestartFunction()</a>; empty by default.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-setcrashrecoveryhandler">setCrashRecoveryHandler</a></strong>(<a href="../namespaceaide/#using-crashrecoveryhandler">CrashRecoveryHandler</a> handler)<br>Sets a function that decides about the Crash Suspects instead of aIDE's crash recovery dialog.</td>
+</tr>
+<tr>
+<td><a href="../namespaceaide/#using-crashrecoveryhandler">CrashRecoveryHandler</a></td>
+<td><strong><a href="./#function-crashrecoveryhandler">crashRecoveryHandler</a></strong>() const<br>What was passed to <a href="./#function-setcrashrecoveryhandler">setCrashRecoveryHandler()</a>; empty by default.</td>
+</tr>
+<tr>
+<td><a href="./#function-applicationconfig">ApplicationConfig</a> &amp;</td>
+<td><strong><a href="./#function-setstartwithoutplugins">setStartWithoutPlugins</a></strong>(bool enabled)<br>Starts no Plugin in this session, Required Plugins included (Start Without Plugins), for example for a "--no-plugins" option of the client. The environment variable AIDE_DISABLE_PLUGINS=1 does the same, whatever is set here.</td>
+</tr>
+<tr>
+<td>bool</td>
+<td><strong><a href="./#function-startwithoutplugins">startWithoutPlugins</a></strong>() const<br>What was passed to <a href="./#function-setstartwithoutplugins">setStartWithoutPlugins()</a>; false by default. Ignores AIDE_DISABLE_PLUGINS.</td>
 </tr>
 </tbody>
 </table>
@@ -2704,8 +2764,32 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">restartFunction</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
 <p>What was passed to <a href="./#function-setrestartfunction">setRestartFunction()</a>; empty by default. </p>
+<h3 id="function-setcrashrecoveryhandler">function setCrashRecoveryHandler<a class="headerlink" href="#function-setcrashrecoveryhandler" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setCrashRecoveryHandler</span><span class="p">(</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="n">CrashRecoveryHandler</span><span class="w"> </span><span class="n">handler</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Sets a function that decides about the Crash Suspects instead of aIDE's crash recovery dialog. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p>When a Plugin crashed the application while aIDE ran its code, <a href="../classaide_1_1Application/#function-startplugins">Application::startPlugins()</a> calls it with every Crash Suspect before it loads any Plugin, and applies the decisions it returns (see <a href="../namespaceaide/#using-crashrecoveryhandler">CrashRecoveryHandler</a>). Without one, aIDE asks the user in a dialog. </p>
+<h3 id="function-crashrecoveryhandler">function crashRecoveryHandler<a class="headerlink" href="#function-crashrecoveryhandler" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="n">CrashRecoveryHandler</span><span class="w"> </span><span class="n">crashRecoveryHandler</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>What was passed to <a href="./#function-setcrashrecoveryhandler">setCrashRecoveryHandler()</a>; empty by default. </p>
+<h3 id="function-setstartwithoutplugins">function setStartWithoutPlugins<a class="headerlink" href="#function-setstartwithoutplugins" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="n">ApplicationConfig</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">setStartWithoutPlugins</span><span class="p">(</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span>
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="p">)</span>
+</code></pre></div>
+<p>Starts no Plugin in this session, Required Plugins included (Start Without Plugins), for example for a "--no-plugins" option of the client. The environment variable AIDE_DISABLE_PLUGINS=1 does the same, whatever is set here. </p>
+<p><strong>Return</strong>: *this, so calls can be chained fluently. </p>
+<p><a href="../classaide_1_1Application/#function-startplugins">Application::startPlugins()</a> then returns every Required Plugin as "Not running — Started without plugins". No Enabled Choice changes, no crash recovery question is asked, and the Plugins settings page says that changes take effect after a restart. aIDE reads no command-line arguments itself. </p>
+<h3 id="function-startwithoutplugins">function startWithoutPlugins<a class="headerlink" href="#function-startwithoutplugins" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">startWithoutPlugins</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+</code></pre></div>
+<p>What was passed to <a href="./#function-setstartwithoutplugins">setStartWithoutPlugins()</a>; false by default. Ignores AIDE_DISABLE_PLUGINS. </p>
 <hr />
-<p>Updated on 2026-12-31 at 10:34:09 +0000</p>
+<p>Updated on 2026-12-31 at 14:20:45 +0000</p>
 
 
 

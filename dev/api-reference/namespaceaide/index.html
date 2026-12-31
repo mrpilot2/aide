@@ -1796,6 +1796,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#enum-pluginentrypoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        enum PluginEntryPoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#enum-crashdecision" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        enum CrashDecision
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#enum-loglevel" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1899,6 +1921,17 @@
     <span class="md-ellipsis">
       
         using CloseCheck
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-crashrecoveryhandler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        using CrashRecoveryHandler
       
     </span>
   </a>
@@ -2230,6 +2263,10 @@
 <td><strong><a href="../classaide_1_1CloseCheckRegistryInterface/">aide::CloseCheckRegistryInterface</a></strong> <br>The Close Checks that run when the user closes the main window or quits the application. GUI thread only.</td>
 </tr>
 <tr>
+<td>struct</td>
+<td><strong><a href="../structaide_1_1CrashSuspect/">aide::CrashSuspect</a></strong> <br>A Plugin whose code aIDE was running when the application last closed unexpectedly.</td>
+</tr>
+<tr>
 <td>class</td>
 <td><strong><a href="../classaide_1_1HelpTopicId/">aide::HelpTopicId</a></strong> <br>Identifies a Help Topic: a relative path that, unless the client remaps it, is the topic's location under the Help Base URL (e.g. <code>keymap</code>, <code>settings/keymap</code>).</td>
 </tr>
@@ -2442,6 +2479,14 @@
 </tr>
 <tr>
 <td>enum class std::uint8_t</td>
+<td><strong><a href="./#enum-pluginentrypoint">PluginEntryPoint</a></strong> { Load, Start, CannotStopQuery, Stop}<br>The call into a Plugin's code that aIDE was making.</td>
+</tr>
+<tr>
+<td>enum class std::uint8_t</td>
+<td><strong><a href="./#enum-crashdecision">CrashDecision</a></strong> { Disable, SkipThisTime, KeepEnabled}<br>What to do with a Crash Suspect.</td>
+</tr>
+<tr>
+<td>enum class std::uint8_t</td>
 <td Critical_ Debug_ Error_ Info_ Off Trace_ Warn_><strong><a href="./#enum-loglevel">LogLevel</a></strong></td>
 </tr>
 <tr>
@@ -2479,6 +2524,10 @@
 <tr>
 <td>using std::function&lt; <a href="./#enum-closecheckanswer">CloseCheckAnswer</a>()&gt;</td>
 <td><strong><a href="./#using-closecheck">CloseCheck</a></strong> <br>A question aIDE asks before the application closes, for example because of unsaved work.</td>
+</tr>
+<tr>
+<td>using std::function&lt; std::vector&lt; <a href="./#enum-crashdecision">CrashDecision</a> &gt;( const std::vector&lt; <a href="../structaide_1_1CrashSuspect/">CrashSuspect</a> &gt; &amp;)&gt;</td>
+<td><strong><a href="./#using-crashrecoveryhandler">CrashRecoveryHandler</a></strong> <br>Decides about the Crash Suspects instead of aIDE's dialog, see <a href="">ApplicationConfig::setCrashRecoveryHandler()</a>.</td>
 </tr>
 <tr>
 <td>using std::shared_ptr&lt; <a href="../classaide_1_1LoggerInterface/">LoggerInterface</a> &gt;</td>
@@ -2603,6 +2652,72 @@
 </tr>
 </tbody>
 </table>
+<h3 id="enum-pluginentrypoint">enum PluginEntryPoint<a class="headerlink" href="#enum-pluginentrypoint" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Enumerator</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load</td>
+<td></td>
+<td>Loading its library and creating the plugin object.</td>
+</tr>
+<tr>
+<td>Start</td>
+<td></td>
+<td><a href="">PluginInterface::start()</a>.</td>
+</tr>
+<tr>
+<td>CannotStopQuery</td>
+<td></td>
+<td><a href="">PluginInterface::cannotStopReason()</a>.</td>
+</tr>
+<tr>
+<td>Stop</td>
+<td></td>
+<td><a href="">PluginInterface::stop()</a> and destroying the plugin object.</td>
+</tr>
+</tbody>
+</table>
+<p>The call into a Plugin's code that aIDE was making. </p>
+<h3 id="enum-crashdecision">enum CrashDecision<a class="headerlink" href="#enum-crashdecision" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Enumerator</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Disable</td>
+<td></td>
+<td>Saves "disabled" as its Enabled Choice. Not for a Required Plugin.</td>
+</tr>
+<tr>
+<td>SkipThisTime</td>
+<td></td>
+<td>Doesn't start it in this session: "Not running — Skipped after a</td>
+</tr>
+<tr>
+<td>crash", and its dependents don't run either.</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>KeepEnabled</td>
+<td></td>
+<td>Starts it as usual.</td>
+</tr>
+</tbody>
+</table>
+<p>What to do with a Crash Suspect. </p>
 <h3 id="enum-loglevel">enum LogLevel<a class="headerlink" href="#enum-loglevel" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -2873,79 +2988,85 @@
 </code></pre></div>
 <p>A question aIDE asks before the application closes, for example because of unsaved work. </p>
 <p>It may show its own modal dialog. It may save, but must not discard data: a later Close Check or the exit confirmation can still keep the application open. One that throws is logged and counts as <a href="./#enumvalue-goon">CloseCheckAnswer::GoOn</a>. </p>
+<h3 id="using-crashrecoveryhandler">using CrashRecoveryHandler<a class="headerlink" href="#using-crashrecoveryhandler" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CrashRecoveryHandler</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">CrashDecision</span><span class="o">&gt;</span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">CrashSuspect</span><span class="o">&gt;&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<p>Decides about the Crash Suspects instead of aIDE's dialog, see <a href="">ApplicationConfig::setCrashRecoveryHandler()</a>. </p>
+<p>Returns one decision per suspect, in the same order. A missing decision counts as the default, Disable (SkipThisTime for a Required Plugin); Disable for a Required Plugin counts as SkipThisTime. </p>
 <h3 id="using-loggerptr">using LoggerPtr<a class="headerlink" href="#using-loggerptr" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">LoggerInterface</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">LoggerPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">LoggerInterface</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="using-menucontainerinterfaceptr">using MenuContainerInterfacePtr<a class="headerlink" href="#using-menucontainerinterfaceptr" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">MenuContainerInterfacePtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">MenuContainerInterface</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">MenuContainerInterfacePtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">MenuContainerInterface</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="using-notificationmanagerinterfaceptr">using NotificationManagerInterfacePtr<a class="headerlink" href="#using-notificationmanagerinterfaceptr" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">NotificationManagerInterfacePtr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">NotificationManagerInterface</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">NotificationManagerInterfacePtr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">NotificationManagerInterface</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="using-pluginptr">using PluginPtr<a class="headerlink" href="#using-pluginptr" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">PluginInterface</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">PluginInterface</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="using-pluginfilter">using PluginFilter<a class="headerlink" href="#using-pluginfilter" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">QString</span><span class="o">&gt;</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginDescriptor</span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginFilter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">QString</span><span class="o">&gt;</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginDescriptor</span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <p>Decides whether a Plugin may run: nothing if it may, otherwise the reason why not, for the user. </p>
 <h3 id="using-themecolors">using ThemeColors<a class="headerlink" href="#using-themecolors" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ThemeColors</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">ColorTokenSet</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">QColor</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ThemeColors</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">ColorTokenSet</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">QColor</span><span class="o">&gt;&gt;</span><span class="p">;</span>
 </code></pre></div>
 <p>The colour tokens a <a href="">Theme</a> overrides. </p>
 <p>Every token left unset falls back to aIDE's built-in value for the <a href="../structaide_1_1Theme/">Theme</a>'s declared Color Scheme, so a <a href="../structaide_1_1Theme/">Theme</a> only names what differs: <code>[ThemeColors](namespaceaide.md#using-themecolors){.accent = QColor("#ff8800")}</code>. </p>
 <h3 id="using-thememetrics">using ThemeMetrics<a class="headerlink" href="#using-thememetrics" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ThemeMetrics</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">MetricTokenSet</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ThemeMetrics</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">MetricTokenSet</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&gt;</span><span class="p">;</span>
 </code></pre></div>
 <p>The metric tokens a <a href="">Theme</a> overrides. </p>
 <p>Every token left unset falls back to aIDE's shared default metric set, which every <a href="../structaide_1_1Theme/">Theme</a> uses: <code>[ThemeMetrics](namespaceaide.md#using-thememetrics){.radiusControl = 8}</code>. </p>
 <h3 id="using-toolwindowfactory">using ToolWindowFactory<a class="headerlink" href="#using-toolwindowfactory" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ToolWindowFactory</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">QWidget</span><span class="o">*</span><span class="p">()</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">ToolWindowFactory</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="n">QWidget</span><span class="o">*</span><span class="p">()</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <p>Creates a Tool Window's content. Called once, the first time the Tool Window is shown; the Tool Window Manager owns the result. </p>
 <h3 id="using-urllauncherptr">using UrlLauncherPtr<a class="headerlink" href="#using-urllauncherptr" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">UrlLauncherPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">UrlLauncherInterface</span><span class="o">&gt;</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">using</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">UrlLauncherPtr</span><span class="w"> </span><span class="o">=</span><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">UrlLauncherInterface</span><span class="o">&gt;</span><span class="p">;</span>
 </code></pre></div>
 <h2 id="functions-documentation">Functions Documentation<a class="headerlink" href="#functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-notificationstoolwindowid">function notificationsToolWindowId<a class="headerlink" href="#function-notificationstoolwindowid" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notificationsToolWindowId</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notificationsToolWindowId</span><span class="p">()</span>
 </code></pre></div>
 <p>Tool Window ID of the built-in Notifications Tool Window (<code>Notifications</code>). Stable public API: layouts and the Keymap refer to it, so clients must not register a Tool Window of their own under it. </p>
 <h3 id="function-notificationstoolwindowhelptopic">function notificationsToolWindowHelpTopic<a class="headerlink" href="#function-notificationstoolwindowhelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notificationsToolWindowHelpTopic</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">notificationsToolWindowHelpTopic</span><span class="p">()</span>
 </code></pre></div>
 <p>Help Topic of the built-in Notifications Tool Window (<code>notifications-tool-window</code>). Stable public API. </p>
 <h3 id="function-logtoolwindowid">function logToolWindowId<a class="headerlink" href="#function-logtoolwindowid" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">logToolWindowId</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HierarchicalId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">logToolWindowId</span><span class="p">()</span>
 </code></pre></div>
 <p>Tool Window ID of the built-in Log Tool Window (<code>Log</code>). Stable public API: layouts and the Keymap refer to it, so clients must not register a Tool Window of their own under it. </p>
 <h3 id="function-logtoolwindowhelptopic">function logToolWindowHelpTopic<a class="headerlink" href="#function-logtoolwindowhelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">logToolWindowHelpTopic</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">logToolWindowHelpTopic</span><span class="p">()</span>
 </code></pre></div>
 <p>Help Topic of the built-in Log Tool Window (<code>log-tool-window</code>). Stable public API. </p>
 <h3 id="function-sethelptopic">function setHelpTopic<a class="headerlink" href="#function-sethelptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setHelpTopic</span><span class="p">(</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">setHelpTopic</span><span class="p">(</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">,</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="p">)</span>
 </code></pre></div>
 <p>Binds a Help Topic to a widget, for Context Help. </p>
 <p>Works on any widget, including stock Qt ones. Calling it again replaces the topic; an empty ID clears it. A null widget is ignored.</p>
 <p>Context Help resolves the focused widget's topic by walking up the parent chain to the first widget with a topic, stopping at the focused widget's window, so a topic on a container covers its children. </p>
 <h3 id="function-helptopic">function helpTopic<a class="headerlink" href="#function-helptopic" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">helpTopic</span><span class="p">(</span>
-<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
-<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">AIDECORE_EXPORT</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">helpTopic</span><span class="p">(</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>The Help Topic bound to this widget itself, or an empty ID. </p>
 <p>Parents are not consulted. </p>
 <h3 id="function-platformiconbaseline">function platformIconBaseline<a class="headerlink" href="#function-platformiconbaseline" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="k">const</span><span class="w"> </span><span class="n">PlatformIconBaseline</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">platformIconBaseline</span><span class="p">()</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="k">const</span><span class="w"> </span><span class="n">PlatformIconBaseline</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">platformIconBaseline</span><span class="p">()</span>
 </code></pre></div>
 <hr />
-<p>Updated on 2026-12-31 at 10:34:09 +0000</p>
+<p>Updated on 2026-12-31 at 14:20:45 +0000</p>
 
 
 

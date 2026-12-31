@@ -221,6 +221,14 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1CrashMarkers/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1CrashMarkers_1_1Scope/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1DeferredSave/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -501,6 +509,10 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1gui_1_1CrashRecoveryDialog/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1gui_1_1DockingCentralArea/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -769,6 +781,10 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1CrashSuspect/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1FileName/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -865,6 +881,14 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1CrashMarker/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1CrashRecovery/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1InstallLocationContent/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -922,6 +946,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1PluginManager_1_1Entry/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1PluginManager_1_1FoundSuspect/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
@@ -1018,6 +1046,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1gui_1_1AppearancePage_1_1ToolWindowControls/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1gui_1_1CrashRecoveryDialog_1_1Choice/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
