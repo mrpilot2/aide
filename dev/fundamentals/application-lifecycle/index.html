@@ -2182,6 +2182,7 @@
 <li>If the event loop runs and you haven't called <code>startPlugins()</code>, a warning is logged. This includes the event loop of a dialog you show before it.</li>
 <li>Plugins stop in the exact reverse of their start order, so dependents stop first, when the application quits (<code>QCoreApplication::aboutToQuit</code>), or when <code>Application</code> is destroyed if the event loop never ran.</li>
 <li>aIDE calls Plugins on the GUI thread, and logs how long each start and stop took.</li>
+<li>While the application runs, the user enables and disables Plugins on the <a href="../application-config/#the-plugins-settings-page">Plugins settings page</a>. A disabled Plugin stops (<code>stop()</code>, then its contributions are removed and its object destroyed) after its running dependents; an enabled one starts with a new object. Before that, aIDE asks every affected Plugin's <code>cannotStopReason()</code>; a Plugin that returns a reason, or one with <code>"requiresRestart": true</code>, keeps the whole change for the next start. Libraries stay loaded until the application exits.</li>
 </ul>
 <h3 id="services">Services<a class="headerlink" href="#services" title="Permanent link">&para;</a></h3>
 <p>A Service is a plain C++ interface that your application or a Plugin publishes, and that Plugins look up by type. It needs no <code>QObject</code> or macro, only its Service ID: an ID text and a whole-number version.</p>

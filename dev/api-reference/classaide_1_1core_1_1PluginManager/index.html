@@ -1884,6 +1884,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-applychoices" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function applyChoices
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-plugin" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1930,7 +1941,7 @@
 <h1 id="aidecorepluginmanager">aide::core::PluginManager<a class="headerlink" href="#aidecorepluginmanager" title="Permanent link">&para;</a></h1>
 <p>Finds the Plugins in the Install Locations when it is created, and starts and stops them. Used on the GUI thread only. </p>
 <p><code>#include &lt;pluginmanager.hpp&gt;</code></p>
-<p>Inherits from <a href="../classaide_1_1PluginListInterface/">aide::PluginListInterface</a>, QObject</p>
+<p>Inherits from <a href="../classaide_1_1PluginListInterface/">aide::PluginListInterface</a>, <a href="../classaide_1_1core_1_1PluginChoiceApplier/">aide::core::PluginChoiceApplier</a>, QObject</p>
 <h2 id="public-classes">Public Classes<a class="headerlink" href="#public-classes" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2000,6 +2011,10 @@
 <td><strong><a href="./#function-plugins">plugins</a></strong>() const override</td>
 </tr>
 <tr>
+<td>virtual <a href="../structaide_1_1core_1_1AppliedChoices/">AppliedChoices</a></td>
+<td><strong><a href="./#function-applychoices">applyChoices</a></strong>(const <a href="../namespaceaide_1_1core/#using-pendingchoices">PendingChoices</a> &amp; choices) override</td>
+</tr>
+<tr>
 <td>virtual std::optional&lt; <a href="../structaide_1_1PluginRecord/">PluginRecord</a> &gt;</td>
 <td><strong><a href="./#function-plugin">plugin</a></strong>(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp; id) const override</td>
 </tr>
@@ -2045,6 +2060,33 @@
 <tr>
 <td></td>
 <td><strong><a href="../classaide_1_1PluginListInterface/#function-pluginlistinterface">PluginListInterface</a></strong>(PluginListInterface &amp;&amp; ) =delete</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Public Functions inherited from <a href="../classaide_1_1core_1_1PluginChoiceApplier/">aide::core::PluginChoiceApplier</a></strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1core_1_1PluginChoiceApplier/#function-pluginchoiceapplier">PluginChoiceApplier</a></strong>() =default</td>
+</tr>
+<tr>
+<td>virtual</td>
+<td><strong><a href="../classaide_1_1core_1_1PluginChoiceApplier/#function-~pluginchoiceapplier">~PluginChoiceApplier</a></strong>() =default</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1core_1_1PluginChoiceApplier/#function-pluginchoiceapplier">PluginChoiceApplier</a></strong>(const PluginChoiceApplier &amp; ) =delete</td>
+</tr>
+<tr>
+<td></td>
+<td><strong><a href="../classaide_1_1core_1_1PluginChoiceApplier/#function-pluginchoiceapplier">PluginChoiceApplier</a></strong>(PluginChoiceApplier &amp;&amp; ) =delete</td>
 </tr>
 </tbody>
 </table>
@@ -2113,15 +2155,22 @@
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginListInterface/#function-plugins">aide::PluginListInterface::plugins</a></p>
 <p>Every Plugin found in the Install Locations and the Required Plugins that are missing, sorted by Plugin ID. </p>
+<h3 id="function-applychoices">function applyChoices<a class="headerlink" href="#function-applychoices" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">AppliedChoices</span><span class="w"> </span><span class="n">applyChoices</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PendingChoices</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">choices</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+</code></pre></div>
+<p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1PluginChoiceApplier/#function-applychoices">aide::core::PluginChoiceApplier::applyChoices</a></p>
+<p>Saves the choices; ignores those of Required Plugins and unknown Plugin IDs. Before <a href="./#function-startplugins">startPlugins()</a>, that is all. Afterwards the affected Plugins stop and start, dependents first, unless one of them requires a restart or can't stop now: then none does, and they are marked "restart required" until a restart or until the choices are switched back. Restarts running Plugins whose Optional Dependencies start or stop. </p>
 <h3 id="function-plugin">function plugin<a class="headerlink" href="#function-plugin" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginRecord</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">plugin</span><span class="p">(</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginRecord</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">plugin</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">id</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1PluginListInterface/#function-plugin">aide::PluginListInterface::plugin</a></p>
 <p>The Plugin with this ID; the first one if several Invalid Plugins have it. </p>
 <hr />
-<p>Updated on 2026-12-31 at 08:50:06 +0000</p>
+<p>Updated on 2026-12-31 at 10:34:09 +0000</p>
 
 
 

@@ -313,6 +313,10 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1PluginChoiceApplier/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1core_1_1PluginCloseChecks/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -542,6 +546,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1gui_1_1PluginRowDelegate/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/classaide_1_1gui_1_1PluginsPagePrompts/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
@@ -841,6 +849,10 @@
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1AppliedChoices/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1BuildValueMismatch/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
@@ -866,6 +878,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1NotificationGroupTableModel_1_1Row/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1PluginChoiceCascade/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>
@@ -898,6 +914,10 @@
     </url>
     <url>
          <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1PluginManager_1_1Blocker/</loc>
+         <lastmod>2026-12-31</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/api-reference/structaide_1_1core_1_1PluginManager_1_1ChangePlan/</loc>
          <lastmod>2026-12-31</lastmod>
     </url>
     <url>

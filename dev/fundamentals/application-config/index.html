@@ -2647,7 +2647,7 @@
 </ul>
 <p>A Plugin that the system can't load, because a library is missing or macOS refuses its signature, has failed, and its reason is the system's text. Windows doesn't name the missing library.</p>
 <h3 id="plugin-descriptor">Plugin Descriptor<a class="headerlink" href="#plugin-descriptor" title="Permanent link">&para;</a></h3>
-<p><code>plugin.json</code> is a JSON object whose values are texts, except <code>dependencies</code>:</p>
+<p><code>plugin.json</code> is a JSON object whose values are texts, except <code>dependencies</code> and <code>requiresRestart</code>:</p>
 <table>
 <thead>
 <tr>
@@ -2701,6 +2701,11 @@
 <td><code>dependencies</code></td>
 <td>no</td>
 <td>The Plugins it needs, see <a href="#plugin-dependencies">Plugin Dependencies</a></td>
+</tr>
+<tr>
+<td><code>requiresRestart</code></td>
+<td>no</td>
+<td><code>true</code> if enabling or disabling the Plugin takes effect only after a restart, see <a href="#the-plugins-settings-page">The Plugins settings page</a></td>
 </tr>
 </tbody>
 </table>
@@ -2798,44 +2803,52 @@
 <ul>
 <li><strong>Needs attention</strong> first: Plugins that are Failed, Invalid or Incompatible, Required Plugins that are missing, and Plugins that aren't running for a reason other than being disabled.</li>
 <li>Then the Plugin Groups in alphabetical order, under the names you gave with <code>setPluginGroupDisplayName()</code>, and <strong>Other</strong> last for Plugins without a group.</li>
-<li>Each row shows the name, version and vendor, the status coloured by the Theme's severity tokens, and a "Required by …" tag for Required Plugins.</li>
+<li>Each row shows a check box with the Enabled Choice, the name, version and vendor, the status coloured by the Theme's severity tokens, and tags: "Required by …" for Required Plugins, whose check box is checked and disabled, "changed, not applied" and "restart required".</li>
 <li>A detail pane shows the selected Plugin's status, description, version, vendor, group, Plugin ID, dependencies with their states, the Plugins that use it, its project and docs links (opened through your <a href="#overriding-the-url-launcher">URL launcher</a>), copyright, license and library path.</li>
 <li>The page's own search filters by name, Plugin ID, vendor, group, description and library file; the dialog's search finds the page by Plugin names.</li>
 </ul>
-<p>The page changes no Enabled Choice yet. Its Help Topic is <code>plugins</code>, and aIDE ships the End-User Help page <code>plugins.md</code> for it (see <a href="../../help/help-site/">Building the Help Site</a>). The topic is declared only while the page exists, so an application without it needs no stub for <code>plugins</code>.</p>
+<p>The user's choices stay pending until <strong>Apply</strong> or <strong>OK</strong>; <strong>Cancel</strong> discards them. Disabling a Plugin whose running dependents stop too, or enabling one with disabled dependencies, asks first. At Apply, aIDE saves the choices and stops and starts the affected Plugins, dependents first; a Plugin whose Optional Dependency starts or stops restarts. It is all or nothing: if one of the affected Plugins declares <code>"requiresRestart": true</code> in its <code>plugin.json</code>, or its <code>cannotStopReason()</code> returns a reason, nothing stops or starts, and the Plugins are marked "restart required" until the next start or until the user switches the choices back.</p>
+<p>A warning banner names the Plugins that need a restart. aIDE never restarts the application. To offer <strong>Restart Now</strong> in that banner, pass a function that restarts it:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">config</span><span class="p">.</span><span class="n">setRestartFunction</span><span class="p">([]</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="n">QProcess</span><span class="o">::</span><span class="n">startDetached</span><span class="p">(</span><span class="n">QCoreApplication</span><span class="o">::</span><span class="n">applicationFilePath</span><span class="p">(),</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">                            </span><span class="n">QCoreApplication</span><span class="o">::</span><span class="n">arguments</span><span class="p">().</span><span class="n">mid</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="n">QCoreApplication</span><span class="o">::</span><span class="n">quit</span><span class="p">();</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">});</span>
+</code></pre></div>
+<p>Its Help Topic is <code>plugins</code>, and aIDE ships the End-User Help page <code>plugins.md</code> for it (see <a href="../../help/help-site/">Building the Help Site</a>). The topic is declared only while the page exists, so an application without it needs no stub for <code>plugins</code>.</p>
 <h2 id="overriding-the-url-launcher">Overriding the URL launcher<a class="headerlink" href="#overriding-the-url-launcher" title="Permanent link">&para;</a></h2>
 <p><code>ReportBugAction</code> (and any other feature that opens a URL) uses an OS-backed launcher by default. Substitute your own:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyUrlLauncher</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">UrlLauncherInterface</span>
-<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="p">{</span>
-<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">public</span><span class="o">:</span>
-<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">openUrl</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">url</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
-<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="p">{</span>
-<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">        </span><span class="c1">// custom handling, e.g. routing through an embedded browser</span>
-<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
-<a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="p">};</span>
-<a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a>
-<a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
-<a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="n">config</span><span class="p">.</span><span class="n">setUrlLauncher</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MyUrlLauncher</span><span class="o">&gt;</span><span class="p">());</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyUrlLauncher</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">UrlLauncherInterface</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="p">{</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="k">public</span><span class="o">:</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">openUrl</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">url</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">        </span><span class="c1">// custom handling, e.g. routing through an embedded browser</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="p">};</span>
+<a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>
+<a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a><span class="n">config</span><span class="p">.</span><span class="n">setUrlLauncher</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MyUrlLauncher</span><span class="o">&gt;</span><span class="p">());</span>
 </code></pre></div>
 <p><code>urlLauncher()</code> returns <code>nullptr</code> if no override was set, in which case callers fall back to the default OS-backed launcher.</p>
 <hr />
 <h2 id="help">Help<a class="headerlink" href="#help" title="Permanent link">&para;</a></h2>
 <p>Help opens Help Pages from the client's own web help in the browser. It is <strong>active</strong> only when <code>Feature::Help</code> is enabled (the default) <strong>and</strong> a Help Base URL is set:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
-<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">config</span><span class="p">.</span><span class="n">setHelpBaseUrl</span><span class="p">(</span><span class="n">QUrl</span><span class="p">(</span><span class="s">"https://example.com/help"</span><span class="p">))</span>
-<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">      </span><span class="p">.</span><span class="n">remapHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"keymap"</span><span class="p">},</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"shortcuts"</span><span class="p">})</span>
-<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">      </span><span class="p">.</span><span class="n">disableHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"notifications"</span><span class="p">})</span>
-<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">      </span><span class="p">.</span><span class="n">declareHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"workspace"</span><span class="p">});</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">config</span><span class="p">.</span><span class="n">setHelpBaseUrl</span><span class="p">(</span><span class="n">QUrl</span><span class="p">(</span><span class="s">"https://example.com/help"</span><span class="p">))</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">      </span><span class="p">.</span><span class="n">remapHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"keymap"</span><span class="p">},</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"shortcuts"</span><span class="p">})</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">      </span><span class="p">.</span><span class="n">disableHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"notifications"</span><span class="p">})</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">      </span><span class="p">.</span><span class="n">declareHelpTopic</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HelpTopicId</span><span class="p">{</span><span class="s">"workspace"</span><span class="p">});</span>
 </code></pre></div>
 <p>The help calls on <code>ApplicationConfig</code> are <code>setHelpBaseUrl()</code> / <code>helpBaseUrl()</code>, <code>remapHelpTopic()</code> / <code>remappedHelpTopic()</code>, <code>disableHelpTopic()</code> / <code>isHelpTopicDisabled()</code> and <code>declareHelpTopic()</code> / <code>declaredWidgetHelpTopics()</code>. Their rules, together with Help Topic IDs, settings page and widget topics and the matching <code>Application</code> calls, are described in the <a href="../../help/">Help API</a> chapter.</p>
 <hr />
 <h2 id="appearance">Appearance<a class="headerlink" href="#appearance" title="Permanent link">&para;</a></h2>
 <p>Client Tokens, client QSS and Themes registered on the config are in place before aIDE applies the persisted Theme for the first time, so it is applied once, complete, at startup:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
-<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">config</span><span class="p">.</span><span class="n">defineToken</span><span class="p">(</span><span class="s">"dps-bar"</span><span class="p">,</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">lightDpsBar</span><span class="p">),</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">darkDpsBar</span><span class="p">))</span>
-<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">      </span><span class="p">.</span><span class="n">addStyleSheet</span><span class="p">(</span><span class="s">"QProgressBar#dpsBar::chunk { background: ${dps-bar}; }"</span><span class="p">)</span>
-<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">      </span><span class="p">.</span><span class="n">registerTheme</span><span class="p">(</span><span class="n">myTheme</span><span class="p">());</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">ApplicationConfig</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="n">config</span><span class="p">.</span><span class="n">defineToken</span><span class="p">(</span><span class="s">"dps-bar"</span><span class="p">,</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">lightDpsBar</span><span class="p">),</span><span class="w"> </span><span class="n">QColor</span><span class="p">(</span><span class="n">darkDpsBar</span><span class="p">))</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">      </span><span class="p">.</span><span class="n">addStyleSheet</span><span class="p">(</span><span class="s">"QProgressBar#dpsBar::chunk { background: ${dps-bar}; }"</span><span class="p">)</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">      </span><span class="p">.</span><span class="n">registerTheme</span><span class="p">(</span><span class="n">myTheme</span><span class="p">());</span>
 </code></pre></div>
 <p><code>appearanceRegistrations()</code> returns everything registered, in order. Writing Themes, Client Tokens and client QSS is described in <a href="../../core/themes/">Themes and Styling</a>.</p>
 <hr />
