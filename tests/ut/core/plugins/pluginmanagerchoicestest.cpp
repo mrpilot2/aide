@@ -306,6 +306,7 @@ TEST_CASE("Switching an Optional Dependency restarts its running dependents",
             manager.applyChoices({{PluginId{"com.acme.a"}, true}}));
 
         REQUIRE(
+            // cppcheck-suppress knownConditionTrueFalse
             since(fixture.eventsSinceStart(), 3) ==
             Events{"stop com.acme.b", "start com.acme.a", "start com.acme.b"});
     }
