@@ -329,7 +329,7 @@ check(host.declaredHelpTopics(aide::PluginId{"com.acme.myplugin"}) == expectedTo
 
 The host builds an `Application` with `Feature::Plugins` on, copies the Plugins under test into a temporary Install Location of its own, and ignores `AIDE_PLUGIN_LOCATIONS`, so no other Plugin of your build runs. Pass an `ApplicationConfig` as the third argument for your rules, such as `requirePlugin()`. Your contributions are in the registries of `application()`, and `declaredHelpTopics(PluginId)` lists the Help Topics that open on the Plugin's own help site, so you can check each one has a Help Page. Destroying the host stops the Plugins.
 
-The host is a `QApplication`, so a process has one at a time, on the main thread. It uses the `offscreen` platform unless `QT_QPA_PLATFORM` is set, and sets an organization name if none is set. The `Application` stores its settings under the application and organization names, so give your tests names of their own.
+The host is a `QApplication`, so a process has one at a time, on the main thread. It sets up the process for tests: the `offscreen` platform unless `QT_QPA_PLATFORM` is set, an organization name if none is set, and every `QSettings` of the process in its temporary folder in `QSettings::IniFormat`, so each host starts without stored settings and your tests never touch the user's. It deletes the folder when it is destroyed, except on Windows, where the Plugins' libraries stay loaded until the process exits.
 
 ### Plugin Descriptor
 

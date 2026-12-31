@@ -48,13 +48,17 @@ namespace aide
      * The test publishes its Services through services(), then calls
      * startPlugins() and checks the Plugin States, the contributions through
      * application() and the Plugins' Help Topics. Destroying the host stops
-     * the Plugins and destroys the Application.
+     * the Plugins and destroys the Application. It deletes the temporary
+     * folder too, except on Windows, where the Plugins' libraries stay loaded
+     * until the process exits.
      *
      * Like every Application it is a QApplication, so a process has one host
-     * at a time, created and used on the main thread. It sets the platform
-     * plugin to "offscreen" unless QT_QPA_PLATFORM is set, and an application
-     * and organization name unless they are set; the Application stores its
-     * settings under them.
+     * at a time, created and used on the main thread. It changes the process
+     * for tests: it sets the platform plugin to "offscreen" unless
+     * QT_QPA_PLATFORM is set, an organization name unless one is set, and
+     * keeps every QSettings of the process in its temporary folder in
+     * QSettings::IniFormat, so each host starts with no stored settings. The
+     * application name is "aide_plugin_test_host" unless one is set.
      */
     class AIDEPLUGINTESTING_EXPORT PluginTestHost
     {

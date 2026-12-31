@@ -680,6 +680,8 @@ aide_discover_unit_tests(ut.aide)
 aide_discover_unit_tests(ut.aide.application)
 if(TARGET ut.aide.plugins)
   aide_discover_unit_tests(ut.aide.plugins)
+endif()
+if(TARGET ut.aide.plugintesthost)
   aide_discover_unit_tests(ut.aide.plugintesthost)
 endif()
 

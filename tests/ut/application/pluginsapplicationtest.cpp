@@ -25,7 +25,6 @@
 #include <aide/notificationmanagerinterface.hpp>
 #include <aide/pluginlistinterface.hpp>
 #include <aide/pluginrecord.hpp>
-#include <aide/registration.hpp>
 #include <aide/servicepublisherinterface.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 
@@ -35,6 +34,7 @@
 #include <aidetest/newsservice.hpp>
 
 #include "pluginevents.hpp"
+#include "spytestservices.hpp"
 #include "storedsettingsguard.hpp"
 #include "temporaryinstalllocation.hpp"
 
@@ -44,6 +44,8 @@ using aide::HierarchicalId;
 using aide::PluginId;
 using aide::PluginState;
 using aide::constants::CONSTANTS;
+using aide::test::SpyGreetingService;
+using aide::test::SpyNewsService;
 using aide::test::StoredSettingsGuard;
 using aide::test::takePluginEvents;
 using aide::test::TemporaryInstallLocation;
@@ -52,28 +54,6 @@ using Events = QList<QByteArray>;
 
 namespace
 {
-    class TestGreeting : public aidetest::GreetingService
-    {
-    public:
-        void greet(const QString& name) override { greeted.append(name); }
-
-        QStringList greeted;
-    };
-
-    class TestNews : public aidetest::NewsService
-    {
-    public:
-        aide::Registration addReader(const QString& name) override
-        {
-            readers.append(name);
-            return aide::Registration{[this, name] {
-                readers.removeOne(name);
-            }};
-        }
-
-        QStringList readers;
-    };
-
     struct PluginsFixture
     {
         PluginsFixture()
@@ -520,8 +500,8 @@ TEST_CASE_METHOD(PluginsFixture,
                  "and undoes its Registrations across the library border",
                  "[Application][Plugins][Services]")
 {
-    TestGreeting greeting;
-    TestNews news;
+    SpyGreetingService greeting;
+    SpyNewsService news;
     location.install("test.services");
     auto app = createApplication(configFor(location.path()));
     REQUIRE(app->services().publish<aidetest::GreetingService>(greeting));
@@ -545,7 +525,7 @@ TEST_CASE_METHOD(PluginsFixture,
                  "The client publishes its Services before startPlugins()",
                  "[Application][Plugins][Services]")
 {
-    TestGreeting greeting;
+    SpyGreetingService greeting;
     const auto app = createApplication(configFor(location.path()));
     REQUIRE(app->startPlugins().empty());
 

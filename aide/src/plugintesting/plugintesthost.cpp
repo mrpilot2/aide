@@ -8,6 +8,7 @@
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QSettings>
 #include <QString>
 #include <QStringList>
 #include <QTemporaryDir>
@@ -31,8 +32,9 @@ using aide::ServicePublisherInterface;
 
 namespace
 {
-    // Before the QApplication exists: tests run without a display.
-    void prepareProcess()
+    // Before the QApplication exists: tests run without a display, and keep
+    // their settings in @p settingsFolder.
+    void prepareProcess(const QString& settingsFolder)
     {
         if (!qEnvironmentVariableIsSet("QT_QPA_PLATFORM")) {
             qputenv("QT_QPA_PLATFORM", "offscreen");
@@ -41,6 +43,16 @@ namespace
         if (QCoreApplication::organizationName().isEmpty()) {
             QCoreApplication::setOrganizationName(
                 QStringLiteral("aide_plugin_test_host"));
+        }
+        // setPath() doesn't move NativeFormat on macOS and Windows, which
+        // isn't a file there.
+        QSettings::setDefaultFormat(QSettings::IniFormat);
+        for (const auto format :
+             {QSettings::NativeFormat, QSettings::IniFormat}) {
+            for (const auto scope :
+                 {QSettings::UserScope, QSettings::SystemScope}) {
+                QSettings::setPath(format, scope, settingsFolder);
+            }
         }
     }
 
@@ -77,14 +89,20 @@ public:
     Impl(const QStringList& pluginFolders, const PluginSdkInfo& sdk,
          ApplicationConfig config)
     {
-        prepareProcess();
-        const QDir location{m_location.path()};
-        for (const auto& folder : pluginFolders) {
-            copyPluginFolder(folder, location);
+        const QDir folder{m_folder.path()};
+        if (!m_folder.isValid() || !folder.mkpath(installLocation()) ||
+            !folder.mkpath(settingsFolder())) {
+            qWarning("Plugin Test Host: can't create a temporary folder: %s",
+                     qUtf8Printable(m_folder.errorString()));
+        } else {
+            for (const auto& pluginFolder : pluginFolders) {
+                copyPluginFolder(pluginFolder, QDir{installLocation()});
+            }
         }
+        prepareProcess(settingsFolder());
         config.setEnabled(ApplicationConfig::Feature::Plugins, true)
             .setPluginLocationsFromEnvironment(false)
-            .addPluginLocation(m_location.path())
+            .addPluginLocation(installLocation())
             .setPluginSdk(sdk);
         m_application =
             std::make_unique<Application>(m_argc, m_argv.data(), config);
@@ -92,11 +110,23 @@ public:
 
     [[nodiscard]] Application& application() const { return *m_application; }
 
-    [[nodiscard]] QString installLocation() const { return m_location.path(); }
+    [[nodiscard]] QString installLocation() const
+    {
+        return m_folder.filePath(QStringLiteral("plugins"));
+    }
 
 private:
-    // Deleted last, after the Application stopped the Plugins.
-    QTemporaryDir m_location;
+    [[nodiscard]] QString settingsFolder() const
+    {
+        return m_folder.filePath(QStringLiteral("settings"));
+    }
+
+    // The Install Location and the settings. Deleted last, after the
+    // Application stopped the Plugins, but not on Windows: the libraries of
+    // the Plugins stay loaded until the process exits (ADR 0006), and a loaded
+    // DLL can't be deleted.
+    QTemporaryDir m_folder{QDir::tempPath() +
+                           QStringLiteral("/aide_plugin_test_host-XXXXXX")};
     // The QApplication keeps referring to them.
     int m_argc{1};
     QByteArray m_name{"aide_plugin_test_host"};
