@@ -1,5 +1,22 @@
 include(GNUInstallDirs)
 
+# Each installed library finds the aIDE libraries it needs in its own folder:
+# an executable's RUNPATH covers only the libraries it links itself.
+if(APPLE)
+  set(aide_own_folder "@loader_path")
+else()
+  set(aide_own_folder "$ORIGIN")
+endif()
+set_target_properties(
+  AideQt${QT_VERSION_MAJOR}Application
+  AideCore
+  AideGui
+  AideLogger
+  AideUtils
+  AideQt${QT_VERSION_MAJOR}Widgets
+  PROPERTIES INSTALL_RPATH "${aide_own_folder}"
+)
+
 install(
   TARGETS
     AideQt${QT_VERSION_MAJOR}Application

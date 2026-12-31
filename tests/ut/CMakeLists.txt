@@ -487,12 +487,15 @@ if(BUILD_SHARED_LIBS)
 
   # Started by the crash recovery tests, which let a plugin crash it.
   add_executable(aide_test_crash_host plugins/crashhost/crashhost.cpp)
+  # Aide::AideGui: an installed one hands its ADS to the host, whose RUNPATH
+  # then finds it; a RUNPATH doesn't cover the libraries libAideGui needs.
   target_link_libraries(
     aide_test_crash_host
     PRIVATE
       AideTest::aide_test_plugin_sdk
       Aide::AideApplication
       Aide::AideCore
+      Aide::AideGui
       Qt::Core
       Qt::Widgets
       aide_options
