@@ -942,10 +942,10 @@ namespace
     // What the page and the signal care about.
     struct Snapshot
     {
-        PluginState state;
+        PluginState state{PluginState::NotRunning};
         QString reason;
-        bool enabled;
-        bool restartRequired;
+        bool enabled{false};
+        bool restartRequired{false};
 
         bool operator==(const Snapshot&) const = default;
     };

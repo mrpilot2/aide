@@ -9,6 +9,7 @@
 #include <QString>
 #include <QStringList>
 
+#include <aide/aidecore_export.h>
 #include <aide/pluginid.hpp>
 #include <aide/pluginrecord.hpp>
 
@@ -31,7 +32,7 @@ namespace aide::core
      * the model asks with enabledChoiceRequested(), and whoever decides
      * calls setPendingChoice().
      */
-    class PluginListModel : public QAbstractItemModel
+    class AIDECORE_EXPORT PluginListModel : public QAbstractItemModel
     {
         Q_OBJECT
 
