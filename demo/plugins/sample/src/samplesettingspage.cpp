@@ -6,6 +6,8 @@
 
 #include <aide/hierarchicalid.hpp>
 
+#include "samplehelptopics.hpp"
+
 using sample::SampleSettingsPage;
 
 namespace
@@ -35,7 +37,7 @@ QStringList SampleSettingsPage::groupTitles() const
 
 aide::HelpTopicId SampleSettingsPage::helpTopicId() const
 {
-    return aide::HelpTopicId{QStringLiteral("org.aide.demo.sample/settings")};
+    return settingsHelpTopic();
 }
 
 QWidget* SampleSettingsPage::widget()

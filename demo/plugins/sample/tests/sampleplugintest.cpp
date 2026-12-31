@@ -63,7 +63,8 @@ namespace
         QStringList projectItems;
     };
 
-    // Sets the language of the applications created while it exists.
+    // Sets the language of the applications created while it exists. Not
+    // aIDE's test support, which a plugin built out of tree doesn't have.
     class LanguageGuard
     {
     public:

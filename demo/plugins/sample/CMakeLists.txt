@@ -48,6 +48,7 @@ aide_add_plugin(
     src/samplenotes.hpp
     src/samplesettingspage.cpp
     src/samplesettingspage.hpp
+    src/samplehelptopics.hpp
   TS_FILES
     translations/org.aide.demo.sample_ar_SA.ts
     translations/org.aide.demo.sample_de.ts

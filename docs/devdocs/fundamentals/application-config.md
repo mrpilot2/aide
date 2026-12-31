@@ -194,7 +194,7 @@ namespace acme
 
 `start()` returns `aide::PluginStartResult::success()`, or `failure(reason)` with a text for the user. The [Plugin Context](#plugin-context) gives the Plugin access to your application and stays valid until `stop()` returns.
 
-The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development.
+The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development. `OUTPUT_DIRECTORY <directory>` writes it to `<directory>/<Plugin ID>/` instead, for example next to the application's executable, as the demo does with its Sample plugin.
 
 #### Translations
 

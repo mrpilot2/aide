@@ -59,7 +59,7 @@ const HierarchicalId& DemoWorkspace::messageGroupId()
 
 void DemoWorkspace::showMessage(const QString& text)
 {
-    aide::Notification message;
+    aide::Notification message{};
     message.groupId = messageGroupId();
     message.title   = QApplication::tr("Workspace");
     message.content = text;
