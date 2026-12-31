@@ -750,6 +750,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-plugins-settings-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Plugins settings page
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2095,6 +2106,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#the-plugins-settings-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Plugins settings page
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2269,6 +2291,11 @@
 <td><code>Plugins</code></td>
 <td><strong>disabled</strong></td>
 <td><code>Application::startPlugins()</code> loads and starts the Plugins found in the Install Locations; needs a shared aIDE (see <a href="#plugins">Plugins</a>)</td>
+</tr>
+<tr>
+<td><code>PluginsSettingsPage</code></td>
+<td>enabled</td>
+<td>The built-in Plugins page of the Settings dialog, which lists every Plugin with its Plugin State; only with <code>Plugins</code> on (see <a href="#the-plugins-settings-page">The Plugins settings page</a>)</td>
 </tr>
 </tbody>
 </table>
@@ -2766,6 +2793,16 @@
 <p>A Plugin compiled with other settings than aIDE fails to build, with a message that names the difference (<code>aIDE was built with _GLIBCXX_DEBUG 0</code>).</p>
 <p>The application compares the recorded values before it loads a Plugin. If they differ or are missing, the Plugin is incompatible: none of its code runs, the log names every difference with the expected and the found value, and one notification lists all incompatible Plugins with a plain reason, such as "Built for MyApplication plugin API 3, this version needs 4". It names your application by its display name, so set that before you construct <code>Application</code>. The notification appears again only when other Plugins are incompatible. There is no way to load an incompatible Plugin anyway; rebuild it against the application's Plugin SDK.</p>
 <hr />
+<h3 id="the-plugins-settings-page">The Plugins settings page<a class="headerlink" href="#the-plugins-settings-page" title="Permanent link">&para;</a></h3>
+<p>With <code>Feature::Plugins</code> on, the Settings dialog has a built-in <strong>Plugins</strong> page, unless you turn off <code>Feature::PluginsSettingsPage</code>. It lists every Plugin that <code>app.plugins()</code> lists, and updates on <code>pluginStateChanged()</code>:</p>
+<ul>
+<li><strong>Needs attention</strong> first: Plugins that are Failed, Invalid or Incompatible, Required Plugins that are missing, and Plugins that aren't running for a reason other than being disabled.</li>
+<li>Then the Plugin Groups in alphabetical order, under the names you gave with <code>setPluginGroupDisplayName()</code>, and <strong>Other</strong> last for Plugins without a group.</li>
+<li>Each row shows the name, version and vendor, the status coloured by the Theme's severity tokens, and a "Required by …" tag for Required Plugins.</li>
+<li>A detail pane shows the selected Plugin's status, description, version, vendor, group, Plugin ID, dependencies with their states, the Plugins that use it, its project and docs links (opened through your <a href="#overriding-the-url-launcher">URL launcher</a>), copyright, license and library path.</li>
+<li>The page's own search filters by name, Plugin ID, vendor, group, description and library file; the dialog's search finds the page by Plugin names.</li>
+</ul>
+<p>The page changes no Enabled Choice yet. Its Help Topic is <code>plugins</code>, and aIDE ships the End-User Help page <code>plugins.md</code> for it (see <a href="../../help/help-site/">Building the Help Site</a>). The topic is declared only while the page exists, so an application without it needs no stub for <code>plugins</code>.</p>
 <h2 id="overriding-the-url-launcher">Overriding the URL launcher<a class="headerlink" href="#overriding-the-url-launcher" title="Permanent link">&para;</a></h2>
 <p><code>ReportBugAction</code> (and any other feature that opens a URL) uses an OS-backed launcher by default. Substitute your own:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyUrlLauncher</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">UrlLauncherInterface</span>

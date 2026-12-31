@@ -2222,7 +2222,7 @@
 <tbody>
 <tr>
 <td>enum class</td>
-<td><strong><a href="./#enum-feature">Feature</a></strong> { ViewFullscreenAction, ShowLogInFileManagerAction, ReportBugAction, Help, ToolWindows, Plugins}<br>Built-in features that a consumer can switch on or off.</td>
+<td><strong><a href="./#enum-feature">Feature</a></strong> { ViewFullscreenAction, ShowLogInFileManagerAction, ReportBugAction, Help, ToolWindows, Plugins, PluginsSettingsPage}<br>Built-in features that a consumer can switch on or off.</td>
 </tr>
 </tbody>
 </table>
@@ -2423,6 +2423,11 @@
 <td>Plugins</td>
 <td></td>
 <td>Plugins: <a href="../classaide_1_1Application/#function-startplugins">Application::startPlugins()</a> loads and starts the Plugins found in the Install Locations (<a href="./#function-addpluginlocation">addPluginLocation()</a>) that were built with the Plugin SDK (<a href="./#function-setpluginsdk">setPluginSdk()</a>). Defaults to disabled, and stays disabled unless aIDE is built as shared libraries (see <a href="./#function-isavailable">isAvailable()</a>).</td>
+</tr>
+<tr>
+<td>PluginsSettingsPage</td>
+<td></td>
+<td>The built-in Plugins page of the Settings dialog, which lists every Plugin with its Plugin State. Defaults to enabled; only takes effect together with <a href="./#enumvalue-plugins">Feature::Plugins</a>.</td>
 </tr>
 </tbody>
 </table>
@@ -2658,7 +2663,7 @@
 </code></pre></div>
 <p>What was passed to <a href="./#function-setpluginsdk">setPluginSdk()</a>; empty texts by default. </p>
 <hr />
-<p>Updated on 2026-12-30 at 22:23:58 +0000</p>
+<p>Updated on 2026-12-31 at 08:44:34 +0000</p>
 
 
 
