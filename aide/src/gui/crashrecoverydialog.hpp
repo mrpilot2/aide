@@ -6,6 +6,7 @@
 
 #include <QDialog>
 
+#include <aide/aidegui_export.h>
 #include <aide/crashsuspect.hpp>
 
 class QRadioButton;
@@ -22,7 +23,7 @@ namespace aide::gui
      * Help button is there only with a help function. Closing the dialog in
      * any way keeps the checked decisions.
      */
-    class CrashRecoveryDialog : public QDialog
+    class AIDEGUI_EXPORT CrashRecoveryDialog : public QDialog
     {
         Q_OBJECT
 
