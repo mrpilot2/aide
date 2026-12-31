@@ -217,7 +217,8 @@ ${checks}"
   _aide_set_plugin_output(${target} "${plugin_id}")
 
   if(arg_TS_FILES)
-    if(NOT COMMAND qt6_add_translations)
+    # Its targets are imported per directory, its commands everywhere.
+    if(NOT TARGET Qt6::lrelease)
       find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
     endif()
     # The prefix is pluginTranslationsFolder() in applicationbuilder.cpp.
@@ -575,7 +576,7 @@ function(_aide_check_plugin_translation_files caller plugin_id files)
     if(prefix_at EQUAL 0)
       string(SUBSTRING "${name}" ${prefix_length} -1 language)
     endif()
-    if(NOT language MATCHES "^[A-Za-z0-9_]+\\.ts$")
+    if(NOT language MATCHES "^[A-Za-z0-9]+(_[A-Za-z0-9]+)*\\.ts$")
       message(
         FATAL_ERROR
         "${caller}: ${name} must be named ${plugin_id}_<language>.ts"

@@ -20,8 +20,9 @@ namespace aide::gui
         /// Installs the translations @p fileName_<language>.qm in @p path for
         /// the application's language, like
         /// addAdditionalTranslationFilePath(), but doesn't offer their
-        /// languages in getAvailableTranslations(). Nothing happens if there
-        /// are none for the language.
+        /// languages in getAvailableTranslations(). Only the UI languages
+        /// before the first English one count, because aIDE's own texts are
+        /// English. Nothing happens if there are none for them.
         virtual void installTranslations(const QDir& path,
                                          const QString& fileName) = 0;
 

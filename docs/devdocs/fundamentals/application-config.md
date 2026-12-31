@@ -196,6 +196,20 @@ namespace acme
 
 The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development.
 
+#### Translations
+
+A Plugin ships its own translations in its library. Pass its Qt Linguist files as `TS_FILES`, each named after the Plugin ID and a language, else the configuration stops with an error:
+
+```cmake
+aide_add_plugin(
+  myplugin
+  # ... as above
+  TS_FILES translations/com.acme.myplugin_de.ts translations/com.acme.myplugin_fr.ts
+)
+```
+
+They are compiled under `:/aide/plugins/<Plugin ID>/translations/` through `qt_add_translations()`, which needs Qt's LinguistTools and creates its usual lupdate target to update the files from your sources. aIDE installs the translations for the application's language after loading the library, before `start()`, and removes them once the Plugin object is destroyed after `stop()` or a failed `start()`. The language follows aIDE's: if the Plugin lacks it, its texts stay English, without a message. The Plugin's languages aren't offered as languages of the application.
+
 ### Plugin Context
 
 `start()` receives an `aide::PluginContext` (`aide/plugincontext.hpp`), through which the Plugin does everything that concerns your application. Reaching the `Application` through `qApp` instead is not supported.

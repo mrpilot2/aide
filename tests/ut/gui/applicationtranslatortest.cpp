@@ -5,6 +5,7 @@
 #include <QLocale>
 
 #include "applicationtranslator.hpp"
+#include "defaultlocaleguard.hpp"
 #include "nulllogger.hpp"
 
 using aide::gui::ApplicationTranslator;
@@ -75,19 +76,12 @@ TEST_CASE("ApplicationTranslator with additional path")
 namespace
 {
     // Switches the application language to Swedish, which the unit test
-    // translations have, until destroyed.
+    // translations have, for the test.
     struct SwedishFixture
     {
         SwedishFixture() { QLocale::setDefault(QLocale(QLocale::Swedish)); }
 
-        ~SwedishFixture() { QLocale::setDefault(previous); }
-
-        SwedishFixture(const SwedishFixture&)            = delete;
-        SwedishFixture& operator=(const SwedishFixture&) = delete;
-        SwedishFixture(SwedishFixture&&)                 = delete;
-        SwedishFixture& operator=(SwedishFixture&&)      = delete;
-
-        QLocale previous;
+        aide::test::DefaultLocaleGuard restoreLocale;
     };
 } // namespace
 
@@ -143,8 +137,21 @@ TEST_CASE_METHOD(SwedishFixture,
 TEST_CASE("ApplicationTranslator ignores removing what it didn't install")
 {
     ApplicationTranslator translator(std::make_shared<NullLogger>());
+    const auto before = translator.getAvailableTranslations();
 
     translator.removeTranslations(QDir(":/nothing"), QString("none"));
 
-    REQUIRE(translator.getAvailableTranslations().size() >= 2);
+    REQUIRE(translator.getAvailableTranslations() == before);
+}
+
+TEST_CASE("Installed translations end at the first English UI language")
+{
+    using aide::gui::languagesBeforeEnglish;
+
+    REQUIRE(languagesBeforeEnglish({"en-US", "de-DE"}).isEmpty());
+    REQUIRE(languagesBeforeEnglish({"en"}).isEmpty());
+    REQUIRE(languagesBeforeEnglish({"de-DE", "en", "fr"}) ==
+            QStringList{"de-DE"});
+    REQUIRE(languagesBeforeEnglish({"sv-SE", "de"}) ==
+            QStringList{"sv-SE", "de"});
 }

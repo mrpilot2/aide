@@ -28,6 +28,16 @@ namespace
     }
 } // namespace
 
+QStringList aide::gui::languagesBeforeEnglish(const QStringList& uiLanguages)
+{
+    QStringList result;
+    for (const auto& language : uiLanguages) {
+        if (QLocale(language).language() == QLocale::English) { break; }
+        result.append(language);
+    }
+    return result;
+}
+
 ApplicationTranslator::ApplicationTranslator(LoggerPtr loggerInterface)
     : logger{std::move(loggerInterface)}
 {
@@ -58,7 +68,19 @@ void ApplicationTranslator::addAdditionalTranslationFilePath(
 void ApplicationTranslator::installTranslations(const QDir& path,
                                                 const QString& fileName)
 {
-    installNewTranslator(path, fileName);
+    // Unlike for the client's files, a missing English file mustn't let the
+    // lookup go on to a language the rest of the application isn't in.
+    auto translator = std::make_unique<QTranslator>();
+    for (const auto& language :
+         languagesBeforeEnglish(QLocale().uiLanguages())) {
+        if (translator->load(QLocale(language), fileName, QLatin1String("_"),
+                             path.absolutePath())) {
+            QApplication::installTranslator(translator.get());
+            break;
+        }
+    }
+    m_translators.insert_or_assign({path.absolutePath(), fileName},
+                                   std::move(translator));
 }
 
 void ApplicationTranslator::removeTranslations(const QDir& path,
