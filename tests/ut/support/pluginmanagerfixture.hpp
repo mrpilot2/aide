@@ -6,6 +6,7 @@
 #include <optional>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -69,10 +70,18 @@ namespace aide::test
                     .appearanceManager  = appearance,
                     .closeCheckRegistry = closeChecks,
                     .serviceRegistry    = services,
-                    .createLogger =
-                        [this](const std::string& name) -> LoggerPtr {
-                        return pluginLogger(name);
-                    }},
+                    .createLogger       = [this](const std::string& name)
+                        -> LoggerPtr { return pluginLogger(name); },
+                    .installTranslations =
+                        [this](const PluginId& id) {
+                            translationEvents.push_back(
+                                "install " + id.value().toStdString());
+                        },
+                    .removeTranslations =
+                        [this](const PluginId& id) {
+                            translationEvents.push_back(
+                                "remove " + id.value().toStdString());
+                        }},
                 logger, crashRecovery);
         }
 
@@ -120,6 +129,9 @@ namespace aide::test
         AppearanceManager appearance{appearanceSettings};
         QWidget mainWindow;
         std::map<std::string, std::shared_ptr<RecordingLogger>> pluginLoggers;
+        // "install <id>" and "remove <id>" of the plugins' translations; tests
+        // may add the plugins' calls.
+        std::vector<std::string> translationEvents;
         std::shared_ptr<RecordingLogger> logger{
             std::make_shared<RecordingLogger>()};
         core::CloseCheckRegistry closeChecks{logger};

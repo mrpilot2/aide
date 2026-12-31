@@ -11,6 +11,7 @@
 #include <aide/loggerinterface.hpp>
 #include <aide/plugincontext.hpp>
 #include <aide/plugindescriptor.hpp>
+#include <aide/pluginid.hpp>
 
 #include "contributiongate.hpp"
 #include "pluginappearance.hpp"
@@ -58,6 +59,13 @@ namespace aide::core
         /// Returns the logger with the given name, the same one for the same
         /// name. Called on any thread.
         std::function<LoggerPtr(const std::string&)> createLogger;
+        /// Installs the translations compiled into the Plugin with the given
+        /// ID, for the application's language; called after the library is
+        /// loaded, before start(). May be empty.
+        std::function<void(const PluginId&)> installTranslations;
+        /// Removes what installTranslations installed, after the Plugin
+        /// object is destroyed. May be empty.
+        std::function<void(const PluginId&)> removeTranslations;
     };
 
     /// The Plugin Context of one start of a Plugin.

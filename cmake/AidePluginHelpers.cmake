@@ -8,6 +8,7 @@
 #     CLASS <C++ class>
 #     HEADER <header>
 #     SOURCES <source>...
+#     [TS_FILES <Plugin ID>_<language>.ts...]
 #   )
 #
 # SDK is the target the client application created with aide_add_plugin_sdk(),
@@ -39,6 +40,16 @@
 # and HEADER the header that defines it. The entry point of the library is
 # generated.
 #
+# TS_FILES are the plugin's Qt Linguist translations, e.g. com.acme.charts_de.ts:
+# each must be named after the Plugin ID and a language, else it is an error.
+# They are compiled into the library under
+# :/aide/plugins/<Plugin ID>/translations/, from which aIDE installs the one
+# for the application's language before start() and removes it after stop(). A
+# missing language is no error: the texts stay untranslated. The plugin's
+# languages aren't offered as languages of the application. The files are
+# passed to qt_add_translations(), which creates its usual lupdate target to
+# update them from the sources; it needs Qt's LinguistTools.
+#
 # The library is named after the Plugin ID and written to
 # ${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/, so ${CMAKE_BINARY_DIR}/plugins can
 # be used as an Install Location. Use target_link_libraries() and the like on
@@ -57,7 +68,7 @@ function(aide_add_plugin target)
     arg
     ""
     "SDK;DESCRIPTOR;CLASS;HEADER"
-    "SOURCES"
+    "SOURCES;TS_FILES"
   )
   if(arg_UNPARSED_ARGUMENTS)
     message(
@@ -110,6 +121,12 @@ function(aide_add_plugin target)
     "${descriptor_file}"
     descriptor
     plugin_id
+  )
+
+  _aide_check_plugin_translation_files(
+    "aide_add_plugin(${target})"
+    "${plugin_id}"
+    "${arg_TS_FILES}"
   )
 
   string(MAKE_C_IDENTIFIER "${plugin_id}" plugin_identifier)
@@ -198,6 +215,19 @@ ${checks}"
       AIDE_PLUGIN_ID "${plugin_id}"
   )
   _aide_set_plugin_output(${target} "${plugin_id}")
+
+  if(arg_TS_FILES)
+    if(NOT COMMAND qt6_add_translations)
+      find_package(Qt6 REQUIRED COMPONENTS LinguistTools)
+    endif()
+    # The prefix is pluginTranslationsFolder() in applicationbuilder.cpp.
+    qt6_add_translations(
+      ${target}
+      TS_FILES ${arg_TS_FILES}
+      RESOURCE_PREFIX "/aide/plugins/${plugin_id}/translations"
+      LUPDATE_OPTIONS -locations none
+    )
+  endif()
 endfunction()
 
 # Installs a Plugin created with aide_add_plugin() into a folder of its own.
@@ -532,6 +562,26 @@ function(_aide_shared_libraries caller names out_libraries)
     list(APPEND libraries "${library}")
   endforeach()
   set(${out_libraries} "${libraries}" PARENT_SCOPE)
+endfunction()
+
+# Stops <caller> unless every file in <files> is named
+# <plugin_id>_<language>.ts.
+function(_aide_check_plugin_translation_files caller plugin_id files)
+  string(LENGTH "${plugin_id}_" prefix_length)
+  foreach(file IN LISTS files)
+    cmake_path(GET file FILENAME name)
+    string(FIND "${name}" "${plugin_id}_" prefix_at)
+    set(language "")
+    if(prefix_at EQUAL 0)
+      string(SUBSTRING "${name}" ${prefix_length} -1 language)
+    endif()
+    if(NOT language MATCHES "^[A-Za-z0-9_]+\\.ts$")
+      message(
+        FATAL_ERROR
+        "${caller}: ${name} must be named ${plugin_id}_<language>.ts"
+      )
+    endif()
+  endforeach()
 endfunction()
 
 # Stops <caller> if aIDE is static: plugins need a shared one (ADR 0005).
