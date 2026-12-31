@@ -5,7 +5,8 @@ aIDE's help system opens **Help Pages** from your application's own web help in 
 - the Help menu's **Help Contents** action, a **Context Help** action (F1 by default) and a **Help** button in the Settings dialog;
 - C++ calls to bind **Help Topics** to settings pages and widgets, and to remap or disable them;
 - End-User Help pages for its own Settings dialog pages and Tool Windows, to include in your site (see [Building the Help Site](help-site.md));
-- `Application::declaredHelpTopics()`, so a test can check that every topic has a page (see [Help Coverage Test](coverage-test.md)).
+- `Application::declaredHelpTopics()`, so a test can check that every topic has a page (see [Help Coverage Test](coverage-test.md));
+- [Help Topics for Plugins](#plugin-help-topics), on their own help site or on yours.
 
 aIDE never checks at runtime that a page exists, and never adds a version to a URL. Versioning and fallback for unknown topics are your docs server's job (see [Versioned Help](versioning.md)).
 
@@ -30,13 +31,13 @@ Help is **active** only when both hold:
 - `ApplicationConfig::Feature::Help` is enabled. It is enabled by default.
 - A Help Base URL is set with `setHelpBaseUrl()`.
 
-With the feature on but no URL, help stays inactive and this is logged once; it is not an error. To switch the whole help system off, even with a URL set, disable the feature:
+With the feature on but no URL, help stays inactive and this is logged once; it is not an error. With [`Feature::Plugins`](../fundamentals/application-config.md#plugins) on as well, the Help Topics of Plugins with their own help site still open, see [Plugin Help Topics](#plugin-help-topics). To switch the whole help system off, even with a URL set, disable the feature:
 
 ```cpp
 config.setEnabled(aide::ApplicationConfig::Feature::Help, false);
 ```
 
-While help is inactive, aIDE shows no help UI at all: the Help Contents and Context Help actions are neither created nor registered (so they are absent from the menu and the Keymap), and the Settings dialog's Help button is hidden.
+While help is inactive, aIDE shows no help UI at all: the Help Contents and Context Help actions are neither created nor registered (so they are absent from the menu and the Keymap), and the Settings dialog's Help button is hidden. When only Plugin topics can open, the Context Help action and the Help button are there, but Help Contents isn't.
 
 `helpBaseUrl()` returns the URL that was set, or an empty `QUrl`.
 
@@ -130,9 +131,10 @@ A disabled topic behaves like no topic: the Help button is disabled, `showHelp()
 | Call | What it does |
 |---|---|
 | `bool showHelp(const HelpTopicId& id)` | Opens the topic's page, after any remap. Returns `false`, launching nothing, when `isHelpAvailable(id)` is false; otherwise whether the launcher succeeded. |
-| `bool isHelpAvailable(const HelpTopicId& id) const` | `true` when help is active and `id` is non-empty and not disabled. |
-| `bool showHelpContents()` | Opens the Help Base URL itself. Returns `false` when help is inactive. |
-| `std::vector<HelpTopicId> declaredHelpTopics() const` | Every topic the application can open, see below. |
+| `bool isHelpAvailable(const HelpTopicId& id) const` | `true` when `Feature::Help` is on, `id` is non-empty and not disabled, and the site it opens on is known: your Help Base URL, or a running Plugin's help site. |
+| `bool showHelpContents()` | Opens the Help Base URL itself. Returns `false` when help is inactive or no Help Base URL is set. |
+| `std::vector<HelpTopicId> declaredHelpTopics() const` | Every topic that opens on your help site, see below. |
+| `std::vector<HelpTopicId> declaredHelpTopics(const PluginId& id) const` | Every topic that opens on the help site of the running Plugin `id`, see [Plugin Help Topics](#plugin-help-topics). |
 
 ```cpp
 app.showHelp(aide::HelpTopicId{"appearance"}); // https://example.com/help/appearance/
@@ -145,12 +147,13 @@ The Help menu's **Help Contents** action (`HELP_CONTENTS`) heads the Help menu a
 
 ### Listing every topic
 
-`declaredHelpTopics()` lists every Help Topic the application can open, so a test can check that each one has a page. It:
+`declaredHelpTopics()` lists every Help Topic that opens on your help site, so a test can check that each one has a page. It:
 
-1. collects the `helpTopicId()` of every registered settings page plus the topics passed to `declareHelpTopic()`;
+1. collects the `helpTopicId()` of every registered settings page and Tool Window, the topics passed to `declareHelpTopic()` and those the running Plugins declared;
 2. drops disabled IDs (checked against the declared ID);
 3. applies remaps, one step;
-4. returns the result **sorted and de-duplicated**.
+4. drops the topics that open on a Plugin's own help site;
+5. returns the result **sorted and de-duplicated**.
 
 It ignores whether help is active: the list is the same with no Help Base URL or with `Feature::Help` off. Call it after your settings pages are registered.
 
@@ -160,6 +163,45 @@ app.declaredHelpTopics(); // appearance, editor/tabs, keymap, notifications, wor
 ```
 
 With `disableHelpTopic(keymap)`, `keymap` is left out. With `remapHelpTopic(keymap, settings/keys)`, `settings/keys` takes its place. Two topics remapped onto one target appear once.
+
+---
+
+## Plugin Help Topics
+
+A [Plugin](../fundamentals/application-config.md#plugins) declares its Help Topics with `PluginContext::declareHelpTopic()` in `start()`, so that `declaredHelpTopics()` lists them; they are removed when the Plugin stops. Its widgets, settings pages and Tool Windows use them like yours. A Plugin's Help Topic IDs start with its Plugin ID and `/`; `declareHelpTopic()` refuses others, logs an error and returns `false`:
+
+```cpp
+aide::PluginStartResult ChartsPlugin::start(aide::PluginContext& context)
+{
+    context.declareHelpTopic(aide::HelpTopicId{"com.acme.charts/import"});
+    aide::setHelpTopic(m_importPanel,
+                       aide::HelpTopicId{"com.acme.charts/import"});
+    return aide::PluginStartResult::success();
+}
+```
+
+Where a topic opens depends on its owner, found **after** your remaps:
+
+| The topic, after the remap | Opens on |
+|---|---|
+| `<Plugin ID>/<rest>` of a running Plugin with `"helpBaseUrl"` in its `plugin.json` | `<helpBaseUrl>/<rest>/` |
+| Any other, also `<Plugin ID>/<rest>` of a Plugin without `"helpBaseUrl"` | `<your Help Base URL>/<topic-id>/` |
+
+```json
+"helpBaseUrl": "https://help.acme.example/charts"
+```
+
+```cpp
+// com.acme.charts/import             -> https://help.acme.example/charts/import/
+// remapHelpTopic(com.acme.charts/import, charts/import)
+//                                    -> https://example.com/help/charts/import/
+```
+
+Your remaps and `disableHelpTopic()` apply to Plugin topics like to your own, so you can move a Plugin's page into your site, or turn it off.
+
+Without your Help Base URL, but with `Feature::Help` and `Feature::Plugins` on, help opens Plugin topics only: Context Help opens the topic if a running Plugin's help site has it and does nothing otherwise, the Settings dialog's Help button works on such topics, and there are no Help Contents.
+
+`declaredHelpTopics()` includes the topics of running Plugins without `"helpBaseUrl"` and Plugin topics you remapped onto your site. `Application::declaredHelpTopics(const PluginId&)` lists those that open on a running Plugin's own help site, as full IDs after the remap, so the Plugin's tests can check each `<helpBaseUrl>/<rest>/` has a page; it is empty for a Plugin that isn't running or has no `"helpBaseUrl"`.
 
 ---
 

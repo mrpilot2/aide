@@ -1,12 +1,15 @@
 #include "showhelpusecase.hpp"
 
 #include <algorithm>
-#include <set>
+#include <map>
+#include <optional>
+#include <ranges>
 #include <utility>
 
 #include <QUrl>
 
 using aide::HelpTopicId;
+using aide::PluginId;
 using aide::core::ShowHelpUseCase;
 
 ShowHelpUseCase::ShowHelpUseCase(ApplicationConfig config,
@@ -17,8 +20,15 @@ ShowHelpUseCase::ShowHelpUseCase(ApplicationConfig config,
     , m_logger(std::move(logger))
     , m_registry(registry)
 {
-    if (m_config.isEnabled(ApplicationConfig::Feature::Help) &&
-        m_config.helpBaseUrl().isEmpty()) {
+    if (!m_config.isEnabled(ApplicationConfig::Feature::Help) ||
+        !m_config.helpBaseUrl().isEmpty()) {
+        return;
+    }
+    if (m_config.isEnabled(ApplicationConfig::Feature::Plugins)) {
+        m_logger->info(
+            "Help is enabled but no Help Base URL is set, so only the Help "
+            "Topics of plugins with their own Help Base URL open");
+    } else {
         m_logger->info(
             "Help is enabled but no Help Base URL is set, so help is "
             "inactive");
@@ -27,7 +37,9 @@ ShowHelpUseCase::ShowHelpUseCase(ApplicationConfig config,
 
 bool ShowHelpUseCase::isHelpAvailable(const HelpTopicId& id) const
 {
-    return isHelpActive() && !resolvedHelpTopic(id).isEmpty();
+    if (!m_config.isEnabled(ApplicationConfig::Feature::Help)) { return false; }
+    const auto resolved = resolvedHelpTopic(id);
+    return !resolved.isEmpty() && !helpPageUrl(resolved).isEmpty();
 }
 
 HelpTopicId ShowHelpUseCase::resolvedHelpTopic(const HelpTopicId& id) const
@@ -46,17 +58,16 @@ bool ShowHelpUseCase::showHelp(const HelpTopicId& id,
 {
     if (!isHelpAvailable(id)) { return false; }
 
-    QUrl url = baseUrlWithTrailingSlash();
-    url.setPath(url.path() + resolvedHelpTopic(id).value() + '/');
+    QUrl url = helpPageUrl(resolvedHelpTopic(id));
     if (!fragment.isEmpty()) { url.setFragment(fragment); }
     return open(url);
 }
 
 bool ShowHelpUseCase::showHelpContents() const
 {
-    if (!isHelpActive()) { return false; }
+    if (!hasHelpContents()) { return false; }
 
-    return open(baseUrlWithTrailingSlash());
+    return open(withTrailingSlash(m_config.helpBaseUrl()));
 }
 
 bool ShowHelpUseCase::showContextHelp(const HelpTopicId& resolvedTopic) const
@@ -73,13 +84,57 @@ bool ShowHelpUseCase::isHelpActive() const
 
 bool ShowHelpUseCase::isHelpActive(const ApplicationConfig& config)
 {
+    return hasHelpContents(config) ||
+           (config.isEnabled(ApplicationConfig::Feature::Help) &&
+            config.isEnabled(ApplicationConfig::Feature::Plugins));
+}
+
+bool ShowHelpUseCase::hasHelpContents() const
+{
+    return hasHelpContents(m_config);
+}
+
+bool ShowHelpUseCase::hasHelpContents(const ApplicationConfig& config)
+{
     return config.isEnabled(ApplicationConfig::Feature::Help) &&
            !config.helpBaseUrl().isEmpty();
 }
 
-QUrl ShowHelpUseCase::baseUrlWithTrailingSlash() const
+std::optional<PluginId> ShowHelpUseCase::siteOwner(
+    const HelpTopicId& resolved) const
 {
-    QUrl url(m_config.helpBaseUrl());
+    const auto& value = resolved.value();
+    const auto slash  = value.indexOf('/');
+    if (slash <= 0) { return std::nullopt; }
+
+    const auto it = m_plugins.find(PluginId{value.first(slash)});
+    if (it == m_plugins.end() || it->second.baseUrl.isEmpty()) {
+        return std::nullopt;
+    }
+    return it->first;
+}
+
+QUrl ShowHelpUseCase::helpPageUrl(const HelpTopicId& resolved) const
+{
+    QUrl url;
+    QString path;
+    if (const auto owner = siteOwner(resolved)) {
+        url  = withTrailingSlash(m_plugins.at(*owner).baseUrl);
+        path = resolved.value().sliced(owner->value().size() + 1);
+    } else if (!m_config.helpBaseUrl().isEmpty()) {
+        url  = withTrailingSlash(m_config.helpBaseUrl());
+        path = resolved.value();
+    } else {
+        return {};
+    }
+    // A Plugin's topic "<id>/" is its site's root.
+    if (!path.isEmpty()) { url.setPath(url.path() + path + '/'); }
+    return url;
+}
+
+QUrl ShowHelpUseCase::withTrailingSlash(const QUrl& baseUrl)
+{
+    QUrl url(baseUrl);
     if (!url.path().endsWith('/')) { url.setPath(url.path() + '/'); }
     return url;
 }
@@ -98,15 +153,54 @@ void ShowHelpUseCase::addHelpTopicSource(HelpTopicSource source)
     if (source) { m_helpTopicSources.push_back(std::move(source)); }
 }
 
+void ShowHelpUseCase::addPlugin(const PluginId& id, const QUrl& helpBaseUrl)
+{
+    m_plugins[id] = PluginHelp{.baseUrl = helpBaseUrl, .topics = {}};
+}
+
+void ShowHelpUseCase::declarePluginHelpTopic(const PluginId& id,
+                                             const HelpTopicId& topic)
+{
+    const auto it = m_plugins.find(id);
+    if (it == m_plugins.end() || topic.isEmpty()) { return; }
+    it->second.topics.push_back(topic);
+}
+
+void ShowHelpUseCase::removePlugin(const PluginId& id)
+{
+    m_plugins.erase(id);
+}
+
 std::vector<HelpTopicId> ShowHelpUseCase::declaredHelpTopics() const
 {
-    std::set<HelpTopicId> topics;
+    std::vector<HelpTopicId> topics;
+    for (const auto& [topic, owner] : resolvedDeclaredHelpTopics()) {
+        if (!owner) { topics.push_back(topic); }
+    }
+    return topics;
+}
+
+std::vector<HelpTopicId> ShowHelpUseCase::declaredHelpTopics(
+    const PluginId& id) const
+{
+    std::vector<HelpTopicId> topics;
+    for (const auto& [topic, owner] : resolvedDeclaredHelpTopics()) {
+        if (owner == id) { topics.push_back(topic); }
+    }
+    return topics;
+}
+
+std::map<HelpTopicId, std::optional<PluginId>>
+ShowHelpUseCase::resolvedDeclaredHelpTopics() const
+{
+    std::map<HelpTopicId, std::optional<PluginId>> topics;
     for (const auto& declared : unresolvedDeclaredHelpTopics()) {
         if (auto resolved = resolvedHelpTopic(declared); !resolved.isEmpty()) {
-            topics.insert(std::move(resolved));
+            auto owner = siteOwner(resolved);
+            topics.emplace(std::move(resolved), std::move(owner));
         }
     }
-    return {topics.begin(), topics.end()};
+    return topics;
 }
 
 std::vector<HelpTopicId> ShowHelpUseCase::unresolvedDeclaredHelpTopics() const
@@ -122,6 +216,9 @@ std::vector<HelpTopicId> ShowHelpUseCase::unresolvedDeclaredHelpTopics() const
             if (!topic.isEmpty()) { topics.push_back(std::move(topic)); }
         }
     }
+    for (const auto& plugin : m_plugins | std::views::values) {
+        topics.insert(topics.end(), plugin.topics.begin(), plugin.topics.end());
+    }
     return topics;
 }
 
@@ -135,7 +232,8 @@ void ShowHelpUseCase::warnOnceIfUndeclared(const HelpTopicId& id) const
     m_warnedUndeclaredTopics.insert(id);
     m_logger->warn(
         "Context Help resolved to the Help Topic '{}', which was never "
-        "declared; declare it with ApplicationConfig::declareHelpTopic() so "
+        "declared; declare it with ApplicationConfig::declareHelpTopic(), or "
+        "a plugin's with PluginContext::declareHelpTopic(), so "
         "declaredHelpTopics() lists it",
         id.value().toStdString());
 }

@@ -70,6 +70,7 @@ namespace aide::test
                     .appearanceManager  = appearance,
                     .closeCheckRegistry = closeChecks,
                     .serviceRegistry    = services,
+                    .help               = session.help,
                     .createLogger       = [this](const std::string& name)
                         -> LoggerPtr { return pluginLogger(name); },
                     .installTranslations =

@@ -25,6 +25,10 @@
 #   vendor
 #   description, group, copyright, license   optional
 #   projectUrl, docsUrl                      optional, http or https
+#   helpBaseUrl  optional, http or https without ? or #: the plugin's help
+#                site, where its Help Topic <Plugin ID>/<rest> opens on
+#                <helpBaseUrl>/<rest>/. Without it, the plugin's Help Topics
+#                open on the client's help site
 #   dependencies optional, an array of the Plugins it needs, e.g.
 #                [{"id": "com.acme.core", "version": "1.2.0"},
 #                 {"id": "com.acme.charts", "optional": true}]
@@ -794,7 +798,7 @@ function(_aide_check_plugin_descriptor_field field type value out_problem)
     NOT
       field
         MATCHES
-        "^(id|name|version|vendor|description|group|projectUrl|docsUrl|copyright|license|requiresRestart)$"
+        "^(id|name|version|vendor|description|group|projectUrl|docsUrl|helpBaseUrl|copyright|license|requiresRestart)$"
   )
     set(problem "is unknown")
   endif()
@@ -837,6 +841,11 @@ function(_aide_check_plugin_descriptor_field field type value out_problem)
       OR value MATCHES "[\t\r\n]"
     )
       set(problem "must be an http or https URL, not '${value}'")
+    elseif(field STREQUAL "helpBaseUrl" AND value MATCHES "[?#]")
+      set(
+        problem
+        "must be an http or https URL without a query or fragment, not '${value}'"
+      )
     endif()
   endif()
   set(${out_problem} "${problem}" PARENT_SCOPE)

@@ -58,6 +58,7 @@ TEST_CASE("The Plugin Descriptor is read from the embedded metadata",
     REQUIRE(descriptor.description().isEmpty());
     REQUIRE(descriptor.group().isEmpty());
     REQUIRE(descriptor.projectUrl().isEmpty());
+    REQUIRE(descriptor.helpBaseUrl().isEmpty());
     REQUIRE(descriptor.docsUrl().isEmpty());
     REQUIRE(descriptor.copyright().isEmpty());
     REQUIRE(descriptor.license().isEmpty());
@@ -94,6 +95,7 @@ TEST_CASE("The optional fields of a Plugin Descriptor are read", "[Plugins]")
     fields["docsUrl"]     = "http://docs.acme.example/?plugin=my#start";
     fields["copyright"]   = "2026 Acme";
     fields["license"]     = "MIT";
+    fields["helpBaseUrl"] = "https://help.acme.example/myplugin";
 
     const auto result = read(fields);
 
@@ -108,6 +110,8 @@ TEST_CASE("The optional fields of a Plugin Descriptor are read", "[Plugins]")
             QUrl{"http://docs.acme.example/?plugin=my#start"});
     REQUIRE(descriptor.copyright() == "2026 Acme");
     REQUIRE(descriptor.license() == "MIT");
+    REQUIRE(descriptor.helpBaseUrl() ==
+            QUrl{"https://help.acme.example/myplugin"});
 }
 
 TEST_CASE("A Plugin Descriptor without a required field is invalid",
@@ -187,8 +191,9 @@ TEST_CASE("Plugin IDs of aIDE itself are reserved", "[Plugins]")
 
 TEST_CASE("A malformed optional field is ignored with a warning", "[Plugins]")
 {
-    const QString field = GENERATE("description", "group", "projectUrl",
-                                   "docsUrl", "copyright", "license");
+    const QString field =
+        GENERATE("description", "group", "projectUrl", "docsUrl", "helpBaseUrl",
+                 "copyright", "license");
     const QJsonValue value =
         GENERATE(QJsonValue{true}, QJsonValue{""}, QJsonValue{QJsonArray{}});
 
@@ -201,7 +206,7 @@ TEST_CASE("A malformed optional field is ignored with a warning", "[Plugins]")
 
 TEST_CASE("Only http and https URLs are accepted", "[Plugins]")
 {
-    const QString field = GENERATE("projectUrl", "docsUrl");
+    const QString field = GENERATE("projectUrl", "docsUrl", "helpBaseUrl");
     const QString url =
         GENERATE("file:///etc/passwd", "ftp://acme.example", "acme.example",
                  "javascript:alert(1)", "https://", "https://acme .example");
@@ -212,6 +217,20 @@ TEST_CASE("Only http and https URLs are accepted", "[Plugins]")
     REQUIRE(result.warnings.size() == 1);
     REQUIRE(result.descriptor.projectUrl().isEmpty());
     REQUIRE(result.descriptor.docsUrl().isEmpty());
+    REQUIRE(result.descriptor.helpBaseUrl().isEmpty());
+}
+
+TEST_CASE("A Help Base URL with a query or fragment is ignored", "[Plugins]")
+{
+    const QString url = GENERATE("https://help.acme.example/?plugin=my",
+                                 "https://help.acme.example/my#start");
+
+    const auto result = read(validFieldsAnd("helpBaseUrl", url));
+
+    REQUIRE(result.errors.empty());
+    REQUIRE(result.warnings.size() == 1);
+    REQUIRE(result.warnings.front().contains("helpBaseUrl"));
+    REQUIRE(result.descriptor.helpBaseUrl().isEmpty());
 }
 
 TEST_CASE("An unknown field of a Plugin Descriptor is ignored", "[Plugins]")

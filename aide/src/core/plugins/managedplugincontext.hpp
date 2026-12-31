@@ -18,6 +18,7 @@
 #include "pluginbanners.hpp"
 #include "pluginclosechecks.hpp"
 #include "plugincontributions.hpp"
+#include "pluginhelptopics.hpp"
 #include "pluginnotifications.hpp"
 #include "pluginservices.hpp"
 #include "pluginsettings.hpp"
@@ -39,6 +40,7 @@ namespace aide::core
     class CloseCheckRegistry;
     class ServiceRegistry;
     class SettingsPageRegistry;
+    class ShowHelpUseCase;
 
     /// What Plugins get access to, limited by their Plugin Contexts. The
     /// referenced objects must outlive the contexts.
@@ -56,6 +58,8 @@ namespace aide::core
         AppearanceManager& appearanceManager;
         CloseCheckRegistry& closeCheckRegistry;
         ServiceRegistry& serviceRegistry;
+        /// Opens the Plugins' Help Topics on their help sites.
+        ShowHelpUseCase& help;
         /// Returns the logger with the given name, the same one for the same
         /// name. Called on any thread.
         std::function<LoggerPtr(const std::string&)> createLogger;
@@ -124,6 +128,8 @@ namespace aide::core
 
         [[nodiscard]] ServicesInterface& services() override;
 
+        bool declareHelpTopic(const HelpTopicId& id) override;
+
     private:
         PluginDescriptor m_descriptor;
         // The Plugin ID as a level of HierarchicalIds, which don't copy it.
@@ -139,6 +145,7 @@ namespace aide::core
         PluginBanners m_banners;
         PluginAppearance m_appearance;
         PluginCloseChecks m_closeChecks;
+        PluginHelpTopics m_helpTopics;
         PluginServices m_services;
     };
 } // namespace aide::core

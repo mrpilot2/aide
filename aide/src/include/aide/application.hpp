@@ -11,6 +11,7 @@
 #include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/loggerinterface.hpp>
+#include <aide/pluginid.hpp>
 
 namespace aide
 {
@@ -192,6 +193,9 @@ namespace aide
          * The topic resolves to `<Help Base URL>/<topic-id>/` after any
          * remap from the ApplicationConfig, and is opened through the
          * config's UrlLauncherInterface (the OS launcher if none was set).
+         * After the remap, a topic `<Plugin ID>/<rest>` of a running Plugin
+         * with a "helpBaseUrl" in its plugin.json opens on
+         * `<helpBaseUrl>/<rest>/` instead.
          * @return false, launching nothing, when isHelpAvailable() is false;
          *         otherwise whether the launcher reported success.
          */
@@ -199,15 +203,17 @@ namespace aide
 
         /**
          * @brief Whether showHelp() would open a page for @p id.
-         * @return true when help is active (Feature::Help enabled and a Help
-         *         Base URL set) and the topic is non-empty and not disabled.
+         * @return true when Feature::Help is enabled, the topic is non-empty
+         *         and not disabled, and the site it opens on is known: the
+         *         Help Base URL, or a running Plugin's own help site.
          */
         [[nodiscard]] bool isHelpAvailable(const HelpTopicId& id) const;
 
         /**
          * @brief Opens Help Contents, the page at the Help Base URL itself.
-         * @return false, launching nothing, when help is inactive; otherwise
-         *         whether the launcher reported success.
+         * @return false, launching nothing, when Feature::Help is disabled
+         *         or no Help Base URL is set (Plugins' help sites don't
+         *         count); otherwise whether the launcher reported success.
          */
         bool showHelpContents();
 
@@ -215,13 +221,30 @@ namespace aide
          * @brief Every Help Topic the application can open, so a test can
          * check each one has a Help Page.
          *
-         * Collects the registered settings pages' topics and those declared
-         * with ApplicationConfig::declareHelpTopic(), drops disabled ones
-         * (checked against the declared ID), applies remaps one step, and
-         * returns the result sorted and de-duplicated. Independent of
-         * whether help is active (Feature::Help or a Help Base URL).
+         * Collects the registered settings pages' and Tool Windows' topics,
+         * those declared with ApplicationConfig::declareHelpTopic() and
+         * those the running Plugins declared with
+         * PluginContext::declareHelpTopic(), drops disabled ones (checked
+         * against the declared ID), applies remaps one step, and returns
+         * those that open on the client's help site, sorted and
+         * de-duplicated: with the topics of Plugins without a
+         * "helpBaseUrl" and Plugin topics remapped onto the client's site.
+         * Independent of whether help is active (Feature::Help or a Help
+         * Base URL).
          */
         [[nodiscard]] std::vector<HelpTopicId> declaredHelpTopics() const;
+
+        /**
+         * @brief The topics of declaredHelpTopics() that open on the help
+         * site of the running Plugin @p id instead, so the Plugin's tests
+         * can check each one has a Help Page.
+         *
+         * Full IDs after the remap, `<Plugin ID>/<rest>`, whose Help Page is
+         * `<helpBaseUrl>/<rest>/`. Empty if the Plugin isn't running or has
+         * no "helpBaseUrl".
+         */
+        [[nodiscard]] std::vector<HelpTopicId> declaredHelpTopics(
+            const PluginId& id) const;
 
     private:
         static bool isOrganizationNameSet();

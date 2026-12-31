@@ -151,6 +151,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/actions/menucontributiontest.cpp
       core/appearance/platformiconbaselinetest.cpp
       core/help/builtinhelptopicstest.cpp
+      core/help/pluginhelptopicstest.cpp
       core/help/showhelpusecasetest.cpp
       core/logging/loggerfactorytest.cpp
       core/logging/showloginfilemanagerusecasetest.cpp
@@ -170,6 +171,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/plugincontextappearancetest.cpp
       core/plugins/plugincontextbannerstest.cpp
       core/plugins/plugincontextclosecheckstest.cpp
+      core/plugins/plugincontexthelptest.cpp
       core/plugins/plugincontextnotificationstest.cpp
       core/plugins/plugincontextreservedtest.cpp
       core/plugins/plugincontextservicestest.cpp
@@ -397,6 +399,14 @@ if(BUILD_SHARED_LIBS)
     SOURCES plugins/contributing/contributingplugin.cpp
   )
   aide_add_plugin(
+    aide_test_plugin_helped
+    SDK AideTest::aide_test_plugin_sdk
+    DESCRIPTOR plugins/helped/plugin.json
+    CLASS aide::test::HelpedPlugin
+    HEADER plugins/helped/helpedplugin.hpp
+    SOURCES plugins/helped/helpedplugin.cpp
+  )
+  aide_add_plugin(
     aide_test_plugin_services
     SDK AideTest::aide_test_plugin_sdk
     DESCRIPTOR plugins/services/plugin.json
@@ -440,6 +450,7 @@ if(BUILD_SHARED_LIBS)
     aide_test_plugin_minimal
     aide_test_plugin_contributing
     aide_test_plugin_failing
+    aide_test_plugin_helped
     aide_test_plugin_incompatible
     aide_test_plugin_services
   )
@@ -523,6 +534,7 @@ if(BUILD_SHARED_LIBS)
     ut.aide.plugins
     PRIVATE
       application/crashrecoveryapplicationtest.cpp
+      application/pluginhelpapplicationtest.cpp
       application/pluginsapplicationtest.cpp
       $<$<TARGET_EXISTS:aide_test_plugin_translated>:application/plugintranslationsapplicationtest.cpp>
   )

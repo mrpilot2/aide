@@ -44,6 +44,8 @@ namespace aide
             QString group;
             QUrl projectUrl;
             QUrl docsUrl;
+            /// Where the Plugin's Help Topics open; see helpBaseUrl().
+            QUrl helpBaseUrl;
             QString copyright;
             QString license;
             std::vector<PluginDependency> dependencies;
@@ -80,6 +82,16 @@ namespace aide
 
         /// An http or https URL; not the Plugin's Help Base URL.
         [[nodiscard]] const QUrl& docsUrl() const;
+
+        /**
+         * @brief The Plugin's Help Base URL: an http or https URL without a
+         * query or fragment, or empty.
+         *
+         * The Plugin's Help Topic `<Plugin ID>/<rest>` opens on
+         * `<helpBaseUrl>/<rest>/`; without it, on the client's help site at
+         * `<client Help Base URL>/<Plugin ID>/<rest>/`.
+         */
+        [[nodiscard]] const QUrl& helpBaseUrl() const;
 
         [[nodiscard]] const QString& copyright() const;
 

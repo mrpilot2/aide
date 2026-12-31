@@ -79,6 +79,7 @@ foreach(
     group
     projectUrl
     docsUrl
+    helpBaseUrl
     copyright
     license
     name[de]
@@ -111,18 +112,28 @@ foreach(
   check_field(REFUSED version "\"${version}\"" "\"version\" must be")
 endforeach()
 
-foreach(field IN ITEMS projectUrl docsUrl)
-  foreach(
-    url
-    IN
-    ITEMS
-      "https://acme.example/a?b=c#d"
-      "http://acme.example"
-      "https://acme.example:8080/a%20b"
-      "https://acme.example?a=[1]&b=(2)"
-  )
+check_field(ACCEPTED helpBaseUrl "\"https://help.acme.example/a\"" "read")
+foreach(
+  url
+  IN
+  ITEMS "https://help.acme.example/?a=b" "https://help.acme.example/a#b"
+)
+  check_field(REFUSED helpBaseUrl "\"${url}\"" "\"helpBaseUrl\" must be")
+endforeach()
+
+foreach(field IN ITEMS projectUrl docsUrl helpBaseUrl)
+  foreach(url IN ITEMS "http://acme.example" "https://acme.example:8080/a%20b")
     check_field(ACCEPTED ${field} "\"${url}\"" "read")
   endforeach()
+  if(NOT field STREQUAL "helpBaseUrl")
+    foreach(
+      url
+      IN
+      ITEMS "https://acme.example/a?b=c#d" "https://acme.example?a=[1]&b=(2)"
+    )
+      check_field(ACCEPTED ${field} "\"${url}\"" "read")
+    endforeach()
+  endif()
   # aIDE would ignore these at run time.
   foreach(
     url

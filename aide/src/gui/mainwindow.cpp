@@ -122,10 +122,13 @@ void MainWindow::registerActions(
     menuHelp->setTitle(QApplication::tr("&Help", "MainWindow"));
 
     // Gating: not created, not registered, mirroring registerGatedHelpActions
-    // below - but gated on help being active (Feature::Help plus a Help Base
-    // URL) rather than on a Feature value of its own.
-    if (core::ShowHelpUseCase::isHelpActive(m_config)) {
+    // below - but gated on help rather than on a Feature value of its own:
+    // Help Contents needs the client's Help Base URL, while Context Help also
+    // opens the topics of plugins with their own help site.
+    if (core::ShowHelpUseCase::hasHelpContents(m_config)) {
         registerHelpContentsAction(menuHelp, actionRegistry);
+    }
+    if (core::ShowHelpUseCase::isHelpActive(m_config)) {
         registerContextHelpAction(actionRegistry);
     }
     registerGatedHelpActions(menuHelp, actionRegistry);
@@ -216,7 +219,7 @@ void MainWindow::registerWindowMenu(
 void MainWindow::registerHelpContentsAction(
     QMenu* menuHelp, const ActionRegistryInterfacePtr& actionRegistry)
 {
-    // Only called while help is active. It heads the Help menu and is
+    // Only called while Help Contents can open. It heads the Help menu and is
     // followed by a separator; no default shortcut, so it can only be bound
     // by the user in the Keymap.
     m_actionHelpContents = new QAction(tr("Help Contents"), this);

@@ -51,6 +51,7 @@ target_sources(
     plugins/pluginappearance.cpp
     plugins/pluginbanners.cpp
     plugins/pluginclosechecks.cpp
+    plugins/pluginhelptopics.cpp
     plugins/buildvalues.cpp
     plugins/contributiongate.cpp
     plugins/crashmarkers.cpp
