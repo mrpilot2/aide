@@ -101,3 +101,17 @@ TEST_CASE_METHOD(PluginManagerFixture,
                                         "destroy", "remove com.acme.a",
                                         "install com.acme.a", "start"});
 }
+
+TEST_CASE_METHOD(PluginManagerFixture,
+                 "Destroying the manager logs translations it can't remove",
+                 "[Plugins]")
+{
+    loader.addPlugin("/plugins", "com.acme.a");
+    auto manager = createManager();
+    REQUIRE(manager->startPlugins().empty());
+    failRemovingTranslations = true;
+
+    manager.reset();
+
+    REQUIRE(logger->hasErrorMentioning("no translator"));
+}

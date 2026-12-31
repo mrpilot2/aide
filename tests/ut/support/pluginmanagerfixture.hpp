@@ -79,6 +79,9 @@ namespace aide::test
                         },
                     .removeTranslations =
                         [this](const PluginId& id) {
+                            if (failRemovingTranslations) {
+                                throw std::runtime_error("no translator");
+                            }
                             translationEvents.push_back(
                                 "remove " + id.value().toStdString());
                         }},
@@ -132,6 +135,8 @@ namespace aide::test
         // "install <id>" and "remove <id>" of the plugins' translations; tests
         // may add the plugins' calls.
         std::vector<std::string> translationEvents;
+        // Makes removing translations throw "no translator".
+        bool failRemovingTranslations{false};
         std::shared_ptr<RecordingLogger> logger{
             std::make_shared<RecordingLogger>()};
         core::CloseCheckRegistry closeChecks{logger};
