@@ -534,6 +534,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#enable-or-disable-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable or disable a plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-restart-is-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a restart is required
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#plugin-details" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -661,6 +683,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#enable-or-disable-a-plugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Enable or disable a plugin
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-restart-is-required" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a restart is required
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#plugin-details" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -713,7 +757,8 @@
 <h1 id="plugins">Plugins</h1>
 <p>Plugins add features to the application. The <strong>Plugins</strong> page of the Settings
 dialog lists every plugin that the application found when it started, shows
-whether it runs and, if it doesn't, why not.</p>
+whether it runs and, if it doesn't, why not, and lets you enable and disable
+plugins.</p>
 <h2 id="open-the-page">Open the page</h2>
 <ol>
 <li>Choose the <strong>Settings</strong> action. It is usually in the <strong>File</strong> menu.</li>
@@ -730,15 +775,20 @@ whether it runs and, if it doesn't, why not.</p>
   belongs to, for example the tools for one kind of file.</li>
 <li><strong>Other</strong> comes last, with the plugins that name no group.</li>
 </ul>
-<p>Each row shows the plugin's name, version and vendor, and below them its
+<p>Each row shows a check box, the plugin's name, version and vendor, and below
+them its
 status, for example "Running" or "Not running — Needs Charts, which is
 disabled". The colour of the status tells running plugins, disabled plugins
 and problems apart at a glance. A plugin that is listed under its file name
 has no usable name.</p>
+<p>A <strong>changed, not applied</strong> tag marks a plugin whose check box you changed
+without applying the change yet, and a <strong>restart required</strong> tag a plugin whose
+change takes effect only after a restart.</p>
 <p>A <strong>Required by</strong> tag marks a plugin that the application needs. "Required by
 the application" means that the application itself requires it; "Required by"
 followed by plugin names means that those required plugins need it. A
-required plugin runs even if it was disabled.</p>
+required plugin runs even if it was disabled. Its check box is checked and
+can't be changed.</p>
 <h2 id="plugin-states">Plugin states</h2>
 <table>
 <thead>
@@ -776,6 +826,39 @@ required plugin runs even if it was disabled.</p>
 </table>
 <p>A plugin that the application requires but can't find is listed as "Not
 running — Not installed".</p>
+<h2 id="enable-or-disable-a-plugin">Enable or disable a plugin</h2>
+<ol>
+<li>Select or clear the check box in the plugin's row, or the <strong>Enabled</strong> check
+   box above its details.</li>
+<li>Choose <strong>Apply</strong> or <strong>OK</strong> to make the change. <strong>Cancel</strong> discards it.</li>
+</ol>
+<p>Until you apply them, an information banner above the list counts your
+changes, and each changed plugin is tagged "changed, not applied". The
+application keeps your choice when it restarts.</p>
+<p>Some changes affect other plugins, so the page asks before it makes them:</p>
+<ul>
+<li>Disabling a plugin that other running plugins need also stops those plugins,
+  for example "Disabling Charts also stops Pie." They stay enabled and start
+  again as soon as you enable the plugin they need.</li>
+<li>Enabling a plugin that needs disabled plugins asks "Also enable …?" for them.
+  Plugins it needs that can't run at all, for example because they aren't
+  installed, are listed as "These can't run: …".</li>
+</ul>
+<p>Confirm to change all of them; cancel to leave the check box as it was.</p>
+<p>Applied changes take effect immediately: a disabled plugin stops, and an
+enabled plugin starts. If a plugin fails to start, the page shows its error at
+once. A plugin that uses another one only if it is there restarts when you
+enable or disable that other plugin.</p>
+<h2 id="when-a-restart-is-required">When a restart is required</h2>
+<p>A change takes effect only after a restart of the application when a plugin it
+affects says that it starts and stops only with the application, or when a
+plugin can't stop right now, for example while it is saving a file. Then the
+application changes none of the affected plugins: it saves your choices, tags
+the plugins "restart required" and tells you why.</p>
+<p>A warning banner above the list names the plugins that need a restart. If the
+application can restart itself, the banner has a <strong>Restart Now</strong> button;
+otherwise quit and start the application yourself. If you switch a choice back
+before restarting, its "restart required" tag disappears.</p>
 <h2 id="plugin-details">Plugin details</h2>
 <p>Select a plugin to see its details on the right: its status and tags, its
 description, version, vendor, group and plugin ID, the plugins it depends on
@@ -793,7 +876,8 @@ the names of its plugins.</p>
 <h2 id="when-the-list-changes">When the list changes</h2>
 <p>The application looks for plugins only when it starts, so a plugin that you
 install or remove appears or disappears after a restart. While the page is
-open, it updates whenever a plugin starts, stops or fails.</p>
+open, it updates whenever a plugin starts, stops or fails, and keeps the
+changes you haven't applied yet.</p>
 
 
 
