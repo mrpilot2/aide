@@ -12,6 +12,7 @@ set_target_properties(
   AideCore
   AideGui
   AideLogger
+  AidePluginTesting
   AideUtils
   AideQt${QT_VERSION_MAJOR}Widgets
   PROPERTIES INSTALL_RPATH "${aide_own_folder}"
@@ -24,6 +25,7 @@ install(
     AideCore
     AideGui
     AideLogger
+    AidePluginTesting
     AideUtils
     AideQt${QT_VERSION_MAJOR}Widgets
   EXPORT AideTargets

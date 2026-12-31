@@ -30,6 +30,10 @@ aide_add_plugin(
 )
 aide_install_plugin(outoftree DESTINATION plugins)
 
+# The Plugin SDK package also brings the Plugin Test Host.
+add_executable(outoftree_test outoftreetest.cpp)
+aide_add_plugin_test(outoftree_test PLUGINS outoftree)
+
 # What the application compares, read from the generated metadata.
 file(
   GLOB metadata_files

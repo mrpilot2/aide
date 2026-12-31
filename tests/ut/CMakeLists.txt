@@ -604,6 +604,38 @@ if(BUILD_SHARED_LIBS)
   endif()
 endif()
 
+# The Plugin Test Host, as plugin authors and clients use it.
+if(BUILD_SHARED_LIBS)
+  add_executable(ut.aide.plugintesthost plugintesting/plugintesthosttest.cpp)
+  aide_add_plugin_test(
+    ut.aide.plugintesthost
+    PLUGINS
+      aide_test_plugin_contributing
+      aide_test_plugin_helped
+      aide_test_plugin_services
+  )
+  target_link_libraries(
+    ut.aide.plugintesthost
+    PRIVATE
+      aide_catch_main_application
+      aide_test_mocks
+      Qt::Core
+      aide_coverage
+      aide_options
+      aide_warnings
+      aide_catch2_warnings
+  )
+  if(APPLE)
+    add_custom_command(
+      TARGET ut.aide.plugintesthost
+      POST_BUILD
+      COMMAND
+        ${CMAKE_INSTALL_NAME_TOOL} -add_rpath "${Qt6_DIR}/../../"
+        $<TARGET_FILE:ut.aide.plugintesthost>
+    )
+  endif()
+endif()
+
 # Lets tests tell whether plugins are available: they need a shared aIDE.
 if(BUILD_SHARED_LIBS)
   target_compile_definitions(ut.aide PRIVATE AIDE_TEST_SHARED_AIDE)
@@ -648,6 +680,7 @@ aide_discover_unit_tests(ut.aide)
 aide_discover_unit_tests(ut.aide.application)
 if(TARGET ut.aide.plugins)
   aide_discover_unit_tests(ut.aide.plugins)
+  aide_discover_unit_tests(ut.aide.plugintesthost)
 endif()
 
 # In the source tree, or next to the installed package's configuration.
@@ -677,9 +710,18 @@ add_test(
     ${CMAKE_CURRENT_SOURCE_DIR}/plugins/installargumentstest.cmake
 )
 
+add_test(
+  NAME "aide_add_plugin_test() refuses what isn't a test of plugins"
+  COMMAND
+    ${CMAKE_COMMAND} -DHELPERS=${aide_plugin_helpers}
+    -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/plugintestarguments -P
+    ${CMAKE_CURRENT_SOURCE_DIR}/plugins/plugintestargumentstest.cmake
+)
+
 # The Plugin SDK package as plugin authors use it: install it, then build a
-# plugin with it in a project of its own. Linux only: finding aIDE and its
-# dependencies from another project isn't set up for the others.
+# plugin with it in a project of its own and test it with the Plugin Test Host.
+# Linux only: finding aIDE and its dependencies from another project isn't set
+# up for the others.
 if(BUILD_SHARED_LIBS AND UNIX AND NOT APPLE)
   set(installed_sdk "${CMAKE_CURRENT_BINARY_DIR}/installed-plugin-sdk")
   # aIDE's package: the installed one, or the one in the build tree.
@@ -698,8 +740,19 @@ if(BUILD_SHARED_LIBS AND UNIX AND NOT APPLE)
     "The test Plugin SDK is installed"
     PROPERTIES FIXTURES_SETUP installed_plugin_sdk
   )
+  # A sanitized aIDE needs the sanitizer runtime in the test executable too.
+  set(sanitizer_link_flags "")
+  if(TARGET aide_options)
+    get_target_property(link_options aide_options INTERFACE_LINK_OPTIONS)
+    foreach(link_option IN LISTS link_options)
+      if(link_option MATCHES "^-fsanitize")
+        list(APPEND sanitizer_link_flags "${link_option}")
+      endif()
+    endforeach()
+  endif()
+  list(JOIN sanitizer_link_flags " " sanitizer_link_flags)
   add_test(
-    NAME "A plugin builds against the installed Plugin SDK"
+    NAME "A plugin builds and is tested against the installed Plugin SDK"
     COMMAND
       ${CMAKE_CTEST_COMMAND} --build-and-test
       ${CMAKE_CURRENT_SOURCE_DIR}/plugins/outoftree
@@ -710,11 +763,16 @@ if(BUILD_SHARED_LIBS AND UNIX AND NOT APPLE)
       -DCMAKE_PREFIX_PATH=${installed_sdk} -DAideQt6_DIR=${aide_package_dir}
       -Dspdlog_DIR=${spdlog_DIR} -Dfmt_DIR=${fmt_DIR}
       -Dqtadvanceddocking-qt6_DIR=${qtadvanceddocking-qt6_DIR}
-      -DQt6_DIR=${Qt6_DIR}
+      -DQt6_DIR=${Qt6_DIR} "-DCMAKE_EXE_LINKER_FLAGS=${sanitizer_link_flags}"
+      --test-command outoftree_test
   )
   set_tests_properties(
-    "A plugin builds against the installed Plugin SDK"
-    PROPERTIES FIXTURES_REQUIRED installed_plugin_sdk
+    "A plugin builds and is tested against the installed Plugin SDK"
+    PROPERTIES
+      FIXTURES_REQUIRED installed_plugin_sdk
+      # What tools/sanitizerdefaults.cpp sets for aIDE's own tests: plugin
+      # libraries are never unloaded.
+      ENVIRONMENT "ASAN_OPTIONS=detect_odr_violation=0:detect_leaks=0"
   )
 endif()
 

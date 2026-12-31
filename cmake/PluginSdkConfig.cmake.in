@@ -4,7 +4,8 @@
 include(CMakeFindDependencyMacro)
 
 # Plugins only run with exactly the aIDE they were built with. Its package finds
-# Qt and provides aide_add_plugin() and aide_install_plugin().
+# Qt and provides aide_add_plugin(), aide_install_plugin(), aide_add_plugin_test()
+# and the Plugin Test Host.
 find_dependency(AideQt6 @aide_version@ EXACT CONFIG)
 
 include("${CMAKE_CURRENT_LIST_DIR}/@package@Targets.cmake")
