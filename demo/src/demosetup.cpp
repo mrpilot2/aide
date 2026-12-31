@@ -196,7 +196,7 @@ namespace demo
 
         // Plugins need a shared aIDE. The demo's are built into the folder
         // "plugins" next to its executable, against the demo's Plugin SDK
-        // (demo/sdk).
+        // (demo/sdk). "Samples" is the "group" in their plugin.json.
 #ifdef AIDE_DEMO_PLUGINS
         if (aide::ApplicationConfig::isAvailable(
                 aide::ApplicationConfig::Feature::Plugins)) {

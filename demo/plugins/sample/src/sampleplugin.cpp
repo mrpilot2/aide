@@ -5,7 +5,6 @@
 #include <QPlainTextEdit>
 #include <QString>
 
-#include <aide/helptopicid.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/notification.hpp>
 #include <aide/notificationdisplaytype.hpp>
@@ -16,31 +15,23 @@
 #include <demo/workspaceservice.hpp>
 #include <sample/notesservice.hpp>
 
+#include "samplehelptopics.hpp"
 #include "samplenotes.hpp"
 #include "samplesettingspage.hpp"
 
 using aide::CloseCheckAnswer;
-using aide::HelpTopicId;
 using aide::PluginContext;
 using aide::PluginStartResult;
+using sample::notesHelpTopic;
 using sample::SamplePlugin;
+using sample::settingsHelpTopic;
 
 namespace
 {
-    // The Help Topics, whose pages are at the plugin's helpBaseUrl:
-    // demo/help/docs/plugins/sample/ in the demo's help site.
-    const HelpTopicId& notesHelpTopic()
+    // The group of the plugin's notifications.
+    aide::HierarchicalId notificationGroupId(const PluginContext& context)
     {
-        static const HelpTopicId topic{
-            QStringLiteral("org.aide.demo.sample/notes")};
-        return topic;
-    }
-
-    const HelpTopicId& settingsHelpTopic()
-    {
-        static const HelpTopicId topic{
-            QStringLiteral("org.aide.demo.sample/settings")};
-        return topic;
+        return context.makeId("notifications");
     }
 
     void declareHelpTopics(PluginContext& context)
@@ -51,8 +42,8 @@ namespace
 
     void postNotification(PluginContext& context)
     {
-        aide::Notification notification;
-        notification.groupId = context.makeId("notifications");
+        aide::Notification notification{};
+        notification.groupId = notificationGroupId(context);
         notification.title   = SamplePlugin::tr("Sample");
         notification.content =
             SamplePlugin::tr("The Sample plugin posted this notification.");
@@ -76,7 +67,7 @@ PluginStartResult SamplePlugin::start(PluginContext& context)
     context.services().publish<NotesService>(*m_notes);
 
     context.notifications().registerGroup(
-        {.id                 = context.makeId("notifications"),
+        {.id                 = notificationGroupId(context),
          .displayName        = tr("Sample"),
          .defaultDisplayType = aide::NotificationDisplayType::Balloon,
          .logByDefault       = true});
@@ -92,6 +83,9 @@ PluginStartResult SamplePlugin::start(PluginContext& context)
 
 void SamplePlugin::stop()
 {
+    // Turning the plugin off keeps the note, like quitting after the Close
+    // Check's "Save".
+    if (m_notes->isModified()) { m_notes->save(); }
     // The workspace is valid until stop() returns, so undo them now.
     m_projectItems.clear();
     m_workspace = nullptr;
@@ -106,15 +100,17 @@ void SamplePlugin::addActions(PluginContext& context)
                                        auto onTriggered) {
         const auto& action =
             m_actions.emplace_back(std::make_unique<QAction>(text));
-        QObject::connect(action.get(), &QAction::triggered, onTriggered);
+        QObject::connect(action.get(), &QAction::triggered, action.get(),
+                         onTriggered);
         const auto id = context.makeId(name);
         context.actions().registerAction(action.get(), id);
         context.menus().addActionToMenu(menu, id);
     };
 
     // The context stays valid while the actions can be triggered: aIDE
-    // removes them after stop().
+    // removes them after stop(), which forgets the workspace.
     add("say-hello", tr("Say Hello"), [this, &context] {
+        if (m_workspace == nullptr) { return; }
         m_workspace->showMessage(
             SampleSettingsPage::greeting(context.versionableSettings()));
     });
@@ -186,6 +182,7 @@ void SamplePlugin::addCloseCheck(PluginContext& context)
 
 void SamplePlugin::addProjectItem()
 {
+    if (m_workspace == nullptr) { return; }
     ++m_projectItemCount;
     m_projectItems.push_back(m_workspace->registerProjectItem(
         QStringLiteral("sample-%1.txt").arg(m_projectItemCount)));
