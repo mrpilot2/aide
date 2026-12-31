@@ -386,7 +386,7 @@ TEST_CASE("Enabling a plugin asks to enable its disabled dependencies",
          disabled(dependent("com.acme.pie", "Pie", "com.acme.missing"))}};
     PluginsSettingsPage page{plugins, plugins, sameName,
                              std::make_shared<MockUrlLauncher>()};
-    auto& prompts = fakePrompts(page);
+    const auto& prompts = fakePrompts(page);
 
     SECTION("confirming enables the whole set")
     {
@@ -413,7 +413,7 @@ TEST_CASE("Apply shows why changes wait for a restart and start failures",
     auto plugins = twoPlugins();
     PluginsSettingsPage page{plugins, plugins, sameName,
                              std::make_shared<MockUrlLauncher>()};
-    auto& prompts = fakePrompts(page);
+    const auto& prompts = fakePrompts(page);
     plugins.setNextResult(AppliedChoices{
         .restartReasons = {"Grep can't stop now: Searching"},
         .startFailures  = {withState(pluginRecord("com.acme.pie", "Pie"),
