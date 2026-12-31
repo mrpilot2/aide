@@ -53,7 +53,7 @@ namespace
             .toString();
     }
 
-    void select(PluginsSettingsPage& page, const char* id)
+    void selectPlugin(PluginsSettingsPage& page, const char* id)
     {
         auto& tree        = pluginTree(page);
         const auto& model = dynamic_cast<const PluginListModel&>(*tree.model());
@@ -107,7 +107,7 @@ TEST_CASE("The Plugins page shows the selected plugin's details",
     PluginsSettingsPage page{plugins, sameName,
                              std::make_shared<MockUrlLauncher>()};
 
-    select(page, "com.acme.pie");
+    selectPlugin(page, "com.acme.pie");
 
     REQUIRE(detailText(page).contains("Draws round charts"));
     REQUIRE(detailText(page).contains("com.acme.pie"));
@@ -119,7 +119,7 @@ TEST_CASE("The Plugins page opens a plugin's links with the URL launcher",
     const auto plugins  = twoPlugins();
     const auto launcher = std::make_shared<MockUrlLauncher>();
     PluginsSettingsPage page{plugins, sameName, launcher};
-    select(page, "com.acme.pie");
+    selectPlugin(page, "com.acme.pie");
 
     emit page.widget()->findChild<QTextBrowser*>()->anchorClicked(
         QUrl{"https://example.org/pie"});
@@ -133,7 +133,7 @@ TEST_CASE("The Plugins page follows Plugin State changes",
     auto plugins = twoPlugins();
     PluginsSettingsPage page{plugins, sameName,
                              std::make_shared<MockUrlLauncher>()};
-    select(page, "com.acme.pie");
+    selectPlugin(page, "com.acme.pie");
 
     plugins.changeState(PluginId{"com.acme.pie"}, PluginState::Failed,
                         "start() failed");
