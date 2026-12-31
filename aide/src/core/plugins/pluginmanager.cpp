@@ -1096,10 +1096,19 @@ void PluginManager::destroy(Entry& entry) const
     entry.context.reset();
     entry.dependencies.clear();
     // Last: the plugin's destructor may still translate.
-    if (entry.hasTranslations) {
-        entry.hasTranslations = false;
-        if (m_contextResources.removeTranslations) {
+    if (std::exchange(entry.hasTranslations, false) &&
+        m_contextResources.removeTranslations) {
+        // Mustn't throw: the manager's destructor gets here.
+        try {
             m_contextResources.removeTranslations(entry.record.descriptor.id());
+        }
+        catch (const std::exception& e) {
+            m_logger->error("Couldn't remove the translations of plugin {}: {}",
+                            idOf(entry.record), e.what());
+        }
+        catch (...) {
+            m_logger->error("Couldn't remove the translations of plugin {}",
+                            idOf(entry.record));
         }
     }
 }
