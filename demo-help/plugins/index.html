@@ -556,6 +556,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#crash-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crash recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-without-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start without plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#plugin-details" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -705,6 +727,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#crash-recovery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Crash recovery
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-without-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start without plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#plugin-details" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -825,7 +869,9 @@ can't be changed.</p>
 </tbody>
 </table>
 <p>A plugin that the application requires but can't find is listed as "Not
-running — Not installed".</p>
+running — Not installed". A plugin that you chose to skip after a crash is
+listed as "Not running — Skipped after a crash" until the application starts
+again.</p>
 <h2 id="enable-or-disable-a-plugin">Enable or disable a plugin</h2>
 <ol>
 <li>Select or clear the check box in the plugin's row, or the <strong>Enabled</strong> check
@@ -859,6 +905,46 @@ the plugins "restart required" and tells you why.</p>
 application can restart itself, the banner has a <strong>Restart Now</strong> button;
 otherwise quit and start the application yourself. If you switch a choice back
 before restarting, its "restart required" tag disappears.</p>
+<h2 id="crash-recovery">Crash recovery</h2>
+<p>If the application closes unexpectedly while a plugin is starting, stopping or
+doing other work for the application, the application names that plugin the
+next time it starts, before it starts any plugin. For each plugin it names,
+choose one of these:</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disable</strong></td>
+<td>The plugin doesn't run until you enable it again on the Plugins page. This is the default.</td>
+</tr>
+<tr>
+<td><strong>Skip this time</strong></td>
+<td>The plugin doesn't run until the application starts again, or until you disable and enable it again on the Plugins page; plugins that need it don't run either. It stays enabled.</td>
+</tr>
+<tr>
+<td><strong>Keep enabled</strong></td>
+<td>The plugin runs as usual. Choose this if you think that the plugin wasn't the cause, for example after a power cut.</td>
+</tr>
+</tbody>
+</table>
+<p>Choose <strong>Continue</strong> to go on. A plugin that the application requires can't be
+disabled: you can only skip it this time or keep it.</p>
+<p>If the plugin has been updated since, the application asks nothing and starts
+the new version.</p>
+<h2 id="start-without-plugins">Start without plugins</h2>
+<p>If a plugin keeps the application from starting at all, start the application
+without plugins. How you do this depends on the application, for example with a
+command-line option. Then no plugin runs, not even the ones the application
+requires, and the application asks nothing about earlier crashes.</p>
+<p>The Plugins page shows a banner that says that the application started without
+plugins. You can still enable and disable plugins there: your changes are saved
+and tagged "restart required", and they take effect when you start the
+application normally again.</p>
 <h2 id="plugin-details">Plugin details</h2>
 <p>Select a plugin to see its details on the right: its status and tags, its
 description, version, vendor, group and plugin ID, the plugins it depends on
