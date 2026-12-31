@@ -49,6 +49,28 @@ app.translator()->addAdditionalTranslationFilePath(
 
 ---
 
+## Installing translations without offering their languages
+
+`installTranslations()` loads translations like `addAdditionalTranslationFilePath()`, but their languages don't appear in `getAvailableTranslations()`. aIDE uses it for the translations compiled into Plugins (see [Writing a Plugin](../fundamentals/application-config.md#writing-a-plugin)).
+
+```cpp
+app.translator()->installTranslations(QDir(":/extra_translations"), QString("extra"));
+```
+
+It looks for the languages of `QLocale().uiLanguages()` up to the first English one, because aIDE's own texts are English: with the UI languages English, then German, the texts stay English even if there is an `extra_de.qm`. If none of those languages has a file, nothing is installed and nothing is logged.
+
+## Removing translations
+
+`removeTranslations()` removes the translations installed for a directory and base file name, by either function, and drops their languages from `getAvailableTranslations()`. Removing what was never installed does nothing.
+
+```cpp
+app.translator()->removeTranslations(QDir(":/extra_translations"), QString("extra"));
+```
+
+Registering the same directory and base file name again replaces the translations installed for them.
+
+---
+
 ## Querying available translations
 
 To retrieve the set of locales for which translations are available (useful for a language selection UI):
@@ -60,7 +82,7 @@ for (const auto& locale : available) {
 }
 ```
 
-Each entry is a display name, "Language (Territory)", built from the locale in the file name. The set covers the translation files you registered; if none are found, it lists aIDE's own.
+Each entry is a display name, "Language (Territory)", built from the locale in the file name. The set covers the translation files you registered with `addAdditionalTranslationFilePath()`; if none are found, it lists aIDE's own. Plugins never add languages to it.
 
 ---
 

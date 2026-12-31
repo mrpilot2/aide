@@ -8,6 +8,7 @@
 #include <utility>
 
 #include <QString>
+#include <QStringList>
 #include <QTranslator>
 
 #include <aide/gui/translatorinterface.hpp>
@@ -17,6 +18,12 @@ class QDir;
 
 namespace aide::gui
 {
+    /// The UI languages, e.g. of QLocale().uiLanguages(), before the first
+    /// English one. aIDE ships English texts, so its own lookup ends there;
+    /// installTranslations() looks for the languages before it only.
+    [[nodiscard]] QStringList languagesBeforeEnglish(
+        const QStringList& uiLanguages);
+
     class ApplicationTranslator : public TranslatorInterface
     {
     public:
