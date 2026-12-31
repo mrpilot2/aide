@@ -72,6 +72,11 @@ const QUrl& PluginDescriptor::docsUrl() const
     return m_data->optional.docsUrl;
 }
 
+const QUrl& PluginDescriptor::helpBaseUrl() const
+{
+    return m_data->optional.helpBaseUrl;
+}
+
 const QString& PluginDescriptor::copyright() const
 {
     return m_data->optional.copyright;

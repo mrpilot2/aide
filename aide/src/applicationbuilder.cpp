@@ -196,6 +196,7 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                 .appearanceManager  = m_appearanceManager,
                 .closeCheckRegistry = m_closeCheckRegistry,
                 .serviceRegistry    = m_serviceRegistry,
+                .help               = m_showHelpUseCase,
                 .createLogger =
                     [](const std::string& name) { return setupLogger(name); },
                 // The translator outlives the plugins it translates.

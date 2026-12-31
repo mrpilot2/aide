@@ -1,0 +1,7 @@
+{
+  "id": "test.helped",
+  "name": "Helped",
+  "version": "1.0.0",
+  "vendor": "aIDE tests",
+  "helpBaseUrl": "https://help.example/helped"
+}

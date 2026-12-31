@@ -19,6 +19,7 @@ using aide::Application;
 using aide::ApplicationBuilder;
 using aide::HelpTopicId;
 using aide::LoggerPtr;
+using aide::PluginId;
 using aide::gui::TranslatorInterface;
 
 // NOLINTNEXTLINE
@@ -175,6 +176,12 @@ bool Application::showHelpContents()
 std::vector<HelpTopicId> Application::declaredHelpTopics() const
 {
     return m_appBuilder->showHelpUseCase().declaredHelpTopics();
+}
+
+std::vector<HelpTopicId> Application::declaredHelpTopics(
+    const PluginId& id) const
+{
+    return m_appBuilder->showHelpUseCase().declaredHelpTopics(id);
 }
 
 bool Application::enableNotificationsToolWindow(

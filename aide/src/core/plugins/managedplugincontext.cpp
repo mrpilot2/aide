@@ -12,6 +12,7 @@ using aide::ActionContributionsInterface;
 using aide::AppearanceContributionsInterface;
 using aide::BannerContributionsInterface;
 using aide::CloseCheckRegistryInterface;
+using aide::HelpTopicId;
 using aide::HierarchicalId;
 using aide::LoggerPtr;
 using aide::MenuContributionsInterface;
@@ -56,6 +57,7 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
     , m_appearance{m_gate, m_resources.appearanceManager}
     , m_closeChecks{m_gate, m_resources.closeCheckRegistry,
                     closeCheckPrecedence}
+    , m_helpTopics{m_gate, m_resources.help, m_descriptor}
     , m_services{m_gate, m_resources.serviceRegistry, std::move(dependencies)}
 {}
 
@@ -70,6 +72,7 @@ void ManagedPluginContext::removeContributions()
     m_contributions.removeAll();
     m_settingsPages.removeAll();
     m_appearance.removeAll();
+    m_helpTopics.removeAll();
     // Last: what runs while the rest is removed may still use them.
     m_services.removeAll();
 }
@@ -157,4 +160,9 @@ CloseCheckRegistryInterface& ManagedPluginContext::closeChecks()
 ServicesInterface& ManagedPluginContext::services()
 {
     return m_services;
+}
+
+bool ManagedPluginContext::declareHelpTopic(const HelpTopicId& id)
+{
+    return m_helpTopics.declareHelpTopic(id);
 }

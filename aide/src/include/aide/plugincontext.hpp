@@ -7,6 +7,7 @@
 #include <aide/appearancecontributionsinterface.hpp>
 #include <aide/bannercontributionsinterface.hpp>
 #include <aide/closecheckregistryinterface.hpp>
+#include <aide/helptopicid.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/loggerinterface.hpp>
 #include <aide/menucontributionsinterface.hpp>
@@ -173,6 +174,22 @@ namespace aide
          * Its Services are withdrawn after its stop() or a failed start().
          */
         [[nodiscard]] virtual ServicesInterface& services() = 0;
+
+        /**
+         * @brief Declares the Help Topic @p id, which the Plugin's widgets,
+         * settings pages or Tool Windows use, so that
+         * Application::declaredHelpTopics() lists it.
+         *
+         * @p id must be `<Plugin ID>/<rest>`; others are refused and logged
+         * as errors. With a "helpBaseUrl" in its plugin.json, the Plugin's
+         * topics open on `<helpBaseUrl>/<rest>/`, otherwise on the client's
+         * help site at `<client Help Base URL>/<Plugin ID>/<rest>/`, in both
+         * cases after the client's remaps, and not at all if the client
+         * disabled them. The declarations are removed when the Plugin is
+         * stopped.
+         * @return whether @p id was declared.
+         */
+        virtual bool declareHelpTopic(const HelpTopicId& id) = 0;
     };
 } // namespace aide
 

@@ -59,6 +59,13 @@ namespace
                 url.scheme() == QLatin1String{"https"});
     }
 
+    // A web URL that paths can be appended to.
+    bool isHelpBaseUrl(const QString& text)
+    {
+        const QUrl url{text, QUrl::StrictMode};
+        return isWebUrl(text) && !url.hasQuery() && !url.hasFragment();
+    }
+
     // The JSON text of the value.
     QString toText(const QJsonValue& value)
     {
@@ -331,8 +338,10 @@ namespace
                 QUrl{reader.optional(QStringLiteral("projectUrl"), isWebUrl)},
             .docsUrl =
                 QUrl{reader.optional(QStringLiteral("docsUrl"), isWebUrl)},
-            .copyright = reader.optional(QStringLiteral("copyright"), isText),
-            .license   = reader.optional(QStringLiteral("license"), isText),
+            .helpBaseUrl = QUrl{reader.optional(QStringLiteral("helpBaseUrl"),
+                                                isHelpBaseUrl)},
+            .copyright   = reader.optional(QStringLiteral("copyright"), isText),
+            .license     = reader.optional(QStringLiteral("license"), isText),
             .dependencies = reader.dependencies(id),
             .requiresRestart =
                 reader.optionalFlag(QStringLiteral("requiresRestart"))};

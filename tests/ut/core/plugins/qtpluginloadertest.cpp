@@ -108,6 +108,8 @@ TEST_CASE("The plugin loader reads the descriptor of a real library",
     REQUIRE(descriptor.projectUrl() == QUrl{"https://example.com/minimal"});
     REQUIRE(descriptor.docsUrl() ==
             QUrl{"http://example.com/minimal/docs?page=1#top"});
+    REQUIRE(descriptor.helpBaseUrl() ==
+            QUrl{"https://example.com/minimal/help"});
     REQUIRE(descriptor.copyright() == "2026 aIDE; @PROJECT_NAME@");
     REQUIRE(descriptor.license() == "MIT");
 }
@@ -152,6 +154,7 @@ TEST_CASE("A plugin library with an unusable descriptor is listed, not loaded",
                            .appearanceManager     = appearance,
                            .closeCheckRegistry    = closeChecks,
                            .serviceRegistry       = services,
+                           .help                  = session.help,
                            .createLogger          = {},
                            .installTranslations   = {},
                            .removeTranslations    = {}},
