@@ -361,11 +361,12 @@ aide::MenuContainerInterface* DockingToolWindowView::optionsMenu(
                : toolWindow->options->clientMenu();
 }
 
-void DockingToolWindowView::enableHelp(const HierarchicalId& id)
+void DockingToolWindowView::setHelpEnabled(const HierarchicalId& id,
+                                           bool enabled)
 {
     if (auto* toolWindow = entry(id);
         toolWindow != nullptr && toolWindow->options != nullptr) {
-        toolWindow->options->enableHelp();
+        toolWindow->options->setHelpEnabled(enabled);
     }
 }
 

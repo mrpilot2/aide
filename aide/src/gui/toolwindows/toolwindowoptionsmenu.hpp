@@ -28,7 +28,7 @@ namespace aide::gui
      * right-click on its title bar open.
      *
      * It is filled each time it opens: the client's entries (clientMenu()),
-     * a separator, View Mode, Move To, Resize, Remove from Sidebar and, once
+     * a separator, View Mode, Move To, Resize, Remove from Sidebar and, while
      * enabled, Help. What the user picks goes to the handlers.
      */
     class ToolWindowOptionsMenu : public QObject
@@ -71,8 +71,8 @@ namespace aide::gui
         [[nodiscard]] QAction* action() const;
         /// The client's part, which comes first.
         [[nodiscard]] MenuContainerInterface* clientMenu() const;
-        /// Adds Help as the last entry.
-        void enableHelp();
+        /// Adds Help as the last entry, or leaves it out.
+        void setHelpEnabled(bool enabled);
         /// Opens the options menu at @p globalPos.
         void popup(const QPoint& globalPos) const;
 

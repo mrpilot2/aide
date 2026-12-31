@@ -174,7 +174,7 @@ bool ToolWindowManager::add(const ToolWindowDescriptor& descriptor,
     m_view->addToolWindow(presented, action);
     if (content != nullptr) { m_view->setContent(descriptor.id(), content); }
     if (m_help.isHelpAvailable(descriptor.helpTopic())) {
-        m_view->enableHelp(descriptor.id());
+        m_view->setHelpEnabled(descriptor.id(), true);
     }
     m_view->setToolWindowPlace(descriptor.id(), initial.place);
     if (initial.viewMode != ToolWindowViewMode::DockPinned) {
@@ -424,6 +424,16 @@ aide::MenuContainerInterface* ToolWindowManager::optionsMenu(
 {
     if (entry(id) == nullptr) { return nullptr; }
     return m_view->optionsMenu(id);
+}
+
+void ToolWindowManager::refreshHelp()
+{
+    if (m_view == nullptr) { return; }
+    for (const auto& [name, entry] : m_entries) {
+        m_view->setHelpEnabled(
+            entry.descriptor.id(),
+            m_help.isHelpAvailable(entry.descriptor.helpTopic()));
+    }
 }
 
 std::vector<aide::HelpTopicId> ToolWindowManager::helpTopics() const

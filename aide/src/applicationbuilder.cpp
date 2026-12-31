@@ -134,6 +134,8 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
     m_settingsDialog->setController(m_settingsDialogController);
     m_showHelpUseCase.addHelpTopicSource(
         [this] { return m_toolWindowManager.helpTopics(); });
+    m_showHelpUseCase.setHelpSitesChangedHandler(
+        [this] { m_toolWindowManager.refreshHelp(); });
 
     m_mainWindowGeometryAndState.restoreGeometryAndState();
 

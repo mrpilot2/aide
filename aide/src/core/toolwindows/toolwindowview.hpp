@@ -182,8 +182,9 @@ namespace aide::core
         [[nodiscard]] virtual MenuContainerInterface* optionsMenu(
             const HierarchicalId& id) = 0;
 
-        /// Offers Help in the Tool Window's options menu.
-        virtual void enableHelp(const HierarchicalId& id) = 0;
+        /// Offers Help in the Tool Window's options menu, or stops offering
+        /// it.
+        virtual void setHelpEnabled(const HierarchicalId& id, bool enabled) = 0;
 
         /**
          * @brief The Window menu's commands whose shortcuts the view shows
