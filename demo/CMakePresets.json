@@ -1,0 +1,46 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "include": [
+    "../CMakePresets.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "ci-install-demo-unix-shared-release",
+      "inherits": [
+        "clang",
+        "shared",
+        "release",
+        "test-on-ci",
+        "platform-unix"
+      ],
+      "cacheVariables": {
+        "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/../conan_provider.cmake",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/../aide/build/install/ci-install-lib-unix-shared-release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-ci-install-demo-unix-shared-release",
+      "configurePreset": "ci-install-demo-unix-shared-release",
+      "jobs": 0,
+      "targets": [
+        "install"
+      ]
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "workflow-ci-install-demo-unix-shared-release",
+      "steps": [
+        { "type": "configure", "name": "ci-install-demo-unix-shared-release" },
+        { "type": "build", "name": "build-ci-install-demo-unix-shared-release" }
+      ]
+    }
+  ]
+}

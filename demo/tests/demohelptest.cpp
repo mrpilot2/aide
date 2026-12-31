@@ -16,6 +16,9 @@
 #include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/mainwindowinterface.hpp>
+#include <aide/pluginid.hpp>
+#include <aide/pluginlistinterface.hpp>
+#include <aide/pluginrecord.hpp>
 #include <aide/settings/settingspage.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 #include <aide/toolwindowdescriptor.hpp>
@@ -34,9 +37,41 @@ namespace
     // do not need mkdocs.
     constexpr const char* SITE_DIR_VARIABLE{"AIDE_DEMO_HELP_SITE_DIR"};
 
+    // The demo's Help Base URL, the root of the site.
+    constexpr const char* DEMO_HELP_URL{
+        "https://mrpilot2.github.io/aide/demo-help/"};
+
     bool contains(const std::vector<HelpTopicId>& topics, const char* id)
     {
         return std::ranges::find(topics, HelpTopicId{id}) != topics.end();
+    }
+
+    bool hasPage(const QString& siteDir, const QString& path)
+    {
+        return QFileInfo(QDir(siteDir).filePath(path + "/index.html")).isFile();
+    }
+
+    // The topics of the plugins with a help site of their own, a section of
+    // the demo's, that have no page where Context Help opens them.
+    QStringList pluginTopicsWithoutPage(DemoApplication& demo,
+                                        const QString& siteDir)
+    {
+        QStringList missing;
+        const QString root{DEMO_HELP_URL};
+        for (const auto& plugin : demo.app.plugins().plugins()) {
+            for (const auto& topic :
+                 demo.app.declaredHelpTopics(plugin.descriptor.id())) {
+                demo.browser->lastRequestedUrl.reset();
+                demo.app.showHelp(topic);
+                const auto url = QString::fromStdString(
+                    demo.browser->lastRequestedUrl.value_or(std::string{}));
+                if (!url.startsWith(root) ||
+                    !hasPage(siteDir, url.mid(root.size()))) {
+                    missing << topic.value();
+                }
+            }
+        }
+        return missing;
     }
 
     bool toolWindowsBuilt()
@@ -146,21 +181,35 @@ TEST_CASE("Every demo Help Topic has a page in the demo help site",
                 "site directory to run this check");
     }
 
-    const DemoApplication demo;
+    DemoApplication demo;
     const auto topics = demo.app.declaredHelpTopics();
     REQUIRE_FALSE(topics.empty());
 
     QStringList missing;
     for (const auto& topic : topics) {
-        const QFileInfo page(
-            QDir(siteDir).filePath(topic.value() + "/index.html"));
-        if (!page.isFile()) { missing << topic.value(); }
+        if (!hasPage(siteDir, topic.value())) { missing << topic.value(); }
     }
+    missing << pluginTopicsWithoutPage(demo, siteDir);
 
     INFO("site directory: " << siteDir.toStdString());
     INFO("Help Topics without a page: " << missing.join(", ").toStdString());
     REQUIRE(missing.isEmpty());
 }
+
+#ifdef AIDE_DEMO_PLUGINS
+TEST_CASE("Demo runs the Sample plugin with its help on the demo help site",
+          "[Application][Help]")
+{
+    const DemoApplication demo;
+    const aide::PluginId sampleId{"org.aide.demo.sample"};
+
+    const auto sample = demo.app.plugins().plugin(sampleId);
+    REQUIRE(sample.has_value());
+    // NOLINTNEXTLINE(bugprone-unchecked-optional-access)
+    REQUIRE(sample->state == aide::PluginState::Running);
+    REQUIRE_FALSE(demo.app.declaredHelpTopics(sampleId).empty());
+}
+#endif
 
 TEST_CASE("Demo Help Contents opens the root of the demo-help site",
           "[Application][Help]")

@@ -53,6 +53,20 @@ jobs:
         env:
           QT_QPA_PLATFORM: offscreen
 
+      # The demo on its own against the installed aIDE; installing it installs
+      # its Plugin SDK.
+      - name: "Shared Release: Install the demo's Plugin SDK"
+        working-directory: demo
+        run: cmake --workflow --preset workflow-ci-install-demo-unix-shared-release
+
+      # A plugin author's build: the Sample plugin as a project of its own,
+      # against the installed Plugin SDK, tested with the Plugin Test Host.
+      - name: "Shared Release: Build and test the Sample plugin out of tree"
+        working-directory: demo/plugins/sample
+        run: cmake --workflow --preset workflow-ci-install-test-sample-unix-shared-release
+        env:
+          QT_QPA_PLATFORM: offscreen
+
       - name: Upload Unit Test Results
         if: always()
         uses: actions/upload-artifact@v7

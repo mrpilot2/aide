@@ -8,6 +8,7 @@
 
 #include "colorschemereactor.hpp"
 #include "demosetup.hpp"
+#include "demoworkspace.hpp"
 #include "mockurllauncher.hpp"
 
 namespace demo::test
@@ -22,18 +23,27 @@ namespace demo::test
         }
     };
 
-    // The demo application exactly as main() builds it, except that URLs
-    // go to a mock launcher instead of the system browser.
+    // The demo application exactly as main() builds it, Plugins included,
+    // except that URLs go to a mock launcher instead of the system browser.
     struct DemoApplication : ApplicationNames
     {
+        // Not in the initializer list: parts is initialized before app.
+        DemoApplication()
+        {
+            parts = demo::setUpDemo(app);
+            demo::startPlugins(app);
+        }
+
         std::shared_ptr<aide::test::MockUrlLauncher> browser{
             std::make_shared<aide::test::MockUrlLauncher>()};
         int numberOfArgs{1};
         // NOLINTNEXTLINE(cppcoreguidelines-pro-type-const-cast)
         std::array<char*, 1> appName{{const_cast<char*>("aide_demo")}};
+        // Declared before the Application and so destroyed after it: the
+        // Plugins it stops use the demo's Services.
+        std::unique_ptr<demo::DemoParts> parts;
         aide::Application app{numberOfArgs, appName.data(),
                               demo::demoConfig(browser)};
-        std::unique_ptr<demo::ColorSchemeReactor> reactor{demo::setUpDemo(app)};
     };
 } // namespace demo::test
 

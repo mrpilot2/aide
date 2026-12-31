@@ -4,6 +4,10 @@ The **Project** tool window shows the files of a project as a tree. In the
 demo the tree is an example: it lists a few made-up files and doesn't read
 your disk, and opening a file does nothing.
 
+Plugins can add files of their own to the project, such as those of
+**Demo**, **Sample**, **Add Project Item**. They go away when the plugin is
+turned off.
+
 It sits on the left of the workspace and is open when the demo starts.
 
 ## Show or hide it
