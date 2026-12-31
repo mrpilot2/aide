@@ -221,17 +221,17 @@
     { "name": "build-client-unix-shared-debug",   "configurePreset": "client-unix-shared-debug",   "jobs": 0 },
     { "name": "build-client-unix-shared-release", "configurePreset": "client-unix-shared-release", "jobs": 0 },
 
-    { "name": "build-ci-strict-unix-static-debug",   "configurePreset": "ci-strict-unix-static-debug",   "jobs": 0 },
-    { "name": "build-ci-strict-unix-static-release", "configurePreset": "ci-strict-unix-static-release", "jobs": 0 },
-    { "name": "build-ci-strict-unix-shared-debug",   "configurePreset": "ci-strict-unix-shared-debug",   "jobs": 0 },
-    { "name": "build-ci-strict-unix-shared-release", "configurePreset": "ci-strict-unix-shared-release", "jobs": 0 },
+    { "name": "build-ci-strict-unix-static-debug",   "configurePreset": "ci-strict-unix-static-debug",   "jobs": 0, "nativeToolOptions": ["-k", "0"] },
+    { "name": "build-ci-strict-unix-static-release", "configurePreset": "ci-strict-unix-static-release", "jobs": 0, "nativeToolOptions": ["-k", "0"] },
+    { "name": "build-ci-strict-unix-shared-debug",   "configurePreset": "ci-strict-unix-shared-debug",   "jobs": 0, "nativeToolOptions": ["-k", "0"] },
+    { "name": "build-ci-strict-unix-shared-release", "configurePreset": "ci-strict-unix-shared-release", "jobs": 0, "nativeToolOptions": ["-k", "0"] },
 
     { "name": "build-ci-coverage-unix", "configurePreset": "ci-coverage-unix", "jobs": 0 },
 
-    { "name": "build-ci-static-unix-static-debug",   "configurePreset": "ci-static-unix-static-debug",   "jobs": 0 },
-    { "name": "build-ci-static-unix-static-release", "configurePreset": "ci-static-unix-static-release", "jobs": 0 },
-    { "name": "build-ci-static-unix-shared-debug",   "configurePreset": "ci-static-unix-shared-debug",   "jobs": 0 },
-    { "name": "build-ci-static-unix-shared-release", "configurePreset": "ci-static-unix-shared-release", "jobs": 0 },
+    { "name": "build-ci-static-unix-static-debug",   "configurePreset": "ci-static-unix-static-debug",   "jobs": 0, "nativeToolOptions": ["-k", "0"] },
+    { "name": "build-ci-static-unix-static-release", "configurePreset": "ci-static-unix-static-release", "jobs": 0, "nativeToolOptions": ["-k", "0"] },
+    { "name": "build-ci-static-unix-shared-debug",   "configurePreset": "ci-static-unix-shared-debug",   "jobs": 0, "nativeToolOptions": ["-k", "0"] },
+    { "name": "build-ci-static-unix-shared-release", "configurePreset": "ci-static-unix-shared-release", "jobs": 0, "nativeToolOptions": ["-k", "0"] },
 
     { "name": "build-ci-abi-check-unix-shared-debug", "configurePreset": "ci-abi-check-unix-shared-debug", "jobs": 0, "targets": ["generate_abi_compliance_report"] },
 

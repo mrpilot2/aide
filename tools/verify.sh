@@ -2,7 +2,9 @@
 # Verifies a change, cheapest check first:
 #   1. tools/tidy-changed.sh on the changed files (stops at the first error),
 #   2. the ci-strict preset build (warnings-as-errors, sanitizers) and its
-#      ctest run.
+#      ctest run. The build keeps going after an error (ninja -k 0), so
+#      one run reports every error that does not hide behind a failed
+#      dependency.
 # The dev preset is only configured, for its clang-tidy command: building it
 # runs clang-tidy and cppcheck on every affected file, which takes up to 20
 # times as long. CI does that; --full does it here.
@@ -52,7 +54,7 @@ echo "   ${SECONDS}s"
 
 echo "== build ($preset)"
 SECONDS=0
-if ! cmake --build --preset "build-$preset" > "$log" 2>&1; then
+if ! cmake --build --preset "build-$preset" -- -k 0 > "$log" 2>&1; then
     grep -E "^FAILED:| error:|^.*: error " "$log" | sort -u
     echo "FAILED: build (full log: $log)"
     exit 1
