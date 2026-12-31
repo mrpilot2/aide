@@ -74,6 +74,10 @@
 <context>
     <name>QApplication</name>
     <message>
+        <source>Samples</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Project</source>
         <translation></translation>
     </message>
@@ -117,6 +121,14 @@
     </message>
     <message>
         <source>Notification Log</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Workspace Messages</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Workspace</source>
         <translation></translation>
     </message>
 </context>

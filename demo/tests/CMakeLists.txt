@@ -14,7 +14,10 @@ add_executable(ut.aide.demo)
 
 target_sources(
   ut.aide.demo
-  PRIVATE notificationdemodialogtest.cpp notificationlauncherdialogtest.cpp
+  PRIVATE
+    demoworkspacetest.cpp
+    notificationdemodialogtest.cpp
+    notificationlauncherdialogtest.cpp
 )
 
 target_link_libraries(
@@ -69,6 +72,12 @@ target_link_libraries(
     Aide::AideCore
     Aide::AideWidgets
 )
+
+# The demo application runs its plugins, found next to the test like next to
+# the demo.
+if(TARGET aide_demo_sample_plugin)
+  add_dependencies(ut.aide.demo.application aide_demo_sample_plugin)
+endif()
 
 if(APPLE)
   add_custom_command(

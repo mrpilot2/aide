@@ -9,6 +9,7 @@
 #     HEADER <header>
 #     SOURCES <source>...
 #     [TS_FILES <Plugin ID>_<language>.ts...]
+#     [OUTPUT_DIRECTORY <directory>]
 #   )
 #
 # SDK is the target the client application created with aide_add_plugin_sdk(),
@@ -55,8 +56,9 @@
 # update them from the sources; it needs Qt's LinguistTools.
 #
 # The library is named after the Plugin ID and written to
-# ${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/, so ${CMAKE_BINARY_DIR}/plugins can
-# be used as an Install Location. Use target_link_libraries() and the like on
+# <directory>/<Plugin ID>/, so <directory> can be used as an Install Location.
+# OUTPUT_DIRECTORY is <directory>, by default ${CMAKE_BINARY_DIR}/plugins; a
+# relative one is below CMAKE_CURRENT_BINARY_DIR. Use target_link_libraries() and the like on
 # <target> as usual.
 #
 # Plugins need a shared aIDE (ADR 0005): with a static one this is an error.
@@ -71,7 +73,7 @@ function(aide_add_plugin target)
     PARSE_ARGV 1
     arg
     ""
-    "SDK;DESCRIPTOR;CLASS;HEADER"
+    "SDK;DESCRIPTOR;CLASS;HEADER;OUTPUT_DIRECTORY"
     "SOURCES;TS_FILES"
   )
   if(arg_UNPARSED_ARGUMENTS)
@@ -219,7 +221,16 @@ ${checks}"
       AIDE_PLUGIN_ID "${plugin_id}"
       AIDE_PLUGIN_SDK "${arg_SDK}"
   )
-  _aide_set_plugin_output(${target} "${plugin_id}")
+  if(arg_OUTPUT_DIRECTORY)
+    cmake_path(
+      ABSOLUTE_PATH arg_OUTPUT_DIRECTORY
+      BASE_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
+      NORMALIZE
+    )
+    _aide_set_plugin_output(${target} "${plugin_id}" "${arg_OUTPUT_DIRECTORY}")
+  else()
+    _aide_set_plugin_output(${target} "${plugin_id}")
+  endif()
 
   if(arg_TS_FILES)
     # Its targets are imported per directory, its commands everywhere.
@@ -666,11 +677,16 @@ function(_aide_require_shared_aide caller)
 endfunction()
 
 # Names the library after the Plugin ID and writes it to
-# ${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/.
+# <directory>/<Plugin ID>/, where <directory> is the optional argument after
+# <plugin_id>, by default ${CMAKE_BINARY_DIR}/plugins.
 function(_aide_set_plugin_output target plugin_id)
+  set(plugins_dir "${CMAKE_BINARY_DIR}/plugins")
+  if(ARGC GREATER 2)
+    set(plugins_dir "${ARGV2}")
+  endif()
   # The generator expression keeps multi-config generators from appending a
   # folder per configuration, in which aIDE would not find the library.
-  set(output_dir "$<1:${CMAKE_BINARY_DIR}/plugins/${plugin_id}>")
+  set(output_dir "$<1:${plugins_dir}/${plugin_id}>")
   set_target_properties(
     ${target}
     PROPERTIES

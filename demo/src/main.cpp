@@ -7,6 +7,7 @@
 
 #include "colorschemereactor.hpp"
 #include "demosetup.hpp"
+#include "demoworkspace.hpp"
 
 int main(int argc, char* argv[])
 {
@@ -16,13 +17,14 @@ int main(int argc, char* argv[])
 
     // See demo::demoConfig() for the features, URL launcher and help the
     // demo configures.
-    const aide::Application app(argc, argv, demo::demoConfig());
+    aide::Application app(argc, argv, demo::demoConfig());
 
     app.translator()->addAdditionalTranslationFilePath(
         QDir(":/demo_translations"), QString("demo"));
 
     // cppcheck-suppress unreadVariable
-    const auto colorSchemeReactor = demo::setUpDemo(app);
+    const auto demoParts = demo::setUpDemo(app);
+    demo::startPlugins(app);
 
     return aide::Application::exec();
 }

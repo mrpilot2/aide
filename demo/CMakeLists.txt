@@ -12,10 +12,40 @@ find_package(Qt6LinguistTools)
 
 # In standalone mode we need to find our library
 if(NOT TARGET Aide::AideApplication)
+  set(CMAKE_CXX_STANDARD 20)
+  set(CMAKE_CXX_STANDARD_REQUIRED ON)
   find_package(AideQt6 CONFIG REQUIRED)
 endif()
 
+# Plugins need a shared aIDE (ADR 0005), and so do the Plugin SDK and the
+# plugins of the demo.
+get_target_property(aide_core_type Aide::AideCore TYPE)
+if(aide_core_type STREQUAL "SHARED_LIBRARY")
+  set(AIDE_DEMO_PLUGINS ON)
+else()
+  set(AIDE_DEMO_PLUGINS OFF)
+  message(
+    STATUS
+    "aIDE is static: the demo is built without its Plugin SDK and plugins"
+  )
+endif()
+
+if(AIDE_DEMO_PLUGINS)
+  # Installed only with the demo on its own, not with aIDE.
+  if(PROJECT_IS_TOP_LEVEL)
+    add_subdirectory(sdk)
+  else()
+    add_subdirectory(sdk EXCLUDE_FROM_ALL)
+  endif()
+endif()
+
 add_subdirectory(src)
+
+if(AIDE_DEMO_PLUGINS)
+  add_subdirectory(plugins/sample)
+  # Where the demo looks for them, so it runs with them.
+  add_dependencies(aide_demo aide_demo_sample_plugin)
+endif()
 
 if(TARGET aide_catch_main)
   add_subdirectory(tests)

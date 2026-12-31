@@ -34,13 +34,23 @@ add_library(
   colorschemereactor.hpp
   demosettingspage.cpp
   demosetup.cpp
+  demoworkspace.cpp
   desktopurllauncher.cpp
   notificationdemodialog.cpp
   notificationlauncherdialog.cpp
   reportbugpreviewlauncher.cpp
 )
 
-target_include_directories(aide_demo_lib PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+# The Service headers of the Plugin SDK, also in a build without plugins.
+target_include_directories(
+  aide_demo_lib
+  PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/../sdk/include
+)
+
+if(AIDE_DEMO_PLUGINS)
+  target_link_libraries(aide_demo_lib PUBLIC AideDemo::aide_demo_plugin_sdk)
+  target_compile_definitions(aide_demo_lib PUBLIC AIDE_DEMO_PLUGINS)
+endif()
 
 target_link_libraries(
   aide_demo_lib

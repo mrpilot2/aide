@@ -1,6 +1,7 @@
 #include "demosetup.hpp"
 
 #include <memory>
+#include <tuple>
 #include <utility>
 
 #include <QColor>
@@ -11,7 +12,6 @@
 #include <QMenuBar>
 #include <QMessageBox>
 #include <QSplitter>
-#include <QStandardItemModel>
 #include <QString>
 #include <QTreeView>
 #include <QUrl>
@@ -29,6 +29,8 @@
 #include <aide/notificationdisplaytype.hpp>
 #include <aide/notificationgroup.hpp>
 #include <aide/notificationmanagerinterface.hpp>
+#include <aide/pluginrecord.hpp>
+#include <aide/servicepublisherinterface.hpp>
 #include <aide/settings/settingspageregistry.hpp>
 #include <aide/settingsinterface.hpp>
 #include <aide/theme.hpp>
@@ -36,12 +38,19 @@
 #include <aide/toolwindowdescriptor.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
 #include <aide/widgethelptopic.hpp>
+#include <demo/demomenu.hpp>
+#include <demo/workspaceservice.hpp>
 
 #include "colorschemereactor.hpp"
 #include "demosettingspage.hpp"
+#include "demoworkspace.hpp"
 #include "desktopurllauncher.hpp"
 #include "notificationlauncherdialog.hpp"
 #include "reportbugpreviewlauncher.hpp"
+
+#ifdef AIDE_DEMO_PLUGINS
+#include <AideDemoPluginSdk/pluginsdkinfo.hpp>
+#endif
 
 using aide::constants::CONSTANTS;
 
@@ -69,30 +78,10 @@ namespace
             aide::ApplicationConfig::Feature::ToolWindows);
     }
 
-    // A static, fake file tree: the demo only shows where a project view
-    // would live, it doesn't read the disk.
-    QWidget* createProjectTree()
+    QWidget* createProjectTree(demo::DemoWorkspace& workspace)
     {
-        auto* model = new QStandardItemModel;
-        auto* root  = new QStandardItem(QStringLiteral("demo-project"));
-        model->appendRow(root);
-
-        auto* src = new QStandardItem(QStringLiteral("src"));
-        src->appendRow(new QStandardItem(QStringLiteral("main.cpp")));
-        src->appendRow(new QStandardItem(QStringLiteral("demosetup.cpp")));
-        src->appendRow(new QStandardItem(QStringLiteral("demosetup.hpp")));
-        root->appendRow(src);
-
-        auto* help = new QStandardItem(QStringLiteral("help"));
-        help->appendRow(new QStandardItem(QStringLiteral("index.md")));
-        root->appendRow(help);
-
-        root->appendRow(new QStandardItem(QStringLiteral("CMakeLists.txt")));
-        root->appendRow(new QStandardItem(QStringLiteral("README.md")));
-
         auto* tree = new QTreeView;
-        model->setParent(tree);
-        tree->setModel(model);
+        tree->setModel(&workspace.projectModel());
         tree->setHeaderHidden(true);
         tree->setEditTriggers(QAbstractItemView::NoEditTriggers);
         tree->expandAll();
@@ -204,23 +193,52 @@ namespace demo
             config.setEnabled(aide::ApplicationConfig::Feature::ToolWindows,
                               true);
         }
+
+        // Plugins need a shared aIDE. The demo's are built into the folder
+        // "plugins" next to its executable, against the demo's Plugin SDK
+        // (demo/sdk).
+#ifdef AIDE_DEMO_PLUGINS
+        if (aide::ApplicationConfig::isAvailable(
+                aide::ApplicationConfig::Feature::Plugins)) {
+            config.setEnabled(aide::ApplicationConfig::Feature::Plugins, true)
+                .addPluginLocation(QStringLiteral("plugins"))
+                .setPluginSdk(aidedemo::pluginSdkInfo())
+                .setPluginGroupDisplayName(QStringLiteral("Samples"),
+                                           QApplication::tr("Samples"));
+        }
+#endif
         return config;
     }
 
-    std::unique_ptr<ColorSchemeReactor> setUpDemo(const aide::Application& app)
+    DemoParts::DemoParts()  = default;
+    DemoParts::~DemoParts() = default;
+
+    std::unique_ptr<DemoParts> setUpDemo(const aide::Application& app)
     {
+        auto parts = std::make_unique<DemoParts>();
+
         addSystemIconSearchPath(app);
-        auto colorSchemeReactor = watchColorScheme(app);
+        parts->colorSchemeReactor = watchColorScheme(app);
+
+        parts->workspace =
+            std::make_unique<DemoWorkspace>(app.notificationManager());
+        app.services().publish<WorkspaceService>(*parts->workspace);
 
         buildCentralWidget(app);
-        registerToolWindows(app);
+        registerToolWindows(app, *parts->workspace);
         registerDemoSettingsPages(app);
 
         extendFileMenu(app);
         addNotificationLogToggle(app);
         buildDemoMenu(app);
 
-        return colorSchemeReactor;
+        return parts;
+    }
+
+    void startPlugins(aide::Application& app)
+    {
+        // The demo requires no Plugin, so none can be missing.
+        std::ignore = app.startPlugins();
     }
 
     void addSystemIconSearchPath(const aide::Application& app)
@@ -285,7 +303,8 @@ namespace demo
         }
     }
 
-    void registerToolWindows(const aide::Application& app)
+    void registerToolWindows(const aide::Application& app,
+                             DemoWorkspace& workspace)
     {
         if (!toolWindowsEnabled(app)) { return; }
 
@@ -301,7 +320,7 @@ namespace demo
                 .setInitialSize(projectWidth)
                 .setDefaultShortcut(QKeySequence(Qt::ALT | Qt::Key_1))
                 .setHelpTopic(projectHelpTopic()),
-            createProjectTree);
+            [&workspace] { return createProjectTree(workspace); });
 
         // aIDE's built-in Notifications Tool Window comes without a
         // shortcut; the demo picks one.
@@ -444,7 +463,7 @@ namespace demo
              .defaultDisplayType =
                  aide::NotificationDisplayType::StickyBalloon});
 
-        const auto demoMenuId = CONSTANTS().MAIN_MENU.addLevel("Demo");
+        const auto demoMenuId = demo::demoMenuId();
         auto* menuDemoContainer{
             actionRegistry->createMenu(demoMenuId, mainWindow->menuBar())};
         auto* menuDemo{menuDemoContainer->menu()};

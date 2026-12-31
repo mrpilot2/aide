@@ -1,0 +1,52 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "include": [
+    "../../../CMakePresets.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "ci-install-test-sample-unix-shared-release",
+      "installDir": "${sourceDir}/build/install/ci-install-test-sample-unix-shared-release",
+      "inherits": [
+        "clang",
+        "shared",
+        "release",
+        "test-on-ci",
+        "platform-unix"
+      ],
+      "cacheVariables": {
+        "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/../../../conan_provider.cmake",
+        "CMAKE_PREFIX_PATH": "${sourceDir}/../../build/install/ci-install-demo-unix-shared-release;${sourceDir}/../../../aide/build/install/ci-install-lib-unix-shared-release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-ci-install-test-sample-unix-shared-release",
+      "configurePreset": "ci-install-test-sample-unix-shared-release",
+      "jobs": 0
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "test-ci-install-test-sample-unix-shared-release",
+      "inherits": "test-common",
+      "configurePreset": "ci-install-test-sample-unix-shared-release"
+    }
+  ],
+  "workflowPresets": [
+    {
+      "name": "workflow-ci-install-test-sample-unix-shared-release",
+      "steps": [
+        { "type": "configure", "name": "ci-install-test-sample-unix-shared-release" },
+        { "type": "build", "name": "build-ci-install-test-sample-unix-shared-release" },
+        { "type": "test", "name": "test-ci-install-test-sample-unix-shared-release" }
+      ]
+    }
+  ]
+}
