@@ -147,7 +147,7 @@ target_link_libraries(myapplication PRIVATE MyApplication::PluginSdk)
 
 Link the target to your application too, so that both sides use the same headers. The generated header `<MyApplicationPluginSdk/pluginsdkinfo.hpp>` defines `pluginSdkInfo()` in the C++ namespace `myapplication`, which is `NAMESPACE` in lower case. Pass its result to `setPluginSdk()`: without it no Plugin runs, and an error is logged.
 
-Installing your project installs the package. Its version is your `PROJECT_VERSION`, and only that exact version is compatible. It requires exactly the aIDE you built with and brings `aide_add_plugin()` and `aide_install_plugin()`, so it is usually all a Plugin author has to find. Only if your `LIBRARIES` publicly link something else than aIDE, `Qt6::Core` and `Qt6::Widgets`, for example `Qt6::Network`, must the author find that before your package.
+Installing your project installs the package. Its version is your `PROJECT_VERSION`, and only that exact version is compatible. It requires exactly the aIDE you built with and brings `aide_add_plugin()`, `aide_install_plugin()` and the [Plugin Test Host](#testing-a-plugin), so it is usually all a Plugin author has to find. Only if your `LIBRARIES` publicly link something else than aIDE, `Qt6::Core` and `Qt6::Widgets`, for example `Qt6::Network`, must the author find that before your package.
 
 Use a `PROJECT_VERSION` of at most three parts: CMake ignores a fourth one when it compares the versions of packages.
 
@@ -298,6 +298,38 @@ A Plugin finds the libraries in its own folder on every platform, and that folde
 - If the application or another Plugin has already loaded a library of the same name, yours may not be used, whatever its version. Link libraries statically, with hidden symbols, where you can.
 
 A Plugin that the system can't load, because a library is missing or macOS refuses its signature, has failed, and its reason is the system's text. Windows doesn't name the missing library.
+
+### Testing a Plugin
+
+The Plugin Test Host starts real Plugins in automated tests, against your stand-ins for the application's Services. It is the class `aide::PluginTestHost` (`aide/plugintesthost.hpp`) in the library `Aide::AidePluginTesting`, which doesn't depend on a test framework. Plugin authors use it with the Plugin SDK package, and clients use it to test their Required Plugins and Services.
+
+```cmake
+add_executable(myplugin_test myplugin_test.cpp)
+aide_add_plugin_test(myplugin_test PLUGINS myplugin)
+# Register it with your test framework, e.g. catch_discover_tests(myplugin_test).
+```
+
+`aide_add_plugin_test()` links the Plugin Test Host and the Plugins' Plugin SDKs, builds the Plugins first, and defines `aide::pluginsUnderTest()` in the test: the folders `aide_add_plugin()` wrote the Plugins to.
+
+```cpp
+#include <aide/application.hpp>
+#include <aide/plugintesthost.hpp>
+#include <aide/servicepublisherinterface.hpp>
+#include <MyApplicationPluginSdk/pluginsdkinfo.hpp>
+
+FakeDocumentService documents;
+aide::PluginTestHost host{aide::pluginsUnderTest(), myapplication::pluginSdkInfo()};
+host.services().publish<myapplication::DocumentService>(documents);
+
+auto missing = host.startPlugins();   // the Required Plugins that aren't running
+check(host.pluginState(aide::PluginId{"com.acme.myplugin"}) == aide::PluginState::Running);
+check(host.application().actionRegistry()->action(aide::HierarchicalId("com.acme.myplugin")("open")));
+check(host.declaredHelpTopics(aide::PluginId{"com.acme.myplugin"}) == expectedTopics);
+```
+
+The host builds an `Application` with `Feature::Plugins` on, copies the Plugins under test into a temporary Install Location of its own, and ignores `AIDE_PLUGIN_LOCATIONS`, so no other Plugin of your build runs. Pass an `ApplicationConfig` as the third argument for your rules, such as `requirePlugin()`. Your contributions are in the registries of `application()`, and `declaredHelpTopics(PluginId)` lists the Help Topics that open on the Plugin's own help site, so you can check each one has a Help Page. Destroying the host stops the Plugins.
+
+The host is a `QApplication`, so a process has one at a time, on the main thread. It uses the `offscreen` platform unless `QT_QPA_PLATFORM` is set, and sets an organization name if none is set. The `Application` stores its settings under the application and organization names, so give your tests names of their own.
 
 ### Plugin Descriptor
 

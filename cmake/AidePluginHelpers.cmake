@@ -215,8 +215,9 @@ ${checks}"
     ${target}
     PROPERTIES
       AUTOMOC ON
-      # aide_install_plugin() reads it.
+      # aide_install_plugin() and aide_add_plugin_test() read them.
       AIDE_PLUGIN_ID "${plugin_id}"
+      AIDE_PLUGIN_SDK "${arg_SDK}"
   )
   _aide_set_plugin_output(${target} "${plugin_id}")
 
@@ -326,6 +327,70 @@ function(aide_install_plugin target)
   )
 endfunction()
 
+# Sets up a test executable to start real Plugins with the Plugin Test Host,
+# the class aide::PluginTestHost from <aide/plugintesthost.hpp>.
+#
+#   aide_add_plugin_test(<test> PLUGINS <plugin target>...)
+#
+# <test> is an executable target. PLUGINS are the Plugins under test, created
+# with aide_add_plugin() in this project. The function links the library
+# Aide::AidePluginTesting and the Plugins' Plugin SDKs to <test>, builds the
+# Plugins before it, and defines aide::pluginsUnderTest() in it: the folders
+# aide_add_plugin() writes the Plugins to, to pass to the Plugin Test Host. It
+# doesn't register a test with CTest, so use any test framework.
+#
+# Needs a shared aIDE, like aide_add_plugin().
+function(aide_add_plugin_test test)
+  set(caller "aide_add_plugin_test(${test})")
+  cmake_parse_arguments(PARSE_ARGV 1 arg "" "" "PLUGINS")
+  if(arg_UNPARSED_ARGUMENTS)
+    message(
+      FATAL_ERROR
+      "${caller}: unknown arguments ${arg_UNPARSED_ARGUMENTS}"
+    )
+  endif()
+  if(NOT arg_PLUGINS)
+    message(FATAL_ERROR "${caller} needs PLUGINS")
+  endif()
+  set(type "")
+  if(TARGET "${test}")
+    get_target_property(type "${test}" TYPE)
+  endif()
+  if(NOT type STREQUAL "EXECUTABLE")
+    message(FATAL_ERROR "${caller}: ${test} is no executable target")
+  endif()
+  _aide_require_shared_aide("${caller}")
+
+  set(folders "")
+  set(sdks "")
+  foreach(plugin IN LISTS arg_PLUGINS)
+    set(plugin_id "")
+    if(TARGET "${plugin}")
+      get_target_property(plugin_id "${plugin}" AIDE_PLUGIN_ID)
+    endif()
+    if(NOT plugin_id)
+      message(
+        FATAL_ERROR
+        "${caller}: ${plugin} is no plugin created with aide_add_plugin()"
+      )
+    endif()
+    get_target_property(sdk "${plugin}" AIDE_PLUGIN_SDK)
+    list(APPEND sdks "${sdk}")
+    list(APPEND folders "\"$<TARGET_FILE_DIR:${plugin}>\"")
+  endforeach()
+  list(REMOVE_DUPLICATES sdks)
+  # String literals separated by commas, which plugintesthost.hpp puts into a
+  # QStringList.
+  list(JOIN folders "," folder_literals)
+
+  target_compile_definitions(
+    ${test}
+    PRIVATE "AIDE_PLUGINS_UNDER_TEST=${folder_literals}"
+  )
+  target_link_libraries(${test} PRIVATE Aide::AidePluginTesting ${sdks})
+  add_dependencies(${test} ${arg_PLUGINS})
+endfunction()
+
 # Creates a client application's Plugin SDK: what plugins for it are built with.
 #
 #   aide_add_plugin_sdk(
@@ -358,7 +423,8 @@ endfunction()
 #
 # Installing the project installs the CMake package <package>. Its version is
 # PROJECT_VERSION, and only that exact version is compatible. It requires
-# exactly this aIDE and provides aide_add_plugin() and aide_install_plugin(). It
+# exactly this aIDE and provides aide_add_plugin(), aide_install_plugin() and
+# aide_add_plugin_test() with the library Aide::AidePluginTesting. It
 # finds nothing else: if LIBRARIES publicly link more than aIDE, Qt6::Core and
 # Qt6::Widgets, plugin authors must find that first.
 #

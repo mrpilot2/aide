@@ -63,3 +63,4 @@ if(MINIMAL_RUNTIME AND NOT CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
 endif()
 
 add_subdirectory(buildinformation)
+add_subdirectory(plugintesting)
