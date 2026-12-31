@@ -1883,6 +1883,28 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#variable-installtranslations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable installTranslations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#variable-removetranslations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable removeTranslations
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -1976,6 +1998,14 @@
 <td>std::function&lt; <a href="../namespaceaide/#using-loggerptr">LoggerPtr</a>(const std::string &amp;)&gt;</td>
 <td><strong><a href="./#variable-createlogger">createLogger</a></strong></td>
 </tr>
+<tr>
+<td>std::function&lt; void(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp;)&gt;</td>
+<td><strong><a href="./#variable-installtranslations">installTranslations</a></strong></td>
+</tr>
+<tr>
+<td>std::function&lt; void(const <a href="../classaide_1_1PluginId/">PluginId</a> &amp;)&gt;</td>
+<td><strong><a href="./#variable-removetranslations">removeTranslations</a></strong></td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
@@ -2021,8 +2051,16 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createLogger</span><span class="p">;</span>
 </code></pre></div>
 <p>Returns the logger with the given name, the same one for the same name. Called on any thread. </p>
+<h3 id="variable-installtranslations">variable installTranslations<a class="headerlink" href="#variable-installtranslations" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">installTranslations</span><span class="p">;</span>
+</code></pre></div>
+<p>Installs the translations compiled into the Plugin with the given ID, for the application's language; called after the library is loaded, before start(). May be empty. </p>
+<h3 id="variable-removetranslations">variable removeTranslations<a class="headerlink" href="#variable-removetranslations" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">removeTranslations</span><span class="p">;</span>
+</code></pre></div>
+<p>Removes what installTranslations installed, after the Plugin object is destroyed. May be empty. </p>
 <hr />
-<p>Updated on 2026-12-31 at 14:20:45 +0000</p>
+<p>Updated on 2026-12-31 at 16:10:57 +0000</p>
 
 
 

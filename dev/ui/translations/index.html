@@ -1540,6 +1540,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installing-translations-without-offering-their-languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing translations without offering their languages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing-translations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing translations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#querying-available-translations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1880,6 +1902,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#installing-translations-without-offering-their-languages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installing translations without offering their languages
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#removing-translations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removing translations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#querying-available-translations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2012,14 +2056,25 @@
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="n">QDir</span><span class="p">(</span><span class="s">":/my_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"my_app"</span><span class="p">));</span>
 </code></pre></div>
 <hr />
+<h2 id="installing-translations-without-offering-their-languages">Installing translations without offering their languages<a class="headerlink" href="#installing-translations-without-offering-their-languages" title="Permanent link">&para;</a></h2>
+<p><code>installTranslations()</code> loads translations like <code>addAdditionalTranslationFilePath()</code>, but their languages don't appear in <code>getAvailableTranslations()</code>. aIDE uses it for the translations compiled into Plugins (see <a href="../../fundamentals/application-config/#writing-a-plugin">Writing a Plugin</a>).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">installTranslations</span><span class="p">(</span><span class="n">QDir</span><span class="p">(</span><span class="s">":/extra_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"extra"</span><span class="p">));</span>
+</code></pre></div>
+<p>It looks for the languages of <code>QLocale().uiLanguages()</code> up to the first English one, because aIDE's own texts are English: with the UI languages English, then German, the texts stay English even if there is an <code>extra_de.qm</code>. If none of those languages has a file, nothing is installed and nothing is logged.</p>
+<h2 id="removing-translations">Removing translations<a class="headerlink" href="#removing-translations" title="Permanent link">&para;</a></h2>
+<p><code>removeTranslations()</code> removes the translations installed for a directory and base file name, by either function, and drops their languages from <code>getAvailableTranslations()</code>. Removing what was never installed does nothing.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">removeTranslations</span><span class="p">(</span><span class="n">QDir</span><span class="p">(</span><span class="s">":/extra_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"extra"</span><span class="p">));</span>
+</code></pre></div>
+<p>Registering the same directory and base file name again replaces the translations installed for them.</p>
+<hr />
 <h2 id="querying-available-translations">Querying available translations<a class="headerlink" href="#querying-available-translations" title="Permanent link">&para;</a></h2>
 <p>To retrieve the set of locales for which translations are available (useful for a language selection UI):</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">getAvailableTranslations</span><span class="p">();</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">locale</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">available</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="c1">// e.g. "German (Germany)"</span>
-<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">available</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">getAvailableTranslations</span><span class="p">();</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">locale</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">available</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="c1">// e.g. "German (Germany)"</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">}</span>
 </code></pre></div>
-<p>Each entry is a display name, "Language (Territory)", built from the locale in the file name. The set covers the translation files you registered; if none are found, it lists aIDE's own.</p>
+<p>Each entry is a display name, "Language (Territory)", built from the locale in the file name. The set covers the translation files you registered with <code>addAdditionalTranslationFilePath()</code>; if none are found, it lists aIDE's own. Plugins never add languages to it.</p>
 <hr />
 <h2 id="creating-qm-files">Creating <code>.qm</code> files<a class="headerlink" href="#creating-qm-files" title="Permanent link">&para;</a></h2>
 <p>Qt translation follows the standard workflow:</p>
@@ -2033,9 +2088,9 @@
 <p>See the demo application's <code>demo/src/res/</code> directory for a complete example with several languages, and <code>demo/src/CMakeLists.txt</code> for running lupdate and lrelease as part of the build.</p>
 <hr />
 <h2 id="demo-example">Demo example<a class="headerlink" href="#demo-example" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">// From demo/src/main.cpp</span>
-<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAdditionalTranslationFilePath</span><span class="p">(</span>
-<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="n">QDir</span><span class="p">(</span><span class="s">":/demo_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"demo"</span><span class="p">));</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1">// From demo/src/main.cpp</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">addAdditionalTranslationFilePath</span><span class="p">(</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="n">QDir</span><span class="p">(</span><span class="s">":/demo_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"demo"</span><span class="p">));</span>
 </code></pre></div>
 <p>The demo embeds its <code>demo_&lt;locale&gt;.qm</code> files (English, German, Spanish, French, Arabic, Hindi, Chinese) in the <code>:/demo_translations</code> resource path. aIDE picks the correct one based on the system locale.</p>
 

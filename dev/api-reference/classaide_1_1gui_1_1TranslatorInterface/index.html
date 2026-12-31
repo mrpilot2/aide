@@ -1763,6 +1763,28 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-installtranslations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function installTranslations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#function-removetranslations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function removeTranslations
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-getavailabletranslations" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1827,6 +1849,14 @@
 <td><strong><a href="./#function-addadditionaltranslationfilepath">addAdditionalTranslationFilePath</a></strong>(const QDir &amp; path, const QString &amp; fileName) =0</td>
 </tr>
 <tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-installtranslations">installTranslations</a></strong>(const QDir &amp; path, const QString &amp; fileName) =0</td>
+</tr>
+<tr>
+<td>virtual void</td>
+<td><strong><a href="./#function-removetranslations">removeTranslations</a></strong>(const QDir &amp; path, const QString &amp; fileName) =0</td>
+</tr>
+<tr>
 <td>virtual std::set&lt; std::string &gt;</td>
 <td><strong><a href="./#function-getavailabletranslations">getAvailableTranslations</a></strong>() const =0</td>
 </tr>
@@ -1843,12 +1873,28 @@
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1ApplicationTranslator/#function-addadditionaltranslationfilepath">aide::gui::ApplicationTranslator::addAdditionalTranslationFilePath</a></p>
+<h3 id="function-installtranslations">function installTranslations<a class="headerlink" href="#function-installtranslations" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">installTranslations</span><span class="p">(</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QDir</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">path</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fileName</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1ApplicationTranslator/#function-installtranslations">aide::gui::ApplicationTranslator::installTranslations</a></p>
+<p>Installs the translations <code>fileName_&lt;language&gt;.qm</code> in <code>path</code> for the application's language, like <a href="./#function-addadditionaltranslationfilepath">addAdditionalTranslationFilePath()</a>, but doesn't offer their languages in <a href="./#function-getavailabletranslations">getAvailableTranslations()</a>. Only the UI languages before the first English one count, because aIDE's own texts are English. Nothing happens if there are none for them. </p>
+<h3 id="function-removetranslations">function removeTranslations<a class="headerlink" href="#function-removetranslations" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">removeTranslations</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QDir</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">path</span><span class="p">,</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">fileName</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1ApplicationTranslator/#function-removetranslations">aide::gui::ApplicationTranslator::removeTranslations</a></p>
+<p>Removes the translations installed for <code>path</code> and <code>fileName</code>, by either function, and their languages from <a href="./#function-getavailabletranslations">getAvailableTranslations()</a>. Nothing happens if there are none. </p>
 <h3 id="function-getavailabletranslations">function getAvailableTranslations<a class="headerlink" href="#function-getavailabletranslations" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">getAvailableTranslations</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">getAvailableTranslations</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
 </code></pre></div>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1ApplicationTranslator/#function-getavailabletranslations">aide::gui::ApplicationTranslator::getAvailableTranslations</a></p>
 <hr />
-<p>Updated on 2026-12-31 at 14:20:45 +0000</p>
+<p>Updated on 2026-12-31 at 16:10:57 +0000</p>
 
 
 
