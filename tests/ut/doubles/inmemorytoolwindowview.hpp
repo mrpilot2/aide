@@ -61,7 +61,7 @@ namespace aide::test
         void addTitleAction(const HierarchicalId& id, QAction* action) override;
         [[nodiscard]] MenuContainerInterface* optionsMenu(
             const HierarchicalId& id) override;
-        void enableHelp(const HierarchicalId& id) override;
+        void setHelpEnabled(const HierarchicalId& id, bool enabled) override;
         void setCommandActions(
             const core::ToolWindowCommandActions& actions) override;
         [[nodiscard]] std::optional<int> toolWindowSize(

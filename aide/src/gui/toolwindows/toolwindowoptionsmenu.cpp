@@ -63,9 +63,9 @@ aide::MenuContainerInterface* ToolWindowOptionsMenu::clientMenu() const
     return m_clientMenu.get();
 }
 
-void ToolWindowOptionsMenu::enableHelp()
+void ToolWindowOptionsMenu::setHelpEnabled(bool enabled)
 {
-    m_helpEnabled = true;
+    m_helpEnabled = enabled;
 }
 
 void ToolWindowOptionsMenu::popup(const QPoint& globalPos) const

@@ -7,10 +7,13 @@
 
 #include <QJsonObject>
 #include <QString>
+#include <QWidget>
 
 #include <aide/helptopicid.hpp>
+#include <aide/hierarchicalid.hpp>
 #include <aide/plugincontext.hpp>
 #include <aide/pluginid.hpp>
+#include <aide/toolwindowdescriptor.hpp>
 
 #include "inmemorypluginloader.hpp"
 #include "plugincontextfixture.hpp"
@@ -137,4 +140,24 @@ TEST_CASE_METHOD(HelpFixture,
     REQUIRE(manager->startPlugins().empty());
 
     REQUIRE(session.help.declaredHelpTopics().empty());
+}
+
+TEST_CASE_METHOD(HelpFixture,
+                 "A client Tool Window offers help on a plugin's site only "
+                 "while that plugin runs",
+                 "[Plugins][PluginContext][Help]")
+{
+    const aide::HierarchicalId charts{"client.charts"};
+    // The session's config has no client Help Base URL.
+    session.manager.registerToolWindow(
+        aide::ToolWindowDescriptor{charts, "Charts"}.setHelpTopic(
+            HelpTopicId{"com.acme.a/charts"}),
+        new QWidget);
+    REQUIRE_FALSE(session.view.offersHelp(charts));
+
+    runWithHelpSite();
+    REQUIRE(session.view.offersHelp(charts));
+
+    manager->stopPlugins();
+    REQUIRE_FALSE(session.view.offersHelp(charts));
 }

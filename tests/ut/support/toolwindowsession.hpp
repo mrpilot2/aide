@@ -31,7 +31,9 @@ namespace aide::test
             const ApplicationConfig& config = ApplicationConfig{})
             : settings{std::move(storedSettings)}
             , help{config, std::make_shared<MockUrlLauncher>(), logger, pages}
-        {}
+        {
+            help.setHelpSitesChangedHandler([this] { manager.refreshHelp(); });
+        }
 
         std::shared_ptr<MockSettings> settings;
         std::shared_ptr<NullLogger> logger{std::make_shared<NullLogger>()};

@@ -151,7 +151,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/actions/menucontributiontest.cpp
       core/appearance/platformiconbaselinetest.cpp
       core/help/builtinhelptopicstest.cpp
-      core/help/pluginhelptopicstest.cpp
+      core/help/showhelpusecaseplugintest.cpp
       core/help/showhelpusecasetest.cpp
       core/logging/loggerfactorytest.cpp
       core/logging/showloginfilemanagerusecasetest.cpp

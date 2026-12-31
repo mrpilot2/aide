@@ -98,6 +98,11 @@ namespace aide::core
         // Forgets the Plugin @p id and the topics it declared.
         void removePlugin(const PluginId& id);
 
+        // Called after addPlugin() and removePlugin(), which may change
+        // which topics are available (the Tool Window Manager refreshes the
+        // Help entries of its options menus). Replaces the previous one.
+        void setHelpSitesChangedHandler(std::function<void()> handler);
+
         // Adds @p source to the topics declaredHelpTopics() lists (the Tool
         // Window Manager adds the registered Tool Windows' topics). It is
         // asked on every call, so it must outlive the use case.
@@ -125,6 +130,13 @@ namespace aide::core
             std::vector<HelpTopicId> topics;
         };
 
+        // The help site of the running Plugin that owns a resolved topic.
+        struct SiteOwner
+        {
+            const PluginId* id{nullptr};
+            const QUrl* baseUrl{nullptr};
+        };
+
         // Where @p id points after the client's config is applied: empty if
         // @p id is empty or disabled, otherwise its (one-step) remap target.
         [[nodiscard]] HelpTopicId resolvedHelpTopic(
@@ -137,16 +149,17 @@ namespace aide::core
 
         // The running Plugin with a Help Base URL that owns the resolved
         // topic @p resolved, if any.
-        [[nodiscard]] std::optional<PluginId> siteOwner(
+        [[nodiscard]] std::optional<SiteOwner> siteOwner(
             const HelpTopicId& resolved) const;
 
         // The Help Page of the resolved topic @p resolved on its owner's
         // site; empty if that site is unknown.
         [[nodiscard]] QUrl helpPageUrl(const HelpTopicId& resolved) const;
 
-        // The resolved declared topics with their site owners.
-        [[nodiscard]] std::map<HelpTopicId, std::optional<PluginId>>
-        resolvedDeclaredHelpTopics() const;
+        // The resolved declared topics that open on the site of @p owner,
+        // or on the client's site if it is empty; sorted and de-duplicated.
+        [[nodiscard]] std::vector<HelpTopicId> declaredHelpTopicsOnSiteOf(
+            const std::optional<PluginId>& owner) const;
 
         void warnOnceIfUndeclared(const HelpTopicId& id) const;
 
@@ -160,6 +173,7 @@ namespace aide::core
         const SettingsPageRegistry& m_registry;
         std::vector<HelpTopicSource> m_helpTopicSources;
         std::map<PluginId, PluginHelp> m_plugins;
+        std::function<void()> m_helpSitesChanged;
         mutable std::set<HelpTopicId> m_warnedUndeclaredTopics;
     };
 } // namespace aide::core

@@ -11,7 +11,6 @@
 #include <aide/builtintoolwindows.hpp>
 #include <aide/helptopicid.hpp>
 #include <aide/loggerinterface.hpp>
-#include <aide/pluginid.hpp>
 
 namespace aide
 {
@@ -22,6 +21,7 @@ namespace aide
     class ApplicationConfig;
     class CloseCheckRegistryInterface;
     class NotificationManagerInterface;
+    class PluginId;
     class PluginListInterface;
     class ServicePublisherInterface;
     class ToolWindowManagerInterface;

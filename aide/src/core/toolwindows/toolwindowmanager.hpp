@@ -118,6 +118,11 @@ namespace aide::core
         /// caller keeps owning them and withdraws them before they go away.
         void setCommandActions(const ToolWindowCommandActions& actions);
 
+        /// Offers Help in the options menus of the registered Tool Windows
+        /// whose Help Topic is available now, and stops offering it in the
+        /// others; call it when the Plugins' help sites change.
+        void refreshHelp();
+
         /// The Help Topics of the registered Tool Windows that have one.
         [[nodiscard]] std::vector<HelpTopicId> helpTopics() const;
 

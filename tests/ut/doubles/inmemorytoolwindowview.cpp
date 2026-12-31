@@ -133,10 +133,11 @@ aide::MenuContainerInterface* InMemoryToolWindowView::optionsMenu(
     return toolWindow == nullptr ? nullptr : toolWindow->options.get();
 }
 
-void InMemoryToolWindowView::enableHelp(const HierarchicalId& id)
+void InMemoryToolWindowView::setHelpEnabled(const HierarchicalId& id,
+                                            bool enabled)
 {
     if (auto* toolWindow = find(id); toolWindow != nullptr) {
-        toolWindow->help = true;
+        toolWindow->help = enabled;
     }
 }
 

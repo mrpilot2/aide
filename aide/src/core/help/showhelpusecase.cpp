@@ -1,9 +1,9 @@
 #include "showhelpusecase.hpp"
 
 #include <algorithm>
-#include <map>
 #include <optional>
 #include <ranges>
+#include <set>
 #include <utility>
 
 #include <QUrl>
@@ -100,7 +100,7 @@ bool ShowHelpUseCase::hasHelpContents(const ApplicationConfig& config)
            !config.helpBaseUrl().isEmpty();
 }
 
-std::optional<PluginId> ShowHelpUseCase::siteOwner(
+std::optional<ShowHelpUseCase::SiteOwner> ShowHelpUseCase::siteOwner(
     const HelpTopicId& resolved) const
 {
     const auto& value = resolved.value();
@@ -111,16 +111,16 @@ std::optional<PluginId> ShowHelpUseCase::siteOwner(
     if (it == m_plugins.end() || it->second.baseUrl.isEmpty()) {
         return std::nullopt;
     }
-    return it->first;
+    return SiteOwner{.id = &it->first, .baseUrl = &it->second.baseUrl};
 }
 
 QUrl ShowHelpUseCase::helpPageUrl(const HelpTopicId& resolved) const
 {
-    QUrl url;
-    QString path;
+    QUrl url{};
+    QString path{};
     if (const auto owner = siteOwner(resolved)) {
-        url  = withTrailingSlash(m_plugins.at(*owner).baseUrl);
-        path = resolved.value().sliced(owner->value().size() + 1);
+        url  = withTrailingSlash(*owner->baseUrl);
+        path = resolved.value().sliced(owner->id->value().size() + 1);
     } else if (!m_config.helpBaseUrl().isEmpty()) {
         url  = withTrailingSlash(m_config.helpBaseUrl());
         path = resolved.value();
@@ -156,6 +156,7 @@ void ShowHelpUseCase::addHelpTopicSource(HelpTopicSource source)
 void ShowHelpUseCase::addPlugin(const PluginId& id, const QUrl& helpBaseUrl)
 {
     m_plugins[id] = PluginHelp{.baseUrl = helpBaseUrl, .topics = {}};
+    if (m_helpSitesChanged) { m_helpSitesChanged(); }
 }
 
 void ShowHelpUseCase::declarePluginHelpTopic(const PluginId& id,
@@ -168,39 +169,37 @@ void ShowHelpUseCase::declarePluginHelpTopic(const PluginId& id,
 
 void ShowHelpUseCase::removePlugin(const PluginId& id)
 {
-    m_plugins.erase(id);
+    if (m_plugins.erase(id) > 0 && m_helpSitesChanged) { m_helpSitesChanged(); }
+}
+
+void ShowHelpUseCase::setHelpSitesChangedHandler(std::function<void()> handler)
+{
+    m_helpSitesChanged = std::move(handler);
 }
 
 std::vector<HelpTopicId> ShowHelpUseCase::declaredHelpTopics() const
 {
-    std::vector<HelpTopicId> topics;
-    for (const auto& [topic, owner] : resolvedDeclaredHelpTopics()) {
-        if (!owner) { topics.push_back(topic); }
-    }
-    return topics;
+    return declaredHelpTopicsOnSiteOf(std::nullopt);
 }
 
 std::vector<HelpTopicId> ShowHelpUseCase::declaredHelpTopics(
     const PluginId& id) const
 {
-    std::vector<HelpTopicId> topics;
-    for (const auto& [topic, owner] : resolvedDeclaredHelpTopics()) {
-        if (owner == id) { topics.push_back(topic); }
-    }
-    return topics;
+    return declaredHelpTopicsOnSiteOf(id);
 }
 
-std::map<HelpTopicId, std::optional<PluginId>>
-ShowHelpUseCase::resolvedDeclaredHelpTopics() const
+std::vector<HelpTopicId> ShowHelpUseCase::declaredHelpTopicsOnSiteOf(
+    const std::optional<PluginId>& owner) const
 {
-    std::map<HelpTopicId, std::optional<PluginId>> topics;
+    std::set<HelpTopicId> topics{};
     for (const auto& declared : unresolvedDeclaredHelpTopics()) {
-        if (auto resolved = resolvedHelpTopic(declared); !resolved.isEmpty()) {
-            auto owner = siteOwner(resolved);
-            topics.emplace(std::move(resolved), std::move(owner));
-        }
+        auto resolved = resolvedHelpTopic(declared);
+        if (resolved.isEmpty()) { continue; }
+        const auto site    = siteOwner(resolved);
+        const bool matches = site ? owner == *site->id : !owner.has_value();
+        if (matches) { topics.insert(std::move(resolved)); }
     }
-    return topics;
+    return {topics.begin(), topics.end()};
 }
 
 std::vector<HelpTopicId> ShowHelpUseCase::unresolvedDeclaredHelpTopics() const
