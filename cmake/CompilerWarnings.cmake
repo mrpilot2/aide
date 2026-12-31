@@ -49,37 +49,58 @@ function(
     )
   endif()
 
+  # Flags both clang and GCC understand.
+  set(
+    COMMON_WARNINGS
+    -Wall
+    -Wextra # reasonable and standard
+    -Wshadow # warn the user if a variable declaration shadows one from a
+    # parent context
+    -Wnon-virtual-dtor # warn the user if a class with virtual functions has a
+    # non-virtual destructor. This helps catch hard to track down memory errors
+    -Wold-style-cast # warn for c-style casts
+    -Wcast-qual # warn if a cast removes a const or volatile qualifier
+    -Wunused # warn on anything being unused
+    -Woverloaded-virtual # warn if you overload (not override) a virtual
+    # function
+    -Wsuggest-override # warn if an overriding function lacks override
+    -Wpedantic # warn if non-standard C++ is used
+    -Wconversion # warn on type conversions that may lose data
+    -Wsign-conversion # warn on sign conversions
+    -Wnull-dereference # warn if a null dereference is detected
+    -Wdouble-promotion # warn if float is implicit promoted to double
+    -Wformat=2 # warn on security issues around functions that format output
+    # (ie printf)
+    -Wimplicit-fallthrough # warn on statements that fallthrough without an
+    # explicit annotation
+    -Wextra-semi # warn on redundant semicolons after function bodies and in
+    # class definitions
+    -Wzero-as-null-pointer-constant # warn on 0 or NULL used as a null pointer
+  )
+
   if("${CLANG_WARNINGS}" STREQUAL "")
     set(
       CLANG_WARNINGS
-      -Wall
-      -Wextra # reasonable and standard
-      -Wshadow # warn the user if a variable declaration shadows one from a
-      # parent context
-      -Wnon-virtual-dtor # warn the user if a class with virtual functions has
-      # a non-virtual destructor. This helps catch hard to track down memory
-      # errors
-      -Wold-style-cast # warn for c-style casts
+      ${COMMON_WARNINGS}
       -Wcast-align # warn for potential performance problem casts
-      -Wunused # warn on anything being unused
-      -Woverloaded-virtual # warn if you overload (not override) a virtual
-      # function
-      -Wpedantic # warn if non-standard C++ is used
-      -Wconversion # warn on type conversions that may lose data
-      -Wsign-conversion # warn on sign conversions
-      -Wnull-dereference # warn if a null dereference is detected
-      -Wdouble-promotion # warn if float is implicit promoted to double
-      -Wformat=2 # warn on security issues around functions that format output
-      # (ie printf)
-      -Wimplicit-fallthrough # warn on statements that fallthrough without an
-      # explicit annotation
+      -Wshadow-all # also warn on constructor parameters shadowing fields
+      -Wno-shadow-uncaptured-local # but allow [id = id] and
+      # [name = std::move(name)]: a plain [id] of a const local makes a const
+      # member, so moving the lambda copies it and may throw
+      -Wconditional-uninitialized # warn on variables initialized on some
+      # paths only
+      -Wcomma # warn on suspicious uses of the comma operator
+      -Wloop-analysis # warn on loop variables not changed in the loop body
+      -Wunreachable-code-aggressive # warn on code that can never run
     )
   endif()
 
   if("${GCC_WARNINGS}" STREQUAL "")
     set(
       GCC_WARNINGS
-      ${CLANG_WARNINGS}
+      ${COMMON_WARNINGS}
+      -Wcast-align=strict # warn for casts that increase the alignment, on
+      # every target (plain -Wcast-align is silent on x86)
       -Wmisleading-indentation # warn if indentation implies blocks where
       # blocks do not exist
       -Wduplicated-cond # warn if if / else chain has duplicated conditions
@@ -87,6 +108,7 @@ function(
       -Wlogical-op # warn about logical operations being used where bitwise
       # were probably wanted
       -Wuseless-cast # warn if you perform a cast to the same type
+      -Wredundant-decls # warn on a declaration repeated in the same scope
     )
   endif()
 

@@ -268,10 +268,10 @@ bool AppearanceManager::addClientToken(const ClientTokenDefinition& token)
     const auto stdName     = name.toStdString();
     const auto isAideToken = std::ranges::any_of(
         aide::design::colorTokenFields<QColor>(),
-        [&stdName](const auto& token) { return token.first == stdName; });
+        [&stdName](const auto& field) { return field.first == stdName; });
     const auto isMetricToken = std::ranges::any_of(
         aide::design::metricTokenFields<int>(),
-        [&stdName](const auto& token) { return token.first == stdName; });
+        [&stdName](const auto& field) { return field.first == stdName; });
     const auto isClientToken = std::ranges::any_of(
         m_clientTokens,
         [&name](const auto& existing) { return existing.name == name; });

@@ -134,7 +134,8 @@ std::optional<ToolWindowLayouts> ToolWindowLayouts::fromJson(
     }
 
     ToolWindowLayouts layouts;
-    for (const auto& value : root.value(LAYOUTS_KEY).toArray()) {
+    const auto layoutValues = root.value(LAYOUTS_KEY).toArray();
+    for (const auto value : layoutValues) {
         const auto object = value.toObject();
         const auto name   = object.value(NAME_KEY).toString();
         std::string arrangementError;

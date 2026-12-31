@@ -33,10 +33,10 @@ bool aide::gui::enableNotificationsToolWindow(
                 mainWindow.createNotificationLogView(notifications, settings);
                 view = mainWindow.notificationLogView();
             }
-            if (const auto* options =
+            if (const auto* optionsMenu =
                     toolWindows.optionsMenu(notificationsToolWindowId());
-                options != nullptr) {
-                options->menu()->addAction(view->settingsAction());
+                optionsMenu != nullptr) {
+                optionsMenu->menu()->addAction(view->settingsAction());
             }
             // The main window hides the view explicitly, and a reparented
             // widget keeps that; the Tool Window shows its content with it.
