@@ -274,16 +274,7 @@ function(aide_install_plugin target)
     message(FATAL_ERROR "${caller} needs DESTINATION")
   endif()
 
-  set(plugin_id "")
-  if(TARGET "${target}")
-    get_target_property(plugin_id "${target}" AIDE_PLUGIN_ID)
-  endif()
-  if(NOT plugin_id)
-    message(
-      FATAL_ERROR
-      "${caller}: ${target} is no plugin created with aide_add_plugin()"
-    )
-  endif()
+  _aide_require_plugin("${caller}" "${target}" plugin_id)
 
   _aide_shared_libraries("${caller}" "${arg_LIBRARIES}" libraries)
   foreach(library IN LISTS libraries)
@@ -292,7 +283,7 @@ function(aide_install_plugin target)
     if(
       library
         MATCHES
-        "^(Aide(BuildInformation|Core|Gui|Logger|Utils|Qt6Application|Qt6Widgets)|spdlog|fmt)$"
+        "^(Aide(BuildInformation|Core|Gui|Logger|PluginTesting|Utils|Qt6Application|Qt6Widgets)|spdlog|fmt)$"
     )
       message(
         FATAL_ERROR
@@ -364,16 +355,7 @@ function(aide_add_plugin_test test)
   set(folders "")
   set(sdks "")
   foreach(plugin IN LISTS arg_PLUGINS)
-    set(plugin_id "")
-    if(TARGET "${plugin}")
-      get_target_property(plugin_id "${plugin}" AIDE_PLUGIN_ID)
-    endif()
-    if(NOT plugin_id)
-      message(
-        FATAL_ERROR
-        "${caller}: ${plugin} is no plugin created with aide_add_plugin()"
-      )
-    endif()
+    _aide_require_plugin("${caller}" "${plugin}" plugin_id)
     get_target_property(sdk "${plugin}" AIDE_PLUGIN_SDK)
     list(APPEND sdks "${sdk}")
     list(APPEND folders "\"$<TARGET_FILE_DIR:${plugin}>\"")
@@ -653,6 +635,22 @@ function(_aide_check_plugin_translation_files caller plugin_id files)
       )
     endif()
   endforeach()
+endfunction()
+
+# Sets <out_plugin_id> to the Plugin ID of <target>. Stops <caller> unless it is
+# a plugin created with aide_add_plugin().
+function(_aide_require_plugin caller target out_plugin_id)
+  set(plugin_id "")
+  if(TARGET "${target}")
+    get_target_property(plugin_id "${target}" AIDE_PLUGIN_ID)
+  endif()
+  if(NOT plugin_id)
+    message(
+      FATAL_ERROR
+      "${caller}: ${target} is no plugin created with aide_add_plugin()"
+    )
+  endif()
+  set(${out_plugin_id} "${plugin_id}" PARENT_SCOPE)
 endfunction()
 
 # Stops <caller> if aIDE is static: plugins need a shared one (ADR 0005).
