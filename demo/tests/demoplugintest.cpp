@@ -65,7 +65,7 @@ namespace
         QStringList m_texts;
     };
 
-    aide::core::SettingsPage& pluginsPage(DemoApplication& demo)
+    aide::core::SettingsPage& pluginsPage(const DemoApplication& demo)
     {
         const auto& pages = demo.app.settingsPageRegistry().settingsPages();
         const auto page =
@@ -125,7 +125,7 @@ TEST_CASE("Disabling Sample in the demo stops nothing until a restart",
 {
     // The choice the page saves is gone after the test.
     const aide::test::StoredSettingsGuard storedSettings;
-    DemoApplication demo;
+    const DemoApplication demo;
     auto& page   = pluginsPage(demo);
     auto& widget = *page.widget();
     const MessageBoxAnswerer answerer;
