@@ -226,6 +226,8 @@ Unregistering hides the Tool Window (emitting `toolWindowHidden` if it was visib
 
 The manager remembers the Tool Window's Anchor, Split, View Mode, visibility, size and whether it was removed from its bar. Registering the same ID again, for example when a plugin is turned back on, restores them instead of the descriptor's defaults, in this session or a later one (see below).
 
+A [Plugin](../plugins/index.md) registers its Tool Windows through `PluginContext::toolWindows()`, under IDs that start with its Plugin ID. When it stops, aIDE unregisters them for it, so their place is kept for when the Plugin runs again (see [Plugin Context](../plugins/writing-a-plugin.md#plugin-context)).
+
 ---
 
 ## Saving the arrangement

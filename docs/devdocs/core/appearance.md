@@ -81,7 +81,7 @@ const aide::Application app(
              .iconSearchPaths = {}}));
 ```
 
-The same calls exist on `app.appearanceManager()` (`defineToken()`, `addStyleSheet()`, `registerTheme()`) for contributions made later, e.g. by plugins: each takes effect immediately. A Theme registered there after startup is still applied if it is the persisted choice. Each has a counterpart that removes the contribution again; see [Removing contributions](themes.md#removing-contributions).
+The same calls exist on `app.appearanceManager()` (`defineToken()`, `addStyleSheet()`, `registerTheme()`) for contributions made later, e.g. by plugins: each takes effect immediately. A Theme registered there after startup is still applied if it is the persisted choice. Each has a counterpart that removes the contribution again; see [Removing contributions](themes.md#removing-contributions). [Plugins](../plugins/index.md) make these calls through `PluginContext::appearance()`, and aIDE removes what they added when they stop.
 
 The active Theme's token values can be read with `color("accent")` (an invalid `QColor` for an unknown name) and `metric("radius-control")` (0 for an unknown name); `severityColor()` returns the `severity-*` tokens.
 

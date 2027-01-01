@@ -31,7 +31,7 @@ Help is **active** only when both hold:
 - `ApplicationConfig::Feature::Help` is enabled. It is enabled by default.
 - A Help Base URL is set with `setHelpBaseUrl()`.
 
-With the feature on but no URL, help stays inactive and this is logged once; it is not an error. With [`Feature::Plugins`](../fundamentals/application-config.md#plugins) on as well, the Help Topics of Plugins with their own help site still open, see [Plugin Help Topics](#plugin-help-topics). To switch the whole help system off, even with a URL set, disable the feature:
+With the feature on but no URL, help stays inactive and this is logged once; it is not an error. With [`Feature::Plugins`](../plugins/index.md) on as well, the Help Topics of Plugins with their own help site still open, see [Plugin Help Topics](#plugin-help-topics). To switch the whole help system off, even with a URL set, disable the feature:
 
 ```cpp
 config.setEnabled(aide::ApplicationConfig::Feature::Help, false);
@@ -168,7 +168,7 @@ With `disableHelpTopic(keymap)`, `keymap` is left out. With `remapHelpTopic(keym
 
 ## Plugin Help Topics
 
-A [Plugin](../fundamentals/application-config.md#plugins) declares its Help Topics with `PluginContext::declareHelpTopic()` in `start()`, so that `declaredHelpTopics()` lists them; they are removed when the Plugin stops. Its widgets, settings pages and Tool Windows use them like yours. A Plugin's Help Topic IDs start with its Plugin ID and `/`; `declareHelpTopic()` refuses others, logs an error and returns `false`:
+A [Plugin](../plugins/index.md) declares its Help Topics with `PluginContext::declareHelpTopic()` in `start()`, so that `declaredHelpTopics()` lists them; they are removed when the Plugin stops. Its widgets, settings pages and Tool Windows use them like yours. A Plugin's Help Topic IDs start with its Plugin ID and `/`; `declareHelpTopic()` refuses others, logs an error and returns `false`:
 
 ```cpp
 aide::PluginStartResult ChartsPlugin::start(aide::PluginContext& context)
@@ -203,6 +203,8 @@ Without your Help Base URL, but with `Feature::Help` and `Feature::Plugins` on, 
 
 `declaredHelpTopics()` includes the topics of running Plugins without `"helpBaseUrl"` and Plugin topics you remapped onto your site. `Application::declaredHelpTopics(const PluginId&)` lists those that open on a running Plugin's own help site, as full IDs after the remap, so the Plugin's tests can check each `<helpBaseUrl>/<rest>/` has a page; it is empty for a Plugin that isn't running or has no `"helpBaseUrl"`.
 
+Tell your Plugin authors whether they bring their own help site or you host their pages (see [What to document for your Plugin authors](../plugins/plugin-sdk.md#what-to-document-for-your-plugin-authors)). The author's side is in [Writing a Plugin](../plugins/writing-a-plugin.md), and the built-in topic `plugins` of the Plugins settings page in [Enabling Plugins](../plugins/enabling.md#help).
+
 ---
 
 ## Built-in Help Topics
@@ -214,7 +216,7 @@ aIDE's built-in Settings dialog pages declare these topics:
 | `appearance` | Appearance |
 | `keymap` | Keymap |
 | `notifications` | Notifications |
-| `plugins` | Plugins; only with [`Feature::Plugins`](../fundamentals/application-config.md#plugins) and `Feature::PluginsSettingsPage` on |
+| `plugins` | Plugins; only with [`Feature::Plugins`](../plugins/index.md) and `Feature::PluginsSettingsPage` on |
 
 The built-in Tool Windows declare their own topics when you enable them (see [Tool Windows](../ui/tool-windows.md#built-in-tool-windows)):
 

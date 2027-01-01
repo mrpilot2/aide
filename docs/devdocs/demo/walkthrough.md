@@ -13,12 +13,17 @@ int main(int argc, char* argv[])
     aide::Application::setApplicationName("Fancy_Aide_Demo");
     aide::Application::setApplicationDisplayName("Fancy Aide Demo");
 
-    const aide::Application app(argc, argv, demo::demoConfig());
+    // Declared before the Application and so destroyed after it: it holds
+    // the demo's Services, which the Plugins use until they stop.
+    std::unique_ptr<demo::DemoParts> demoParts;
+
+    aide::Application app(argc, argv, demo::demoConfig());
 
     app.translator()->addAdditionalTranslationFilePath(
         QDir(":/demo_translations"), QString("demo"));
 
-    const auto colorSchemeReactor = demo::setUpDemo(app);
+    demoParts = demo::setUpDemo(app);
+    demo::startPlugins(app);
 
     return aide::Application::exec();
 }
@@ -27,7 +32,8 @@ int main(int argc, char* argv[])
 - The three static calls come before constructing `aide::Application`, because Qt derives the locations of the settings and the log file from them. See [Application Lifecycle](../fundamentals/application-lifecycle.md).
 - `demo::demoConfig()` returns the [`ApplicationConfig`](../fundamentals/application-config.md).
 - The translation files are registered before `setUpDemo()` creates any translated widgets. See [Translations](../ui/translations.md).
-- `setUpDemo()` adds everything else and returns the object that swaps the demo's icons when the Color Scheme changes (see [Reacting to appearance changes](../core/appearance.md#reacting-to-appearance-changes)).
+- `setUpDemo()` adds everything else, publishes the demo's Service, and returns the parts that must outlive the Plugins: the workspace behind that Service and the object that swaps the demo's icons when the Color Scheme changes (see [Reacting to appearance changes](../core/appearance.md#reacting-to-appearance-changes)).
+- `startPlugins()` starts the demo's Plugins (see [Plugins](#plugins)).
 
 ---
 
@@ -39,7 +45,8 @@ int main(int argc, char* argv[])
 - sets a URL launcher that shows a preview of the bug report instead of opening a real issue, and passes all other URLs to the browser;
 - sets the Help Base URL and declares the workspace's Help Topic (see [End-User Help](#end-user-help));
 - registers the demo's Theme, Client Token and QSS (see [Appearance](#appearance));
-- enables `Feature::ToolWindows` if this aIDE build has the Tool Windows component.
+- enables `Feature::ToolWindows` if this aIDE build has the Tool Windows component;
+- enables `Feature::Plugins` if aIDE is shared (see [Plugins](#plugins)).
 
 ---
 
@@ -129,6 +136,19 @@ See [Themes and Styling](../core/themes.md) for the API. The `[Appearance]` test
 
 ---
 
+## Plugins
+
+With a shared aIDE (the `*-shared-*` presets), the demo is a client application that takes Plugins. A static build leaves them out, with a CMake status message.
+
+- **Plugin SDK:** [`demo/sdk/`](https://github.com/mrpilot2/aide/tree/main/demo/sdk) calls `aide_add_plugin_sdk()` with the application ID `org.aide.demo`. Its headers are the Service `demo::WorkspaceService` and `demo::demoMenuId()`, the ID of the Demo menu Plugins add to. The demo links it too (see [Plugin SDK](../plugins/plugin-sdk.md)).
+- **Configuration:** `demoConfig()` turns on `Feature::Plugins`, adds the Install Location `plugins` next to the executable, passes `aidedemo::pluginSdkInfo()` to `setPluginSdk()`, and translates the Plugin Group "Samples" (see [Enabling Plugins](../plugins/enabling.md)).
+- **Services:** `setUpDemo()` publishes the `DemoWorkspace` as `demo::WorkspaceService` before `startPlugins()`. Plugins post messages to the notification log through it, and add entries to the Project Tool Window, each returning an `aide::Registration` (see [Services](../plugins/services.md)).
+- **Plugins:** two sample Plugins in [`demo/plugins/`](https://github.com/mrpilot2/aide/tree/main/demo/plugins), built into `plugins/` next to the demo's executable. **Sample** (`org.aide.demo.sample`) makes one of every kind of contribution, uses the demo's Service and publishes its own, and has its own help site in the section `plugins/sample/` of the demo help. **Sample Companion** (`org.aide.demo.sample-companion`) depends on Sample and uses its Service, has an Optional Dependency on a Plugin that doesn't exist, needs a restart, and has its help pages on the demo's site.
+
+Open **Settings → Plugins** to enable and disable them. How they are written is in [Writing a Plugin](../plugins/writing-a-plugin.md).
+
+---
+
 ## End-User Help
 
 `demo::demoConfig()` (in `demo/src/demosetup.cpp`) points help at the demo's
@@ -145,8 +165,8 @@ The demo has three Help Topics of its own:
 
 The site lives in `demo/help/`: an index page, a page per demo topic, and
 `pymdownx.snippets` stubs that include aIDE's own pages for `appearance`,
-`keymap`, `notifications`, `tool-windows`, `notifications-tool-window` and
-`log-tool-window`
+`keymap`, `notifications`, `plugins`, `tool-windows`, `notifications-tool-window` and
+`log-tool-window`, and the pages of the [sample Plugins](#plugins)
 (the recipe is described in
 [Building the Help Site](../help/help-site.md)). Build it from the repository
 root with:

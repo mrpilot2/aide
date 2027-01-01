@@ -207,6 +207,11 @@ the user's saved Theme: it becomes active at once and is applied with the rest
 at the end of the batch. aIDE applies what a plugin adds in `start()` this way,
 so a plugin's saved Theme appears without a flash of another one.
 
+A [Plugin](../plugins/index.md) adds Themes, Client Tokens and style sheets through
+`PluginContext::appearance()`, and aIDE removes them in one batch when the
+Plugin stops (see [Plugin Context](../plugins/writing-a-plugin.md#plugin-context)). A Plugin can't
+switch the active Theme: that is the user's choice.
+
 ### Errors
 
 The appearance API does not throw. A duplicate Theme name, a duplicate or

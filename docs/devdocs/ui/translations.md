@@ -51,13 +51,17 @@ app.translator()->addAdditionalTranslationFilePath(
 
 ## Installing translations without offering their languages
 
-`installTranslations()` loads translations like `addAdditionalTranslationFilePath()`, but their languages don't appear in `getAvailableTranslations()`. aIDE uses it for the translations compiled into Plugins (see [Writing a Plugin](../fundamentals/application-config.md#writing-a-plugin)).
+`installTranslations()` loads translations like `addAdditionalTranslationFilePath()`, but their languages don't appear in `getAvailableTranslations()`. aIDE uses it for the translations compiled into Plugins (see [Translations](../plugins/writing-a-plugin.md#translations)).
 
 ```cpp
 app.translator()->installTranslations(QDir(":/extra_translations"), QString("extra"));
 ```
 
 It looks for the languages of `QLocale().uiLanguages()` up to the first English one, because aIDE's own texts are English: with the UI languages English, then German, the texts stay English even if there is an `extra_de.qm`. If none of those languages has a file, nothing is installed and nothing is logged.
+
+## Plugins
+
+A Plugin ships its translations compiled into its library, from `<Plugin ID>_<language>.ts` files passed to `aide_add_plugin(… TS_FILES …)`. aIDE installs them with `installTranslations()` before the Plugin's `start()` and removes them after its `stop()`, so the Plugin registers nothing. See [Translations](../plugins/writing-a-plugin.md#translations) in Writing a Plugin, and [Limits](../plugins/limits.md#translating-under-another-classs-context).
 
 ## Removing translations
 

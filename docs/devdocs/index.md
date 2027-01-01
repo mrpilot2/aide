@@ -17,6 +17,7 @@ Think of it as the [IntelliJ Platform](https://www.jetbrains.com/opensource/idea
 | **Notifications** | Balloons, a notification log, banners and "Got it" tooltips, with a settings page for per-group display and Do Not Disturb |
 | **Tool Windows** | Optional build component: JetBrains-style dockable panels with bars, View Modes and saved layouts, plus built-in Notifications and Log Tool Windows |
 | **End-User Help** | Help Contents, Context Help and a Settings dialog Help button that open your own web help |
+| **Plugins** | Opt-in: separately built C++/Qt libraries that users enable and disable at run time, built against your Plugin SDK and using your Services; aIDE removes what they added when they stop (see [Plugins](plugins/index.md)) |
 | **Structured Logging** | spdlog-based logging behind a `LoggerInterface`, keeping components decoupled from the logging backend |
 | **Translation Support** | `TranslatorInterface` integrates Qt's `QTranslator` with a hook for loading additional translation files |
 | **Qt Widgets** | Ready-made `AideTreeView`, `AideTableView`, `AideGroupBox`, `AideDialog`, `SearchFilterWidget`, and `SearchLineEdit` |
@@ -30,6 +31,8 @@ New to aIDE? Start here:
 1. [Overview](getting-started/overview.md) — understand the architecture and key concepts
 2. [Installation](getting-started/installation.md) — integrate aIDE into your CMake project
 3. [Quick Start](getting-started/quick-start.md) — build your first aIDE application in minutes
+
+Extending an application with Plugins, or writing one? See [Plugins](plugins/index.md).
 
 ---
 

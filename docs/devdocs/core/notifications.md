@@ -43,6 +43,8 @@ app.notificationManager().removeGroup(aide::HierarchicalId("myapp.build"));
 
 The group leaves the Notifications settings page at once, also while the Settings dialog is open. The user's saved choices for it are kept and apply again if you register the group again. Its notifications stay in the log but lose their buttons, whose handlers may belong to what was switched off, and their balloons are closed.
 
+A [Plugin](../plugins/index.md) registers its groups through `PluginContext::notifications()`, under IDs that start with its Plugin ID, and posts only to those. aIDE removes them this way when the Plugin stops (see [Plugin Context](../plugins/writing-a-plugin.md#plugin-context)).
+
 ### Posting
 
 ```cpp

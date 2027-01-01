@@ -165,6 +165,8 @@ If the Settings dialog is open, the page leaves its tree at once. If that page w
 
 The registry emits `pageAdded` and `pageRemoved` for each change.
 
+A [Plugin](../../plugins/index.md) adds its pages through `PluginContext::settingsPages()`, whose `addPage()` returns `false` where `SettingsPageRegistry::addPage()` throws. aIDE removes them when the Plugin stops, also from an open Settings dialog (see [Plugin Context](../../plugins/writing-a-plugin.md#plugin-context)).
+
 ---
 
 ## Using a Qt Designer `.ui` file
