@@ -51,3 +51,40 @@ jobs:
   static_analyzer:
     needs: verify_interface_header_sets
     uses: ./.github/workflows/static_analyzer.yml
+
+  # Each save on main adds a cache under a new key and leaves the one it
+  # replaces until the repository's 10 GB limit evicts it, and eviction takes
+  # the oldest first, whether superseded or still needed. Delete the
+  # superseded ones once every job has saved its own.
+  delete_superseded_caches:
+    needs:
+      - clang_format
+      - verify_interface_header_sets
+      - help_site
+      - abi_compliance_check
+      - build_and_test
+      - coverage
+      - build_and_test_installed
+      - static_analyzer
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: tools/superseded-caches.jq
+          sparse-checkout-cone-mode: false
+
+      - name: Delete superseded caches
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh cache list --repo "$GITHUB_REPOSITORY" --ref refs/heads/main --limit 1000 --json id,key,createdAt \
+            | jq --raw-output --from-file tools/superseded-caches.jq \
+            | while read -r id key; do
+                echo "Deleting ${key}"
+                gh cache delete --repo "$GITHUB_REPOSITORY" "${id}"
+              done
