@@ -43,8 +43,13 @@ add_subdirectory(src)
 
 if(AIDE_DEMO_PLUGINS)
   add_subdirectory(plugins/sample)
+  add_subdirectory(plugins/sample-companion)
   # Where the demo looks for them, so it runs with them.
-  add_dependencies(aide_demo aide_demo_sample_plugin)
+  add_dependencies(
+    aide_demo
+    aide_demo_sample_plugin
+    aide_demo_sample_companion_plugin
+  )
 endif()
 
 if(TARGET aide_catch_main)

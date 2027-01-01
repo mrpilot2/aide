@@ -1,0 +1,28 @@
+{
+  "id": "org.aide.demo.sample-companion",
+  "name": "Sample Companion",
+  "name[de]": "Beispiel-Begleiter",
+  "name[zh_CN]": "示例配套",
+  "name[hi_IN]": "नमूना साथी",
+  "name[es_ES]": "Compañero de Ejemplo",
+  "name[fr_FR]": "Compagnon d'Exemple",
+  "name[ar_SA]": "رفيق النموذج",
+  "vendor": "aIDE",
+  "description": "Adds lines to the note of the Sample plugin, which it needs. Starts and stops only with the demo.",
+  "description[de]": "Fügt der Notiz des Beispiel-Plugins, das es braucht, Zeilen hinzu. Startet und stoppt nur mit der Demo.",
+  "description[zh_CN]": "向其所需的示例插件的笔记中添加行。仅随演示程序一起启动和停止。",
+  "description[hi_IN]": "नमूना प्लगइन के नोट में पंक्तियाँ जोड़ता है, जिसकी इसे ज़रूरत है। केवल डेमो के साथ शुरू और बंद होता है।",
+  "description[es_ES]": "Añade líneas a la nota del plugin Ejemplo, que necesita. Solo se inicia y se detiene con la demo.",
+  "description[fr_FR]": "Ajoute des lignes à la note du plugin Exemple, dont il a besoin. Ne démarre et ne s'arrête qu'avec la démo.",
+  "description[ar_SA]": "يضيف أسطرًا إلى ملاحظة المكوّن الإضافي النموذج الذي يحتاج إليه. لا يبدأ ولا يتوقف إلا مع العرض التوضيحي.",
+  "group": "Samples",
+  "copyright": "Copyright (c) aIDE contributors",
+  "license": "MIT",
+  "projectUrl": "https://github.com/mrpilot2/aide",
+  "docsUrl": "https://mrpilot2.github.io/aide/demo-help/org.aide.demo.sample-companion/overview/",
+  "requiresRestart": true,
+  "dependencies": [
+    { "id": "org.aide.demo.sample", "version": "1.0.0" },
+    { "id": "org.aide.demo.sample-extras", "optional": true }
+  ]
+}

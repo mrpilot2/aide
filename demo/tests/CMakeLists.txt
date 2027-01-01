@@ -52,7 +52,7 @@ add_executable(ut.aide.demo.application)
 
 target_sources(
   ut.aide.demo.application
-  PRIVATE demoappearancetest.cpp demohelptest.cpp
+  PRIVATE demoappearancetest.cpp demohelptest.cpp demoplugintest.cpp
 )
 
 target_link_libraries(
@@ -76,7 +76,11 @@ target_link_libraries(
 # The demo application runs its plugins, found next to the test like next to
 # the demo.
 if(TARGET aide_demo_sample_plugin)
-  add_dependencies(ut.aide.demo.application aide_demo_sample_plugin)
+  add_dependencies(
+    ut.aide.demo.application
+    aide_demo_sample_plugin
+    aide_demo_sample_companion_plugin
+  )
 endif()
 
 if(APPLE)

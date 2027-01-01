@@ -209,6 +209,26 @@ TEST_CASE("Demo runs the Sample plugin with its help on the demo help site",
     REQUIRE(sample->state == aide::PluginState::Running);
     REQUIRE_FALSE(demo.app.declaredHelpTopics(sampleId).empty());
 }
+
+// The Sample Companion has no helpBaseUrl: its topics are among the demo's
+// own, whose pages the coverage test above checks.
+TEST_CASE("Demo opens the Sample Companion's help on the demo help site",
+          "[Application][Help]")
+{
+    DemoApplication demo;
+    const aide::PluginId companionId{"org.aide.demo.sample-companion"};
+
+    const auto topics = demo.app.declaredHelpTopics();
+    REQUIRE(contains(topics, "org.aide.demo.sample-companion/overview"));
+    REQUIRE(contains(topics, "org.aide.demo.sample-companion/settings"));
+    REQUIRE(demo.app.declaredHelpTopics(companionId).empty());
+
+    REQUIRE(demo.app.showHelp(
+        HelpTopicId{"org.aide.demo.sample-companion/overview"}));
+    REQUIRE(demo.browser->lastRequestedUrl ==
+            std::string("https://mrpilot2.github.io/aide/demo-help/"
+                        "org.aide.demo.sample-companion/overview/"));
+}
 #endif
 
 TEST_CASE("Demo Help Contents opens the root of the demo-help site",
