@@ -671,6 +671,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#command-line-tools-aidecoreapplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command-line tools: aide::CoreApplication
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2487,6 +2498,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#command-line-tools-aidecoreapplication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Command-line tools: aide::CoreApplication
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2660,6 +2682,35 @@
 <hr />
 <h2 id="shutdown">Shutdown<a class="headerlink" href="#shutdown" title="Permanent link">&para;</a></h2>
 <p>Cleanup happens automatically when <code>Application</code> goes out of scope. There is no explicit shutdown API.</p>
+<hr />
+<h2 id="command-line-tools-aidecoreapplication">Command-line tools: aide::CoreApplication<a class="headerlink" href="#command-line-tools-aidecoreapplication" title="Permanent link">&para;</a></h2>
+<p>For a tool without a GUI, construct <code>aide::CoreApplication</code> instead. It derives from <code>QCoreApplication</code>, so it needs no display, and it wires only aIDE's logger: no settings, no Plugins, no main window, no <code>ApplicationConfig</code>.</p>
+<p><strong>Header:</strong> <code>aide/coreapplication.hpp</code><br />
+<strong>CMake target:</strong> <code>Aide::AideCoreApplication</code>, which links Qt Core and aIDE's logger, but neither Qt Gui nor Qt Widgets.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;aide/coreapplication.hpp&gt;</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="p">{</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">CoreApplication</span><span class="o">::</span><span class="n">setOrganizationName</span><span class="p">(</span><span class="s">"MyCompany"</span><span class="p">);</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="n">aide</span><span class="o">::</span><span class="n">CoreApplication</span><span class="o">::</span><span class="n">setApplicationName</span><span class="p">(</span><span class="s">"mytool"</span><span class="p">);</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CoreApplication</span><span class="w"> </span><span class="n">app</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">app</span><span class="p">.</span><span class="n">arguments</span><span class="p">().</span><span class="n">contains</span><span class="p">(</span><span class="s">"--verbose"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">        </span><span class="n">aide</span><span class="o">::</span><span class="n">CoreApplication</span><span class="o">::</span><span class="n">enableLoggingToConsole</span><span class="p">();</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">CoreApplication</span><span class="o">::</span><span class="n">logger</span><span class="p">();</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a><span class="w">    </span><span class="n">log</span><span class="o">-&gt;</span><span class="n">info</span><span class="p">(</span><span class="s">"mytool started"</span><span class="p">);</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a><span class="w">    </span><span class="c1">// ...</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>Identity:</strong> set both the organization and the application name before constructing it; without either, the constructor throws <code>std::runtime_error</code>. This is stricter than <code>aide::Application</code>, whose application name falls back to the executable's name: a tool's log file name should not depend on how its executable was renamed. The log file is the same as <code>aide::Application</code>'s, <code>&lt;AppName&gt;.log</code> in the <a href="../../core/logging/#log-file-location">cache directory</a>.</li>
+<li><strong>Logger:</strong> <code>logger()</code> and <code>logger(name)</code> work as <code>aide::Application</code>'s do; both classes create their loggers through <code>aide::core::LoggerFactory</code>.</li>
+<li><strong>Console logging is off by default</strong>, so that log lines don't mix into what the tool writes to stdout. <code>enableLoggingToConsole()</code> turns it on for the loggers created after the call, so call it after constructing the <code>CoreApplication</code> and before the first <code>logger()</code> call. As with <code>aide::Application</code>, builds with <code>NDEBUG</code> defined never log to the console.</li>
+</ul>
 
 
 

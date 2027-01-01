@@ -2653,7 +2653,7 @@
 - <code>aide/logger/log_helper_macros.hpp</code> — macro-based logging (avoids <code>shared_ptr</code> overhead in hot paths)</p>
 <hr />
 <h2 id="accessing-the-default-logger">Accessing the default logger<a class="headerlink" href="#accessing-the-default-logger" title="Permanent link">&para;</a></h2>
-<p>The default logger is always available via <code>aide::Application::logger()</code>:</p>
+<p>The default logger is always available via <code>aide::Application::logger()</code> (<code>aide::CoreApplication::logger()</code> in a command-line tool):</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">log</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">logger</span><span class="p">();</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="n">log</span><span class="o">-&gt;</span><span class="n">info</span><span class="p">(</span><span class="s">"Application started"</span><span class="p">);</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">log</span><span class="o">-&gt;</span><span class="n">debug</span><span class="p">(</span><span class="s">"Loading config from {}"</span><span class="p">,</span><span class="w"> </span><span class="n">configPath</span><span class="p">);</span>
@@ -2691,6 +2691,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">Application</span><span class="o">::</span><span class="n">disableLoggingToConsole</span><span class="p">();</span>
 </code></pre></div>
 <p>Call this <strong>before</strong> constructing <code>aide::Application</code>.</p>
+<p><code>aide::CoreApplication</code>, for command-line tools, is the other way round: it doesn't log to the console until you call <code>aide::CoreApplication::enableLoggingToConsole()</code>, which applies to the loggers created after it. Code without either application class, such as a library component, uses <code>aide::core::LoggerFactory::enableLoggingToConsole()</code> and <code>disableLoggingToConsole()</code>, which both classes forward to. See <a href="../../fundamentals/application-lifecycle/#command-line-tools-aidecoreapplication">Command-line tools</a>.</p>
 <hr />
 <h2 id="macro-based-logging">Macro-based logging<a class="headerlink" href="#macro-based-logging" title="Permanent link">&para;</a></h2>
 <p>For hot paths where constructing a <code>shared_ptr&lt;LoggerInterface&gt;</code> per call is undesirable, use the logging macros from <code>aide/logger/log_helper_macros.hpp</code>. They call into spdlog directly:</p>

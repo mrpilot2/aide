@@ -2602,7 +2602,7 @@
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">Aide::AideApplication</span><span class="p">)</span>
 </code></pre></div>
-<p><code>Aide::AideApplication</code> pulls in all transitive dependencies. Link <code>Aide::AideWidgets</code> as well if you use the widgets in <code>aide/gui/widgets/</code> directly.</p>
+<p><code>Aide::AideApplication</code> pulls in all transitive dependencies. Link <code>Aide::AideWidgets</code> as well if you use the widgets in <code>aide/gui/widgets/</code> directly. A command-line tool links <code>Aide::AideCoreApplication</code> instead, which needs neither Qt Gui nor Qt Widgets; see <a href="../../fundamentals/application-lifecycle/#command-line-tools-aidecoreapplication">Command-line tools</a>. <code>find_package(AideQt6)</code> still looks for Qt Widgets (and, with Tool Windows, Qt-Advanced-Docking-System), because the package's other targets need them, so their development files must be installed even for such a tool.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This guide describes <code>main</code>. The last tagged version, <code>v0.3.1</code>, has an older, incompatible API and was still licensed under the GPLv3; aIDE is now MIT-licensed.</p>
