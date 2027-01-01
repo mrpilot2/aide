@@ -2555,7 +2555,7 @@
 <a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="p">}</span><span class="w"> </span><span class="c1">// namespace acme</span>
 </code></pre></div>
 <p><code>start()</code> returns <code>aide::PluginStartResult::success()</code>, or <code>failure(reason)</code> with a text for the user. The <a href="#plugin-context">Plugin Context</a> gives the Plugin access to your application and stays valid until <code>stop()</code> returns.</p>
-<p>The library is written to <code>${CMAKE_BINARY_DIR}/plugins/&lt;Plugin ID&gt;/</code>, so <code>${CMAKE_BINARY_DIR}/plugins</code> works as an Install Location during development.</p>
+<p>The library is written to <code>${CMAKE_BINARY_DIR}/plugins/&lt;Plugin ID&gt;/</code>, so <code>${CMAKE_BINARY_DIR}/plugins</code> works as an Install Location during development. <code>OUTPUT_DIRECTORY &lt;directory&gt;</code> writes it to <code>&lt;directory&gt;/&lt;Plugin ID&gt;/</code> instead, for example next to the application's executable, as the demo does with its Sample plugin.</p>
 <h4 id="translations">Translations<a class="headerlink" href="#translations" title="Permanent link">&para;</a></h4>
 <p>A Plugin ships its own translations in its library. Pass its Qt Linguist files as <code>TS_FILES</code>, each named after the Plugin ID and a language, else the configuration stops with an error:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nb">aide_add_plugin</span><span class="p">(</span>
