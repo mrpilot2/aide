@@ -179,6 +179,6 @@ int main(int argc, char* argv[])
 }
 ```
 
-- **Identity:** set both the organization and the application name before constructing it; without either, the constructor throws `std::runtime_error`. The log file is the same as `aide::Application`'s, `<AppName>.log` in the [cache directory](../core/logging.md#log-file-location).
+- **Identity:** set both the organization and the application name before constructing it; without either, the constructor throws `std::runtime_error`. This is stricter than `aide::Application`, whose application name falls back to the executable's name: a tool's log file name should not depend on how its executable was renamed. The log file is the same as `aide::Application`'s, `<AppName>.log` in the [cache directory](../core/logging.md#log-file-location).
 - **Logger:** `logger()` and `logger(name)` work as `aide::Application`'s do; both classes create their loggers through `aide::core::LoggerFactory`.
 - **Console logging is off by default**, so that log lines don't mix into what the tool writes to stdout. `enableLoggingToConsole()` turns it on for the loggers created after the call, so call it after constructing the `CoreApplication` and before the first `logger()` call. As with `aide::Application`, builds with `NDEBUG` defined never log to the console.

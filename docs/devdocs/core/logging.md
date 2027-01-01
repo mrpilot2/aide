@@ -77,7 +77,7 @@ aide::Application::disableLoggingToConsole();
 
 Call this **before** constructing `aide::Application`.
 
-`aide::CoreApplication`, for command-line tools, is the other way round: it doesn't log to the console until you call `aide::CoreApplication::enableLoggingToConsole()`, which applies to the loggers created after it. See [Command-line tools](../fundamentals/application-lifecycle.md#command-line-tools-aidecoreapplication).
+`aide::CoreApplication`, for command-line tools, is the other way round: it doesn't log to the console until you call `aide::CoreApplication::enableLoggingToConsole()`, which applies to the loggers created after it. Code without either application class, such as a library component, uses `aide::core::LoggerFactory::enableLoggingToConsole()` and `disableLoggingToConsole()`, which both classes forward to. See [Command-line tools](../fundamentals/application-lifecycle.md#command-line-tools-aidecoreapplication).
 
 ---
 

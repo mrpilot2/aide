@@ -88,6 +88,31 @@ namespace aide::test
         QString m_previousApplicationName;
     };
 
+    // Sets the process-wide organization name for the guard's lifetime and
+    // restores the previous one, even if a REQUIRE() aborts the test early.
+    class OrganizationNameGuard
+    {
+    public:
+        explicit OrganizationNameGuard(const QString& name)
+            : m_previous{QCoreApplication::organizationName()}
+        {
+            QCoreApplication::setOrganizationName(name);
+        }
+
+        OrganizationNameGuard(const OrganizationNameGuard&)            = delete;
+        OrganizationNameGuard& operator=(const OrganizationNameGuard&) = delete;
+        OrganizationNameGuard(OrganizationNameGuard&&)                 = delete;
+        OrganizationNameGuard& operator=(OrganizationNameGuard&&)      = delete;
+
+        ~OrganizationNameGuard()
+        {
+            QCoreApplication::setOrganizationName(m_previous);
+        }
+
+    private:
+        QString m_previous;
+    };
+
     namespace detail
     {
         // Creates an empty regular file at targetPath itself, and returns
