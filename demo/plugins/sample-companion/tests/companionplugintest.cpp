@@ -9,6 +9,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include <QAction>
+#include <QFileInfo>
 #include <QLocale>
 #include <QString>
 #include <QStringList>
@@ -70,7 +71,7 @@ namespace
         auto folders = aide::pluginsUnderTest();
         if (!withSample) {
             folders.removeIf([](const QString& folder) {
-                return folder.endsWith(QStringLiteral("org.aide.demo.sample"));
+                return QFileInfo{folder}.fileName() == sampleId().value();
             });
         }
         return folders;
@@ -97,7 +98,7 @@ namespace
 
     // Sample and its Companion running against the stand-in, in English
     // unless told otherwise.
-    struct Options
+    struct HostOptions
     {
         bool withSample{true};
         QLocale language{QLocale::English, QLocale::UnitedStates};
@@ -105,7 +106,7 @@ namespace
 
     struct CompanionHost
     {
-        explicit CompanionHost(const Options& options = {})
+        explicit CompanionHost(const HostOptions& options = {})
             : language{options.language}
             , host{std::make_unique<PluginTestHost>(
                   pluginFolders(options.withSample), aidedemo::pluginSdkInfo(),
@@ -160,7 +161,7 @@ TEST_CASE("Sample Companion runs with Sample", "[SampleCompanion]")
     REQUIRE(companion.host->pluginState(companionId()) == PluginState::Running);
 }
 
-TEST_CASE("Sample Companion starts and stops only with the application",
+TEST_CASE("Sample Companion needs a restart and has no help site of its own",
           "[SampleCompanion]")
 {
     const CompanionHost companion;

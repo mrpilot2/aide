@@ -19,9 +19,9 @@ The Sample Companion plugin runs only while the Sample plugin runs. On the
 **Plugins** page of the Settings dialog, its details list **Sample** under
 **Depends on**.
 
-It also uses a plugin named `org.aide.demo.sample-extras` if that plugin is
-there. The demo doesn't come with it, so the details show it as missing and
-optional; the Sample Companion plugin runs without it.
+It also uses one more plugin if that plugin is there. The demo doesn't come
+with it, so the details list it, by its plugin ID, as optional and missing; the
+Sample Companion plugin runs without it.
 
 ## Turning it on or off needs a restart
 

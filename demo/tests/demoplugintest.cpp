@@ -42,7 +42,8 @@ namespace
         {
             constexpr int pollInterval{10};
             m_timer.setInterval(pollInterval);
-            QObject::connect(&m_timer, &QTimer::timeout, [this] { answer(); });
+            QObject::connect(&m_timer, &QTimer::timeout, &m_timer,
+                             [this] { answer(); });
             m_timer.start();
         }
 
@@ -57,7 +58,7 @@ namespace
             m_texts << box->text();
             QAbstractButton* button = box->defaultButton();
             if (button == nullptr) { button = box->button(QMessageBox::Ok); }
-            button->click();
+            if (button != nullptr) { button->click(); }
         }
 
         QTimer m_timer;
@@ -78,7 +79,9 @@ namespace
     // Clicks the check box of the plugin named @p name on the page.
     void setChecked(QWidget& page, const QString& name, bool checked)
     {
-        auto* model = page.findChild<QTreeView*>()->model();
+        const auto* tree = page.findChild<QTreeView*>();
+        REQUIRE(tree != nullptr);
+        auto* model = tree->model();
         const auto rows =
             model->match(model->index(0, 0), Qt::DisplayRole, name, 1,
                          Qt::MatchExactly | Qt::MatchRecursive);
