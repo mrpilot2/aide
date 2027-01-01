@@ -11,7 +11,7 @@ aIDE provides a structured, spdlog-backed logging system behind a `LoggerInterfa
 
 ## Accessing the default logger
 
-The default logger is always available via `aide::Application::logger()`:
+The default logger is always available via `aide::Application::logger()` (`aide::CoreApplication::logger()` in a command-line tool):
 
 ```cpp
 auto log = aide::Application::logger();
@@ -76,6 +76,8 @@ aide::Application::disableLoggingToConsole();
 ```
 
 Call this **before** constructing `aide::Application`.
+
+`aide::CoreApplication`, for command-line tools, is the other way round: it doesn't log to the console until you call `aide::CoreApplication::enableLoggingToConsole()`, which applies to the loggers created after it. See [Command-line tools](../fundamentals/application-lifecycle.md#command-line-tools-aidecoreapplication).
 
 ---
 

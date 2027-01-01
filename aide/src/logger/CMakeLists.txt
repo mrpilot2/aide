@@ -1,3 +1,6 @@
+# QtLogSink is a QObject.
+set(CMAKE_AUTOMOC ON)
+
 add_library(AideLogger)
 add_library(Aide::AideLogger ALIAS AideLogger)
 
@@ -7,7 +10,12 @@ aide_generate_export_header(
   HEADER aide/logger/aidelogger_export.h
 )
 
-target_sources(AideLogger PRIVATE logger.cpp loggermacros.cpp)
+# LoggerFactory and QtLogSink need Qt::Core only, so aide::CoreApplication can
+# use them without Qt::Widgets.
+target_sources(
+  AideLogger
+  PRIVATE logger.cpp loggerfactory.cpp loggermacros.cpp qtlogsink.cpp
+)
 
 target_sources(
   AideLogger
@@ -17,6 +25,8 @@ target_sources(
       FILES
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/loggerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/log_helper_macros.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/loggerfactory.hpp
+        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/qtlogsink.hpp
 )
 
 target_include_directories(
@@ -26,7 +36,7 @@ target_include_directories(
 
 target_link_libraries(
   AideLogger
-  PUBLIC spdlog::spdlog fmt::fmt
+  PUBLIC spdlog::spdlog fmt::fmt Qt::Core
   PRIVATE
     $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_coverage>:aide_coverage>>
     $<BUILD_LOCAL_INTERFACE:$<$<TARGET_EXISTS:aide_options>:aide_options>>

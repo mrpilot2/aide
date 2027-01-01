@@ -41,6 +41,14 @@ if(NOT TARGET Aide::AideApplication)
       INTERFACE_LINK_LIBRARIES Aide::AideQt@QT_VERSION_MAJOR@Application
   )
 
+  add_library(Aide::AideCoreApplication INTERFACE IMPORTED)
+
+  set_target_properties(
+    Aide::AideCoreApplication
+    PROPERTIES
+      INTERFACE_LINK_LIBRARIES Aide::AideQt@QT_VERSION_MAJOR@CoreApplication
+  )
+
   add_library(Aide::AideWidgets INTERFACE IMPORTED)
 
   set_target_properties(

@@ -9,6 +9,7 @@ else()
 endif()
 set_target_properties(
   AideQt${QT_VERSION_MAJOR}Application
+  AideQt${QT_VERSION_MAJOR}CoreApplication
   AideCore
   AideGui
   AideLogger
@@ -21,6 +22,7 @@ set_target_properties(
 install(
   TARGETS
     AideQt${QT_VERSION_MAJOR}Application
+    AideQt${QT_VERSION_MAJOR}CoreApplication
     AideBuildInformation
     AideCore
     AideGui

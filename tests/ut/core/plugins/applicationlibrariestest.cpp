@@ -13,7 +13,8 @@ TEST_CASE("Libraries that plugins share with the application are recognised",
     const QString name = GENERATE(
         // Linux
         "libQt6Core.so.6", "libQt6Widgets.so.6.9.2", "libAideCore.so",
-        "libAideQt6Application_d.so", "libspdlog.so.1.17", "libfmtd.so.12.1.0",
+        "libAideQt6Application_d.so", "libAideQt6CoreApplication.so",
+        "libspdlog.so.1.17", "libfmtd.so.12.1.0",
         // Windows
         "Qt6Core.dll", "Qt6Networkd.dll", "AideGui.dll", "AideQt6Widgets_d.dll",
         "spdlogd.dll", "fmt.dll", "AidePluginTesting.dll",

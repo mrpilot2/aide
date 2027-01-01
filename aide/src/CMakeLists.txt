@@ -9,6 +9,7 @@ add_subdirectory(utils)
 add_subdirectory(core)
 add_subdirectory(gui)
 add_subdirectory(logger)
+add_subdirectory(coreapplication)
 
 add_library(AideQt${QT_VERSION_MAJOR}Application)
 add_library(Aide::AideApplication ALIAS AideQt${QT_VERSION_MAJOR}Application)
