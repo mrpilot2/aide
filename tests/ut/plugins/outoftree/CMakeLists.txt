@@ -16,14 +16,14 @@ foreach(version IN ITEMS 1.2 1.2.2 1.2.4 1.3.0)
 endforeach()
 
 find_package(AideTestPluginSdk 1.2.3 CONFIG REQUIRED)
-# A project may find aIDE and the Plugin SDK in any order, more than once.
-find_package(AideQt6 CONFIG REQUIRED)
-find_package(AideTestPluginSdk CONFIG REQUIRED)
 # The Service library publicly links Qt Network, which only the Plugin SDK's
 # DEPENDENCIES find.
 if(NOT TARGET Qt6::Network)
   message(FATAL_ERROR "The Plugin SDK package didn't find Qt Network")
 endif()
+# A project may find aIDE and the Plugin SDK in any order, more than once.
+find_package(AideQt6 CONFIG REQUIRED)
+find_package(AideTestPluginSdk CONFIG REQUIRED)
 
 aide_add_plugin(
   outoftree

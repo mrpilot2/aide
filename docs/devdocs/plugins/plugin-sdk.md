@@ -35,7 +35,7 @@ target_link_libraries(myapplication PRIVATE MyApplication::PluginSdk)
 | `PLUGIN_API_VERSION` | The version of what you offer to Plugins; your `PROJECT_VERSION` by default. Letters, digits and `. _ + -`, compared as a text, so `4` and `4.0` differ. See [Choosing a Plugin API Version](#choosing-a-plugin-api-version) |
 | `HEADERS` | The headers of your Services, given like a file set in `target_sources()` |
 | `LIBRARIES` | Shared libraries of your project that the Services need, such as one with a `QObject` Service. They and their header file sets are linked, installed and exported with the Plugin SDK, so don't export them elsewhere |
-| `DEPENDENCIES` | The packages your `LIBRARIES` and `HEADERS` need beyond aIDE, `Qt6::Core` and `Qt6::Widgets`: one quoted text per package with the arguments of `find_dependency()`, such as `"Qt6 COMPONENTS Network"` or `"fmt 12"`. An empty entry is a configure error |
+| `DEPENDENCIES` | The packages your `LIBRARIES` and `HEADERS` need beyond aIDE and what it finds (`Qt6::Core`, `Qt6::Widgets`, spdlog and fmt): one quoted text per package with the arguments of `find_dependency()`, such as `"Qt6 COMPONENTS Network Sql"` or `"OpenSSL 3"`. Separate the arguments with spaces, not semicolons. An empty entry is a configure error |
 
 The demo's Plugin SDK is in [`demo/sdk/CMakeLists.txt`](https://github.com/mrpilot2/aide/blob/main/demo/sdk/CMakeLists.txt).
 
@@ -59,7 +59,7 @@ Installing your project installs the CMake package `PACKAGE`:
 - Its version is your `PROJECT_VERSION`, and only that exact version is compatible. Use a `PROJECT_VERSION` of at most three parts: CMake ignores a fourth one when it compares the versions of packages.
 - It requires exactly the aIDE you built with, and so its Qt, spdlog and fmt.
 - It provides `aide_add_plugin()`, `aide_install_plugin()`, `aide_add_plugin_test()` and the library `Aide::AidePluginTesting` with the [Plugin Test Host](testing.md), so it is usually all a Plugin author has to find.
-- It finds your `DEPENDENCIES` in the given order, after aIDE. List every package your `LIBRARIES` publicly link beyond aIDE, `Qt6::Core` and `Qt6::Widgets`, for example `Qt6::Network`: your own build works without it, but a Plugin author's project then fails, naming a target that nothing finds.
+- It finds your `DEPENDENCIES` in the given order, after aIDE. List every package your `LIBRARIES` publicly link beyond aIDE, `Qt6::Core`, `Qt6::Widgets`, spdlog and fmt, for example `Qt6::Network`: your own build works without it, but a Plugin author's project then fails, naming a target that nothing finds.
 
 A Plugin author then writes:
 
