@@ -76,7 +76,8 @@ TEST_CASE("Removing a project item keeps the ones registered after it",
     const auto entries = projectEntries(model);
     std::optional<Registration> first{
         demo.workspace.registerProjectItem("first.txt")};
-    const auto second = demo.workspace.registerProjectItem("second.txt");
+    [[maybe_unused]] const auto second =
+        demo.workspace.registerProjectItem("second.txt");
 
     first.reset();
 
