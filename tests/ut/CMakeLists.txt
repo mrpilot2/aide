@@ -800,3 +800,15 @@ set_source_files_properties(
   PROPERTIES
     COMPILE_DEFINITIONS TEST_LOG_FILE_LOCATION="${CMAKE_CURRENT_BINARY_DIR}"
 )
+
+aide_reuse_precompiled_header(aide_test_mocks ut.aide ut.aide.application)
+if(BUILD_SHARED_LIBS)
+  aide_reuse_precompiled_header(
+    ${test_plugins}
+    aide_test_plugin_privatelibrary
+    aide_test_service
+    aide_test_crash_host
+    ut.aide.plugins
+    ut.aide.plugintesthost
+  )
+endif()
