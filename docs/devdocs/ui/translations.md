@@ -61,7 +61,7 @@ It looks for the languages of `QLocale().uiLanguages()` up to the first English 
 
 ## Plugins
 
-A Plugin ships its translations compiled into its library, from `<Plugin ID>_<language>.ts` files passed to `aide_add_plugin(… TS_FILES …)`. aIDE installs them with `installTranslations()` before the Plugin's `start()` and removes them after its `stop()`, so the Plugin registers nothing. See [Translations](../plugins/translations-and-help.md#translations) in Writing a Plugin, and [Limits](../plugins/limits.md#translating-under-another-classs-context).
+A Plugin ships its translations compiled into its library, from `<Plugin ID>_<language>.ts` files passed to `aide_add_plugin(… TS_FILES …)`. aIDE installs them with `installTranslations()` before the Plugin's `start()` and removes them after its `stop()`, so the Plugin registers nothing. See [Translations](../plugins/translations-and-help.md#translations) in Translations and Help, and [Limits](../plugins/limits.md#translating-under-another-classs-context).
 
 ## Removing translations
 
