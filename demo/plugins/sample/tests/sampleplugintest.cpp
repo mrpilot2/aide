@@ -217,7 +217,7 @@ TEST_CASE("Sample speaks the language of the application", "[Sample]")
     const SampleHost sample{
         {.language = QLocale{QLocale::German, QLocale::Germany}}};
 
-    auto* sayHello = sample.action("say-hello");
+    const auto* const sayHello = sample.action("say-hello");
     REQUIRE(sayHello != nullptr);
     REQUIRE(sayHello->text() == "Hallo sagen");
 }
