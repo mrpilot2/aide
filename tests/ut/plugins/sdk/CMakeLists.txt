@@ -4,7 +4,8 @@ cmake_minimum_required(VERSION 3.26)
 
 project(aide_test_plugin_sdk LANGUAGES CXX VERSION 1.2.3)
 
-# aIDE's package doesn't find Qt Network, so the Plugin SDK package must.
+# The Service library links Qt Network, which aIDE's package doesn't find: find
+# it here, and list it in DEPENDENCIES for the package.
 find_package(Qt6 REQUIRED COMPONENTS Network)
 
 # A shared library that belongs to the application's Services.

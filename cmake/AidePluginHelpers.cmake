@@ -420,11 +420,12 @@ endfunction()
 # exactly this aIDE and provides aide_add_plugin(), aide_install_plugin() and
 # aide_add_plugin_test() with the library Aide::AidePluginTesting.
 #
-# aIDE's package finds only Qt6::Core and Qt6::Widgets. If LIBRARIES or HEADERS
-# need more, such as Qt6::Network or a third-party package, list it in
+# aIDE's package finds Qt6::Core, Qt6::Widgets, spdlog and fmt. If LIBRARIES or
+# HEADERS need more, such as Qt6::Network or a third-party package, list it in
 # DEPENDENCIES: one quoted text per package with the arguments of
-# find_dependency(), e.g. "Qt6 COMPONENTS Network" "fmt 12". The package finds
-# them in this order after aIDE, so plugin authors only find <package>.
+# find_dependency(), e.g. "Qt6 COMPONENTS Network Sql" "OpenSSL 3", separated
+# by spaces, not semicolons. The package finds them in this order after aIDE,
+# so plugin authors only find <package>.
 #
 # Needs a shared aIDE, like aide_add_plugin().
 function(aide_add_plugin_sdk target)
@@ -501,24 +502,21 @@ function(aide_add_plugin_sdk target)
   # find_dependency() calls for the package config, one per entry.
   set(find_dependencies "")
   # DEPENDENCIES "" makes an empty list, which the loop doesn't see.
-  set(empty_entry FALSE)
-  if(DEFINED arg_DEPENDENCIES AND arg_DEPENDENCIES STREQUAL "")
-    set(empty_entry TRUE)
+  set(dependencies "${arg_DEPENDENCIES}")
+  if(DEFINED arg_DEPENDENCIES AND dependencies STREQUAL "")
+    set(dependencies ";")
   endif()
-  foreach(dependency IN LISTS arg_DEPENDENCIES)
+  foreach(dependency IN LISTS dependencies)
     string(STRIP "${dependency}" dependency)
     if(dependency STREQUAL "")
-      set(empty_entry TRUE)
+      message(
+        FATAL_ERROR
+        "${caller}: DEPENDENCIES has an empty entry; each one is the "
+        "arguments of find_dependency(), e.g. \"Qt6 COMPONENTS Network\""
+      )
     endif()
     string(APPEND find_dependencies "find_dependency(${dependency})\n")
   endforeach()
-  if(empty_entry)
-    message(
-      FATAL_ERROR
-      "${caller}: DEPENDENCIES has an empty entry; each one is the arguments "
-      "of find_dependency(), e.g. \"Qt6 COMPONENTS Network\""
-    )
-  endif()
   # The application and each plugin would have their own copy of a static one.
   _aide_shared_libraries("${caller}" "${arg_LIBRARIES}" libraries)
   _aide_require_shared_aide("${caller}")

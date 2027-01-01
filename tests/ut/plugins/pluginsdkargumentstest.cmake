@@ -1,4 +1,5 @@
-# Checks what aide_add_plugin_sdk() refuses. Run with
+# Checks that aide_add_plugin_sdk() refuses an empty DEPENDENCIES entry.
+# Run with
 #   cmake -DHELPERS=<AidePluginHelpers.cmake> -DWORK_DIR=<dir> -P <this file>
 #
 # Configures a project per call. None has a language, so nothing is built.
