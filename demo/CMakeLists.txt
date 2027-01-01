@@ -55,3 +55,21 @@ endif()
 if(TARGET aide_catch_main)
   add_subdirectory(tests)
 endif()
+
+# Only with aIDE built alongside, which provides it.
+if(COMMAND aide_reuse_precompiled_header)
+  aide_reuse_precompiled_header(aide_demo_lib aide_demo)
+  foreach(
+    target
+    aide_demo_sample_plugin
+    aide_demo_sample_plugin_test
+    aide_demo_sample_companion_plugin
+    aide_demo_sample_companion_plugin_test
+    ut.aide.demo
+    ut.aide.demo.application
+  )
+    if(TARGET ${target})
+      aide_reuse_precompiled_header(${target})
+    endif()
+  endforeach()
+endif()

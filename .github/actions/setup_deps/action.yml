@@ -10,6 +10,9 @@ inputs:
   cache_key:
     description: "Scope of the Conan and ccache caches; use a distinct one per job and matrix entry"
     default: "default"
+  ccache_max_size:
+    description: "Size limit of the ccache cache"
+    default: "500MB"
 runs:
   using: "composite"
   steps:
@@ -85,8 +88,7 @@ runs:
       uses: hendrikmuhs/ccache-action@v1.2.28
       with:
           key: ${{ inputs.cache_key }}-${{ runner.os }}
-          # The four Windows build configurations fill the default 500 MB.
-          max-size: ${{ runner.os == 'Windows' && '1GB' || '500MB' }}
+          max-size: ${{ inputs.ccache_max_size }}
           save: ${{ github.event_name != 'pull_request' }}
     
     - name: Setup cmake
@@ -107,11 +109,73 @@ runs:
         echo "CTEST_PARALLEL_LEVEL=${cores}" >> "$GITHUB_ENV"
         echo "CTEST_PARALLEL_LEVEL=${cores}"
 
-    # The action cannot restore a cache without also saving one on a miss, so
-    # pull requests download Qt.
+    # install-qt-action's own cache key holds the runner's kernel version, so
+    # every runner image update saved another copy of Qt. Cache the Qt folder
+    # under a key without it instead, and install only on a miss.
+    - name: Compute Qt cache key
+      id: qt_cache
+      shell: bash
+      run: |
+        echo "aqt_version=${AQT_VERSION}" >> "$GITHUB_OUTPUT"
+        echo "key=qt-${RUNNER_OS}-${RUNNER_ARCH}-${QT_VERSION}-aqt${AQT_VERSION}" >> "$GITHUB_OUTPUT"
+      env:
+        AQT_VERSION: "==3.1.*"
+        QT_VERSION: ${{ inputs.qt_version }}
+
+    - name: Restore Qt
+      id: qt_restore
+      uses: actions/cache/restore@v5
+      with:
+        path: ${{ runner.workspace }}/Qt
+        key: ${{ steps.qt_cache.outputs.key }}
+
+    # On a hit Linux still needs the system libraries Qt links against, which
+    # the action installs even when it installs no Qt.
     - name: Install Qt
+      if: steps.qt_restore.outputs.cache-hit != 'true' || runner.os == 'Linux'
       uses: jurplel/install-qt-action@v4
       with:
-        cache: ${{ github.event_name != 'pull_request' }}
         version: ${{ inputs.qt_version }}
-        aqtversion: '==3.1.*'
+        aqtversion: ${{ steps.qt_cache.outputs.aqt_version }}
+        no-qt-binaries: ${{ steps.qt_restore.outputs.cache-hit == 'true' }}
+        set-env: false
+
+    # Pull requests only restore, as for the Conan packages above.
+    - name: Save Qt
+      if: steps.qt_restore.outputs.cache-hit != 'true' && github.event_name != 'pull_request'
+      uses: actions/cache/save@v5
+      with:
+        path: ${{ runner.workspace }}/Qt
+        key: ${{ steps.qt_cache.outputs.key }}
+
+    # What install-qt-action's set-env does, for a restored Qt as well.
+    - name: Set Qt environment
+      shell: bash
+      env:
+        QT_VERSION: ${{ inputs.qt_version }}
+      run: |
+        native() {
+          if [[ "$RUNNER_OS" == "Windows" ]]; then cygpath --windows "$1"; else echo "$1"; fi
+        }
+        workspace="$RUNNER_WORKSPACE"
+        if [[ "$RUNNER_OS" == "Windows" ]]; then workspace=$(cygpath --unix "$workspace"); fi
+        shopt -s nullglob
+        roots=("${workspace}/Qt/${QT_VERSION}"/*/)
+        if (( ${#roots[@]} != 1 )); then
+          echo "::error::Expected one Qt installation in ${workspace}/Qt/${QT_VERSION}, found ${#roots[@]}"
+          exit 1
+        fi
+        root="${roots[0]%/}"
+        native "${root}/bin" >> "$GITHUB_PATH"
+        {
+          echo "QT_ROOT_DIR=$(native "$root")"
+          echo "QT_PLUGIN_PATH=$(native "${root}/plugins")"
+          echo "QML2_IMPORT_PATH=$(native "${root}/qml")"
+          if [[ "$RUNNER_OS" == "Linux" ]]; then
+            echo "LD_LIBRARY_PATH=${LD_LIBRARY_PATH:+${LD_LIBRARY_PATH}:}${root}/lib"
+          fi
+          if [[ "$RUNNER_OS" != "Windows" ]]; then
+            echo "PKG_CONFIG_PATH=${PKG_CONFIG_PATH:+${PKG_CONFIG_PATH}:}${root}/lib/pkgconfig"
+          fi
+        } >> "$GITHUB_ENV"
+        echo "Qt: ${root}"
