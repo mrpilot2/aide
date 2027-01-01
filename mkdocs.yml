@@ -47,7 +47,11 @@ extra_css:
 markdown_extensions:
   - admonition
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: true
   - pymdownx.inlinehilite
@@ -90,6 +94,16 @@ nav:
     - Building the Help Site: help/help-site.md
     - Help Coverage Test: help/coverage-test.md
     - Versioned Help: help/versioning.md
+  - Plugins:
+    - Overview: plugins/index.md
+    - Client developers:
+      - Enabling Plugins: plugins/enabling.md
+      - Services: plugins/services.md
+      - Plugin SDK: plugins/plugin-sdk.md
+      - Crash Recovery: plugins/crash-recovery.md
+    - Plugin authors:
+      - Writing a Plugin: plugins/writing-a-plugin.md
+    - Limits: plugins/limits.md
   - UI Components:
     - Main Window: ui/main-window.md
     - Tool Windows: ui/tool-windows.md

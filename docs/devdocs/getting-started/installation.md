@@ -130,3 +130,9 @@ With the component on, aIDE looks for the CMake package `qtadvanceddocking-qt6` 
 ADS is LGPL-2.1, so aIDE links it **dynamically**, as it does Qt. Configuring against a static ADS fails unless you set `AIDE_ALLOW_STATIC_ADS=ON`, which you should do only if you meet the LGPL relinking requirements. An installed aIDE built with the component requires `qtadvanceddocking-qt6` from its package config, and sets `AIDE_ENABLE_TOOL_WINDOWS` for you.
 
 CI tests an installed aIDE with Tool Windows, consumed through `find_package()`, on Linux only (the install-and-test job).
+
+### Plugins
+
+[Plugins](../plugins/index.md) need aIDE built as shared libraries: set `BUILD_SHARED_LIBS=ON`, or use a `*-shared-*` preset. There is no separate option. With a static aIDE, `ApplicationConfig::isAvailable(Feature::Plugins)` is `false`.
+
+Both `FetchContent_MakeAvailable(aide)` and `find_package(AideQt6)` provide the CMake functions `aide_add_plugin_sdk()`, `aide_add_plugin()`, `aide_install_plugin()` and `aide_add_plugin_test()`; with a static aIDE they stop with an error. Create your application's Plugin SDK with the first (see [Plugin SDK](../plugins/plugin-sdk.md)).
