@@ -47,7 +47,7 @@ FetchContent_MakeAvailable(aide)
 target_link_libraries(my_app PRIVATE Aide::AideApplication)
 ```
 
-`Aide::AideApplication` pulls in all transitive dependencies. Link `Aide::AideWidgets` as well if you use the widgets in `aide/gui/widgets/` directly.
+`Aide::AideApplication` pulls in all transitive dependencies. Link `Aide::AideWidgets` as well if you use the widgets in `aide/gui/widgets/` directly. A command-line tool links `Aide::AideCoreApplication` instead, which needs neither Qt Gui nor Qt Widgets; see [Command-line tools](../fundamentals/application-lifecycle.md#command-line-tools-aidecoreapplication).
 
 !!! note
     This guide describes `main`. The last tagged version, `v0.3.1`, has an older, incompatible API and was still licensed under the GPLv3; aIDE is now MIT-licensed.

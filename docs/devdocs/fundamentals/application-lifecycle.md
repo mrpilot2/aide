@@ -148,3 +148,37 @@ Call `unregisterCloseCheck(handle)` before anything the Close Check uses is dest
 ## Shutdown
 
 Cleanup happens automatically when `Application` goes out of scope. There is no explicit shutdown API.
+
+---
+
+## Command-line tools: aide::CoreApplication
+
+For a tool without a GUI, construct `aide::CoreApplication` instead. It derives from `QCoreApplication`, so it needs no display, and it wires only aIDE's logger: no settings, no Plugins, no main window, no `ApplicationConfig`.
+
+**Header:** `aide/coreapplication.hpp`  
+**CMake target:** `Aide::AideCoreApplication`, which links Qt Core and aIDE's logger, but neither Qt Gui nor Qt Widgets.
+
+```cpp
+#include <aide/coreapplication.hpp>
+
+int main(int argc, char* argv[])
+{
+    aide::CoreApplication::setOrganizationName("MyCompany");
+    aide::CoreApplication::setApplicationName("mytool");
+
+    const aide::CoreApplication app(argc, argv);
+
+    if (app.arguments().contains("--verbose")) {
+        aide::CoreApplication::enableLoggingToConsole();
+    }
+
+    auto log = aide::CoreApplication::logger();
+    log->info("mytool started");
+    // ...
+    return 0;
+}
+```
+
+- **Identity:** set both the organization and the application name before constructing it; without either, the constructor throws `std::runtime_error`. The log file is the same as `aide::Application`'s, `<AppName>.log` in the [cache directory](../core/logging.md#log-file-location).
+- **Logger:** `logger()` and `logger(name)` work as `aide::Application`'s do; both classes create their loggers through `aide::core::LoggerFactory`.
+- **Console logging is off by default**, so that log lines don't mix into what the tool writes to stdout. `enableLoggingToConsole()` turns it on for the loggers created after the call, so call it after constructing the `CoreApplication` and before the first `logger()` call. As with `aide::Application`, builds with `NDEBUG` defined never log to the console.

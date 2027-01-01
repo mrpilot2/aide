@@ -32,10 +32,6 @@ target_sources(
     help/helptopicid.cpp
     help/showhelpusecase.cpp
     help/widgethelptopic.cpp
-    # loggerfactory and qtlogsink are declared in aide/logger/, but part of
-    # AideCore: they need Qt, which AideLogger does not link.
-    logging/loggerfactory.cpp
-    logging/qtlogsink.cpp
     logging/showloginfilemanagerusecase.cpp
     mainwindow/applicationclose.cpp
     mainwindow/closecheckregistry.cpp
@@ -141,8 +137,6 @@ target_sources(
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/githubrepository.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/helptopicid.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/hierarchicalid.hpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/loggerfactory.hpp
-        ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/logger/qtlogsink.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/mainwindowinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menucontainerinterface.hpp
         ${CMAKE_CURRENT_SOURCE_DIR}/../include/aide/menucontributionsinterface.hpp

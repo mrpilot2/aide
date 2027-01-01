@@ -12,7 +12,7 @@
 
 #include <QTemporaryDir>
 
-#include "logger.hpp"
+#include <aide/logger/loggerfactory.hpp>
 
 #ifdef _WIN32
 #include <io.h>
@@ -215,14 +215,20 @@ namespace aide::test
     class ConsoleLoggingGuard
     {
     public:
-        ConsoleLoggingGuard() { aide::Logger::enableLoggingToConsole(); }
+        ConsoleLoggingGuard()
+        {
+            aide::core::LoggerFactory::enableLoggingToConsole();
+        }
 
         ConsoleLoggingGuard(const ConsoleLoggingGuard&)            = delete;
         ConsoleLoggingGuard& operator=(const ConsoleLoggingGuard&) = delete;
         ConsoleLoggingGuard(ConsoleLoggingGuard&&)                 = delete;
         ConsoleLoggingGuard& operator=(ConsoleLoggingGuard&&)      = delete;
 
-        ~ConsoleLoggingGuard() { aide::Logger::disableLoggingToConsole(); }
+        ~ConsoleLoggingGuard()
+        {
+            aide::core::LoggerFactory::disableLoggingToConsole();
+        }
     };
 } // namespace aide::test
 

@@ -5,6 +5,7 @@
 #include <aide/aidesettingsprovider.hpp>
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/logger/loggerfactory.hpp>
 #include <aide/mainwindowinterface.hpp>
 #include <aide/pluginlistinterface.hpp>
 #include <aide/pluginrecord.hpp>
@@ -12,7 +13,6 @@
 
 #include "applicationbuilder.hpp"
 #include "gui/mainwindow.hpp"
-#include "logger.hpp"
 #include "settings/qtsettings.hpp"
 
 using aide::Application;
@@ -84,7 +84,7 @@ LoggerPtr Application::logger(const std::string& loggerName)
 
 void Application::disableLoggingToConsole()
 {
-    Logger::disableLoggingToConsole();
+    core::LoggerFactory::disableLoggingToConsole();
 }
 
 std::shared_ptr<aide::core::MainWindowInterface> Application::mainWindow() const
