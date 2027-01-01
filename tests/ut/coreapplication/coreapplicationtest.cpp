@@ -20,6 +20,7 @@
 using aide::CoreApplication;
 using aide::test::captureStdout;
 using aide::test::EnvVarGuard;
+using aide::test::OrganizationNameGuard;
 using aide::test::StandardPathsTestModeGuard;
 
 namespace
@@ -44,30 +45,15 @@ namespace
         int argc{1};
         std::string programName{"ut.aide.coreapplication"};
         std::array<char*, 2> argv{programName.data(), nullptr};
-    };
 
-    // The organization name is process-wide; each test sets its own.
-    class OrganizationNameGuard
-    {
-    public:
-        explicit OrganizationNameGuard(const QString& name)
-            : m_previous{QCoreApplication::organizationName()}
-        {
-            QCoreApplication::setOrganizationName(name);
-        }
-
-        OrganizationNameGuard(const OrganizationNameGuard&)            = delete;
-        OrganizationNameGuard& operator=(const OrganizationNameGuard&) = delete;
-        OrganizationNameGuard(OrganizationNameGuard&&)                 = delete;
-        OrganizationNameGuard& operator=(OrganizationNameGuard&&)      = delete;
-
-        ~OrganizationNameGuard()
-        {
-            QCoreApplication::setOrganizationName(m_previous);
-        }
-
-    private:
-        QString m_previous;
+        // argv points into programName, so a copy would point into the
+        // original.
+        Arguments()                            = default;
+        Arguments(const Arguments&)            = delete;
+        Arguments& operator=(const Arguments&) = delete;
+        Arguments(Arguments&&)                 = delete;
+        Arguments& operator=(Arguments&&)      = delete;
+        ~Arguments()                           = default;
     };
 
     // Logs a probe through a new logger inside a stdout capture and returns
@@ -185,13 +171,10 @@ TEST_CASE(
 TEST_CASE("CoreApplication loads neither Qt Gui nor Qt Widgets",
           "[CoreApplication]")
 {
-    const std::ifstream maps("/proc/self/maps", std::ios::in);
-    std::stringstream content;
-    content << maps.rdbuf();
+    const auto maps = fileContents("/proc/self/maps");
 
-    REQUIRE_FALSE(content.str().empty());
-    CHECK_THAT(content.str(), !Catch::Matchers::ContainsSubstring("libQt6Gui"));
-    CHECK_THAT(content.str(),
-               !Catch::Matchers::ContainsSubstring("libQt6Widgets"));
+    REQUIRE_FALSE(maps.empty());
+    CHECK_THAT(maps, !Catch::Matchers::ContainsSubstring("libQt6Gui"));
+    CHECK_THAT(maps, !Catch::Matchers::ContainsSubstring("libQt6Widgets"));
 }
 #endif
