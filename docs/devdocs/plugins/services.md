@@ -111,6 +111,7 @@ The Plugin keeps the Registration as a member:
 ```cpp
 class CsvPlugin : public aide::PluginInterface
 {
+    Q_DECLARE_TR_FUNCTIONS(CsvPlugin) // tr() without being a QObject
     // ...
 private:
     CsvImporter m_importer;
@@ -133,7 +134,7 @@ So the registration is undone at the latest when aIDE destroys the Plugin object
 - The undo function must not throw.
 - Capture only what outlives every Plugin, usually the registry itself.
 
-The demo's `WorkspaceService::registerProjectItem()` works this way: the Sample plugin adds an entry to the Project Tool Window, and it disappears when the Plugin stops.
+The demo's `WorkspaceService::registerProjectItem()` works this way: the Sample Plugin adds an entry to the Project Tool Window, and it disappears when the Plugin stops.
 
 ---
 
@@ -158,7 +159,7 @@ install(EXPORT AcmeChartsApiTargets NAMESPACE Acme::
 # includes AcmeChartsApiTargets.cmake
 ```
 
-The dependent Plugin links `Acme::ChartsApi`, includes `<acme/chartservice.hpp>`, and lists `com.acme.charts` in its `dependencies`. The demo's Sample plugin publishes such a Service in-tree, and Sample Companion uses it.
+The dependent Plugin links `Acme::ChartsApi`, includes `<acme/chartservice.hpp>`, and lists `com.acme.charts` in its `dependencies`. The demo's Sample Plugin publishes such a Service in-tree, and Sample Companion uses it.
 
 ---
 
