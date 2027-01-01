@@ -32,12 +32,15 @@ aide_add_plugin(
 
 ```cpp
 // myplugin.hpp
+#include <QCoreApplication> // Q_DECLARE_TR_FUNCTIONS
 #include <aide/plugininterface.hpp>
 
 namespace acme
 {
     class MyPlugin : public aide::PluginInterface
     {
+        Q_DECLARE_TR_FUNCTIONS(MyPlugin) // tr() without being a QObject
+
     public:
         aide::PluginStartResult start(aide::PluginContext& context) override;
         void stop() override;
@@ -47,7 +50,7 @@ namespace acme
 
 `start()` returns `aide::PluginStartResult::success()`, or `failure(reason)` with a text for the user. The [Plugin Context](#plugin-context) gives the Plugin access to your application and stays valid until `stop()` returns.
 
-The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development. `OUTPUT_DIRECTORY <directory>` writes it to `<directory>/<Plugin ID>/` instead, for example next to the application's executable, as the demo does with its Sample plugin.
+The library is written to `${CMAKE_BINARY_DIR}/plugins/<Plugin ID>/`, so `${CMAKE_BINARY_DIR}/plugins` works as an Install Location during development. `OUTPUT_DIRECTORY <directory>` writes it to `<directory>/<Plugin ID>/` instead, for example next to the application's executable, as the demo does with its Sample Plugin.
 
 ### Translations
 
@@ -137,7 +140,7 @@ aide_install_plugin(
 )
 ```
 
-This installs the Plugin into `plugins/<Plugin ID>/`, so `plugins` is the Install Location; a relative one is below the install prefix. `LIBRARIES` are shared libraries of your project that the Plugin needs. They are installed next to it.
+This installs the Plugin into `plugins/<Plugin ID>/`, so `plugins` is the Install Location (see [Install Locations](enabling.md#install-locations) for the folder rules); a relative one is below the install prefix. `LIBRARIES` are shared libraries of your project that the Plugin needs. They are installed next to it.
 
 A Plugin finds the libraries in its own folder on every platform, and that folder isn't searched for anything else in the process:
 
@@ -233,8 +236,6 @@ Translations are further fields with the language in brackets, such as `"name[de
 - `aide_add_plugin()` refuses a malformed entry, a dependency of a Plugin on itself and a Plugin ID listed twice. The application treats them as a malformed required field, and ignores unknown fields of an entry.
 - Dependency cycles, optional dependencies included, make every Plugin in the cycle Failed, with the cycle as the reason. A disabled Plugin is in no cycle: its dependents don't start, or start without it if it is optional.
 - The required dependencies of a [Required Plugin](enabling.md#which-plugins-run) are required too, transitively, and record which Required Plugins need them in `PluginRecord::requiredBy`. Optional ones aren't.
-
-Each Plugin needs a folder of its own directly inside an Install Location; the folder's name doesn't matter. Other libraries in that folder are left alone, but two Plugins in one folder are both invalid, which usually means that an update left an old library behind. Libraries that lie directly in the Install Location are ignored with a warning in the log.
 
 ## Compatibility
 
