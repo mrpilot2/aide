@@ -7,7 +7,7 @@
 #include <optional>
 #include <string>
 
-#include <aide/aidecore_export.h>
+#include <aide/logger/aidelogger_export.h>
 #include <aide/loggerinterface.hpp>
 
 class QString;
@@ -19,7 +19,7 @@ namespace aide
 
 namespace aide::core
 {
-    class AIDECORE_EXPORT LoggerFactory
+    class AIDELOGGER_EXPORT LoggerFactory
     {
     public:
         static LoggerPtr createLogger();
@@ -36,6 +36,13 @@ namespace aide::core
         // from startup on. It lives in the thread that first calls this or
         // creates a logger (the GUI thread in an aIDE application).
         static QtLogSink& logSink();
+
+        // Whether the loggers created from now on also log to the console
+        // (stdout). Loggers that already exist keep their sinks. Debug
+        // builds only: builds with NDEBUG defined never log to the console.
+        // On by default.
+        static void disableLoggingToConsole();
+        static void enableLoggingToConsole();
 
     private:
         static LoggerPtr setupLogger(const std::string& loggerName);

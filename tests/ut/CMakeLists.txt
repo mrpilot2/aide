@@ -118,7 +118,6 @@ target_sources(
     core/appearance/appearancemanagerwarningstest.cpp
     core/help/helptopicidtest.cpp
     core/help/widgethelptopictest.cpp
-    core/logging/qtlogsinktest.cpp
     core/settings/settingspageregistrytest.cpp
     core/settings/settingspagetest.cpp
     doubles/capturedmacrolog.cpp
@@ -130,6 +129,7 @@ target_sources(
     gui/widgets/gotittooltiptest.cpp
     gui/widgets/notificationballoontest.cpp
     gui/widgets/searchfilterwidgettest.cpp
+    logger/qtlogsinktest.cpp
     $<$<TARGET_EXISTS:Qt::lrelease>:${CMAKE_CURRENT_BINARY_DIR}/ut_translations.qrc
     ${QM_FILES}>
     res/ut_icons.qrc
@@ -153,7 +153,6 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/help/builtinhelptopicstest.cpp
       core/help/showhelpusecaseplugintest.cpp
       core/help/showhelpusecasetest.cpp
-      core/logging/loggerfactorytest.cpp
       core/logging/showloginfilemanagerusecasetest.cpp
       core/mainwindow/applicationcloseinteractortest.cpp
       core/mainwindow/closechecktest.cpp
@@ -240,6 +239,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       gui/widgets/notificationviewtest.cpp
       gui/widgets/searchfilterresultdelegatetest.cpp
       gui/widgets/searchlineedittest.cpp
+      logger/loggerfactorytest.cpp
       logger/loggertest.cpp
       utils/systemmemorytest.cpp
   )
@@ -359,6 +359,30 @@ if(MSVC AND BUILD_SHARED_LIBS)
     PRIVATE BUILD_SHARED_LIBS_ON_MSVC
   )
 endif()
+
+# The [CoreApplication] tests link only Aide::AideCoreApplication, so that they
+# also show it needs neither Qt::Gui nor Qt::Widgets, and have a main of their
+# own that creates no QCoreApplication and sets no platform plugin.
+add_executable(
+  ut.aide.coreapplication
+  coreapplication/coreapplicationtest.cpp
+  support/catch_main_coreapplication.cpp
+  ${CMAKE_CURRENT_LIST_DIR}/../../tools/sanitizerdefaults.cpp
+)
+target_include_directories(
+  ut.aide.coreapplication
+  PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/support
+)
+target_link_libraries(
+  ut.aide.coreapplication
+  PRIVATE
+    Catch2::Catch2
+    Aide::AideCoreApplication
+    aide_coverage
+    aide_options
+    aide_warnings
+    aide_catch2_warnings
+)
 
 # Lets tests tell whether the Tool Windows build component is built, from the
 # same switch the library uses (set by AideConfig.cmake for an installed aIDE).
@@ -678,6 +702,7 @@ endfunction()
 
 aide_discover_unit_tests(ut.aide)
 aide_discover_unit_tests(ut.aide.application)
+aide_discover_unit_tests(ut.aide.coreapplication)
 if(TARGET ut.aide.plugins)
   aide_discover_unit_tests(ut.aide.plugins)
 endif()
@@ -804,7 +829,7 @@ endif()
 
 set_source_files_properties(
   logger/loggertest.cpp
-  core/logging/loggerfactorytest.cpp
+  logger/loggerfactorytest.cpp
   PROPERTIES
     COMPILE_DEFINITIONS TEST_LOG_FILE_LOCATION="${CMAKE_CURRENT_BINARY_DIR}"
 )

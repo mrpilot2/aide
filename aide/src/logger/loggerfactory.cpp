@@ -1,10 +1,8 @@
-
-
 #include <iostream>
 #include <mutex>
 #include <vector>
 
-#include <QApplication>
+#include <QCoreApplication>
 #include <QDir>
 #include <QStandardPaths>
 #include <QString>
@@ -68,6 +66,16 @@ aide::QtLogSink& LoggerFactory::logSink()
     return sink;
 }
 
+void LoggerFactory::disableLoggingToConsole()
+{
+    Logger::disableLoggingToConsole();
+}
+
+void LoggerFactory::enableLoggingToConsole()
+{
+    Logger::enableLoggingToConsole();
+}
+
 std::optional<std::string> LoggerFactory::logFilePath()
 {
     return resolveLogFilePath();
@@ -89,7 +97,7 @@ std::optional<std::string> LoggerFactory::resolveLogFilePath()
     if (!success) { return std::nullopt; }
 
     return logLocation.append("/")
-        .append(QApplication::applicationName())
+        .append(QCoreApplication::applicationName())
         .append(".log")
         .toStdString();
 }

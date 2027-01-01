@@ -294,7 +294,7 @@ function(aide_install_plugin target)
     if(
       library
         MATCHES
-        "^(Aide(BuildInformation|Core|Gui|Logger|PluginTesting|Utils|Qt6Application|Qt6Widgets)|spdlog|fmt)$"
+        "^(Aide(BuildInformation|Core|Gui|Logger|PluginTesting|Utils|Qt6Application|Qt6CoreApplication|Qt6Widgets)|spdlog|fmt)$"
     )
       message(
         FATAL_ERROR
