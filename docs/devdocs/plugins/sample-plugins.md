@@ -1,12 +1,12 @@
 # Sample Plugins
 
-For Plugin authors and client developers: a walk through the demo's two sample Plugins, in [`demo/plugins/`](https://github.com/mrpilot2/aide/tree/main/demo/plugins). Between them they make every kind of contribution, use the demo's Service and one of each other's, and show both ways of shipping help. Their client side, the demo's Plugin SDK and configuration, is in the [Demo walkthrough](../demo/walkthrough.md#plugins).
+For Plugin authors and client developers: a walk through the demo's two sample Plugins, in [`demo/plugins/`](https://github.com/mrpilot2/aide/tree/main/demo/plugins). Between them they make most kinds of contribution, all but Banners and appearance, use the demo's Service and one of each other's, and show both ways of shipping help. Their client side, the demo's Plugin SDK and configuration, is in the [Demo walkthrough](../demo/walkthrough.md#plugins).
 
 | | **Sample** | **Sample Companion** |
 |---|---|---|
 | Plugin ID | `org.aide.demo.sample` | `org.aide.demo.sample-companion` |
 | Folder | [`demo/plugins/sample/`](https://github.com/mrpilot2/aide/tree/main/demo/plugins/sample) | [`demo/plugins/sample-companion/`](https://github.com/mrpilot2/aide/tree/main/demo/plugins/sample-companion) |
-| Shows | One of every kind of contribution, the demo's Service with a Registration, a Service of its own | A Plugin Dependency and its Service, an Optional Dependency, `requiresRestart` |
+| Shows | Actions, menus, a settings page, a Tool Window, notifications and a Close Check, the demo's Service with a Registration, a Service of its own | A Plugin Dependency and its Service, an Optional Dependency, `requiresRestart` |
 | Help | Its own help site (`helpBaseUrl`) | Pages on the demo's help site |
 | Built | With the demo, or as a project of its own against the installed Plugin SDK | With the demo only |
 
@@ -26,7 +26,7 @@ Build the demo with a `*-shared-*` preset: the Plugins are written to `plugins/`
 
 [`CMakeLists.txt`](https://github.com/mrpilot2/aide/blob/main/demo/plugins/sample/CMakeLists.txt) works both ways:
 
-- **With the demo,** the target `AideDemo::aide_demo_plugin_sdk` exists already, and `OUTPUT_DIRECTORY` puts the Plugin next to the demo's executable.
+- **With the demo,** the target `AideDemo::aide_demo_plugin_sdk` exists already, and, since the target `aide_demo` exists too, `OUTPUT_DIRECTORY` puts the Plugin next to the demo's executable.
 - **As a project of its own,** it calls `find_package(AideDemoPluginSdk 0.1.0 CONFIG REQUIRED)`, exactly as a Plugin author does, writes the Plugin to `<build folder>/plugins/`, and installs it with `aide_install_plugin(… DESTINATION plugins)`. Its [`CMakePresets.json`](https://github.com/mrpilot2/aide/blob/main/demo/plugins/sample/CMakePresets.json) builds it this way against an installed aIDE and demo, as the CI does, and runs its test.
 
 ### What it contributes

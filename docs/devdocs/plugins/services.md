@@ -142,24 +142,7 @@ The demo's `WorkspaceService::registerProjectItem()` works this way: the Sample 
 
 A Plugin can publish Services for the Plugins that depend on it, during its own `start()` only. aIDE withdraws them after the Plugin's `stop()` or a failed `start()`, when its dependents have already stopped. Another Plugin finds them only if it declares a [Plugin Dependency](dependencies.md) on the provider; without it, `find()` returns `nullptr` and logs the dependency to declare. Your own Services need no declaration.
 
-A Plugin that publishes a Service ships its header like any library would, with no aIDE helper: a plain INTERFACE target with the header, installed and exported as a CMake package of its own:
-
-```cmake
-# In the providing Plugin's project, e.g. com.acme.charts
-add_library(charts_api INTERFACE)
-add_library(Acme::ChartsApi ALIAS charts_api)
-target_sources(charts_api INTERFACE
-  FILE_SET HEADERS BASE_DIRS include FILES include/acme/chartservice.hpp)
-target_link_libraries(charts_api INTERFACE MyApplication::PluginSdk)
-
-install(TARGETS charts_api EXPORT AcmeChartsApiTargets FILE_SET HEADERS)
-install(EXPORT AcmeChartsApiTargets NAMESPACE Acme::
-        DESTINATION lib/cmake/AcmeChartsApi)
-# ... plus an AcmeChartsApiConfig.cmake that finds MyApplicationPluginSdk and
-# includes AcmeChartsApiTargets.cmake
-```
-
-The dependent Plugin links `Acme::ChartsApi`, includes `<acme/chartservice.hpp>`, and lists `com.acme.charts` in its `dependencies`. The demo's Sample Plugin publishes such a Service in-tree, and Sample Companion uses it.
+A Plugin that publishes a Service ships its header like any library would, with no aIDE helper: a plain INTERFACE target with the header, installed and exported as a CMake package of its own, which the dependent Plugin links. The CMake for it is in [Shipping your Service headers](dependencies.md#shipping-your-service-headers). The demo's Sample Plugin publishes such a Service in-tree, and Sample Companion uses it.
 
 ---
 

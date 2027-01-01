@@ -4,7 +4,7 @@ For Plugin authors: how to run a Plugin from its build folder in the real applic
 
 ---
 
-## The recipe
+## Running your build in the application
 
 1. **Install the application** of the release whose Plugin SDK you build against, or build it yourself. A Plugin runs only in that release (see [Compatibility](writing-a-plugin.md#compatibility)).
 2. **Build the Plugin** in a configuration that fits the application. On Linux and macOS any build type does, unless the application's documentation says otherwise. On Windows use Release or RelWithDebInfo for a Release application, see [RelWithDebInfo on Windows](#relwithdebinfo-on-windows).
@@ -20,7 +20,7 @@ For Plugin authors: how to run a Plugin from its build folder in the real applic
     ```
 
     Several folders are separated like those in `PATH` (`:`, or `;` on Windows). They come **before** the application's own Install Locations, so your build wins over an installed copy of the same Plugin, which is then only logged.
-4. **Enable the Plugin** on the **Plugins** settings page, if the application doesn't enable new Plugins by default. It starts at once, unless it declares [`requiresRestart`](writing-a-plugin.md#requiresrestart).
+4. **Enable the Plugin** on the **Plugins** settings page, if the application disables it by default. It starts at once, unless it declares [`requiresRestart`](writing-a-plugin.md#requiresrestart).
 5. **After a rebuild, restart the application.** Libraries are never unloaded, so a Plugin rebuilt while the application runs is used only at the next start (see [Limits](limits.md#libraries-are-never-unloaded)).
 
 If the application turned the environment variable off (`setPluginLocationsFromEnvironment(false)`), copy the Plugin's folder into one of its Install Locations instead, or write it there with `aide_add_plugin(… OUTPUT_DIRECTORY …)`.

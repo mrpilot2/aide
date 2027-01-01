@@ -16,6 +16,7 @@ aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
     const auto tools = context.makeId("tools");
     context.actions().registerAction(&m_open, open, "Opens a model",
                                      {QKeySequence(Qt::CTRL | Qt::Key_M)});
+    using aide::constants::CONSTANTS;
     context.menus().addSubmenu(CONSTANTS().MENU_FILE, tools, tr("CAD"),
                                CONSTANTS().FILE_QUIT);
     context.menus().addActionToMenu(tools, open);
@@ -56,9 +57,9 @@ aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
 
 ---
 
-## The rules
+## Rules for contributions
 
-- **IDs.** The first level of the IDs of actions, submenus, Tool Windows, Notification Groups and Services must be the Plugin ID: use `makeId()`. Others are refused and logged as errors. So is changing or removing what others added.
+- **IDs.** The first level of the IDs of actions, submenus, Tool Windows and Notification Groups must be the Plugin ID: use `makeId()`. The ID text of a Service the Plugin publishes must start with the Plugin ID too. Others are refused and logged as errors. So is changing or removing what others added.
 - **First come, first served.** Settings page groups and Theme names needn't start with the Plugin ID, but the first registration keeps a settings page group, a Theme name or a token name: the Plugin's call then returns `false` and logs an error naming the Plugin, which keeps running.
 - **Notifications.** A Plugin posts only to the Notification Groups it registered.
 - **Appearance.** What a Plugin adds to the appearance in `start()` is applied once, when `start()` returns; a Theme of the Plugin that is the user's saved choice becomes active then. Until then, `color()`, `metric()` and `colorScheme()` return the values from before `start()`, so a token defined in `start()` can't be read there yet.

@@ -29,14 +29,14 @@ The name and description on the Plugins settings page come from `plugin.json`, n
 
 ## Help Topics
 
-A Plugin's widgets, settings pages and Tool Windows use [Help Topics](../help/index.md) like the application's: Context Help and the Settings dialog's Help button open the topic's Help Page in the browser. A Plugin's Help Topic IDs start with its Plugin ID and `/`, and the Plugin declares each of them in `start()`, so the application's and the Plugin's tests can check that every one has a page:
+A Plugin's widgets, settings pages and Tool Windows use [Help Topics](../help/index.md) like the application's: Context Help and the Settings dialog's Help button open the topic's Help Page in the browser. A Plugin's Help Topic IDs start with its Plugin ID and `/`. The topics of its settings pages and Tool Windows are collected automatically; a topic set on a widget with `aide::setHelpTopic()` must be declared in `start()`, so the application's and the Plugin's tests can check that every one has a page:
 
 ```cpp
 const aide::HelpTopicId importTopic{"com.acme.charts/import"};
 
 aide::PluginStartResult ChartsPlugin::start(aide::PluginContext& context)
 {
-    context.declareHelpTopic(importTopic);        // false, and an error, for other IDs
+    context.declareHelpTopic(importTopic);          // needed for widgets; false for other IDs
     aide::setHelpTopic(m_importPanel, importTopic); // Context Help on a widget
     context.toolWindows().registerToolWindow(
         aide::ToolWindowDescriptor{context.makeId("charts"), tr("Charts")}

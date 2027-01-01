@@ -45,7 +45,6 @@ A test creates the host with the Plugins under test and the application's Plugin
 #include <catch2/catch_test_macros.hpp>
 
 #include <MyApplicationPluginSdk/pluginsdkinfo.hpp>
-#include <aide/actionregistryinterface.hpp>
 #include <aide/application.hpp>
 #include <aide/plugintesthost.hpp>
 #include <aide/servicepublisherinterface.hpp>
@@ -124,7 +123,7 @@ A Plugin that uses another Plugin's Service needs that Plugin under test too, so
 aide_add_plugin_test(report_test PLUGINS charts report)
 ```
 
-Otherwise publish a stand-in for the other Plugin's Service. It then comes from the test, not from a Plugin, so the dependency itself is missing: declare it optional, or test with the real Plugin.
+A required dependency can't be replaced by a stand-in: without the Plugin itself, the dependency is missing and your Plugin doesn't start. Test with the real provider Plugin, built or installed next to yours. A stand-in works for an Optional Dependency's Service, if your `plugin.json` declares it optional anyway.
 
 ---
 
