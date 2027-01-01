@@ -10,6 +10,9 @@ inputs:
   cache_key:
     description: "Scope of the Conan and ccache caches; use a distinct one per job and matrix entry"
     default: "default"
+  ccache_max_size:
+    description: "Size limit of the ccache cache"
+    default: "500MB"
 runs:
   using: "composite"
   steps:
@@ -85,8 +88,7 @@ runs:
       uses: hendrikmuhs/ccache-action@v1.2.28
       with:
           key: ${{ inputs.cache_key }}-${{ runner.os }}
-          # The four Windows build configurations fill the default 500 MB.
-          max-size: ${{ runner.os == 'Windows' && '1GB' || '500MB' }}
+          max-size: ${{ inputs.ccache_max_size }}
           save: ${{ github.event_name != 'pull_request' }}
     
     - name: Setup cmake

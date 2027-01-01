@@ -36,6 +36,10 @@ jobs:
           cmake_version: ${{matrix.cmake}}
           qt_version: ${{ matrix.qt }}
           cache_key: build-${{ matrix.os }}
+          # Four configurations, about 225 MB each with clang's shared
+          # precompiled header; less would evict one configuration's objects
+          # while building the next.
+          ccache_max_size: 1GB
 
       - name: Select preset
         id: preset
