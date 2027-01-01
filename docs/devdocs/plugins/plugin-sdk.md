@@ -56,7 +56,7 @@ Installing your project installs the CMake package `PACKAGE`:
 
 - Its version is your `PROJECT_VERSION`, and only that exact version is compatible. Use a `PROJECT_VERSION` of at most three parts: CMake ignores a fourth one when it compares the versions of packages.
 - It requires exactly the aIDE you built with, and so its Qt, spdlog and fmt.
-- It provides `aide_add_plugin()`, `aide_install_plugin()`, `aide_add_plugin_test()` and the library `Aide::AidePluginTesting` with the [Plugin Test Host](writing-a-plugin.md#testing-a-plugin), so it is usually all a Plugin author has to find.
+- It provides `aide_add_plugin()`, `aide_install_plugin()`, `aide_add_plugin_test()` and the library `Aide::AidePluginTesting` with the [Plugin Test Host](testing.md), so it is usually all a Plugin author has to find.
 - It finds nothing else. If your `LIBRARIES` publicly link more than aIDE, `Qt6::Core` and `Qt6::Widgets`, for example `Qt6::Network`, Plugin authors must find that before your package; say so in your documentation.
 
 A Plugin author then writes:
@@ -121,4 +121,4 @@ The author pages of this chapter are generic, so you can link to them. Document 
 - [ ] **Your menus and IDs:** the IDs of the menus Plugins may add to (the demo publishes `demo::demoMenuId()` in its SDK), and your Plugin Groups.
 - [ ] **Supported compilers and build configuration:** compiler and standard library per platform, the build type (on Windows, Release or RelWithDebInfo to match a Release application, see [Limits](limits.md#msvc-debug-and-release)), and the macOS Team ID or entitlement policy (see [macOS signing](enabling.md#macos-signing-and-library-validation)).
 - [ ] **Help:** whether Plugins should bring their own help site (`helpBaseUrl`) or you host their pages on yours.
-- [ ] A link to [Writing a Plugin](writing-a-plugin.md) and [Limits](limits.md).
+- [ ] A link to the author pages, starting with [Writing a Plugin](writing-a-plugin.md), and to [Limits](limits.md).

@@ -203,7 +203,7 @@ Without your Help Base URL, but with `Feature::Help` and `Feature::Plugins` on, 
 
 `declaredHelpTopics()` includes the topics of running Plugins without `"helpBaseUrl"` and Plugin topics you remapped onto your site. `Application::declaredHelpTopics(const PluginId&)` lists those that open on a running Plugin's own help site, as full IDs after the remap, so the Plugin's tests can check each `<helpBaseUrl>/<rest>/` has a page; it is empty for a Plugin that isn't running or has no `"helpBaseUrl"`.
 
-Tell your Plugin authors whether they bring their own help site or you host their pages (see [What to document for your Plugin authors](../plugins/plugin-sdk.md#what-to-document-for-your-plugin-authors)). The author's side is in [Writing a Plugin](../plugins/writing-a-plugin.md), and the built-in topic `plugins` of the Plugins settings page in [Enabling Plugins](../plugins/enabling.md#help).
+Tell your Plugin authors whether they bring their own help site or you host their pages (see [What to document for your Plugin authors](../plugins/plugin-sdk.md#what-to-document-for-your-plugin-authors)). The author's side is in [Translations and Help](../plugins/translations-and-help.md#help-topics), and the built-in topic `plugins` of the Plugins settings page in [Enabling Plugins](../plugins/enabling.md#help).
 
 ---
 

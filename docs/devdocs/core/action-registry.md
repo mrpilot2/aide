@@ -121,7 +121,7 @@ actionRegistry->removeFromMenu(submenu);
 - An unknown menu, an unregistered action, an action that is already in the menu and a submenu ID that is already taken are refused: the call logs a warning and returns a default-constructed handle.
 - Removing an action from a menu keeps it registered and in other menus. Removing a submenu also removes everything added to it through these functions, but keeps the actions registered.
 - Removing something that is already gone does nothing.
-- A [Plugin](../plugins/index.md) adds to menus through `PluginContext::menus()`, which never hands out your `QMenu`. aIDE removes its entries and actions when it stops (see [Plugin Context](../plugins/writing-a-plugin.md#plugin-context)).
+- A [Plugin](../plugins/index.md) adds to menus through `PluginContext::menus()`, which never hands out your `QMenu`. aIDE removes its entries and actions when it stops (see [Plugin Context](../plugins/plugin-context.md)).
 - Don't add to **Window > Tool Windows** or to the menus of saved Tool Window Layouts: aIDE empties and refills them, which drops what you added.
 
 ### Accessing the `QMenu`

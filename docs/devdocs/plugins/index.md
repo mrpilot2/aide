@@ -13,9 +13,9 @@ This chapter is written for two kinds of readers:
 | You are | You… | Read |
 |---------|------|------|
 | **Client developer** | build an application on aIDE and decide whether it takes Plugins, which ones it requires, and what it offers them | [Enabling Plugins](enabling.md), [Services](services.md), [Plugin SDK](plugin-sdk.md), [Crash Recovery](crash-recovery.md) |
-| **Plugin author** | build a Plugin for an application that ships a Plugin SDK | [Writing a Plugin](writing-a-plugin.md) |
+| **Plugin author** | build a Plugin for an application that ships a Plugin SDK | [Writing a Plugin](writing-a-plugin.md), [Plugin Context](plugin-context.md), [Dependencies](dependencies.md), [Translations and Help](translations-and-help.md), [Running and Debugging](running-and-debugging.md), [Testing](testing.md) |
 
-Both read [Limits](limits.md). The author pages are generic: they say "your application's Plugin SDK" and use the demo's `demo::WorkspaceService` as the example, so a client can link its Plugin authors to them and only document what is its own (see [What to document for your Plugin authors](plugin-sdk.md#what-to-document-for-your-plugin-authors)).
+Both read [Sample Plugins](sample-plugins.md) and [Limits](limits.md). The author pages are generic: they say "your application's Plugin SDK" and use the demo's `demo::WorkspaceService` as the example, so a client can link its Plugin authors to them and only document what is its own (see [What to document for your Plugin authors](plugin-sdk.md#what-to-document-for-your-plugin-authors)).
 
 ---
 
@@ -101,5 +101,5 @@ Every Plugin aIDE found, and every Required Plugin it didn't, has a Plugin State
 ## Where to start
 
 - **Client developers:** turn the feature on and name your Install Locations in [Enabling Plugins](enabling.md), publish what Plugins may use in [Services](services.md), and build the package for your Plugin authors in [Plugin SDK](plugin-sdk.md).
-- **Plugin authors:** start with [Writing a Plugin](writing-a-plugin.md).
-- **Both:** the demo's two sample Plugins, in [`demo/plugins/`](https://github.com/mrpilot2/aide/tree/main/demo/plugins), show a client SDK and every kind of contribution (see the [Demo walkthrough](../demo/walkthrough.md#plugins)).
+- **Plugin authors:** start with [Writing a Plugin](writing-a-plugin.md), run your Plugin from its build folder with [Running and Debugging](running-and-debugging.md), and test it with the Plugin Test Host in [Testing](testing.md).
+- **Both:** the demo's two sample Plugins, in [`demo/plugins/`](https://github.com/mrpilot2/aide/tree/main/demo/plugins), show a client SDK and every kind of contribution (see [Sample Plugins](sample-plugins.md) and the [Demo walkthrough](../demo/walkthrough.md#plugins)).
