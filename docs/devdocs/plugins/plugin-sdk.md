@@ -21,6 +21,7 @@ aide_add_plugin_sdk(
     BASE_DIRS include
     FILES include/myapplication/documentservice.hpp
   LIBRARIES myapplication_services
+  DEPENDENCIES "Qt6 COMPONENTS Network"
 )
 
 target_link_libraries(myapplication PRIVATE MyApplication::PluginSdk)
@@ -34,6 +35,7 @@ target_link_libraries(myapplication PRIVATE MyApplication::PluginSdk)
 | `PLUGIN_API_VERSION` | The version of what you offer to Plugins; your `PROJECT_VERSION` by default. Letters, digits and `. _ + -`, compared as a text, so `4` and `4.0` differ. See [Choosing a Plugin API Version](#choosing-a-plugin-api-version) |
 | `HEADERS` | The headers of your Services, given like a file set in `target_sources()` |
 | `LIBRARIES` | Shared libraries of your project that the Services need, such as one with a `QObject` Service. They and their header file sets are linked, installed and exported with the Plugin SDK, so don't export them elsewhere |
+| `DEPENDENCIES` | The packages your `LIBRARIES` and `HEADERS` need beyond aIDE, `Qt6::Core` and `Qt6::Widgets`: one quoted text per package with the arguments of `find_dependency()`, such as `"Qt6 COMPONENTS Network"` or `"fmt 12"`. An empty entry is a configure error |
 
 The demo's Plugin SDK is in [`demo/sdk/CMakeLists.txt`](https://github.com/mrpilot2/aide/blob/main/demo/sdk/CMakeLists.txt).
 
@@ -57,7 +59,7 @@ Installing your project installs the CMake package `PACKAGE`:
 - Its version is your `PROJECT_VERSION`, and only that exact version is compatible. Use a `PROJECT_VERSION` of at most three parts: CMake ignores a fourth one when it compares the versions of packages.
 - It requires exactly the aIDE you built with, and so its Qt, spdlog and fmt.
 - It provides `aide_add_plugin()`, `aide_install_plugin()`, `aide_add_plugin_test()` and the library `Aide::AidePluginTesting` with the [Plugin Test Host](testing.md), so it is usually all a Plugin author has to find.
-- It finds nothing else. If your `LIBRARIES` publicly link more than aIDE, `Qt6::Core` and `Qt6::Widgets`, for example `Qt6::Network`, Plugin authors must find that before your package; say so in your documentation.
+- It finds your `DEPENDENCIES` in the given order, after aIDE. List every package your `LIBRARIES` publicly link beyond aIDE, `Qt6::Core` and `Qt6::Widgets`, for example `Qt6::Network`: your own build works without it, but a Plugin author's project then fails, naming a target that nothing finds.
 
 A Plugin author then writes:
 
@@ -115,7 +117,7 @@ The author pages of this chapter are generic, so you can link to them. Document 
 
 - [ ] **Your Services:** which there are, their Service IDs and versions, what each function does, which are GUI-thread only, and which return an `aide::Registration`.
 - [ ] **Your application ID and Plugin API Version policy:** which releases a Plugin built against your Plugin SDK runs in, and when authors must rebuild.
-- [ ] **Where to get the Plugin SDK:** the package name and version, where it is installed, and any package to find before it.
+- [ ] **Where to get the Plugin SDK:** the package name and version, where it is installed, and the packages its `DEPENDENCIES` find, which authors must have installed.
 - [ ] **Your Install Locations:** where users and your installer put Plugins on each platform (see [Suggested Install Locations](enabling.md#suggested-install-locations)), and whether `AIDE_PLUGIN_LOCATIONS` is honoured.
 - [ ] **Your Required Plugins** and Plugins disabled by default, and whether your filter refuses some Plugins.
 - [ ] **Your menus and IDs:** the IDs of the menus Plugins may add to (the demo publishes `demo::demoMenuId()` in its SDK), and your Plugin Groups.

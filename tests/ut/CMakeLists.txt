@@ -744,6 +744,13 @@ add_test(
     -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/plugintestarguments -P
     ${CMAKE_CURRENT_SOURCE_DIR}/plugins/plugintestargumentstest.cmake
 )
+add_test(
+  NAME "aide_add_plugin_sdk() refuses an empty dependency"
+  COMMAND
+    ${CMAKE_COMMAND} -DHELPERS=${aide_plugin_helpers}
+    -DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/pluginsdkarguments -P
+    ${CMAKE_CURRENT_SOURCE_DIR}/plugins/sdkargumentstest.cmake
+)
 
 # The Plugin SDK package as plugin authors use it: install it, then build a
 # plugin with it in a project of its own and test it with the Plugin Test Host.

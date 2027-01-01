@@ -394,6 +394,7 @@ endfunction()
 #     [PLUGIN_API_VERSION <version>]
 #     [HEADERS [BASE_DIRS <directory>...] FILES <header>...]
 #     [LIBRARIES <shared library target>...]
+#     [DEPENDENCIES <package>...]
 #   )
 #
 # <target> is an INTERFACE library, also available as <namespace>::<target>.
@@ -417,9 +418,13 @@ endfunction()
 # Installing the project installs the CMake package <package>. Its version is
 # PROJECT_VERSION, and only that exact version is compatible. It requires
 # exactly this aIDE and provides aide_add_plugin(), aide_install_plugin() and
-# aide_add_plugin_test() with the library Aide::AidePluginTesting. It
-# finds nothing else: if LIBRARIES publicly link more than aIDE, Qt6::Core and
-# Qt6::Widgets, plugin authors must find that first.
+# aide_add_plugin_test() with the library Aide::AidePluginTesting.
+#
+# aIDE's package finds only Qt6::Core and Qt6::Widgets. If LIBRARIES or HEADERS
+# need more, such as Qt6::Network or a third-party package, list it in
+# DEPENDENCIES: one quoted text per package with the arguments of
+# find_dependency(), e.g. "Qt6 COMPONENTS Network" "fmt 12". The package finds
+# them in this order after aIDE, so plugin authors only find <package>.
 #
 # Needs a shared aIDE, like aide_add_plugin().
 function(aide_add_plugin_sdk target)
@@ -429,7 +434,7 @@ function(aide_add_plugin_sdk target)
     arg
     ""
     "NAMESPACE;PACKAGE;APPLICATION_ID;PLUGIN_API_VERSION"
-    "HEADERS;LIBRARIES"
+    "HEADERS;LIBRARIES;DEPENDENCIES"
   )
   if(arg_UNPARSED_ARGUMENTS)
     message(
@@ -493,6 +498,27 @@ function(aide_add_plugin_sdk target)
       )
     endif()
   endif()
+  # find_dependency() calls for the package config, one per entry.
+  set(find_dependencies "")
+  # DEPENDENCIES "" makes an empty list, which the loop doesn't see.
+  set(empty_entry FALSE)
+  if(DEFINED arg_DEPENDENCIES AND arg_DEPENDENCIES STREQUAL "")
+    set(empty_entry TRUE)
+  endif()
+  foreach(dependency IN LISTS arg_DEPENDENCIES)
+    string(STRIP "${dependency}" dependency)
+    if(dependency STREQUAL "")
+      set(empty_entry TRUE)
+    endif()
+    string(APPEND find_dependencies "find_dependency(${dependency})\n")
+  endforeach()
+  if(empty_entry)
+    message(
+      FATAL_ERROR
+      "${caller}: DEPENDENCIES has an empty entry; each one is the arguments "
+      "of find_dependency(), e.g. \"Qt6 COMPONENTS Network\""
+    )
+  endif()
   # The application and each plugin would have their own copy of a static one.
   _aide_shared_libraries("${caller}" "${arg_LIBRARIES}" libraries)
   _aide_require_shared_aide("${caller}")
@@ -543,14 +569,22 @@ function(aide_add_plugin_sdk target)
     "${arg_PACKAGE}"
     "${arg_NAMESPACE}"
     "${generated_dir}"
+    "${find_dependencies}"
     ${target}
     ${libraries}
   )
 endfunction()
 
 # Installs the targets given last as the CMake package <package>, whose files
-# are generated in <generated_dir>.
-function(_aide_install_plugin_sdk package namespace generated_dir)
+# are generated in <generated_dir>. Its config runs <find_dependencies>, CMake
+# code, after finding aIDE.
+function(
+  _aide_install_plugin_sdk
+  package
+  namespace
+  generated_dir
+  find_dependencies
+)
   include(GNUInstallDirs)
   include(CMakePackageConfigHelpers)
 
