@@ -1429,9 +1429,177 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/plugin-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/translations-and-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translations and Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/running-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/sample-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2454,12 +2622,12 @@
 </code></pre></div>
 <hr />
 <h2 id="installing-translations-without-offering-their-languages">Installing translations without offering their languages<a class="headerlink" href="#installing-translations-without-offering-their-languages" title="Permanent link">&para;</a></h2>
-<p><code>installTranslations()</code> loads translations like <code>addAdditionalTranslationFilePath()</code>, but their languages don't appear in <code>getAvailableTranslations()</code>. aIDE uses it for the translations compiled into Plugins (see <a href="../../plugins/writing-a-plugin/#translations">Translations</a>).</p>
+<p><code>installTranslations()</code> loads translations like <code>addAdditionalTranslationFilePath()</code>, but their languages don't appear in <code>getAvailableTranslations()</code>. aIDE uses it for the translations compiled into Plugins (see <a href="../../plugins/translations-and-help/#translations">Translations</a>).</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">installTranslations</span><span class="p">(</span><span class="n">QDir</span><span class="p">(</span><span class="s">":/extra_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"extra"</span><span class="p">));</span>
 </code></pre></div>
 <p>It looks for the languages of <code>QLocale().uiLanguages()</code> up to the first English one, because aIDE's own texts are English: with the UI languages English, then German, the texts stay English even if there is an <code>extra_de.qm</code>. If none of those languages has a file, nothing is installed and nothing is logged.</p>
 <h2 id="plugins">Plugins<a class="headerlink" href="#plugins" title="Permanent link">&para;</a></h2>
-<p>A Plugin ships its translations compiled into its library, from <code>&lt;Plugin ID&gt;_&lt;language&gt;.ts</code> files passed to <code>aide_add_plugin(… TS_FILES …)</code>. aIDE installs them with <code>installTranslations()</code> before the Plugin's <code>start()</code> and removes them after its <code>stop()</code>, so the Plugin registers nothing. See <a href="../../plugins/writing-a-plugin/#translations">Translations</a> in Writing a Plugin, and <a href="../../plugins/limits/#translating-under-another-classs-context">Limits</a>.</p>
+<p>A Plugin ships its translations compiled into its library, from <code>&lt;Plugin ID&gt;_&lt;language&gt;.ts</code> files passed to <code>aide_add_plugin(… TS_FILES …)</code>. aIDE installs them with <code>installTranslations()</code> before the Plugin's <code>start()</code> and removes them after its <code>stop()</code>, so the Plugin registers nothing. See <a href="../../plugins/translations-and-help/#translations">Translations</a> in Translations and Help, and <a href="../../plugins/limits/#translating-under-another-classs-context">Limits</a>.</p>
 <h2 id="removing-translations">Removing translations<a class="headerlink" href="#removing-translations" title="Permanent link">&para;</a></h2>
 <p><code>removeTranslations()</code> removes the translations installed for a directory and base file name, by either function, and drops their languages from <code>getAvailableTranslations()</code>. Removing what was never installed does nothing.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">app</span><span class="p">.</span><span class="n">translator</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">removeTranslations</span><span class="p">(</span><span class="n">QDir</span><span class="p">(</span><span class="s">":/extra_translations"</span><span class="p">),</span><span class="w"> </span><span class="n">QString</span><span class="p">(</span><span class="s">"extra"</span><span class="p">));</span>

@@ -1554,9 +1554,177 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugin-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../translations-and-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translations and Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2455,7 +2623,7 @@
 <ul>
 <li>Its version is your <code>PROJECT_VERSION</code>, and only that exact version is compatible. Use a <code>PROJECT_VERSION</code> of at most three parts: CMake ignores a fourth one when it compares the versions of packages.</li>
 <li>It requires exactly the aIDE you built with, and so its Qt, spdlog and fmt.</li>
-<li>It provides <code>aide_add_plugin()</code>, <code>aide_install_plugin()</code>, <code>aide_add_plugin_test()</code> and the library <code>Aide::AidePluginTesting</code> with the <a href="../writing-a-plugin/#testing-a-plugin">Plugin Test Host</a>, so it is usually all a Plugin author has to find.</li>
+<li>It provides <code>aide_add_plugin()</code>, <code>aide_install_plugin()</code>, <code>aide_add_plugin_test()</code> and the library <code>Aide::AidePluginTesting</code> with the <a href="../testing/">Plugin Test Host</a>, so it is usually all a Plugin author has to find.</li>
 <li>It finds nothing else. If your <code>LIBRARIES</code> publicly link more than aIDE, <code>Qt6::Core</code> and <code>Qt6::Widgets</code>, for example <code>Qt6::Network</code>, Plugin authors must find that before your package; say so in your documentation.</li>
 </ul>
 <p>A Plugin author then writes:</p>
@@ -2550,7 +2718,7 @@
 <li>[ ] <strong>Your menus and IDs:</strong> the IDs of the menus Plugins may add to (the demo publishes <code>demo::demoMenuId()</code> in its SDK), and your Plugin Groups.</li>
 <li>[ ] <strong>Supported compilers and build configuration:</strong> compiler and standard library per platform, the build type (on Windows, Release or RelWithDebInfo to match a Release application, see <a href="../limits/#msvc-debug-and-release">Limits</a>), and the macOS Team ID or entitlement policy (see <a href="../enabling/#macos-signing-and-library-validation">macOS signing</a>).</li>
 <li>[ ] <strong>Help:</strong> whether Plugins should bring their own help site (<code>helpBaseUrl</code>) or you host their pages on yours.</li>
-<li>[ ] A link to <a href="../writing-a-plugin/">Writing a Plugin</a> and <a href="../limits/">Limits</a>.</li>
+<li>[ ] A link to the author pages, starting with <a href="../writing-a-plugin/">Writing a Plugin</a>, and to <a href="../limits/">Limits</a>.</li>
 </ul>
 
 

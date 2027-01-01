@@ -1548,9 +1548,177 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugin-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../translations-and-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translations and Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../running-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sample-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2374,7 +2542,7 @@
 
 
 <h1 id="services">Services<a class="headerlink" href="#services" title="Permanent link">&para;</a></h1>
-<p>For client developers: how your application offers its own functionality to Plugins. Plugin authors find the lookup side in <a href="../writing-a-plugin/#plugin-context">Writing a Plugin</a>.</p>
+<p>For client developers: how your application offers its own functionality to Plugins. Plugin authors find the lookup side in <a href="../plugin-context/">Plugin Context</a>.</p>
 <p><strong>Headers:</strong> <code>aide/serviceid.hpp</code>, <code>aide/servicepublisherinterface.hpp</code>, <code>aide/servicesinterface.hpp</code>, <code>aide/registration.hpp</code></p>
 <hr />
 <h2 id="what-a-service-is">What a Service is<a class="headerlink" href="#what-a-service-is" title="Permanent link">&para;</a></h2>
@@ -2485,25 +2653,11 @@
 <p>The demo's <code>WorkspaceService::registerProjectItem()</code> works this way: the Sample Plugin adds an entry to the Project Tool Window, and it disappears when the Plugin stops.</p>
 <hr />
 <h2 id="services-of-plugins">Services of Plugins<a class="headerlink" href="#services-of-plugins" title="Permanent link">&para;</a></h2>
-<p>A Plugin can publish Services for the Plugins that depend on it, during its own <code>start()</code> only. aIDE withdraws them after the Plugin's <code>stop()</code> or a failed <code>start()</code>, when its dependents have already stopped. Another Plugin finds them only if it declares a <a href="../writing-a-plugin/#plugin-dependencies">Plugin Dependency</a> on the provider; without it, <code>find()</code> returns <code>nullptr</code> and logs the dependency to declare. Your own Services need no declaration.</p>
-<p>A Plugin that publishes a Service ships its header like any library would, with no aIDE helper: a plain INTERFACE target with the header, installed and exported as a CMake package of its own:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c"># In the providing Plugin's project, e.g. com.acme.charts</span>
-<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">charts_api</span><span class="w"> </span><span class="s">INTERFACE</span><span class="p">)</span>
-<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">Acme::ChartsApi</span><span class="w"> </span><span class="s">ALIAS</span><span class="w"> </span><span class="s">charts_api</span><span class="p">)</span>
-<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nb">target_sources</span><span class="p">(</span><span class="s">charts_api</span><span class="w"> </span><span class="s">INTERFACE</span>
-<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="s">FILE_SET</span><span class="w"> </span><span class="s">HEADERS</span><span class="w"> </span><span class="s">BASE_DIRS</span><span class="w"> </span><span class="s">include</span><span class="w"> </span><span class="s">FILES</span><span class="w"> </span><span class="s">include/acme/chartservice.hpp</span><span class="p">)</span>
-<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">charts_api</span><span class="w"> </span><span class="s">INTERFACE</span><span class="w"> </span><span class="s">MyApplication::PluginSdk</span><span class="p">)</span>
-<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>
-<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="s">charts_api</span><span class="w"> </span><span class="s">EXPORT</span><span class="w"> </span><span class="s">AcmeChartsApiTargets</span><span class="w"> </span><span class="s">FILE_SET</span><span class="w"> </span><span class="s">HEADERS</span><span class="p">)</span>
-<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="nb">install</span><span class="p">(</span><span class="s">EXPORT</span><span class="w"> </span><span class="s">AcmeChartsApiTargets</span><span class="w"> </span><span class="s">NAMESPACE</span><span class="w"> </span><span class="s">Acme::</span>
-<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">        </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib/cmake/AcmeChartsApi</span><span class="p">)</span>
-<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a><span class="c"># ... plus an AcmeChartsApiConfig.cmake that finds MyApplicationPluginSdk and</span>
-<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a><span class="c"># includes AcmeChartsApiTargets.cmake</span>
-</code></pre></div>
-<p>The dependent Plugin links <code>Acme::ChartsApi</code>, includes <code>&lt;acme/chartservice.hpp&gt;</code>, and lists <code>com.acme.charts</code> in its <code>dependencies</code>. The demo's Sample Plugin publishes such a Service in-tree, and Sample Companion uses it.</p>
+<p>A Plugin can publish Services for the Plugins that depend on it, during its own <code>start()</code> only. aIDE withdraws them after the Plugin's <code>stop()</code> or a failed <code>start()</code>, when its dependents have already stopped. Another Plugin finds them only if it declares a <a href="../dependencies/">Plugin Dependency</a> on the provider; without it, <code>find()</code> returns <code>nullptr</code> and logs the dependency to declare. Your own Services need no declaration.</p>
+<p>A Plugin that publishes a Service ships its header like any library would, with no aIDE helper: a plain INTERFACE target with the header, installed and exported as a CMake package of its own, which the dependent Plugin links. The CMake for it is in <a href="../dependencies/#shipping-your-service-headers">Shipping your Service headers</a>. The demo's Sample Plugin publishes such a Service in-tree, and Sample Companion uses it.</p>
 <hr />
 <h2 id="testing-your-services-with-your-plugins">Testing your Services with your Plugins<a class="headerlink" href="#testing-your-services-with-your-plugins" title="Permanent link">&para;</a></h2>
-<p>The <a href="../writing-a-plugin/#testing-a-plugin">Plugin Test Host</a> starts real Plugins in a test. Publish your real Services, or stand-ins, on <code>host.services()</code> before <code>host.startPlugins()</code>, for example to check that your Required Plugins start against the Services of this release.</p>
+<p>The <a href="../testing/">Plugin Test Host</a> starts real Plugins in a test. Publish your real Services, or stand-ins, on <code>host.services()</code> before <code>host.startPlugins()</code>, for example to check that your Required Plugins start against the Services of this release.</p>
 
 
 

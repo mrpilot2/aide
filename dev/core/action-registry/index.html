@@ -1587,9 +1587,177 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/plugin-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/translations-and-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translations and Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/running-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/sample-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2529,7 +2697,7 @@
 <li>An unknown menu, an unregistered action, an action that is already in the menu and a submenu ID that is already taken are refused: the call logs a warning and returns a default-constructed handle.</li>
 <li>Removing an action from a menu keeps it registered and in other menus. Removing a submenu also removes everything added to it through these functions, but keeps the actions registered.</li>
 <li>Removing something that is already gone does nothing.</li>
-<li>A <a href="../../plugins/">Plugin</a> adds to menus through <code>PluginContext::menus()</code>, which never hands out your <code>QMenu</code>. aIDE removes its entries and actions when it stops (see <a href="../../plugins/writing-a-plugin/#plugin-context">Plugin Context</a>).</li>
+<li>A <a href="../../plugins/">Plugin</a> adds to menus through <code>PluginContext::menus()</code>, which never hands out your <code>QMenu</code>. aIDE removes its entries and actions when it stops (see <a href="../../plugins/plugin-context/">Plugin Context</a>).</li>
 <li>Don't add to <strong>Window &gt; Tool Windows</strong> or to the menus of saved Tool Window Layouts: aIDE empties and refills them, which drops what you added.</li>
 </ul>
 <h3 id="accessing-the-qmenu">Accessing the <code>QMenu</code><a class="headerlink" href="#accessing-the-qmenu" title="Permanent link">&para;</a></h3>

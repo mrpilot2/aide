@@ -1614,9 +1614,177 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/plugin-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/translations-and-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translations and Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/running-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/sample-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2545,7 +2713,7 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">app</span><span class="p">.</span><span class="n">notificationManager</span><span class="p">().</span><span class="n">removeGroup</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"myapp.build"</span><span class="p">));</span>
 </code></pre></div>
 <p>The group leaves the Notifications settings page at once, also while the Settings dialog is open. The user's saved choices for it are kept and apply again if you register the group again. Its notifications stay in the log but lose their buttons, whose handlers may belong to what was switched off, and their balloons are closed.</p>
-<p>A <a href="../../plugins/">Plugin</a> registers its groups through <code>PluginContext::notifications()</code>, under IDs that start with its Plugin ID, and posts only to those. aIDE removes them this way when the Plugin stops (see <a href="../../plugins/writing-a-plugin/#plugin-context">Plugin Context</a>).</p>
+<p>A <a href="../../plugins/">Plugin</a> registers its groups through <code>PluginContext::notifications()</code>, under IDs that start with its Plugin ID, and posts only to those. aIDE removes them this way when the Plugin stops (see <a href="../../plugins/plugin-context/">Plugin Context</a>).</p>
 <h3 id="posting">Posting<a class="headerlink" href="#posting" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">Notification</span><span class="w"> </span><span class="n">notification</span><span class="p">;</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">notification</span><span class="p">.</span><span class="n">groupId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">HierarchicalId</span><span class="p">(</span><span class="s">"myapp.build"</span><span class="p">);</span>

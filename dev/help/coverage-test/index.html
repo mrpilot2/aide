@@ -1515,9 +1515,177 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/plugin-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/translations-and-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translations and Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/running-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/sample-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2339,7 +2507,7 @@
 <p><code>aide::Application</code> is itself a <code>QApplication</code>, so put this test in an executable that does not create its own <code>QApplication</code> (the demo uses a separate <code>ut.aide.demo.application</code> executable for this). Set the application and organization names before constructing it, as <code>main()</code> does.</p>
 <h3 id="plugins">Plugins<a class="headerlink" href="#plugins" title="Permanent link">&para;</a></h3>
 <p>With <a href="../../plugins/">Plugins</a>, <code>declaredHelpTopics()</code> also lists the topics of the running Plugins that open on your site: those of Plugins without a <code>"helpBaseUrl"</code>, and Plugin topics you remapped onto your site. So build the application with the Plugins you ship, run <code>startPlugins()</code> before you collect the topics, and the recipe covers them too.</p>
-<p>The topics that open on a Plugin's own help site come from <code>declaredHelpTopics(pluginId)</code>, as <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code> with the page at <code>&lt;helpBaseUrl&gt;/&lt;rest&gt;/</code>. The demo's test checks both for its sample Plugins, whose help lives in sections of the demo help site; a Plugin author checks them with the <a href="../../plugins/writing-a-plugin/#testing-a-plugin">Plugin Test Host</a>.</p>
+<p>The topics that open on a Plugin's own help site come from <code>declaredHelpTopics(pluginId)</code>, as <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code> with the page at <code>&lt;helpBaseUrl&gt;/&lt;rest&gt;/</code>. The demo's test checks both for its sample Plugins, whose help lives in sections of the demo help site; a Plugin author checks them with the <a href="../../plugins/testing/">Plugin Test Host</a>.</p>
 <hr />
 <h2 id="running-it">Running it<a class="headerlink" href="#running-it" title="Permanent link">&para;</a></h2>
 <p>Build the site, then run the test with the site directory set. For the demo, from the aIDE repository root:</p>

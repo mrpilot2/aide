@@ -1559,9 +1559,177 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../plugins/plugin-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../plugins/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../plugins/translations-and-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translations and Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../plugins/running-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../plugins/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../plugins/sample-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2572,7 +2740,7 @@
 </code></pre></div>
 <p>If the Settings dialog is open, the page leaves its tree at once. If that page was selected, the dialog selects the page that followed it in the tree, or else the page before it. Unapplied changes on a removed page are dropped. If a page's <code>apply()</code> removes other pages while the user presses Apply or OK, those pages are skipped. The Plugins page (<code>CONSTANTS().SETTINGS_PLUGINS</code>) is applied after all others, because applying it can stop a plugin and remove the plugin's own page. Expanded groups in the page tree stay expanded.</p>
 <p>The registry emits <code>pageAdded</code> and <code>pageRemoved</code> for each change.</p>
-<p>A <a href="../../../plugins/">Plugin</a> adds its pages through <code>PluginContext::settingsPages()</code>, whose <code>addPage()</code> returns <code>false</code> where <code>SettingsPageRegistry::addPage()</code> throws. aIDE removes them when the Plugin stops, also from an open Settings dialog (see <a href="../../../plugins/writing-a-plugin/#plugin-context">Plugin Context</a>).</p>
+<p>A <a href="../../../plugins/">Plugin</a> adds its pages through <code>PluginContext::settingsPages()</code>, whose <code>addPage()</code> returns <code>false</code> where <code>SettingsPageRegistry::addPage()</code> throws. aIDE removes them when the Plugin stops, also from an open Settings dialog (see <a href="../../../plugins/plugin-context/">Plugin Context</a>).</p>
 <hr />
 <h2 id="using-a-qt-designer-ui-file">Using a Qt Designer <code>.ui</code> file<a class="headerlink" href="#using-a-qt-designer-ui-file" title="Permanent link">&para;</a></h2>
 <p>The demo application uses a <code>.ui</code> file for its settings page widget. The pattern is:</p>

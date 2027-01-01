@@ -1429,9 +1429,177 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/plugin-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/translations-and-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translations and Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/running-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../plugins/sample-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2500,9 +2668,9 @@
 <li><strong>Plugin SDK:</strong> <a href="https://github.com/mrpilot2/aide/tree/main/demo/sdk"><code>demo/sdk/</code></a> calls <code>aide_add_plugin_sdk()</code> with the application ID <code>org.aide.demo</code>. Its headers are the Service <code>demo::WorkspaceService</code> and <code>demo::demoMenuId()</code>, the ID of the Demo menu Plugins add to. The demo links it too (see <a href="../../plugins/plugin-sdk/">Plugin SDK</a>).</li>
 <li><strong>Configuration:</strong> <code>demoConfig()</code> turns on <code>Feature::Plugins</code>, adds the Install Location <code>plugins</code> next to the executable, passes <code>aidedemo::pluginSdkInfo()</code> to <code>setPluginSdk()</code>, and translates the Plugin Group "Samples" (see <a href="../../plugins/enabling/">Enabling Plugins</a>).</li>
 <li><strong>Services:</strong> <code>setUpDemo()</code> publishes the <code>DemoWorkspace</code> as <code>demo::WorkspaceService</code> before <code>startPlugins()</code>. Plugins post messages to the notification log through it, and add entries to the Project Tool Window, each returning an <code>aide::Registration</code> (see <a href="../../plugins/services/">Services</a>).</li>
-<li><strong>Plugins:</strong> two sample Plugins in <a href="https://github.com/mrpilot2/aide/tree/main/demo/plugins"><code>demo/plugins/</code></a>, built into <code>plugins/</code> next to the demo's executable. <strong>Sample</strong> (<code>org.aide.demo.sample</code>) makes one of every kind of contribution, uses the demo's Service and publishes its own, and has its own help site in the section <code>plugins/sample/</code> of the demo help. <strong>Sample Companion</strong> (<code>org.aide.demo.sample-companion</code>) depends on Sample and uses its Service, has an Optional Dependency on a Plugin that doesn't exist, needs a restart, and has its help pages on the demo's site.</li>
+<li><strong>Plugins:</strong> two sample Plugins in <a href="https://github.com/mrpilot2/aide/tree/main/demo/plugins"><code>demo/plugins/</code></a>, built into <code>plugins/</code> next to the demo's executable. <strong>Sample</strong> (<code>org.aide.demo.sample</code>) makes most kinds of contribution, uses the demo's Service and publishes its own, and has its own help site in the section <code>plugins/sample/</code> of the demo help. <strong>Sample Companion</strong> (<code>org.aide.demo.sample-companion</code>) depends on Sample and uses its Service, has an Optional Dependency on a Plugin that doesn't exist, needs a restart, and has its help pages on the demo's site.</li>
 </ul>
-<p>Open <strong>Settings → Plugins</strong> to enable and disable them. How they are written is in <a href="../../plugins/writing-a-plugin/">Writing a Plugin</a>.</p>
+<p>Open <strong>Settings → Plugins</strong> to enable and disable them. How they are written is in <a href="../../plugins/sample-plugins/">Sample Plugins</a>, and the author's side of Plugins in <a href="../../plugins/writing-a-plugin/">Writing a Plugin</a>.</p>
 <hr />
 <h2 id="end-user-help">End-User Help<a class="headerlink" href="#end-user-help" title="Permanent link">&para;</a></h2>
 <p><code>demo::demoConfig()</code> (in <code>demo/src/demosetup.cpp</code>) points help at the demo's

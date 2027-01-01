@@ -1609,9 +1609,177 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/plugin-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plugin Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/translations-and-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Translations and Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/running-and-debugging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running and Debugging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plugins/sample-plugins/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sample Plugins
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -2650,7 +2818,7 @@
 <p>Your remaps and <code>disableHelpTopic()</code> apply to Plugin topics like to your own, so you can move a Plugin's page into your site, or turn it off.</p>
 <p>Without your Help Base URL, but with <code>Feature::Help</code> and <code>Feature::Plugins</code> on, help opens Plugin topics only: Context Help opens the topic if a running Plugin's help site has it and does nothing otherwise, the Settings dialog's Help button works on such topics, and there are no Help Contents.</p>
 <p><code>declaredHelpTopics()</code> includes the topics of running Plugins without <code>"helpBaseUrl"</code> and Plugin topics you remapped onto your site. <code>Application::declaredHelpTopics(const PluginId&amp;)</code> lists those that open on a running Plugin's own help site, as full IDs after the remap, so the Plugin's tests can check each <code>&lt;helpBaseUrl&gt;/&lt;rest&gt;/</code> has a page; it is empty for a Plugin that isn't running or has no <code>"helpBaseUrl"</code>.</p>
-<p>Tell your Plugin authors whether they bring their own help site or you host their pages (see <a href="../plugins/plugin-sdk/#what-to-document-for-your-plugin-authors">What to document for your Plugin authors</a>). The author's side is in <a href="../plugins/writing-a-plugin/">Writing a Plugin</a>, and the built-in topic <code>plugins</code> of the Plugins settings page in <a href="../plugins/enabling/#help">Enabling Plugins</a>.</p>
+<p>Tell your Plugin authors whether they bring their own help site or you host their pages (see <a href="../plugins/plugin-sdk/#what-to-document-for-your-plugin-authors">What to document for your Plugin authors</a>). The author's side is in <a href="../plugins/translations-and-help/#help-topics">Translations and Help</a>, and the built-in topic <code>plugins</code> of the Plugins settings page in <a href="../plugins/enabling/#help">Enabling Plugins</a>.</p>
 <hr />
 <h2 id="built-in-help-topics">Built-in Help Topics<a class="headerlink" href="#built-in-help-topics" title="Permanent link">&para;</a></h2>
 <p>aIDE's built-in Settings dialog pages declare these topics:</p>

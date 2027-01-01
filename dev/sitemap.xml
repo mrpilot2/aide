@@ -1181,6 +1181,10 @@
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/plugins/dependencies/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/plugins/enabling/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
@@ -1189,11 +1193,31 @@
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/plugins/plugin-context/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/plugins/plugin-sdk/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
+         <loc>https://mrpilot2.github.io/aide/dev/plugins/running-and-debugging/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/plugins/sample-plugins/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://mrpilot2.github.io/aide/dev/plugins/services/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/plugins/testing/</loc>
+         <lastmod>2027-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://mrpilot2.github.io/aide/dev/plugins/translations-and-help/</loc>
          <lastmod>2027-01-01</lastmod>
     </url>
     <url>
