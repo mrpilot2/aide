@@ -209,7 +209,7 @@ so a plugin's saved Theme appears without a flash of another one.
 
 A [Plugin](../plugins/index.md) adds Themes, Client Tokens and style sheets through
 `PluginContext::appearance()`, and aIDE removes them in one batch when the
-Plugin stops (see [Plugin Context](../plugins/writing-a-plugin.md#plugin-context)). A Plugin can't
+Plugin stops (see [Plugin Context](../plugins/plugin-context.md)). A Plugin can't
 switch the active Theme: that is the user's choice.
 
 ### Errors

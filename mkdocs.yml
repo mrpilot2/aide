@@ -103,6 +103,12 @@ nav:
       - Crash Recovery: plugins/crash-recovery.md
     - Plugin authors:
       - Writing a Plugin: plugins/writing-a-plugin.md
+      - Plugin Context: plugins/plugin-context.md
+      - Dependencies: plugins/dependencies.md
+      - Translations and Help: plugins/translations-and-help.md
+      - Running and Debugging: plugins/running-and-debugging.md
+      - Testing: plugins/testing.md
+    - Sample Plugins: plugins/sample-plugins.md
     - Limits: plugins/limits.md
   - UI Components:
     - Main Window: ui/main-window.md

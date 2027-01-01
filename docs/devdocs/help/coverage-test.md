@@ -56,7 +56,7 @@ TEST_CASE("Every Help Topic has a page in the help site", "[Help]")
 
 With [Plugins](../plugins/index.md), `declaredHelpTopics()` also lists the topics of the running Plugins that open on your site: those of Plugins without a `"helpBaseUrl"`, and Plugin topics you remapped onto your site. So build the application with the Plugins you ship, run `startPlugins()` before you collect the topics, and the recipe covers them too.
 
-The topics that open on a Plugin's own help site come from `declaredHelpTopics(pluginId)`, as `<Plugin ID>/<rest>` with the page at `<helpBaseUrl>/<rest>/`. The demo's test checks both for its sample Plugins, whose help lives in sections of the demo help site; a Plugin author checks them with the [Plugin Test Host](../plugins/writing-a-plugin.md#testing-a-plugin).
+The topics that open on a Plugin's own help site come from `declaredHelpTopics(pluginId)`, as `<Plugin ID>/<rest>` with the page at `<helpBaseUrl>/<rest>/`. The demo's test checks both for its sample Plugins, whose help lives in sections of the demo help site; a Plugin author checks them with the [Plugin Test Host](../plugins/testing.md).
 
 ---
 
