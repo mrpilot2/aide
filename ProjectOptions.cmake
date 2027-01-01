@@ -258,6 +258,64 @@ function(aide_pch_usable out_var)
   endif()
 endfunction()
 
+# Builds the given targets with a precompiled header shared among them,
+# instead of one of their own: each target linking aide_options compiles a PCH
+# of ~30 MB, and three dozen of them per configuration filled the CI compiler
+# cache. Pass only targets that link Aide::AideCore and aide_options and are
+# not aIDE's own libraries, whose export macros the PCH headers depend on.
+#
+# Two donor targets compile the shared PCH: one with -fPIC for libraries and
+# one with -fPIE for executables, since clang refuses a PCH built with the
+# other. Clang accepts a PCH when the target only adds macros to those of the
+# donor, as the targets' own *_EXPORTS and test defines do. GCC and MSVC do
+# not, so with them, and without CMAKE_POSITION_INDEPENDENT_CODE, every
+# target keeps its own PCH.
+function(aide_reuse_precompiled_header)
+  if(
+    NOT AIDE_USE_PCH
+    OR NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang"
+    OR CMAKE_CXX_COMPILER_FRONTEND_VARIANT STREQUAL "MSVC"
+    OR NOT CMAKE_POSITION_INDEPENDENT_CODE
+  )
+    return()
+  endif()
+  if(NOT TARGET aide_pch_donor_pic)
+    set(donor_source "${PROJECT_BINARY_DIR}/aide_pch_donor.cpp")
+    file(
+      CONFIGURE
+      OUTPUT "${donor_source}"
+      CONTENT "// Compiles the PCH of aide_reuse_precompiled_header().\n"
+    )
+    foreach(donor IN ITEMS aide_pch_donor_pic aide_pch_donor_pie)
+      add_library(${donor} OBJECT "${donor_source}")
+      target_link_libraries(
+        ${donor}
+        PRIVATE Aide::AideCore aide_options aide_warnings aide_coverage
+      )
+    endforeach()
+    set_target_properties(
+      aide_pch_donor_pie
+      PROPERTIES POSITION_INDEPENDENT_CODE OFF
+    )
+    target_compile_options(
+      aide_pch_donor_pie
+      PRIVATE ${CMAKE_CXX_COMPILE_OPTIONS_PIE}
+    )
+  endif()
+  foreach(target IN LISTS ARGN)
+    get_target_property(type ${target} TYPE)
+    if(type STREQUAL "EXECUTABLE")
+      set(donor aide_pch_donor_pie)
+    else()
+      set(donor aide_pch_donor_pic)
+    endif()
+    set_target_properties(
+      ${target}
+      PROPERTIES PRECOMPILE_HEADERS_REUSE_FROM ${donor}
+    )
+  endforeach()
+endfunction()
+
 macro(aide_local_options)
   if(PROJECT_IS_TOP_LEVEL)
     include(StandardProjectSettings)
