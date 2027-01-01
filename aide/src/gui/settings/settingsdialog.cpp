@@ -5,6 +5,7 @@
 #include <QAbstractItemModel>
 #include <QAction>
 #include <QKeySequence>
+#include <QLayout>
 #include <QLineEdit>
 #include <QList>
 #include <QPushButton>
@@ -40,6 +41,13 @@ SettingsDialog::SettingsDialog(QWidget* parent)
     ui->treeView->header()->setVisible(false);
 
     ui->resetLabel->hide();
+
+    // Line the page area up with the page tree: the heading row is as tall as
+    // the search field, so its text is centered on it, and the page starts
+    // where the tree does.
+    ui->displayNameLabel->setMinimumHeight(
+        ui->searchLineEdit->sizeHint().height());
+    ui->settingsPageLayout->setVerticalSpacing(ui->treeLayout->spacing());
 
     // The main window's Context Help shortcut does not fire while this modal
     // dialog is open, so the dialog has its own; it gets its keys from the
@@ -221,6 +229,12 @@ void SettingsDialog::showSelectedPageWidget(QWidget* widget)
     // Show it explicitly so the auto-selected page renders instead of showing
     // an empty panel.
     if (widget != nullptr) { widget->show(); }
+
+    // The dialog lays out the page area, so a page's own layout margins would
+    // only add a gap between the page heading and the page content.
+    if (widget != nullptr && widget->layout() != nullptr) {
+        widget->layout()->setContentsMargins({});
+    }
 
     if (oldWidget != widget) {
         unInstallChangeDetector(oldWidget);

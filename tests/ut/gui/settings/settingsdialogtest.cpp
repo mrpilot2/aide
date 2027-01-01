@@ -5,10 +5,15 @@
 #include <QDialogButtonBox>
 #include <QKeySequence>
 #include <QLineEdit>
+#include <QMargins>
+#include <QPoint>
 #include <QPushButton>
+#include <QRect>
+#include <QScrollArea>
 #include <QStandardItemModel>
 #include <QTest>
 #include <QTreeView>
+#include <QVBoxLayout>
 #include <QWidget>
 
 #include <aide/helptopicid.hpp>
@@ -49,6 +54,14 @@ namespace
         REQUIRE(tree != nullptr);
         tree->setFocus();
         return tree;
+    }
+
+    // The geometry of @p dialog's child named @p name, in dialog coordinates.
+    QRect geometryInDialog(const SettingsDialog& dialog, const char* name)
+    {
+        const auto* widget = dialog.findChild<QWidget*>(name);
+        REQUIRE(widget != nullptr);
+        return {widget->mapTo(&dialog, QPoint()), widget->size()};
     }
 } // namespace
 
@@ -132,6 +145,43 @@ TEST_CASE("SettingsDialog shows a hidden page widget", "[SettingsDialog]")
     dialog.showSelectedPageWidget(page);
 
     REQUIRE_FALSE(page->isHidden());
+}
+
+TEST_CASE("SettingsDialog shows pages without frame or margins",
+          "[SettingsDialog]")
+{
+    SettingsDialog dialog;
+
+    const auto* scrollArea =
+        dialog.findChild<QScrollArea*>("settingsPageScrollArea");
+    REQUIRE(scrollArea != nullptr);
+    REQUIRE(scrollArea->frameShape() == QFrame::NoFrame);
+
+    // The scroll area takes ownership of the widget, so it is freed with the
+    // dialog.
+    auto* page   = new QWidget;
+    auto* layout = new QVBoxLayout(page);
+    REQUIRE_FALSE(layout->contentsMargins().isNull());
+
+    dialog.showSelectedPageWidget(page);
+
+    REQUIRE(layout->contentsMargins().isNull());
+}
+
+TEST_CASE("SettingsDialog lines the page area up with the page tree",
+          "[SettingsDialog]")
+{
+    SettingsDialog dialog;
+    dialog.show();
+    REQUIRE(QTest::qWaitForWindowExposed(&dialog));
+
+    const auto search     = geometryInDialog(dialog, "searchLineEdit");
+    const auto heading    = geometryInDialog(dialog, "displayNameLabel");
+    const auto tree       = geometryInDialog(dialog, "treeView");
+    const auto scrollArea = geometryInDialog(dialog, "settingsPageScrollArea");
+
+    REQUIRE(heading.center().y() == search.center().y());
+    REQUIRE(scrollArea.top() == tree.top());
 }
 
 TEST_CASE("SettingsDialog does not free a page it does not own",
