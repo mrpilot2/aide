@@ -52,6 +52,16 @@ PluginStartResult ContributingPlugin::start(PluginContext& context)
         menu->addAction(entry);
     }
 
+    // Refused unless the client named this plugin to set it.
+    auto* central = new QWidget;
+    central->setObjectName("test.contributing central");
+    if (context.setCentralWidget(central)) {
+        QObject::connect(central, &QObject::destroyed,
+                         [] { recordPluginEvent("destroy central widget"); });
+    } else {
+        delete central;
+    }
+
     const HierarchicalId key{"greeting"};
     context.versionableSettings().setValue(key, "Hello");
     context.unversionableSettings().setValue(key, "Hi");

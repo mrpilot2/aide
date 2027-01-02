@@ -192,6 +192,16 @@ bool PluginManager::hasPluginSdk() const
 
 void PluginManager::checkRules()
 {
+    if (m_rules.centralWidgetPlugin) {
+        // Checked with the Required Plugins, under its own name.
+        std::set ids{*m_rules.centralWidgetPlugin};
+        removeMalformed(ids, "setCentralWidgetPlugin", *m_logger);
+        if (ids.empty()) {
+            m_rules.centralWidgetPlugin.reset();
+        } else {
+            m_rules.required.insert(*m_rules.centralWidgetPlugin);
+        }
+    }
     removeMalformed(m_rules.required, "requirePlugin", *m_logger);
     removeMalformed(m_rules.disabledByDefault, "setPluginDisabledByDefault",
                     *m_logger);
@@ -1065,7 +1075,8 @@ std::optional<QString> PluginManager::tryStart(Entry& entry,
 {
     entry.context = std::make_unique<ManagedPluginContext>(
         entry.record.descriptor, m_contextResources, ++m_lastStartNumber,
-        std::move(dependencies), m_logger);
+        std::move(dependencies), m_logger,
+        m_rules.centralWidgetPlugin == entry.record.descriptor.id());
 
     return callPlugin([&]() -> std::optional<QString> {
         auto loaded = [&] {

@@ -12,11 +12,23 @@
 
 using aide::core::AboutAideUseCase;
 
+// Forces the aide_licenses.qrc resource object (compiled into AideCore) to be
+// linked and self-registered even in a static build. Declared at global
+// scope: the generated symbol is not namespaced.
+extern int qInitResources_aide_licenses();
+
+namespace
+{
+    constexpr auto LICENSES_RESOURCE{":/aide/licenses.html"};
+} // namespace
+
 AboutAideUseCase::AboutAideUseCase(AideInformationPresenterWeakPtr presenter,
                                    LoggerPtr logger)
     : m_presenter{std::move(presenter)}
     , m_logger{std::move(logger)}
-{}
+{
+    qInitResources_aide_licenses();
+}
 
 void AboutAideUseCase::showAboutAideInformation() const
 {
@@ -35,20 +47,12 @@ void AboutAideUseCase::showAboutAideInformation() const
 
 std::string AboutAideUseCase::getThirdPartyLicenses() const
 {
-    QFile file(QString(INSTALL_LICENSE_FILE));
-
+    QFile file{QString(LICENSES_RESOURCE)};
     if (!file.open(QIODevice::ReadOnly)) {
-        file.setFileName(QString(DEVEL_LICENSE_FILE));
-        if (file.open(QIODevice::ReadOnly)) {
-            m_logger->debug("Parsing third party licenses file {}",
-                            file.fileName().toStdString());
-            return file.readAll().toStdString();
-        }
-        m_logger->warn("Could not find a valid third party licenses file");
-        return "<b>No third-party licenses file found</b>";
+        m_logger->error("Could not open the embedded third-party licenses {}",
+                        LICENSES_RESOURCE);
+        return {};
     }
-    m_logger->debug("Parsing third party licenses file {}",
-                    file.fileName().toStdString());
 
     return file.readAll().toStdString();
 }

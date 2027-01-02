@@ -1,6 +1,4 @@
 
-#include <filesystem>
-
 #include <catch2/catch_test_macros.hpp>
 
 #include <aide/buildinformation.hpp>
@@ -45,32 +43,12 @@ TEST_CASE("Any AboutAideUseCase")
         REQUIRE(dialog->getInfo().gitHash == aide::build_information::GIT_HASH);
     }
 
-    SECTION(" passes third party licenses info from development file")
+    SECTION(" passes the embedded third-party licenses table")
     {
         useCase.showAboutAideInformation();
 
-        REQUIRE(dialog->getInfo().thirdPartyLicensesHtml.find("<table>"));
-    }
-
-    SECTION(" passes third party licenses info from development file")
-    {
-        useCase.showAboutAideInformation();
-
-        REQUIRE(dialog->getInfo().thirdPartyLicensesHtml.find("<table>") !=
-                std::string::npos);
-    }
-
-    SECTION(" passes message if no license file is found")
-    {
-        std::filesystem::rename(DEVEL_LICENSE_FILE,
-                                std::string(DEVEL_LICENSE_FILE) + ".bak");
-
-        useCase.showAboutAideInformation();
-
-        std::filesystem::rename(std::string(DEVEL_LICENSE_FILE) + ".bak",
-                                DEVEL_LICENSE_FILE);
-
-        REQUIRE(dialog->getInfo().thirdPartyLicensesHtml.find(
-                    "No third-party licenses file found") != std::string::npos);
+        const auto& html{dialog->getInfo().thirdPartyLicensesHtml};
+        REQUIRE(html.find("<table>") != std::string::npos);
+        REQUIRE(html.find("spdlog") != std::string::npos);
     }
 }

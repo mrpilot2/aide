@@ -195,6 +195,7 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                         return std::make_unique<gui::TrackedBanners>(
                             *m_mainWindow);
                     },
+                .mainWindow         = m_mainWindow.get(),
                 .appearanceManager  = m_appearanceManager,
                 .closeCheckRegistry = m_closeCheckRegistry,
                 .serviceRegistry    = m_serviceRegistry,
@@ -232,6 +233,8 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                 m_urlLauncher, &m_appearanceManager);
             page->setRestartFunction(m_config.restartFunction());
             page->setStartedWithoutPlugins(withoutPlugins);
+            page->setStateSettings(
+                *(AideSettingsProvider::unversionableSettings()));
             m_settingsPageRegistry.addPage(page);
         }
     }

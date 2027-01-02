@@ -139,7 +139,7 @@ A Plugin that macOS refuses is Failed, and its reason is the system's text. aIDE
 
 ## Which Plugins run
 
-A Plugin runs unless the user disabled it. Four calls change that:
+A Plugin runs unless the user disabled it. Five calls change that:
 
 ```cpp
 config.requirePlugin(aide::PluginId{"com.example.core"})
@@ -154,6 +154,7 @@ config.requirePlugin(aide::PluginId{"com.example.core"})
 | Call | Effect |
 |------|--------|
 | `requirePlugin(id)` | A Required Plugin runs whatever the user chose, and the user can't disable it; their saved choice is left as it is. Its required dependencies are required too, transitively. It wins over `setPluginDisabledByDefault()`, with a warning in the log. A missing Required Plugin is listed as missing, and `startPlugins()` returns every Required Plugin that isn't running, with the reason. Decide there whether your application can go on |
+| `setCentralWidgetPlugin(id)` | Makes the Plugin the Central Widget Plugin: a Required Plugin that can set the main window's central widget, for an application built from Plugins. One Plugin at most; a later call names another one. See [The central widget](plugin-context.md#the-central-widget) |
 | `setPluginDisabledByDefault(id)` | The Plugin runs only once the user enables it |
 | `setPluginFilter(fn)` | Called while `Application` is constructed, for each Plugin that is valid and compatible, before any of its code runs. If it returns a reason, the Plugin is Incompatible with that reason. Refusing a Required Plugin is a bug in your application: it is logged as an error and ignored |
 | `setPluginGroupDisplayName(group, name)` | The translated name of a Plugin Group, which Plugins give in English in their `plugin.json` |

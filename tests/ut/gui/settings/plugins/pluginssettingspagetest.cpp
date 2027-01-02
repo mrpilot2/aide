@@ -5,6 +5,7 @@
 
 #include <QLabel>
 #include <QLineEdit>
+#include <QSplitter>
 #include <QTextBrowser>
 #include <QToolButton>
 #include <QTreeView>
@@ -225,6 +226,36 @@ TEST_CASE("The Plugins page's detail pane starts level with the list",
     };
     REQUIRE(isAligned(top(*page.findChild<QTextBrowser*>()),
                       top(pluginTree(page))));
+}
+
+TEST_CASE("The Plugins page keeps its splitter where the user left it",
+          "[PluginsSettingsPage]")
+{
+    constexpr int width{800};
+    constexpr int height{600};
+    constexpr int listWidth{200};
+    auto plugins = twoPlugins();
+    MockSettings settings;
+    QList<int> movedSizes;
+    {
+        PluginsSettingsPage page{plugins, plugins, sameName,
+                                 std::make_shared<MockUrlLauncher>()};
+        page.setStateSettings(settings);
+        page.resize(width, height);
+        page.show();
+        auto* splitter = page.findChild<QSplitter*>();
+        splitter->setSizes({listWidth, width - listWidth});
+        movedSizes = splitter->sizes();
+        emit splitter->splitterMoved(listWidth, 1);
+    }
+
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+    page.setStateSettings(settings);
+    page.resize(width, height);
+    page.show();
+
+    REQUIRE(page.findChild<QSplitter*>()->sizes() == movedSizes);
 }
 
 TEST_CASE("The Plugins page opens a plugin's links with the URL launcher",

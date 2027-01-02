@@ -96,6 +96,10 @@ _Avoid_: Plugin state, active flag, activation
 A **Plugin** that the client application makes run whatever the user's **Enabled Choice** is, and that the user can't disable. The required **Plugin Dependencies** of a Required Plugin are Required Plugins too.
 _Avoid_: Mandatory plugin, core plugin, locked plugin
 
+**Central Widget Plugin**:
+The one **Required Plugin** the client application lets set the main window's central widget, for applications built from **Plugins**; aIDE shows the client's central widget again whenever it stops.
+_Avoid_: Core plugin, main plugin, shell plugin
+
 **Plugin State**:
 What has become of a **Plugin** in the current session (invalid, incompatible, not running, running or failed); it can differ from the **Enabled Choice**, for example until a restart.
 _Avoid_: Status, enabled state

@@ -169,6 +169,7 @@ if(NOT PROJECT_IS_TOP_LEVEL)
       core/plugins/installlocationstest.cpp
       core/plugins/plugincontextappearancetest.cpp
       core/plugins/plugincontextbannerstest.cpp
+      core/plugins/plugincontextcentralwidgettest.cpp
       core/plugins/plugincontextclosecheckstest.cpp
       core/plugins/plugincontexthelptest.cpp
       core/plugins/plugincontextnotificationstest.cpp
@@ -282,16 +283,6 @@ if(APPLE)
       $<TARGET_FILE:ut.aide>
   )
 endif()
-
-set(LICENSE_FILE "${CMAKE_INSTALL_PREFIX}/share/doc/aide/licenses.html")
-get_property(DEVEL_LICENSE_FILE GLOBAL PROPERTY AIDE_DEVEL_LICENSE_FILE)
-
-set_source_files_properties(
-  core/about/aboutaideusecasetest.cpp
-  PROPERTIES
-    COMPILE_DEFINITIONS
-      "INSTALL_LICENSE_FILE=\"${LICENSE_FILE}\";DEVEL_LICENSE_FILE=\"${DEVEL_LICENSE_FILE}\""
-)
 
 if(MSVC AND BUILD_SHARED_LIBS)
   target_compile_definitions(ut.aide PRIVATE BUILD_SHARED_LIBS_ON_MSVC)
