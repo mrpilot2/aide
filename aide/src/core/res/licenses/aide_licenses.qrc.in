@@ -1,0 +1,5 @@
+<!DOCTYPE RCC><RCC version="1.0">
+<qresource prefix="/aide">
+    <file alias="licenses.html">@AIDE_LICENSES_HTML@</file>
+</qresource>
+</RCC>
