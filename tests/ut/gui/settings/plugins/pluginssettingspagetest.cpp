@@ -17,6 +17,7 @@
 #include <aide/plugindescriptor.hpp>
 
 #include "fakepluginlist.hpp"
+#include "layoutalignment.hpp"
 #include "mocksettings.hpp"
 #include "mockurllauncher.hpp"
 #include "pluginrecords.hpp"
@@ -40,6 +41,7 @@ using aide::gui::PluginsPagePrompts;
 using aide::gui::PluginsSettingsPage;
 using aide::test::disabled;
 using aide::test::FakePluginList;
+using aide::test::isAligned;
 using aide::test::MockSettings;
 using aide::test::MockUrlLauncher;
 using aide::test::pluginRecord;
@@ -221,7 +223,8 @@ TEST_CASE("The Plugins page's detail pane starts level with the list",
     const auto top = [&page](const QWidget& child) {
         return child.mapTo(&page, QPoint{0, 0}).y();
     };
-    REQUIRE(top(*page.findChild<QTextBrowser*>()) == top(pluginTree(page)));
+    REQUIRE(isAligned(top(*page.findChild<QTextBrowser*>()),
+                      top(pluginTree(page))));
 }
 
 TEST_CASE("The Plugins page opens a plugin's links with the URL launcher",

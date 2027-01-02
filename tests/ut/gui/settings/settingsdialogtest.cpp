@@ -21,6 +21,7 @@
 #include <aide/settings/settingspageregistry.hpp>
 #include <aide/widgethelptopic.hpp>
 
+#include "layoutalignment.hpp"
 #include "mocksettingspage.hpp"
 #include "settings/settingsdialog.hpp"
 #include "settings/settingsdialogcontroller.hpp"
@@ -30,6 +31,7 @@
 using aide::HelpTopicId;
 using aide::gui::SettingsDialog;
 using aide::gui::SettingsDialogController;
+using aide::test::isAligned;
 using aide::test::SpyChangePageController;
 
 namespace
@@ -180,8 +182,8 @@ TEST_CASE("SettingsDialog lines the page area up with the page tree",
     const auto tree       = geometryInDialog(dialog, "treeView");
     const auto scrollArea = geometryInDialog(dialog, "settingsPageScrollArea");
 
-    REQUIRE(heading.center().y() == search.center().y());
-    REQUIRE(scrollArea.top() == tree.top());
+    REQUIRE(isAligned(heading.center().y(), search.center().y()));
+    REQUIRE(isAligned(scrollArea.top(), tree.top()));
 }
 
 TEST_CASE("SettingsDialog does not free a page it does not own",
