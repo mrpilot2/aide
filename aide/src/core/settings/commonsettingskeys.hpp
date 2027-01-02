@@ -37,6 +37,8 @@ namespace aide::core::settings
                     "SelectedItem")};
             const HierarchicalId SETTINGS_DIALOG_SEARCH_HISTORY_KEY{
                 HierarchicalId("State")("SettingsDialog")("SearchHistory")};
+            const HierarchicalId PLUGINS_PAGE_SPLITTER_STATE_KEY{HierarchicalId(
+                "State")("SettingsDialog")("PluginsPage")("Splitter")};
         };
 
         struct Plugins
