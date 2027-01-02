@@ -243,6 +243,7 @@ The most useful CMake options. Presets set most of them; the Default column is w
 | `AIDE_ENABLE_TOOL_WINDOWS` | `OFF` | `ON` | Build the Tool Windows component (Qt-Advanced-Docking-System) |
 | `AIDE_ALLOW_STATIC_QT` | `OFF` | – | Allow a static Qt |
 | `AIDE_ALLOW_STATIC_ADS` | `OFF` | – | Allow a static Qt-Advanced-Docking-System |
+| `AIDE_INSTALL_ADS` | `ON` for a Conan ADS, `OFF` for an installed one | – | Install the Qt-Advanced-Docking-System library with a shared aIDE |
 | `AIDE_ENABLE_HARDENING` | `ON` | – | Enable compiler hardening flags |
 | `AIDE_ENABLE_IPO` | `OFF` | `OFF` | Enable link-time optimization |
 | `AIDE_WARNINGS_AS_ERRORS` | `ON` | `OFF` in `client`, `ON` in `dev` and `ci-strict`/`ci-static` | Treat warnings as errors |

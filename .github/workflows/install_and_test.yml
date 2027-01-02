@@ -47,6 +47,11 @@ jobs:
         working-directory: aide
         run: cmake --workflow --preset workflow-ci-install-lib-unix-shared-release
 
+      # AIDE_INSTALL_ADS: the installed libAideGui finds ADS next to itself,
+      # not in the Conan cache, also after the installation was moved.
+      - name: "Shared Release: Check the installed Qt-Advanced-Docking-System"
+        run: tools/check-installed-ads.sh aide/build/install/ci-install-lib-unix-shared-release
+
       - name: "Shared Release: Test installed lib"
         working-directory: tests
         run: cmake --workflow --preset workflow-ci-install-test-unix-shared-release

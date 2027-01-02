@@ -112,6 +112,7 @@ The following options apply when consuming aIDE via `FetchContent`:
 | `AIDE_ENABLE_TOOL_WINDOWS` | `OFF` | Build the Tool Windows component (see below) |
 | `AIDE_ALLOW_STATIC_QT` | `OFF` | Allow a static Qt; only with a commercial Qt license or if you meet the LGPL relinking requirements |
 | `AIDE_ALLOW_STATIC_ADS` | `OFF` | Allow a static Qt-Advanced-Docking-System (see below) |
+| `AIDE_INSTALL_ADS` | `ON` for a Conan ADS, `OFF` for an installed one | Install the Qt-Advanced-Docking-System library with a shared aIDE (see below) |
 
 Set them on the CMake command line (`-DAIDE_ENABLE_TOOL_WINDOWS=ON`) or in your `CMakeLists.txt`, before your first `find_package()` call, because that call runs `conan install` when you use the Conan provider:
 
@@ -129,7 +130,11 @@ With the component on, aIDE looks for the CMake package `qtadvanceddocking-qt6` 
 
 ADS is LGPL-2.1, so aIDE links it **dynamically**, as it does Qt. Configuring against a static ADS fails unless you set `AIDE_ALLOW_STATIC_ADS=ON`, which you should do only if you meet the LGPL relinking requirements. An installed aIDE built with the component requires `qtadvanceddocking-qt6` from its package config, and sets `AIDE_ENABLE_TOOL_WINDOWS` for you.
 
-CI tests an installed aIDE with Tool Windows, consumed through `find_package()`, on Linux only (the install-and-test job).
+A shared `libAideGui` looks for ADS in its own folder (install run path `$ORIGIN` on Linux, `@loader_path` on macOS; on Windows the DLLs share the `bin` folder). So with `AIDE_INSTALL_ADS=ON`, installing a shared aIDE, on its own or through `FetchContent` with your application, also installs the ADS runtime library: `libqtadvanceddocking-qt6.so.5` (`…qt6d.so.5` in Debug) and the file it links to, into `CMAKE_INSTALL_LIBDIR` (the DLL into `CMAKE_INSTALL_BINDIR` on Windows), with the ADS license texts in `<docdir>/licenses/qt-advanced-docking-system`. The installed application then starts without the Conan cache of the build machine and without `LD_LIBRARY_PATH`, also after you move the installation. A multi-config generator installs the library of the configuration you install. ADS stays a separate shared library that users can replace, as the LGPL-2.1 requires. Its headers and CMake package aren't installed: building against an installed aIDE still needs `qtadvanceddocking-qt6`.
+
+The option defaults to `ON` when ADS comes from Conan, and to `OFF` when aIDE uses an installed `qtadvanceddocking-qt6`, because a distribution package should depend on the system's ADS instead. It has no effect for a static aIDE, a static ADS, or without the Tool Windows component. It doesn't install Qt.
+
+CI tests an installed aIDE with Tool Windows, consumed through `find_package()`, on Linux only (the install-and-test job). For the shared installation it also checks, with `tools/check-installed-ads.sh`, that `libAideGui` finds ADS in the installation and not in the Conan cache.
 
 ### Plugins
 
