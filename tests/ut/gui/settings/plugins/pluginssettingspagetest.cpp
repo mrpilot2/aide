@@ -3,7 +3,6 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include <QCheckBox>
 #include <QLabel>
 #include <QLineEdit>
 #include <QTextBrowser>
@@ -208,6 +207,24 @@ TEST_CASE("The Plugins page shows the selected plugin's details",
     REQUIRE(detailText(page).contains("com.acme.pie"));
 }
 
+TEST_CASE("The Plugins page's detail pane starts level with the list",
+          "[PluginsSettingsPage]")
+{
+    constexpr int width{800};
+    constexpr int height{600};
+    auto plugins = twoPlugins();
+    PluginsSettingsPage page{plugins, plugins, sameName,
+                             std::make_shared<MockUrlLauncher>()};
+    page.resize(width, height);
+    page.show();
+
+    const auto top = [&page](const QWidget* child) {
+        return child->mapTo(&page, QPoint{0, 0}).y();
+    };
+    REQUIRE(top(page.findChild<QTextBrowser*>()) ==
+            top(page.findChild<QTreeView*>()));
+}
+
 TEST_CASE("The Plugins page opens a plugin's links with the URL launcher",
           "[PluginsSettingsPage]")
 {
@@ -310,25 +327,7 @@ TEST_CASE("Reset discards the pending choices", "[PluginsSettingsPage]")
     REQUIRE(plugins.applied().empty());
 }
 
-TEST_CASE("The detail pane's check box changes the selected plugin's choice",
-          "[PluginsSettingsPage]")
-{
-    auto plugins = twoPlugins();
-    PluginsSettingsPage page{plugins, plugins, sameName,
-                             std::make_shared<MockUrlLauncher>()};
-    selectPlugin(page, "com.acme.pie");
-    auto& box = *page.widget()->findChild<QCheckBox*>();
-    REQUIRE(box.isChecked());
-
-    box.click();
-
-    REQUIRE_FALSE(isChecked(page, "com.acme.pie"));
-    REQUIRE(page.isModified());
-    REQUIRE_FALSE(box.isChecked());
-    REQUIRE(detailText(page).contains("changed, not applied"));
-}
-
-TEST_CASE("A Required Plugin's check boxes are checked and locked",
+TEST_CASE("A Required Plugin's check box is checked and locked",
           "[PluginsSettingsPage]")
 {
     auto required     = pluginRecord("com.acme.core", "Core");
@@ -338,10 +337,8 @@ TEST_CASE("A Required Plugin's check boxes are checked and locked",
                              std::make_shared<MockUrlLauncher>()};
     selectPlugin(page, "com.acme.core");
 
-    const auto& box = *page.widget()->findChild<QCheckBox*>();
-    REQUIRE(box.isChecked());
-    REQUIRE_FALSE(box.isEnabled());
-    REQUIRE(box.toolTip() == "Required by the application");
+    REQUIRE(isChecked(page, "com.acme.core"));
+    REQUIRE(detailText(page).contains("Required by the application"));
     REQUIRE_FALSE(modelOf(page)
                       .flags(modelOf(page).indexOf(PluginId{"com.acme.core"}))
                       .testFlag(Qt::ItemIsUserCheckable));
