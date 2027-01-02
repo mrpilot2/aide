@@ -44,8 +44,8 @@ namespace aide::gui
     // the selected one and a search of its own. Follows pluginStateChanged().
     //
     // The check boxes of the rows change pending Enabled Choices, after
-    // asking about what else changes with them; apply() hands them
-    // to the PluginChoiceApplier, reset() drops them. Banners count the pending
+    // asking about what else changes with them; apply() hands them to the
+    // PluginChoiceApplier, reset() drops them. Banners count the pending
     // choices and name the Plugins that need a restart.
     class PluginsSettingsPage
         : public QWidget
