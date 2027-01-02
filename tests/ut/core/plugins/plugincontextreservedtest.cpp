@@ -5,7 +5,6 @@
 #include <aide/actionregistryinterface.hpp>
 #include <aide/appearancemanager.hpp>
 #include <aide/hierarchicalid.hpp>
-#include <aide/mainwindowinterface.hpp>
 #include <aide/notificationmanagerinterface.hpp>
 #include <aide/plugincontext.hpp>
 #include <aide/toolwindowmanagerinterface.hpp>
@@ -14,14 +13,10 @@ using aide::HierarchicalId;
 using aide::PluginContext;
 
 // What only the client and the user may do is not on the Plugin Context. Each
-// concept is true if a plugin could do it through the context.
+// concept is true if a plugin could do it through the context. The central
+// widget is left out: the client may name a plugin that sets it.
 namespace
 {
-    template <typename Context>
-    concept canReplaceCentralWidget = requires(Context& context) {
-        context.banners().setCentralWidget(nullptr);
-    };
-
     template <typename Context>
     concept canSwitchTheme = requires(Context& context) {
         context.appearance().applyAppearance(QString{}, QString{}, 0);
@@ -58,7 +53,6 @@ namespace
     // The client's full interfaces, which can do it all.
     struct ClientInterfaces
     {
-        aide::core::MainWindowInterface& banners();
         aide::AppearanceManager& appearance();
         aide::ActionRegistryInterface& actions();
         aide::NotificationManagerInterface& notifications();
@@ -69,7 +63,6 @@ namespace
 TEST_CASE("The client's interfaces can do what is reserved for the client",
           "[Plugins][PluginContext]")
 {
-    STATIC_REQUIRE(canReplaceCentralWidget<ClientInterfaces>);
     STATIC_REQUIRE(canSwitchTheme<ClientInterfaces>);
     STATIC_REQUIRE(canSwitchFont<ClientInterfaces>);
     STATIC_REQUIRE(canChangeShortcuts<ClientInterfaces>);
@@ -82,7 +75,6 @@ TEST_CASE("The client's interfaces can do what is reserved for the client",
 TEST_CASE("The Plugin Context leaves out what is reserved for the client",
           "[Plugins][PluginContext]")
 {
-    STATIC_REQUIRE_FALSE(canReplaceCentralWidget<PluginContext>);
     STATIC_REQUIRE_FALSE(canSwitchTheme<PluginContext>);
     STATIC_REQUIRE_FALSE(canSwitchFont<PluginContext>);
     STATIC_REQUIRE_FALSE(canChangeShortcuts<PluginContext>);

@@ -4,6 +4,7 @@
 #include <memory>
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <QByteArray>
 #include <QDir>
@@ -14,15 +15,19 @@
 #include <QString>
 #include <QStringList>
 #include <QTimer>
+#include <QWidget>
 
 #include <aide/actionregistryinterface.hpp>
 #include <aide/aideconstants.hpp>
 #include <aide/application.hpp>
 #include <aide/applicationconfig.hpp>
+#include <aide/gui/widgets/banner.hpp>
 #include <aide/hierarchicalid.hpp>
 #include <aide/logger/loggerfactory.hpp>
 #include <aide/logger/qtlogsink.hpp>
+#include <aide/mainwindowinterface.hpp>
 #include <aide/notificationmanagerinterface.hpp>
+#include <aide/notificationtype.hpp>
 #include <aide/pluginlistinterface.hpp>
 #include <aide/pluginrecord.hpp>
 #include <aide/servicepublisherinterface.hpp>
@@ -474,6 +479,88 @@ TEST_CASE_METHOD(PluginsFixture,
     REQUIRE(events == Events{"stop", "destroy content", "destroy menu entry",
                              "destroy title action", "destroy plugin"});
     REQUIRE_FALSE(app->toolWindowManager().isRegistered(tools));
+}
+
+namespace
+{
+    // test.contributing is the Central Widget Plugin of an application that
+    // set a central widget and a Banner, with or without Tool Windows.
+    struct CentralWidgetFixture : PluginsFixture
+    {
+        explicit CentralWidgetFixture(bool toolWindows)
+            : app{createInstalled(toolWindows)}
+        {
+            app->mainWindow()->setCentralWidget(clientWidget);
+            banner = app->mainWindow()->addBanner(
+                aide::NotificationType::Information, "Client");
+            REQUIRE(app->startPlugins().empty());
+        }
+
+        [[nodiscard]] QString centralName() const
+        {
+            const auto* central = app->mainWindow()->centralWidget();
+            return central == nullptr ? QString{} : central->objectName();
+        }
+
+        static bool withToolWindows()
+        {
+            const bool toolWindows = GENERATE(false, true);
+            if (toolWindows && !ApplicationConfig::isAvailable(
+                                   ApplicationConfig::Feature::ToolWindows)) {
+                SKIP("Built without Tool Windows");
+            }
+            return toolWindows;
+        }
+
+        [[nodiscard]] std::unique_ptr<Application> createInstalled(
+            bool toolWindows)
+        {
+            location.install("test.contributing");
+            return createApplication(
+                configFor(location.path())
+                    .setEnabled(ApplicationConfig::Feature::ToolWindows,
+                                toolWindows)
+                    .setCentralWidgetPlugin(contributing));
+        }
+
+        const StoredSettingsGuard settings;
+        const PluginId contributing{"test.contributing"};
+        std::unique_ptr<Application> app;
+        // After the application, which a widget needs.
+        QWidget* clientWidget{new QWidget};
+        aide::widgets::Banner* banner{nullptr};
+    };
+} // namespace
+
+TEST_CASE(
+    "The plugin the client named sets the central widget below the "
+    "Banners",
+    "[Application][Plugins][PluginContext]")
+{
+    const CentralWidgetFixture fixture{CentralWidgetFixture::withToolWindows()};
+
+    const auto record = fixture.app->plugins().plugin(fixture.contributing);
+    REQUIRE((record && record->required));
+    REQUIRE(fixture.centralName() == "test.contributing central");
+    REQUIRE(fixture.app->mainWindow()->isAncestorOf(fixture.banner));
+}
+
+TEST_CASE(
+    "The client's central widget is back once the plugin that set one "
+    "stopped",
+    "[Application][Plugins][PluginContext]")
+{
+    const CentralWidgetFixture fixture{CentralWidgetFixture::withToolWindows()};
+    takePluginEvents();
+
+    PluginsFixture::runEventLoop(*fixture.app);
+
+    const auto events = takePluginEvents();
+    REQUIRE(events.indexOf("destroy central widget") >= 0);
+    REQUIRE(events.indexOf("destroy central widget") <
+            events.indexOf("destroy plugin"));
+    REQUIRE(fixture.app->mainWindow()->centralWidget() == fixture.clientWidget);
+    REQUIRE(fixture.app->mainWindow()->isAncestorOf(fixture.banner));
 }
 
 TEST_CASE_METHOD(PluginsFixture,

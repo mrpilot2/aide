@@ -195,6 +195,7 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                         return std::make_unique<gui::TrackedBanners>(
                             *m_mainWindow);
                     },
+                .mainWindow         = m_mainWindow.get(),
                 .appearanceManager  = m_appearanceManager,
                 .closeCheckRegistry = m_closeCheckRegistry,
                 .serviceRegistry    = m_serviceRegistry,

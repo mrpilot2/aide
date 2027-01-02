@@ -62,6 +62,7 @@ flowchart LR
 | **Plugin Context** | What a Plugin is given in `start()`: its descriptor, logger and settings, and access to everything it may contribute to or use |
 | **Enabled Choice** | The user's saved decision whether a Plugin should run |
 | **Required Plugin** | A Plugin your application makes run whatever the Enabled Choice is |
+| **Central Widget Plugin** | The one Required Plugin your application lets set the main window's central widget |
 | **Plugin Dependency**, **Optional Dependency** | Another Plugin without which a Plugin doesn't run, or which it uses only when it runs |
 | **Crash Suspect** | A Plugin whose code aIDE was running when the application last closed unexpectedly |
 | **Start Without Plugins** | A session in which no Plugin is loaded |

@@ -23,12 +23,16 @@ namespace aide
      * @brief Which Plugins the client application wants to run.
      *
      * Filled through ApplicationConfig::requirePlugin(),
-     * setPluginDisabledByDefault() and setPluginFilter().
+     * setCentralWidgetPlugin(), setPluginDisabledByDefault() and
+     * setPluginFilter().
      */
     struct PluginRules
     {
         /// The Required Plugins.
         std::set<PluginId> required;
+        /// The Plugin that may set the central widget, a Required Plugin too
+        /// even if it isn't in required; nothing if the client named none.
+        std::optional<PluginId> centralWidgetPlugin;
         /// The Plugins that don't run before the user enables them.
         std::set<PluginId> disabledByDefault;
         /// Empty if the client set none.

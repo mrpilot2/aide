@@ -46,6 +46,7 @@ target_sources(
     plugins/applicationlibraries.cpp
     plugins/pluginappearance.cpp
     plugins/pluginbanners.cpp
+    plugins/plugincentralwidget.cpp
     plugins/pluginclosechecks.cpp
     plugins/pluginhelptopics.cpp
     plugins/buildvalues.cpp

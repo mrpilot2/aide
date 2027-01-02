@@ -49,6 +49,7 @@ aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
 | `closeChecks()` | Registering [Close Checks](../fundamentals/application-lifecycle.md#close-checks) |
 | `services()` | Finding the [Services](services.md) of the application and of the Plugins it [depends on](dependencies.md), and publishing its own during `start()` |
 | `declareHelpTopic(id)` | Declaring its [Help Topics](translations-and-help.md#help-topics) `<Plugin ID>/<rest>` |
+| `setCentralWidget(widget)` | Setting the main window's central widget, if the application named it the Central Widget Plugin, see [below](#the-central-widget) |
 | `logger()`, `logger(name)` | The logger `<Plugin ID>`, and loggers `<Plugin ID>.<name>` for its parts |
 | `versionableSettings()`, `unversionableSettings()` | Its own part of [both stores](../core/settings/settings-interface.md#the-two-settings-stores) |
 | `dialogParent()` | The parent for its dialogs |
@@ -65,7 +66,37 @@ aide::PluginStartResult MyPlugin::start(aide::PluginContext& context)
 - **Appearance.** What a Plugin adds to the appearance in `start()` is applied once, when `start()` returns; a Theme of the Plugin that is the user's saved choice becomes active then. Until then, `color()`, `metric()` and `colorScheme()` return the values from before `start()`, so a token defined in `start()` can't be read there yet.
 - **Close Checks.** A Plugin's Close Checks run before the application's, those of a Plugin that started later first, and those of one Plugin in registration order. One that throws is logged as an error naming the Plugin and counts as `CloseCheckAnswer::GoOn`.
 - **When and where.** The Plugin can add and remove things from `start()` until `stop()` returns, on the GUI thread only. Additions at any other time or on another thread are refused and logged as errors. Loggers work on every thread, also after `stop()`.
-- **Left to the application.** The context leaves out what only the application and the user decide: replacing the central widget, switching the active Theme or font, changing shortcuts of existing actions, Do Not Disturb, clearing the notification log, and applying or editing Tool Window Layouts.
+- **Left to the application.** The context leaves out what only the application and the user decide: switching the active Theme or font, changing shortcuts of existing actions, Do Not Disturb, clearing the notification log, and applying or editing Tool Window Layouts. The central widget is the application's too, unless it names the Plugin that sets it.
+
+---
+
+## The central widget
+
+An application built from Plugins, as Qt Creator is, lets one of them make the main window's content. It names that Plugin, the Central Widget Plugin, which also makes it a [Required Plugin](enabling.md#which-plugins-run):
+
+```cpp
+config.setCentralWidgetPlugin(aide::PluginId{"com.example.workbench"});
+```
+
+The Plugin sets the widget in `start()`, or later while it runs:
+
+```cpp
+aide::PluginStartResult WorkbenchPlugin::start(aide::PluginContext& context)
+{
+    auto* editors = new EditorArea;
+    if (!context.setCentralWidget(editors)) {
+        delete editors; // not the Central Widget Plugin
+        return aide::PluginStartResult::failure(tr("Can't show the editors"));
+    }
+    return aide::PluginStartResult::success();
+}
+```
+
+- The widget goes below the Banners, into the central area of the Tool Windows layout if there is one. aIDE takes ownership of it; if `setCentralWidget()` returns `false`, the Plugin keeps it.
+- Every other Plugin is refused, with an error in the log.
+- The application's own central widget is kept hidden meanwhile. A later call deletes the Plugin's previous widget right away; `setCentralWidget(nullptr)` deletes it and shows the application's again.
+- A Required Plugin still stops: when `start()` fails, when the user skips it after a crash or starts without Plugins, and when the application quits. aIDE then deletes the Plugin's widget, before the Plugin object, and shows the application's central widget again, or none.
+- If the application sets a central widget while the Plugin runs, that one replaces the Plugin's and stays after it stopped.
 
 ---
 
@@ -81,6 +112,7 @@ After `stop()` or a failed `start()`, and before it destroys the Plugin object, 
 | Settings pages | Removed, also from an open Settings dialog |
 | Notification Groups | Removed from the Notifications page; the user's choices are kept. Their notifications stay in the log without their buttons; their balloons are closed |
 | Banners | Closed |
+| Central widget | Deleted; the application's is shown again |
 | Themes, Client Tokens, style sheets | Removed, and the appearance applied once. An active Theme of the Plugin falls back to System; the user's saved choice applies again when the Plugin runs again |
 | Close Checks | Removed |
 | Declared Help Topics | Removed; the Plugin's topics no longer open on its help site |
