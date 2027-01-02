@@ -51,7 +51,7 @@ export(
 # The Qt-Advanced-Docking-System library, which a shared AideGui links, with
 # its license texts (AIDE_INSTALL_ADS).
 if(AIDE_ENABLE_TOOL_WINDOWS)
-  aide_install_ads_runtime()
+  _aide_install_ads_runtime()
 endif()
 
 install(

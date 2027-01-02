@@ -3,10 +3,11 @@
 # Qt-Advanced-Docking-System library in the installation (AIDE_INSTALL_ADS),
 # not in a Conan cache or elsewhere on the build machine: libAideGui must
 # resolve it next to itself, also after the installation was moved, and
-# without LD_LIBRARY_PATH.
+# without LD_LIBRARY_PATH. Linux only: it asks ldd.
 #
 # Usage: tools/check-installed-ads.sh <install-prefix>
-# Exit codes: 0 = found in the installation, 1 = not, 2 = usage error.
+# Exit codes: 0 = found in the installation, 1 = not, 2 = usage error or no
+# ldd.
 
 set -u
 
