@@ -57,8 +57,7 @@ again.
 
 ## Enable or disable a plugin
 
-1. Select or clear the check box in the plugin's row, or the **Enabled** check
-   box above its details.
+1. Select or clear the check box in the plugin's row.
 2. Choose **Apply** or **OK** to make the change. **Cancel** discards it.
 
 Until you apply them, an information banner above the list counts your

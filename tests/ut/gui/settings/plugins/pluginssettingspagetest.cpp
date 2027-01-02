@@ -218,11 +218,10 @@ TEST_CASE("The Plugins page's detail pane starts level with the list",
     page.resize(width, height);
     page.show();
 
-    const auto top = [&page](const QWidget* child) {
-        return child->mapTo(&page, QPoint{0, 0}).y();
+    const auto top = [&page](const QWidget& child) {
+        return child.mapTo(&page, QPoint{0, 0}).y();
     };
-    REQUIRE(top(page.findChild<QTextBrowser*>()) ==
-            top(page.findChild<QTreeView*>()));
+    REQUIRE(top(*page.findChild<QTextBrowser*>()) == top(pluginTree(page)));
 }
 
 TEST_CASE("The Plugins page opens a plugin's links with the URL launcher",
