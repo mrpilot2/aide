@@ -21,7 +21,9 @@
       ],
       "cacheVariables": {
         "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/../../../conan_provider.cmake",
-        "CMAKE_PREFIX_PATH": "${sourceDir}/../../build/install/ci-install-demo-unix-shared-release;${sourceDir}/../../../aide/build/install/ci-install-lib-unix-shared-release"
+        "CMAKE_PREFIX_PATH": "${sourceDir}/../../build/install/ci-install-demo-unix-shared-release;${sourceDir}/../../../aide/build/install/ci-install-lib-unix-shared-release",
+        "AIDE_ENABLE_TOOL_WINDOWS": "OFF",
+        "CMAKE_DISABLE_FIND_PACKAGE_qtadvanceddocking-qt6": "TRUE"
       }
     }
   ],

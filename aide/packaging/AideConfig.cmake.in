@@ -9,12 +9,21 @@ include(CMakeFindDependencyMacro)
 find_dependency(spdlog)
 find_dependency(fmt)
 
-# Whether this aIDE was built with the Tool Windows component. Its static
-# libraries then link Qt-Advanced-Docking-System, which consumers must provide
-# (shared, see AIDE_ALLOW_STATIC_ADS).
+# Whether this aIDE was built with the Tool Windows component. Its libraries
+# then link Qt-Advanced-Docking-System (shared, see AIDE_ALLOW_STATIC_ADS).
+# A shared aIDE installed with ADS (AIDE_INSTALL_ADS) brings one
+# AideAdsRuntime-<config>.cmake per build configuration, naming the installed
+# library; otherwise consumers provide the qtadvanceddocking-qt6 package.
 set(AIDE_ENABLE_TOOL_WINDOWS @AIDE_ENABLE_TOOL_WINDOWS@)
+set(_aide_ads_runtime_files "")
 if(AIDE_ENABLE_TOOL_WINDOWS)
-  find_dependency(qtadvanceddocking-qt6)
+  file(
+    GLOB _aide_ads_runtime_files
+    "${CMAKE_CURRENT_LIST_DIR}/AideAdsRuntime-*.cmake"
+  )
+  if(NOT _aide_ads_runtime_files)
+    find_dependency(qtadvanceddocking-qt6)
+  endif()
 endif()
 
 include("${CMAKE_CURRENT_LIST_DIR}/AideQt@QT_VERSION_MAJOR@Targets.cmake")
@@ -22,13 +31,27 @@ include("${CMAKE_CURRENT_LIST_DIR}/AideQt@QT_VERSION_MAJOR@Targets.cmake")
 # A shared AideGui links ADS privately, so its exported target doesn't hand ADS
 # to consumers, whose linker then can't resolve libAideGui's references to it.
 # LINK_ONLY: consumers link ADS but don't get its headers (ADR 0003).
-if(AIDE_ENABLE_TOOL_WINDOWS)
+if(_aide_ads_runtime_files)
+  if(NOT TARGET Aide::AideAdsRuntime)
+    add_library(Aide::AideAdsRuntime SHARED IMPORTED)
+    foreach(_aide_ads_runtime_file IN LISTS _aide_ads_runtime_files)
+      include("${_aide_ads_runtime_file}")
+    endforeach()
+    unset(_aide_ads_runtime_file)
+    set_property(
+      TARGET Aide::AideGui
+      APPEND
+      PROPERTY INTERFACE_LINK_LIBRARIES "$<LINK_ONLY:Aide::AideAdsRuntime>"
+    )
+  endif()
+elseif(AIDE_ENABLE_TOOL_WINDOWS)
   set_property(
     TARGET Aide::AideGui
     APPEND
     PROPERTY INTERFACE_LINK_LIBRARIES "$<LINK_ONLY:ads::qtadvanceddocking-qt6>"
   )
 endif()
+unset(_aide_ads_runtime_files)
 
 # Create versionless targets, unless a project finds aIDE again, for example
 # through a Plugin SDK
