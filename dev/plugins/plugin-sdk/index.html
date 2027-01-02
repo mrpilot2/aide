@@ -2571,9 +2571,10 @@
 <a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="s">BASE_DIRS</span><span class="w"> </span><span class="s">include</span>
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">    </span><span class="s">FILES</span><span class="w"> </span><span class="s">include/myapplication/documentservice.hpp</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">  </span><span class="s">LIBRARIES</span><span class="w"> </span><span class="s">myapplication_services</span>
-<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">)</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">myapplication</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">MyApplication::PluginSdk</span><span class="p">)</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">  </span><span class="s">DEPENDENCIES</span><span class="w"> </span><span class="s2">"Qt6 COMPONENTS Network"</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">myapplication</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">MyApplication::PluginSdk</span><span class="p">)</span>
 </code></pre></div>
 <table>
 <thead>
@@ -2607,6 +2608,10 @@
 <td><code>LIBRARIES</code></td>
 <td>Shared libraries of your project that the Services need, such as one with a <code>QObject</code> Service. They and their header file sets are linked, installed and exported with the Plugin SDK, so don't export them elsewhere</td>
 </tr>
+<tr>
+<td><code>DEPENDENCIES</code></td>
+<td>The packages your <code>LIBRARIES</code> and <code>HEADERS</code> need beyond aIDE and what it finds (<code>Qt6::Core</code>, <code>Qt6::Widgets</code>, spdlog and fmt): one quoted text per package with the arguments of <code>find_dependency()</code>, such as <code>"Qt6 COMPONENTS Network Sql"</code> or <code>"OpenSSL 3"</code>. Separate the arguments with spaces, not semicolons. An empty entry is a configure error</td>
+</tr>
 </tbody>
 </table>
 <p>The demo's Plugin SDK is in <a href="https://github.com/mrpilot2/aide/blob/main/demo/sdk/CMakeLists.txt"><code>demo/sdk/CMakeLists.txt</code></a>.</p>
@@ -2624,7 +2629,7 @@
 <li>Its version is your <code>PROJECT_VERSION</code>, and only that exact version is compatible. Use a <code>PROJECT_VERSION</code> of at most three parts: CMake ignores a fourth one when it compares the versions of packages.</li>
 <li>It requires exactly the aIDE you built with, and so its Qt, spdlog and fmt.</li>
 <li>It provides <code>aide_add_plugin()</code>, <code>aide_install_plugin()</code>, <code>aide_add_plugin_test()</code> and the library <code>Aide::AidePluginTesting</code> with the <a href="../testing/">Plugin Test Host</a>, so it is usually all a Plugin author has to find.</li>
-<li>It finds nothing else. If your <code>LIBRARIES</code> publicly link more than aIDE, <code>Qt6::Core</code> and <code>Qt6::Widgets</code>, for example <code>Qt6::Network</code>, Plugin authors must find that before your package; say so in your documentation.</li>
+<li>It finds your <code>DEPENDENCIES</code> in the given order, after aIDE. List every package your <code>LIBRARIES</code> publicly link beyond aIDE, <code>Qt6::Core</code>, <code>Qt6::Widgets</code>, spdlog and fmt, for example <code>Qt6::Network</code>: your own build works without it, but a Plugin author's project then fails, naming a target that nothing finds.</li>
 </ul>
 <p>A Plugin author then writes:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">find_package</span><span class="p">(</span><span class="s">MyApplicationPluginSdk</span><span class="w"> </span><span class="s">2.3.1</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
@@ -2712,7 +2717,7 @@
 <ul>
 <li>[ ] <strong>Your Services:</strong> which there are, their Service IDs and versions, what each function does, which are GUI-thread only, and which return an <code>aide::Registration</code>.</li>
 <li>[ ] <strong>Your application ID and Plugin API Version policy:</strong> which releases a Plugin built against your Plugin SDK runs in, and when authors must rebuild.</li>
-<li>[ ] <strong>Where to get the Plugin SDK:</strong> the package name and version, where it is installed, and any package to find before it.</li>
+<li>[ ] <strong>Where to get the Plugin SDK:</strong> the package name and version, where it is installed, and the packages its <code>DEPENDENCIES</code> find, which authors must have installed.</li>
 <li>[ ] <strong>Your Install Locations:</strong> where users and your installer put Plugins on each platform (see <a href="../enabling/#suggested-install-locations">Suggested Install Locations</a>), and whether <code>AIDE_PLUGIN_LOCATIONS</code> is honoured.</li>
 <li>[ ] <strong>Your Required Plugins</strong> and Plugins disabled by default, and whether your filter refuses some Plugins.</li>
 <li>[ ] <strong>Your menus and IDs:</strong> the IDs of the menus Plugins may add to (the demo publishes <code>demo::demoMenuId()</code> in its SDK), and your Plugin Groups.</li>
