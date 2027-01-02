@@ -974,7 +974,7 @@
     </message>
     <message>
         <source>Enabled</source>
-        <translation>Aktiviert</translation>
+        <translation type="vanished">Aktiviert</translation>
     </message>
     <message>
         <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>

@@ -2,7 +2,6 @@
 
 #include <utility>
 
-#include <QCheckBox>
 #include <QCoreApplication>
 #include <QItemSelectionModel>
 #include <QMessageBox>
@@ -124,7 +123,6 @@ PluginsSettingsPage::PluginsSettingsPage(
     , m_search(new SearchLineEdit(this))
     , m_tree(new AideTreeView(this))
     , m_details(new QTextBrowser(this))
-    , m_enabled(new QCheckBox(tr("Enabled"), this))
     , m_banners(new QVBoxLayout)
 {
     m_search->setPlaceholderText(
@@ -143,26 +141,17 @@ PluginsSettingsPage::PluginsSettingsPage(
     m_details->setOpenLinks(false);
     m_details->setOpenExternalLinks(false);
 
-    auto* list       = new QWidget(this);
-    auto* listLayout = new QVBoxLayout(list);
-    listLayout->setContentsMargins(0, 0, 0, 0);
-    listLayout->addWidget(m_search);
-    listLayout->addWidget(m_tree);
-
-    auto* detailPane   = new QWidget(this);
-    auto* detailLayout = new QVBoxLayout(detailPane);
-    detailLayout->setContentsMargins(0, 0, 0, 0);
-    detailLayout->addWidget(m_enabled);
-    detailLayout->addWidget(m_details);
-
+    // The search sits above the splitter, so that the list and the detail
+    // pane start at the same height.
     auto* splitter = new QSplitter(Qt::Horizontal, this);
-    splitter->addWidget(list);
-    splitter->addWidget(detailPane);
+    splitter->addWidget(m_tree);
+    splitter->addWidget(m_details);
     splitter->setStretchFactor(0, listStretch);
     splitter->setStretchFactor(1, detailsStretch);
 
     auto* layout = new QVBoxLayout(this);
     layout->addLayout(m_banners);
+    layout->addWidget(m_search);
     layout->addWidget(splitter);
 
     connect(m_search, &SearchLineEdit::textChanged, this,
@@ -180,8 +169,6 @@ PluginsSettingsPage::PluginsSettingsPage(
             &PluginsSettingsPage::reload);
     connect(m_model, &PluginListModel::enabledChoiceRequested, this,
             &PluginsSettingsPage::requestChoice);
-    connect(m_enabled, &QCheckBox::clicked, this,
-            [this](bool checked) { requestChoice(selectedPlugin(), checked); });
     if (m_appearance != nullptr) {
         connect(m_appearance, &AppearanceManager::appearanceChanged, this,
                 [this] {
@@ -356,17 +343,6 @@ void PluginsSettingsPage::updateBanners()
     }
 }
 
-void PluginsSettingsPage::updateEnabledBox(
-    const std::optional<PluginRecord>& record)
-{
-    m_enabled->setVisible(record.has_value());
-    if (!record) { return; }
-    m_enabled->setChecked(m_model->isEnabled(*record));
-    m_enabled->setEnabled(PluginListModel::isChoosable(*record));
-    m_enabled->setToolTip(core::pluginTags(*record, m_model->plugins())
-                              .join(QStringLiteral(", ")));
-}
-
 bool PluginsSettingsPage::matches(const QString& pattern)
 {
     if (SettingsPage::matches(pattern)) { return true; }
@@ -411,7 +387,6 @@ void PluginsSettingsPage::restoreView(const PluginId& id, int scrollPosition)
 void PluginsSettingsPage::showDetails()
 {
     const auto record = m_model->recordAt(m_tree->currentIndex());
-    updateEnabledBox(record);
     if (!record) {
         m_details->setHtml(
             coloured(tr("Select a plugin to see its details."),

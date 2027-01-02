@@ -935,7 +935,7 @@
     </message>
     <message>
         <source>Enabled</source>
-        <translation>Activado</translation>
+        <translation type="vanished">Activado</translation>
     </message>
     <message>
         <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>

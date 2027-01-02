@@ -16,7 +16,6 @@
 #include "settings/plugins/pluginspageprompts.hpp"
 #include "settings/plugins/pluginstatus.hpp"
 
-class QCheckBox;
 class QTextBrowser;
 class QVBoxLayout;
 
@@ -44,11 +43,10 @@ namespace aide::gui
     // Plugins status-first, with "Needs attention" on top, a detail pane for
     // the selected one and a search of its own. Follows pluginStateChanged().
     //
-    // The check boxes of the rows and of the detail pane change pending
-    // Enabled Choices, after asking about what else changes with them;
-    // apply() hands them to the PluginChoiceApplier, reset() drops them.
-    // Banners count the pending choices and name the Plugins that need a
-    // restart.
+    // The check boxes of the rows change pending Enabled Choices, after
+    // asking about what else changes with them; apply() hands them to the
+    // PluginChoiceApplier, reset() drops them. Banners count the pending
+    // choices and name the Plugins that need a restart.
     class PluginsSettingsPage
         : public QWidget
         , public core::SettingsPage
@@ -96,7 +94,6 @@ namespace aide::gui
         [[nodiscard]] QString namesOf(const std::vector<PluginId>& ids) const;
         void tellAbout(const core::AppliedChoices& applied);
         void updateBanners();
-        void updateEnabledBox(const std::optional<PluginRecord>& record);
         void filter(const QString& pattern);
         // After a reset of the model: expands the sections, scrolls back to
         // @p scrollPosition and selects @p id, or else the first Plugin.
@@ -118,7 +115,6 @@ namespace aide::gui
         widgets::SearchLineEdit* m_search{nullptr};
         widgets::AideTreeView* m_tree{nullptr};
         QTextBrowser* m_details{nullptr};
-        QCheckBox* m_enabled{nullptr};
         QVBoxLayout* m_banners{nullptr};
         QPointer<widgets::Banner> m_pendingBanner;
         QPointer<widgets::Banner> m_restartBanner;
