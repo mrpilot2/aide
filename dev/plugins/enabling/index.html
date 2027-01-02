@@ -2823,7 +2823,7 @@
 <p>A Plugin that macOS refuses is Failed, and its reason is the system's text. aIDE doesn't recognise signing errors as such. See also <a href="../limits/#macos-library-validation">Limits</a>.</p>
 <hr />
 <h2 id="which-plugins-run">Which Plugins run<a class="headerlink" href="#which-plugins-run" title="Permanent link">&para;</a></h2>
-<p>A Plugin runs unless the user disabled it. Four calls change that:</p>
+<p>A Plugin runs unless the user disabled it. Five calls change that:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">config</span><span class="p">.</span><span class="n">requirePlugin</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginId</span><span class="p">{</span><span class="s">"com.example.core"</span><span class="p">})</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">      </span><span class="p">.</span><span class="n">setPluginDisabledByDefault</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginId</span><span class="p">{</span><span class="s">"com.example.experimental"</span><span class="p">})</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">      </span><span class="p">.</span><span class="n">setPluginFilter</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginDescriptor</span><span class="o">&amp;</span><span class="w"> </span><span class="n">plugin</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">QString</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -2843,6 +2843,10 @@
 <tr>
 <td><code>requirePlugin(id)</code></td>
 <td>A Required Plugin runs whatever the user chose, and the user can't disable it; their saved choice is left as it is. Its required dependencies are required too, transitively. It wins over <code>setPluginDisabledByDefault()</code>, with a warning in the log. A missing Required Plugin is listed as missing, and <code>startPlugins()</code> returns every Required Plugin that isn't running, with the reason. Decide there whether your application can go on</td>
+</tr>
+<tr>
+<td><code>setCentralWidgetPlugin(id)</code></td>
+<td>Makes the Plugin the Central Widget Plugin: a Required Plugin that can set the main window's central widget, for an application built from Plugins. One Plugin at most; a later call names another one. See <a href="../plugin-context/#the-central-widget">The central widget</a></td>
 </tr>
 <tr>
 <td><code>setPluginDisabledByDefault(id)</code></td>

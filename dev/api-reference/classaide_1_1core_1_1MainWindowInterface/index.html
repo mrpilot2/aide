@@ -2552,7 +2552,7 @@
 </tr>
 <tr>
 <td>QWidget *</td>
-<td><strong><a href="./#function-centralwidget">centralWidget</a></strong>() const<br>The widget set with <a href="./#function-setcentralwidget">setCentralWidget()</a>, or the Banner host wrapping it once a Banner was added; hides QMainWindow::centralWidget() like <a href="./#function-setcentralwidget">setCentralWidget()</a> does.</td>
+<td><strong><a href="./#function-centralwidget">centralWidget</a></strong>() const<br>The widget set with <a href="./#function-setcentralwidget">setCentralWidget()</a>, also once Banners sit above it; hides QMainWindow::centralWidget() like <a href="./#function-setcentralwidget">setCentralWidget()</a> does.</td>
 </tr>
 <tr>
 <td>QWidget *</td>
@@ -2650,11 +2650,11 @@
 <a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">)</span>
 </code></pre></div>
 <p>Sets the client's central widget, taking ownership of it. </p>
-<p>Behaves like QMainWindow::setCentralWidget(), which it hides: a previous central widget is deleted, and Banners (<a href="../classaide_1_1BannerContributionsInterface/#function-addbanner">addBanner()</a>) sit above it. With <a href="../classaide_1_1ApplicationConfig/#enumvalue-toolwindows">ApplicationConfig::Feature::ToolWindows</a> on, the widget goes into the central area of the docking layout instead of QMainWindow's own central slot. Call it through this interface (as <a href="../classaide_1_1Application/#function-mainwindow">Application::mainWindow()</a> returns it), not through a QMainWindow pointer, which would replace the docking layout. </p>
+<p>Behaves like QMainWindow::setCentralWidget(), which it hides: a previous central widget is deleted, and Banners (<a href="../classaide_1_1BannerContributionsInterface/#function-addbanner">addBanner()</a>) sit above it and stay. With <a href="../classaide_1_1ApplicationConfig/#enumvalue-toolwindows">ApplicationConfig::Feature::ToolWindows</a> on, the widget goes into the central area of the docking layout instead of QMainWindow's own central slot. Call it through this interface (as <a href="../classaide_1_1Application/#function-mainwindow">Application::mainWindow()</a> returns it), not through a QMainWindow pointer, which would replace the docking layout. </p>
 <h3 id="function-centralwidget">function centralWidget<a class="headerlink" href="#function-centralwidget" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">centralWidget</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 </code></pre></div>
-<p>The widget set with <a href="./#function-setcentralwidget">setCentralWidget()</a>, or the Banner host wrapping it once a Banner was added; hides QMainWindow::centralWidget() like <a href="./#function-setcentralwidget">setCentralWidget()</a> does. </p>
+<p>The widget set with <a href="./#function-setcentralwidget">setCentralWidget()</a>, also once Banners sit above it; hides QMainWindow::centralWidget() like <a href="./#function-setcentralwidget">setCentralWidget()</a> does. </p>
 <h3 id="function-takecentralwidget">function takeCentralWidget<a class="headerlink" href="#function-takecentralwidget" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">takeCentralWidget</span><span class="p">()</span>
 </code></pre></div>
@@ -2690,7 +2690,7 @@
 <p>Implements <a href="./#function-takecentralwidget">takeCentralWidget()</a>; defaults to QMainWindow's. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1gui_1_1MainWindow/#function-takecentralcontent">aide::gui::MainWindow::takeCentralContent</a></p>
 <hr />
-<p>Updated on 2027-01-02 at 11:41:08 +0000</p>
+<p>Updated on 2027-01-02 at 12:52:18 +0000</p>
 
 
 

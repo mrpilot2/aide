@@ -2383,6 +2383,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-mainwindow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable mainWindow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-appearancemanager" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2537,6 +2548,10 @@
 <td><strong><a href="./#variable-createbanners">createBanners</a></strong> <br>Shows the Banners of one Plugin; empty if there are none.</td>
 </tr>
 <tr>
+<td>QPointer&lt; <a href="../classaide_1_1core_1_1MainWindowInterface/">MainWindowInterface</a> &gt;</td>
+<td><strong><a href="./#variable-mainwindow">mainWindow</a></strong></td>
+</tr>
+<tr>
 <td><a href="../classaide_1_1AppearanceManager/">AppearanceManager</a> &amp;</td>
 <td><strong><a href="./#variable-appearancemanager">appearanceManager</a></strong></td>
 </tr>
@@ -2596,33 +2611,37 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">RemovableBannersFactory</span><span class="w"> </span><span class="n">createBanners</span><span class="p">;</span>
 </code></pre></div>
 <p>Shows the Banners of one Plugin; empty if there are none. </p>
+<h3 id="variable-mainwindow">variable mainWindow<a class="headerlink" href="#variable-mainwindow" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">QPointer</span><span class="o">&lt;</span><span class="w"> </span><span class="n">MainWindowInterface</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">mainWindow</span><span class="p">;</span>
+</code></pre></div>
+<p>Where the Plugin the client named sets the central widget; null if there is no main window. </p>
 <h3 id="variable-appearancemanager">variable appearanceManager<a class="headerlink" href="#variable-appearancemanager" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">AppearanceManager</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearanceManager</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">AppearanceManager</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">appearanceManager</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-closecheckregistry">variable closeCheckRegistry<a class="headerlink" href="#variable-closecheckregistry" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">CloseCheckRegistry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">closeCheckRegistry</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">CloseCheckRegistry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">closeCheckRegistry</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-serviceregistry">variable serviceRegistry<a class="headerlink" href="#variable-serviceregistry" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">ServiceRegistry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">serviceRegistry</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">ServiceRegistry</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">serviceRegistry</span><span class="p">;</span>
 </code></pre></div>
 <h3 id="variable-help">variable help<a class="headerlink" href="#variable-help" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">ShowHelpUseCase</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">help</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">ShowHelpUseCase</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">help</span><span class="p">;</span>
 </code></pre></div>
 <p>Opens the Plugins' Help Topics on their help sites. </p>
 <h3 id="variable-createlogger">variable createLogger<a class="headerlink" href="#variable-createlogger" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createLogger</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="n">LoggerPtr</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">createLogger</span><span class="p">;</span>
 </code></pre></div>
 <p>Returns the logger with the given name, the same one for the same name. Called on any thread. </p>
 <h3 id="variable-installtranslations">variable installTranslations<a class="headerlink" href="#variable-installtranslations" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">installTranslations</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">installTranslations</span><span class="p">;</span>
 </code></pre></div>
 <p>Installs the translations compiled into the Plugin with the given ID, for the application's language; called after the library is loaded, before start(). May be empty. </p>
 <h3 id="variable-removetranslations">variable removeTranslations<a class="headerlink" href="#variable-removetranslations" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">removeTranslations</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="w"> </span><span class="kt">void</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">removeTranslations</span><span class="p">;</span>
 </code></pre></div>
 <p>Removes what installTranslations installed, after the Plugin object is destroyed. May be empty. </p>
 <hr />
-<p>Updated on 2027-01-02 at 11:41:09 +0000</p>
+<p>Updated on 2027-01-02 at 12:52:18 +0000</p>
 
 
 

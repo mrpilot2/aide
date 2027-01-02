@@ -1529,6 +1529,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-central-widget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The central widget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-aide-removes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2400,6 +2411,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#the-central-widget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The central widget
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-aide-removes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2592,6 +2614,10 @@
 <td>Declaring its <a href="../translations-and-help/#help-topics">Help Topics</a> <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code></td>
 </tr>
 <tr>
+<td><code>setCentralWidget(widget)</code></td>
+<td>Setting the main window's central widget, if the application named it the Central Widget Plugin, see <a href="#the-central-widget">below</a></td>
+</tr>
+<tr>
 <td><code>logger()</code>, <code>logger(name)</code></td>
 <td>The logger <code>&lt;Plugin ID&gt;</code>, and loggers <code>&lt;Plugin ID&gt;.&lt;name&gt;</code> for its parts</td>
 </tr>
@@ -2615,7 +2641,30 @@
 <li><strong>Appearance.</strong> What a Plugin adds to the appearance in <code>start()</code> is applied once, when <code>start()</code> returns; a Theme of the Plugin that is the user's saved choice becomes active then. Until then, <code>color()</code>, <code>metric()</code> and <code>colorScheme()</code> return the values from before <code>start()</code>, so a token defined in <code>start()</code> can't be read there yet.</li>
 <li><strong>Close Checks.</strong> A Plugin's Close Checks run before the application's, those of a Plugin that started later first, and those of one Plugin in registration order. One that throws is logged as an error naming the Plugin and counts as <code>CloseCheckAnswer::GoOn</code>.</li>
 <li><strong>When and where.</strong> The Plugin can add and remove things from <code>start()</code> until <code>stop()</code> returns, on the GUI thread only. Additions at any other time or on another thread are refused and logged as errors. Loggers work on every thread, also after <code>stop()</code>.</li>
-<li><strong>Left to the application.</strong> The context leaves out what only the application and the user decide: replacing the central widget, switching the active Theme or font, changing shortcuts of existing actions, Do Not Disturb, clearing the notification log, and applying or editing Tool Window Layouts.</li>
+<li><strong>Left to the application.</strong> The context leaves out what only the application and the user decide: switching the active Theme or font, changing shortcuts of existing actions, Do Not Disturb, clearing the notification log, and applying or editing Tool Window Layouts. The central widget is the application's too, unless it names the Plugin that sets it.</li>
+</ul>
+<hr />
+<h2 id="the-central-widget">The central widget<a class="headerlink" href="#the-central-widget" title="Permanent link">&para;</a></h2>
+<p>An application built from Plugins, as Qt Creator is, lets one of them make the main window's content. It names that Plugin, the Central Widget Plugin, which also makes it a <a href="../enabling/#which-plugins-run">Required Plugin</a>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">config</span><span class="p">.</span><span class="n">setCentralWidgetPlugin</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginId</span><span class="p">{</span><span class="s">"com.example.workbench"</span><span class="p">});</span>
+</code></pre></div>
+<p>The Plugin sets the widget in <code>start()</code>, or later while it runs:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="w"> </span><span class="nf">WorkbenchPlugin::start</span><span class="p">(</span><span class="n">aide</span><span class="o">::</span><span class="n">PluginContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">editors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EditorArea</span><span class="p">;</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">context</span><span class="p">.</span><span class="n">setCentralWidget</span><span class="p">(</span><span class="n">editors</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">        </span><span class="k">delete</span><span class="w"> </span><span class="n">editors</span><span class="p">;</span><span class="w"> </span><span class="c1">// not the Central Widget Plugin</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="o">::</span><span class="n">failure</span><span class="p">(</span><span class="n">tr</span><span class="p">(</span><span class="s">"Can't show the editors"</span><span class="p">));</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">aide</span><span class="o">::</span><span class="n">PluginStartResult</span><span class="o">::</span><span class="n">success</span><span class="p">();</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>The widget goes below the Banners, into the central area of the Tool Windows layout if there is one. aIDE takes ownership of it; if <code>setCentralWidget()</code> returns <code>false</code>, the Plugin keeps it.</li>
+<li>Every other Plugin is refused, with an error in the log.</li>
+<li>The application's own central widget is kept hidden meanwhile. A later call deletes the Plugin's previous widget right away; <code>setCentralWidget(nullptr)</code> deletes it and shows the application's again.</li>
+<li>A Required Plugin still stops: when <code>start()</code> fails, when the user skips it after a crash or starts without Plugins, and when the application quits. aIDE then deletes the Plugin's widget, before the Plugin object, and shows the application's central widget again, or none.</li>
+<li>If the application sets a central widget while the Plugin runs, that one replaces the Plugin's and stays after it stopped.</li>
 </ul>
 <hr />
 <h2 id="what-aide-removes">What aIDE removes<a class="headerlink" href="#what-aide-removes" title="Permanent link">&para;</a></h2>
@@ -2651,6 +2700,10 @@
 <tr>
 <td>Banners</td>
 <td>Closed</td>
+</tr>
+<tr>
+<td>Central widget</td>
+<td>Deleted; the application's is shown again</td>
 </tr>
 <tr>
 <td>Themes, Client Tokens, style sheets</td>

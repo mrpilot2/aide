@@ -2306,6 +2306,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#variable-centralwidgetplugin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        variable centralWidgetPlugin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#variable-disabledbydefault" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2377,6 +2388,10 @@
 <td><strong><a href="./#variable-required">required</a></strong> <br>The Required Plugins.</td>
 </tr>
 <tr>
+<td>std::optional&lt; <a href="../classaide_1_1PluginId/">PluginId</a> &gt;</td>
+<td><strong><a href="./#variable-centralwidgetplugin">centralWidgetPlugin</a></strong></td>
+</tr>
+<tr>
 <td>std::set&lt; <a href="../classaide_1_1PluginId/">PluginId</a> &gt;</td>
 <td><strong><a href="./#variable-disabledbydefault">disabledByDefault</a></strong> <br>The Plugins that don't run before the user enables them.</td>
 </tr>
@@ -2390,22 +2405,26 @@
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">struct</span><span class="w"> </span><span class="nc">aide</span><span class="o">::</span><span class="n">PluginRules</span><span class="p">;</span>
 </code></pre></div>
 <p>Which Plugins the client application wants to run. </p>
-<p>Filled through <a href="../classaide_1_1ApplicationConfig/#function-requireplugin">ApplicationConfig::requirePlugin()</a>, setPluginDisabledByDefault() and setPluginFilter(). </p>
+<p>Filled through <a href="../classaide_1_1ApplicationConfig/#function-requireplugin">ApplicationConfig::requirePlugin()</a>, setCentralWidgetPlugin(), setPluginDisabledByDefault() and setPluginFilter(). </p>
 <h2 id="public-attributes-documentation">Public Attributes Documentation<a class="headerlink" href="#public-attributes-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="variable-required">variable required<a class="headerlink" href="#variable-required" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">required</span><span class="p">;</span>
 </code></pre></div>
 <p>The Required Plugins. </p>
+<h3 id="variable-centralwidgetplugin">variable centralWidgetPlugin<a class="headerlink" href="#variable-centralwidgetplugin" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">centralWidgetPlugin</span><span class="p">;</span>
+</code></pre></div>
+<p>The Plugin that may set the central widget, a Required Plugin too even if it isn't in required; nothing if the client named none. </p>
 <h3 id="variable-disabledbydefault">variable disabledByDefault<a class="headerlink" href="#variable-disabledbydefault" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">disabledByDefault</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginId</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">disabledByDefault</span><span class="p">;</span>
 </code></pre></div>
 <p>The Plugins that don't run before the user enables them. </p>
 <h3 id="variable-filter">variable filter<a class="headerlink" href="#variable-filter" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">PluginFilter</span><span class="w"> </span><span class="n">filter</span><span class="p">;</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">PluginFilter</span><span class="w"> </span><span class="n">filter</span><span class="p">;</span>
 </code></pre></div>
 <p>Empty if the client set none. </p>
 <hr />
-<p>Updated on 2027-01-02 at 11:41:08 +0000</p>
+<p>Updated on 2027-01-02 at 12:52:18 +0000</p>
 
 
 

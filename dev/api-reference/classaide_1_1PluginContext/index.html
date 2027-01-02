@@ -2492,6 +2492,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#function-setcentralwidget" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setCentralWidget
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2614,6 +2625,10 @@ summary: What a Plugin is given when it starts: everything it may use and add to
 <td>virtual bool</td>
 <td><strong><a href="./#function-declarehelptopic">declareHelpTopic</a></strong>(const <a href="../classaide_1_1HelpTopicId/">HelpTopicId</a> &amp; id) =0<br>Declares the Help Topic <code>id</code>, which the Plugin's widgets, settings pages or Tool Windows use, so that <a href="../classaide_1_1Application/#function-declaredhelptopics">Application::declaredHelpTopics()</a> lists it.</td>
 </tr>
+<tr>
+<td>virtual bool</td>
+<td><strong><a href="./#function-setcentralwidget">setCentralWidget</a></strong>(QWidget * widget) =0<br>Makes <code>widget</code> the main window's central widget, below the Banners, if the client named this Plugin with <a href="../classaide_1_1ApplicationConfig/#function-setcentralwidgetplugin">ApplicationConfig::setCentralWidgetPlugin()</a>; other Plugins are refused and logged as errors.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="detailed-description">Detailed Description<a class="headerlink" href="#detailed-description" title="Permanent link">&para;</a></h2>
@@ -2623,7 +2638,7 @@ summary: What a Plugin is given when it starts: everything it may use and add to
 <p>Valid from the call of <a href="../classaide_1_1PluginInterface/#function-start">PluginInterface::start()</a> until <a href="../classaide_1_1PluginInterface/#function-stop">PluginInterface::stop()</a> returns, and usable on the GUI thread only; just the loggers work on every thread.</p>
 <p>After stop() or a failed start(), and before it destroys the Plugin object, aIDE removes what the Plugin added through the interfaces below. The user's choices, such as changed shortcuts, the place of Tool Windows, the settings of <a href="../classaide_1_1Notification/">Notification</a> Groups and the saved <a href="../structaide_1_1Theme/">Theme</a>, stay stored, for the next time the Plugin runs. Additions at any other time or on another thread are refused and logged as errors; the settings don't check that.</p>
 <p>The IDs of a Plugin's actions, submenus, Tool Windows and <a href="../classaide_1_1Notification/">Notification</a> Groups must have its Plugin ID as their first level, see <a href="./#function-makeid">makeId()</a>. Others are refused and logged as errors, like changes to what others added. A settings page group, <a href="../structaide_1_1Theme/">Theme</a> name or token name in use stays with its first registration: the Plugin's call returns false and logs an error.</p>
-<p>Replacing the central widget, switching the active <a href="../structaide_1_1Theme/">Theme</a> or font, changing shortcuts of existing actions, Do Not Disturb, clearing the notification log and Tool Window Layouts are left to the client and the user. </p>
+<p>Switching the active <a href="../structaide_1_1Theme/">Theme</a> or font, changing shortcuts of existing actions, Do Not Disturb, clearing the notification log and Tool Window Layouts are left to the client and the user, and so is the central widget, unless the client names the Plugin that sets it, see <a href="./#function-setcentralwidget">setCentralWidget()</a>. </p>
 <h2 id="public-functions-documentation">Public Functions Documentation<a class="headerlink" href="#public-functions-documentation" title="Permanent link">&para;</a></h2>
 <h3 id="function-plugincontext">function ~PluginContext<a class="headerlink" href="#function-plugincontext" title="Permanent link">&para;</a></h3>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">PluginContext</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="k">default</span>
@@ -2732,8 +2747,17 @@ summary: What a Plugin is given when it starts: everything it may use and add to
 <p><strong>Return</strong>: whether <code>id</code> was declared. </p>
 <p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ManagedPluginContext/#function-declarehelptopic">aide::core::ManagedPluginContext::declareHelpTopic</a></p>
 <p><code>id</code> must be <code>&lt;Plugin ID&gt;/&lt;rest&gt;</code>; others are refused and logged as errors. With a "helpBaseUrl" in its plugin.json, the Plugin's topics open on <code>&lt;helpBaseUrl&gt;/&lt;rest&gt;/</code>, otherwise on the client's help site at <code>&lt;client Help Base URL&gt;/&lt;Plugin ID&gt;/&lt;rest&gt;/</code>, in both cases after the client's remaps, and not at all if the client disabled them. The declarations are removed when the Plugin is stopped. </p>
+<h3 id="function-setcentralwidget">function setCentralWidget<a class="headerlink" href="#function-setcentralwidget" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">setCentralWidget</span><span class="p">(</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">    </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="mi">0</span>
+</code></pre></div>
+<p>Makes <code>widget</code> the main window's central widget, below the Banners, if the client named this Plugin with <a href="../classaide_1_1ApplicationConfig/#function-setcentralwidgetplugin">ApplicationConfig::setCentralWidgetPlugin()</a>; other Plugins are refused and logged as errors. </p>
+<p><strong>Return</strong>: whether <code>widget</code> is the central widget; if not, the Plugin keeps owning it. </p>
+<p><strong>Reimplemented by</strong>: <a href="../classaide_1_1core_1_1ManagedPluginContext/#function-setcentralwidget">aide::core::ManagedPluginContext::setCentralWidget</a></p>
+<p>aIDE takes ownership of <code>widget</code> and keeps the client's central widget hidden meanwhile. A later call deletes the Plugin's previous widget right away; null deletes it and shows the client's again, as aIDE does when the Plugin is stopped. A client that sets a central widget meanwhile replaces the Plugin's. </p>
 <hr />
-<p>Updated on 2027-01-02 at 11:41:08 +0000</p>
+<p>Updated on 2027-01-02 at 12:52:18 +0000</p>
 
 
 
