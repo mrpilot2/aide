@@ -930,10 +930,6 @@
         <translation></translation>
     </message>
     <message>
-        <source>Enabled</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>
         <translation></translation>
     </message>

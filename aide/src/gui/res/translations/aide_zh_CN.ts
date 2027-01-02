@@ -935,7 +935,7 @@
     </message>
     <message>
         <source>Enabled</source>
-        <translation>已启用</translation>
+        <translation type="vanished">已启用</translation>
     </message>
     <message>
         <source>The application started without plugins: no plugin runs, and changes take effect after a restart.</source>
