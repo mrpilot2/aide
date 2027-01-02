@@ -233,6 +233,8 @@ ApplicationBuilder::ApplicationBuilder(ApplicationConfig config)
                 m_urlLauncher, &m_appearanceManager);
             page->setRestartFunction(m_config.restartFunction());
             page->setStartedWithoutPlugins(withoutPlugins);
+            page->setStateSettings(
+                *(AideSettingsProvider::unversionableSettings()));
             m_settingsPageRegistry.addPage(page);
         }
     }

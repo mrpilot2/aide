@@ -19,8 +19,10 @@
 #include <aide/gui/widgets/searchlineedit.hpp>
 #include <aide/notificationtype.hpp>
 #include <aide/pluginlistinterface.hpp>
+#include <aide/settingsinterface.hpp>
 
 #include "appearance/designtokens.hpp"
+#include "settings/commonsettingskeys.hpp"
 #include "settings/plugins/plugindetails.hpp"
 #include "settings/plugins/pluginrowdelegate.hpp"
 #include "settings/searchpattern.hpp"
@@ -31,6 +33,7 @@ using aide::core::PluginChoiceCascade;
 using aide::core::PluginDetails;
 using aide::core::PluginListModel;
 using aide::core::PluginStatusTone;
+using aide::core::settings::KEYS;
 using aide::gui::PluginRowDelegate;
 using aide::gui::PluginsPagePrompts;
 using aide::gui::PluginsSettingsPage;
@@ -123,6 +126,7 @@ PluginsSettingsPage::PluginsSettingsPage(
     , m_search(new SearchLineEdit(this))
     , m_tree(new AideTreeView(this))
     , m_details(new QTextBrowser(this))
+    , m_splitter(new QSplitter(Qt::Horizontal, this))
     , m_banners(new QVBoxLayout)
 {
     m_search->setPlaceholderText(
@@ -143,19 +147,23 @@ PluginsSettingsPage::PluginsSettingsPage(
 
     // The search sits above the splitter, so that the list and the detail
     // pane start at the same height.
-    auto* splitter = new QSplitter(Qt::Horizontal, this);
-    splitter->addWidget(m_tree);
-    splitter->addWidget(m_details);
-    splitter->setStretchFactor(0, listStretch);
-    splitter->setStretchFactor(1, detailsStretch);
+    m_splitter->addWidget(m_tree);
+    m_splitter->addWidget(m_details);
+    m_splitter->setStretchFactor(0, listStretch);
+    m_splitter->setStretchFactor(1, detailsStretch);
 
     auto* layout = new QVBoxLayout(this);
     layout->addLayout(m_banners);
     layout->addWidget(m_search);
-    layout->addWidget(splitter);
+    layout->addWidget(m_splitter);
 
     connect(m_search, &SearchLineEdit::textChanged, this,
             &PluginsSettingsPage::filter);
+    connect(m_splitter, &QSplitter::splitterMoved, this, [this] {
+        if (m_stateSettings == nullptr) { return; }
+        m_stateSettings->setValue(KEYS().UI.PLUGINS_PAGE_SPLITTER_STATE_KEY,
+                                  m_splitter->saveState());
+    });
     connect(m_tree->selectionModel(), &QItemSelectionModel::currentChanged,
             this, &PluginsSettingsPage::showDetails);
     connect(m_details, &QTextBrowser::anchorClicked, this,
@@ -204,6 +212,14 @@ void PluginsSettingsPage::setStartedWithoutPlugins(bool startedWithoutPlugins)
         QStringLiteral("aide_startedWithoutPlugins"));
     m_withoutPluginsBanner->setClosable(false);
     m_banners->insertWidget(0, m_withoutPluginsBanner);
+}
+
+void PluginsSettingsPage::setStateSettings(SettingsInterface& settings)
+{
+    m_stateSettings = &settings;
+    m_splitter->restoreState(
+        settings.value(KEYS().UI.PLUGINS_PAGE_SPLITTER_STATE_KEY)
+            .toByteArray());
 }
 
 void PluginsSettingsPage::setPrompts(

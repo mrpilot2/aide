@@ -16,6 +16,7 @@
 #include "settings/plugins/pluginspageprompts.hpp"
 #include "settings/plugins/pluginstatus.hpp"
 
+class QSplitter;
 class QTextBrowser;
 class QVBoxLayout;
 
@@ -23,6 +24,7 @@ namespace aide
 {
     class AppearanceManager;
     class PluginListInterface;
+    class SettingsInterface;
 
     namespace widgets
     {
@@ -70,6 +72,10 @@ namespace aide::gui
         // changes take effect after a restart.
         void setStartedWithoutPlugins(bool startedWithoutPlugins);
 
+        // Restores the position of the splitter between the list and the
+        // detail pane from @p settings, and stores it there when it moves.
+        void setStateSettings(SettingsInterface& settings);
+
         // Replaces the message boxes; for tests.
         void setPrompts(std::unique_ptr<PluginsPagePrompts> prompts);
 
@@ -115,6 +121,8 @@ namespace aide::gui
         widgets::SearchLineEdit* m_search{nullptr};
         widgets::AideTreeView* m_tree{nullptr};
         QTextBrowser* m_details{nullptr};
+        QSplitter* m_splitter{nullptr};
+        SettingsInterface* m_stateSettings{nullptr};
         QVBoxLayout* m_banners{nullptr};
         QPointer<widgets::Banner> m_pendingBanner;
         QPointer<widgets::Banner> m_restartBanner;
