@@ -119,7 +119,9 @@ namespace aide
         /// The Application, whose registries hold the Plugins'
         /// contributions: actionRegistry(), settingsPageRegistry(),
         /// toolWindowManager(), notificationManager(), appearanceManager(),
-        /// closeCheckRegistry() and declaredHelpTopics().
+        /// closeCheckRegistry() and declaredHelpTopics(), and whose
+        /// mainWindow() holds the central widget of the Central Widget
+        /// Plugin.
         [[nodiscard]] Application& application() const;
 
         /// The temporary Install Location with the copies of the Plugins.

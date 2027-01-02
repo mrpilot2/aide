@@ -24,6 +24,7 @@
 #include <aide/settings/settingspageregistry.hpp>
 
 #include "fakebannerhost.hpp"
+#include "fakemainwindow.hpp"
 #include "inmemorypluginloader.hpp"
 #include "mainwindow/closecheckregistry.hpp"
 #include "mocksettings.hpp"
@@ -67,6 +68,7 @@ namespace aide::test
                             return std::make_unique<gui::TrackedBanners>(
                                 bannerHost);
                         },
+                    .mainWindow         = &centralWidgetHost,
                     .appearanceManager  = appearance,
                     .closeCheckRegistry = closeChecks,
                     .serviceRegistry    = services,
@@ -128,6 +130,9 @@ namespace aide::test
         core::SettingsPageRegistry settingsPages;
         NotificationManager notifications{settings};
         FakeBannerHost bannerHost;
+        // Where the plugin named in rules.centralWidgetPlugin sets the central
+        // widget.
+        FakeMainWindow centralWidgetHost;
         std::shared_ptr<MockSettings> appearanceSettings{
             std::make_shared<MockSettings>()};
         AppearanceManager appearance{appearanceSettings};

@@ -16,6 +16,7 @@
 #include "contributiongate.hpp"
 #include "pluginappearance.hpp"
 #include "pluginbanners.hpp"
+#include "plugincentralwidget.hpp"
 #include "pluginclosechecks.hpp"
 #include "plugincontributions.hpp"
 #include "pluginhelptopics.hpp"
@@ -55,6 +56,9 @@ namespace aide::core
         NotificationManagerInterface& notificationManager;
         /// Shows the Banners of one Plugin; empty if there are none.
         RemovableBannersFactory createBanners;
+        /// Where the Plugin the client named sets the central widget; null
+        /// if there is no main window.
+        QPointer<MainWindowInterface> mainWindow;
         AppearanceManager& appearanceManager;
         CloseCheckRegistry& closeCheckRegistry;
         ServiceRegistry& serviceRegistry;
@@ -81,10 +85,13 @@ namespace aide::core
         /// @param dependencies the Plugin IDs of the running dependencies,
         /// whose Services the Plugin may find.
         /// @param logger for what aIDE has to say about the Plugin.
+        /// @param setsCentralWidget whether the client named the Plugin with
+        /// ApplicationConfig::setCentralWidgetPlugin().
         ManagedPluginContext(PluginDescriptor descriptor,
                              PluginContextResources resources,
                              std::uint64_t closeCheckPrecedence,
-                             DependencyIds dependencies, LoggerPtr logger);
+                             DependencyIds dependencies, LoggerPtr logger,
+                             bool setsCentralWidget = false);
 
         /// Removes everything the Plugin added and accepts nothing more. Call
         /// it before destroying the Plugin object.
@@ -130,6 +137,8 @@ namespace aide::core
 
         bool declareHelpTopic(const HelpTopicId& id) override;
 
+        bool setCentralWidget(QWidget* widget) override;
+
     private:
         PluginDescriptor m_descriptor;
         // The Plugin ID as a level of HierarchicalIds, which don't copy it.
@@ -143,6 +152,7 @@ namespace aide::core
         PluginSettingsPages m_settingsPages;
         PluginNotifications m_notifications;
         PluginBanners m_banners;
+        PluginCentralWidget m_centralWidget;
         PluginAppearance m_appearance;
         PluginCloseChecks m_closeChecks;
         PluginHelpTopics m_helpTopics;

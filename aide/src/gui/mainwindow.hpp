@@ -171,7 +171,12 @@ namespace aide::gui
         QAction* m_actionAboutAide{nullptr};
         QAction* m_actionAboutQt{nullptr};
 
-        QWidget* m_bannerWrapper{nullptr};
+        // The central area's content once a banner was added: the banners
+        // above the client's central widget.
+        QPointer<QWidget> m_bannerWrapper{nullptr};
+        QVBoxLayout* m_bannerWrapperLayout{nullptr};
+        // The client's central widget below the banners.
+        QPointer<QWidget> m_wrappedContent{nullptr};
         QWidget* m_bannerHost{nullptr};
         QVBoxLayout* m_bannerHostLayout{nullptr};
         std::vector<aide::widgets::Banner*> m_banners;

@@ -1,12 +1,16 @@
 #include <algorithm>
+#include <memory>
 
 #include <catch2/catch_test_macros.hpp>
 
 #include <QApplication>
 #include <QMenu>
+#include <QPoint>
+#include <QPointer>
 #include <QSize>
 #include <QTest>
 #include <QToolButton>
+#include <QWidget>
 
 #include <aide/aideconstants.hpp>
 #include <aide/applicationconfig.hpp>
@@ -332,6 +336,44 @@ TEST_CASE("A main window's banner mount", "[MainWindow]")
         QApplication::processEvents();
 
         REQUIRE(mainWindow.findChildren<Banner*>().isEmpty());
+    }
+
+    SECTION("banners stay above a new central widget")
+    {
+        MainWindow mainWindow(std::make_shared<NullLogger>(),
+                              ApplicationConfig{}, nullptr);
+        const QPointer<QWidget> first{new QWidget};
+        mainWindow.setCentralWidget(first);
+        auto* banner = mainWindow.addBanner(NotificationType::Warning, "Low");
+        auto* second = new QWidget;
+
+        mainWindow.setCentralWidget(second);
+        mainWindow.show();
+        QApplication::processEvents();
+
+        REQUIRE(first.isNull());
+        REQUIRE(mainWindow.centralWidget() == second);
+        REQUIRE(mainWindow.isAncestorOf(banner));
+        REQUIRE(banner->isVisible());
+        REQUIRE(second->isVisible());
+        REQUIRE(banner->mapTo(&mainWindow, QPoint{}).y() <
+                second->mapTo(&mainWindow, QPoint{}).y());
+    }
+
+    SECTION("taking the central widget keeps the banners")
+    {
+        MainWindow mainWindow(std::make_shared<NullLogger>(),
+                              ApplicationConfig{}, nullptr);
+        auto* content = new QWidget;
+        mainWindow.setCentralWidget(content);
+        auto* banner = mainWindow.addBanner(NotificationType::Warning, "Low");
+
+        const std::unique_ptr<QWidget> taken{mainWindow.takeCentralWidget()};
+
+        REQUIRE(taken.get() == content);
+        REQUIRE(content->parent() == nullptr);
+        REQUIRE(mainWindow.centralWidget() == nullptr);
+        REQUIRE(mainWindow.isAncestorOf(banner));
     }
 
     SECTION("closing a banner via its close button removes it from the window")

@@ -416,6 +416,12 @@ ApplicationConfig& ApplicationConfig::requirePlugin(const PluginId& id)
     return *this;
 }
 
+ApplicationConfig& ApplicationConfig::setCentralWidgetPlugin(const PluginId& id)
+{
+    m_impl->pluginRules().centralWidgetPlugin = id;
+    return *this;
+}
+
 ApplicationConfig& ApplicationConfig::setPluginDisabledByDefault(
     const PluginId& id)
 {

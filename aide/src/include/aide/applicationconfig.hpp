@@ -291,6 +291,21 @@ namespace aide
         ApplicationConfig& requirePlugin(const PluginId& id);
 
         /**
+         * @brief Makes the Plugin @p id the Central Widget Plugin: it can set
+         * the main window's central widget, through
+         * PluginContext::setCentralWidget(), and is a Required Plugin
+         * (requirePlugin()). Only one Plugin can: a later call names another
+         * one.
+         *
+         * For applications built from Plugins, one of which makes the main
+         * window's content. aIDE shows the client's central widget again
+         * whenever the Plugin stops. A malformed ID is ignored; the
+         * Application logs a warning.
+         * @return *this, so calls can be chained fluently.
+         */
+        ApplicationConfig& setCentralWidgetPlugin(const PluginId& id);
+
+        /**
          * @brief Makes the Plugin @p id run only once the user has enabled
          * it. Other Plugins run until the user disables them.
          *
@@ -313,7 +328,8 @@ namespace aide
 
         /**
          * @brief Everything passed to requirePlugin(),
-         * setPluginDisabledByDefault() and setPluginFilter().
+         * setCentralWidgetPlugin(), setPluginDisabledByDefault() and
+         * setPluginFilter().
          */
         [[nodiscard]] const PluginRules& pluginRules() const;
 

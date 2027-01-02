@@ -45,10 +45,11 @@ namespace aide
      * its first registration: the Plugin's call returns false and logs an
      * error.
      *
-     * Replacing the central widget, switching the active Theme or font,
-     * changing shortcuts of existing actions, Do Not Disturb, clearing the
-     * notification log and Tool Window Layouts are left to the client and the
-     * user.
+     * Switching the active Theme or font, changing shortcuts of existing
+     * actions, Do Not Disturb, clearing the notification log and Tool Window
+     * Layouts are left to the client and the user, and so is the central
+     * widget, unless the client names the Plugin that sets it, see
+     * setCentralWidget().
      */
     class PluginContext
     {
@@ -190,6 +191,22 @@ namespace aide
          * @return whether @p id was declared.
          */
         virtual bool declareHelpTopic(const HelpTopicId& id) = 0;
+
+        /**
+         * @brief Makes @p widget the main window's central widget, below the
+         * Banners, if the client named this Plugin with
+         * ApplicationConfig::setCentralWidgetPlugin(); other Plugins are
+         * refused and logged as errors.
+         *
+         * aIDE takes ownership of @p widget and keeps the client's central
+         * widget hidden meanwhile. A later call deletes the Plugin's previous
+         * widget right away; null deletes it and shows the client's again, as
+         * aIDE does when the Plugin is stopped. A client that sets a central
+         * widget meanwhile replaces the Plugin's.
+         * @return whether @p widget is the central widget; if not, the Plugin
+         * keeps owning it.
+         */
+        virtual bool setCentralWidget(QWidget* widget) = 0;
     };
 } // namespace aide
 

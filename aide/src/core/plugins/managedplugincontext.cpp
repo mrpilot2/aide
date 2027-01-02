@@ -40,7 +40,8 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
                                            PluginContextResources resources,
                                            std::uint64_t closeCheckPrecedence,
                                            DependencyIds dependencies,
-                                           LoggerPtr logger)
+                                           LoggerPtr logger,
+                                           bool setsCentralWidget)
     : m_descriptor{std::move(descriptor)}
     , m_idLevel{permanentText(m_descriptor.id())}
     , m_resources{std::move(resources)}
@@ -54,6 +55,7 @@ ManagedPluginContext::ManagedPluginContext(PluginDescriptor descriptor,
     , m_notifications{m_gate, m_resources.notificationManager}
     , m_banners{m_gate, m_resources.createBanners ? m_resources.createBanners()
                                                   : nullptr}
+    , m_centralWidget{m_gate, m_resources.mainWindow, setsCentralWidget}
     , m_appearance{m_gate, m_resources.appearanceManager}
     , m_closeChecks{m_gate, m_resources.closeCheckRegistry,
                     closeCheckPrecedence}
@@ -68,6 +70,7 @@ void ManagedPluginContext::removeContributions()
     m_gate.close();
     m_closeChecks.removeAll();
     m_banners.removeAll();
+    m_centralWidget.remove();
     m_notifications.removeAll();
     m_contributions.removeAll();
     m_settingsPages.removeAll();
@@ -165,4 +168,9 @@ ServicesInterface& ManagedPluginContext::services()
 bool ManagedPluginContext::declareHelpTopic(const HelpTopicId& id)
 {
     return m_helpTopics.declareHelpTopic(id);
+}
+
+bool ManagedPluginContext::setCentralWidget(QWidget* widget)
+{
+    return m_centralWidget.set(widget);
 }

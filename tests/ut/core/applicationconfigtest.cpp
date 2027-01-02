@@ -283,6 +283,7 @@ TEST_CASE("An application config's plugin rules are empty by default")
     const ApplicationConfig config;
 
     REQUIRE(config.pluginRules().required.empty());
+    REQUIRE_FALSE(config.pluginRules().centralWidgetPlugin);
     REQUIRE(config.pluginRules().disabledByDefault.empty());
     REQUIRE_FALSE(config.pluginRules().filter);
 }
@@ -304,6 +305,17 @@ TEST_CASE(
     REQUIRE(copy.pluginRules().disabledByDefault == std::set{other});
     REQUIRE(copy.pluginRules().filter({id, "A", {1, 0, 0}, "Acme"}) ==
             QString{"No"});
+}
+
+TEST_CASE("An application config names the last central widget plugin set")
+{
+    const aide::PluginId first{"com.acme.a"};
+    const aide::PluginId last{"com.acme.b"};
+    ApplicationConfig config;
+
+    config.setCentralWidgetPlugin(first).setCentralWidgetPlugin(last);
+
+    REQUIRE(config.pluginRules().centralWidgetPlugin == last);
 }
 
 TEST_CASE("An application config's Plugin Group names")
