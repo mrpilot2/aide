@@ -2328,6 +2328,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#function-setstatesettings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        function setStateSettings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#function-setprompts" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2485,6 +2496,10 @@
 </tr>
 <tr>
 <td>void</td>
+<td><strong><a href="./#function-setstatesettings">setStateSettings</a></strong>(<a href="../classaide_1_1SettingsInterface/">SettingsInterface</a> &amp; settings)</td>
+</tr>
+<tr>
+<td>void</td>
 <td><strong><a href="./#function-setprompts">setPrompts</a></strong>(std::unique_ptr&lt; <a href="../classaide_1_1gui_1_1PluginsPagePrompts/">PluginsPagePrompts</a> &gt; prompts)</td>
 </tr>
 <tr>
@@ -2586,51 +2601,56 @@
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">startedWithoutPlugins</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="p">)</span>
 </code></pre></div>
-<h3 id="function-setprompts">function setPrompts<a class="headerlink" href="#function-setprompts" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">setPrompts</span><span class="p">(</span>
-<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginsPagePrompts</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">prompts</span>
+<h3 id="function-setstatesettings">function setStateSettings<a class="headerlink" href="#function-setstatesettings" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">setStateSettings</span><span class="p">(</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span><span class="n">SettingsInterface</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">settings</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="p">)</span>
 </code></pre></div>
+<h3 id="function-setprompts">function setPrompts<a class="headerlink" href="#function-setprompts" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">setPrompts</span><span class="p">(</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="w"> </span><span class="n">PluginsPagePrompts</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">prompts</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="p">)</span>
+</code></pre></div>
 <h3 id="function-widget">function widget<a class="headerlink" href="#function-widget" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QWidget</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">widget</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1SettingsPage/#function-widget">aide::core::SettingsPage::widget</a></p>
 <h3 id="function-ismodified">function isModified<a class="headerlink" href="#function-ismodified" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isModified</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">isModified</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1SettingsPage/#function-ismodified">aide::core::SettingsPage::isModified</a></p>
 <h3 id="function-grouptitles">function groupTitles<a class="headerlink" href="#function-grouptitles" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="n">groupTitles</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="n">groupTitles</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Returns one translated title per segment of <a href="">group()</a>. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1SettingsPage/#function-grouptitles">aide::core::SettingsPage::groupTitles</a></p>
 <p>Used as the display labels for this page's nodes in the settings-page group tree, resolved live whenever the tree is shown. The default implementation returns the raw <a href="../classaide_1_1core_1_1SettingsPage/#function-group">group()</a> segments, so pages that don't override this keep showing their untranslated ids. An override should return its titles via tr() so lupdate can extract them automatically. </p>
 <h3 id="function-helptopicid">function helpTopicId<a class="headerlink" href="#function-helptopicid" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">helpTopicId</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="n">HelpTopicId</span><span class="w"> </span><span class="n">helpTopicId</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Returns the Help Topic the settings dialog's Help button opens while this page is selected. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1SettingsPage/#function-helptopicid">aide::core::SettingsPage::helpTopicId</a></p>
 <p>The default implementation returns an empty ID: the page has no topic and the Help button stays disabled. aIDE's built-in pages return <code>appearance</code>, <code>keymap</code> and <code>notifications</code>; these IDs are stable public API. </p>
 <h3 id="function-reset">function reset<a class="headerlink" href="#function-reset" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">reset</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">reset</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1SettingsPage/#function-reset">aide::core::SettingsPage::reset</a></p>
 <h3 id="function-apply">function apply<a class="headerlink" href="#function-apply" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">apply</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">apply</span><span class="p">()</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1SettingsPage/#function-apply">aide::core::SettingsPage::apply</a></p>
 <h3 id="function-matches">function matches<a class="headerlink" href="#function-matches" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">matches</span><span class="p">(</span>
-<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">pattern</span>
-<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">matches</span><span class="p">(</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QString</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">pattern</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Returns whether the page's content matches a search pattern. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1SettingsPage/#function-matches">aide::core::SettingsPage::matches</a></p>
 <p>The default implementation performs a case-insensitive substring search across the text of common child widgets (labels, buttons, check boxes, group boxes) on the page. Pages can override this to search additional or custom content. </p>
 <h3 id="function-score">function score<a class="headerlink" href="#function-score" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">score</span><span class="p">(</span>
-<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">words</span>
-<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">score</span><span class="p">(</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">QStringList</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">words</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">)</span><span class="w"> </span><span class="k">override</span>
 </code></pre></div>
 <p>Scores how well the page's content matches the search words. </p>
 <p><strong>Reimplements</strong>: <a href="../classaide_1_1core_1_1SettingsPage/#function-score">aide::core::SettingsPage::score</a></p>
@@ -2639,7 +2659,7 @@
 <li>and those best per-word scores are summed. A higher score means a more exact match, so the settings dialog can auto-select the page that best fits the search. Words matching no widget contribute 0. </li>
 </ul>
 <hr />
-<p>Updated on 2027-01-02 at 12:52:18 +0000</p>
+<p>Updated on 2027-01-02 at 14:18:11 +0000</p>
 
 
 
