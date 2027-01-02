@@ -26,7 +26,9 @@ AboutAideUseCase::AboutAideUseCase(AideInformationPresenterWeakPtr presenter,
                                    LoggerPtr logger)
     : m_presenter{std::move(presenter)}
     , m_logger{std::move(logger)}
-{}
+{
+    qInitResources_aide_licenses();
+}
 
 void AboutAideUseCase::showAboutAideInformation() const
 {
@@ -45,8 +47,6 @@ void AboutAideUseCase::showAboutAideInformation() const
 
 std::string AboutAideUseCase::getThirdPartyLicenses() const
 {
-    qInitResources_aide_licenses();
-
     QFile file{QString(LICENSES_RESOURCE)};
     if (!file.open(QIODevice::ReadOnly)) {
         m_logger->error("Could not open the embedded third-party licenses {}",
